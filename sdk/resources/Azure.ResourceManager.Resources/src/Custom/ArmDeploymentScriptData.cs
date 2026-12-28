@@ -3,12 +3,28 @@
 
 #nullable disable
 
+using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.Resources.Models;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.Resources
 {
-    // this piece of customization code is used for fixing the base class here
+    // Preserve the ResourceData base type and constructor that does not expose the discriminator.
+    [CodeGenSuppress(".ctor", typeof(AzureLocation), typeof(ScriptType))]
     public partial class ArmDeploymentScriptData : ResourceData
     {
+        /// <summary> Initializes a new instance of <see cref="ArmDeploymentScriptData"/>. </summary>
+        /// <param name="location"> The location of the ACI and the storage account for the deployment script. </param>
+        public ArmDeploymentScriptData(AzureLocation location) : this(location, default)
+        {
+        }
+
+        internal ArmDeploymentScriptData(AzureLocation location, ScriptType kind)
+        {
+            Location = location;
+            Tags = new ChangeTrackingDictionary<string, string>();
+            Kind = kind;
+        }
     }
 }

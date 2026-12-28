@@ -10,6 +10,8 @@
 
 ### Other Changes
 
+- Migrated code generation from Swagger/AutoRest to TypeSpec.
+
 ## 1.12.0 (2026-08-27)
 
 ### Features Added

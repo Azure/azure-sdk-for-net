@@ -6,6 +6,7 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
+using Azure;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Models;
 
@@ -13,7 +14,7 @@ namespace Azure.ResourceManager.Resources
 {
     /// <summary>
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
-    /// For more information see 'https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md'
+    /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(ArmDeploymentScriptData))]
     [ModelReaderWriterBuildable(typeof(ArmDeploymentScriptListResult))]
@@ -22,20 +23,23 @@ namespace Azure.ResourceManager.Resources
     [ModelReaderWriterBuildable(typeof(ArmDeploymentScriptPropertiesBase))]
     [ModelReaderWriterBuildable(typeof(ArmDeploymentScriptResource))]
     [ModelReaderWriterBuildable(typeof(AzureCliScript))]
+    [ModelReaderWriterBuildable(typeof(AzureCliScriptProperties))]
     [ModelReaderWriterBuildable(typeof(AzurePowerShellScript))]
+    [ModelReaderWriterBuildable(typeof(AzurePowerShellScriptProperties))]
     [ModelReaderWriterBuildable(typeof(DataBoundaryData))]
     [ModelReaderWriterBuildable(typeof(DataBoundaryProperties))]
     [ModelReaderWriterBuildable(typeof(DataBoundaryResource))]
     [ModelReaderWriterBuildable(typeof(ErrorAdditionalInfo))]
+    [ModelReaderWriterBuildable(typeof(LogProperties))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(ScriptContainerConfiguration))]
     [ModelReaderWriterBuildable(typeof(ScriptContainerGroupSubnet))]
     [ModelReaderWriterBuildable(typeof(ScriptEnvironmentVariable))]
     [ModelReaderWriterBuildable(typeof(ScriptLogData))]
     [ModelReaderWriterBuildable(typeof(ScriptLogResource))]
-    [ModelReaderWriterBuildable(typeof(ScriptLogsList))]
     [ModelReaderWriterBuildable(typeof(ScriptStatus))]
     [ModelReaderWriterBuildable(typeof(ScriptStorageConfiguration))]
+    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TenantDataBoundaryResource))]
     [ModelReaderWriterBuildable(typeof(UnknownArmDeploymentScript))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]

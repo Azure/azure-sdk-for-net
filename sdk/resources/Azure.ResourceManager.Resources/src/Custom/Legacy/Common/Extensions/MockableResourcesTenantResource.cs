@@ -16,6 +16,12 @@ namespace Azure.ResourceManager.Resources.Mocking
     /// <summary> A class to add extension methods to TenantResource. </summary>
     public partial class MockableResourcesTenantResource : ArmResource
     {
+        private string GetApiVersionOrNull(ResourceType resourceType)
+        {
+            TryGetApiVersion(resourceType, out string apiVersion);
+            return apiVersion;
+        }
+
         [Obsolete("Use Azure.ResourceManager.Resources.Deployments instead.", false)]
         private ClientDiagnostics _armDeploymentDeploymentsClientDiagnostics;
         [Obsolete("Use Azure.ResourceManager.Resources.Deployments instead.", false)]

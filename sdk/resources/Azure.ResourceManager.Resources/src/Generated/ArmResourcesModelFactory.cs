@@ -8,27 +8,32 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Models
 {
-    /// <summary> Model factory for models. </summary>
+    /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmResourcesModelFactory
     {
-        /// <summary> Initializes a new instance of <see cref="Resources.ArmDeploymentScriptData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
+        /// <summary>
+        /// Deployment script object.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AzureCliScript"/> and <see cref="Models.AzurePowerShellScript"/>.
+        /// </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
         /// <param name="location"> The location of the ACI and the storage account for the deployment script. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="kind"> Type of the script. </param>
         /// <returns> A new <see cref="Resources.ArmDeploymentScriptData"/> instance for mocking. </returns>
-        public static ArmDeploymentScriptData ArmDeploymentScriptData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, ResourceManager.Models.SystemData systemData = null, ArmDeploymentScriptManagedIdentity identity = null, AzureLocation location = default, IDictionary<string, string> tags = null, string kind = null)
+        public static ArmDeploymentScriptData ArmDeploymentScriptData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentScriptManagedIdentity identity = default, AzureLocation location = default, IDictionary<string, string> tags = default, string kind = default)
         {
-            tags ??= new Dictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ArmDeploymentScriptData(
                 id,
@@ -37,102 +42,27 @@ namespace Azure.ResourceManager.Resources.Models
                 systemData,
                 identity,
                 location,
-                tags,
-                kind == null ? default : new ScriptType(kind),
-                serializedAdditionalRawData: null);
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                kind is null ? default : new ScriptType(kind),
+                default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Models.ArmDeploymentScriptManagedIdentity"/>. </summary>
+        /// <summary> Describes the managed identities for an Azure resource. </summary>
         /// <param name="identityType"> Type of the managed identity. </param>
-        /// <param name="tenantId"> ID of the Azure Active Directory. </param>
+        /// <param name="tenantId"> The tenant id of the managed identity. </param>
         /// <param name="userAssignedIdentities"> The list of user-assigned managed identities associated with the resource. Key is the Azure resource Id of the managed identity. </param>
         /// <returns> A new <see cref="Models.ArmDeploymentScriptManagedIdentity"/> instance for mocking. </returns>
-        public static ArmDeploymentScriptManagedIdentity ArmDeploymentScriptManagedIdentity(ArmDeploymentScriptManagedIdentityType? identityType = null, Guid? tenantId = null, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = null)
+        public static ArmDeploymentScriptManagedIdentity ArmDeploymentScriptManagedIdentity(ArmDeploymentScriptManagedIdentityType? identityType = default, Guid? tenantId = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
         {
-            userAssignedIdentities ??= new Dictionary<string, UserAssignedIdentity>();
+            userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentity>();
 
-            return new ArmDeploymentScriptManagedIdentity(identityType, tenantId, userAssignedIdentities, serializedAdditionalRawData: null);
+            return new ArmDeploymentScriptManagedIdentity(identityType, tenantId, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Models.ErrorAdditionalInfo"/>. </summary>
-        /// <param name="errorAdditionalInfoType"> The additional info type. </param>
-        /// <param name="info"> The additional info. </param>
-        /// <returns> A new <see cref="Models.ErrorAdditionalInfo"/> instance for mocking. </returns>
-        public static ErrorAdditionalInfo ErrorAdditionalInfo(string errorAdditionalInfoType = null, BinaryData info = null)
-        {
-            return new ErrorAdditionalInfo(errorAdditionalInfoType, info, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.ArmDeploymentScriptPatch"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> Resource tags to be updated. </param>
-        /// <returns> A new <see cref="Models.ArmDeploymentScriptPatch"/> instance for mocking. </returns>
-        public static ArmDeploymentScriptPatch ArmDeploymentScriptPatch(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, ResourceManager.Models.SystemData systemData = null, IDictionary<string, string> tags = null)
-        {
-            tags ??= new Dictionary<string, string>();
-
-            return new ArmDeploymentScriptPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Resources.ScriptLogData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="log"> Script execution logs in text format. </param>
-        /// <returns> A new <see cref="Resources.ScriptLogData"/> instance for mocking. </returns>
-        public static ScriptLogData ScriptLogData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, ResourceManager.Models.SystemData systemData = null, string log = null)
-        {
-            return new ScriptLogData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                log,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Resources.DataBoundaryData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> Data boundary properties. </param>
-        /// <returns> A new <see cref="Resources.DataBoundaryData"/> instance for mocking. </returns>
-        public static DataBoundaryData DataBoundaryData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, ResourceManager.Models.SystemData systemData = null, DataBoundaryProperties properties = null)
-        {
-            return new DataBoundaryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.DataBoundaryProperties"/>. </summary>
-        /// <param name="dataBoundary"> The data boundary definition. </param>
-        /// <param name="provisioningState"> Denotes the state of provisioning. </param>
-        /// <returns> A new <see cref="Models.DataBoundaryProperties"/> instance for mocking. </returns>
-        public static DataBoundaryProperties DataBoundaryProperties(DataBoundaryRegion? dataBoundary = null, DataBoundaryProvisioningState? provisioningState = null)
-        {
-            return new DataBoundaryProperties(dataBoundary, provisioningState, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.AzurePowerShellScript"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
         /// <param name="location"> The location of the ACI and the storage account for the deployment script. </param>
         /// <param name="tags"> Resource tags. </param>
@@ -152,11 +82,9 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="timeout"> Maximum allowed script execution time specified in ISO 8601 format. Default value is P1D. </param>
         /// <param name="azPowerShellVersion"> Azure PowerShell module version to be used. </param>
         /// <returns> A new <see cref="Models.AzurePowerShellScript"/> instance for mocking. </returns>
-        public static AzurePowerShellScript AzurePowerShellScript(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, ResourceManager.Models.SystemData systemData = null, ArmDeploymentScriptManagedIdentity identity = null, AzureLocation location = default, IDictionary<string, string> tags = null, ScriptContainerConfiguration containerSettings = null, ScriptStorageConfiguration storageAccountSettings = null, ScriptCleanupOptions? cleanupPreference = null, ScriptProvisioningState? provisioningState = null, ScriptStatus status = null, BinaryData outputs = null, Uri primaryScriptUri = null, IEnumerable<Uri> supportingScriptUris = null, string scriptContent = null, string arguments = null, IEnumerable<ScriptEnvironmentVariable> environmentVariables = null, string forceUpdateTag = null, TimeSpan retentionInterval = default, TimeSpan? timeout = null, string azPowerShellVersion = null)
+        public static AzurePowerShellScript AzurePowerShellScript(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentScriptManagedIdentity identity = default, AzureLocation location = default, IDictionary<string, string> tags = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, Uri primaryScriptUri = default, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, string azPowerShellVersion = default)
         {
-            tags ??= new Dictionary<string, string>();
-            supportingScriptUris ??= new List<Uri>();
-            environmentVariables ??= new List<ScriptEnvironmentVariable>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new AzurePowerShellScript(
                 id,
@@ -165,27 +93,58 @@ namespace Azure.ResourceManager.Resources.Models
                 systemData,
                 identity,
                 location,
-                tags,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 ScriptType.AzurePowerShell,
-                serializedAdditionalRawData: null,
-                containerSettings,
-                storageAccountSettings,
-                cleanupPreference,
-                provisioningState,
-                status,
-                outputs,
-                primaryScriptUri,
-                supportingScriptUris?.ToList(),
-                scriptContent,
-                arguments,
-                environmentVariables?.ToList(),
-                forceUpdateTag,
-                retentionInterval,
-                timeout,
-                azPowerShellVersion);
+                default,
+                new AzurePowerShellScriptProperties(
+                    containerSettings,
+                    storageAccountSettings,
+                    cleanupPreference,
+                    provisioningState,
+                    status,
+                    outputs,
+                    primaryScriptUri,
+                    (supportingScriptUris ?? new ChangeTrackingList<Uri>()).ToList(),
+                    scriptContent,
+                    arguments,
+                    (environmentVariables ?? new ChangeTrackingList<ScriptEnvironmentVariable>()).ToList(),
+                    forceUpdateTag,
+                    retentionInterval,
+                    timeout,
+                    default,
+                    azPowerShellVersion));
         }
 
-        /// <summary> Initializes a new instance of <see cref="Models.ScriptStatus"/>. </summary>
+        /// <summary> Settings to customize ACI container instance. </summary>
+        /// <param name="containerGroupName"> Container group name, if not specified then the name will get auto-generated. Not specifying a 'containerGroupName' indicates the system to generate a unique name which might end up flagging an Azure Policy as non-compliant. Use 'containerGroupName' when you have an Azure Policy that expects a specific naming convention or when you want to fully control the name. 'containerGroupName' property must be between 1 and 63 characters long, must contain only lowercase letters, numbers, and dashes and it cannot start or end with a dash and consecutive dashes are not allowed. To specify a 'containerGroupName', add the following object to properties: { "containerSettings": { "containerGroupName": "contoso-container" } }. If you do not want to specify a 'containerGroupName' then do not add 'containerSettings' property. </param>
+        /// <param name="subnetIds"> The subnet resource IDs for a container group. </param>
+        /// <returns> A new <see cref="Models.ScriptContainerConfiguration"/> instance for mocking. </returns>
+        public static ScriptContainerConfiguration ScriptContainerConfiguration(string containerGroupName = default, IEnumerable<ScriptContainerGroupSubnet> subnetIds = default)
+        {
+            subnetIds ??= new ChangeTrackingList<ScriptContainerGroupSubnet>();
+
+            return new ScriptContainerConfiguration(containerGroupName, (subnetIds ?? new ChangeTrackingList<ScriptContainerGroupSubnet>()).ToList(), default);
+        }
+
+        /// <summary> Container group subnet information. </summary>
+        /// <param name="id"> Resource ID of subnet. </param>
+        /// <param name="name"> Friendly name for the subnet. </param>
+        /// <returns> A new <see cref="Models.ScriptContainerGroupSubnet"/> instance for mocking. </returns>
+        public static ScriptContainerGroupSubnet ScriptContainerGroupSubnet(ResourceIdentifier id = default, string name = default)
+        {
+            return new ScriptContainerGroupSubnet(id, name, default);
+        }
+
+        /// <summary> Settings to use an existing storage account. Valid storage account kinds are: Storage, StorageV2 and FileStorage. </summary>
+        /// <param name="storageAccountName"> The storage account name. </param>
+        /// <param name="storageAccountKey"> The storage account access key. </param>
+        /// <returns> A new <see cref="Models.ScriptStorageConfiguration"/> instance for mocking. </returns>
+        public static ScriptStorageConfiguration ScriptStorageConfiguration(string storageAccountName = default, string storageAccountKey = default)
+        {
+            return new ScriptStorageConfiguration(storageAccountName, storageAccountKey, default);
+        }
+
+        /// <summary> Generic object modeling results of script execution. </summary>
         /// <param name="containerInstanceId"> ACI resource Id. </param>
         /// <param name="storageAccountId"> Storage account resource Id. </param>
         /// <param name="startOn"> Start time of the script execution. </param>
@@ -193,7 +152,7 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="expireOn"> Time the deployment script resource will expire. </param>
         /// <param name="error"> Error that is relayed from the script execution. </param>
         /// <returns> A new <see cref="Models.ScriptStatus"/> instance for mocking. </returns>
-        public static ScriptStatus ScriptStatus(string containerInstanceId = null, string storageAccountId = null, DateTimeOffset? startOn = null, DateTimeOffset? endOn = null, DateTimeOffset? expireOn = null, ResponseError error = null)
+        public static ScriptStatus ScriptStatus(string containerInstanceId = default, string storageAccountId = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, DateTimeOffset? expireOn = default, ResponseError error = default)
         {
             return new ScriptStatus(
                 containerInstanceId,
@@ -202,14 +161,32 @@ namespace Azure.ResourceManager.Resources.Models
                 endOn,
                 expireOn,
                 error,
-                serializedAdditionalRawData: null);
+                default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Models.AzureCliScript"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
+        /// <summary> The resource management error additional info. </summary>
+        /// <param name="errorAdditionalInfoType"> The additional info type. </param>
+        /// <param name="info"> The additional info. </param>
+        /// <returns> A new <see cref="Models.ErrorAdditionalInfo"/> instance for mocking. </returns>
+        public static ErrorAdditionalInfo ErrorAdditionalInfo(string errorAdditionalInfoType = default, BinaryData info = default)
+        {
+            return new ErrorAdditionalInfo(errorAdditionalInfoType, info, default);
+        }
+
+        /// <summary> The environment variable to pass to the script in the container instance. </summary>
+        /// <param name="name"> The name of the environment variable. </param>
+        /// <param name="value"> The value of the environment variable. </param>
+        /// <param name="secureValue"> The value of the secure environment variable. </param>
+        /// <returns> A new <see cref="Models.ScriptEnvironmentVariable"/> instance for mocking. </returns>
+        public static ScriptEnvironmentVariable ScriptEnvironmentVariable(string name = default, string value = default, string secureValue = default)
+        {
+            return new ScriptEnvironmentVariable(name, value, secureValue, default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
         /// <param name="location"> The location of the ACI and the storage account for the deployment script. </param>
         /// <param name="tags"> Resource tags. </param>
@@ -229,11 +206,9 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="timeout"> Maximum allowed script execution time specified in ISO 8601 format. Default value is P1D. </param>
         /// <param name="azCliVersion"> Azure CLI module version to be used. </param>
         /// <returns> A new <see cref="Models.AzureCliScript"/> instance for mocking. </returns>
-        public static AzureCliScript AzureCliScript(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, ResourceManager.Models.SystemData systemData = null, ArmDeploymentScriptManagedIdentity identity = null, AzureLocation location = default, IDictionary<string, string> tags = null, ScriptContainerConfiguration containerSettings = null, ScriptStorageConfiguration storageAccountSettings = null, ScriptCleanupOptions? cleanupPreference = null, ScriptProvisioningState? provisioningState = null, ScriptStatus status = null, BinaryData outputs = null, Uri primaryScriptUri = null, IEnumerable<Uri> supportingScriptUris = null, string scriptContent = null, string arguments = null, IEnumerable<ScriptEnvironmentVariable> environmentVariables = null, string forceUpdateTag = null, TimeSpan retentionInterval = default, TimeSpan? timeout = null, string azCliVersion = null)
+        public static AzureCliScript AzureCliScript(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentScriptManagedIdentity identity = default, AzureLocation location = default, IDictionary<string, string> tags = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, Uri primaryScriptUri = default, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, string azCliVersion = default)
         {
-            tags ??= new Dictionary<string, string>();
-            supportingScriptUris ??= new List<Uri>();
-            environmentVariables ??= new List<ScriptEnvironmentVariable>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new AzureCliScript(
                 id,
@@ -242,24 +217,90 @@ namespace Azure.ResourceManager.Resources.Models
                 systemData,
                 identity,
                 location,
-                tags,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 ScriptType.AzureCLI,
-                serializedAdditionalRawData: null,
-                containerSettings,
-                storageAccountSettings,
-                cleanupPreference,
-                provisioningState,
-                status,
-                outputs,
-                primaryScriptUri,
-                supportingScriptUris?.ToList(),
-                scriptContent,
-                arguments,
-                environmentVariables?.ToList(),
-                forceUpdateTag,
-                retentionInterval,
-                timeout,
-                azCliVersion);
+                default,
+                new AzureCliScriptProperties(
+                    containerSettings,
+                    storageAccountSettings,
+                    cleanupPreference,
+                    provisioningState,
+                    status,
+                    outputs,
+                    primaryScriptUri,
+                    (supportingScriptUris ?? new ChangeTrackingList<Uri>()).ToList(),
+                    scriptContent,
+                    arguments,
+                    (environmentVariables ?? new ChangeTrackingList<ScriptEnvironmentVariable>()).ToList(),
+                    forceUpdateTag,
+                    retentionInterval,
+                    timeout,
+                    default,
+                    azCliVersion));
+        }
+
+        /// <summary> Deployment script parameters to be updated. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags to be updated. </param>
+        /// <returns> A new <see cref="Models.ArmDeploymentScriptPatch"/> instance for mocking. </returns>
+        public static ArmDeploymentScriptPatch ArmDeploymentScriptPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ArmDeploymentScriptPatch(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="log"> Script execution logs in text format. </param>
+        /// <returns> A new <see cref="Resources.ScriptLogData"/> instance for mocking. </returns>
+        public static ScriptLogData ScriptLogData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string log = default)
+        {
+            return new ScriptLogData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                log is null ? default : new LogProperties(log, default),
+                default);
+        }
+
+        /// <summary> A data boundary definition. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> Data boundary properties. </param>
+        /// <returns> A new <see cref="Resources.DataBoundaryData"/> instance for mocking. </returns>
+        public static DataBoundaryData DataBoundaryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataBoundaryProperties properties = default)
+        {
+            return new DataBoundaryData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Data boundary properties. </summary>
+        /// <param name="dataBoundary"> The data boundary definition. </param>
+        /// <param name="provisioningState"> Denotes the state of provisioning. </param>
+        /// <returns> A new <see cref="Models.DataBoundaryProperties"/> instance for mocking. </returns>
+        public static DataBoundaryProperties DataBoundaryProperties(DataBoundaryRegion? dataBoundary = default, DataBoundaryProvisioningState? provisioningState = default)
+        {
+            return new DataBoundaryProperties(dataBoundary, provisioningState, default);
         }
     }
 }

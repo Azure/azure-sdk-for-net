@@ -8,33 +8,30 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
+using Azure.ResourceManager;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Mocking
 {
-    /// <summary> A class to add extension methods to ResourceGroupResource. </summary>
+    /// <summary> A class to add extension methods to <see cref="ResourceGroupResource"/>. </summary>
     public partial class MockableResourcesResourceGroupResource : ArmResource
     {
-        /// <summary> Initializes a new instance of the <see cref="MockableResourcesResourceGroupResource"/> class for mocking. </summary>
+        /// <summary> Initializes a new instance of MockableResourcesResourceGroupResource for mocking. </summary>
         protected MockableResourcesResourceGroupResource()
         {
         }
 
-        /// <summary> Initializes a new instance of the <see cref="MockableResourcesResourceGroupResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="MockableResourcesResourceGroupResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal MockableResourcesResourceGroupResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
 
-        private string GetApiVersionOrNull(ResourceType resourceType)
-        {
-            TryGetApiVersion(resourceType, out string apiVersion);
-            return apiVersion;
-        }
-
-        /// <summary> Gets a collection of ArmDeploymentScriptResources in the ResourceGroupResource. </summary>
-        /// <returns> An object representing collection of ArmDeploymentScriptResources and their operations over a ArmDeploymentScriptResource. </returns>
+        /// <summary> Gets a collection of ArmDeploymentScripts in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of ArmDeploymentScripts and their operations over a ArmDeploymentScriptResource. </returns>
         public virtual ArmDeploymentScriptCollection GetArmDeploymentScripts()
         {
             return GetCachedClient(client => new ArmDeploymentScriptCollection(client, Id));
@@ -44,20 +41,16 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// Gets a deployment script with a given name.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DeploymentScripts_Get</description>
+        /// <term> Operation Id. </term>
+        /// <description> DeploymentScripts_Get. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2023-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="ArmDeploymentScriptResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2023-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -68,6 +61,8 @@ namespace Azure.ResourceManager.Resources.Mocking
         [ForwardsClientCalls]
         public virtual async Task<Response<ArmDeploymentScriptResource>> GetArmDeploymentScriptAsync(string scriptName, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(scriptName, nameof(scriptName));
+
             return await GetArmDeploymentScripts().GetAsync(scriptName, cancellationToken).ConfigureAwait(false);
         }
 
@@ -75,20 +70,16 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// Gets a deployment script with a given name.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DeploymentScripts_Get</description>
+        /// <term> Operation Id. </term>
+        /// <description> DeploymentScripts_Get. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2023-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="ArmDeploymentScriptResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2023-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -99,6 +90,8 @@ namespace Azure.ResourceManager.Resources.Mocking
         [ForwardsClientCalls]
         public virtual Response<ArmDeploymentScriptResource> GetArmDeploymentScript(string scriptName, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(scriptName, nameof(scriptName));
+
             return GetArmDeploymentScripts().Get(scriptName, cancellationToken);
         }
     }

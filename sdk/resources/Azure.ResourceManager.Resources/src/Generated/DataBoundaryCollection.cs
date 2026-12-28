@@ -8,8 +8,10 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
+using Azure.ResourceManager;
 using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.Resources
@@ -21,42 +23,38 @@ namespace Azure.ResourceManager.Resources
     /// </summary>
     public partial class DataBoundaryCollection : ArmCollection
     {
-        private readonly ClientDiagnostics _dataBoundaryClientDiagnostics;
-        private readonly DataBoundariesRestOperations _dataBoundaryRestClient;
+        private readonly ClientDiagnostics _dataBoundariesClientDiagnostics;
+        private readonly DataBoundaries _dataBoundariesRestClient;
 
-        /// <summary> Initializes a new instance of the <see cref="DataBoundaryCollection"/> class for mocking. </summary>
+        /// <summary> Initializes a new instance of DataBoundaryCollection for mocking. </summary>
         protected DataBoundaryCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of the <see cref="DataBoundaryCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataBoundaryCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
-        /// <param name="id"> The identifier of the parent resource that is the target of operations. </param>
+        /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal DataBoundaryCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _dataBoundaryClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Resources", DataBoundaryResource.ResourceType.Namespace, Diagnostics);
             TryGetApiVersion(DataBoundaryResource.ResourceType, out string dataBoundaryApiVersion);
-            _dataBoundaryRestClient = new DataBoundariesRestOperations(Pipeline, Diagnostics.ApplicationId, Endpoint, dataBoundaryApiVersion);
+            _dataBoundariesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Resources", DataBoundaryResource.ResourceType.Namespace, Diagnostics);
+            _dataBoundariesRestClient = new DataBoundaries(_dataBoundariesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, dataBoundaryApiVersion ?? "2024-08-01");
         }
 
         /// <summary>
         /// Get data boundary at specified scope
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/{scope}/providers/Microsoft.Resources/dataBoundaries/{default}</description>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Resources/dataBoundaries/{default}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DataBoundaries_GetScope</description>
+        /// <term> Operation Id. </term>
+        /// <description> DataBoundaries_GetScope. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2024-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="DataBoundaryResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -64,13 +62,21 @@ namespace Azure.ResourceManager.Resources
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<DataBoundaryResource>> GetAsync(DataBoundaryName name, CancellationToken cancellationToken = default)
         {
-            using var scope = _dataBoundaryClientDiagnostics.CreateScope("DataBoundaryCollection.Get");
+            using DiagnosticScope scope = _dataBoundariesClientDiagnostics.CreateScope("DataBoundaryCollection.Get");
             scope.Start();
             try
             {
-                var response = await _dataBoundaryRestClient.GetScopeAsync(Id, name, cancellationToken).ConfigureAwait(false);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _dataBoundariesRestClient.CreateGetScopeRequest(Id.ToString(), name.ToString(), context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<DataBoundaryData> response = Response.FromValue(DataBoundaryData.FromResponse(result), result);
                 if (response.Value == null)
+                {
                     throw new RequestFailedException(response.GetRawResponse());
+                }
                 return Response.FromValue(new DataBoundaryResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
@@ -84,20 +90,16 @@ namespace Azure.ResourceManager.Resources
         /// Get data boundary at specified scope
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/{scope}/providers/Microsoft.Resources/dataBoundaries/{default}</description>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Resources/dataBoundaries/{default}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DataBoundaries_GetScope</description>
+        /// <term> Operation Id. </term>
+        /// <description> DataBoundaries_GetScope. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2024-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="DataBoundaryResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -105,13 +107,21 @@ namespace Azure.ResourceManager.Resources
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<DataBoundaryResource> Get(DataBoundaryName name, CancellationToken cancellationToken = default)
         {
-            using var scope = _dataBoundaryClientDiagnostics.CreateScope("DataBoundaryCollection.Get");
+            using DiagnosticScope scope = _dataBoundariesClientDiagnostics.CreateScope("DataBoundaryCollection.Get");
             scope.Start();
             try
             {
-                var response = _dataBoundaryRestClient.GetScope(Id, name, cancellationToken);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _dataBoundariesRestClient.CreateGetScopeRequest(Id.ToString(), name.ToString(), context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<DataBoundaryData> response = Response.FromValue(DataBoundaryData.FromResponse(result), result);
                 if (response.Value == null)
+                {
                     throw new RequestFailedException(response.GetRawResponse());
+                }
                 return Response.FromValue(new DataBoundaryResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
@@ -125,20 +135,16 @@ namespace Azure.ResourceManager.Resources
         /// Checks to see if the resource exists in azure.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/{scope}/providers/Microsoft.Resources/dataBoundaries/{default}</description>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Resources/dataBoundaries/{default}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DataBoundaries_GetScope</description>
+        /// <term> Operation Id. </term>
+        /// <description> DataBoundaries_GetScope. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2024-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="DataBoundaryResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -146,11 +152,29 @@ namespace Azure.ResourceManager.Resources
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<bool>> ExistsAsync(DataBoundaryName name, CancellationToken cancellationToken = default)
         {
-            using var scope = _dataBoundaryClientDiagnostics.CreateScope("DataBoundaryCollection.Exists");
+            using DiagnosticScope scope = _dataBoundariesClientDiagnostics.CreateScope("DataBoundaryCollection.Exists");
             scope.Start();
             try
             {
-                var response = await _dataBoundaryRestClient.GetScopeAsync(Id, name, cancellationToken: cancellationToken).ConfigureAwait(false);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _dataBoundariesRestClient.CreateGetScopeRequest(Id.ToString(), name.ToString(), context);
+                await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
+                Response result = message.Response;
+                Response<DataBoundaryData> response = default;
+                switch (result.Status)
+                {
+                    case 200:
+                        response = Response.FromValue(DataBoundaryData.FromResponse(result), result);
+                        break;
+                    case 404:
+                        response = Response.FromValue((DataBoundaryData)null, result);
+                        break;
+                    default:
+                        throw new RequestFailedException(result);
+                }
                 return Response.FromValue(response.Value != null, response.GetRawResponse());
             }
             catch (Exception e)
@@ -164,20 +188,16 @@ namespace Azure.ResourceManager.Resources
         /// Checks to see if the resource exists in azure.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/{scope}/providers/Microsoft.Resources/dataBoundaries/{default}</description>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Resources/dataBoundaries/{default}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DataBoundaries_GetScope</description>
+        /// <term> Operation Id. </term>
+        /// <description> DataBoundaries_GetScope. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2024-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="DataBoundaryResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -185,11 +205,29 @@ namespace Azure.ResourceManager.Resources
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<bool> Exists(DataBoundaryName name, CancellationToken cancellationToken = default)
         {
-            using var scope = _dataBoundaryClientDiagnostics.CreateScope("DataBoundaryCollection.Exists");
+            using DiagnosticScope scope = _dataBoundariesClientDiagnostics.CreateScope("DataBoundaryCollection.Exists");
             scope.Start();
             try
             {
-                var response = _dataBoundaryRestClient.GetScope(Id, name, cancellationToken: cancellationToken);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _dataBoundariesRestClient.CreateGetScopeRequest(Id.ToString(), name.ToString(), context);
+                Pipeline.Send(message, context.CancellationToken);
+                Response result = message.Response;
+                Response<DataBoundaryData> response = default;
+                switch (result.Status)
+                {
+                    case 200:
+                        response = Response.FromValue(DataBoundaryData.FromResponse(result), result);
+                        break;
+                    case 404:
+                        response = Response.FromValue((DataBoundaryData)null, result);
+                        break;
+                    default:
+                        throw new RequestFailedException(result);
+                }
                 return Response.FromValue(response.Value != null, response.GetRawResponse());
             }
             catch (Exception e)
@@ -203,20 +241,16 @@ namespace Azure.ResourceManager.Resources
         /// Tries to get details for this resource from the service.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/{scope}/providers/Microsoft.Resources/dataBoundaries/{default}</description>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Resources/dataBoundaries/{default}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DataBoundaries_GetScope</description>
+        /// <term> Operation Id. </term>
+        /// <description> DataBoundaries_GetScope. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2024-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="DataBoundaryResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -224,13 +258,33 @@ namespace Azure.ResourceManager.Resources
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<NullableResponse<DataBoundaryResource>> GetIfExistsAsync(DataBoundaryName name, CancellationToken cancellationToken = default)
         {
-            using var scope = _dataBoundaryClientDiagnostics.CreateScope("DataBoundaryCollection.GetIfExists");
+            using DiagnosticScope scope = _dataBoundariesClientDiagnostics.CreateScope("DataBoundaryCollection.GetIfExists");
             scope.Start();
             try
             {
-                var response = await _dataBoundaryRestClient.GetScopeAsync(Id, name, cancellationToken: cancellationToken).ConfigureAwait(false);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _dataBoundariesRestClient.CreateGetScopeRequest(Id.ToString(), name.ToString(), context);
+                await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
+                Response result = message.Response;
+                Response<DataBoundaryData> response = default;
+                switch (result.Status)
+                {
+                    case 200:
+                        response = Response.FromValue(DataBoundaryData.FromResponse(result), result);
+                        break;
+                    case 404:
+                        response = Response.FromValue((DataBoundaryData)null, result);
+                        break;
+                    default:
+                        throw new RequestFailedException(result);
+                }
                 if (response.Value == null)
+                {
                     return new NoValueResponse<DataBoundaryResource>(response.GetRawResponse());
+                }
                 return Response.FromValue(new DataBoundaryResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
@@ -244,20 +298,16 @@ namespace Azure.ResourceManager.Resources
         /// Tries to get details for this resource from the service.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/{scope}/providers/Microsoft.Resources/dataBoundaries/{default}</description>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Resources/dataBoundaries/{default}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DataBoundaries_GetScope</description>
+        /// <term> Operation Id. </term>
+        /// <description> DataBoundaries_GetScope. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2024-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="DataBoundaryResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -265,13 +315,33 @@ namespace Azure.ResourceManager.Resources
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual NullableResponse<DataBoundaryResource> GetIfExists(DataBoundaryName name, CancellationToken cancellationToken = default)
         {
-            using var scope = _dataBoundaryClientDiagnostics.CreateScope("DataBoundaryCollection.GetIfExists");
+            using DiagnosticScope scope = _dataBoundariesClientDiagnostics.CreateScope("DataBoundaryCollection.GetIfExists");
             scope.Start();
             try
             {
-                var response = _dataBoundaryRestClient.GetScope(Id, name, cancellationToken: cancellationToken);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _dataBoundariesRestClient.CreateGetScopeRequest(Id.ToString(), name.ToString(), context);
+                Pipeline.Send(message, context.CancellationToken);
+                Response result = message.Response;
+                Response<DataBoundaryData> response = default;
+                switch (result.Status)
+                {
+                    case 200:
+                        response = Response.FromValue(DataBoundaryData.FromResponse(result), result);
+                        break;
+                    case 404:
+                        response = Response.FromValue((DataBoundaryData)null, result);
+                        break;
+                    default:
+                        throw new RequestFailedException(result);
+                }
                 if (response.Value == null)
+                {
                     return new NoValueResponse<DataBoundaryResource>(response.GetRawResponse());
+                }
                 return Response.FromValue(new DataBoundaryResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)

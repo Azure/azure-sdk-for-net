@@ -7,6 +7,7 @@
 
 using System;
 using System.ComponentModel;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Models
 {
@@ -14,41 +15,62 @@ namespace Azure.ResourceManager.Resources.Models
     public readonly partial struct DataBoundaryRegion : IEquatable<DataBoundaryRegion>
     {
         private readonly string _value;
+        /// <summary> NotDefined. </summary>
+        private const string NotDefinedValue = "NotDefined";
+        /// <summary> Global. </summary>
+        private const string GlobalValue = "Global";
+        /// <summary> EU. </summary>
+        private const string EUValue = "EU";
 
         /// <summary> Initializes a new instance of <see cref="DataBoundaryRegion"/>. </summary>
+        /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public DataBoundaryRegion(string value)
         {
-            _value = value ?? throw new ArgumentNullException(nameof(value));
-        }
+            Argument.AssertNotNull(value, nameof(value));
 
-        private const string NotDefinedValue = "NotDefined";
-        private const string GlobalValue = "Global";
-        private const string EUValue = "EU";
+            _value = value;
+        }
 
         /// <summary> NotDefined. </summary>
         public static DataBoundaryRegion NotDefined { get; } = new DataBoundaryRegion(NotDefinedValue);
+
         /// <summary> Global. </summary>
         public static DataBoundaryRegion Global { get; } = new DataBoundaryRegion(GlobalValue);
+
         /// <summary> EU. </summary>
         public static DataBoundaryRegion EU { get; } = new DataBoundaryRegion(EUValue);
+
         /// <summary> Determines if two <see cref="DataBoundaryRegion"/> values are the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(DataBoundaryRegion left, DataBoundaryRegion right) => left.Equals(right);
+
         /// <summary> Determines if two <see cref="DataBoundaryRegion"/> values are not the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(DataBoundaryRegion left, DataBoundaryRegion right) => !left.Equals(right);
-        /// <summary> Converts a <see cref="string"/> to a <see cref="DataBoundaryRegion"/>. </summary>
+
+        /// <summary> Converts a string to a <see cref="DataBoundaryRegion"/>. </summary>
+        /// <param name="value"> The value. </param>
         public static implicit operator DataBoundaryRegion(string value) => new DataBoundaryRegion(value);
 
-        /// <inheritdoc />
+        /// <summary> Converts a string to a <see cref="DataBoundaryRegion"/>. </summary>
+        /// <param name="value"> The value. </param>
+        public static implicit operator DataBoundaryRegion?(string value) => value == null ? (DataBoundaryRegion?)null : new DataBoundaryRegion(value);
+
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object obj) => obj is DataBoundaryRegion other && Equals(other);
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public bool Equals(DataBoundaryRegion other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
-        /// <inheritdoc />
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public override string ToString() => _value;
     }
 }

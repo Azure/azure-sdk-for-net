@@ -15,6 +15,12 @@ namespace Azure.ResourceManager.Resources.Mocking
 {
     public partial class MockableResourcesSubscriptionResource
     {
+        private string GetApiVersionOrNull(ResourceType resourceType)
+        {
+            TryGetApiVersion(resourceType, out string apiVersion);
+            return apiVersion;
+        }
+
         private ClientDiagnostics _templateSpecClientDiagnostics;
         private TemplateSpecsRestOperations _templateSpecRestClient;
         private ClientDiagnostics _armApplicationApplicationsClientDiagnostics;
