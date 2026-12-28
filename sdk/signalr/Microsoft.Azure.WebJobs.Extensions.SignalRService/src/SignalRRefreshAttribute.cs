@@ -10,8 +10,9 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     /// Attribute used to refresh the authentication of a live SignalR client connection without reconnecting.
     /// </summary>
     /// <remarks>
-    /// For a non-anonymous connection negotiated with an explicit user ID, set
-    /// <see cref="NegotiationBaseAttribute.UserId"/> to the same value derived from the authenticated identity.
+    /// Only connections established with a nonempty user ID can be refreshed.
+    /// If you set <see cref="NegotiationBaseAttribute.UserId"/> when negotiating, set it to the same value
+    /// derived from the authenticated identity when refreshing. Connections without a bound user ID must reconnect.
     /// </remarks>
     [AttributeUsage(AttributeTargets.ReturnValue | AttributeTargets.Parameter)]
     [Binding]
