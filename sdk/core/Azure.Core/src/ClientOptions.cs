@@ -20,6 +20,9 @@ namespace Azure.Core
         // Each entry adds one proxy to a ModelReaderWriterOptions instance. The delegate is created by AddProxy<T>,
         // where the model type is known, so TryCreateModelReaderWriterOptions can add the proxies without it.
         private List<Action<ModelReaderWriterOptions>>? _modelProxies;
+        // The proxies copied from Default, kept apart from the options' own so that TryCreateModelReaderWriterOptions
+        // adds them last. For the same model type, the options' own proxies are then consulted first.
+        private List<Action<ModelReaderWriterOptions>>? _defaultModelProxies;
         internal bool IsCustomTransportSet { get; private set; }
 
         /// <summary>
@@ -60,7 +63,7 @@ namespace Azure.Core
                 _transport = clientOptions.Transport;
                 if (clientOptions._modelProxies is { Count: > 0 } modelProxies)
                 {
-                    _modelProxies = new(modelProxies);
+                    _defaultModelProxies = new(modelProxies);
                 }
                 if (clientOptions.Policies != null)
                 {
@@ -156,8 +159,8 @@ namespace Azure.Core
         /// Add proxies before constructing a client with these options; clients that were already constructed don't use
         /// proxies added afterward. Proxies added to <see cref="Default"/> are copied into options created afterward,
         /// except options created from an <see cref="IConfigurationSection"/>, which don't copy <see cref="Default"/>. The
-        /// copied proxies come first, so for the same model type they're consulted before the proxies added to these
-        /// options, and a copied proxy that handles a model takes precedence over them.
+        /// copied proxies come after the proxies added to these options, so for the same model type, they're consulted
+        /// only for the models and payloads that the proxies added to these options decline.
         /// </remarks>
         /// <typeparam name="T">The model type the proxy handles.</typeparam>
         /// <param name="proxy">The proxy to add.</param>
@@ -172,19 +175,22 @@ namespace Azure.Core
 
         /// <summary>
         /// Creates the <see cref="ModelReaderWriterOptions"/> a client uses to read and write models, with the proxies
-        /// added to these options.
+        /// added to these options and the ones copied from <see cref="Default"/>.
         /// </summary>
         /// <remarks>
         /// A client calls this method once, when it's constructed, and uses the returned options for all of its operations.
         /// The options can be shared by concurrent operations, so the client doesn't need to call this method again. When
-        /// proxies were added, it returns <c>true</c> and a new instance with the proxies in the order they were added;
-        /// proxies added to these options afterward don't affect that instance. When no proxies were added, it returns
-        /// <c>false</c>, and the client can keep using the static options it shares with other clients instead of creating
-        /// its own.
+        /// these options have proxies, it returns <c>true</c> and a new instance with the proxies added to these options, in
+        /// the order they were added, followed by the proxies copied from <see cref="Default"/>; proxies added to these
+        /// options afterward don't affect that instance. When they have none, it returns <c>false</c>, and the client can
+        /// keep using the static options it shares with other clients instead of creating its own.
         /// </remarks>
         /// <param name="format">The format of the new options. Generated clients pass <c>"W"</c>, the wire format.</param>
         /// <param name="options">When this method returns <c>true</c>, the new options; otherwise, <c>null</c>.</param>
-        /// <returns><c>true</c> if proxies were added to these options; otherwise, <c>false</c>.</returns>
+        /// <returns>
+        /// <c>true</c> if these options have proxies, added to them or copied from <see cref="Default"/>; otherwise,
+        /// <c>false</c>.
+        /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="format"/> is null.</exception>
         [Experimental("SCME0007")]
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -192,18 +198,29 @@ namespace Azure.Core
         {
             Argument.AssertNotNull(format, nameof(format));
 
-            if (_modelProxies is not { Count: > 0 })
+            if (_modelProxies is not { Count: > 0 } && _defaultModelProxies is not { Count: > 0 })
             {
                 options = null;
                 return false;
             }
 
             options = new ModelReaderWriterOptions(format);
-            foreach (Action<ModelReaderWriterOptions> addProxy in _modelProxies)
+            AddModelProxies(options, _modelProxies);
+            AddModelProxies(options, _defaultModelProxies);
+            return true;
+        }
+
+        private static void AddModelProxies(ModelReaderWriterOptions options, List<Action<ModelReaderWriterOptions>>? modelProxies)
+        {
+            if (modelProxies is null)
+            {
+                return;
+            }
+
+            foreach (Action<ModelReaderWriterOptions> addProxy in modelProxies)
             {
                 addProxy(options);
             }
-            return true;
         }
 
         /// <summary>
