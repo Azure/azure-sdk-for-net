@@ -15,13 +15,13 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.ApiManagement
 {
     /// <summary></summary>
-    internal partial class ApiManagementServiceResourcePrivateEndpointConnectionResourceOperationSource : IOperationSource<ApiManagementServiceResourcePrivateEndpointConnectionResource>
+    internal partial class ApiManagementPrivateEndpointConnectionResourceOperationSource : IOperationSource<ApiManagementPrivateEndpointConnectionResource>
     {
         private readonly ArmClient _client;
 
         /// <summary></summary>
         /// <param name="client"></param>
-        internal ApiManagementServiceResourcePrivateEndpointConnectionResourceOperationSource(ArmClient client)
+        internal ApiManagementPrivateEndpointConnectionResourceOperationSource(ArmClient client)
         {
             _client = client;
         }
@@ -29,21 +29,21 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        ApiManagementServiceResourcePrivateEndpointConnectionResource IOperationSource<ApiManagementServiceResourcePrivateEndpointConnectionResource>.CreateResult(Response response, CancellationToken cancellationToken)
+        ApiManagementPrivateEndpointConnectionResource IOperationSource<ApiManagementPrivateEndpointConnectionResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
             ApiManagementPrivateEndpointConnectionData data = ApiManagementPrivateEndpointConnectionData.DeserializeApiManagementPrivateEndpointConnectionData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new ApiManagementServiceResourcePrivateEndpointConnectionResource(_client, data);
+            return new ApiManagementPrivateEndpointConnectionResource(_client, data);
         }
 
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        async ValueTask<ApiManagementServiceResourcePrivateEndpointConnectionResource> IOperationSource<ApiManagementServiceResourcePrivateEndpointConnectionResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
+        async ValueTask<ApiManagementPrivateEndpointConnectionResource> IOperationSource<ApiManagementPrivateEndpointConnectionResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
             ApiManagementPrivateEndpointConnectionData data = ApiManagementPrivateEndpointConnectionData.DeserializeApiManagementPrivateEndpointConnectionData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new ApiManagementServiceResourcePrivateEndpointConnectionResource(_client, data);
+            return new ApiManagementPrivateEndpointConnectionResource(_client, data);
         }
     }
 }

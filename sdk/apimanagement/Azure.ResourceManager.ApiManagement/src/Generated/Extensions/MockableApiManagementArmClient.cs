@@ -766,12 +766,12 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new ApiManagementPortalRevisionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ApiManagementServiceResourcePrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ApiManagementServiceResourcePrivateEndpointConnectionResource"/> object. </returns>
-        public virtual ApiManagementServiceResourcePrivateEndpointConnectionResource GetApiManagementServiceResourcePrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementPrivateEndpointConnectionResource"/> object. </returns>
+        public virtual ApiManagementPrivateEndpointConnectionResource GetApiManagementPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            return new ApiManagementServiceResourcePrivateEndpointConnectionResource(Client, id);
+            return new ApiManagementPrivateEndpointConnectionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ApiManagementPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
