@@ -33,8 +33,8 @@ namespace Azure.Security.CodeTransparency.Tests
             Ledger.Tests.LedgerTlsScenarios.RefreshUnderLoadAsync((cert, pin) => CodeTransparencyClient.IsChainRootedIn(cert, pin, static () => DateTime.Now));
 
         [Test]
-        public Task TlsReissuanceRotationAndResponseLoss() =>
-            Ledger.Tests.LedgerTlsScenarios.ExchangeAsync(IsAsync, false, (cert, pin) => CodeTransparencyClient.IsChainRootedIn(cert, pin, static () => DateTime.Now));
+        public Task TlsExchange([Values] Ledger.Tests.LedgerTlsScenario scenario) =>
+            Ledger.Tests.LedgerTlsScenarios.ExchangeAsync(scenario, IsAsync, false, (cert, pin) => CodeTransparencyClient.IsChainRootedIn(cert, pin, static () => DateTime.Now));
 #endif
 
         private CodeTransparencySetClient CreateClient(MockTransport transport, CodeTransparencySetClientOptions options = null,

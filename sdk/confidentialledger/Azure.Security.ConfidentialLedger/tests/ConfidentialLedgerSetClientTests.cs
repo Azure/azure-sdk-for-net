@@ -35,8 +35,8 @@ namespace Azure.Security.ConfidentialLedger.Tests
             Ledger.Tests.LedgerTlsScenarios.RefreshUnderLoadAsync(ConfidentialLedgerCertificateTrustStore.IsChainRootedIn);
 
         [Test]
-        public Task MutualTlsReissuanceRotationAndResponseLoss() =>
-            Ledger.Tests.LedgerTlsScenarios.ExchangeAsync(IsAsync, true, ConfidentialLedgerCertificateTrustStore.IsChainRootedIn);
+        public Task MutualTlsExchange([Values] Ledger.Tests.LedgerTlsScenario scenario) =>
+            Ledger.Tests.LedgerTlsScenarios.ExchangeAsync(scenario, IsAsync, true, ConfidentialLedgerCertificateTrustStore.IsChainRootedIn);
 #endif
 
         private ConfidentialLedgerSetClient CreateClient(MockTransport transport, ConfidentialLedgerSetClientOptions options = null,

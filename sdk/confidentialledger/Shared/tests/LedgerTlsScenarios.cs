@@ -20,8 +20,18 @@ using NUnit.Framework;
 
 namespace Azure.Security.Ledger.Tests
 {
+    public enum LedgerTlsScenario
+    {
+        PrimaryRedirect,
+        ReissuedLeaf,
+        TruncatedResponseAfterRootRotation,
+        LostResponse
+    }
+
     internal static class LedgerTlsScenarios
     {
+        private enum Reply { Success, Redirect, Truncated, Lost }
+
         private static X509Certificate2 CreateRoot()
         {
             using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
@@ -39,6 +49,11 @@ namespace Azure.Security.Ledger.Tests
             names.AddIpAddress(IPAddress.Loopback);
             request.CertificateExtensions.Add(names.Build());
             using var leaf = request.Create(root, DateTimeOffset.UtcNow.AddHours(-1), DateTimeOffset.UtcNow.AddDays(1), Guid.NewGuid().ToByteArray());
+            if (!OperatingSystem.IsWindows())
+            {
+                return leaf.CopyWithPrivateKey(key);
+            }
+
             // Schannel needs an imported key rather than the ephemeral key from CopyWithPrivateKey.
             using var withKey = leaf.CopyWithPrivateKey(key);
 #if NET9_0_OR_GREATER
@@ -89,51 +104,71 @@ namespace Azure.Security.Ledger.Tests
             Assert.IsFalse(identity.Validate(current));
         }
 
-        internal static async Task ExchangeAsync(bool isAsync, bool mutualTls, Func<X509Certificate2, X509Certificate2, bool> validate)
+        internal static async Task ExchangeAsync(LedgerTlsScenario scenario, bool isAsync, bool mutualTls, Func<X509Certificate2, X509Certificate2, bool> validate)
         {
             using var first = CreateRoot();
-            using var second = CreateRoot();
+            using var rotated = scenario == LedgerTlsScenario.TruncatedResponseAfterRootRotation ? CreateRoot() : null;
             using var clientCertificate = mutualTls ? CreateNode(first) : null;
             using var listener = new TcpListener(IPAddress.Loopback, 0);
             listener.Start();
             var endpoint = new Uri($"https://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}");
-            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
             int lookups = 0;
             var settings = new LedgerSetOptions().Snapshot();
             var identity = new LedgerIdentity("one", settings, (_, _, _) =>
-                new ValueTask<Response>(IdentityResponse(Interlocked.Increment(ref lookups) == 1 ? first : second)), validate);
+                new ValueTask<Response>(IdentityResponse(Interlocked.Increment(ref lookups) == 1 ? first : rotated ?? first)), validate);
             using var connection = new LedgerConnection(endpoint, settings, identity, null, clientCertificate);
 
-            for (int i = 0; i < 4; i++)
+            switch (scenario)
             {
-                // Force a fresh handshake: original, reissued leaf, rotated root, then a lost response.
-                using var node = CreateNode(i < 2 ? first : second);
-                Task<string> server = ServeAsync(listener, node, clientCertificate, i, timeout.Token);
+                case LedgerTlsScenario.PrimaryRedirect:
+                    await SendAsync(first, Reply.Redirect);
+                    break;
+                case LedgerTlsScenario.ReissuedLeaf:
+                    await SendAsync(first, Reply.Success);
+                    await SendAsync(first, Reply.Success);
+                    break;
+                case LedgerTlsScenario.TruncatedResponseAfterRootRotation:
+                    await SendAsync(first, Reply.Success);
+                    await SendAsync(rotated, Reply.Truncated);
+                    break;
+                case LedgerTlsScenario.LostResponse:
+                    await SendAsync(first, Reply.Lost);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(scenario));
+            }
+
+            async Task SendAsync(X509Certificate2 root, Reply reply)
+            {
+                // Each response closes the connection, so a new leaf forces a fresh handshake against the cached pin.
+                using var node = CreateNode(root);
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+                Task<string> server = ServeAsync(listener, node, clientCertificate, reply, timeout.Token);
                 using HttpMessage message = connection.Pipeline.CreateMessage();
                 message.Request.Method = RequestMethod.Post;
                 message.Request.Uri.Reset(new Uri(endpoint, "/entries"));
                 message.Request.Content = RequestContent.Create("statement");
                 var state = new LedgerRequest();
-                if (i < 2)
+                if (reply is Reply.Success or Reply.Redirect)
                 {
                     await state.SendAsync(connection, message, isAsync, timeout.Token);
-                    Assert.IsTrue(state.Accepted);
                     state.Response.Dispose();
                 }
                 else
                 {
                     var failure = Assert.CatchAsync(async () => await state.SendAsync(connection, message, isAsync, timeout.Token));
-                    Assert.IsTrue(LedgerWrite.IsTransportFailure(failure), failure.GetType().Name);
-                    Assert.AreEqual(i == 2, state.Accepted);
-                    Assert.AreEqual(i == 2 ? "7.42" : null, state.TransactionId);
+                    Assert.IsFalse(timeout.IsCancellationRequested, $"TLS exchange timed out: {failure}");
+                    Assert.IsTrue(failure is not (OperationCanceledException or TimeoutException) && LedgerWrite.IsTransportFailure(failure), failure.ToString());
                 }
                 Assert.AreEqual("statement", await server);
-                Assert.AreEqual(i < 2 ? 1 : 2, lookups);
+                Assert.AreEqual(reply != Reply.Lost, state.Accepted);
+                Assert.AreEqual(reply == Reply.Lost ? null : "7.42", state.TransactionId);
+                Assert.AreEqual(root == first ? 1 : 2, lookups);
             }
         }
 
         private static async Task<string> ServeAsync(TcpListener listener, X509Certificate2 node, X509Certificate2 clientCertificate,
-            int round, CancellationToken cancellationToken)
+            Reply reply, CancellationToken cancellationToken)
         {
             using TcpClient socket = await listener.AcceptTcpClientAsync(cancellationToken);
             using var stream = new SslStream(socket.GetStream());
@@ -149,16 +184,16 @@ namespace Azure.Security.Ledger.Tests
             while (await reader.ReadLineAsync(cancellationToken) is { Length: > 0 }) { }
             var body = new char["statement".Length];
             Assert.AreEqual(body.Length, await reader.ReadBlockAsync(body, cancellationToken));
-            if (round == 0)
+            if (reply == Reply.Redirect)
             {
                 Assert.AreEqual("statement", new string(body));
                 await stream.WriteAsync(Encoding.ASCII.GetBytes(
                     "HTTP/1.1 307 Temporary Redirect\r\nLocation: /entries\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"), cancellationToken);
-                return await ServeAsync(listener, node, clientCertificate, -1, cancellationToken);
+                return await ServeAsync(listener, node, clientCertificate, Reply.Success, cancellationToken);
             }
-            if (round != 3)
+            if (reply != Reply.Lost)
             {
-                string content = round == 2 ? "{" : "{}";
+                string content = reply == Reply.Truncated ? "{" : "{}";
                 byte[] wire = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nx-ms-ccf-transaction-id: 7.42\r\nContent-Length: 2\r\nConnection: close\r\n\r\n" + content);
                 await stream.WriteAsync(wire, cancellationToken);
             }
