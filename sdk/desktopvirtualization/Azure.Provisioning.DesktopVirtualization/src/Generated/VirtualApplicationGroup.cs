@@ -345,7 +345,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         }
 
         /// <summary> Gets the DeploymentScope. </summary>
-        public BicepValue<ReadOnlyDeploymentScope> DeploymentScope
+        public BicepValue<DesktopVirtualizationDeploymentScope> DeploymentScope
         {
             get
             {

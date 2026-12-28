@@ -539,11 +539,6 @@ namespace Azure.Provisioning.DesktopVirtualization
         Desktop = 1,
         RailApplications = 2,
     }
-    public enum ReadOnlyDeploymentScope
-    {
-        Geographical = 0,
-        Regional = 1,
-    }
     public enum RemoteApplicationType
     {
         InBuilt = 0,
@@ -996,7 +991,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ObjectId { get { throw null; } }
         public Azure.Provisioning.DesktopVirtualization.VirtualApplicationGroup Parent { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<bool> ShortcutsExtensionPutShortcutOnDesktop { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> ShortcutsExtensionShouldPutShortcutOnDesktop { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> ShowInPortal { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
@@ -1019,7 +1014,7 @@ namespace Azure.Provisioning.DesktopVirtualization
     {
         public VirtualApplicationGroup(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.DesktopVirtualization.VirtualApplicationGroupType> ApplicationGroupType { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.DesktopVirtualization.ReadOnlyDeploymentScope> DeploymentScope { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.DesktopVirtualization.DesktopVirtualizationDeploymentScope> DeploymentScope { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> FriendlyName { get { throw null; } set { } }

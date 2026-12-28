@@ -1,4 +1,4 @@
 directory: specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization
-commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
+commit: c0a51c6042b584d0485b1e4a458e7e4f06eea9ba
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"

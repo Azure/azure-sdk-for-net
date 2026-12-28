@@ -245,12 +245,12 @@ namespace Azure.Provisioning.DesktopVirtualization
             }
         }
 
-        /// <summary> Gets or sets the PutShortcutOnDesktop. </summary>
-        public BicepValue<bool> ShortcutsExtensionPutShortcutOnDesktop
+        /// <summary> Gets or sets the ShouldPutShortcutOnDesktop. </summary>
+        public BicepValue<bool> ShortcutsExtensionShouldPutShortcutOnDesktop
         {
             get
             {
-                return ShortcutsExtension is null ? default : ShortcutsExtension.PutShortcutOnDesktop;
+                return ShortcutsExtension is null ? default : ShortcutsExtension.ShouldPutShortcutOnDesktop;
             }
             set
             {
@@ -258,7 +258,7 @@ namespace Azure.Provisioning.DesktopVirtualization
                 {
                     ShortcutsExtension = new ShortcutsExtension();
                 }
-                ShortcutsExtension.PutShortcutOnDesktop = value;
+                ShortcutsExtension.ShouldPutShortcutOnDesktop = value;
             }
         }
 

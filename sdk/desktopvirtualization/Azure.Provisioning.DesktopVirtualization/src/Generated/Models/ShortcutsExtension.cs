@@ -13,25 +13,25 @@ namespace Azure.Provisioning.DesktopVirtualization
     /// <summary> Additional shortcut settings for a remote application. </summary>
     internal partial class ShortcutsExtension : ProvisionableConstruct
     {
-        private BicepValue<bool> _putShortcutOnDesktop;
+        private BicepValue<bool> _shouldPutShortcutOnDesktop;
 
         /// <summary> Creates a new ShortcutsExtension. </summary>
         public ShortcutsExtension()
         {
         }
 
-        /// <summary> Gets or sets the PutShortcutOnDesktop. </summary>
-        public BicepValue<bool> PutShortcutOnDesktop
+        /// <summary> Gets or sets the ShouldPutShortcutOnDesktop. </summary>
+        public BicepValue<bool> ShouldPutShortcutOnDesktop
         {
             get
             {
                 Initialize();
-                return _putShortcutOnDesktop;
+                return _shouldPutShortcutOnDesktop;
             }
             set
             {
                 Initialize();
-                _putShortcutOnDesktop.Assign(value);
+                _shouldPutShortcutOnDesktop.Assign(value);
             }
         }
 
@@ -39,7 +39,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _putShortcutOnDesktop = DefineProperty<bool>(nameof(PutShortcutOnDesktop), new string[] { "putShortcutOnDesktop" });
+            _shouldPutShortcutOnDesktop = DefineProperty<bool>(nameof(ShouldPutShortcutOnDesktop), new string[] { "putShortcutOnDesktop" });
             DefineAdditionalProperties();
         }
 
