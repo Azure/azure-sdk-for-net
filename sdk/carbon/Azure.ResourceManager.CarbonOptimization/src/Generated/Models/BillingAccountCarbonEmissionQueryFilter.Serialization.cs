@@ -126,8 +126,13 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
             {
                 writer.WritePropertyName("locationList"u8);
                 writer.WriteStartArray();
-                foreach (AzureLocation item in LocationList)
+                foreach (string item in LocationList)
                 {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
                     writer.WriteStringValue(item);
                 }
                 writer.WriteEndArray();

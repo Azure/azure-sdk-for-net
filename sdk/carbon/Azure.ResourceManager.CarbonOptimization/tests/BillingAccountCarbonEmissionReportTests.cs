@@ -71,7 +71,9 @@ namespace Azure.ResourceManager.CarbonOptimization.Tests
             };
             filter.SubscriptionList.Add("00000000-0000-0000-0000-000000000001");
             filter.ResourceTypeList.Add(new ResourceType("microsoft.storage/storageaccounts"));
-            filter.LocationList.Add(AzureLocation.EastUS);
+            filter.LocationList.Add("east us");
+            filter.LocationList.Add("west us 2");
+            filter.LocationList.Add("north europe");
 
             Response<CarbonEmissionListResult> response = isAsync
                 ? await client.QueryCarbonEmissionReportsByBillingAccountAsync(BillingAccountScope, filter).ConfigureAwait(false)
@@ -97,7 +99,9 @@ namespace Azure.ResourceManager.CarbonOptimization.Tests
                 Assert.AreEqual("cursor-1", root.GetProperty("skipToken").GetString());
                 Assert.AreEqual("00000000-0000-0000-0000-000000000001", root.GetProperty("subscriptionList")[0].GetString());
                 Assert.AreEqual("microsoft.storage/storageaccounts", root.GetProperty("resourceTypeList")[0].GetString());
-                Assert.AreEqual("eastus", root.GetProperty("locationList")[0].GetString());
+                Assert.AreEqual("east us", root.GetProperty("locationList")[0].GetString());
+                Assert.AreEqual("west us 2", root.GetProperty("locationList")[1].GetString());
+                Assert.AreEqual("north europe", root.GetProperty("locationList")[2].GetString());
                 Assert.AreEqual("Scope1", root.GetProperty("carbonScopeList")[0].GetString());
                 Assert.AreEqual("Scope3", root.GetProperty("carbonScopeList")[1].GetString());
             }
@@ -138,15 +142,17 @@ namespace Azure.ResourceManager.CarbonOptimization.Tests
                 await client.QueryCarbonEmissionReportsByBillingAccountAsync(BillingAccountScope, null).ConfigureAwait(false));
         }
 
-        [Test]
-        public void BillingAccountOverallSummaryReportQueryFilterRoundTripsPolymorphically()
+        [TestCase("east us")]
+        [TestCase("west us 2")]
+        [TestCase("north europe")]
+        public void BillingAccountOverallSummaryReportQueryFilterRoundTripsPolymorphically(string location)
         {
             BillingAccountOverallSummaryReportQueryFilter filter = new BillingAccountOverallSummaryReportQueryFilter(
                 SampleDateRange,
                 new[] { CarbonEmissionScope.Scope1, CarbonEmissionScope.Scope2 });
             filter.SubscriptionList.Add("11111111-1111-1111-1111-111111111111");
             filter.ResourceTypeList.Add(new ResourceType("microsoft.compute/virtualmachines"));
-            filter.LocationList.Add(AzureLocation.WestUS2);
+            filter.LocationList.Add(location);
 
             BinaryData serialized = ModelReaderWriter.Write(
                 filter,
@@ -157,7 +163,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Tests
             {
                 Assert.AreEqual("OverallSummaryReport", doc.RootElement.GetProperty("reportType").GetString());
                 Assert.AreEqual("microsoft.compute/virtualmachines", doc.RootElement.GetProperty("resourceTypeList")[0].GetString());
-                Assert.AreEqual("westus2", doc.RootElement.GetProperty("locationList")[0].GetString());
+                Assert.AreEqual(location, doc.RootElement.GetProperty("locationList")[0].GetString());
             }
 
             BillingAccountCarbonEmissionQueryFilter deserialized =
@@ -172,7 +178,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Tests
             Assert.AreEqual(1, typed.SubscriptionList.Count);
             Assert.AreEqual("11111111-1111-1111-1111-111111111111", typed.SubscriptionList[0]);
             Assert.AreEqual(new ResourceType("microsoft.compute/virtualmachines"), typed.ResourceTypeList[0]);
-            Assert.AreEqual(AzureLocation.WestUS2, typed.LocationList[0]);
+            Assert.AreEqual(location, typed.LocationList[0]);
             Assert.AreEqual(2, typed.CarbonScopeList.Count);
         }
 
@@ -324,7 +330,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Tests
         public void BillingAccountCarbonEmissionQueryFilterDeserializesUnknownDiscriminator()
         {
             BinaryData json = BinaryData.FromString(
-                "{\"reportType\":\"FutureReportType\",\"dateRange\":{\"start\":\"2025-03-01\",\"end\":\"2025-03-01\"},\"resourceTypeList\":[\"microsoft.storage/storageaccounts\"],\"locationList\":[\"eastus\"],\"carbonScopeList\":[\"Scope1\"]}");
+                "{\"reportType\":\"FutureReportType\",\"dateRange\":{\"start\":\"2025-03-01\",\"end\":\"2025-03-01\"},\"resourceTypeList\":[\"microsoft.storage/storageaccounts\"],\"locationList\":[\"east us\"],\"carbonScopeList\":[\"Scope1\"]}");
 
             BillingAccountCarbonEmissionQueryFilter deserialized =
                 ModelReaderWriter.Read<BillingAccountCarbonEmissionQueryFilter>(
@@ -334,7 +340,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Tests
 
             Assert.IsNotNull(deserialized);
             Assert.AreEqual(new ResourceType("microsoft.storage/storageaccounts"), deserialized.ResourceTypeList[0]);
-            Assert.AreEqual(AzureLocation.EastUS, deserialized.LocationList[0]);
+            Assert.AreEqual("east us", deserialized.LocationList[0]);
             Assert.AreEqual(CarbonEmissionScope.Scope1, deserialized.CarbonScopeList[0]);
         }
     }

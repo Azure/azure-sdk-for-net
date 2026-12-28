@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
             CarbonEmissionQueryDateRange dateRange = default;
             IList<string> subscriptionList = default;
             IList<ResourceType> resourceTypeList = default;
-            IList<AzureLocation> locationList = default;
+            IList<string> locationList = default;
             IList<CarbonEmissionScope> carbonScopeList = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -168,10 +168,17 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                     {
                         continue;
                     }
-                    List<AzureLocation> array = new List<AzureLocation>();
+                    List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AzureLocation(item.GetString()));
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(item.GetString());
+                        }
                     }
                     locationList = array;
                     continue;
@@ -196,7 +203,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                 dateRange,
                 subscriptionList ?? new ChangeTrackingList<string>(),
                 resourceTypeList ?? new ChangeTrackingList<ResourceType>(),
-                locationList ?? new ChangeTrackingList<AzureLocation>(),
+                locationList ?? new ChangeTrackingList<string>(),
                 carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>(),
                 additionalBinaryDataProperties);
         }
