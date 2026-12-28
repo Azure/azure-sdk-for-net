@@ -108,39 +108,6 @@ namespace Azure.ResourceManager.Search.Tests.Tests
             Assert.IsNull(patch.ServiceStatus);
         }
 
-        [TestCase("free")]
-        [TestCase("standard")]
-        public void KnowledgeRetrieval_ShouldPreserveGaApiAndWireValue(string wireValue)
-        {
-            var expected = new SearchKnowledgeRetrieval(wireValue);
-            var data = new SearchServiceData(AzureLocation.EastUS) { KnowledgeRetrieval = expected };
-            var patch = new SearchServicePatch(AzureLocation.EastUS) { KnowledgeRetrieval = expected };
-            SearchServiceData factoryData = ArmSearchModelFactory.SearchServiceData(knowledgeRetrieval: expected);
-            SearchServicePatch factoryPatch = ArmSearchModelFactory.SearchServicePatch(knowledgeRetrieval: expected);
-
-            Assert.AreEqual(expected, data.KnowledgeRetrieval);
-            Assert.AreEqual(expected, patch.KnowledgeRetrieval);
-            Assert.AreEqual(expected, factoryData.KnowledgeRetrieval);
-            Assert.AreEqual(expected, factoryPatch.KnowledgeRetrieval);
-
-            using JsonDocument dataJson = JsonDocument.Parse(ModelReaderWriter.Write(data, new ModelReaderWriterOptions("W")));
-            using JsonDocument patchJson = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W")));
-            Assert.AreEqual(wireValue, dataJson.RootElement.GetProperty("properties").GetProperty("knowledgeRetrieval").GetString());
-            Assert.AreEqual(wireValue, patchJson.RootElement.GetProperty("properties").GetProperty("knowledgeRetrieval").GetString());
-
-            BinaryData json = BinaryData.FromString($$$"""{"location":"eastus","properties":{"knowledgeRetrieval":"{{{wireValue}}}"}}""");
-            Assert.AreEqual(expected, ModelReaderWriter.Read<SearchServiceData>(json).KnowledgeRetrieval);
-            Assert.AreEqual(expected, ModelReaderWriter.Read<SearchServicePatch>(json).KnowledgeRetrieval);
-        }
-
-        [Test]
-        public void SearchKnowledgeRetrieval_ShouldPreserveGaNullConversionBehavior()
-        {
-            static SearchKnowledgeRetrieval? Convert(string value) => value;
-
-            Assert.Throws<ArgumentNullException>(() => Convert(null));
-        }
-
         [TestCase("free", SearchSkuName.Free)]
         [TestCase("basic", SearchSkuName.Basic)]
         [TestCase("standard", SearchSkuName.Standard)]

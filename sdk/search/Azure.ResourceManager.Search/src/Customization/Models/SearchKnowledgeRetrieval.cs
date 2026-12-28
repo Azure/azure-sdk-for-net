@@ -9,9 +9,5 @@ namespace Azure.ResourceManager.Search.Models
     [CodeGenType("SearchKnowledgeRetrievalBillingPlan")]
     public readonly partial struct SearchKnowledgeRetrieval
     {
-        /// <summary> Converts a string to a <see cref="SearchKnowledgeRetrieval"/>. </summary>
-        /// <param name="value"> The value. </param>
-        // Preserve the GA 1.4.0 null-conversion behavior for binary and behavioral compatibility.
-        public static implicit operator SearchKnowledgeRetrieval?(string value) => value == null ? null : new SearchKnowledgeRetrieval(value);
     }
 }
