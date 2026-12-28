@@ -2,6 +2,7 @@
 # Replace the placeholder values with your actual TypeSpec project information
 
 directory: specification/widget/data-plane/WidgetAnalytics
+entrypointFile: client.tsp
 commit: 4ce7306a1673ba7f84857a31d8d3577fe5f8e9e1
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json
