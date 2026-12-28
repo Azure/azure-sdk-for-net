@@ -65,7 +65,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 byte[] imageBytes = await GenerateImageAsync(cancellationToken);
                 string resultBase64 = Convert.ToBase64String(imageBytes);
 
-                foreach (var evt in stream.OutputItemImageGenCall(resultBase64))
+                foreach (var evt in stream.EmitOutputItemImageGenerationCall(resultBase64))
                     yield return evt;
 
                 yield return stream.EmitCompleted();
@@ -103,7 +103,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 yield return stream.EmitCreated();
                 yield return stream.EmitInProgress();
 
-                var ig = stream.AddOutputItemImageGenCall();
+                var ig = stream.AddOutputItemImageGenerationCall();
                 yield return ig.EmitAdded();
                 yield return ig.EmitInProgress();
                 yield return ig.EmitGenerating();
@@ -164,7 +164,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 yield return stream.EmitCreated();
                 yield return stream.EmitInProgress();
 
-                var ig = stream.AddOutputItemImageGenCall();
+                var ig = stream.AddOutputItemImageGenerationCall();
                 yield return ig.EmitAdded();
                 yield return ig.EmitInProgress();
                 yield return ig.EmitGenerating();

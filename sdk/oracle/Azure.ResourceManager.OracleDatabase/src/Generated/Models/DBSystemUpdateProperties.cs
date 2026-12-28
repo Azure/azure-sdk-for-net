@@ -10,7 +10,6 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.OracleDatabase.Models
 {
-    /// <summary> The updatable properties of the DbSystem. </summary>
     internal partial class DBSystemUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

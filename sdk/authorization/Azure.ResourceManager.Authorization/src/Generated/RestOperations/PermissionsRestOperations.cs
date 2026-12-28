@@ -90,22 +90,12 @@ namespace Azure.ResourceManager.Authorization
             return message;
         }
 
-        internal HttpMessage CreateGetAzurePermissionsForResourceRequest(string subscriptionId, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, RequestContext context)
+        internal HttpMessage CreateGetAzurePermissionsForResourceRequest(string scope, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
-            uri.AppendPath("/subscriptions/", false);
-            uri.AppendPath(subscriptionId, true);
-            uri.AppendPath("/resourceGroups/", false);
-            uri.AppendPath(resourceGroupName, true);
-            uri.AppendPath("/providers/", false);
-            uri.AppendPath(resourceProviderNamespace, false);
             uri.AppendPath("/", false);
-            uri.AppendPath(parentResourcePath, false);
-            uri.AppendPath("/", false);
-            uri.AppendPath(resourceType, false);
-            uri.AppendPath("/", false);
-            uri.AppendPath(resourceName, true);
+            uri.AppendPath(scope, false);
             uri.AppendPath("/providers/Microsoft.Authorization/permissions", false);
             if (_apiVersion != null)
             {
@@ -120,7 +110,7 @@ namespace Azure.ResourceManager.Authorization
             return message;
         }
 
-        internal HttpMessage CreateNextGetAzurePermissionsForResourceRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, RequestContext context)
+        internal HttpMessage CreateNextGetAzurePermissionsForResourceRequest(Uri nextPage, string scope, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

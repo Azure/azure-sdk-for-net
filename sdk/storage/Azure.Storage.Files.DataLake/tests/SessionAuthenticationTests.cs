@@ -44,12 +44,12 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Create a new file client with OAuth + multi-container session options.
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(file.Uri, countingPolicy));
+                GetCountingSessionCache(file.Uri, countingPolicy));
 
             DataLakeFileClient oauthFileClient = InstrumentClient(
                 new DataLakeFileClient(
@@ -88,12 +88,12 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Create a new file client with OAuth + multi-container session options.
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(file.Uri, countingPolicy));
+                GetCountingSessionCache(file.Uri, countingPolicy));
 
             DataLakeFileClient oauthFileClient = InstrumentClient(
                 new DataLakeFileClient(
@@ -132,12 +132,12 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Create a new file client with OAuth + multi-container session options.
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(file.Uri, countingPolicy));
+                GetCountingSessionCache(file.Uri, countingPolicy));
 
             DataLakeFileClient oauthFileClient = InstrumentClient(
                 new DataLakeFileClient(
@@ -189,12 +189,12 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Create a new file client with OAuth + multi-container session options.
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(file.Uri, countingPolicy));
+                GetCountingSessionCache(file.Uri, countingPolicy));
 
             DataLakeFileClient oauthFileClient = InstrumentClient(
                 new DataLakeFileClient(
@@ -231,12 +231,12 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Create a new file client with OAuth + multi-container session options.
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(file.Uri, countingPolicy));
+                GetCountingSessionCache(file.Uri, countingPolicy));
 
             DataLakeFileClient oauthFileClient = InstrumentClient(
                 new DataLakeFileClient(
@@ -371,7 +371,7 @@ namespace Azure.Storage.Files.DataLake.Tests
                 }
             }
 
-            // No SessionProvider — the client mints and caches sessions on its own.
+            // No SessionCache — the client mints and caches sessions on its own.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetOptions();
             options.SessionOptions = new SessionOptions
@@ -404,7 +404,7 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Assert — one session minted per file system, all 4 reads use session auth,
-            // none fall back to Bearer. The implicitly created provider mints sessions over
+            // none fall back to Bearer. The implicitly created cache mints sessions over
             // the client's own pipeline, so the counting policy observes those requests.
             Assert.AreEqual(2, countingPolicy.CreateSessionCount,
                 "Expected one create session request per file system");
@@ -442,7 +442,7 @@ namespace Azure.Storage.Files.DataLake.Tests
                 await file.FlushAsync(data.Length);
             }
 
-            // No SessionProvider — the file client builds one from its own (file-scoped) URI.
+            // No SessionCache — the file client builds one from its own (file-scoped) URI.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetOptions();
             options.SessionOptions = new SessionOptions
@@ -501,7 +501,7 @@ namespace Azure.Storage.Files.DataLake.Tests
                 fileNames.Add(file.Name);
             }
 
-            // No SessionProvider — the file system client builds one from its own URI.
+            // No SessionCache — the file system client builds one from its own URI.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetOptions();
             options.SessionOptions = new SessionOptions
@@ -517,7 +517,7 @@ namespace Azure.Storage.Files.DataLake.Tests
                     options));
 
             // Act — read both files through child clients of the same file system client,
-            // so they share one provider and therefore one cached session.
+            // so they share one cache and therefore one cached session.
             countingPolicy.Start();
             foreach (string fileName in fileNames)
             {
@@ -575,7 +575,7 @@ namespace Azure.Storage.Files.DataLake.Tests
             {
                 SessionMode = SessionMode.Enabled,
                 // AccountName intentionally omitted
-                SessionProvider = GetCountingSessionProvider(files[0].Uri, countingPolicy),
+                SessionCache = GetCountingSessionCache(files[0].Uri, countingPolicy),
             };
             options.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
 
@@ -633,7 +633,7 @@ namespace Azure.Storage.Files.DataLake.Tests
                 SessionMode = SessionMode.Enabled,
                 // Deliberately not the account under test.
                 AccountName = "nottherightaccountname",
-                SessionProvider = GetCountingSessionProvider(file.Uri, countingPolicy),
+                SessionCache = GetCountingSessionCache(file.Uri, countingPolicy),
             };
             options.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
 
@@ -677,12 +677,12 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Create a new FileSystemClient with OAuth + session options.
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(test.FileSystem.Uri, countingPolicy));
+                GetCountingSessionCache(test.FileSystem.Uri, countingPolicy));
 
             DataLakeFileSystemClient oauthFsClient = InstrumentClient(
                 new DataLakeFileSystemClient(
@@ -764,13 +764,13 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Create a new ServiceClient with OAuth + session options.
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
             Uri serviceUri = new System.Uri(TestConfigHierarchicalNamespace.BlobServiceEndpoint).ToHttps();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(serviceUri, countingPolicy));
+                GetCountingSessionCache(serviceUri, countingPolicy));
 
             DataLakeServiceClient oauthServiceClient = InstrumentClient(
                 new DataLakeServiceClient(
@@ -855,12 +855,12 @@ namespace Azure.Storage.Files.DataLake.Tests
             }
 
             // Create a new DirectoryClient with OAuth + session options.
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(directory.Uri, countingPolicy));
+                GetCountingSessionCache(directory.Uri, countingPolicy));
 
             DataLakeDirectoryClient oauthDirClient = InstrumentClient(
                 new DataLakeDirectoryClient(
@@ -888,13 +888,13 @@ namespace Azure.Storage.Files.DataLake.Tests
 
         #endregion
 
-        #region Customer-Supplied SessionProvider
+        #region Customer-Supplied SessionCache
 
         /// <summary>
-        /// A customer-supplied <see cref="Blobs.Models.SessionProvider"/> owns the session
-        /// cache independently of any client, so two separately constructed clients that
-        /// share one provider must mint only a single session for the same file system.
-        /// This is the scenario the provider abstraction exists to support: callers may
+        /// A customer-supplied <see cref="Blobs.Models.SessionCache"/> holds cached sessions
+        /// independently of any client, so two separately constructed clients that
+        /// share one cache must mint only a single session for the same file system.
+        /// This is the scenario the cache abstraction exists to support: callers may
         /// dispose of clients and build new ones without losing their cached sessions.
         /// </summary>
         [RecordedTest]
@@ -918,24 +918,24 @@ namespace Azure.Storage.Files.DataLake.Tests
                 files.Add(file);
             }
 
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
 
-            Blobs.BlobClientOptions providerOptions = GetBlobOptionsForProvider(countingPolicy);
-            var sessionProvider = new Blobs.Models.ContainerSessionProvider(
+            Blobs.BlobClientOptions cacheOptions = GetBlobOptionsForCache(countingPolicy);
+            var sessionCache = new Blobs.Models.TokenCredentialSessionCache(
                 GetBlobServiceUri(files[0].Uri),
                 TestEnvironment.Credential,
-                providerOptions);
+                cacheOptions);
 
-            // Act — two independently constructed clients sharing one provider.
+            // Act — two independently constructed clients sharing one cache.
             countingPolicy.Start();
 
             DataLakeFileClient firstClient = InstrumentClient(
                 new DataLakeFileClient(
                     files[0].Uri,
                     TestEnvironment.Credential,
-                    GetSessionOptions(countingPolicy, sessionProvider)));
+                    GetSessionOptions(countingPolicy, sessionCache)));
             Response<FileDownloadInfo> firstResponse = await firstClient.ReadAsync();
             await DrainAsync(firstResponse.Value.Content, data.Length);
 
@@ -943,13 +943,13 @@ namespace Azure.Storage.Files.DataLake.Tests
                 new DataLakeFileClient(
                     files[1].Uri,
                     TestEnvironment.Credential,
-                    GetSessionOptions(countingPolicy, sessionProvider)));
+                    GetSessionOptions(countingPolicy, sessionCache)));
             Response<FileDownloadInfo> secondResponse = await secondClient.ReadAsync();
             await DrainAsync(secondResponse.Value.Content, data.Length);
 
             // Assert
             Assert.AreEqual(1, countingPolicy.CreateSessionCount,
-                "Clients sharing a SessionProvider should reuse a single cached session.");
+                "Clients sharing a SessionCache should reuse a single cached session.");
             Assert.AreEqual(2, countingPolicy.GetSessionAuthCount,
                 "Both reads should have used Session authorization.");
             Assert.AreEqual(0, countingPolicy.BearerGetCount,
@@ -958,8 +958,8 @@ namespace Azure.Storage.Files.DataLake.Tests
 
         /// <summary>
         /// ReadTo fans a single logical read out into multiple ranged GETs. Combined with a
-        /// shared provider and a cold cache, concurrent reads from independently constructed
-        /// clients race session acquisition at once; the provider must collapse that race
+        /// shared cache and a cold cache, concurrent reads from independently constructed
+        /// clients race session acquisition at once; the cache must collapse that race
         /// into a single session for the file system.
         /// </summary>
         [RecordedTest]
@@ -983,15 +983,15 @@ namespace Azure.Storage.Files.DataLake.Tests
                 files.Add(file);
             }
 
-            // CreateSession traffic flows through the provider's own pipeline, not the
+            // CreateSession traffic flows through the cache's own pipeline, not the
             // DataLake client's, so the counting policy must be attached to both.
             var countingPolicy = new SessionAuthCountingPolicy();
 
-            Blobs.BlobClientOptions providerOptions = GetBlobOptionsForProvider(countingPolicy);
-            var sessionProvider = new Blobs.Models.ContainerSessionProvider(
+            Blobs.BlobClientOptions cacheOptions = GetBlobOptionsForCache(countingPolicy);
+            var sessionCache = new Blobs.Models.TokenCredentialSessionCache(
                 GetBlobServiceUri(files[0].Uri),
                 TestEnvironment.Credential,
-                providerOptions);
+                cacheOptions);
 
             List<DataLakeFileClient> oauthFileClients = new List<DataLakeFileClient>(2);
             foreach (DataLakeFileClient file in files)
@@ -1000,7 +1000,7 @@ namespace Azure.Storage.Files.DataLake.Tests
                     new DataLakeFileClient(
                         file.Uri,
                         TestEnvironment.Credential,
-                        GetSessionOptions(countingPolicy, sessionProvider))));
+                        GetSessionOptions(countingPolicy, sessionCache))));
             }
 
             // Act — run both partitioned reads concurrently against a cold cache.
@@ -1035,7 +1035,7 @@ namespace Azure.Storage.Files.DataLake.Tests
 
             // Assert — the concurrent cold-cache race collapses to a single session
             Assert.AreEqual(1, countingPolicy.CreateSessionCount,
-                "Clients sharing a SessionProvider should mint one session, even when concurrent partitioned reads race a cold cache.");
+                "Clients sharing a SessionCache should mint one session, even when concurrent partitioned reads race a cold cache.");
             Assert.Greater(countingPolicy.GetSessionAuthCount, oauthFileClients.Count,
                 "Expected each read to fan out into multiple ranged GETs using Session authorization.");
             Assert.AreEqual(0, countingPolicy.BearerGetCount,
@@ -1116,7 +1116,7 @@ namespace Azure.Storage.Files.DataLake.Tests
             Uri serviceUri = new Uri(TestConfigHierarchicalNamespace.BlobServiceEndpoint).ToHttps();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(serviceUri, countingPolicy));
+                GetCountingSessionCache(serviceUri, countingPolicy));
 
             byte[] data = GetRandomBuffer(LayoutTestFileSize);
             DataLakeFileClient file = await UploadLayoutTestFileAsync(test.FileSystem, data);
@@ -1166,7 +1166,7 @@ namespace Azure.Storage.Files.DataLake.Tests
         }
 
         /// <summary>
-        /// The OpenRead equivalent, driven through a caller-supplied shared provider so the
+        /// The OpenRead equivalent, driven through a caller-supplied shared cache so the
         /// session is minted once and reused across every buffer fill.
         /// </summary>
         [RecordedTest]
@@ -1177,14 +1177,14 @@ namespace Azure.Storage.Files.DataLake.Tests
             // Arrange
             await using DisposingFileSystem test = await GetNewFileSystem(service: GetServiceClient_OAuth());
 
-            // The provider owns its own pipeline for CreateSession traffic, so the
-            // counting policy has to be attached to the provider's options as well.
+            // The cache owns its own pipeline for CreateSession traffic, so the
+            // counting policy has to be attached to the cache's options as well.
             var countingPolicy = new SessionAuthCountingPolicy();
             Uri serviceUri = new Uri(TestConfigHierarchicalNamespace.BlobServiceEndpoint).ToHttps();
-            var sharedProvider = new Blobs.Models.ContainerSessionProvider(
+            var sharedCache = new Blobs.Models.TokenCredentialSessionCache(
                 GetBlobServiceUri(serviceUri),
                 TestEnvironment.Credential,
-                GetBlobOptionsForProvider(countingPolicy));
+                GetBlobOptionsForCache(countingPolicy));
 
             byte[] data = GetRandomBuffer(LayoutTestFileSize);
             DataLakeFileClient file = await UploadLayoutTestFileAsync(test.FileSystem, data);
@@ -1193,7 +1193,7 @@ namespace Azure.Storage.Files.DataLake.Tests
                 new DataLakeFileClient(
                     file.Uri,
                     TestEnvironment.Credential,
-                    GetSessionOptions(countingPolicy, sharedProvider)));
+                    GetSessionOptions(countingPolicy, sharedCache)));
 
             // Act
             countingPolicy.Start();
@@ -1217,7 +1217,7 @@ namespace Azure.Storage.Files.DataLake.Tests
 
             // Assert — session authentication was applied to every buffer fill
             Assert.AreEqual(1, countingPolicy.CreateSessionCount,
-                "A shared provider should mint exactly one session for the file system");
+                "A shared cache should mint exactly one session for the file system");
             Assert.AreEqual(LayoutTestChunkCount, countingPolicy.GetSessionAuthCount,
                 $"Expected exactly {LayoutTestChunkCount} buffer-fill GETs ({LayoutTestFileSize} file in {LayoutTestChunkSize} buffers), all using Session authorization");
             Assert.AreEqual(0, countingPolicy.BearerGetCount,
@@ -1228,7 +1228,7 @@ namespace Azure.Storage.Files.DataLake.Tests
             foreach (string sessionToken in sessionTokens)
             {
                 Assert.AreEqual(sessionTokens[0], sessionToken,
-                    "All buffer fills should share the provider's cached session token");
+                    "All buffer fills should share the cached session token");
             }
         }
 
@@ -1246,7 +1246,7 @@ namespace Azure.Storage.Files.DataLake.Tests
             Uri serviceUri = new Uri(TestConfigHierarchicalNamespace.BlobServiceEndpoint).ToHttps();
             DataLakeClientOptions options = GetSessionOptions(
                 countingPolicy,
-                GetCountingSessionProvider(serviceUri, countingPolicy));
+                GetCountingSessionCache(serviceUri, countingPolicy));
 
             byte[] data = GetRandomBuffer(LayoutTestFileSize);
             DataLakeFileClient file = await UploadLayoutTestFileAsync(test.FileSystem, data);
@@ -1305,33 +1305,33 @@ namespace Azure.Storage.Files.DataLake.Tests
         #region Helper Classes
 
         /// <summary>
-        /// Builds a <see cref="Blobs.Models.ContainerSessionProvider"/> whose internal
+        /// Builds a <see cref="Blobs.Models.TokenCredentialSessionCache"/> whose internal
         /// session-minting pipeline carries <paramref name="countingPolicy"/>. CreateSession
         /// requests never traverse the DataLake client's pipeline, so a test that asserts on
-        /// <see cref="SessionAuthCountingPolicy.CreateSessionCount"/> must supply the provider
+        /// <see cref="SessionAuthCountingPolicy.CreateSessionCount"/> must supply the cache
         /// explicitly rather than relying on the one the client creates by default.
         /// </summary>
-        private Blobs.Models.ContainerSessionProvider GetCountingSessionProvider(
+        private Blobs.Models.TokenCredentialSessionCache GetCountingSessionCache(
             Uri uri,
             HttpPipelinePolicy countingPolicy)
-            => new Blobs.Models.ContainerSessionProvider(
+            => new Blobs.Models.TokenCredentialSessionCache(
                 GetBlobServiceUri(uri),
                 TestEnvironment.Credential,
-                GetBlobOptionsForProvider(countingPolicy));
+                GetBlobOptionsForCache(countingPolicy));
 
         /// <summary>
         /// Builds <see cref="DataLakeClientOptions"/> wired to a customer-supplied
-        /// <paramref name="sessionProvider"/>.
+        /// <paramref name="sessionCache"/>.
         /// </summary>
         private DataLakeClientOptions GetSessionOptions(
             HttpPipelinePolicy countingPolicy,
-            Blobs.Models.SessionProvider sessionProvider)
+            Blobs.Models.SessionCache sessionCache)
         {
             DataLakeClientOptions options = GetOptions();
             options.SessionOptions = new SessionOptions
             {
                 SessionMode = SessionMode.Enabled,
-                SessionProvider = sessionProvider,
+                SessionCache = sessionCache,
             };
             options.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
             return options;
@@ -1339,11 +1339,11 @@ namespace Azure.Storage.Files.DataLake.Tests
 
         /// <summary>
         /// Builds the <see cref="Blobs.BlobClientOptions"/> used by a standalone
-        /// <see cref="Blobs.Models.ContainerSessionProvider"/>, carrying the same
+        /// <see cref="Blobs.Models.TokenCredentialSessionCache"/>, carrying the same
         /// recording transport as the DataLake clients so CreateSession calls are both
         /// recorded and counted.
         /// </summary>
-        private Blobs.BlobClientOptions GetBlobOptionsForProvider(HttpPipelinePolicy countingPolicy)
+        private Blobs.BlobClientOptions GetBlobOptionsForCache(HttpPipelinePolicy countingPolicy)
         {
             var options = new Blobs.BlobClientOptions(_serviceVersion.AsBlobsVersion());
             options.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);

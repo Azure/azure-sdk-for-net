@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerListResult result = ServerListResult.FromResponse(response);
+                    SqlServerListResult result = SqlServerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerData>.FromValues((IReadOnlyList<SqlServerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerListResult result = ServerListResult.FromResponse(response);
+                    SqlServerListResult result = SqlServerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerData>.FromValues((IReadOnlyList<SqlServerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerListResult result = ServerListResult.FromResponse(response);
+                    SqlServerListResult result = SqlServerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerData>.FromValues((IReadOnlyList<SqlServerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerListResult result = ServerListResult.FromResponse(response);
+                    SqlServerListResult result = SqlServerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerData>.FromValues((IReadOnlyList<SqlServerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

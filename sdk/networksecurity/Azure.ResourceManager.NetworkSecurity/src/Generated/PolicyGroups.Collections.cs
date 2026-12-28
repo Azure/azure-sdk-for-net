@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    PolicyGroupListResult result = PolicyGroupListResult.FromResponse(response);
+                    NetworkSecurityPolicyGroupListResult result = NetworkSecurityPolicyGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkSecurityPolicyGroupData>.FromValues((IReadOnlyList<NetworkSecurityPolicyGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    PolicyGroupListResult result = PolicyGroupListResult.FromResponse(response);
+                    NetworkSecurityPolicyGroupListResult result = NetworkSecurityPolicyGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkSecurityPolicyGroupData>.FromValues((IReadOnlyList<NetworkSecurityPolicyGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    PolicyGroupListResult result = PolicyGroupListResult.FromResponse(response);
+                    NetworkSecurityPolicyGroupListResult result = NetworkSecurityPolicyGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkSecurityPolicyGroupData>.FromValues((IReadOnlyList<NetworkSecurityPolicyGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    PolicyGroupListResult result = PolicyGroupListResult.FromResponse(response);
+                    NetworkSecurityPolicyGroupListResult result = NetworkSecurityPolicyGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkSecurityPolicyGroupData>.FromValues((IReadOnlyList<NetworkSecurityPolicyGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStoragePoolPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, StoragePoolUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStoragePoolPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, PureStoragePoolUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Identity = identity;
             Tags = tags;
@@ -44,10 +44,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal StoragePoolUpdateProperties Properties { get; set; }
+        internal PureStoragePoolUpdateProperties Properties { get; set; }
 
         /// <summary> Total bandwidth provisioned for the pool, in MB/s. </summary>
-        public long? StoragePoolUpdateProvisionedBandwidthMbPerSec
+        public long? PureStoragePoolUpdateProvisionedBandwidthMbPerSec
         {
             get
             {
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new StoragePoolUpdateProperties();
+                    Properties = new PureStoragePoolUpdateProperties();
                 }
                 Properties.ProvisionedBandwidthMbPerSec = value;
             }

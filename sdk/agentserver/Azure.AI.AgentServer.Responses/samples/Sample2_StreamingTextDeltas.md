@@ -6,7 +6,7 @@ This sample shows how to stream text token-by-token using `TextResponse`. This i
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Implement the handler

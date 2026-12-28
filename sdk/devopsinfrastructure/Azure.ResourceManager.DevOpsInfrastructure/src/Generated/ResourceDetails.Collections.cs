@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
                     {
                         yield break;
                     }
-                    ResourceDetailsObjectListResult result = ResourceDetailsObjectListResult.FromResponse(response);
+                    DevOpsResourceDetailsListResult result = DevOpsResourceDetailsListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevOpsResourceDetails>.FromValues((IReadOnlyList<DevOpsResourceDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
                     {
                         yield break;
                     }
-                    ResourceDetailsObjectListResult result = ResourceDetailsObjectListResult.FromResponse(response);
+                    DevOpsResourceDetailsListResult result = DevOpsResourceDetailsListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevOpsResourceDetails>.FromValues((IReadOnlyList<DevOpsResourceDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

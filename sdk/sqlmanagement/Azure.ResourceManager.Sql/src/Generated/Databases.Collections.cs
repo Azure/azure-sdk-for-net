@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DatabaseListResult result = DatabaseListResult.FromResponse(response);
+                    SqlDatabaseListResult result = SqlDatabaseListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlDatabaseData>.FromValues((IReadOnlyList<SqlDatabaseData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DatabaseListResult result = DatabaseListResult.FromResponse(response);
+                    SqlDatabaseListResult result = SqlDatabaseListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlDatabaseData>.FromValues((IReadOnlyList<SqlDatabaseData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -240,7 +240,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DatabaseListResult result = DatabaseListResult.FromResponse(response);
+                    SqlDatabaseListResult result = SqlDatabaseListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlDatabaseData>.FromValues((IReadOnlyList<SqlDatabaseData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -318,7 +318,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DatabaseListResult result = DatabaseListResult.FromResponse(response);
+                    SqlDatabaseListResult result = SqlDatabaseListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlDatabaseData>.FromValues((IReadOnlyList<SqlDatabaseData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -400,7 +400,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DatabaseListResult result = DatabaseListResult.FromResponse(response);
+                    SqlDatabaseListResult result = SqlDatabaseListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlDatabaseData>.FromValues((IReadOnlyList<SqlDatabaseData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -481,7 +481,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DatabaseListResult result = DatabaseListResult.FromResponse(response);
+                    SqlDatabaseListResult result = SqlDatabaseListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlDatabaseData>.FromValues((IReadOnlyList<SqlDatabaseData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

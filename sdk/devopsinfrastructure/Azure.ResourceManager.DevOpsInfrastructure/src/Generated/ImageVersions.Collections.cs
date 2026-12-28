@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
                     {
                         yield break;
                     }
-                    ImageVersionListResult result = ImageVersionListResult.FromResponse(response);
+                    DevOpsImageVersionListResult result = DevOpsImageVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevOpsImageVersion>.FromValues((IReadOnlyList<DevOpsImageVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
                     {
                         yield break;
                     }
-                    ImageVersionListResult result = ImageVersionListResult.FromResponse(response);
+                    DevOpsImageVersionListResult result = DevOpsImageVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevOpsImageVersion>.FromValues((IReadOnlyList<DevOpsImageVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

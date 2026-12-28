@@ -36,6 +36,6 @@ namespace Azure.Search.Documents.Models
         }
 
         /// <summary> The kind of topic graph vector search to use. </summary>
-        internal VectorSearchTopicGraphKind Kind { get; set; }
+        public VectorSearchTopicGraphKind Kind { get; internal set; }
     }
 }

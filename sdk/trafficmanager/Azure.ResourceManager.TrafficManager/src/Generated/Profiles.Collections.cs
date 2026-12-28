@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.TrafficManager
                     {
                         yield break;
                     }
-                    ProfileListResult result = ProfileListResult.FromResponse(response);
+                    TrafficManagerProfileListResult result = TrafficManagerProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<TrafficManagerProfileData>.FromValues((IReadOnlyList<TrafficManagerProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.TrafficManager
                     {
                         yield break;
                     }
-                    ProfileListResult result = ProfileListResult.FromResponse(response);
+                    TrafficManagerProfileListResult result = TrafficManagerProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<TrafficManagerProfileData>.FromValues((IReadOnlyList<TrafficManagerProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.TrafficManager
                     {
                         yield break;
                     }
-                    ProfileListResult result = ProfileListResult.FromResponse(response);
+                    TrafficManagerProfileListResult result = TrafficManagerProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<TrafficManagerProfileData>.FromValues((IReadOnlyList<TrafficManagerProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.TrafficManager
                     {
                         yield break;
                     }
-                    ProfileListResult result = ProfileListResult.FromResponse(response);
+                    TrafficManagerProfileListResult result = TrafficManagerProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<TrafficManagerProfileData>.FromValues((IReadOnlyList<TrafficManagerProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

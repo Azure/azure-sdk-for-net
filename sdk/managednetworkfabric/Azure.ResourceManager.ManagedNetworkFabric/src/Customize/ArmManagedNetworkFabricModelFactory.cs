@@ -322,7 +322,9 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     nfcSku,
                     new LastOperationProperties(lastOperationDetails, null),
                     provisioningState,
-                    null),
+                    operationalState: default,
+                    vmProfile: default,
+                    additionalBinaryDataProperties: null),
                 identity,
                 additionalBinaryDataProperties: null);
         }
@@ -373,7 +375,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 name,
                 resourceType,
                 systemData,
-                new NetworkInterfaceProperties(annotation, null, physicalIdentifier, connectedTo, interfaceType, iPv4Address, ipv6Address, default, default, default, default, provisioningState, administrativeState, default),
+                new NetworkInterfaceProperties(annotation, null, physicalIdentifier, connectedTo, interfaceType, iPv4Address, ipv6Address, default, default, default, default, provisioningState, administrativeState, default, operationalState: default),
                 identity: default,
                 additionalBinaryDataProperties: null);
         }
@@ -460,6 +462,18 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 #pragma warning restore CS0618
         {
             throw new NotSupportedException("This method is obsolete and will be removed in a future version. Use the overload with NetworkTapDestinationProperties destinations instead.");
+        }
+
+        // Preserve the shipped GA ValidateConfigurationResult model factory method after 2026-01-15-preview
+        // replaced ValidateConfigurationResponse with the internal ValidateConfigurationResponseV2 envelope.
+        /// <summary> Initializes a new instance of <see cref="Models.ValidateConfigurationResult"/>. </summary>
+        /// <param name="error"> The error object. </param>
+        /// <param name="configurationState"> Gets the configuration state. </param>
+        /// <param name="uri"> URL for the details of the response. </param>
+        /// <returns> A new <see cref="Models.ValidateConfigurationResult"/> instance for mocking. </returns>
+        public static ValidateConfigurationResult ValidateConfigurationResult(ResponseError error = null, NetworkFabricConfigurationState? configurationState = default, Uri uri = null)
+        {
+            return new ValidateConfigurationResult(error, additionalBinaryDataProperties: null, configurationState, uri);
         }
     }
 }

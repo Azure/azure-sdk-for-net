@@ -16,11 +16,9 @@ namespace Azure.ResourceManager.Relay
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(AuthorizationRuleListResult))]
     [ModelReaderWriterBuildable(typeof(AuthorizationRuleProperties))]
     [ModelReaderWriterBuildable(typeof(AvailableRelayClusterRegion))]
     [ModelReaderWriterBuildable(typeof(AvailableRelayClustersList))]
-    [ModelReaderWriterBuildable(typeof(HybridConnectionListResult))]
     [ModelReaderWriterBuildable(typeof(HybridConnectionProperties))]
     [ModelReaderWriterBuildable(typeof(NetworkRuleSetProperties))]
     [ModelReaderWriterBuildable(typeof(PrivateEndpoint))]

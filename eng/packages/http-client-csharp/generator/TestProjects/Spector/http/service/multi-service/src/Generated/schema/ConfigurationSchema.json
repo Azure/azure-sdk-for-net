@@ -33,6 +33,25 @@
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ServiceAApiVersion": {
+              "type": "string",
+              "enum": [
+                "av1",
+                "av2"
+              ]
+            },
+            "ServiceBApiVersion": {
+              "type": "string",
+              "enum": [
+                "bv1",
+                "bv2"
+              ]
+            }
+          }
         }
       ]
     }

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    ReplicationExtensionModelListResult result = ReplicationExtensionModelListResult.FromResponse(response);
+                    DataReplicationExtensionListResult result = DataReplicationExtensionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationExtensionData>.FromValues((IReadOnlyList<DataReplicationExtensionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    ReplicationExtensionModelListResult result = ReplicationExtensionModelListResult.FromResponse(response);
+                    DataReplicationExtensionListResult result = DataReplicationExtensionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationExtensionData>.FromValues((IReadOnlyList<DataReplicationExtensionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

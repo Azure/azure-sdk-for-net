@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    GoalResourceListResult result = GoalResourceListResult.FromResponse(response);
+                    GoalMembersListResult result = GoalMembersListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<GoalMembersData>.FromValues((IReadOnlyList<GoalMembersData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    GoalResourceListResult result = GoalResourceListResult.FromResponse(response);
+                    GoalMembersListResult result = GoalMembersListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<GoalMembersData>.FromValues((IReadOnlyList<GoalMembersData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

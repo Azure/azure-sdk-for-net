@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary> The supported scenarios for a data generation job. </summary>
-    internal readonly partial struct DataGenerationJobScenario : IEquatable<DataGenerationJobScenario>
+    public readonly partial struct DataGenerationJobScenario : IEquatable<DataGenerationJobScenario>
     {
         private readonly string _value;
         /// <summary> Supervised Fine-tuning preview scenario. </summary>

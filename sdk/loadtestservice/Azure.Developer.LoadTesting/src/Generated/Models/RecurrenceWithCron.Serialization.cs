@@ -103,7 +103,7 @@ namespace Azure.Developer.LoadTesting
             {
                 return null;
             }
-            Frequency frequency = default;
+            RecurrenceFrequency frequency = default;
             RecurrenceEnd recurrenceEnd = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string cronExpression = default;
@@ -111,7 +111,7 @@ namespace Azure.Developer.LoadTesting
             {
                 if (prop.NameEquals("frequency"u8))
                 {
-                    frequency = new Frequency(prop.Value.GetString());
+                    frequency = new RecurrenceFrequency(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("recurrenceEnd"u8))

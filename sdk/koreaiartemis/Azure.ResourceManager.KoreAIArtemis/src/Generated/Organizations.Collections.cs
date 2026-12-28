@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    KoreAIArtemisOrganizationListResult result = KoreAIArtemisOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KoreAIArtemisOrganizationData>.FromValues((IReadOnlyList<KoreAIArtemisOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    KoreAIArtemisOrganizationListResult result = KoreAIArtemisOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KoreAIArtemisOrganizationData>.FromValues((IReadOnlyList<KoreAIArtemisOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    KoreAIArtemisOrganizationListResult result = KoreAIArtemisOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KoreAIArtemisOrganizationData>.FromValues((IReadOnlyList<KoreAIArtemisOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    KoreAIArtemisOrganizationListResult result = KoreAIArtemisOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KoreAIArtemisOrganizationData>.FromValues((IReadOnlyList<KoreAIArtemisOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

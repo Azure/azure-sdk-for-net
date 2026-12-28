@@ -600,12 +600,12 @@ namespace Azure.AI.Discovery
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PagedInvestigation> GetAll(string projectName, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
+        public virtual Response<PagedDiscoveryInvestigation> GetAll(string projectName, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetAll(projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedInvestigation)result, result);
+            return Response.FromValue((PagedDiscoveryInvestigation)result, result);
         }
 
         /// <summary> List Investigation resources. </summary>
@@ -618,12 +618,12 @@ namespace Azure.AI.Discovery
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PagedInvestigation>> GetAllAsync(string projectName, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PagedDiscoveryInvestigation>> GetAllAsync(string projectName, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetAllAsync(projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedInvestigation)result, result);
+            return Response.FromValue((PagedDiscoveryInvestigation)result, result);
         }
 
         /// <summary>

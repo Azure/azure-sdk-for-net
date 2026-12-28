@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    NetworkAnchorListResult result = NetworkAnchorListResult.FromResponse(response);
+                    OracleNetworkAnchorListResult result = OracleNetworkAnchorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleNetworkAnchorData>.FromValues((IReadOnlyList<OracleNetworkAnchorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    NetworkAnchorListResult result = NetworkAnchorListResult.FromResponse(response);
+                    OracleNetworkAnchorListResult result = OracleNetworkAnchorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleNetworkAnchorData>.FromValues((IReadOnlyList<OracleNetworkAnchorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    NetworkAnchorListResult result = NetworkAnchorListResult.FromResponse(response);
+                    OracleNetworkAnchorListResult result = OracleNetworkAnchorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleNetworkAnchorData>.FromValues((IReadOnlyList<OracleNetworkAnchorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    NetworkAnchorListResult result = NetworkAnchorListResult.FromResponse(response);
+                    OracleNetworkAnchorListResult result = OracleNetworkAnchorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleNetworkAnchorData>.FromValues((IReadOnlyList<OracleNetworkAnchorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

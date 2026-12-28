@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.NetApp.Models
             ResourceIdentifier clusterPeerSubnetResourceId = default;
             ResourceIdentifier clusterPeerResourceId = default;
             ResourceIdentifier svmPeerResourceId = default;
-            NetAppExternalCacheConnectionSetupInfo setupInformation = default;
+            NetAppExternalCacheConnectionSetupInformation setupInformation = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    setupInformation = NetAppExternalCacheConnectionSetupInfo.DeserializeNetAppExternalCacheConnectionSetupInfo(prop.Value, options);
+                    setupInformation = NetAppExternalCacheConnectionSetupInformation.DeserializeNetAppExternalCacheConnectionSetupInformation(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

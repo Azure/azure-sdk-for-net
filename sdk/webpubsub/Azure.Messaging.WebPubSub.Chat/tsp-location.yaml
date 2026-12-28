@@ -1,5 +1,5 @@
 directory: specification/webpubsub/data-plane/WebPubSubChat
-commit: f3aa40d8afd5474f09689233dadd045372395ac1
+commit: 5eda0b478fa6b854ebd924af2dbb21f3486141f0
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

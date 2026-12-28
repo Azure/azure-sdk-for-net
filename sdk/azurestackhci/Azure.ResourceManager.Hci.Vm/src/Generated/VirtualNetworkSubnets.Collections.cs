@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Hci.Vm
                     {
                         yield break;
                     }
-                    VirtualNetworkSubnetListResult result = VirtualNetworkSubnetListResult.FromResponse(response);
+                    HciVmVirtualNetworkSubnetListResult result = HciVmVirtualNetworkSubnetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciVmVirtualNetworkSubnetData>.FromValues((IReadOnlyList<HciVmVirtualNetworkSubnetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Hci.Vm
                     {
                         yield break;
                     }
-                    VirtualNetworkSubnetListResult result = VirtualNetworkSubnetListResult.FromResponse(response);
+                    HciVmVirtualNetworkSubnetListResult result = HciVmVirtualNetworkSubnetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciVmVirtualNetworkSubnetData>.FromValues((IReadOnlyList<HciVmVirtualNetworkSubnetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    GiMinorVersionListResult result = GiMinorVersionListResult.FromResponse(response);
+                    OracleGIMinorVersionListResult result = OracleGIMinorVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleGIMinorVersionData>.FromValues((IReadOnlyList<OracleGIMinorVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    GiMinorVersionListResult result = GiMinorVersionListResult.FromResponse(response);
+                    OracleGIMinorVersionListResult result = OracleGIMinorVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleGIMinorVersionData>.FromValues((IReadOnlyList<OracleGIMinorVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

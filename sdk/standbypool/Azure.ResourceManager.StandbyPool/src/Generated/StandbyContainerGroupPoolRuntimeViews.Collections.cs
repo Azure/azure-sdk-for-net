@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.StandbyPool
                     {
                         yield break;
                     }
-                    StandbyContainerGroupPoolRuntimeViewResourceListResult result = StandbyContainerGroupPoolRuntimeViewResourceListResult.FromResponse(response);
+                    StandbyContainerGroupPoolRuntimeViewListResult result = StandbyContainerGroupPoolRuntimeViewListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<StandbyContainerGroupPoolRuntimeViewData>.FromValues((IReadOnlyList<StandbyContainerGroupPoolRuntimeViewData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.StandbyPool
                     {
                         yield break;
                     }
-                    StandbyContainerGroupPoolRuntimeViewResourceListResult result = StandbyContainerGroupPoolRuntimeViewResourceListResult.FromResponse(response);
+                    StandbyContainerGroupPoolRuntimeViewListResult result = StandbyContainerGroupPoolRuntimeViewListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<StandbyContainerGroupPoolRuntimeViewData>.FromValues((IReadOnlyList<StandbyContainerGroupPoolRuntimeViewData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

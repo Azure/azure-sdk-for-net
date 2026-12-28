@@ -798,7 +798,7 @@ public class OpenAIProxyEndToEndTests
         yield return reasoning.EmitDone();
 
         // 2. Function call
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_proxy_001");
+        var fc = stream.AddOutputItemFunctionCall("call_proxy_001", "get_weather");
         yield return fc.EmitAdded();
         yield return fc.EmitArgumentsDelta("{\"city\":");
         yield return fc.EmitArgumentsDelta("\"Seattle\"}");

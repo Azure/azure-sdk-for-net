@@ -63,7 +63,7 @@ internal sealed class ApplicationInsightsSampler : Sampler
             return RecordOnlySamplingResult;
         }
 
-        double sampleScore = SamplerUtils.DJB2SampleScore(samplingParameters.TraceId.ToHexString().ToUpperInvariant());
+        double sampleScore = SamplerUtils.DJB2SampleScore(samplingParameters.TraceId.ToHexString());
 
         if (sampleScore < samplingRatio)
         {

@@ -43,7 +43,6 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
     [ModelReaderWriterBuildable(typeof(DeploymentStacksWhatIfChange))]
     [ModelReaderWriterBuildable(typeof(DeploymentStacksWhatIfPropertyChange))]
     [ModelReaderWriterBuildable(typeof(DeploymentStacksWhatIfResourceChange))]
-    [ModelReaderWriterBuildable(typeof(DeploymentStacksWhatIfResultListResult))]
     [ModelReaderWriterBuildable(typeof(DeploymentStackTemplateExportResult))]
     [ModelReaderWriterBuildable(typeof(DeploymentStackValidateProperties))]
     [ModelReaderWriterBuildable(typeof(DeploymentStackValidateResult))]

@@ -16,11 +16,8 @@ namespace Azure.ResourceManager.EventHubs
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(ApplicationGroupListResult))]
     [ModelReaderWriterBuildable(typeof(ApplicationGroupProperties))]
-    [ModelReaderWriterBuildable(typeof(ArmDisasterRecoveryListResult))]
     [ModelReaderWriterBuildable(typeof(ArmDisasterRecoveryProperties))]
-    [ModelReaderWriterBuildable(typeof(AuthorizationRuleListResult))]
     [ModelReaderWriterBuildable(typeof(AuthorizationRuleProperties))]
     [ModelReaderWriterBuildable(typeof(AvailableCluster))]
     [ModelReaderWriterBuildable(typeof(AvailableClustersList))]
@@ -29,7 +26,6 @@ namespace Azure.ResourceManager.EventHubs
     [ModelReaderWriterBuildable(typeof(ClusterProperties))]
     [ModelReaderWriterBuildable(typeof(ClusterQuotaConfigurationProperties))]
     [ModelReaderWriterBuildable(typeof(ConfidentialCompute))]
-    [ModelReaderWriterBuildable(typeof(ConsumerGroupListResult))]
     [ModelReaderWriterBuildable(typeof(ConsumerGroupProperties))]
     [ModelReaderWriterBuildable(typeof(DestinationProperties))]
     [ModelReaderWriterBuildable(typeof(EHNamespaceIdListResult))]
@@ -111,7 +107,6 @@ namespace Azure.ResourceManager.EventHubs
     [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionProperties))]
     [ModelReaderWriterBuildable(typeof(PrivateLinkResourcesListResult))]
     [ModelReaderWriterBuildable(typeof(RetentionDescription))]
-    [ModelReaderWriterBuildable(typeof(SchemaGroupListResult))]
     [ModelReaderWriterBuildable(typeof(SchemaGroupProperties))]
     [ModelReaderWriterBuildable(typeof(Subnet))]
     [ModelReaderWriterBuildable(typeof(SubResource))]

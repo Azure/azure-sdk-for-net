@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NetApp
     /// <summary>
     /// A class representing a NetAppExternalCache along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="NetAppExternalCacheResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ExternalSvmResource"/> using the GetNetAppExternalCaches method.
+    /// Otherwise you can get one from its parent resource <see cref="NetAppExternalSvmResource"/> using the GetNetAppExternalCaches method.
     /// </summary>
     public partial class NetAppExternalCacheResource : ArmResource
     {
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.NetApp
         {
             TryGetApiVersion(ResourceType, out string netAppExternalCacheApiVersion);
             _externalCachesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", ResourceType.Namespace, Diagnostics);
-            _externalCachesRestClient = new ExternalCaches(_externalCachesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, netAppExternalCacheApiVersion ?? "2026-09-15-preview");
+            _externalCachesRestClient = new ExternalCaches(_externalCachesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, netAppExternalCacheApiVersion ?? "2026-10-15-preview");
             ValidateResourceId(id);
         }
 
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>

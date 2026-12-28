@@ -23,13 +23,13 @@ Demonstrates:
 - The durable response snapshot's completed output count as the resume point.
 - Pre-entry / mid-stream / post-stream cancellation handling.
 
-Options: `ResilientBackground = true`.
+Options: `IsResilientBackgroundEnabled = true`.
 
 ## Handler
 
 The handler is a `ResponseHandler` whose `CreateAsync` is an async iterator: it
 `yield return`s events produced by `ResponseEventStream`. Each `Emit*` /
-`OutputItemMessage` / `Checkpoint` call **returns** the event(s) to yield.
+`EmitOutputItemMessage` / `Checkpoint` call **returns** the event(s) to yield.
 
 ```C# Snippet:Responses_Sample19_ResilientStreamingHandler
 // Sample 19 — resilient streaming with handler-managed phase checkpoints.
@@ -82,7 +82,7 @@ public class ResilientStreamingHandler : ResponseHandler
             };
 
             // Emit one complete message output item for this phase.
-            foreach (var evt in stream.OutputItemMessage(text))
+            foreach (var evt in stream.EmitOutputItemMessage(text))
             {
                 yield return evt;
             }
@@ -113,7 +113,7 @@ Enable resilient background responses via `ResponsesServerOptions`:
 // Resilient background responses are composed on the Core durable-task /
 // event-stream primitives; enabling the option is all the handler needs.
 AgentHost.CreateBuilder()
-    .AddResponses<ResilientStreamingHandler>(o => o.ResilientBackground = true)
+    .AddResponses<ResilientStreamingHandler>(o => o.IsResilientBackgroundEnabled = true)
     .Build()
     .Run();
 ```

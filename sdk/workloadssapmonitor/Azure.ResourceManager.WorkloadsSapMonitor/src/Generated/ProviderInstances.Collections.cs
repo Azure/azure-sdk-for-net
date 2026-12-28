@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
                     {
                         yield break;
                     }
-                    ProviderInstanceListResult result = ProviderInstanceListResult.FromResponse(response);
+                    SapProviderInstanceListResult result = SapProviderInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapProviderInstanceData>.FromValues((IReadOnlyList<SapProviderInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
                     {
                         yield break;
                     }
-                    ProviderInstanceListResult result = ProviderInstanceListResult.FromResponse(response);
+                    SapProviderInstanceListResult result = SapProviderInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapProviderInstanceData>.FromValues((IReadOnlyList<SapProviderInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -36,6 +36,6 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <summary> The event type. </summary>
-        internal NotificationEventType Kind { get; set; }
+        public NotificationEventType Kind { get; internal set; }
     }
 }

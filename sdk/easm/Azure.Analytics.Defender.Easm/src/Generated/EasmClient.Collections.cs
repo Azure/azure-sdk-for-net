@@ -1092,7 +1092,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoGroup result = (PagedDiscoGroup)response;
+                    PagedDiscoveryGroup result = (PagedDiscoveryGroup)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1176,7 +1176,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoGroup result = (PagedDiscoGroup)response;
+                    PagedDiscoveryGroup result = (PagedDiscoveryGroup)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1261,7 +1261,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoGroup result = (PagedDiscoGroup)response;
+                    PagedDiscoveryGroup result = (PagedDiscoveryGroup)response;
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryGroup>.FromValues((IReadOnlyList<DiscoveryGroup>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1340,7 +1340,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoGroup result = (PagedDiscoGroup)response;
+                    PagedDiscoveryGroup result = (PagedDiscoveryGroup)response;
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryGroup>.FromValues((IReadOnlyList<DiscoveryGroup>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1764,7 +1764,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoTemplate result = (PagedDiscoTemplate)response;
+                    PagedDiscoveryTemplate result = (PagedDiscoveryTemplate)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1848,7 +1848,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoTemplate result = (PagedDiscoTemplate)response;
+                    PagedDiscoveryTemplate result = (PagedDiscoveryTemplate)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1933,7 +1933,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoTemplate result = (PagedDiscoTemplate)response;
+                    PagedDiscoveryTemplate result = (PagedDiscoveryTemplate)response;
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryTemplate>.FromValues((IReadOnlyList<DiscoveryTemplate>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2012,7 +2012,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoTemplate result = (PagedDiscoTemplate)response;
+                    PagedDiscoveryTemplate result = (PagedDiscoveryTemplate)response;
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryTemplate>.FromValues((IReadOnlyList<DiscoveryTemplate>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2423,7 +2423,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedTaskResource result = (PagedTaskResource)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2510,7 +2510,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedTaskResource result = (PagedTaskResource)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2598,7 +2598,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedTaskResource result = (PagedTaskResource)response;
                     nextPage = result.NextLink;
                     yield return Page<TaskResource>.FromValues((IReadOnlyList<TaskResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2680,7 +2680,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedTaskResource result = (PagedTaskResource)response;
                     nextPage = result.NextLink;
                     yield return Page<TaskResource>.FromValues((IReadOnlyList<TaskResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3048,7 +3048,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedPolicy result = (PagedPolicy)response;
+                    PagedEasmPolicy result = (PagedEasmPolicy)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -3132,7 +3132,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedPolicy result = (PagedPolicy)response;
+                    PagedEasmPolicy result = (PagedEasmPolicy)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -3217,7 +3217,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedPolicy result = (PagedPolicy)response;
+                    PagedEasmPolicy result = (PagedEasmPolicy)response;
                     nextPage = result.NextLink;
                     yield return Page<EasmPolicy>.FromValues((IReadOnlyList<EasmPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3296,7 +3296,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedPolicy result = (PagedPolicy)response;
+                    PagedEasmPolicy result = (PagedEasmPolicy)response;
                     nextPage = result.NextLink;
                     yield return Page<EasmPolicy>.FromValues((IReadOnlyList<EasmPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

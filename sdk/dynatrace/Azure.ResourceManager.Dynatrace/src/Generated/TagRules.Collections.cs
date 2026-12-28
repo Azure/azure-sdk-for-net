@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    TagRuleListResult result = TagRuleListResult.FromResponse(response);
+                    DynatraceTagRuleListResult result = DynatraceTagRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DynatraceTagRuleData>.FromValues((IReadOnlyList<DynatraceTagRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    TagRuleListResult result = TagRuleListResult.FromResponse(response);
+                    DynatraceTagRuleListResult result = DynatraceTagRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DynatraceTagRuleData>.FromValues((IReadOnlyList<DynatraceTagRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

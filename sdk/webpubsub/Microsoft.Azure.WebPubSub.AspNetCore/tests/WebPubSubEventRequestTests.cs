@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -332,6 +333,27 @@ namespace Microsoft.Azure.WebPubSub.AspNetCore.Tests
             var options = new RequestValidator(Options.Create(new WebPubSubOptions { ServiceEndpoint = new WebPubSubServiceEndpoint($"Endpoint={TestUri};AccessKey={accessKey};Version=1.0;") }));
             var result = options.IsValidSignature(connectionContext);
             Assert.AreEqual(valid, result);
+        }
+
+        [TestCase(null, false)]
+        [TestCase("", false)]
+        [TestCase("a.b", false)]
+        [TestCase("a b", false)]
+        [TestCase("a\n", false)]
+        [TestCase("caf\u00e9", false)]
+        [TestCase("A", true)]
+        [TestCase("_aZ-09", true)]
+        public void TestSignatureCheck_ValidatesConnectionId(string connectionId, bool valid)
+        {
+            const string accessKey = "test-access-key";
+            var endpoint = new WebPubSubServiceEndpoint(TestUri, new AzureKeyCredential(accessKey));
+            var validator = new RequestValidator(Options.Create(new WebPubSubOptions { ServiceEndpoint = endpoint }));
+            using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(accessKey));
+            var signature = "sha256=" + Convert.ToHexString(hmac.ComputeHash(Encoding.UTF8.GetBytes(connectionId ?? "")));
+            var context = new WebPubSubConnectionContext(
+                WebPubSubEventType.System, "connected", "hub", connectionId, signature: signature, origin: TestUri.Host);
+
+            Assert.AreEqual(valid, validator.IsValidSignature(context));
         }
 
         [Test]

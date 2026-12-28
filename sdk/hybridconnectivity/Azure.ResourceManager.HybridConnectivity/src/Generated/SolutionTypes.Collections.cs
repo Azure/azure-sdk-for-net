@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.HybridConnectivity
                     {
                         yield break;
                     }
-                    SolutionTypeResourceListResult result = SolutionTypeResourceListResult.FromResponse(response);
+                    PublicCloudConnectorSolutionTypeListResult result = PublicCloudConnectorSolutionTypeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PublicCloudConnectorSolutionTypeData>.FromValues((IReadOnlyList<PublicCloudConnectorSolutionTypeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.HybridConnectivity
                     {
                         yield break;
                     }
-                    SolutionTypeResourceListResult result = SolutionTypeResourceListResult.FromResponse(response);
+                    PublicCloudConnectorSolutionTypeListResult result = PublicCloudConnectorSolutionTypeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PublicCloudConnectorSolutionTypeData>.FromValues((IReadOnlyList<PublicCloudConnectorSolutionTypeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.HybridConnectivity
                     {
                         yield break;
                     }
-                    SolutionTypeResourceListResult result = SolutionTypeResourceListResult.FromResponse(response);
+                    PublicCloudConnectorSolutionTypeListResult result = PublicCloudConnectorSolutionTypeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PublicCloudConnectorSolutionTypeData>.FromValues((IReadOnlyList<PublicCloudConnectorSolutionTypeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.HybridConnectivity
                     {
                         yield break;
                     }
-                    SolutionTypeResourceListResult result = SolutionTypeResourceListResult.FromResponse(response);
+                    PublicCloudConnectorSolutionTypeListResult result = PublicCloudConnectorSolutionTypeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PublicCloudConnectorSolutionTypeData>.FromValues((IReadOnlyList<PublicCloudConnectorSolutionTypeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

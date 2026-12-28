@@ -92,7 +92,13 @@ namespace Azure.Search.Documents.Indexes.Models
             field.IsSortable = IsSortable;
             field.NormalizerName = NormalizerName;
 
-            field.PermissionFilter = PermissionFilter;
+            // The generated setter marks the property as defined even for null, which would serialize
+            // "permissionFilter": null and get rejected by service versions that don't define it.
+            if (PermissionFilter.HasValue)
+            {
+                field.PermissionFilter = PermissionFilter;
+            }
+
             // search-preview:2026-05-01-preview {
             field.IsSensitivityLabelId = IsSensitivityLabelId;
             field.IsSensitivityLabelName = IsSensitivityLabelName;

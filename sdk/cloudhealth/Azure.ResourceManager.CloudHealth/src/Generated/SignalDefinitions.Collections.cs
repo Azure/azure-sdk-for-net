@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.CloudHealth
                     {
                         yield break;
                     }
-                    SignalDefinitionListResult result = SignalDefinitionListResult.FromResponse(response);
+                    HealthModelSignalDefinitionListResult result = HealthModelSignalDefinitionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthModelSignalDefinitionData>.FromValues((IReadOnlyList<HealthModelSignalDefinitionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.CloudHealth
                     {
                         yield break;
                     }
-                    SignalDefinitionListResult result = SignalDefinitionListResult.FromResponse(response);
+                    HealthModelSignalDefinitionListResult result = HealthModelSignalDefinitionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthModelSignalDefinitionData>.FromValues((IReadOnlyList<HealthModelSignalDefinitionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

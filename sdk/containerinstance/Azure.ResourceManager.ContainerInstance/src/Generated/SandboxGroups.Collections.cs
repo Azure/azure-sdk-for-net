@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         yield break;
                     }
-                    SandboxGroupListResult result = SandboxGroupListResult.FromResponse(response);
+                    ContainerGroupSandboxListResult result = ContainerGroupSandboxListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerGroupSandboxData>.FromValues((IReadOnlyList<ContainerGroupSandboxData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         yield break;
                     }
-                    SandboxGroupListResult result = SandboxGroupListResult.FromResponse(response);
+                    ContainerGroupSandboxListResult result = ContainerGroupSandboxListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerGroupSandboxData>.FromValues((IReadOnlyList<ContainerGroupSandboxData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         yield break;
                     }
-                    SandboxGroupListResult result = SandboxGroupListResult.FromResponse(response);
+                    ContainerGroupSandboxListResult result = ContainerGroupSandboxListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerGroupSandboxData>.FromValues((IReadOnlyList<ContainerGroupSandboxData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         yield break;
                     }
-                    SandboxGroupListResult result = SandboxGroupListResult.FromResponse(response);
+                    ContainerGroupSandboxListResult result = ContainerGroupSandboxListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerGroupSandboxData>.FromValues((IReadOnlyList<ContainerGroupSandboxData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Hci
                     {
                         yield break;
                     }
-                    SecuritySettingListResult result = SecuritySettingListResult.FromResponse(response);
+                    HciClusterSecuritySettingListResult result = HciClusterSecuritySettingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciClusterSecuritySettingData>.FromValues((IReadOnlyList<HciClusterSecuritySettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Hci
                     {
                         yield break;
                     }
-                    SecuritySettingListResult result = SecuritySettingListResult.FromResponse(response);
+                    HciClusterSecuritySettingListResult result = HciClusterSecuritySettingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciClusterSecuritySettingData>.FromValues((IReadOnlyList<HciClusterSecuritySettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

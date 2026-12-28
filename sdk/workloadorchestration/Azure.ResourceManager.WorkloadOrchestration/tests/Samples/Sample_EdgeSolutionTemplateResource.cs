@@ -140,8 +140,9 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Samples
             // invoke the operation
             EdgeSolutionTemplateVersionWithUpdateType body = new EdgeSolutionTemplateVersionWithUpdateType(new EdgeSolutionTemplateVersionData
             {
-                Properties = new EdgeSolutionTemplateVersionProperties("ofqcsavwmeuwmvtjnqpoybtjvkmrlh", new Dictionary<string, BinaryData>())
+                Properties = new EdgeSolutionTemplateVersionProperties(new Dictionary<string, BinaryData>())
                 {
+                    ConfigurationsData = BinaryData.FromObjectAsJson("ofqcsavwmeuwmvtjnqpoybtjvkmrlh"),
                     OrchestratorType = SolutionVersionOrchestratorType.TO,
                 },
             })

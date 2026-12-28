@@ -11,18 +11,12 @@ using Azure.Core;
 using Azure.ResourceManager.Authorization.Mocking;
 using Azure.ResourceManager.Authorization.Models;
 using Azure.ResourceManager.Resources;
-using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.Authorization
 {
-    // The management generator exposes path components already represented by the extension operation's ResourceIdentifier scope.
-    // Suppress these malformed convenience methods until the generator derives those values from scope: https://github.com/Azure/azure-sdk-for-net/issues/61113.
-    [CodeGenSuppress("GetAzurePermissionsForResource", typeof(ArmClient), typeof(ResourceIdentifier), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(CancellationToken))]
-    [CodeGenSuppress("GetAzurePermissionsForResourceAsync", typeof(ArmClient), typeof(ResourceIdentifier), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(CancellationToken))]
     public static partial class AuthorizationExtensions
     {
-        // The generator places the variable-resource permissions operation on ArmClient with redundant scope components.
-        // Suppression removes that malformed surface; these extensions retain the shipped ResourceGroupResource API.
+        // Retain the shipped GA ResourceGroupResource permissions API alongside the generated ArmClient scope extensions.
 
         /// <summary>
         /// Gets all permissions the caller has for a resource.

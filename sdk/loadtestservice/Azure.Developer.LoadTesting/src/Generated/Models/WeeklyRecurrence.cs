@@ -14,7 +14,7 @@ namespace Azure.Developer.LoadTesting
     public partial class WeeklyRecurrence : LoadTestingRecurrence
     {
         /// <summary> Initializes a new instance of <see cref="WeeklyRecurrence"/>. </summary>
-        public WeeklyRecurrence() : base(Frequency.Weekly)
+        public WeeklyRecurrence() : base(RecurrenceFrequency.Weekly)
         {
             DaysOfWeek = new ChangeTrackingList<WeekDays>();
         }
@@ -25,7 +25,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="daysOfWeek"> Recurrence set to repeat on the specified days of the week. </param>
         /// <param name="interval"> The interval at which the recurrence should repeat. It signifies the number of weeks between each recurrence. </param>
-        internal WeeklyRecurrence(Frequency frequency, RecurrenceEnd recurrenceEnd, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<WeekDays> daysOfWeek, int? interval) : base(frequency, recurrenceEnd, additionalBinaryDataProperties)
+        internal WeeklyRecurrence(RecurrenceFrequency frequency, RecurrenceEnd recurrenceEnd, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<WeekDays> daysOfWeek, int? interval) : base(frequency, recurrenceEnd, additionalBinaryDataProperties)
         {
             DaysOfWeek = daysOfWeek;
             Interval = interval;

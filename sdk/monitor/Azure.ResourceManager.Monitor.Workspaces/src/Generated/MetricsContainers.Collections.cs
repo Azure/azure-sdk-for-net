@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
                     {
                         yield break;
                     }
-                    MetricsContainerResourceListResult result = MetricsContainerResourceListResult.FromResponse(response);
+                    MonitorMetricsContainerListResult result = MonitorMetricsContainerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorMetricsContainerData>.FromValues((IReadOnlyList<MonitorMetricsContainerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
                     {
                         yield break;
                     }
-                    MetricsContainerResourceListResult result = MetricsContainerResourceListResult.FromResponse(response);
+                    MonitorMetricsContainerListResult result = MonitorMetricsContainerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorMetricsContainerData>.FromValues((IReadOnlyList<MonitorMetricsContainerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

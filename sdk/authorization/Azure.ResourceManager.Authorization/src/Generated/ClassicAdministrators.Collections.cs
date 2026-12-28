@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    ClassicAdministratorListResult result = ClassicAdministratorListResult.FromResponse(response);
+                    AuthorizationClassicAdministratorListResult result = AuthorizationClassicAdministratorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AuthorizationClassicAdministrator>.FromValues((IReadOnlyList<AuthorizationClassicAdministrator>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    ClassicAdministratorListResult result = ClassicAdministratorListResult.FromResponse(response);
+                    AuthorizationClassicAdministratorListResult result = AuthorizationClassicAdministratorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AuthorizationClassicAdministrator>.FromValues((IReadOnlyList<AuthorizationClassicAdministrator>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

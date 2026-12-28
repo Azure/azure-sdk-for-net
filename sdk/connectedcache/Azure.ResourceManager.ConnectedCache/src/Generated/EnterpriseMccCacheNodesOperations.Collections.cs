@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ConnectedCache
                     {
                         yield break;
                     }
-                    EnterpriseMccCacheNodeResourceListResult result = EnterpriseMccCacheNodeResourceListResult.FromResponse(response);
+                    EnterpriseMccCacheNodeListResult result = EnterpriseMccCacheNodeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EnterpriseMccCacheNodeData>.FromValues((IReadOnlyList<EnterpriseMccCacheNodeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ConnectedCache
                     {
                         yield break;
                     }
-                    EnterpriseMccCacheNodeResourceListResult result = EnterpriseMccCacheNodeResourceListResult.FromResponse(response);
+                    EnterpriseMccCacheNodeListResult result = EnterpriseMccCacheNodeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EnterpriseMccCacheNodeData>.FromValues((IReadOnlyList<EnterpriseMccCacheNodeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -132,16 +132,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 default);
         }
 
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="reservationUpdateUser"> User details. </param>
-        /// <returns> A new <see cref="Models.PureStorageReservationPatch"/> instance for mocking. </returns>
-        public static PureStorageReservationPatch PureStorageReservationPatch(IDictionary<string, string> tags = default, PureStorageUserDetails reservationUpdateUser = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PureStorageReservationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), reservationUpdateUser is null ? default : new ReservationUpdateProperties(reservationUpdateUser, default), default);
-        }
-
         /// <param name="storagePool"> Limits used for storage pool resources. </param>
         /// <param name="volumeProvisionedSize"> Provisioned size limits for a volume, in bytes. </param>
         /// <param name="protectionPolicy"> internal. </param>
@@ -333,17 +323,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new PureStorageAvs(isAvsEnabled, clusterResourceId, default);
         }
 
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="storagePoolUpdateProvisionedBandwidthMbPerSec"> Total bandwidth provisioned for the pool, in MB/s. </param>
-        /// <returns> A new <see cref="Models.PureStoragePoolPatch"/> instance for mocking. </returns>
-        public static PureStoragePoolPatch PureStoragePoolPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, long? storagePoolUpdateProvisionedBandwidthMbPerSec = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PureStoragePoolPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), storagePoolUpdateProvisionedBandwidthMbPerSec is null ? default : new StoragePoolUpdateProperties(storagePoolUpdateProvisionedBandwidthMbPerSec, default), default);
-        }
-
         /// <summary> Health information for a storage pool. </summary>
         /// <param name="health"> Health metrics. </param>
         /// <param name="alerts"> List of health alerts. </param>
@@ -508,11 +487,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 default);
         }
 
-        /// <param name="avsStorageContainerVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
+        /// <param name="pureStorageAvsStorageContainerVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
         /// <returns> A new <see cref="Models.PureStorageAvsStorageContainerVolumePatch"/> instance for mocking. </returns>
-        public static PureStorageAvsStorageContainerVolumePatch PureStorageAvsStorageContainerVolumePatch(PureStorageSoftDeletionState avsStorageContainerVolumeUpdateSoftDeletion = default)
+        public static PureStorageAvsStorageContainerVolumePatch PureStorageAvsStorageContainerVolumePatch(PureStorageSoftDeletionState pureStorageAvsStorageContainerVolumeUpdateSoftDeletion = default)
         {
-            return new PureStorageAvsStorageContainerVolumePatch(avsStorageContainerVolumeUpdateSoftDeletion is null ? default : new AvsStorageContainerVolumeUpdateProperties(avsStorageContainerVolumeUpdateSoftDeletion, default), default);
+            return new PureStorageAvsStorageContainerVolumePatch(pureStorageAvsStorageContainerVolumeUpdateSoftDeletion is null ? default : new PureStorageAvsStorageContainerVolumeUpdateProperties(pureStorageAvsStorageContainerVolumeUpdateSoftDeletion, default), default);
         }
 
         /// <summary> Soft-deletion state. </summary>
@@ -594,11 +573,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 default);
         }
 
-        /// <param name="avsVmUpdateSoftDeletion"> AVS VM's soft-deletion state. </param>
+        /// <param name="pureStorageAvsVmUpdateSoftDeletion"> AVS VM's soft-deletion state. </param>
         /// <returns> A new <see cref="Models.PureStorageAvsVmPatch"/> instance for mocking. </returns>
-        public static PureStorageAvsVmPatch PureStorageAvsVmPatch(PureStorageSoftDeletionState avsVmUpdateSoftDeletion = default)
+        public static PureStorageAvsVmPatch PureStorageAvsVmPatch(PureStorageSoftDeletionState pureStorageAvsVmUpdateSoftDeletion = default)
         {
-            return new PureStorageAvsVmPatch(avsVmUpdateSoftDeletion is null ? default : new AvsVmUpdateProperties(avsVmUpdateSoftDeletion, default), default);
+            return new PureStorageAvsVmPatch(pureStorageAvsVmUpdateSoftDeletion is null ? default : new PureStorageAvsVmUpdateProperties(pureStorageAvsVmUpdateSoftDeletion, default), default);
         }
 
         /// <summary> AVS VM resource type, representing all the volumes associated to an AVS VM as defined by VMware. </summary>
@@ -656,11 +635,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new PureStorageAvsVmDetails(vmId, vmName, vmType, avsVmInternalId, default);
         }
 
-        /// <param name="avsVmVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
+        /// <param name="pureStorageAvsVmVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
         /// <returns> A new <see cref="Models.PureStorageAvsVmVolumePatch"/> instance for mocking. </returns>
-        public static PureStorageAvsVmVolumePatch PureStorageAvsVmVolumePatch(PureStorageSoftDeletionState avsVmVolumeUpdateSoftDeletion = default)
+        public static PureStorageAvsVmVolumePatch PureStorageAvsVmVolumePatch(PureStorageSoftDeletionState pureStorageAvsVmVolumeUpdateSoftDeletion = default)
         {
-            return new PureStorageAvsVmVolumePatch(avsVmVolumeUpdateSoftDeletion is null ? default : new AvsVmVolumeUpdateProperties(avsVmVolumeUpdateSoftDeletion, default), default);
+            return new PureStorageAvsVmVolumePatch(pureStorageAvsVmVolumeUpdateSoftDeletion is null ? default : new PureStorageAvsVmVolumeUpdateProperties(pureStorageAvsVmVolumeUpdateSoftDeletion, default), default);
         }
 
         /// <summary> Any volume associated to a particular AVS VM. </summary>

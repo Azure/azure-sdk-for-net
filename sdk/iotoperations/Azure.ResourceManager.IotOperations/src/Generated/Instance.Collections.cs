@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    InstanceResourceListResult result = InstanceResourceListResult.FromResponse(response);
+                    IotOperationsInstanceListResult result = IotOperationsInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsInstanceData>.FromValues((IReadOnlyList<IotOperationsInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    InstanceResourceListResult result = InstanceResourceListResult.FromResponse(response);
+                    IotOperationsInstanceListResult result = IotOperationsInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsInstanceData>.FromValues((IReadOnlyList<IotOperationsInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    InstanceResourceListResult result = InstanceResourceListResult.FromResponse(response);
+                    IotOperationsInstanceListResult result = IotOperationsInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsInstanceData>.FromValues((IReadOnlyList<IotOperationsInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    InstanceResourceListResult result = InstanceResourceListResult.FromResponse(response);
+                    IotOperationsInstanceListResult result = IotOperationsInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsInstanceData>.FromValues((IReadOnlyList<IotOperationsInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -47,6 +47,12 @@ namespace Azure.Storage
         public static ArgumentException InvalidService(char s)
             => new ArgumentException($"Invalid service: '{s}'");
 
+        public static ArgumentException SasFieldContainsNewLine(string fieldName)
+            => new ArgumentException($"SAS field '{fieldName}' cannot contain a newline ('\\n') character.", fieldName);
+
+        public static ArgumentException SasFieldEntryContainsNewLine(string fieldName, bool isEntryName)
+            => new ArgumentException($"SAS field '{fieldName}' cannot contain an entry {(isEntryName ? "name" : "value")} with a newline ('\\n') character.", fieldName);
+
         public static ArgumentException InsufficientStorageTransferOptions(long streamLength, long statedMaxBlockSize, long necessaryMinBlockSize)
             => new ArgumentException($"Cannot transfer {streamLength} bytes with a maximum transfer size of {statedMaxBlockSize} bytes per block. Please increase the TransferOptions.MaximumTransferChunkSize to at least {necessaryMinBlockSize}.");
 

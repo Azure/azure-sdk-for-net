@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    DedicatedHubResourceListResult result = DedicatedHubResourceListResult.FromResponse(response);
+                    VirtualEnclaveDedicatedHubListResult result = VirtualEnclaveDedicatedHubListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveDedicatedHubData>.FromValues((IReadOnlyList<VirtualEnclaveDedicatedHubData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    DedicatedHubResourceListResult result = DedicatedHubResourceListResult.FromResponse(response);
+                    VirtualEnclaveDedicatedHubListResult result = VirtualEnclaveDedicatedHubListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveDedicatedHubData>.FromValues((IReadOnlyList<VirtualEnclaveDedicatedHubData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    DedicatedHubResourceListResult result = DedicatedHubResourceListResult.FromResponse(response);
+                    VirtualEnclaveDedicatedHubListResult result = VirtualEnclaveDedicatedHubListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveDedicatedHubData>.FromValues((IReadOnlyList<VirtualEnclaveDedicatedHubData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    DedicatedHubResourceListResult result = DedicatedHubResourceListResult.FromResponse(response);
+                    VirtualEnclaveDedicatedHubListResult result = VirtualEnclaveDedicatedHubListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveDedicatedHubData>.FromValues((IReadOnlyList<VirtualEnclaveDedicatedHubData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

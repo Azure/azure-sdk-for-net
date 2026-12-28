@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.HealthcareApis
                     {
                         yield break;
                     }
-                    ServicesDescriptionListResult result = ServicesDescriptionListResult.FromResponse(response);
+                    HealthcareApisServiceListResult result = HealthcareApisServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthcareApisServiceData>.FromValues((IReadOnlyList<HealthcareApisServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.HealthcareApis
                     {
                         yield break;
                     }
-                    ServicesDescriptionListResult result = ServicesDescriptionListResult.FromResponse(response);
+                    HealthcareApisServiceListResult result = HealthcareApisServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthcareApisServiceData>.FromValues((IReadOnlyList<HealthcareApisServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.HealthcareApis
                     {
                         yield break;
                     }
-                    ServicesDescriptionListResult result = ServicesDescriptionListResult.FromResponse(response);
+                    HealthcareApisServiceListResult result = HealthcareApisServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthcareApisServiceData>.FromValues((IReadOnlyList<HealthcareApisServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.HealthcareApis
                     {
                         yield break;
                     }
-                    ServicesDescriptionListResult result = ServicesDescriptionListResult.FromResponse(response);
+                    HealthcareApisServiceListResult result = HealthcareApisServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthcareApisServiceData>.FromValues((IReadOnlyList<HealthcareApisServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

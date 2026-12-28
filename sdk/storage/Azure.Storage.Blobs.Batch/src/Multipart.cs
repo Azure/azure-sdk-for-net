@@ -84,7 +84,11 @@ namespace Azure.Storage.Blobs.Specialized
                 content.Append(BatchConstants.ContentIdName).Append(": ").Append(operationId++.ToString(CultureInfo.InvariantCulture)).Append(newline);
                 content.Append(newline);
 
-                // Write the request URI
+                // Write the request URI.  The target is written verbatim into
+                // a CRLF delimited request line, so reject (rather than strip)
+                // anything that could end or split that line.
+                ValidateRequest(message.Request);
+
                 content
                     .Append(message.Request.Method.Method)
                     .Append(' ')
@@ -96,11 +100,6 @@ namespace Azure.Storage.Blobs.Specialized
                 // Write the request headers
                 foreach (HttpHeader header in message.Request.Headers)
                 {
-                    if (header.Value.IndexOf('\r') >= 0 || header.Value.IndexOf('\n') >= 0)
-                    {
-                        throw BatchErrors.HeaderValueCannotContainCrlf(header.Name);
-                    }
-
                     content.Append(header.Name).Append(": ").Append(header.Value).Append(newline);
                 }
 
@@ -120,6 +119,52 @@ namespace Azure.Storage.Blobs.Specialized
 
             // Return the content and type
             return Task.FromResult((stream, contentType));
+        }
+
+        /// <summary>
+        /// Verify that a sub-request can be written into a multipart body
+        /// without altering its structure.  The request line and headers are
+        /// written verbatim, so reject (rather than strip or escape) whitespace
+        /// or control characters in the request path and query and CR or LF in
+        /// header names and values.
+        /// </summary>
+        /// <param name="request">The sub-request to validate.</param>
+        internal static void ValidateRequest(Request request)
+        {
+            if (ContainsWhitespaceOrControlCharacters(request.Uri.PathAndQuery))
+            {
+                throw BatchErrors.RequestTargetCannotContainControlCharacters();
+            }
+
+            foreach (HttpHeader header in request.Headers)
+            {
+                if (header.Name.IndexOf('\r') >= 0 || header.Name.IndexOf('\n') >= 0)
+                {
+                    throw BatchErrors.HeaderNameCannotContainCrlf();
+                }
+
+                if (header.Value.IndexOf('\r') >= 0 || header.Value.IndexOf('\n') >= 0)
+                {
+                    throw BatchErrors.HeaderValueCannotContainCrlf(header.Name);
+                }
+            }
+        }
+
+        private static bool ContainsWhitespaceOrControlCharacters(string value)
+        {
+            if (value == null)
+            {
+                return false;
+            }
+
+            foreach (char c in value)
+            {
+                if (c <= ' ' || c == '\u007f')
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>

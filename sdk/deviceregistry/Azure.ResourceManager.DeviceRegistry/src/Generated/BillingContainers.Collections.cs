@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.DeviceRegistry
                     {
                         yield break;
                     }
-                    BillingContainerListResult result = BillingContainerListResult.FromResponse(response);
+                    DeviceRegistryBillingContainerListResult result = DeviceRegistryBillingContainerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeviceRegistryBillingContainerData>.FromValues((IReadOnlyList<DeviceRegistryBillingContainerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.DeviceRegistry
                     {
                         yield break;
                     }
-                    BillingContainerListResult result = BillingContainerListResult.FromResponse(response);
+                    DeviceRegistryBillingContainerListResult result = DeviceRegistryBillingContainerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeviceRegistryBillingContainerData>.FromValues((IReadOnlyList<DeviceRegistryBillingContainerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

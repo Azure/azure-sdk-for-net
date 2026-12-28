@@ -19,14 +19,16 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Initializes a new instance of <see cref="UserConversationSimulationConfiguration"/>. </summary>
+        /// <param name="simulatorType"> Simulator strategy used to drive the simulated user turns (`default` or `adversarial`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`. </param>
         /// <param name="maxTurnCount"> Hard limit on turns in each conversation. When omitted, the service defaults to 20. </param>
         /// <param name="conversationRepetitions"> Number of independent conversation repetitions for each test case. Defaults to 1 when not specified at either the data-source or test-case level. </param>
         /// <param name="desiredTurnCount"> Target number of turns in each conversation. The effective value cannot exceed the effective `max_num_turns`. When omitted, no target is set and the simulation model determines the conversation length dynamically from the scenario. </param>
         /// <param name="audioEffects"> Audio effects applied to voice conversation simulations. This property is ignored for text-only simulations. </param>
         /// <param name="userBehavior"> Conversation behavior of the simulated user. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UserConversationSimulationConfiguration(int? maxTurnCount, int? conversationRepetitions, int? desiredTurnCount, UserConversationSimulationAudioEffectsConfiguration audioEffects, UserConversationSimulationUserBehaviorConfiguration userBehavior, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UserConversationSimulationConfiguration(UserConversationSimulationSimulatorType? simulatorType, int? maxTurnCount, int? conversationRepetitions, int? desiredTurnCount, UserConversationSimulationAudioEffectsConfiguration audioEffects, UserConversationSimulationUserBehaviorConfiguration userBehavior, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            SimulatorType = simulatorType;
             MaxTurnCount = maxTurnCount;
             ConversationRepetitions = conversationRepetitions;
             DesiredTurnCount = desiredTurnCount;
@@ -34,6 +36,9 @@ namespace Azure.AI.Projects.Agents
             UserBehavior = userBehavior;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Simulator strategy used to drive the simulated user turns (`default` or `adversarial`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`. </summary>
+        public UserConversationSimulationSimulatorType? SimulatorType { get; set; }
 
         /// <summary> Hard limit on turns in each conversation. When omitted, the service defaults to 20. </summary>
         public int? MaxTurnCount { get; set; }

@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                     {
                         yield break;
                     }
-                    DeletedBackupVaultResourceListResult result = DeletedBackupVaultResourceListResult.FromResponse(response);
+                    DataProtectionDeletedBackupVaultListResult result = DataProtectionDeletedBackupVaultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataProtectionDeletedBackupVaultData>.FromValues((IReadOnlyList<DataProtectionDeletedBackupVaultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                     {
                         yield break;
                     }
-                    DeletedBackupVaultResourceListResult result = DeletedBackupVaultResourceListResult.FromResponse(response);
+                    DataProtectionDeletedBackupVaultListResult result = DataProtectionDeletedBackupVaultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataProtectionDeletedBackupVaultData>.FromValues((IReadOnlyList<DataProtectionDeletedBackupVaultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

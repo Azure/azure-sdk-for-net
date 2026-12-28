@@ -49,7 +49,6 @@ namespace Azure.ResourceManager.HardwareSecurityModules
     [ModelReaderWriterBuildable(typeof(DedicatedHsmProperties))]
     [ModelReaderWriterBuildable(typeof(DedicatedHsmResource))]
     [ModelReaderWriterBuildable(typeof(DedicatedHsmSku))]
-    [ModelReaderWriterBuildable(typeof(HardwareSecurityModulesPrivateEndpointConnectionListResult))]
     [ModelReaderWriterBuildable(typeof(HardwareSecurityModulesPrivateLinkResourceListResult))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(PaymentHsmClusterData))]

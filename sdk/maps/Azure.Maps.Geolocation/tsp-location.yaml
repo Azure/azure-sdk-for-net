@@ -1,0 +1,5 @@
+directory: specification/maps/data-plane/Geolocation
+commit: 6c9cbe1b656158821552dcc822fd366d018680a7
+repo: Azure/azure-rest-api-specs
+cleanup: true
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json

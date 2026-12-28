@@ -80,7 +80,7 @@ namespace Azure.AI.DocumentIntelligence
         public DateTimeOffset LastUpdatedOn { get; }
 
         /// <summary> Type of operation. </summary>
-        internal OperationKind Kind { get; set; }
+        public OperationKind Kind { get; internal set; }
 
         /// <summary> URL of the resource targeted by this operation. </summary>
         public Uri ResourceLocation { get; }

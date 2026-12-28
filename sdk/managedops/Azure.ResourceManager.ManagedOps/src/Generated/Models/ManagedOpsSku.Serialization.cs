@@ -80,9 +80,9 @@ namespace Azure.ResourceManager.ManagedOps.Models
                 throw new FormatException($"The model {nameof(ManagedOpsSku)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("name"u8);
-            writer.WriteStringValue(Name);
+            writer.WriteStringValue(Name.ToString());
             writer.WritePropertyName("tier"u8);
-            writer.WriteStringValue(Tier);
+            writer.WriteStringValue(Tier.ToString());
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -125,19 +125,19 @@ namespace Azure.ResourceManager.ManagedOps.Models
             {
                 return null;
             }
-            string name = default;
-            string tier = default;
+            ManagedOpsSkuName name = default;
+            ManagedOpsSkuTier tier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("name"u8))
                 {
-                    name = prop.Value.GetString();
+                    name = new ManagedOpsSkuName(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("tier"u8))
                 {
-                    tier = prop.Value.GetString();
+                    tier = new ManagedOpsSkuTier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

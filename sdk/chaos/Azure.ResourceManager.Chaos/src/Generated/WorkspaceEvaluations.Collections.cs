@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Chaos
                     {
                         yield break;
                     }
-                    WorkspaceEvaluationListResult result = WorkspaceEvaluationListResult.FromResponse(response);
+                    ChaosWorkspaceTemplateEvaluationListResult result = ChaosWorkspaceTemplateEvaluationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ChaosWorkspaceTemplateEvaluationData>.FromValues((IReadOnlyList<ChaosWorkspaceTemplateEvaluationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Chaos
                     {
                         yield break;
                     }
-                    WorkspaceEvaluationListResult result = WorkspaceEvaluationListResult.FromResponse(response);
+                    ChaosWorkspaceTemplateEvaluationListResult result = ChaosWorkspaceTemplateEvaluationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ChaosWorkspaceTemplateEvaluationData>.FromValues((IReadOnlyList<ChaosWorkspaceTemplateEvaluationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

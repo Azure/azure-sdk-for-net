@@ -63,7 +63,7 @@ public sealed class EffectiveOptionsProtocolTests
                 configureAfterResponsesServices: services =>
                     services.Configure<ResponsesServerOptions>(options =>
                     {
-                        options.SteerableConversations = true;
+                        options.IsSteeringEnabled = true;
                     }));
             using HttpClient client = factory.CreateClient();
 

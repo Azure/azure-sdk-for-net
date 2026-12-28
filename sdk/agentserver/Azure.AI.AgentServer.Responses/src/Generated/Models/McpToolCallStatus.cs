@@ -4,9 +4,12 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace Azure.AI.AgentServer.Responses.Models
 {
     /// <summary></summary>
+    [Experimental("OPENAI001")]
     public enum McpToolCallStatus
     {
         /// <summary> InProgress. </summary>

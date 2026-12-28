@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    SolutionTemplateVersionListResult result = SolutionTemplateVersionListResult.FromResponse(response);
+                    EdgeSolutionTemplateVersionListResult result = EdgeSolutionTemplateVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSolutionTemplateVersionData>.FromValues((IReadOnlyList<EdgeSolutionTemplateVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    SolutionTemplateVersionListResult result = SolutionTemplateVersionListResult.FromResponse(response);
+                    EdgeSolutionTemplateVersionListResult result = EdgeSolutionTemplateVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSolutionTemplateVersionData>.FromValues((IReadOnlyList<EdgeSolutionTemplateVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

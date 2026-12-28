@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                     {
                         yield break;
                     }
-                    ManagedClusterListResult result = ManagedClusterListResult.FromResponse(response);
+                    ServiceFabricManagedClusterListResult result = ServiceFabricManagedClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceFabricManagedClusterData>.FromValues((IReadOnlyList<ServiceFabricManagedClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                     {
                         yield break;
                     }
-                    ManagedClusterListResult result = ManagedClusterListResult.FromResponse(response);
+                    ServiceFabricManagedClusterListResult result = ServiceFabricManagedClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceFabricManagedClusterData>.FromValues((IReadOnlyList<ServiceFabricManagedClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                     {
                         yield break;
                     }
-                    ManagedClusterListResult result = ManagedClusterListResult.FromResponse(response);
+                    ServiceFabricManagedClusterListResult result = ServiceFabricManagedClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceFabricManagedClusterData>.FromValues((IReadOnlyList<ServiceFabricManagedClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                     {
                         yield break;
                     }
-                    ManagedClusterListResult result = ManagedClusterListResult.FromResponse(response);
+                    ServiceFabricManagedClusterListResult result = ServiceFabricManagedClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceFabricManagedClusterData>.FromValues((IReadOnlyList<ServiceFabricManagedClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

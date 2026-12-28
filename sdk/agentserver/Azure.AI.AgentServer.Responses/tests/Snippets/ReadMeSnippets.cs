@@ -97,7 +97,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
                 // One call emits all text output events automatically.
                 var input = await context.GetInputTextAsync(cancellationToken: cancellationToken);
-                foreach (var evt in stream.OutputItemMessage($"Echo: {input}"))
+                foreach (var evt in stream.EmitOutputItemMessage($"Echo: {input}"))
                     yield return evt;
 
                 yield return stream.EmitCompleted();

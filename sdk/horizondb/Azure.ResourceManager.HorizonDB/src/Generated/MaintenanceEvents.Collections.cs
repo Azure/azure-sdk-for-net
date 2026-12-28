@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    MaintenanceEventListResult result = MaintenanceEventListResult.FromResponse(response);
+                    HorizonDBMaintenanceEventListResult result = HorizonDBMaintenanceEventListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBMaintenanceEventData>.FromValues((IReadOnlyList<HorizonDBMaintenanceEventData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    MaintenanceEventListResult result = MaintenanceEventListResult.FromResponse(response);
+                    HorizonDBMaintenanceEventListResult result = HorizonDBMaintenanceEventListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBMaintenanceEventData>.FromValues((IReadOnlyList<HorizonDBMaintenanceEventData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

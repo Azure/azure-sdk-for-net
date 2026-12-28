@@ -51,7 +51,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         }
 
         /// <summary> The type of the reference. </summary>
-        internal KnowledgeBaseReferenceType Type { get; set; }
+        public KnowledgeBaseReferenceType Type { get; internal set; }
 
         /// <summary> The ID of the reference. </summary>
         public string Id { get; }

@@ -14,7 +14,7 @@ namespace Azure.AI.AgentServer.Responses.Models;
 /// Extension methods for <see cref="CreateResponse"/>.
 /// </summary>
 [Experimental("OPENAI001")]
-public static class CreateResponseExtensions
+internal static class CreateResponseExtensions
 {
     /// <summary>
     /// Extracts the conversation ID from the <see cref="CreateResponse.ConversationOptions"/> field,
@@ -25,7 +25,7 @@ public static class CreateResponseExtensions
     /// <returns>
     /// The conversation ID if found; otherwise, <c>null</c>.
     /// </returns>
-    public static string? GetConversationId(this CreateResponse request)
+    internal static string? GetConversationId(this CreateResponse request)
     {
         Argument.AssertNotNull(request, nameof(request));
 
@@ -49,7 +49,7 @@ public static class CreateResponseExtensions
     /// The input data could not be parsed. The inner exception contains the parse error details.
     /// Message: <c>"Failed to convert input items"</c>.
     /// </exception>
-    public static List<Item> GetInputExpanded(this CreateResponse request)
+    internal static List<Item> GetInputExpanded(this CreateResponse request)
     {
         Argument.AssertNotNull(request, nameof(request));
         return BinaryDataExpansionHelpers.ExpandInput(request.InputItems);
@@ -97,7 +97,7 @@ public static class CreateResponseExtensions
     /// or <c>null</c> if <see cref="CreateResponse.Instructions"/> is <c>null</c>.
     /// </returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
-    public static BinaryData? GetInstructionsBinaryData(this CreateResponse request)
+    internal static BinaryData? GetInstructionsBinaryData(this CreateResponse request)
     {
         Argument.AssertNotNull(request, nameof(request));
         return request.Instructions is null

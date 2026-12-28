@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    DatastoreList result = DatastoreList.FromResponse(response);
+                    AvsPrivateCloudDatastoreList result = AvsPrivateCloudDatastoreList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudDatastoreData>.FromValues((IReadOnlyList<AvsPrivateCloudDatastoreData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    DatastoreList result = DatastoreList.FromResponse(response);
+                    AvsPrivateCloudDatastoreList result = AvsPrivateCloudDatastoreList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudDatastoreData>.FromValues((IReadOnlyList<AvsPrivateCloudDatastoreData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

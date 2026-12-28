@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    FirewallRuleListResult result = FirewallRuleListResult.FromResponse(response);
+                    HorizonDBFirewallRuleListResult result = HorizonDBFirewallRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBFirewallRuleData>.FromValues((IReadOnlyList<HorizonDBFirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    FirewallRuleListResult result = FirewallRuleListResult.FromResponse(response);
+                    HorizonDBFirewallRuleListResult result = HorizonDBFirewallRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBFirewallRuleData>.FromValues((IReadOnlyList<HorizonDBFirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Exposed `KnowledgeBaseOperationResult.OperationType` and its `KnowledgeBaseOperationType` discriminator type.
+
 ### Breaking Changes
 
 ### Bugs Fixed

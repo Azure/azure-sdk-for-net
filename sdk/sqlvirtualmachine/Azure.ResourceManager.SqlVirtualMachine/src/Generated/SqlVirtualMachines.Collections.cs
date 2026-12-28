@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
+                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
+                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
+                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
+                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -355,7 +355,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
+                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
+                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

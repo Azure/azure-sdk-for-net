@@ -22,6 +22,8 @@ namespace Azure.AI.AgentServer.Responses.Models
         private bool _previousResponseIdIsDefined;
         private string _instructions;
         private bool _instructionsIsDefined;
+        private string _safetyIdentifier;
+        private bool _safetyIdentifierIsDefined;
         private string _promptCacheKey;
         private bool _promptCacheKeyIsDefined;
         private object _promptCacheRetention;
@@ -43,18 +45,22 @@ namespace Azure.AI.AgentServer.Responses.Models
         /// <param name="input"></param>
         /// <param name="previousResponseId"></param>
         /// <param name="instructions"></param>
+        /// <param name="safetyIdentifier"></param>
+        /// <param name="image"> Request level image options. </param>
         /// <param name="promptCacheKey"></param>
         /// <param name="promptCacheRetention"></param>
         /// <param name="promptCacheOptions"></param>
         /// <param name="serviceTier"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
-        internal CompactResponseMethodPublicBody(string model, BinaryData input, string previousResponseId, string instructions, string promptCacheKey, object promptCacheRetention, object promptCacheOptions, object serviceTier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CompactResponseMethodPublicBody(string model, BinaryData input, string previousResponseId, string instructions, string safetyIdentifier, ImageOptionsParam image, string promptCacheKey, object promptCacheRetention, object promptCacheOptions, object serviceTier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Model = model;
             _input = input;
             _previousResponseId = previousResponseId;
             _instructions = instructions;
+            _safetyIdentifier = safetyIdentifier;
+            Image = image;
             _promptCacheKey = promptCacheKey;
             _promptCacheRetention = promptCacheRetention;
             _promptCacheOptions = promptCacheOptions;
@@ -132,6 +138,18 @@ namespace Azure.AI.AgentServer.Responses.Models
                 return _instructions;
             }
         }
+
+        /// <summary> Gets the SafetyIdentifier. </summary>
+        public string SafetyIdentifier
+        {
+            get
+            {
+                return _safetyIdentifier;
+            }
+        }
+
+        /// <summary> Request level image options. </summary>
+        public ImageOptionsParam Image { get; }
 
         /// <summary> Gets the PromptCacheKey. </summary>
         public string PromptCacheKey

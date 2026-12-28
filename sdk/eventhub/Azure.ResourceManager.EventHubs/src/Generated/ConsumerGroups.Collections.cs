@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.EventHubs
                     {
                         yield break;
                     }
-                    ConsumerGroupListResult result = ConsumerGroupListResult.FromResponse(response);
+                    EventHubsConsumerGroupListResult result = EventHubsConsumerGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EventHubsConsumerGroupData>.FromValues((IReadOnlyList<EventHubsConsumerGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.EventHubs
                     {
                         yield break;
                     }
-                    ConsumerGroupListResult result = ConsumerGroupListResult.FromResponse(response);
+                    EventHubsConsumerGroupListResult result = EventHubsConsumerGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EventHubsConsumerGroupData>.FromValues((IReadOnlyList<EventHubsConsumerGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

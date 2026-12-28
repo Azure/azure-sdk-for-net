@@ -36,8 +36,8 @@ namespace Azure.AI.Projects.Agents
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal VersionSelectorType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public VersionSelectorType Type { get; internal set; }
 
         /// <summary> The agent version to route traffic to. </summary>
         public string AgentVersion { get; set; }

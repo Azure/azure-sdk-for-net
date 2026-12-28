@@ -21,7 +21,7 @@ public class FunctionCallBuilderTests
     {
         var stream = CreateStream();
 
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
 
         Assert.That(fc, Is.Not.Null);
         XAssert.IsType<OutputItemFunctionCallBuilder>(fc);
@@ -32,7 +32,7 @@ public class FunctionCallBuilderTests
     {
         var stream = CreateStream();
 
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
 
         Assert.That(fc.OutputIndex, Is.EqualTo(0));
     }
@@ -43,7 +43,7 @@ public class FunctionCallBuilderTests
         var stream = CreateStream();
 
         var msg = stream.AddOutputItemMessage();      // index 0
-        var fc = stream.AddOutputItemFunctionCall("fn", "c1"); // index 1
+        var fc = stream.AddOutputItemFunctionCall("c1", "fn"); // index 1
 
         Assert.That(msg.OutputIndex, Is.EqualTo(0));
         Assert.That(fc.OutputIndex, Is.EqualTo(1));
@@ -54,7 +54,7 @@ public class FunctionCallBuilderTests
     {
         var stream = CreateStream();
 
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
 
         XAssert.StartsWith("fc_", fc.ItemId);
     }
@@ -64,7 +64,7 @@ public class FunctionCallBuilderTests
     {
         var stream = CreateStream();
 
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
 
         Assert.That(fc.Name, Is.EqualTo("get_weather"));
         Assert.That(fc.CallId, Is.EqualTo("call_001"));
@@ -77,7 +77,7 @@ public class FunctionCallBuilderTests
         stream.EmitCreated();   // seq 0
         stream.EmitInProgress(); // seq 1
 
-        var fc = stream.AddOutputItemFunctionCall("fn", "c1");
+        var fc = stream.AddOutputItemFunctionCall("c1", "fn");
         var evt = fc.EmitAdded(); // seq 2
 
         Assert.That(evt.SequenceNumber, Is.EqualTo(2));
@@ -89,7 +89,7 @@ public class FunctionCallBuilderTests
     public void EmitAdded_ReturnsOutputItemAddedEvent()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
 
         var evt = fc.EmitAdded();
 
@@ -100,7 +100,7 @@ public class FunctionCallBuilderTests
     public void EmitAdded_ContainsFunctionToolCallItem()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
 
         var evt = fc.EmitAdded();
 
@@ -116,7 +116,7 @@ public class FunctionCallBuilderTests
     public void EmitAdded_HasCorrectOutputIndex()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("fn", "c1");
+        var fc = stream.AddOutputItemFunctionCall("c1", "fn");
 
         var evt = fc.EmitAdded();
 
@@ -129,7 +129,7 @@ public class FunctionCallBuilderTests
     public void EmitArgumentsDelta_ReturnsDeltaEvent()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
 
         var evt = fc.EmitArgumentsDelta("{\"loc");
 
@@ -143,7 +143,7 @@ public class FunctionCallBuilderTests
     public void EmitArgumentsDone_ReturnsDoneEvent()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
 
         var evt = fc.EmitArgumentsDone("{\"location\":\"Seattle\"}");
 
@@ -160,7 +160,7 @@ public class FunctionCallBuilderTests
     public void EmitDone_ReturnsOutputItemDoneEvent()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
         fc.EmitAdded();
         fc.EmitArgumentsDone("{\"location\":\"Seattle\"}");
 
@@ -174,7 +174,7 @@ public class FunctionCallBuilderTests
     public void EmitDone_ContainsCompletedFunctionToolCall()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_001");
+        var fc = stream.AddOutputItemFunctionCall("call_001", "get_weather");
         fc.EmitAdded();
         fc.EmitArgumentsDone("{\"location\":\"Seattle\"}");
 
@@ -192,7 +192,7 @@ public class FunctionCallBuilderTests
     public void AllMethods_ShareMonotonicSequenceNumbers()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("fn", "c1");
+        var fc = stream.AddOutputItemFunctionCall("c1", "fn");
 
         var added = fc.EmitAdded();               // 0
         var delta1 = fc.EmitArgumentsDelta("{");   // 1

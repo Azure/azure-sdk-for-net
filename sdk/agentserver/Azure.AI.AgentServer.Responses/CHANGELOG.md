@@ -1,10 +1,10 @@
 # Release History
 
-## 1.0.0-beta.10 (Unreleased)
+## 1.0.0 (2026-12-07)
 
 ### Features Added
 - Preserve experimental (`AAAS005`) original-subject context during response handler execution, including active resilient tasks. Queued non-streaming steering turns and recovered tasks do not retain attribution.
-- Either `ResilientBackground` or `SteerableConversations` now activates the Core
+- Either `IsResilientBackgroundEnabled` or `IsSteeringEnabled` now activates the Core
   durable task runtime without a separate `SetResilientTasksEnabled()` call. Steering-only
   deployments retain durable task bookkeeping but mark interrupted background responses
   failed instead of re-invoking their handlers.
@@ -16,6 +16,7 @@
   supported through OpenAI's `ResponseImageDetailLevel` (`new ResponseImageDetailLevel("original")`).
 
 ### Breaking Changes
+- Updated the `Azure.AI.AgentServer.Core` dependency to `1.0.0`. See its [1.0.0 breaking changes](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Core/CHANGELOG.md#100-2026-11-24).
 - The package no longer emits its own copies of the OpenAI Responses models. Public handler,
   context, and event-stream APIs now use the shared types from the `OpenAI` package and
   `Azure.AI.Extensions.OpenAI`, so handlers and tests that referenced the removed types must
@@ -41,11 +42,12 @@
   previous model used `BinaryData`. When the output is sent as an array of content parts,
   `FunctionOutput` returns the newline-joined text of its text parts, while the original array
   (including `input_image` and `input_file` parts) is kept and sent back as-is when the item is
-  serialized, stored or replayed. `ResponseEventStream.OutputItemFunctionCallOutput` still takes
+  serialized, stored or replayed. `ResponseEventStream.EmitOutputItemFunctionCallOutput` still takes
   `BinaryData` as JSON: a JSON string is sent as its value and an array of content parts is sent
   as an array; any other value is sent as its UTF-8 text.
 - `CreateResponseRequest`, the argument of `ResponsesProvider.CreateResponseAsync`, is renamed to
-  `CreateResponsePersistRequest` (the old name is now used by a generated internal model). Its
+  `ResponseCreationContent` (the old name is now used by a generated internal model), and the
+  parameter is renamed from `request` to `content`. Its
   `Response` is an `OpenAI.Responses.ResponseResult` and its `InputItems` are
   `OpenAI.Responses.ResponseItem`, so custom `ResponsesProvider` implementations must update their
   override.
@@ -102,11 +104,53 @@
   `AdditionalInfo`, and `DebugInfo` are no longer exposed.
 
 - Core's `SetResilientTasksEnabled()` no longer activates Responses when both
-  Responses feature flags are disabled. Configure `ResilientBackground` or
-  `SteerableConversations` to opt in to task-backed Responses execution.
+  Responses feature flags are disabled. Configure `IsResilientBackgroundEnabled` or
+  `IsSteeringEnabled` to opt in to task-backed Responses execution.
+
+- API review renames and removals:
+  - `DataUrl` → `DataUri` (`IsDataUrl` → `IsDataUri`, `dataUrl` parameters → `dataUri`),
+    `InMemoryProviderOptions.EventStreamTtl` → `EventStreamTimeToLive`, and
+    `ResponseContextExtensions.NewImageGenCallItemId` → `NewImageGenerationCallItemId`.
+  - `ResponsesServerOptions` / `ResponsesServerSettings` `ResilientBackground` →
+    `IsResilientBackgroundEnabled` and `SteerableConversations` → `IsSteeringEnabled`. The
+    configuration keys are renamed to match.
+  - `ResourceNotFoundException(message, code, param)` and `Param` → `paramName` and `ParamName`,
+    matching `BadRequestException`.
+  - `ResponseEventStream.OutputItem*` convenience generators are renamed to `EmitOutputItem*`
+    (for example `EmitOutputItemMessage`, `EmitOutputItemFunctionCall`), and the builder
+    helpers `TextContent`, `RefusalContent`, `Arguments`, `Code`, `SummaryPart` and `Input` are
+    renamed to `EmitTextContent`, `EmitRefusalContent`, `EmitArguments`, `EmitCode`,
+    `EmitSummaryPart` and `EmitInput`. `OutputItemCustomToolCallBuilder.EmitInput` is now
+    `virtual`. `OutputItemMcpApprovalResponse`'s `approve` parameter is renamed to `approved`.
+  - `AddOutputItemFunctionCall` and `EmitOutputItemFunctionCall` now take `(callId, name, ...)`
+    instead of `(name, callId, ...)`, matching `AddOutputItemCustomToolCall` and OpenAI's
+    `CreateFunctionCallItem`. Both are strings, so positional callers must swap the arguments.
+  - `OutputItemImageGenCallBuilder` → `OutputItemImageGenerationCallBuilder`,
+    `AddOutputItemImageGenCall` → `AddOutputItemImageGenerationCall`,
+    `EmitPartialImage`'s `partialImageB64` parameter → `partialImageBase64`, and
+    `EmitDone`'s `result` parameter → `resultBase64`.
+  - `OutputIndex`, `ContentIndex`, `SummaryIndex` and `ResponseEventStream.NextSequenceNumber()`
+    are `int` instead of `long`, matching OpenAI.
+  - `ResponseItemAttributionExtensions` → `ResponsesModelExtensions`.
+  - `ResponsesModelFactory.ResponseObject` → `ResponseResult` and `ResponseErrorInfo` →
+    `ResponseError`; `ResponsesModelFactory.ResponseCreatedEvent` is removed.
+  - `SnapshotEmbeddedResponse`'s `evt` parameter is renamed to `update`.
+  - `WireFormatExtensions` and `WireFormatData` are internal.
+  - The experimental `CreateResponseOptions.AgentReference` / `AgentSessionId` and
+    `ResponseResult.AgentReference` extension properties are internal; use
+    `Azure.AI.Extensions.OpenAI`'s `CreateResponseOptions.Agent` / `SessionId` and
+    `ResponseResult.Agent`. The `ResponseResult.OutputText` extension property is removed.
+  - The experimental `CreateResponseExtensions` class and `ResponseExtensions.GetInstructionItems`
+    are internal.
+  - `McpToolCallStatus` is marked `[Experimental("OPENAI001")]`, like the `McpToolCallItem.Status`
+    extension property that returns it; code that uses it must acknowledge the `OPENAI001`
+    diagnostic. `McpToolCallItem.Status` returns `null` for status values this version does not
+    recognize instead of throwing.
 
 ### Bugs Fixed
-
+- The `StreamingResponseUpdate` `ItemId`, `OutputIndex`, `Delta` and `Input` extension properties
+  now read and assign the typed property when the runtime update type models it, so the wire
+  value and the typed property no longer disagree.
 - Preserved asynchronously replayed SSE events before reporting a resilient task's
   terminal persistence failure. The HTTP relay drains retained events through the
   failure-time watermark without closing the task stream needed for recovery.
@@ -120,7 +164,7 @@
   handoffs ([#63636](https://github.com/Azure/azure-sdk-for-net/issues/63636)).
 
 ### Other Changes
-- The package now depends on `OpenAI` 2.15.0 or later and on `Azure.AI.Extensions.OpenAI`,
+- The package now depends on `OpenAI` 2.15.0 or later and on `Azure.AI.Extensions.OpenAI` 3.0.0 or later,
   because their types appear in its public API. Applications that pin an older `OpenAI` version
   must raise it.
 - Request validation now covers eight more tool types from the Foundry spec (`a2a`,

@@ -373,7 +373,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTest result = (PagedTest)response;
+                    PagedLoadTest result = (PagedLoadTest)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -470,7 +470,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTest result = (PagedTest)response;
+                    PagedLoadTest result = (PagedLoadTest)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -568,7 +568,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTest result = (PagedTest)response;
+                    PagedLoadTest result = (PagedLoadTest)response;
                     nextPage = result.NextLink;
                     yield return Page<LoadTest>.FromValues((IReadOnlyList<LoadTest>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -660,7 +660,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTest result = (PagedTest)response;
+                    PagedLoadTest result = (PagedLoadTest)response;
                     nextPage = result.NextLink;
                     yield return Page<LoadTest>.FromValues((IReadOnlyList<LoadTest>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1094,7 +1094,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTrigger result = (PagedTrigger)response;
+                    PagedLoadTestingTrigger result = (PagedLoadTestingTrigger)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1183,7 +1183,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTrigger result = (PagedTrigger)response;
+                    PagedLoadTestingTrigger result = (PagedLoadTestingTrigger)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1273,7 +1273,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTrigger result = (PagedTrigger)response;
+                    PagedLoadTestingTrigger result = (PagedLoadTestingTrigger)response;
                     nextPage = result.NextLink;
                     yield return Page<LoadTestingTrigger>.FromValues((IReadOnlyList<LoadTestingTrigger>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1357,7 +1357,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTrigger result = (PagedTrigger)response;
+                    PagedLoadTestingTrigger result = (PagedLoadTestingTrigger)response;
                     nextPage = result.NextLink;
                     yield return Page<LoadTestingTrigger>.FromValues((IReadOnlyList<LoadTestingTrigger>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

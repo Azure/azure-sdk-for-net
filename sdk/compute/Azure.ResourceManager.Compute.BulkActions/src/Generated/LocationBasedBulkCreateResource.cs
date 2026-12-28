@@ -218,20 +218,20 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ComputeBulkOperationResult"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ComputeBulkOperationResult> VirtualMachinesGetOperationStatusAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ComputeBulkOperationResult> GetVirtualMachineOperationStatusesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new BulkCreate.VirtualMachinesGetOperationStatusAsyncCollectionResultOfT(
+            return new BulkCreate.GetVirtualMachineOperationStatusesAsyncCollectionResultOfT(
                 _bulkCreateRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "LocationBasedBulkCreateResource.VirtualMachinesGetOperationStatus");
+                "LocationBasedBulkCreateResource.GetVirtualMachineOperationStatuses");
         }
 
         /// <summary>
@@ -257,20 +257,20 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ComputeBulkOperationResult"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ComputeBulkOperationResult> VirtualMachinesGetOperationStatus(CancellationToken cancellationToken = default)
+        public virtual Pageable<ComputeBulkOperationResult> GetVirtualMachineOperationStatuses(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new BulkCreate.VirtualMachinesGetOperationStatusCollectionResultOfT(
+            return new BulkCreate.GetVirtualMachineOperationStatusesCollectionResultOfT(
                 _bulkCreateRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "LocationBasedBulkCreateResource.VirtualMachinesGetOperationStatus");
+                "LocationBasedBulkCreateResource.GetVirtualMachineOperationStatuses");
         }
 
         /// <summary>

@@ -14,11 +14,11 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The connector service type is AzureBlobStorageSourceConnector. </summary>
-    public partial class AzureBlobStorageSourceConnectorServiceInfo : ConnectorServiceTypeInfoBase, IJsonModel<AzureBlobStorageSourceConnectorServiceInfo>
+    public partial class AzureBlobStorageSourceConnectorServiceInfo : ConfluentConnectorServiceTypeInfo, IJsonModel<AzureBlobStorageSourceConnectorServiceInfo>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ConnectorServiceTypeInfoBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AzureBlobStorageSourceConnectorServiceInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ConnectorServiceTypeInfoBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AzureBlobStorageSourceConnectorServiceInfo>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

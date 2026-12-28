@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    SolutionTemplateListResult result = SolutionTemplateListResult.FromResponse(response);
+                    EdgeSolutionTemplateListResult result = EdgeSolutionTemplateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSolutionTemplateData>.FromValues((IReadOnlyList<EdgeSolutionTemplateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    SolutionTemplateListResult result = SolutionTemplateListResult.FromResponse(response);
+                    EdgeSolutionTemplateListResult result = EdgeSolutionTemplateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSolutionTemplateData>.FromValues((IReadOnlyList<EdgeSolutionTemplateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    SolutionTemplateListResult result = SolutionTemplateListResult.FromResponse(response);
+                    EdgeSolutionTemplateListResult result = EdgeSolutionTemplateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSolutionTemplateData>.FromValues((IReadOnlyList<EdgeSolutionTemplateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    SolutionTemplateListResult result = SolutionTemplateListResult.FromResponse(response);
+                    EdgeSolutionTemplateListResult result = EdgeSolutionTemplateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSolutionTemplateData>.FromValues((IReadOnlyList<EdgeSolutionTemplateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

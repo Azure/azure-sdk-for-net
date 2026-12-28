@@ -87,6 +87,9 @@ namespace Azure.Storage
         public static InvalidOperationException SasBuilderEmptyParam(string builderName, string paramName, string sasType)
             => new InvalidOperationException($"SAS Uri cannot be generated. {builderName}.{paramName} cannot be set to create a {sasType} SAS.");
 
+        public static InvalidOperationException SasParameterRequiresUserDelegation(string builderName, string paramName)
+            => new InvalidOperationException($"{builderName}.{paramName} is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential.");
+
         public static InvalidOperationException SasIncorrectResourceType(string builderName, string builderParam, string value, string clientName)
             => new InvalidOperationException($"SAS Uri cannot be generated. Expected {builderName}.{builderParam} to be set to {value} to generate " +
                 $"the respective SAS for the client, {clientName}");

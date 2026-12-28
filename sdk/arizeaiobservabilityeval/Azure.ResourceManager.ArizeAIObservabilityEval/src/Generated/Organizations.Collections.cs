@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    ArizeAIObservabilityEvalOrganizationListResult result = ArizeAIObservabilityEvalOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ArizeAIObservabilityEvalOrganizationData>.FromValues((IReadOnlyList<ArizeAIObservabilityEvalOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    ArizeAIObservabilityEvalOrganizationListResult result = ArizeAIObservabilityEvalOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ArizeAIObservabilityEvalOrganizationData>.FromValues((IReadOnlyList<ArizeAIObservabilityEvalOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    ArizeAIObservabilityEvalOrganizationListResult result = ArizeAIObservabilityEvalOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ArizeAIObservabilityEvalOrganizationData>.FromValues((IReadOnlyList<ArizeAIObservabilityEvalOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    ArizeAIObservabilityEvalOrganizationListResult result = ArizeAIObservabilityEvalOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ArizeAIObservabilityEvalOrganizationData>.FromValues((IReadOnlyList<ArizeAIObservabilityEvalOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

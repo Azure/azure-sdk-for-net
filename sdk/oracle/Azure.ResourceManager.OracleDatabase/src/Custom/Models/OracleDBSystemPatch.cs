@@ -12,6 +12,21 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         // TODO: Remove this workaround after https://github.com/microsoft/typespec/issues/11696 is fixed.
         /// <summary> The source of the DB system update. </summary>
         [CodeGenMember("DBSystemUpdateSource")]
-        public DBSystemSourceType? DbSystemUpdateSource { get; set; }
+        public DBSystemSourceType? DbSystemUpdateSource
+        {
+            get => Properties?.Source;
+            set
+            {
+                if (value.HasValue)
+                {
+                    Properties ??= new DBSystemUpdateProperties();
+                }
+
+                if (Properties != null)
+                {
+                    Properties.Source = value;
+                }
+            }
+        }
     }
 }

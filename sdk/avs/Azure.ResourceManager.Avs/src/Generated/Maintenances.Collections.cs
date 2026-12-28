@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    MaintenanceListResult result = MaintenanceListResult.FromResponse(response);
+                    AvsMaintenanceListResult result = AvsMaintenanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsMaintenanceData>.FromValues((IReadOnlyList<AvsMaintenanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    MaintenanceListResult result = MaintenanceListResult.FromResponse(response);
+                    AvsMaintenanceListResult result = AvsMaintenanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsMaintenanceData>.FromValues((IReadOnlyList<AvsMaintenanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

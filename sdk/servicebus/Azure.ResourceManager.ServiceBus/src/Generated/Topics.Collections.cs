@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ServiceBus
                     {
                         yield break;
                     }
-                    SBAuthorizationRuleListResult result = SBAuthorizationRuleListResult.FromResponse(response);
+                    ServiceBusAuthorizationRuleListResult result = ServiceBusAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceBusAuthorizationRuleData>.FromValues((IReadOnlyList<ServiceBusAuthorizationRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ServiceBus
                     {
                         yield break;
                     }
-                    SBAuthorizationRuleListResult result = SBAuthorizationRuleListResult.FromResponse(response);
+                    ServiceBusAuthorizationRuleListResult result = ServiceBusAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceBusAuthorizationRuleData>.FromValues((IReadOnlyList<ServiceBusAuthorizationRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.ServiceBus
                     {
                         yield break;
                     }
-                    SBTopicListResult result = SBTopicListResult.FromResponse(response);
+                    ServiceBusTopicListResult result = ServiceBusTopicListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceBusTopicData>.FromValues((IReadOnlyList<ServiceBusTopicData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -312,7 +312,7 @@ namespace Azure.ResourceManager.ServiceBus
                     {
                         yield break;
                     }
-                    SBTopicListResult result = SBTopicListResult.FromResponse(response);
+                    ServiceBusTopicListResult result = ServiceBusTopicListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceBusTopicData>.FromValues((IReadOnlyList<ServiceBusTopicData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

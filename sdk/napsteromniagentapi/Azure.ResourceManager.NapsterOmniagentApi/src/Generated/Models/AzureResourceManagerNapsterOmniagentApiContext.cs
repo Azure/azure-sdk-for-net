@@ -27,7 +27,6 @@ namespace Azure.ResourceManager.NapsterOmniagentApi
     [ModelReaderWriterBuildable(typeof(NapsterPartnerProperties))]
     [ModelReaderWriterBuildable(typeof(NapsterSingleSignOnProperties))]
     [ModelReaderWriterBuildable(typeof(NapsterUserDetails))]
-    [ModelReaderWriterBuildable(typeof(OrganizationResourceListResult))]
     [ModelReaderWriterBuildable(typeof(SaaSInfo))]
     [ModelReaderWriterBuildable(typeof(SaaSResourceDetailsData))]
     [ModelReaderWriterBuildable(typeof(SystemData))]

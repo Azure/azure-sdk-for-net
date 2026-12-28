@@ -10,8 +10,8 @@ namespace Azure.AI.Projects.Agents;
 [CodeGenSuppress("GetMemoryStoresClient")]
 [CodeGenSuppress("GetProjectAgentSkillsClient")]
 [CodeGenSuppress("GetAgentOptimizationJobsClient")]
-[CodeGenSuppress("GetBetaVoiceAgentsConversationsClient")]
-[CodeGenSuppress("GetBetaVoiceAgentsTelephonyClient")]
+[CodeGenSuppress("GetVoiceAgentsConversationsClient")]
+[CodeGenSuppress("GetVoiceAgentsTelephonyClient")]
 [CodeGenSuppress("GetInternalBetaClient")]
 [CodeGenSuppress("GetAgentOptimizationJobCandidatesClient")]
 [CodeGenSuppress("_cachedAgentClient")]
@@ -19,8 +19,8 @@ namespace Azure.AI.Projects.Agents;
 [CodeGenSuppress("_cachedMemoryStores")]
 [CodeGenSuppress("_cachedProjectAgentSkills")]
 [CodeGenSuppress("_cachedAgentOptimizationJobs")]
-[CodeGenSuppress("_cachedBetaVoiceAgentsConversations")]
-[CodeGenSuppress("_cachedBetaVoiceAgentsTelephony")]
+[CodeGenSuppress("_cachedVoiceAgentsConversations")]
+[CodeGenSuppress("_cachedVoiceAgentsTelephony")]
 [CodeGenSuppress("_cachedAgentOptimizationJobCandidates")]
 internal partial class InternalProjectsClient
 {

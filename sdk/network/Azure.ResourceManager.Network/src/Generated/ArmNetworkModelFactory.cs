@@ -13094,9 +13094,9 @@ namespace Azure.ResourceManager.Network.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && resourceType0 is null && publicDnsZones is null && serviceTags is null && readinessState is null && outboundSupported is null && description is null ? default : new PerimeterAssociableResourceProperties(
+                displayName is null && publicDnsZones is null && serviceTags is null && readinessState is null && outboundSupported is null && description is null ? default : new PerimeterAssociableResourceProperties(
                     displayName,
-                    resourceType0,
+                    default,
                     (publicDnsZones ?? new ChangeTrackingList<string>()).ToList(),
                     (serviceTags ?? new ChangeTrackingList<string>()).ToList(),
                     readinessState,

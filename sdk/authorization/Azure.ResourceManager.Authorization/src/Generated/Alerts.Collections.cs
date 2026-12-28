@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    AlertListResult result = AlertListResult.FromResponse(response);
+                    RoleManagementAlertListResult result = RoleManagementAlertListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RoleManagementAlertData>.FromValues((IReadOnlyList<RoleManagementAlertData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    AlertListResult result = AlertListResult.FromResponse(response);
+                    RoleManagementAlertListResult result = RoleManagementAlertListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RoleManagementAlertData>.FromValues((IReadOnlyList<RoleManagementAlertData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

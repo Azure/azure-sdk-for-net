@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ArtifactSigning
                     {
                         yield break;
                     }
-                    CertificateProfileListResult result = CertificateProfileListResult.FromResponse(response);
+                    ArtifactSigningCertificateProfileListResult result = ArtifactSigningCertificateProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ArtifactSigningCertificateProfileData>.FromValues((IReadOnlyList<ArtifactSigningCertificateProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ArtifactSigning
                     {
                         yield break;
                     }
-                    CertificateProfileListResult result = CertificateProfileListResult.FromResponse(response);
+                    ArtifactSigningCertificateProfileListResult result = ArtifactSigningCertificateProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ArtifactSigningCertificateProfileData>.FromValues((IReadOnlyList<ArtifactSigningCertificateProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

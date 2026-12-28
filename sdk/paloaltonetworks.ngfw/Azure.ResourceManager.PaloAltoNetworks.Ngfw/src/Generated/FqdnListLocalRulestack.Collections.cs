@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    FqdnListLocalRulestackResourceListResult result = FqdnListLocalRulestackResourceListResult.FromResponse(response);
+                    LocalRulestackFqdnListResult result = LocalRulestackFqdnListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LocalRulestackFqdnData>.FromValues((IReadOnlyList<LocalRulestackFqdnData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    FqdnListLocalRulestackResourceListResult result = FqdnListLocalRulestackResourceListResult.FromResponse(response);
+                    LocalRulestackFqdnListResult result = LocalRulestackFqdnListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LocalRulestackFqdnData>.FromValues((IReadOnlyList<LocalRulestackFqdnData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

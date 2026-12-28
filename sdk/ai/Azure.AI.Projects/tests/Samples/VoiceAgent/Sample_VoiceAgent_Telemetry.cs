@@ -20,7 +20,6 @@ using OpenTelemetry;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 
-#pragma warning disable AAIP001
 #pragma warning disable AAIP002
 #pragma warning disable OPENAI002
 
@@ -259,7 +258,7 @@ public class Sample_VoiceAgent_Telemetry : SamplesBase
                     }
                 }
 
-                BetaVoiceAgentsConversations conversations = projectClient.AgentAdministrationClient.GetBetaVoiceAgentEndpointConversations();
+                VoiceAgentsConversations conversations = projectClient.AgentAdministrationClient.GetVoiceAgentEndpointConversations();
                 ClientResult<VoiceConversation> conversation = await conversations.GetAgentConversationAsync(
                     agentName, conversationId, timeout.Token);
                 Console.WriteLine($"GET stored conversation: HTTP {conversation.GetRawResponse().Status}");

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Dns
                     {
                         yield break;
                     }
-                    ZoneListResult result = ZoneListResult.FromResponse(response);
+                    DnsZoneListResult result = DnsZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsZoneData>.FromValues((IReadOnlyList<DnsZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Dns
                     {
                         yield break;
                     }
-                    ZoneListResult result = ZoneListResult.FromResponse(response);
+                    DnsZoneListResult result = DnsZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsZoneData>.FromValues((IReadOnlyList<DnsZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.Dns
                     {
                         yield break;
                     }
-                    ZoneListResult result = ZoneListResult.FromResponse(response);
+                    DnsZoneListResult result = DnsZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsZoneData>.FromValues((IReadOnlyList<DnsZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Dns
                     {
                         yield break;
                     }
-                    ZoneListResult result = ZoneListResult.FromResponse(response);
+                    DnsZoneListResult result = DnsZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsZoneData>.FromValues((IReadOnlyList<DnsZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

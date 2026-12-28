@@ -148,10 +148,10 @@ namespace Azure.ResourceManager.ManagedOps.Models
             }
             ManagedOpsChangeTrackingInformation changeTrackingAndInventory = default;
             ManagedOpsAzureMonitorInformation azureMonitorInsights = default;
-            UpdateManagerInformation azureUpdateManager = default;
-            GuestConfigurationInformation azurePolicyAndMachineConfiguration = default;
-            DefenderForServersInformation defenderForServers = default;
-            DefenderCspmInformation defenderCspm = default;
+            ManagedOpsUpdateManagerInformation azureUpdateManager = default;
+            ManagedOpsGuestConfigurationInformation azurePolicyAndMachineConfiguration = default;
+            ManagedOpsDefenderForServersInformation defenderForServers = default;
+            ManagedOpsDefenderCspmInformation defenderCspm = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
                     {
                         continue;
                     }
-                    azureUpdateManager = UpdateManagerInformation.DeserializeUpdateManagerInformation(prop.Value, options);
+                    azureUpdateManager = ManagedOpsUpdateManagerInformation.DeserializeManagedOpsUpdateManagerInformation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azurePolicyAndMachineConfiguration"u8))
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
                     {
                         continue;
                     }
-                    azurePolicyAndMachineConfiguration = GuestConfigurationInformation.DeserializeGuestConfigurationInformation(prop.Value, options);
+                    azurePolicyAndMachineConfiguration = ManagedOpsGuestConfigurationInformation.DeserializeManagedOpsGuestConfigurationInformation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("defenderForServers"u8))
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
                     {
                         continue;
                     }
-                    defenderForServers = DefenderForServersInformation.DeserializeDefenderForServersInformation(prop.Value, options);
+                    defenderForServers = ManagedOpsDefenderForServersInformation.DeserializeManagedOpsDefenderForServersInformation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("defenderCspm"u8))
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
                     {
                         continue;
                     }
-                    defenderCspm = DefenderCspmInformation.DeserializeDefenderCspmInformation(prop.Value, options);
+                    defenderCspm = ManagedOpsDefenderCspmInformation.DeserializeManagedOpsDefenderCspmInformation(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

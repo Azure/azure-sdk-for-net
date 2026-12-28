@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.EventHubs
                     {
                         yield break;
                     }
-                    AuthorizationRuleListResult result = AuthorizationRuleListResult.FromResponse(response);
+                    EventHubsAuthorizationRuleListResult result = EventHubsAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EventHubsAuthorizationRuleData>.FromValues((IReadOnlyList<EventHubsAuthorizationRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.EventHubs
                     {
                         yield break;
                     }
-                    AuthorizationRuleListResult result = AuthorizationRuleListResult.FromResponse(response);
+                    EventHubsAuthorizationRuleListResult result = EventHubsAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EventHubsAuthorizationRuleData>.FromValues((IReadOnlyList<EventHubsAuthorizationRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

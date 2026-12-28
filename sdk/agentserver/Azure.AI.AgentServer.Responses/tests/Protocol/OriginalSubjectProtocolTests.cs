@@ -26,8 +26,8 @@ public class OriginalSubjectProtocolTests
         var handler = new TestHandler { EventFactory = (_, context, ct) => Events(context, ct) };
         using var factory = new TestWebApplicationFactory(handler, configureOptions: options =>
         {
-            options.ResilientBackground = true;
-            options.SteerableConversations = true;
+            options.IsResilientBackgroundEnabled = true;
+            options.IsSteeringEnabled = true;
         });
         using var client = factory.CreateClient();
         string conversation = "subject-" + Guid.NewGuid().ToString("N");
@@ -97,7 +97,7 @@ public class OriginalSubjectProtocolTests
         handler.EventFactory = (_, context, ct) => Events(context, ct);
         using var factory = new TestWebApplicationFactory(
             handler,
-            configureOptions: options => options.ResilientBackground = resilient);
+            configureOptions: options => options.IsResilientBackgroundEnabled = resilient);
         using var client = factory.CreateClient();
 
         async IAsyncEnumerable<ResponseStreamEvent> Events(

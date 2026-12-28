@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    ScopedResourceListResult result = ScopedResourceListResult.FromResponse(response);
+                    MonitorPrivateLinkScopedResourceListResult result = MonitorPrivateLinkScopedResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorPrivateLinkScopedResourceData>.FromValues((IReadOnlyList<MonitorPrivateLinkScopedResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    ScopedResourceListResult result = ScopedResourceListResult.FromResponse(response);
+                    MonitorPrivateLinkScopedResourceListResult result = MonitorPrivateLinkScopedResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorPrivateLinkScopedResourceData>.FromValues((IReadOnlyList<MonitorPrivateLinkScopedResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -471,12 +471,12 @@ namespace Azure.AI.Discovery
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PagedOperation> GetOperations(string projectName, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
+        public virtual Response<PagedWorkspaceOperation> GetOperations(string projectName, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetOperations(projectName, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedOperation)result, result);
+            return Response.FromValue((PagedWorkspaceOperation)result, result);
         }
 
         /// <summary> List tool runs. </summary>
@@ -488,12 +488,12 @@ namespace Azure.AI.Discovery
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PagedOperation>> GetOperationsAsync(string projectName, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PagedWorkspaceOperation>> GetOperationsAsync(string projectName, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetOperationsAsync(projectName, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedOperation)result, result);
+            return Response.FromValue((PagedWorkspaceOperation)result, result);
         }
 
         /// <summary>

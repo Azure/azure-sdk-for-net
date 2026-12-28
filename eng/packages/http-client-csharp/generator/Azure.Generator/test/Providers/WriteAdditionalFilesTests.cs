@@ -61,20 +61,20 @@ namespace Azure.Generator.Tests.Providers
             Assert.IsFalse(content.Contains("an [Microsoft Azure subscription]"));
         }
 
-        [Test]
-        public void GetTestProjectFileContentUsesAzureTemplate()
+        [TestCase("sdk", "SdkTestProject")]
+        [TestCase("eng", "NonSdkTestProject")]
+        public void GetTestProjectFileContentUsesAzureTemplate(string outputFolder, string testDataName)
         {
-            var scaffolding = new TestableNewAzureProjectScaffolding();
-            string content = scaffolding.TestGetTestProjectFileContent();
+            const string packageName = "Azure.Test.Package";
+            string testDirectory = TestContext.CurrentContext.TestDirectory;
+            MockHelpers.LoadMockGenerator(
+                configurationJson: $$"""{ "package-name": "{{packageName}}" }""",
+                outputDirectory: Path.Combine(Path.GetPathRoot(testDirectory)!, "repo", outputFolder, "service", packageName));
 
-            Assert.IsTrue(content.Contains("<TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>"));
-            Assert.IsTrue(content.Contains("<IsTestProject>true</IsTestProject>"));
-            Assert.IsFalse(content.Contains("<NoWarn>"));
-            Assert.IsTrue(content.Contains("<ProjectReference Include=\"$(AzureCoreTestFramework)\" />"));
-            Assert.IsTrue(content.Contains("<ProjectReference Include=\"..\\src\\Samples.csproj\" />"));
-            Assert.IsTrue(content.Contains("<PackageReference Include=\"Moq\" />"));
-            Assert.IsFalse(content.Contains("SessionRecords"));
-            Assert.IsTrue(content.EndsWith("\n"));
+            string expected = File.ReadAllText(Path.Combine(testDirectory, "Providers", "TestData", nameof(WriteAdditionalFilesTests), $"{testDataName}.csproj"));
+            string actual = new TestableNewAzureProjectScaffolding().TestGetTestProjectFileContent();
+
+            Assert.That(actual.Replace("\r\n", "\n"), Is.EqualTo(expected.Replace("\r\n", "\n")));
         }
 
         [Test]

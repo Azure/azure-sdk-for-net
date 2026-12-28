@@ -554,6 +554,23 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
+        /// <summary> Specifies the type of LDAP server for a given NFS volume. </summary>
+        public NetAppLdapServerType? LdapServerType
+        {
+            get
+            {
+                return Properties is null ? default : Properties.LdapServerType;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new VolumeProperties();
+                }
+                Properties.LdapServerType = value;
+            }
+        }
+
         /// <summary> Specifies whether Cool Access(tiering) is enabled for the volume. </summary>
         public bool? IsCoolAccessEnabled
         {
@@ -942,6 +959,23 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
+        /// <summary> Specifies whether the volume operates in Breakthrough Mode. </summary>
+        public BreakthroughMode? BreakthroughMode
+        {
+            get
+            {
+                return Properties is null ? default : Properties.BreakthroughMode;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new VolumeProperties();
+                }
+                Properties.BreakthroughMode = value;
+            }
+        }
+
         /// <summary> Specifies the workload application type. </summary>
         public NetAppVolumeWorkloadApplicationType? WorkloadApplicationType
         {
@@ -973,7 +1007,7 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary> Indicates whether this volume is designated as an origin for cache volumes. </summary>
-        public OriginVolume? GeoNamespaceOriginVolume
+        public NetAppOriginVolumeState? GeoNamespaceOriginVolume
         {
             get
             {

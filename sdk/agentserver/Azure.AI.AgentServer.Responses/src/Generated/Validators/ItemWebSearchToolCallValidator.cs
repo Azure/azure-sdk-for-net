@@ -31,10 +31,8 @@ internal static partial class ItemWebSearchToolCallValidator
             return ValidationResult.Failure(errors);
         }
 
-        // Required: action
-        if (!element.TryGetProperty("action", out var actionProp))
-            errors.Add(new ValidationError("$.action", "Required property 'action' is missing"));
-        else
+        // Optional: action
+        if (element.TryGetProperty("action", out var actionProp))
         {
             if (actionProp.ValueKind != JsonValueKind.Object)
                 errors.Add(new ValidationError("$.action", $"Expected object, got {actionProp.ValueKind}"));

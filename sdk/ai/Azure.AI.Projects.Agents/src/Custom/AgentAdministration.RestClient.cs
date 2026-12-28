@@ -182,7 +182,13 @@ public partial class AgentAdministrationClient
         using var otelScope = OpenTelemetryScope.StartCreateAgentVersion(_endpoint, agentName, content, options);
         try
         {
-            using PipelineMessage message = CreateCreateAgentVersionFromCodeRequest(agentName, codeZipSha256, content, contentType, options);
+            using PipelineMessage message = CreateCreateAgentVersionFromCodeRequest(
+                agentName: agentName,
+                codeZipSha256: codeZipSha256,
+                content: content,
+                contentType: contentType,
+                foundryFeatures: default,
+                options: options);
             ClientResult result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);
             return result;
@@ -221,7 +227,13 @@ public partial class AgentAdministrationClient
         using var otelScope = OpenTelemetryScope.StartCreateAgentVersion(_endpoint, agentName, content, options);
         try
         {
-            using PipelineMessage message = CreateCreateAgentVersionFromCodeRequest(agentName, codeZipSha256, content, contentType, options);
+            using PipelineMessage message = CreateCreateAgentVersionFromCodeRequest(
+                agentName: agentName,
+                codeZipSha256: codeZipSha256,
+                content: content,
+                contentType: contentType,
+                foundryFeatures: default,
+                options: options);
             ClientResult result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);
             return result;
@@ -258,7 +270,11 @@ public partial class AgentAdministrationClient
 
         try
         {
-            using PipelineMessage message = CreateCreateAgentVersionFromManifestRequest(agentName, content, options);
+            using PipelineMessage message = CreateCreateAgentVersionFromManifestRequest(
+                agentName: agentName,
+                content: content,
+                foundryFeatures: default,
+                options: options);
             var result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);
             return result;
@@ -295,7 +311,11 @@ public partial class AgentAdministrationClient
 
         try
         {
-            using PipelineMessage message = CreateCreateAgentVersionFromManifestRequest(agentName, content, options);
+            using PipelineMessage message = CreateCreateAgentVersionFromManifestRequest(
+                agentName: agentName,
+                content: content,
+                foundryFeatures: default,
+                options: options);
             var result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);
             return result;
@@ -329,7 +349,10 @@ public partial class AgentAdministrationClient
 
         try
         {
-            using PipelineMessage message = CreateCreateAgentFromManifestRequest(content, options);
+            using PipelineMessage message = CreateCreateAgentFromManifestRequest(
+                content: content,
+                foundryFeatures: default,
+                options:options);
             var result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             otelScope?.RecordCreateAgentResponse(result, message.BufferResponse);
             return result;
@@ -363,7 +386,10 @@ public partial class AgentAdministrationClient
 
         try
         {
-            using PipelineMessage message = CreateCreateAgentFromManifestRequest(content, options);
+            using PipelineMessage message = CreateCreateAgentFromManifestRequest(
+                content: content,
+                foundryFeatures: default,
+                options: options);
             var result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             otelScope?.RecordCreateAgentResponse(result, message.BufferResponse);
             return result;
@@ -508,7 +534,11 @@ public partial class AgentAdministrationClient
 
         try
         {
-            using PipelineMessage message = CreateUpdateAgentFromManifestRequest(agentName, content, options);
+            using PipelineMessage message = CreateUpdateAgentFromManifestRequest(
+                agentName: agentName,
+                content: content,
+                foundryFeatures: default,
+                options: options);
             var result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             otelScope?.RecordUpdateAgentResponse(result, message.BufferResponse);
             return result;
@@ -545,7 +575,11 @@ public partial class AgentAdministrationClient
 
         try
         {
-            using PipelineMessage message = CreateUpdateAgentFromManifestRequest(agentName, content, options);
+            using PipelineMessage message = CreateUpdateAgentFromManifestRequest(
+                agentName: agentName,
+                content: content,
+                foundryFeatures: default,
+                options: options);
             var result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             otelScope?.RecordUpdateAgentResponse(result, message.BufferResponse);
             return result;

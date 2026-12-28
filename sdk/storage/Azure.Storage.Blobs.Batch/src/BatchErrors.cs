@@ -53,6 +53,12 @@ namespace Azure.Storage.Blobs.Specialized
         public static ArgumentException HeaderValueCannotContainCrlf(string headerName) =>
             new ArgumentException($"The value of header '{headerName}' cannot contain CR or LF characters.");
 
+        public static ArgumentException HeaderNameCannotContainCrlf() =>
+            new ArgumentException("A header name cannot contain CR or LF characters.");
+
+        public static ArgumentException RequestTargetCannotContainControlCharacters() =>
+            new ArgumentException("The request path and query cannot contain whitespace or control characters, including CR or LF.");
+
         private class BatchRequestFailedDetailsParser : RequestFailedDetailsParser
         {
             public override bool TryParse(Response response, out ResponseError error, out IDictionary<string, string> data)

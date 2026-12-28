@@ -4,12 +4,18 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.ComponentModel;
+using System.Text.Json;
 using Microsoft.TypeSpec.Generator.Customizations;
 
 // NOTE: The following customization is intentionally retained for backward compatibility.
 namespace Azure.ResourceManager.ContainerRegistry.Models
 {
+    // Serialize RegistryUri using OriginalString so bare hostnames (such as 'mcr.microsoft.com')
+    // and absolute addresses (such as explicit ports or mixed-case hosts) preserve the exact text
+    // supplied via RegistryAddress instead of throwing or normalizing through AbsoluteUri.
+    [CodeGenSerialization(nameof(RegistryUri), "registryUri", SerializationValueHook = nameof(WriteRegistryUri))]
     public partial class ContainerRegistryImportSource
     {
         /// <summary> The address of the source registry (e.g. 'mcr.microsoft.com'). </summary>
@@ -27,5 +33,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             get => RegistryUri?.OriginalString;
             set => RegistryUri = value == null ? null : new Uri(value, UriKind.RelativeOrAbsolute);
         }
+
+        private void WriteRegistryUri(Utf8JsonWriter writer, ModelReaderWriterOptions options) =>
+            writer.WriteStringValue(RegistryUri.OriginalString);
     }
 }

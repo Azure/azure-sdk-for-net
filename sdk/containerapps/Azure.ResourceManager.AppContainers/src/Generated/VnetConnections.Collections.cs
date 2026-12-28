@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.AppContainers
                     {
                         yield break;
                     }
-                    VnetConnectionListResult result = VnetConnectionListResult.FromResponse(response);
+                    SandboxGroupVnetConnectionListResult result = SandboxGroupVnetConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SandboxGroupVnetConnectionData>.FromValues((IReadOnlyList<SandboxGroupVnetConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.AppContainers
                     {
                         yield break;
                     }
-                    VnetConnectionListResult result = VnetConnectionListResult.FromResponse(response);
+                    SandboxGroupVnetConnectionListResult result = SandboxGroupVnetConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SandboxGroupVnetConnectionData>.FromValues((IReadOnlyList<SandboxGroupVnetConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

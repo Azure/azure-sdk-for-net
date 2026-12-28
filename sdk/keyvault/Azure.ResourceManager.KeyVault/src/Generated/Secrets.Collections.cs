@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.KeyVault
                     {
                         yield break;
                     }
-                    SecretListResult result = SecretListResult.FromResponse(response);
+                    KeyVaultSecretListResult result = KeyVaultSecretListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KeyVaultSecretData>.FromValues((IReadOnlyList<KeyVaultSecretData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.KeyVault
                     {
                         yield break;
                     }
-                    SecretListResult result = SecretListResult.FromResponse(response);
+                    KeyVaultSecretListResult result = KeyVaultSecretListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KeyVaultSecretData>.FromValues((IReadOnlyList<KeyVaultSecretData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

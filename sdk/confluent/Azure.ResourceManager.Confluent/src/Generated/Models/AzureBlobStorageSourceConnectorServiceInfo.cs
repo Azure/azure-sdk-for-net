@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The connector service type is AzureBlobStorageSourceConnector. </summary>
-    public partial class AzureBlobStorageSourceConnectorServiceInfo : ConnectorServiceTypeInfoBase
+    public partial class AzureBlobStorageSourceConnectorServiceInfo : ConfluentConnectorServiceTypeInfo
     {
         /// <summary> Initializes a new instance of <see cref="AzureBlobStorageSourceConnectorServiceInfo"/>. </summary>
         public AzureBlobStorageSourceConnectorServiceInfo() : base(ConnectorServiceType.AzureBlobStorageSourceConnector)

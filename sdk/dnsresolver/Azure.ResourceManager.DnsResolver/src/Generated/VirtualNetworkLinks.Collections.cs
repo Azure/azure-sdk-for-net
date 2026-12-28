@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DnsResolver
                     {
                         yield break;
                     }
-                    VirtualNetworkLinkListResult result = VirtualNetworkLinkListResult.FromResponse(response);
+                    DnsForwardingRulesetVirtualNetworkLinkListResult result = DnsForwardingRulesetVirtualNetworkLinkListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsForwardingRulesetVirtualNetworkLinkData>.FromValues((IReadOnlyList<DnsForwardingRulesetVirtualNetworkLinkData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DnsResolver
                     {
                         yield break;
                     }
-                    VirtualNetworkLinkListResult result = VirtualNetworkLinkListResult.FromResponse(response);
+                    DnsForwardingRulesetVirtualNetworkLinkListResult result = DnsForwardingRulesetVirtualNetworkLinkListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsForwardingRulesetVirtualNetworkLinkData>.FromValues((IReadOnlyList<DnsForwardingRulesetVirtualNetworkLinkData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

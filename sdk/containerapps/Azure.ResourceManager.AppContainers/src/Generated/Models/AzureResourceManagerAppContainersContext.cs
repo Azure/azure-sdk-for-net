@@ -19,7 +19,6 @@ namespace Azure.ResourceManager.AppContainers
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AllowedAudiencesValidation))]
     [ModelReaderWriterBuildable(typeof(AppContainerResources))]
-    [ModelReaderWriterBuildable(typeof(AppContainersPrivateEndpointConnectionListResult))]
     [ModelReaderWriterBuildable(typeof(AppContainersPrivateLinkResourceListResult))]
     [ModelReaderWriterBuildable(typeof(AppContainersPrivateLinkResourceProperties))]
     [ModelReaderWriterBuildable(typeof(AppInsightsConfiguration))]
@@ -354,7 +353,6 @@ namespace Azure.ResourceManager.AppContainers
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UnknownJavaComponentProperties))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
-    [ModelReaderWriterBuildable(typeof(VnetConnectionListResult))]
     [ModelReaderWriterBuildable(typeof(WorkflowEnvelopeCollection))]
     [ModelReaderWriterBuildable(typeof(WorkflowErrorEntity))]
     [ModelReaderWriterBuildable(typeof(WorkloadProfileStatesCollection))]

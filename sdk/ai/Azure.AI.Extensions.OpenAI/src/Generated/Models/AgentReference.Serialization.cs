@@ -9,7 +9,7 @@ using System.Text.Json;
 
 namespace Azure.AI.Extensions.OpenAI
 {
-    /// <summary> The AgentReference. </summary>
+    /// <summary> Identifies an agent by name and, optionally, a specific version. </summary>
     public partial class AgentReference : IJsonModel<AgentReference>
     {
         /// <summary> Initializes a new instance of <see cref="AgentReference"/> for deserialization. </summary>

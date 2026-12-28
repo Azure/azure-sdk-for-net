@@ -27,5 +27,11 @@ namespace Azure.ResourceManager.NetApp.Models
             KeyVaultPrivateEndpointResourceId = keyVaultPrivateEndpointResourceId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Pool Encryption Key Source. </summary>
+        public ElasticPoolEncryptionKeySource ElasticPoolEncryptionKeySource { get; set; }
+
+        /// <summary> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </summary>
+        public ResourceIdentifier KeyVaultPrivateEndpointResourceId { get; set; }
     }
 }

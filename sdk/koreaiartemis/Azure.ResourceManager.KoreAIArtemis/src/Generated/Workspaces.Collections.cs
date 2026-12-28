@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
                     {
                         yield break;
                     }
-                    WorkspaceResourceListResult result = WorkspaceResourceListResult.FromResponse(response);
+                    KoreAIArtemisWorkspaceListResult result = KoreAIArtemisWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KoreAIArtemisWorkspaceData>.FromValues((IReadOnlyList<KoreAIArtemisWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
                     {
                         yield break;
                     }
-                    WorkspaceResourceListResult result = WorkspaceResourceListResult.FromResponse(response);
+                    KoreAIArtemisWorkspaceListResult result = KoreAIArtemisWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KoreAIArtemisWorkspaceData>.FromValues((IReadOnlyList<KoreAIArtemisWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

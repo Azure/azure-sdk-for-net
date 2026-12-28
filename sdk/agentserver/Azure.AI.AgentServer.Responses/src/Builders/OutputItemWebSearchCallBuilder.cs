@@ -16,7 +16,7 @@ public class OutputItemWebSearchCallBuilder : OutputItemBuilder<OutputItemWebSea
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemWebSearchCallBuilder"/>.
     /// </summary>
-    internal OutputItemWebSearchCallBuilder(ResponseEventStream stream, long outputIndex, string itemId)
+    internal OutputItemWebSearchCallBuilder(ResponseEventStream stream, int outputIndex, string itemId)
         : base(stream, outputIndex, itemId)
     {
     }
@@ -45,7 +45,7 @@ public class OutputItemWebSearchCallBuilder : OutputItemBuilder<OutputItemWebSea
     /// <returns>A <see cref="ResponseWebSearchCallInProgressEvent"/>.</returns>
     public virtual ResponseWebSearchCallInProgressEvent EmitInProgress()
     {
-        return new ResponseWebSearchCallInProgressEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseWebSearchCallInProgressEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -54,7 +54,7 @@ public class OutputItemWebSearchCallBuilder : OutputItemBuilder<OutputItemWebSea
     /// <returns>A <see cref="ResponseWebSearchCallSearchingEvent"/>.</returns>
     public virtual ResponseWebSearchCallSearchingEvent EmitSearching()
     {
-        return new ResponseWebSearchCallSearchingEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseWebSearchCallSearchingEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -63,7 +63,7 @@ public class OutputItemWebSearchCallBuilder : OutputItemBuilder<OutputItemWebSea
     /// <returns>A <see cref="ResponseWebSearchCallCompletedEvent"/>.</returns>
     public virtual ResponseWebSearchCallCompletedEvent EmitCompleted()
     {
-        return new ResponseWebSearchCallCompletedEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseWebSearchCallCompletedEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>

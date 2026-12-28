@@ -60,7 +60,7 @@ namespace Azure.AI.Discovery
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedDiscoveryTask result = (PagedDiscoveryTask)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -143,7 +143,7 @@ namespace Azure.AI.Discovery
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedDiscoveryTask result = (PagedDiscoveryTask)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -227,7 +227,7 @@ namespace Azure.AI.Discovery
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedDiscoveryTask result = (PagedDiscoveryTask)response;
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryTask>.FromValues((IReadOnlyList<DiscoveryTask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -305,7 +305,7 @@ namespace Azure.AI.Discovery
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedDiscoveryTask result = (PagedDiscoveryTask)response;
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryTask>.FromValues((IReadOnlyList<DiscoveryTask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

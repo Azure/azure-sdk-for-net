@@ -12,7 +12,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> The kind of boost hint for a search index knowledge source. </summary>
-    internal readonly partial struct SearchIndexKnowledgeSourceBoostKind : IEquatable<SearchIndexKnowledgeSourceBoostKind>
+    public readonly partial struct SearchIndexKnowledgeSourceBoostKind : IEquatable<SearchIndexKnowledgeSourceBoostKind>
     {
         private readonly string _value;
         /// <summary> Boost documents based on a field value. </summary>

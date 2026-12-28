@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.MongoCluster
                     {
                         yield break;
                     }
-                    ReplicaListResult result = ReplicaListResult.FromResponse(response);
+                    MongoClusterReplicaListResult result = MongoClusterReplicaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoClusterReplica>.FromValues((IReadOnlyList<MongoClusterReplica>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.MongoCluster
                     {
                         yield break;
                     }
-                    ReplicaListResult result = ReplicaListResult.FromResponse(response);
+                    MongoClusterReplicaListResult result = MongoClusterReplicaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoClusterReplica>.FromValues((IReadOnlyList<MongoClusterReplica>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

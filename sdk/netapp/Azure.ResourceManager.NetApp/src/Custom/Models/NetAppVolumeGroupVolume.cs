@@ -13,8 +13,6 @@ namespace Azure.ResourceManager.NetApp.Models
 {
     public partial class NetAppVolumeGroupVolume
     {
-        private NetAppLdapServerType? _ldapServerType;
-        private BreakthroughMode? _breakthroughMode;
         private BreakthroughMode? _breakthroughModeOld;
 
         // The current service API omits this field; retain it for callers using older versions.
@@ -32,20 +30,6 @@ namespace Azure.ResourceManager.NetApp.Models
         {
             get => Properties is null ? default : Properties.IsRestoring;
             set { /* setter kept for backward compat; value is read-only from service */ }
-        }
-
-        /// <summary> The type of the LDAP server. </summary>
-        public NetAppLdapServerType? LdapServerType
-        {
-            get => _ldapServerType;
-            set => _ldapServerType = value;
-        }
-
-        /// <summary> Breakthrough mode. </summary>
-        public BreakthroughMode? BreakthroughMode
-        {
-            get => _breakthroughMode;
-            set => _breakthroughMode = value;
         }
 
         /// <summary>

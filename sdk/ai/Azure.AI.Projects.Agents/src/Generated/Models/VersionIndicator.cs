@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The type of version indicator. </summary>
-        internal VersionIndicatorType Type { get; set; }
+        public VersionIndicatorType Type { get; internal set; }
     }
 }

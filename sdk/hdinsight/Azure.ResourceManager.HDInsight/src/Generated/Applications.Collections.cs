@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.HDInsight
                     {
                         yield break;
                     }
-                    ApplicationListResult result = ApplicationListResult.FromResponse(response);
+                    HDInsightApplicationListResult result = HDInsightApplicationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HDInsightApplicationData>.FromValues((IReadOnlyList<HDInsightApplicationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.HDInsight
                     {
                         yield break;
                     }
-                    ApplicationListResult result = ApplicationListResult.FromResponse(response);
+                    HDInsightApplicationListResult result = HDInsightApplicationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HDInsightApplicationData>.FromValues((IReadOnlyList<HDInsightApplicationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

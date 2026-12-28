@@ -36,6 +36,6 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> The entity Metadata object kind. </summary>
-        internal MetadataKind MetadataKind { get; set; }
+        public MetadataKind MetadataKind { get; internal set; }
     }
 }

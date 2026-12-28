@@ -1086,6 +1086,7 @@ namespace Azure.AI.DocumentIntelligence
         public string ApiVersion { get { throw null; } }
         public System.DateTimeOffset CreatedOn { get { throw null; } }
         public Azure.AI.DocumentIntelligence.DocumentIntelligenceError Error { get { throw null; } }
+        public Azure.AI.DocumentIntelligence.OperationKind Kind { get { throw null; } }
         public System.DateTimeOffset LastUpdatedOn { get { throw null; } }
         public string OperationId { get { throw null; } }
         public int? PercentCompleted { get { throw null; } }
@@ -1575,6 +1576,26 @@ namespace Azure.AI.DocumentIntelligence
         Azure.AI.DocumentIntelligence.ModelCopyAuthorization System.ClientModel.Primitives.IPersistableModel<Azure.AI.DocumentIntelligence.ModelCopyAuthorization>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.DocumentIntelligence.ModelCopyAuthorization>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.DocumentIntelligence.ModelCopyAuthorization>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct OperationKind : System.IEquatable<Azure.AI.DocumentIntelligence.OperationKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public OperationKind(string value) { throw null; }
+        public static Azure.AI.DocumentIntelligence.OperationKind DocumentClassifierBuild { get { throw null; } }
+        public static Azure.AI.DocumentIntelligence.OperationKind DocumentClassifierCopyTo { get { throw null; } }
+        public static Azure.AI.DocumentIntelligence.OperationKind DocumentModelBuild { get { throw null; } }
+        public static Azure.AI.DocumentIntelligence.OperationKind DocumentModelCompose { get { throw null; } }
+        public static Azure.AI.DocumentIntelligence.OperationKind DocumentModelCopyTo { get { throw null; } }
+        public bool Equals(Azure.AI.DocumentIntelligence.OperationKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.DocumentIntelligence.OperationKind left, Azure.AI.DocumentIntelligence.OperationKind right) { throw null; }
+        public static implicit operator Azure.AI.DocumentIntelligence.OperationKind (string value) { throw null; }
+        public static implicit operator Azure.AI.DocumentIntelligence.OperationKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.DocumentIntelligence.OperationKind left, Azure.AI.DocumentIntelligence.OperationKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct ParagraphRole : System.IEquatable<Azure.AI.DocumentIntelligence.ParagraphRole>

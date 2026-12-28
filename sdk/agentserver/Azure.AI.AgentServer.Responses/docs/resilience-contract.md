@@ -63,7 +63,7 @@ Three boolean flags on the request select the resilience shape:
 
 ### Server option
 
-- **`ResilientBackground`** *(server option, default `false`)* — whether the
+- **`IsResilientBackgroundEnabled`** *(server option, default `false`)* — whether the
   framework engages full crash-recovery for `background=true, store=true`
   requests. When `true`, the supporting providers MUST be present (see
   **Composition rules**); the server fails loud otherwise.
@@ -77,7 +77,7 @@ background response runs *inside* a Core task via a keyed `TaskDefinition<TInput
 - **One-shot** (`responses_resilient_one_shot`, a Core `@task`) — a
   non-conversational resilient background turn. Auto-deleted on terminal exit.
 - **Multi-turn** (`responses_resilient_multi_turn`, a Core `@multi_turn_task`,
-  `steerable` iff `SteerableConversations`) — a conversational chain. Suspends
+  `steerable` iff `IsSteeringEnabled`) — a conversational chain. Suspends
   between turns; each turn is one input to the same task.
 
 The Core task subsystem is engaged for **every stored (`store=true`) response** —
@@ -95,12 +95,12 @@ Responses layer owns only (a) **dispatch selection** and (b) the
 The primitive is picked by one decision site:
 
 ```
-multi-turn  iff  conversation_id != null  OR  SteerableConversations
+multi-turn  iff  conversation_id != null  OR  IsSteeringEnabled
 one-shot    otherwise
 ```
 
 `previous_response_id` **alone does not** select multi-turn — a chained turn
-without a `conversation_id` and without `SteerableConversations` still routes to
+without a `conversation_id` and without `IsSteeringEnabled` still routes to
 the one-shot task (its chain identity is derived, see
 [Conversation chain identity](#r6--conversation-chain-identity-chain-id)).
 
@@ -182,14 +182,14 @@ inputs/metadata.
 ## The matrix
 
 The matrix is the per-row × per-path contract. Rows 1–4 are keyed on the three
-flags (`store`, `background`, `ResilientBackground`); `stream` is intentionally
+flags (`store`, `background`, `IsResilientBackgroundEnabled`); `stream` is intentionally
 NOT a row key (the contract is mode-flag agnostic with respect to `stream`, and
 the streaming sub-contract specifies how it is delivered). Row 11 is a
 **checkpoint-write extension of Row 1** — it has Row 1's flags and adds the
 developer `stream.Checkpoint()` write point; its cutpoints are detailed in its
 per-row contract.
 
-| Row | `store` | `background` | `ResilientBackground` | Path A (within-grace) | Path B (grace exhausted) | Path C (crash / Path-B failure) |
+| Row | `store` | `background` | `IsResilientBackgroundEnabled` | Path A (within-grace) | Path B (grace exhausted) | Path C (crash / Path-B failure) |
 |----:|---------|--------------|-----------------------|-----------------------|--------------------------|---------------------------------|
 | 1 | `true` | `true` | `true` | natural terminal | hand the in-flight handler to Core recovery; runtime exits; next lifetime re-invokes the handler with `IsRecovery = true` | next lifetime re-invokes the handler with `IsRecovery = true` |
 | 2 | `true` | `true` | `false` | natural terminal | mark response `failed` (`error.code = server_error`) in-process before exit; respond to waiting clients | next lifetime marks response `failed` (`error.code = server_error`) without re-invoking the handler |
@@ -210,7 +210,7 @@ Read every cell as a MUST for the framework. Path A is identical across Rows
 
 ## Per-row contracts
 
-### Row 1 — Full recovery (`store=true, background=true, ResilientBackground=true`)
+### Row 1 — Full recovery (`store=true, background=true, IsResilientBackgroundEnabled=true`)
 
 **Path A.** Handler completes within grace. Standard happy path; the response
 reaches `completed`.
@@ -238,7 +238,7 @@ with `IsRecovery = true`.
 - **Path C + SSE keep-alive**: keep-alive comments MUST NOT prevent task
   creation or recovery; the recovered `response.output` is correct.
 
-### Row 2 — Marked failed (`store=true, background=true, ResilientBackground=false`)
+### Row 2 — Marked failed (`store=true, background=true, IsResilientBackgroundEnabled=false`)
 
 A stored, observable response without crash recovery.
 
@@ -254,16 +254,16 @@ waiting clients in this lifetime. `shutdown_reason` additional info is
 (`error.code = server_error`) **without re-invoking** the handler, then clears
 the entry. `shutdown_reason` additional info is `crash_recovery`.
 
-### Row 3 — Marked failed, foreground (`store=true, background=false`, any `ResilientBackground`)
+### Row 3 — Marked failed, foreground (`store=true, background=false`, any `IsResilientBackgroundEnabled`)
 
 A stored response observable over the original (foreground) HTTP connection.
-`ResilientBackground` is a free axis — foreground responses do not benefit from
+`IsResilientBackgroundEnabled` is a free axis — foreground responses do not benefit from
 resilient handler recovery because the client connection is gone. Path A/B/C
 have the same shape as Row 2; all failure markers use `error.code =
 server_error`, are task-tracked with the **mark-failed** disposition, and never
 re-invoke the handler.
 
-### Row 4 — Ephemeral (`store=false`, `background=false`, any `ResilientBackground`)
+### Row 4 — Ephemeral (`store=false`, `background=false`, any `IsResilientBackgroundEnabled`)
 
 In-memory-only, no persistence, no recovery. (`background=true` with `store=false`
 is rejected before this row — see the pre-matrix rejection note above.)
@@ -295,7 +295,7 @@ resumes at the next phase. This makes the recovery resume-point directly
 observable in the recovered `response.output`.
 
 `stream.Checkpoint()` is gated to resilient background responses
-(`ResilientBackground=true` + `store=true` + `background=true`) and is a no-op
+(`IsResilientBackgroundEnabled=true` + `store=true` + `background=true`) and is a no-op
 otherwise. Checkpoint writes are **idempotent** (byte-compared — an unchanged
 snapshot skips the write). `ResponseCheckpointEvent` is an internal control
 signal and is **never** forwarded to the SSE wire.
@@ -418,7 +418,7 @@ and the entry-only `PersistedResponse` snapshot.
 
 ### R4 — Steering sub-contract (`response.status`; `response.error`; `metadata`)
 
-With `SteerableConversations = true`:
+With `IsSteeringEnabled = true`:
 
 - A new POST for an in-progress chain is **queued** (envelope `status = queued`);
   the running turn observes `PendingInputCount > 0`.
@@ -433,7 +433,7 @@ With `SteerableConversations = true`:
   the Core task-conflict.
 
 > `conversation_id` chains extend sequentially even with
-> `SteerableConversations = false`; only **concurrent overlap** returns 409
+> `IsSteeringEnabled = false`; only **concurrent overlap** returns 409
 > `conversation_locked`. The option only controls whether mid-turn inputs are
 > queued (steerable) vs rejected (non-steerable).
 
@@ -496,10 +496,10 @@ stripping `_internal_metadata` empties `metadata`, `metadata` normalizes to
 
 Resilience never silently downgrades:
 
-- **Startup**: `ResilientBackground = true` with a non-persistent (in-memory)
+- **Startup**: `IsResilientBackgroundEnabled = true` with a non-persistent (in-memory)
   store → the host **refuses to start** with an actionable error naming the
   offending store and the two remedies (register a durable/persistent
-  `ResponsesProvider`, or set `ResilientBackground = false`).
+  `ResponsesProvider`, or set `IsResilientBackgroundEnabled = false`).
 - **Request-time, non-stream**: a resilient-start failure → HTTP **500** with
   `x-platform-error-source: platform` and `x-platform-error-detail:
   {Type}: {message}`.
@@ -520,12 +520,12 @@ absent; it MUST NOT silently downgrade to a weaker row.
 
 | Server config | Required providers | If missing |
 |---|---|---|
-| `ResilientBackground = true` | persistent response/task storage; resilient stream storage for streamed resilient responses | startup error naming the offending store and remedies |
+| `IsResilientBackgroundEnabled = true` | persistent response/task storage; resilient stream storage for streamed resilient responses | startup error naming the offending store and remedies |
 | `store=true` requests accepted (any row) | response store | startup or request-time platform error |
 | `stream=true` requests accepted (any row) | streaming-capable transport configuration | startup or request-time platform error |
 
 The same "fail loud, never silently downgrade" rule applies at **request time**.
-When `ResilientBackground` is in effect and the resilient task cannot be started,
+When `IsResilientBackgroundEnabled` is in effect and the resilient task cannot be started,
 the framework MUST fail the request rather than silently running the handler on a
 non-durable, connection-scoped task.
 

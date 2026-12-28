@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    AFDDomainListResult result = AFDDomainListResult.FromResponse(response);
+                    FrontDoorCustomDomainListResult result = FrontDoorCustomDomainListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorCustomDomainData>.FromValues((IReadOnlyList<FrontDoorCustomDomainData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    AFDDomainListResult result = AFDDomainListResult.FromResponse(response);
+                    FrontDoorCustomDomainListResult result = FrontDoorCustomDomainListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorCustomDomainData>.FromValues((IReadOnlyList<FrontDoorCustomDomainData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

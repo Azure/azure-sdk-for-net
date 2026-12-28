@@ -22,7 +22,7 @@ public class OutputItemFunctionCallBuilder : OutputItemBuilder<OutputItemFunctio
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemFunctionCallBuilder"/>.
     /// </summary>
-    internal OutputItemFunctionCallBuilder(ResponseEventStream stream, long outputIndex, string itemId, string name, string callId)
+    internal OutputItemFunctionCallBuilder(ResponseEventStream stream, int outputIndex, string itemId, string name, string callId)
         : base(stream, outputIndex, itemId)
     {
         _name = name;
@@ -66,7 +66,7 @@ public class OutputItemFunctionCallBuilder : OutputItemBuilder<OutputItemFunctio
     /// <returns>A <see cref="ResponseFunctionCallArgumentsDeltaEvent"/> with the delta.</returns>
     public virtual ResponseFunctionCallArgumentsDeltaEvent EmitArgumentsDelta(string delta)
     {
-        return new ResponseFunctionCallArgumentsDeltaEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex), Delta = BinaryData.FromString(delta) };
+        return new ResponseFunctionCallArgumentsDeltaEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, Delta = BinaryData.FromString(delta) };
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ public class OutputItemFunctionCallBuilder : OutputItemBuilder<OutputItemFunctio
     public virtual ResponseFunctionCallArgumentsDoneEvent EmitArgumentsDone(string arguments)
     {
         _finalArguments = arguments;
-        return new ResponseFunctionCallArgumentsDoneEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, FunctionName = _name, OutputIndex = (int)(_outputIndex), FunctionArguments = BinaryData.FromString(arguments) };
+        return new ResponseFunctionCallArgumentsDoneEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, FunctionName = _name, OutputIndex = _outputIndex, FunctionArguments = BinaryData.FromString(arguments) };
     }
 
     // ── Sub-Item Convenience Generators (S-053/S-054/S-055) ────
@@ -88,7 +88,7 @@ public class OutputItemFunctionCallBuilder : OutputItemBuilder<OutputItemFunctio
     /// </summary>
     /// <param name="arguments">The complete arguments JSON string.</param>
     /// <returns>An enumerable of events: <c>function_call_arguments.delta</c> → <c>function_call_arguments.done</c>.</returns>
-    public virtual IEnumerable<ResponseStreamEvent> Arguments(string arguments)
+    public virtual IEnumerable<ResponseStreamEvent> EmitArguments(string arguments)
     {
         yield return EmitArgumentsDelta(arguments);
         yield return EmitArgumentsDone(arguments);
@@ -102,7 +102,7 @@ public class OutputItemFunctionCallBuilder : OutputItemBuilder<OutputItemFunctio
     /// <param name="chunks">An async enumerable of argument text chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: N × <c>function_call_arguments.delta</c> → <c>function_call_arguments.done</c>.</returns>
-    public virtual async IAsyncEnumerable<ResponseStreamEvent> Arguments(
+    public virtual async IAsyncEnumerable<ResponseStreamEvent> EmitArguments(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {

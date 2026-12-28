@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.ServiceNetworking
         /// <returns> The pages of AssociationInterfaceGetByTrafficControllerAsyncCollectionResultOfT as an enumerable collection. </returns>
         public override async IAsyncEnumerable<Page<AssociationData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, nextPage).ConfigureAwait(false);
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.ServiceNetworking
                 {
                     yield break;
                 }
-                AssociationListResult result = AssociationListResult.FromResponse(response);
+                TrafficControllerAssociationListResult result = TrafficControllerAssociationListResult.FromResponse(response);
                 // Convert TrafficControllerAssociationData to AssociationData
                 var associationDataList = new List<AssociationData>();
                 if (result.Value != null)
@@ -64,8 +64,8 @@ namespace Azure.ResourceManager.ServiceNetworking
                         associationDataList.Add(new AssociationData(item));
                     }
                 }
-                yield return Page<AssociationData>.FromValues(associationDataList, nextPage?.AbsoluteUri, response);
                 nextPage = result.NextLink;
+                yield return Page<AssociationData>.FromValues(associationDataList, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 if (nextPage == null)
                 {
                     yield break;

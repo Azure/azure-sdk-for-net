@@ -17,7 +17,7 @@ internal partial class InternalOpenAIAsyncCollectionResultOfT<TData> : AsyncColl
 {
     private readonly ClientPipeline _pipeline;
     private readonly Func<InternalOpenAICollectionResultOptions, RequestOptions, PipelineMessage> _messageGenerator;
-    private readonly Func<JsonElement, ModelReaderWriterOptions, TData> _dataItemDeserializer;
+    private readonly Func<ClientResult, InternalOpenAIPaginatedListResultOfT<TData>> _pageDeserializer;
     private readonly InternalOpenAICollectionResultOptions _resultOptions;
     private readonly RequestOptions _requestOptions;
 
@@ -27,19 +27,34 @@ internal partial class InternalOpenAIAsyncCollectionResultOfT<TData> : AsyncColl
         Func<JsonElement, ModelReaderWriterOptions, TData> dataItemDeserializer,
         InternalOpenAICollectionResultOptions resultOptions,
         RequestOptions requestOptions)
+        : this(pipeline, messageGenerator,
+            result => InternalOpenAIPaginatedListResultOfT<TData>.DeserializeBufferedPage(result, dataItemDeserializer),
+            resultOptions, requestOptions)
     {
+    }
+
+    public InternalOpenAIAsyncCollectionResultOfT(
+        ClientPipeline pipeline,
+        Func<InternalOpenAICollectionResultOptions, RequestOptions, PipelineMessage> messageGenerator,
+        Func<ClientResult, InternalOpenAIPaginatedListResultOfT<TData>> pageDeserializer,
+        InternalOpenAICollectionResultOptions resultOptions,
+        RequestOptions requestOptions)
+    {
+        Argument.AssertNotNull(pageDeserializer, nameof(pageDeserializer));
+
         _pipeline = pipeline;
         _messageGenerator = messageGenerator;
-        _dataItemDeserializer = dataItemDeserializer;
+        _pageDeserializer = pageDeserializer;
         _resultOptions = resultOptions;
         _requestOptions = requestOptions;
     }
 
     public override ContinuationToken GetContinuationToken(ClientResult rawPage)
     {
-        InternalOpenAIPaginatedListResultOfT<TData> page = GetPageFromResult(rawPage);
+        InternalOpenAIPaginatedListResultOfT<TData> page = _pageDeserializer(rawPage);
         if (page.HasMore)
         {
+            _resultOptions.ValidateContinuationCursor(page);
             return ContinuationToken.FromBytes(rawPage.GetRawResponse().Content);
         }
         return null;
@@ -47,12 +62,12 @@ internal partial class InternalOpenAIAsyncCollectionResultOfT<TData> : AsyncColl
 
     public ReadOnlyCollection<TData> GetDataFromPage(ClientResult rawPage)
     {
-        return GetPageFromResult(rawPage);
+        return _pageDeserializer(rawPage);
     }
 
     protected override async IAsyncEnumerable<TData> GetValuesFromPageAsync(ClientResult rawPage)
     {
-        InternalOpenAIPaginatedListResultOfT<TData> page = GetPageFromResult(rawPage);
+        InternalOpenAIPaginatedListResultOfT<TData> page = _pageDeserializer(rawPage);
 
         foreach (TData dataItem in page)
         {
@@ -70,7 +85,7 @@ internal partial class InternalOpenAIAsyncCollectionResultOfT<TData> : AsyncColl
             ClientResult result = ClientResult.FromResponse(message.Response);
             yield return result;
 
-            InternalOpenAIPaginatedListResultOfT<TData> page = GetPageFromResult(result);
+            InternalOpenAIPaginatedListResultOfT<TData> page = _pageDeserializer(result);
 
             if (!page.HasMore)
             {
@@ -79,16 +94,5 @@ internal partial class InternalOpenAIAsyncCollectionResultOfT<TData> : AsyncColl
 
             message = _messageGenerator.Invoke(_resultOptions.GetCloneForPage(page), _requestOptions);
         }
-    }
-
-    private InternalOpenAIPaginatedListResultOfT<TData> GetPageFromResult(ClientResult result)
-    {
-        using JsonDocument pageDocument = JsonDocument.Parse(result.GetRawResponse().Content);
-        InternalOpenAIPaginatedListResultOfT<TData> typedDataResult
-            = InternalOpenAIPaginatedListResultOfT<TData>.DeserializeInternalOpenAIPaginatedListResultOfT(
-                pageDocument.RootElement,
-                _dataItemDeserializer,
-                options: ModelReaderWriterOptions.Json);
-        return typedDataResult;
     }
 }

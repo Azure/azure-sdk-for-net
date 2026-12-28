@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeviceListResult result = DeviceListResult.FromResponse(response);
+                    SphereDeviceListResult result = SphereDeviceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeviceData>.FromValues((IReadOnlyList<SphereDeviceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeviceListResult result = DeviceListResult.FromResponse(response);
+                    SphereDeviceListResult result = SphereDeviceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeviceData>.FromValues((IReadOnlyList<SphereDeviceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

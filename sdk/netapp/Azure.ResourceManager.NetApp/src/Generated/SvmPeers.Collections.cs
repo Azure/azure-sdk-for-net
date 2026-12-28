@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NetApp
 {
     internal partial class SvmPeers
     {
-        internal partial class GetByParentCollectionResultOfT : Pageable<SvmPeerData>
+        internal partial class GetByParentCollectionResultOfT : Pageable<NetAppSvmPeerData>
         {
             private readonly SvmPeers _client;
             private readonly Guid _subscriptionId;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetApp
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<SvmPeerData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<NetAppSvmPeerData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -62,9 +62,9 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    SvmPeerListResult result = SvmPeerListResult.FromResponse(response);
+                    NetAppSvmPeerListResult result = NetAppSvmPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SvmPeerData>.FromValues((IReadOnlyList<SvmPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NetAppSvmPeerData>.FromValues((IReadOnlyList<NetAppSvmPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
-        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<SvmPeerData>
+        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<NetAppSvmPeerData>
         {
             private readonly SvmPeers _client;
             private readonly Guid _subscriptionId;
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.NetApp
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<SvmPeerData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<NetAppSvmPeerData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.NetApp
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SvmPeerData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<NetAppSvmPeerData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -143,9 +143,9 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    SvmPeerListResult result = SvmPeerListResult.FromResponse(response);
+                    NetAppSvmPeerListResult result = NetAppSvmPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SvmPeerData>.FromValues((IReadOnlyList<SvmPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NetAppSvmPeerData>.FromValues((IReadOnlyList<NetAppSvmPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

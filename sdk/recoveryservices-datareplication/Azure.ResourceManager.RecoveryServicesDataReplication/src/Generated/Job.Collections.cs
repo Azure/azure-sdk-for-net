@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    JobModelListResult result = JobModelListResult.FromResponse(response);
+                    DataReplicationJobListResult result = DataReplicationJobListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationJobData>.FromValues((IReadOnlyList<DataReplicationJobData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    JobModelListResult result = JobModelListResult.FromResponse(response);
+                    DataReplicationJobListResult result = DataReplicationJobListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationJobData>.FromValues((IReadOnlyList<DataReplicationJobData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

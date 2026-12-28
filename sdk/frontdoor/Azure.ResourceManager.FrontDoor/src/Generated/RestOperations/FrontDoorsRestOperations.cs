@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.FrontDoor
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/frontDoors/", false);
             uri.AppendPath(frontDoorName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-11-01", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.FrontDoor
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/frontDoors/", false);
             uri.AppendPath(frontDoorName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-11-01", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.FrontDoor
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/frontDoors/", false);
             uri.AppendPath(frontDoorName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-11-01", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.FrontDoor
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/frontDoors", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-11-01", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _apiVersion ?? "2025-11-01");
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-04-01");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.FrontDoor
             uri.AppendPath("/subscriptions/", false);
             uri.AppendPath(subscriptionId, true);
             uri.AppendPath("/providers/Microsoft.Network/frontDoors", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-11-01", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _apiVersion ?? "2025-11-01");
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-04-01");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.FrontDoor
             uri.AppendPath("/providers/Microsoft.Network/frontDoors/", false);
             uri.AppendPath(frontDoorName, true);
             uri.AppendPath("/validateCustomDomain", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-11-01", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;

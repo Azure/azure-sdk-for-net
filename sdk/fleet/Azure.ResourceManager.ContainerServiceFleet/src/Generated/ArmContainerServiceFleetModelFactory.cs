@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         /// <returns> A new <see cref="Models.ContainerServiceFleetMemberPatch"/> instance for mocking. </returns>
         public static ContainerServiceFleetMemberPatch ContainerServiceFleetMemberPatch(string @group = default, IDictionary<string, string> labels = default)
         {
-            return new ContainerServiceFleetMemberPatch(@group is null && labels is null ? default : new FleetMemberUpdateProperties(@group, labels ?? new ChangeTrackingDictionary<string, string>(), default), default);
+            return new ContainerServiceFleetMemberPatch(@group is null && labels is null ? default : new ContainerServiceFleetMemberUpdateProperties(@group, labels ?? new ChangeTrackingDictionary<string, string>(), default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>

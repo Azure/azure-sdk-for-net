@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ExternalCacheListResult result = ExternalCacheListResult.FromResponse(response);
+                    NetAppExternalCacheListResult result = NetAppExternalCacheListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppExternalCacheData>.FromValues((IReadOnlyList<NetAppExternalCacheData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ExternalCacheListResult result = ExternalCacheListResult.FromResponse(response);
+                    NetAppExternalCacheListResult result = NetAppExternalCacheListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppExternalCacheData>.FromValues((IReadOnlyList<NetAppExternalCacheData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

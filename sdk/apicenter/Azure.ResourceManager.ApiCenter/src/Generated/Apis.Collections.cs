@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    ApiListResult result = ApiListResult.FromResponse(response);
+                    ApiCenterApiListResult result = ApiCenterApiListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterApiData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    ApiListResult result = ApiListResult.FromResponse(response);
+                    ApiCenterApiListResult result = ApiCenterApiListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterApiData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

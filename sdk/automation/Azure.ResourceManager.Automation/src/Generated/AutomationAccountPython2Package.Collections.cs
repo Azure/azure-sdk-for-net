@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Automation
                     {
                         yield break;
                     }
-                    ModuleListResult result = ModuleListResult.FromResponse(response);
+                    AutomationModuleListResult result = AutomationModuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AutomationModuleData>.FromValues((IReadOnlyList<AutomationModuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Automation
                     {
                         yield break;
                     }
-                    ModuleListResult result = ModuleListResult.FromResponse(response);
+                    AutomationModuleListResult result = AutomationModuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AutomationModuleData>.FromValues((IReadOnlyList<AutomationModuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Dell.Storage
                     {
                         yield break;
                     }
-                    FileSystemResourceListResult result = FileSystemResourceListResult.FromResponse(response);
+                    DellFileSystemListResult result = DellFileSystemListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DellFileSystemData>.FromValues((IReadOnlyList<DellFileSystemData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Dell.Storage
                     {
                         yield break;
                     }
-                    FileSystemResourceListResult result = FileSystemResourceListResult.FromResponse(response);
+                    DellFileSystemListResult result = DellFileSystemListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DellFileSystemData>.FromValues((IReadOnlyList<DellFileSystemData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Dell.Storage
                     {
                         yield break;
                     }
-                    FileSystemResourceListResult result = FileSystemResourceListResult.FromResponse(response);
+                    DellFileSystemListResult result = DellFileSystemListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DellFileSystemData>.FromValues((IReadOnlyList<DellFileSystemData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Dell.Storage
                     {
                         yield break;
                     }
-                    FileSystemResourceListResult result = FileSystemResourceListResult.FromResponse(response);
+                    DellFileSystemListResult result = DellFileSystemListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DellFileSystemData>.FromValues((IReadOnlyList<DellFileSystemData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    SubgroupListResult result = SubgroupListResult.FromResponse(response);
+                    InterconnectGroupSubgroupListResult result = InterconnectGroupSubgroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<InterconnectGroupSubgroupData>.FromValues((IReadOnlyList<InterconnectGroupSubgroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    SubgroupListResult result = SubgroupListResult.FromResponse(response);
+                    InterconnectGroupSubgroupListResult result = InterconnectGroupSubgroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<InterconnectGroupSubgroupData>.FromValues((IReadOnlyList<InterconnectGroupSubgroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

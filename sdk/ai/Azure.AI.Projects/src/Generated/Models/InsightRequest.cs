@@ -35,6 +35,6 @@ namespace Azure.AI.Projects.Evaluation
         }
 
         /// <summary> The type of request. </summary>
-        internal InsightType Type { get; set; }
+        public InsightType Type { get; internal set; }
     }
 }

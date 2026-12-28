@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    LocalRulestackResourceListResult result = LocalRulestackResourceListResult.FromResponse(response);
+                    LocalRulestackListResult result = LocalRulestackListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LocalRulestackData>.FromValues((IReadOnlyList<LocalRulestackData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    LocalRulestackResourceListResult result = LocalRulestackResourceListResult.FromResponse(response);
+                    LocalRulestackListResult result = LocalRulestackListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LocalRulestackData>.FromValues((IReadOnlyList<LocalRulestackData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    LocalRulestackResourceListResult result = LocalRulestackResourceListResult.FromResponse(response);
+                    LocalRulestackListResult result = LocalRulestackListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LocalRulestackData>.FromValues((IReadOnlyList<LocalRulestackData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    LocalRulestackResourceListResult result = LocalRulestackResourceListResult.FromResponse(response);
+                    LocalRulestackListResult result = LocalRulestackListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LocalRulestackData>.FromValues((IReadOnlyList<LocalRulestackData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

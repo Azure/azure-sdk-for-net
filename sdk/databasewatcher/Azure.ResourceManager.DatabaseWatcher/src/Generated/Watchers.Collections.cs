@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    WatcherListResult result = WatcherListResult.FromResponse(response);
+                    DatabaseWatcherListResult result = DatabaseWatcherListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseWatcherData>.FromValues((IReadOnlyList<DatabaseWatcherData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    WatcherListResult result = WatcherListResult.FromResponse(response);
+                    DatabaseWatcherListResult result = DatabaseWatcherListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseWatcherData>.FromValues((IReadOnlyList<DatabaseWatcherData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    WatcherListResult result = WatcherListResult.FromResponse(response);
+                    DatabaseWatcherListResult result = DatabaseWatcherListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseWatcherData>.FromValues((IReadOnlyList<DatabaseWatcherData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    WatcherListResult result = WatcherListResult.FromResponse(response);
+                    DatabaseWatcherListResult result = DatabaseWatcherListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseWatcherData>.FromValues((IReadOnlyList<DatabaseWatcherData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

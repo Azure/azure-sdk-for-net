@@ -101,7 +101,7 @@ namespace Azure.AI.Discovery.Tests
         public async Task GetOperations()
         {
             DiscoveryToolsClient client = CreateToolsClient();
-            PagedOperation operations = await client.GetOperationsAsync(Project);
+            PagedWorkspaceOperation operations = await client.GetOperationsAsync(Project);
 
             Assert.That(operations, Is.Not.Null);
             Assert.That(operations.Value, Is.Not.Null);

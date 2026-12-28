@@ -91,7 +91,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
             writer.WritePropertyName("data"u8);
             writer.WriteStartArray();
-            foreach (Item item in Data)
+            foreach (ResponseItem item in Data)
             {
                 if (item == null)
                 {

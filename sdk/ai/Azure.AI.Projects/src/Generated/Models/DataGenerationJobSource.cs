@@ -35,7 +35,7 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> The type of source. </summary>
-        internal DataGenerationJobSourceType Type { get; set; }
+        public DataGenerationJobSourceType Type { get; internal set; }
 
         /// <summary> Optional description of what this source represents — helps the pipeline interpret its content (e.g., 'Company refund policy document' or 'Describes the agent's core capabilities'). </summary>
         public virtual string Description { get; set; }

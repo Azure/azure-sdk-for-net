@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
                     {
                         yield break;
                     }
-                    SAPApplicationServerInstanceListResult result = SAPApplicationServerInstanceListResult.FromResponse(response);
+                    SapApplicationServerInstanceListResult result = SapApplicationServerInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapApplicationServerInstanceData>.FromValues((IReadOnlyList<SapApplicationServerInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
                     {
                         yield break;
                     }
-                    SAPApplicationServerInstanceListResult result = SAPApplicationServerInstanceListResult.FromResponse(response);
+                    SapApplicationServerInstanceListResult result = SapApplicationServerInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapApplicationServerInstanceData>.FromValues((IReadOnlyList<SapApplicationServerInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

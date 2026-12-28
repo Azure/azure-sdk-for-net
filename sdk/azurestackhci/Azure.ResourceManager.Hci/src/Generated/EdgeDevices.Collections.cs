@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Hci
                     {
                         yield break;
                     }
-                    EdgeDeviceListResult result = EdgeDeviceListResult.FromResponse(response);
+                    HciEdgeDeviceListResult result = HciEdgeDeviceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciEdgeDeviceData>.FromValues((IReadOnlyList<HciEdgeDeviceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Hci
                     {
                         yield break;
                     }
-                    EdgeDeviceListResult result = EdgeDeviceListResult.FromResponse(response);
+                    HciEdgeDeviceListResult result = HciEdgeDeviceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciEdgeDeviceData>.FromValues((IReadOnlyList<HciEdgeDeviceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

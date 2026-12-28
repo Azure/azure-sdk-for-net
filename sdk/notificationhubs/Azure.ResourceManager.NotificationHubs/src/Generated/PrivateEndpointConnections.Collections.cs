@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.NotificationHubs
                     {
                         yield break;
                     }
-                    PrivateEndpointConnectionResourceListResult result = PrivateEndpointConnectionResourceListResult.FromResponse(response);
+                    NotificationHubPrivateEndpointConnectionListResult result = NotificationHubPrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NotificationHubPrivateEndpointConnectionData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NotificationHubs
                     {
                         yield break;
                     }
-                    PrivateEndpointConnectionResourceListResult result = PrivateEndpointConnectionResourceListResult.FromResponse(response);
+                    NotificationHubPrivateEndpointConnectionListResult result = NotificationHubPrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NotificationHubPrivateEndpointConnectionData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

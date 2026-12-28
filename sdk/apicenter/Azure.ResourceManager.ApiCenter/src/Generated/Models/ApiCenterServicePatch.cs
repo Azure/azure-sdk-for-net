@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ApiCenter.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApiCenterServicePatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, ServiceUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiCenterServicePatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, ApiCenterServiceUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Identity = identity;
             Tags = tags;
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ApiCenter.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ServiceUpdateProperties Properties { get; set; }
+        internal ApiCenterServiceUpdateProperties Properties { get; set; }
 
         /// <summary> Flag used to restore soft-deleted API Center service. If specified and set to 'true' all other properties will be ignored. </summary>
         public bool? IsRestore
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ApiCenter.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new ServiceUpdateProperties();
+                    Properties = new ApiCenterServiceUpdateProperties();
                 }
                 Properties.IsRestore = value;
             }

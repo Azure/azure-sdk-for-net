@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Qumulo
                     {
                         yield break;
                     }
-                    FileSystemResourceListResult result = FileSystemResourceListResult.FromResponse(response);
+                    QumuloFileSystemResourceListResult result = QumuloFileSystemResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<QumuloFileSystemResourceData>.FromValues((IReadOnlyList<QumuloFileSystemResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Qumulo
                     {
                         yield break;
                     }
-                    FileSystemResourceListResult result = FileSystemResourceListResult.FromResponse(response);
+                    QumuloFileSystemResourceListResult result = QumuloFileSystemResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<QumuloFileSystemResourceData>.FromValues((IReadOnlyList<QumuloFileSystemResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Qumulo
                     {
                         yield break;
                     }
-                    FileSystemResourceListResult result = FileSystemResourceListResult.FromResponse(response);
+                    QumuloFileSystemResourceListResult result = QumuloFileSystemResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<QumuloFileSystemResourceData>.FromValues((IReadOnlyList<QumuloFileSystemResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Qumulo
                     {
                         yield break;
                     }
-                    FileSystemResourceListResult result = FileSystemResourceListResult.FromResponse(response);
+                    QumuloFileSystemResourceListResult result = QumuloFileSystemResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<QumuloFileSystemResourceData>.FromValues((IReadOnlyList<QumuloFileSystemResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

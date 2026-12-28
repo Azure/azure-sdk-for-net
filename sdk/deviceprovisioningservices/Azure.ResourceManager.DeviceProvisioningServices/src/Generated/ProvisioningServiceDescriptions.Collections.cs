@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
                     {
                         yield break;
                     }
-                    ProvisioningServiceDescriptionListResult result = ProvisioningServiceDescriptionListResult.FromResponse(response);
+                    DeviceProvisioningServiceListResult result = DeviceProvisioningServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeviceProvisioningServiceData>.FromValues((IReadOnlyList<DeviceProvisioningServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
                     {
                         yield break;
                     }
-                    ProvisioningServiceDescriptionListResult result = ProvisioningServiceDescriptionListResult.FromResponse(response);
+                    DeviceProvisioningServiceListResult result = DeviceProvisioningServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeviceProvisioningServiceData>.FromValues((IReadOnlyList<DeviceProvisioningServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
                     {
                         yield break;
                     }
-                    ProvisioningServiceDescriptionListResult result = ProvisioningServiceDescriptionListResult.FromResponse(response);
+                    DeviceProvisioningServiceListResult result = DeviceProvisioningServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeviceProvisioningServiceData>.FromValues((IReadOnlyList<DeviceProvisioningServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
                     {
                         yield break;
                     }
-                    ProvisioningServiceDescriptionListResult result = ProvisioningServiceDescriptionListResult.FromResponse(response);
+                    DeviceProvisioningServiceListResult result = DeviceProvisioningServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeviceProvisioningServiceData>.FromValues((IReadOnlyList<DeviceProvisioningServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

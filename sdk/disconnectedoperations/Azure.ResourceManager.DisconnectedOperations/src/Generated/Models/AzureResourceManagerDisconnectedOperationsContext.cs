@@ -16,7 +16,6 @@ namespace Azure.ResourceManager.DisconnectedOperations
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(ArtifactListResult))]
     [ModelReaderWriterBuildable(typeof(DisconnectedOperationData))]
     [ModelReaderWriterBuildable(typeof(DisconnectedOperationDeploymentManifest))]
     [ModelReaderWriterBuildable(typeof(DisconnectedOperationListResult))]
@@ -39,8 +38,6 @@ namespace Azure.ResourceManager.DisconnectedOperations
     [ModelReaderWriterBuildable(typeof(DisconnectedOperationsImageResource))]
     [ModelReaderWriterBuildable(typeof(DisconnectedOperationsImageUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(DisconnectedOperationUpdateProperties))]
-    [ModelReaderWriterBuildable(typeof(HardwareSettingListResult))]
-    [ModelReaderWriterBuildable(typeof(ImageListResult))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerDisconnectedOperationsContext : ModelReaderWriterContext
