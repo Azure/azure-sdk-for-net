@@ -2,6 +2,8 @@
 
 ## 1.4.0-beta.3 (Unreleased)
 
+### Features Added
+
 ### Breaking Changes
 
 - Renamed `ProxyAgentSettings.Enabled` to `IsEnabled`.
@@ -13,6 +15,8 @@
 ### Bugs Fixed
 
 - Restored the `1.3.0` optional parameter contracts for the managed cluster and node type model factory overloads.
+
+### Other Changes
 
 ## 1.4.0-beta.2 (2026-12-16)
 
