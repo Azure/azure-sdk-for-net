@@ -40,15 +40,6 @@ namespace Azure.ResourceManager.Cdn.Models
             _value = value;
         }
 
-        /// <summary> Hybrid post-quantum group combining secp256r1 with ML-KEM-768. </summary>
-        public static AfdServerTlsGroup Secp256r1MlKem768 { get; } = new AfdServerTlsGroup(Secp256r1MlKem768Value);
-
-        /// <summary> Hybrid post-quantum group combining secp384r1 with ML-KEM-1024. </summary>
-        public static AfdServerTlsGroup Secp384r1MlKem1024 { get; } = new AfdServerTlsGroup(Secp384r1MlKem1024Value);
-
-        /// <summary> Hybrid post-quantum group combining X25519 with ML-KEM-768. </summary>
-        public static AfdServerTlsGroup X25519MlKem768 { get; } = new AfdServerTlsGroup(X25519MlKem768Value);
-
         /// <summary> The prime256v1 elliptic curve group. </summary>
         public static AfdServerTlsGroup Prime256v1 { get; } = new AfdServerTlsGroup(Prime256v1Value);
 
