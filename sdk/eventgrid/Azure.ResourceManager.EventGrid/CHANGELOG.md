@@ -8,8 +8,6 @@
 
 ### Bugs Fixed
 
-- Restored the optional parameters on `ArmEventGridModelFactory.EventGridNamespaceData` for compatibility with version 1.1.0.
-
 ### Other Changes
 
 ## 1.2.0-beta.4 (2026-12-16)
