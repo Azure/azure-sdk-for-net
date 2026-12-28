@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 
 #nullable enable
 
@@ -12,6 +13,8 @@ namespace Azure.Core.Pipeline
 {
     internal class ClientDiagnostics : DiagnosticScopeFactory
     {
+        private static readonly ConditionalWeakTable<Assembly, StrongBox<string?>> s_resourceProviderNamespaces = new();
+
         /// <summary>
         /// Initializes a new instance of the <see cref="ClientDiagnostics"/> class.
         /// </summary>
@@ -55,6 +58,9 @@ namespace Azure.Core.Pipeline
         }
 
         internal static string? GetResourceProviderNamespace(Assembly assembly)
+            => s_resourceProviderNamespaces.GetValue(assembly, static a => new StrongBox<string?>(ReadResourceProviderNamespace(a))).Value;
+
+        private static string? ReadResourceProviderNamespace(Assembly assembly)
         {
             foreach (var customAttribute in assembly.GetCustomAttributesData())
             {
