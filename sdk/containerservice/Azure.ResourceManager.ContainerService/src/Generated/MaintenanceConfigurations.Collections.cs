@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    MaintenanceConfigurationListResult result = MaintenanceConfigurationListResult.FromResponse(response);
+                    ContainerServiceMaintenanceConfigurationListResult result = ContainerServiceMaintenanceConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceMaintenanceConfigurationData>.FromValues((IReadOnlyList<ContainerServiceMaintenanceConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    MaintenanceConfigurationListResult result = MaintenanceConfigurationListResult.FromResponse(response);
+                    ContainerServiceMaintenanceConfigurationListResult result = ContainerServiceMaintenanceConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceMaintenanceConfigurationData>.FromValues((IReadOnlyList<ContainerServiceMaintenanceConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

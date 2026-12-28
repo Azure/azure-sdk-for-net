@@ -51,15 +51,17 @@ namespace Azure.Generator.Primitives
         protected override string GetTestProjectFileContent()
         {
             string packageName = AzureClientGenerator.Instance.Configuration.PackageName;
-
-            return $"""
-                <Project Sdk="Microsoft.NET.Sdk">
+            // Generator test projects under eng/ can override the shared defaults.
+            string testProperties = IsUnderSdkDirectory(AzureClientGenerator.Instance.Configuration.OutputDirectory) ? "" : """
                   <PropertyGroup>
                     <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>
                     <IsTestProject>true</IsTestProject>
                   </PropertyGroup>
+                """ + "\n\n";
 
-                  <ItemGroup>
+            return $"""
+                <Project Sdk="Microsoft.NET.Sdk">
+                {testProperties}  <ItemGroup>
                     <ProjectReference Include="$(AzureCoreTestFramework)" />
                     <ProjectReference Include="..\src\{packageName}.csproj" />
                   </ItemGroup>

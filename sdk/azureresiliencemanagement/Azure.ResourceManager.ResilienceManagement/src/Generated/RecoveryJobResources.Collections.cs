@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    RecoveryJobResourceListResult result = RecoveryJobResourceListResult.FromResponse(response);
+                    RecoveryJobTargetListResult result = RecoveryJobTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RecoveryJobTargetData>.FromValues((IReadOnlyList<RecoveryJobTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    RecoveryJobResourceListResult result = RecoveryJobResourceListResult.FromResponse(response);
+                    RecoveryJobTargetListResult result = RecoveryJobTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RecoveryJobTargetData>.FromValues((IReadOnlyList<RecoveryJobTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

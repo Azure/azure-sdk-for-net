@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Storage
                     {
                         yield break;
                     }
-                    ConnectorListResult result = ConnectorListResult.FromResponse(response);
+                    StorageConnectorListResult result = StorageConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<StorageConnectorData>.FromValues((IReadOnlyList<StorageConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Storage
                     {
                         yield break;
                     }
-                    ConnectorListResult result = ConnectorListResult.FromResponse(response);
+                    StorageConnectorListResult result = StorageConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<StorageConnectorData>.FromValues((IReadOnlyList<StorageConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

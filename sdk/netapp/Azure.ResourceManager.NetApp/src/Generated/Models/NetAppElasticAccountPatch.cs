@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -18,11 +19,17 @@ namespace Azure.ResourceManager.NetApp.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetAppElasticAccountPatch"/>. </summary>
+        public NetAppElasticAccountPatch()
+        {
+            Tags = new ChangeTrackingDictionary<string, string>();
+        }
+
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticAccountPatch"/>. </summary>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetAppElasticAccountPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, ElasticAccountUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppElasticAccountPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, NetAppElasticAccountUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Identity = identity;
             Tags = tags;
@@ -30,7 +37,13 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> The managed service identities assigned to this resource. </summary>
+        public ManagedServiceIdentity Identity { get; set; }
+
+        /// <summary> Resource tags. </summary>
+        public IDictionary<string, string> Tags { get; }
+
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ElasticAccountUpdateProperties Properties { get; set; }
+        internal NetAppElasticAccountUpdateProperties Properties { get; set; }
     }
 }

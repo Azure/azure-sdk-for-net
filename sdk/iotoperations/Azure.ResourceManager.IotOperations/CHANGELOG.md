@@ -1,6 +1,6 @@
 # Release History
 
-## 1.3.0-beta.1 (Unreleased)
+## 1.4.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,15 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.3.0 (2026-12-17)
+
+### Features Added
+
+Upgraded to api-version 2026-10-01:
+- Added `IotOperationsInstanceData.SkuName` and `IotOperationsInstanceSkuName` to support configuring instance billing SKUs.
+- Added `DataflowGraphDestinationNodeSettings.OutputSchemaSettings`, `DataflowGraphDestinationSchemaSettings`, and `DataflowGraphDestinationSchemaSerializationFormat` for configuring dataflow graph destination output schemas.
+- Added `CertManagerIssuerRef(CertManagerIssuerKind, string)` constructor overload so `Group` is optional.
 
 ## 1.2.0 (2026-07-01)
 

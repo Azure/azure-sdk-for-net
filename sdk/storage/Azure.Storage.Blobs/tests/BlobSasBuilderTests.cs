@@ -2,8 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
-using System.IO;
+using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
@@ -174,6 +175,272 @@ namespace Azure.Storage.Blobs.Test
 
             Assert.AreEqual(utcSas, nonUtcSas);
         }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            BlobSasBuilder sasBuilder = new BlobSasBuilder(BlobSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                BlobContainerName = "container",
+                BlobName = "blob",
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => sasBuilder.ToSasQueryParameters(credential),
+                new InvalidOperationException("BlobSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_RequestQueryParametersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            BlobSasBuilder sasBuilder = new BlobSasBuilder(BlobSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                BlobContainerName = "container",
+                BlobName = "blob",
+                RequestQueryParameters = new Dictionary<string, string> { { "hello", "world" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => sasBuilder.ToSasQueryParameters(credential, out _),
+                new InvalidOperationException("BlobSasBuilder.RequestQueryParameters is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_EmptyRequestHeadersAndQueryParametersAreIgnored()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DateTimeOffset expiresOn = new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero);
+            BlobSasBuilder baselineBuilder = new BlobSasBuilder(BlobSasPermissions.Read, expiresOn)
+            {
+                BlobContainerName = "container",
+                BlobName = "blob"
+            };
+            BlobSasBuilder emptyBuilder = new BlobSasBuilder(BlobSasPermissions.Read, expiresOn)
+            {
+                BlobContainerName = "container",
+                BlobName = "blob",
+                RequestHeaders = new Dictionary<string, string>(),
+                RequestQueryParameters = new Dictionary<string, string>()
+            };
+
+            string baselineSas = baselineBuilder.ToSasQueryParameters(credential, out string baselineStringToSign).ToString();
+            string emptySas = emptyBuilder.ToSasQueryParameters(credential, out string emptyStringToSign).ToString();
+
+            Assert.AreEqual(baselineStringToSign, emptyStringToSign);
+            Assert.AreEqual(baselineSas, emptySas);
+            StringAssert.DoesNotContain($"{Constants.Sas.Parameters.RequestHeaders}=", emptySas);
+            StringAssert.DoesNotContain($"{Constants.Sas.Parameters.RequestQueryParameters}=", emptySas);
+        }
+
+        [Test]
+        public void GenerateSasUri_Blob_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            BlobClient blobClient = new BlobClient(new Uri("https://account.blob.core.windows.net/container/blob"), credential);
+            BlobSasBuilder sasBuilder = new BlobSasBuilder(BlobSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                BlobContainerName = "container",
+                BlobName = "blob",
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => blobClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("BlobSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void GenerateSasUri_Container_SharedKey_RequestQueryParametersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            BlobContainerClient containerClient = new BlobContainerClient(new Uri("https://account.blob.core.windows.net/container"), credential);
+            BlobSasBuilder sasBuilder = new BlobSasBuilder(BlobContainerSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                BlobContainerName = "container",
+                RequestQueryParameters = new Dictionary<string, string> { { "hello", "world" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => containerClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("BlobSasBuilder.RequestQueryParameters is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        #region Newline validation
+        private static readonly DateTimeOffset s_newLineTestExpiresOn = new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero);
+
+        private static StorageSharedKeyCredential GetNewLineTestSharedKeyCredential(string accountName = "account")
+            => new StorageSharedKeyCredential(accountName, Convert.ToBase64String(new byte[32]));
+
+        private static UserDelegationKey GetNewLineTestUserDelegationKey()
+            => new UserDelegationKey
+            {
+                SignedObjectId = "oid",
+                SignedTenantId = "tid",
+                SignedStartsOn = new DateTimeOffset(2026, 01, 01, 00, 00, 00, TimeSpan.Zero),
+                SignedExpiresOn = new DateTimeOffset(2026, 01, 02, 00, 00, 00, TimeSpan.Zero),
+                SignedService = "b",
+                SignedVersion = "2026-04-06",
+                SignedDelegatedUserTenantId = "dtid",
+                Value = Convert.ToBase64String(new byte[32])
+            };
+
+        private static BlobSasBuilder GetNewLineTestSasBuilder()
+            => new BlobSasBuilder(BlobSasPermissions.Read, s_newLineTestExpiresOn)
+            {
+                BlobContainerName = "container",
+                BlobName = "blob"
+            };
+
+        private static TestCaseData NewLineCase(string fieldName, Action<BlobSasBuilder> setField, string displayName = default)
+            => new TestCaseData(setField, fieldName).SetArgDisplayNames(displayName ?? fieldName);
+
+        private static IEnumerable<TestCaseData> CommonSignedFieldNewLineCases()
+        {
+            yield return NewLineCase(nameof(BlobSasBuilder.Permissions), b => b.SetPermissions("r\nw"));
+            yield return NewLineCase(nameof(BlobSasBuilder.BlobContainerName), b => b.BlobContainerName = "container\nname");
+            yield return NewLineCase(nameof(BlobSasBuilder.BlobName), b => b.BlobName = "blob\nname");
+            yield return NewLineCase(nameof(BlobSasBuilder.Snapshot), b => b.Snapshot = "snapshot\n");
+            yield return NewLineCase(nameof(BlobSasBuilder.BlobVersionId), b => b.BlobVersionId = "version\n");
+            yield return NewLineCase(nameof(BlobSasBuilder.EncryptionScope), b => b.EncryptionScope = "scope\n");
+            yield return NewLineCase(nameof(BlobSasBuilder.CacheControl), b => b.CacheControl = "no-cache\nfoo");
+            yield return NewLineCase(nameof(BlobSasBuilder.CacheControl), b => b.CacheControl = "no-cache\r\nfoo", "CacheControl_CRLF");
+            yield return NewLineCase(nameof(BlobSasBuilder.ContentDisposition), b => b.ContentDisposition = "inline\nfoo");
+            yield return NewLineCase(nameof(BlobSasBuilder.ContentEncoding), b => b.ContentEncoding = "gzip\nfoo");
+            yield return NewLineCase(nameof(BlobSasBuilder.ContentLanguage), b => b.ContentLanguage = "en-US\nfoo");
+            yield return NewLineCase(nameof(BlobSasBuilder.ContentType), b => b.ContentType = "text/plain\nfoo");
+        }
+
+        private static IEnumerable<TestCaseData> SharedKeySignedFieldNewLineCases()
+        {
+            foreach (TestCaseData testCase in CommonSignedFieldNewLineCases())
+            {
+                yield return testCase;
+            }
+            yield return NewLineCase(nameof(BlobSasBuilder.Identifier), b => b.Identifier = "policy\nid");
+        }
+
+        private static IEnumerable<TestCaseData> UserDelegationSignedFieldNewLineCases()
+        {
+            foreach (TestCaseData testCase in CommonSignedFieldNewLineCases())
+            {
+                yield return testCase;
+            }
+            yield return NewLineCase(nameof(BlobSasBuilder.PreauthorizedAgentObjectId), b => b.PreauthorizedAgentObjectId = "agent\nid");
+            yield return NewLineCase(nameof(BlobSasBuilder.CorrelationId), b => b.CorrelationId = "correlation\nid");
+            yield return NewLineCase(nameof(BlobSasBuilder.DelegatedUserObjectId), b => b.DelegatedUserObjectId = "user\nid");
+            yield return NewLineCase(nameof(BlobSasBuilder.RequestHeaders), b => b.RequestHeaders = new Dictionary<string, string> { { "x-ms-foo\n", "bar" } }, "RequestHeaders_Name");
+            yield return NewLineCase(nameof(BlobSasBuilder.RequestHeaders), b => b.RequestHeaders = new Dictionary<string, string> { { "x-ms-foo", "bar\n" } }, "RequestHeaders_Value");
+            yield return NewLineCase(nameof(BlobSasBuilder.RequestQueryParameters), b => b.RequestQueryParameters = new Dictionary<string, string> { { "foo\n", "bar" } }, "RequestQueryParameters_Name");
+            yield return NewLineCase(nameof(BlobSasBuilder.RequestQueryParameters), b => b.RequestQueryParameters = new Dictionary<string, string> { { "foo", "bar\n" } }, "RequestQueryParameters_Value");
+        }
+
+        private static IEnumerable<TestCaseData> UserDelegationKeyNewLineCases()
+        {
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedObjectId = "oid\n"), "UserDelegationKey.SignedObjectId");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedTenantId = "tid\n"), "UserDelegationKey.SignedTenantId");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedService = "b\n"), "UserDelegationKey.SignedService");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedVersion = "2026-04-06\n"), "UserDelegationKey.SignedVersion");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedDelegatedUserTenantId = "dtid\n"), "UserDelegationKey.SignedDelegatedUserTenantId");
+        }
+
+        [TestCaseSource(nameof(SharedKeySignedFieldNewLineCases))]
+        public void ToSasQueryParameters_SharedKey_NewLineInSignedFieldThrows(Action<BlobSasBuilder> setField, string expectedFieldName)
+        {
+            BlobSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            setField(sasBuilder);
+
+            TestHelper.AssertSasNewLineException(
+                () => sasBuilder.ToSasQueryParameters(GetNewLineTestSharedKeyCredential()),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_NewLineInAccountNameThrows()
+        {
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(GetNewLineTestSharedKeyCredential("account\nname")),
+                "StorageSharedKeyCredential.AccountName");
+        }
+
+        [TestCaseSource(nameof(UserDelegationSignedFieldNewLineCases))]
+        public void ToSasQueryParameters_UserDelegation_NewLineInSignedFieldThrows(Action<BlobSasBuilder> setField, string expectedFieldName)
+        {
+            BlobSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            setField(sasBuilder);
+
+            TestHelper.AssertSasNewLineException(
+                () => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_UserDelegation_NewLineInAccountNameThrows()
+        {
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account\nname"),
+                "accountName");
+        }
+
+        [TestCaseSource(nameof(UserDelegationKeyNewLineCases))]
+        public void ToSasQueryParameters_UserDelegation_NewLineInUserDelegationKeyThrows(Action<UserDelegationKey> setField, string expectedFieldName)
+        {
+            UserDelegationKey userDelegationKey = GetNewLineTestUserDelegationKey();
+            setField(userDelegationKey);
+
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(userDelegationKey, "account"),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_UserDelegation_NewLineInUnsignedIdentifierIsIgnored()
+        {
+            // Identifier is not part of the user delegation string-to-sign.
+            BlobSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.Identifier = "policy\nid";
+
+            Assert.DoesNotThrow(() => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"));
+        }
+
+        [Test]
+        public void ToSasQueryParameters_NewLineInUnsignedBlobVersionIdIsIgnored()
+        {
+            // BlobVersionId is only signed when Snapshot is not set.
+            BlobSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.Snapshot = "snapshot";
+            sasBuilder.BlobVersionId = "version\n";
+
+            Assert.DoesNotThrow(() => sasBuilder.ToSasQueryParameters(GetNewLineTestSharedKeyCredential()));
+            Assert.DoesNotThrow(() => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"));
+        }
+
+        [Test]
+        public void GenerateSasUri_Blob_SharedKey_NewLineThrows()
+        {
+            BlobClient blobClient = new BlobClient(new Uri("https://account.blob.core.windows.net/container/blob"), GetNewLineTestSharedKeyCredential());
+            BlobSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.CacheControl = "no-cache\nfoo";
+
+            TestHelper.AssertSasNewLineException(
+                () => blobClient.GenerateSasUri(sasBuilder),
+                nameof(BlobSasBuilder.CacheControl));
+        }
+
+        [Test]
+        public void GenerateUserDelegationSasUri_Blob_NewLineThrows()
+        {
+            BlobClient blobClient = new BlobClient(new Uri("https://account.blob.core.windows.net/container/blob"));
+            BlobSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.RequestHeaders = new Dictionary<string, string> { { "x-ms-foo", "bar\nbaz" } };
+
+            TestHelper.AssertSasNewLineException(
+                () => blobClient.GenerateUserDelegationSasUri(sasBuilder, GetNewLineTestUserDelegationKey()),
+                nameof(BlobSasBuilder.RequestHeaders));
+        }
+        #endregion
 
         [RecordedTest]
         [ServiceVersion(Min = BlobClientOptions.ServiceVersion.V2026_04_06)]

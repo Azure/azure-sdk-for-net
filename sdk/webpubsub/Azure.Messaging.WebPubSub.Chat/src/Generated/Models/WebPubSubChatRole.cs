@@ -25,7 +25,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Initializes a new instance of <see cref="WebPubSubChatRole"/>. </summary>
         /// <param name="permissions"> Permissions associated with the role. Do not mix user permissions and room permissions in one role. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="permissions"/> is null. </exception>
-        public WebPubSubChatRole(IEnumerable<ChatPermission> permissions)
+        public WebPubSubChatRole(IEnumerable<WebPubSubChatPermission> permissions)
         {
             Argument.AssertNotNull(permissions, nameof(permissions));
 
@@ -35,13 +35,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Initializes a new instance of <see cref="WebPubSubChatRole"/>. </summary>
         /// <param name="name"> Role name. Must start with 'user.' or 'room.' prefix. </param>
         /// <param name="permissions"> Permissions associated with the role. Do not mix user permissions and room permissions in one role. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebPubSubChatRole(string name, IList<ChatPermission> permissions, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebPubSubChatRole(string name, IList<WebPubSubChatPermission> permissions, ETag eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Permissions = permissions;
-            Etag = etag;
+            ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -49,9 +49,9 @@ namespace Azure.Messaging.WebPubSub.Chat
         public string Name { get; }
 
         /// <summary> Permissions associated with the role. Do not mix user permissions and room permissions in one role. </summary>
-        public IList<ChatPermission> Permissions { get; }
+        public IList<WebPubSubChatPermission> Permissions { get; }
 
         /// <summary> The entity tag for this resource. </summary>
-        public ETag Etag { get; }
+        public ETag ETag { get; }
     }
 }

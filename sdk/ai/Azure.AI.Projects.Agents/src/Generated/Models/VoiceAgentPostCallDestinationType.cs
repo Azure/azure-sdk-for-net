@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> The type of a post-call destination. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct VoiceAgentPostCallDestinationType : IEquatable<VoiceAgentPostCallDestinationType>
+    public readonly partial struct VoiceAgentPostCallDestinationType : IEquatable<VoiceAgentPostCallDestinationType>
     {
         private readonly string _value;
         /// <summary> An Event Grid connection. </summary>

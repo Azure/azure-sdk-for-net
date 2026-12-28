@@ -60,7 +60,7 @@ namespace Azure.Developer.LoadTesting
         public IList<string> ActionGroupIds { get; }
 
         /// <summary> The scope of the notification rule. </summary>
-        internal NotificationScopeType Scope { get; set; }
+        public NotificationScopeType Scope { get; internal set; }
 
         /// <summary> The creation datetime(RFC 3339 literal format). </summary>
         public DateTimeOffset? CreatedOn { get; }

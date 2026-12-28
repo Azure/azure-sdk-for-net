@@ -1,0 +1,13 @@
+steps:
+  # With fetchDepth: 0 the agent can check out a newer PR merge ref, even
+  # though it also fetches the queued commit. Keep the refs needed for PR diffs.
+  - pwsh: |
+      $revision = $env:BUILD_SOURCEVERSION
+      if ($revision -cnotmatch '^[0-9a-f]{40}$') {
+        throw 'Azure Pipelines did not provide a valid source commit.'
+      }
+      git checkout --detach $revision
+      if ($LASTEXITCODE -ne 0) { throw "Failed to check out queued source commit $revision." }
+    displayName: Check out queued PR commit
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/pull/'))
+    workingDirectory: $(Build.SourcesDirectory)

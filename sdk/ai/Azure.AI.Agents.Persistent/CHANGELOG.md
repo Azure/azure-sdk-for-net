@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Exposed `OpenApiAuthDetails.Type` (`OpenApiAuthType`), `RunStepDetails.Type` (`RunStepType`), and `VectorStoreChunkingStrategyResponse.Type` (`VectorStoreChunkingStrategyResponseType`).
+
 ### Breaking Changes
 
 ### Bugs Fixed

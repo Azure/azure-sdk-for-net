@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    DefaultParameterGroupListResult result = DefaultParameterGroupListResult.FromResponse(response);
+                    HorizonDBDefaultParameterGroupListResult result = HorizonDBDefaultParameterGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBDefaultParameterGroupData>.FromValues((IReadOnlyList<HorizonDBDefaultParameterGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    DefaultParameterGroupListResult result = DefaultParameterGroupListResult.FromResponse(response);
+                    HorizonDBDefaultParameterGroupListResult result = HorizonDBDefaultParameterGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBDefaultParameterGroupData>.FromValues((IReadOnlyList<HorizonDBDefaultParameterGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.MongoCluster
                     {
                         yield break;
                     }
-                    MongoClusterPrivateLinkResourceListResult result = MongoClusterPrivateLinkResourceListResult.FromResponse(response);
+                    MongoClusterPrivateLinkResourceDataListResult result = MongoClusterPrivateLinkResourceDataListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoClusterPrivateLinkResourceData>.FromValues((IReadOnlyList<MongoClusterPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.MongoCluster
                     {
                         yield break;
                     }
-                    MongoClusterPrivateLinkResourceListResult result = MongoClusterPrivateLinkResourceListResult.FromResponse(response);
+                    MongoClusterPrivateLinkResourceDataListResult result = MongoClusterPrivateLinkResourceDataListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoClusterPrivateLinkResourceData>.FromValues((IReadOnlyList<MongoClusterPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

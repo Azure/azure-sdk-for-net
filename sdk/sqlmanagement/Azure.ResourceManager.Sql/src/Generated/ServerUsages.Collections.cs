@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerUsageListResult result = ServerUsageListResult.FromResponse(response);
+                    SqlServerUsageListResult result = SqlServerUsageListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerUsage>.FromValues((IReadOnlyList<SqlServerUsage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerUsageListResult result = ServerUsageListResult.FromResponse(response);
+                    SqlServerUsageListResult result = SqlServerUsageListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerUsage>.FromValues((IReadOnlyList<SqlServerUsage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap
                     {
                         yield break;
                     }
-                    SAPDiscoverySiteListResult result = SAPDiscoverySiteListResult.FromResponse(response);
+                    SapDiscoverySiteListResult result = SapDiscoverySiteListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapDiscoverySiteData>.FromValues((IReadOnlyList<SapDiscoverySiteData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap
                     {
                         yield break;
                     }
-                    SAPDiscoverySiteListResult result = SAPDiscoverySiteListResult.FromResponse(response);
+                    SapDiscoverySiteListResult result = SapDiscoverySiteListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapDiscoverySiteData>.FromValues((IReadOnlyList<SapDiscoverySiteData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap
                     {
                         yield break;
                     }
-                    SAPDiscoverySiteListResult result = SAPDiscoverySiteListResult.FromResponse(response);
+                    SapDiscoverySiteListResult result = SapDiscoverySiteListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapDiscoverySiteData>.FromValues((IReadOnlyList<SapDiscoverySiteData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap
                     {
                         yield break;
                     }
-                    SAPDiscoverySiteListResult result = SAPDiscoverySiteListResult.FromResponse(response);
+                    SapDiscoverySiteListResult result = SapDiscoverySiteListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapDiscoverySiteData>.FromValues((IReadOnlyList<SapDiscoverySiteData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

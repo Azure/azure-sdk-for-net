@@ -19,7 +19,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Protocol;
 /// <summary>
 /// Protocol tests for the uniform graceful-deferral primitive
 /// <see cref="ResponseContext.ExitForRecoveryAsync"/> (FR-024). The deferral has an effect only for a
-/// resilient background response (<c>ResilientBackground=true</c> + <c>background=true</c> +
+/// resilient background response (<c>IsResilientBackgroundEnabled=true</c> + <c>background=true</c> +
 /// <c>store!=false</c>); for every other configuration it completes as a silent no-op so the handler
 /// runs on to its natural terminal. This is the protocol counterpart to the e2e crash-recovery
 /// coverage in <c>ExitForRecoveryDeferralTests</c>.
@@ -128,7 +128,7 @@ public sealed class ExitForRecoveryProtocolTests : IDisposable
     private TestWebApplicationFactory NewHost(TestHandler handler, bool resilient)
         => new(
             handler,
-            configureOptions: resilient ? (o => o.ResilientBackground = true) : null,
+            configureOptions: resilient ? (o => o.IsResilientBackgroundEnabled = true) : null,
             configureTestServices: services =>
             {
                 services.AddSingleton<ResponsesProvider>(new FileResponsesProvider(_responsesDir));

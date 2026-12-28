@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.HybridContainerService
                     {
                         yield break;
                     }
-                    AgentPoolListResult result = AgentPoolListResult.FromResponse(response);
+                    HybridContainerServiceAgentPoolListResult result = HybridContainerServiceAgentPoolListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HybridContainerServiceAgentPoolData>.FromValues((IReadOnlyList<HybridContainerServiceAgentPoolData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.HybridContainerService
                     {
                         yield break;
                     }
-                    AgentPoolListResult result = AgentPoolListResult.FromResponse(response);
+                    HybridContainerServiceAgentPoolListResult result = HybridContainerServiceAgentPoolListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HybridContainerServiceAgentPoolData>.FromValues((IReadOnlyList<HybridContainerServiceAgentPoolData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

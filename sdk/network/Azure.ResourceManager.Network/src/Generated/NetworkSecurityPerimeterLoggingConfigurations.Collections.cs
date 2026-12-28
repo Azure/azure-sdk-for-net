@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    NspLoggingConfigurationListResult result = NspLoggingConfigurationListResult.FromResponse(response);
+                    NetworkSecurityPerimeterLoggingConfigurationListResult result = NetworkSecurityPerimeterLoggingConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkSecurityPerimeterLoggingConfigurationData>.FromValues((IReadOnlyList<NetworkSecurityPerimeterLoggingConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    NspLoggingConfigurationListResult result = NspLoggingConfigurationListResult.FromResponse(response);
+                    NetworkSecurityPerimeterLoggingConfigurationListResult result = NetworkSecurityPerimeterLoggingConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkSecurityPerimeterLoggingConfigurationData>.FromValues((IReadOnlyList<NetworkSecurityPerimeterLoggingConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

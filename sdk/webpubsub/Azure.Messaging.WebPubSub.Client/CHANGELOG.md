@@ -8,6 +8,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+- `SendToGroupAsync`, `SendEventAsync` and `InvokeEventAsync` now validate content sent with `WebPubSubDataType.Json` and throw `ArgumentException` if it is not a single valid JSON value (or is nested deeper than 64 levels). Previously invalid content was written as-is and produced a malformed message.
 
 ### Other Changes
 

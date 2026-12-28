@@ -69,7 +69,7 @@ internal sealed class ResponsesExceptionFilter : IEndpointFilter
             // Resource doesn't exist — caller asked for something that isn't there
             _logger.LogWarning(ex, "Resource not found");
             RecordException(Activity.Current, ex);
-            return EnrichErrorResponse(context.HttpContext, ApiErrorFactory.NotFound(ex.Message, code: ex.Code, param: ex.Param),
+            return EnrichErrorResponse(context.HttpContext, ApiErrorFactory.NotFound(ex.Message, code: ex.Code, param: ex.ParamName),
                 PlatformHeaders.ErrorSourceUser);
         }
         catch (ResponsesApiException ex)

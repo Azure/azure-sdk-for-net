@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    ProjectListResult result = ProjectListResult.FromResponse(response);
+                    DiscoveryProjectListResult result = DiscoveryProjectListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryProjectData>.FromValues((IReadOnlyList<DiscoveryProjectData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    ProjectListResult result = ProjectListResult.FromResponse(response);
+                    DiscoveryProjectListResult result = DiscoveryProjectListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryProjectData>.FromValues((IReadOnlyList<DiscoveryProjectData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

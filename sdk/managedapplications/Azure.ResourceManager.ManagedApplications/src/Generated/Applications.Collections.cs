@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ManagedApplications
                     {
                         yield break;
                     }
-                    ApplicationListResult result = ApplicationListResult.FromResponse(response);
+                    ManagedApplicationListResult result = ManagedApplicationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedApplicationData>.FromValues((IReadOnlyList<ManagedApplicationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ManagedApplications
                     {
                         yield break;
                     }
-                    ApplicationListResult result = ApplicationListResult.FromResponse(response);
+                    ManagedApplicationListResult result = ManagedApplicationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedApplicationData>.FromValues((IReadOnlyList<ManagedApplicationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ManagedApplications
                     {
                         yield break;
                     }
-                    ApplicationListResult result = ApplicationListResult.FromResponse(response);
+                    ManagedApplicationListResult result = ManagedApplicationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedApplicationData>.FromValues((IReadOnlyList<ManagedApplicationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ManagedApplications
                     {
                         yield break;
                     }
-                    ApplicationListResult result = ApplicationListResult.FromResponse(response);
+                    ManagedApplicationListResult result = ManagedApplicationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedApplicationData>.FromValues((IReadOnlyList<ManagedApplicationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

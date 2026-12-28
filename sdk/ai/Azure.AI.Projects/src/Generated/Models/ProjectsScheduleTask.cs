@@ -39,7 +39,7 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> Type of the task. </summary>
-        internal ScheduleTaskType Type { get; set; }
+        public ScheduleTaskType Type { get; internal set; }
 
         /// <summary> Configuration for the task. </summary>
         public IDictionary<string, string> Configuration { get; }

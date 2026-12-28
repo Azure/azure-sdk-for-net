@@ -292,13 +292,14 @@ function New-GitHubPullRequest { throw 'GitHub unavailable' }
     It 'checks the approved descriptor in management CI for generated PRs' {
         $template = Get-Content $templatePath -Raw
         $template | Should -Match "eq\(parameters.EmitterPackagePath, 'eng/packages/http-client-csharp-mgmt'\)"
-        $template | Should -Match 'git sparse-checkout add .*/doc/GeneratorVersions/Emitter_Version_Dashboard.ps1'
         $template | Should -Match 'Emitter_Version_Dashboard.ps1.*-ValidateOnly'
         $engCi = Get-Content (Join-Path $repo 'eng' 'scripts' 'ci.yml') -Raw | ConvertFrom-Yaml
         $engCi.pr.paths.include | Should -Contain 'eng/centralpackagemanagement/Directory.Generation.Packages.props'
         $engCi.pr.paths.include | Should -Contain 'eng/azure-typespec-http-client-csharp-emitter-package.json'
         $engCi.pr.paths.include | Should -Contain 'doc/GeneratorVersions/Emitter_Version_Dashboard.ps1'
         $engCi.extends.parameters.CustomTestSteps[0].pwsh | Should -Match 'Emitter_Version_Dashboard.ps1.*-ValidateOnly'
+        $checkout = $engCi.extends.parameters.PreTestSteps | Where-Object { $_['checkout'] -eq 'self' }
+        @($checkout.sparseCheckoutPatterns -split '\s+') | Should -Contain '/doc/GeneratorVersions/Emitter_Version_Dashboard.ps1'
     }
 
     It 'runs <Name> CI for changes to the shared generator pins without publishing on main' -ForEach @(
@@ -323,6 +324,7 @@ function New-GitHubPullRequest { throw 'GitHub unavailable' }
         $older = '1.0.0-alpha.20261116.3'
         $newer = '1.0.0-alpha.20261117.1'
         $files = @{
+            'global.json' = '{}'
             'eng/packages/http-client-csharp/package.json' = '{"version":"1.0.0","dependencies":{"@typespec/http-client-csharp":"1.0.0-alpha.1"}}'
             'eng/packages/http-client-csharp-mgmt/package.json' = "{`"version`":`"1.0.0`",`"dependencies`":{`"@azure-typespec/http-client-csharp`":`"$newer`"}}"
             'eng/packages/http-client-csharp-provisioning/package.json' = '{"version":"1.0.0","dependencies":{"@azure-typespec/http-client-csharp-mgmt":"1.0.0-alpha.1"}}'
@@ -341,27 +343,27 @@ function New-GitHubPullRequest { throw 'GitHub unavailable' }
         git -C $source add -A
         git -C $source -c user.name=test -c user.email=test@example.com commit -m fixture 2>&1 | Out-Null
         git clone --no-checkout $source $checkout 2>&1 | Out-Null
-        git -C $checkout sparse-checkout init --no-cone
-        git -C $checkout sparse-checkout set --no-cone '/*' '!/*/' '/eng' '/.config'
-        git -C $checkout checkout main 2>&1 | Out-Null
-        Test-Path (Join-Path $checkout 'doc' 'GeneratorVersions' 'Emitter_Version_Dashboard.ps1') | Should -BeFalse
-
         $template = Get-Content $templatePath -Raw | ConvertFrom-Yaml
         $stageKey = '${{ if ne(length(parameters.TestMatrix), 0) }}'
         $conditionalStage = @($template.extends.parameters.stages | Where-Object { $_ -is [System.Collections.IDictionary] -and $_.Contains($stageKey) })[0][$stageKey][0]
-        $includeKey = '${{ if eq(parameters.EmitterPackagePath, ''eng/packages/http-client-csharp-mgmt'') }}'
-        $include = @($conditionalStage.jobs[0].steps | Where-Object { $_ -is [System.Collections.IDictionary] -and $_.Contains($includeKey) })[0][$includeKey][0]
+        $checkoutStep = $conditionalStage.jobs[0].steps | Where-Object { $_ -is [System.Collections.IDictionary] -and $_['checkout'] -eq 'self' }
+        $mgmtCi = Get-Content (Join-Path $repo 'eng' 'packages' 'http-client-csharp-mgmt' 'ci.yml') -Raw | ConvertFrom-Yaml
+        $paths = $mgmtCi.extends.parameters.SparseCheckoutPaths
+        $patterns = $checkoutStep['${{ if ne(length(parameters.SparseCheckoutPaths), 0) }}'].sparseCheckoutPatterns
+        $patterns = $patterns.Replace('${{ join('' '', parameters.SparseCheckoutPaths) }}', ($paths -join ' ')).Trim() -split '\s+'
+        $patterns | git -C $checkout sparse-checkout set --no-cone --stdin
+        if ($LASTEXITCODE -ne 0) { throw "git sparse-checkout set failed with exit code $LASTEXITCODE" }
+        git -C $checkout checkout main 2>&1 | Out-Null
+        $LASTEXITCODE | Should -Be 0
+
         $stepKey = '${{ if eq(parameters.EmitterPackagePath, ''eng/packages/http-client-csharp-mgmt'') }}'
-        $step = @($conditionalStage.jobs[0].steps | Where-Object { $_ -is [System.Collections.IDictionary] -and $_.Contains($stepKey) })[1][$stepKey][0]
+        $step = ($conditionalStage.jobs[0].steps | Where-Object { $_ -is [System.Collections.IDictionary] -and $_.Contains($stepKey) })[$stepKey][0]
         $step.displayName | Should -Be 'Validate approved management versions'
-        $includeCommand = $include.pwsh + "`nexit `$LASTEXITCODE"
-        $includeEncoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($includeCommand))
         $command = $step.pwsh.Replace('$(Build.SourcesDirectory)', $checkout) + "`nexit `$LASTEXITCODE"
         $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
         Push-Location $checkout
         try {
-            & pwsh -NoLogo -NoProfile -EncodedCommand $includeEncoded 2>&1 | Out-Null
-            $LASTEXITCODE | Should -Be 0
+            Test-Path (Join-Path $checkout 'global.json') | Should -BeTrue
             Test-Path (Join-Path $checkout 'doc' 'GeneratorVersions' 'Emitter_Version_Dashboard.ps1') | Should -BeTrue
             $output = & pwsh -NoLogo -NoProfile -EncodedCommand $encoded 2>&1 | Out-String
             $LASTEXITCODE | Should -Not -Be 0

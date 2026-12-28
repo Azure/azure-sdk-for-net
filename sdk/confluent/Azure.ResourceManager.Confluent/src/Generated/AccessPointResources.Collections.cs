@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.Confluent
                     {
                         yield break;
                     }
-                    AccessPointResourceListResult result = AccessPointResourceListResult.FromResponse(response);
+                    ConfluentAccessPointListResult result = ConfluentAccessPointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConfluentAccessPointData>.FromValues((IReadOnlyList<ConfluentAccessPointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Confluent
                     {
                         yield break;
                     }
-                    AccessPointResourceListResult result = AccessPointResourceListResult.FromResponse(response);
+                    ConfluentAccessPointListResult result = ConfluentAccessPointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConfluentAccessPointData>.FromValues((IReadOnlyList<ConfluentAccessPointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

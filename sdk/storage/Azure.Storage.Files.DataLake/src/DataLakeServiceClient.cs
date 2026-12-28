@@ -472,8 +472,8 @@ namespace Azure.Storage.Files.DataLake
                 TokenCredential tokenCredential,
                 Blobs.Models.SessionOptions sessionOptions)
             {
-                Blobs.Models.SessionProvider sessionProvider = sessionOptions?.SessionProvider
-                    ?? BlobServiceClient.CreateContainerSessionProvider(
+                Blobs.Models.SessionCache sessionCache = sessionOptions?.SessionCache
+                    ?? BlobServiceClient.CreateTokenCredentialSessionCache(
                         endpoint,
                         blobClientOptions,
                         bearerTokenAuthPolicy,
@@ -482,7 +482,7 @@ namespace Azure.Storage.Files.DataLake
                 return BlobServiceClient.CreateSessionAuthenticationPolicy(
                     endpoint,
                     bearerTokenAuthPolicy,
-                    sessionProvider,
+                    sessionCache,
                     sessionOptions);
             }
         }

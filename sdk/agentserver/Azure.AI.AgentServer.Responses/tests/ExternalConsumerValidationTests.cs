@@ -120,10 +120,10 @@ public class ExternalConsumerValidationTests
     [Test]
     public void Consumer_CanUse_ResponsesModelFactory()
     {
-        var response = ResponsesModelFactory.ResponseObject(id: "mock_resp");
+        var response = ResponsesModelFactory.ResponseResult(id: "mock_resp");
         Assert.That(response, Is.Not.Null);
 
-        var error = ResponsesModelFactory.ResponseErrorInfo(
+        var error = ResponsesModelFactory.ResponseError(
             code: ResponseErrorCode.InvalidPrompt,
             message: "bad input");
         Assert.That(error, Is.Not.Null);

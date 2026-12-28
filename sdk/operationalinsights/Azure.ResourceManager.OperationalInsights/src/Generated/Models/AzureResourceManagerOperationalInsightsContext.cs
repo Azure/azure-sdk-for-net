@@ -16,13 +16,11 @@ namespace Azure.ResourceManager.OperationalInsights
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(ClusterListResult))]
     [ModelReaderWriterBuildable(typeof(ClusterPatchProperties))]
     [ModelReaderWriterBuildable(typeof(ClusterProperties))]
     [ModelReaderWriterBuildable(typeof(CoreSummary))]
     [ModelReaderWriterBuildable(typeof(DataExportListResult))]
     [ModelReaderWriterBuildable(typeof(DataExportProperties))]
-    [ModelReaderWriterBuildable(typeof(DataSourceListResult))]
     [ModelReaderWriterBuildable(typeof(Destination))]
     [ModelReaderWriterBuildable(typeof(DestinationMetaData))]
     [ModelReaderWriterBuildable(typeof(ErrorResult))]
@@ -35,7 +33,6 @@ namespace Azure.ResourceManager.OperationalInsights
     [ModelReaderWriterBuildable(typeof(LogAnalyticsQueryPackListResult))]
     [ModelReaderWriterBuildable(typeof(LogAnalyticsQueryPackPatch))]
     [ModelReaderWriterBuildable(typeof(LogAnalyticsQueryPackProperties))]
-    [ModelReaderWriterBuildable(typeof(LogAnalyticsQueryPackQueryListResult))]
     [ModelReaderWriterBuildable(typeof(LogAnalyticsQueryPackQueryProperties))]
     [ModelReaderWriterBuildable(typeof(LogAnalyticsQueryPackResource))]
     [ModelReaderWriterBuildable(typeof(LogAnalyticsQueryRelatedMetadata))]
@@ -120,7 +117,6 @@ namespace Azure.ResourceManager.OperationalInsights
     [ModelReaderWriterBuildable(typeof(StorageInsightResource))]
     [ModelReaderWriterBuildable(typeof(StorageInsightStatus))]
     [ModelReaderWriterBuildable(typeof(SummaryLogsIdentity))]
-    [ModelReaderWriterBuildable(typeof(SummaryLogsListResult))]
     [ModelReaderWriterBuildable(typeof(SummaryLogsProperties))]
     [ModelReaderWriterBuildable(typeof(SummaryLogsRetryBinProperties))]
     [ModelReaderWriterBuildable(typeof(SummaryLogsUserIdentityProperties))]

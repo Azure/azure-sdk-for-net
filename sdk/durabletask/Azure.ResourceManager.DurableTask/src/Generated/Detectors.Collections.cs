@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DurableTask
                     {
                         yield break;
                     }
-                    DetectorListResult result = DetectorListResult.FromResponse(response);
+                    DurableTaskDetectorListResult result = DurableTaskDetectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DurableTaskDetectorData>.FromValues((IReadOnlyList<DurableTaskDetectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DurableTask
                     {
                         yield break;
                     }
-                    DetectorListResult result = DetectorListResult.FromResponse(response);
+                    DurableTaskDetectorListResult result = DurableTaskDetectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DurableTaskDetectorData>.FromValues((IReadOnlyList<DurableTaskDetectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

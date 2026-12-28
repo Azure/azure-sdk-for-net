@@ -100,6 +100,17 @@ namespace Azure.Storage.Test
             }
         }
 
+        /// <summary>
+        /// Asserts that a newline found in a SAS string-to-sign field is rejected
+        /// and that the exception identifies the offending field.
+        /// </summary>
+        public static void AssertSasNewLineException(TestDelegate action, string expectedFieldName)
+        {
+            ArgumentException ex = Assert.Throws<ArgumentException>(action);
+            Assert.AreEqual(expectedFieldName, ex.ParamName);
+            StringAssert.Contains($"'{expectedFieldName}'", ex.Message);
+        }
+
         public static Task AssertExpectedExceptionAsync<T>(Task task, T expectedException, Func<T, T, bool> predicate = null)
             where T : Exception
             => AssertExpectedExceptionAsync(task, expectedException, GetDefaultExceptionAssertion(predicate));

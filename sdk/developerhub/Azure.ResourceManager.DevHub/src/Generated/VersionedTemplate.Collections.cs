@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DevHub
                     {
                         yield break;
                     }
-                    VersionedTemplateListResult result = VersionedTemplateListResult.FromResponse(response);
+                    DevHubVersionedTemplateListResult result = DevHubVersionedTemplateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevHubVersionedTemplateData>.FromValues((IReadOnlyList<DevHubVersionedTemplateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DevHub
                     {
                         yield break;
                     }
-                    VersionedTemplateListResult result = VersionedTemplateListResult.FromResponse(response);
+                    DevHubVersionedTemplateListResult result = DevHubVersionedTemplateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevHubVersionedTemplateData>.FromValues((IReadOnlyList<DevHubVersionedTemplateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

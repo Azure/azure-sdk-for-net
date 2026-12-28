@@ -34,6 +34,14 @@ az keyvault set-policy -n MyVault --object-id <application_id> --key-permissions
 ### Thread safety
 We guarantee that all client instance methods are thread-safe and independent of each other ([guideline](https://azure.github.io/azure-sdk/dotnet_introduction.html#dotnet-service-methods-thread-safety)). This ensures that the recommendation of reusing client instances is always safe, even across threads.
 
+### What key protection covers
+
+Protecting keys with Key Vault keeps the Data Protection key material confidential from anyone who can **read** the key repository (Blob Storage, Redis, a database, a file share) but cannot use the Key Vault key to unwrap it.
+
+It does not protect against anyone who can **write** to the key repository. ASP.NET Core Data Protection loads every key it finds in the repository, including keys stored without encryption, so a repository writer can add a key that the application will trust and use, without any access to Key Vault. This is part of the [Data Protection threat model][aspnetcore_dataprotection_threat_model], and it applies to every key encryption option, not only this package.
+
+Restrict write access to the key repository as tightly as the keys themselves: only the applications that share the key ring should be able to create or change entries.
+
 ### Additional concepts
 <!-- CLIENT COMMON BAR -->
 [Client options](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |
@@ -87,6 +95,7 @@ additional questions or comments.
 [azure_cli]: https://learn.microsoft.com/cli/azure
 [azure_sub]: https://azure.microsoft.com/free/dotnet/
 [identity]: https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/identity/Azure.Identity/README.md
+[aspnetcore_dataprotection_threat_model]: https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview#data-protection-and-app-isolation
 [aspnetcore_dataprotection_doc]: https://learn.microsoft.com/aspnet/core/security/data-protection/introduction?view=aspnetcore-3.1
 [RequestFailedException]: https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/core/Azure.Core/src/RequestFailedException.cs
 [error_codes]: https://learn.microsoft.com/rest/api/storageservices/blob-service-error-codes

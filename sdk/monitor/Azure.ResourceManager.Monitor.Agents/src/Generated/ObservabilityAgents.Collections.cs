@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Monitor.Agents
                     {
                         yield break;
                     }
-                    ObservabilityAgentResourceListResult result = ObservabilityAgentResourceListResult.FromResponse(response);
+                    ObservabilityAgentListResult result = ObservabilityAgentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ObservabilityAgentData>.FromValues((IReadOnlyList<ObservabilityAgentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Monitor.Agents
                     {
                         yield break;
                     }
-                    ObservabilityAgentResourceListResult result = ObservabilityAgentResourceListResult.FromResponse(response);
+                    ObservabilityAgentListResult result = ObservabilityAgentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ObservabilityAgentData>.FromValues((IReadOnlyList<ObservabilityAgentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Monitor.Agents
                     {
                         yield break;
                     }
-                    ObservabilityAgentResourceListResult result = ObservabilityAgentResourceListResult.FromResponse(response);
+                    ObservabilityAgentListResult result = ObservabilityAgentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ObservabilityAgentData>.FromValues((IReadOnlyList<ObservabilityAgentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Monitor.Agents
                     {
                         yield break;
                     }
-                    ObservabilityAgentResourceListResult result = ObservabilityAgentResourceListResult.FromResponse(response);
+                    ObservabilityAgentListResult result = ObservabilityAgentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ObservabilityAgentData>.FromValues((IReadOnlyList<ObservabilityAgentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

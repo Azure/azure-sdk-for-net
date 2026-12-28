@@ -127,7 +127,6 @@ namespace Azure.ResourceManager.HybridCompute
     [ModelReaderWriterBuildable(typeof(MachineExtensionUpgrade))]
     [ModelReaderWriterBuildable(typeof(MachineInstallPatchesContent))]
     [ModelReaderWriterBuildable(typeof(MachineInstallPatchesResult))]
-    [ModelReaderWriterBuildable(typeof(MachineListResult))]
     [ModelReaderWriterBuildable(typeof(MachineProperties))]
     [ModelReaderWriterBuildable(typeof(MachineRunCommandInstanceView))]
     [ModelReaderWriterBuildable(typeof(MachineRunCommandProperties))]

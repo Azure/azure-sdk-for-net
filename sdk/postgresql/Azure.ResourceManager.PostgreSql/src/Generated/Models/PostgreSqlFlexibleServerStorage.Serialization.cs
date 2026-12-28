@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 writer.WritePropertyName("autoGrow"u8);
                 writer.WriteStringValue(AutoGrow.Value.ToString());
             }
-            if (Optional.IsDefined(AutoGrowMaxThresholdMb))
+            if (Optional.IsDefined(AutoGrowMaxSizeInMB))
             {
                 writer.WritePropertyName("autoGrowMaxThresholdMb"u8);
-                writer.WriteNumberValue(AutoGrowMaxThresholdMb.Value);
+                writer.WriteNumberValue(AutoGrowMaxSizeInMB.Value);
             }
             if (Optional.IsDefined(AutoGrowIncrementPercent))
             {
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             }
             int? storageSizeInGB = default;
             StorageAutoGrow? autoGrow = default;
-            int? autoGrowMaxThresholdMb = default;
+            int? autoGrowMaxSizeInMB = default;
             int? autoGrowIncrementPercent = default;
             PostgreSqlManagedDiskPerformanceTier? tier = default;
             int? iops = default;
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                     {
                         continue;
                     }
-                    autoGrowMaxThresholdMb = prop.Value.GetInt32();
+                    autoGrowMaxSizeInMB = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("autoGrowIncrementPercent"u8))
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             return new PostgreSqlFlexibleServerStorage(
                 storageSizeInGB,
                 autoGrow,
-                autoGrowMaxThresholdMb,
+                autoGrowMaxSizeInMB,
                 autoGrowIncrementPercent,
                 tier,
                 iops,

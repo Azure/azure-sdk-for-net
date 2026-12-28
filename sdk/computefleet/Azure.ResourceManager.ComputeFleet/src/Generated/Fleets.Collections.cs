@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ComputeFleet
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    ComputeFleetListResult result = ComputeFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeFleetData>.FromValues((IReadOnlyList<ComputeFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ComputeFleet
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    ComputeFleetListResult result = ComputeFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeFleetData>.FromValues((IReadOnlyList<ComputeFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ComputeFleet
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    ComputeFleetListResult result = ComputeFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeFleetData>.FromValues((IReadOnlyList<ComputeFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ComputeFleet
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    ComputeFleetListResult result = ComputeFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeFleetData>.FromValues((IReadOnlyList<ComputeFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

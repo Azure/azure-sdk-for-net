@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
                     {
                         yield break;
                     }
-                    FleetspaceListResult result = FleetspaceListResult.FromResponse(response);
+                    DatabaseFleetspaceListResult result = DatabaseFleetspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseFleetspaceData>.FromValues((IReadOnlyList<DatabaseFleetspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
                     {
                         yield break;
                     }
-                    FleetspaceListResult result = FleetspaceListResult.FromResponse(response);
+                    DatabaseFleetspaceListResult result = DatabaseFleetspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseFleetspaceData>.FromValues((IReadOnlyList<DatabaseFleetspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.KeyVault
                     {
                         yield break;
                     }
-                    VaultListResult result = VaultListResult.FromResponse(response);
+                    KeyVaultListResult result = KeyVaultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KeyVaultData>.FromValues((IReadOnlyList<KeyVaultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.KeyVault
                     {
                         yield break;
                     }
-                    VaultListResult result = VaultListResult.FromResponse(response);
+                    KeyVaultListResult result = KeyVaultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KeyVaultData>.FromValues((IReadOnlyList<KeyVaultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.KeyVault
                     {
                         yield break;
                     }
-                    VaultListResult result = VaultListResult.FromResponse(response);
+                    KeyVaultListResult result = KeyVaultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KeyVaultData>.FromValues((IReadOnlyList<KeyVaultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.KeyVault
                     {
                         yield break;
                     }
-                    VaultListResult result = VaultListResult.FromResponse(response);
+                    KeyVaultListResult result = KeyVaultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KeyVaultData>.FromValues((IReadOnlyList<KeyVaultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

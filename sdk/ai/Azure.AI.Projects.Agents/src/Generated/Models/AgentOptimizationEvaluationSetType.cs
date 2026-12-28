@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Logical row formats supported by optimization evaluation sets. </summary>
-    internal readonly partial struct AgentOptimizationEvaluationSetType : IEquatable<AgentOptimizationEvaluationSetType>
+    public readonly partial struct AgentOptimizationEvaluationSetType : IEquatable<AgentOptimizationEvaluationSetType>
     {
         private readonly string _value;
         /// <summary> Independent single-turn queries evaluated against each candidate. </summary>

@@ -326,6 +326,7 @@ namespace Azure.AI.Language.Text
     public abstract partial class AnalyzeTextOperationResult : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Text.AnalyzeTextOperationResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextOperationResult>
     {
         internal AnalyzeTextOperationResult() { }
+        public Azure.AI.Language.Text.AnalyzeTextOperationResultsKind Kind { get { throw null; } }
         public System.DateTimeOffset LastUpdateOn { get { throw null; } }
         public Azure.AI.Language.Text.TextActionState Status { get { throw null; } }
         public string TaskName { get { throw null; } }
@@ -338,6 +339,32 @@ namespace Azure.AI.Language.Text
         Azure.AI.Language.Text.AnalyzeTextOperationResult System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextOperationResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextOperationResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextOperationResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AnalyzeTextOperationResultsKind : System.IEquatable<Azure.AI.Language.Text.AnalyzeTextOperationResultsKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AnalyzeTextOperationResultsKind(string value) { throw null; }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind AbstractiveSummarizationOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind CustomEntityRecognitionOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind CustomMultiLabelClassificationOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind CustomSingleLabelClassificationOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind EntityLinkingOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind EntityRecognitionOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind ExtractiveSummarizationOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind HealthcareOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind KeyPhraseExtractionOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind PiiEntityRecognitionOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextOperationResultsKind SentimentAnalysisOperationResults { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Text.AnalyzeTextOperationResultsKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Text.AnalyzeTextOperationResultsKind left, Azure.AI.Language.Text.AnalyzeTextOperationResultsKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Text.AnalyzeTextOperationResultsKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Text.AnalyzeTextOperationResultsKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Text.AnalyzeTextOperationResultsKind left, Azure.AI.Language.Text.AnalyzeTextOperationResultsKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AnalyzeTextPiiResult : Azure.AI.Language.Text.AnalyzeTextResult, System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Text.AnalyzeTextPiiResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextPiiResult>
     {
@@ -356,6 +383,7 @@ namespace Azure.AI.Language.Text
     public abstract partial class AnalyzeTextResult : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Text.AnalyzeTextResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextResult>
     {
         internal AnalyzeTextResult() { }
+        public Azure.AI.Language.Text.AnalyzeTextResultsKind Kind { get { throw null; } }
         protected virtual Azure.AI.Language.Text.AnalyzeTextResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static explicit operator Azure.AI.Language.Text.AnalyzeTextResult (Azure.Response response) { throw null; }
@@ -366,6 +394,27 @@ namespace Azure.AI.Language.Text
         Azure.AI.Language.Text.AnalyzeTextResult System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AnalyzeTextResultsKind : System.IEquatable<Azure.AI.Language.Text.AnalyzeTextResultsKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AnalyzeTextResultsKind(string value) { throw null; }
+        public static Azure.AI.Language.Text.AnalyzeTextResultsKind EntityLinkingResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextResultsKind EntityRecognitionResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextResultsKind KeyPhraseExtractionResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextResultsKind LanguageDetectionResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextResultsKind PiiEntityRecognitionResults { get { throw null; } }
+        public static Azure.AI.Language.Text.AnalyzeTextResultsKind SentimentAnalysisResults { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Text.AnalyzeTextResultsKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Text.AnalyzeTextResultsKind left, Azure.AI.Language.Text.AnalyzeTextResultsKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Text.AnalyzeTextResultsKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Text.AnalyzeTextResultsKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Text.AnalyzeTextResultsKind left, Azure.AI.Language.Text.AnalyzeTextResultsKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AnalyzeTextSentimentResult : Azure.AI.Language.Text.AnalyzeTextResult, System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Text.AnalyzeTextSentimentResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.AnalyzeTextSentimentResult>
     {
@@ -433,6 +482,7 @@ namespace Azure.AI.Language.Text
     public abstract partial class BaseMetadata : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Text.BaseMetadata>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.BaseMetadata>
     {
         internal BaseMetadata() { }
+        public Azure.AI.Language.Text.MetadataKind MetadataKind { get { throw null; } }
         protected virtual Azure.AI.Language.Text.BaseMetadata JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Language.Text.BaseMetadata PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1961,6 +2011,39 @@ namespace Azure.AI.Language.Text
         Azure.AI.Language.Text.MatchLongestEntityPolicyType System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.MatchLongestEntityPolicyType>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.MatchLongestEntityPolicyType>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.MatchLongestEntityPolicyType>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct MetadataKind : System.IEquatable<Azure.AI.Language.Text.MetadataKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public MetadataKind(string value) { throw null; }
+        public static Azure.AI.Language.Text.MetadataKind AddressMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind AgeMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind AreaMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind CurrencyMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind DateMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind DateTimeMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind InformationMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind LengthMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind NumberMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind NumericRangeMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind OrdinalMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind SpeedMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind TemperatureMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind TemporalSetMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind TemporalSpanMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind TimeMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind VolumeMetadata { get { throw null; } }
+        public static Azure.AI.Language.Text.MetadataKind WeightMetadata { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Text.MetadataKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Text.MetadataKind left, Azure.AI.Language.Text.MetadataKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Text.MetadataKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Text.MetadataKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Text.MetadataKind left, Azure.AI.Language.Text.MetadataKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class MultiLanguageInput : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Text.MultiLanguageInput>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Text.MultiLanguageInput>
     {

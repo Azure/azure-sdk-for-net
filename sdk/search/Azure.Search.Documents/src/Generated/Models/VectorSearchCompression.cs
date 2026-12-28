@@ -76,6 +76,6 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <summary> Type of VectorSearchCompression. </summary>
-        internal VectorSearchCompressionKind Kind { get; set; }
+        public VectorSearchCompressionKind Kind { get; internal set; }
     }
 }

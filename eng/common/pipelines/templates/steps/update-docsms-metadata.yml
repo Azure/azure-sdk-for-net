@@ -90,7 +90,7 @@ steps:
         $packageInfoJson = '${{ convertToJson(parameters.PackageInfoLocations) }}'.Trim('"').Replace("\\", "/")
         # Without -NoEnumerate, a single element array[T] gets unwrapped as a single item T.
         $packageInfoLocations = ConvertFrom-Json $packageInfoJson -NoEnumerate
-        ${{ parameters.ScriptDirectory }}/Update-DocsMsMetadata.ps1 `
+        ${{ parameters.ScriptDirectory }}/docs/Update-DocsMsMetadata.ps1 `
           -PackageInfoJsonLocations $packageInfoLocations `
           -DocRepoLocation "$(DocRepoLocation)" `
           -Language '${{parameters.Language}}' `

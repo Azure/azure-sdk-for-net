@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The partner connector type is KafkaAzureCosmosDBSource. </summary>
-    public partial class KafkaAzureCosmosDBSourceConnectorInfo : PartnerInfoBase
+    public partial class KafkaAzureCosmosDBSourceConnectorInfo : ConfluentPartnerConnectorInfo
     {
         /// <summary> Initializes a new instance of <see cref="KafkaAzureCosmosDBSourceConnectorInfo"/>. </summary>
         public KafkaAzureCosmosDBSourceConnectorInfo() : base(PartnerConnectorType.KafkaAzureCosmosDBSource)

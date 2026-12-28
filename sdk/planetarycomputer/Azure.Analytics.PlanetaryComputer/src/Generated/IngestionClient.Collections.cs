@@ -63,7 +63,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    OperationPagedResult result = (OperationPagedResult)response;
+                    PlanetaryComputerOperationPagedResult result = (PlanetaryComputerOperationPagedResult)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -149,7 +149,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    OperationPagedResult result = (OperationPagedResult)response;
+                    PlanetaryComputerOperationPagedResult result = (PlanetaryComputerOperationPagedResult)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -236,7 +236,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    OperationPagedResult result = (OperationPagedResult)response;
+                    PlanetaryComputerOperationPagedResult result = (PlanetaryComputerOperationPagedResult)response;
                     nextPage = result.NextLink;
                     yield return Page<PlanetaryComputerOperation>.FromValues((IReadOnlyList<PlanetaryComputerOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -317,7 +317,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    OperationPagedResult result = (OperationPagedResult)response;
+                    PlanetaryComputerOperationPagedResult result = (PlanetaryComputerOperationPagedResult)response;
                     nextPage = result.NextLink;
                     yield return Page<PlanetaryComputerOperation>.FromValues((IReadOnlyList<PlanetaryComputerOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -732,7 +732,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionDefinitionPagedResult result = (IngestionDefinitionPagedResult)response;
+                    IngestionInformationPagedResult result = (IngestionInformationPagedResult)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -815,7 +815,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionDefinitionPagedResult result = (IngestionDefinitionPagedResult)response;
+                    IngestionInformationPagedResult result = (IngestionInformationPagedResult)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -899,7 +899,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionDefinitionPagedResult result = (IngestionDefinitionPagedResult)response;
+                    IngestionInformationPagedResult result = (IngestionInformationPagedResult)response;
                     nextPage = result.NextLink;
                     yield return Page<IngestionInformation>.FromValues((IReadOnlyList<IngestionInformation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -977,7 +977,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionDefinitionPagedResult result = (IngestionDefinitionPagedResult)response;
+                    IngestionInformationPagedResult result = (IngestionInformationPagedResult)response;
                     nextPage = result.NextLink;
                     yield return Page<IngestionInformation>.FromValues((IReadOnlyList<IngestionInformation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

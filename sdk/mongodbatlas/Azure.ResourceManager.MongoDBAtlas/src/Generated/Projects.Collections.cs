@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
                     {
                         yield break;
                     }
-                    ProjectListResult result = ProjectListResult.FromResponse(response);
+                    MongoDBAtlasProjectListResult result = MongoDBAtlasProjectListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoDBAtlasProjectData>.FromValues((IReadOnlyList<MongoDBAtlasProjectData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
                     {
                         yield break;
                     }
-                    ProjectListResult result = ProjectListResult.FromResponse(response);
+                    MongoDBAtlasProjectListResult result = MongoDBAtlasProjectListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoDBAtlasProjectData>.FromValues((IReadOnlyList<MongoDBAtlasProjectData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

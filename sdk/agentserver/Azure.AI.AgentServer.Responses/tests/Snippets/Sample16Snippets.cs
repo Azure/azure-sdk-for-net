@@ -62,7 +62,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 };
 
                 // Emit as a structured outputs item.
-                foreach (var evt in stream.OutputItemStructuredOutputs(
+                foreach (var evt in stream.EmitOutputItemStructuredOutputs(
                     BinaryData.FromObjectAsJson(result)))
                 {
                     yield return evt;

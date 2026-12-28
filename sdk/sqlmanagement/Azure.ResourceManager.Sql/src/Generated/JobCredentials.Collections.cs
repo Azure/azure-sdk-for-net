@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobCredentialListResult result = JobCredentialListResult.FromResponse(response);
+                    SqlServerJobCredentialListResult result = SqlServerJobCredentialListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobCredentialData>.FromValues((IReadOnlyList<SqlServerJobCredentialData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobCredentialListResult result = JobCredentialListResult.FromResponse(response);
+                    SqlServerJobCredentialListResult result = SqlServerJobCredentialListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobCredentialData>.FromValues((IReadOnlyList<SqlServerJobCredentialData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

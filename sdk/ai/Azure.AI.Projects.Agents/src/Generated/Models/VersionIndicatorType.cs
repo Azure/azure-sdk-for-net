@@ -8,11 +8,11 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The type of version indicator used to determine the agent version backing a session. </summary>
-    internal readonly partial struct VersionIndicatorType : IEquatable<VersionIndicatorType>
+    public readonly partial struct VersionIndicatorType : IEquatable<VersionIndicatorType>
     {
         private readonly string _value;
         /// <summary> Direct reference to a specific agent version. </summary>
-        private const string VersionRefValue = "version_ref";
+        private const string VersionReferenceValue = "version_ref";
 
         /// <summary> Initializes a new instance of <see cref="VersionIndicatorType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -23,9 +23,6 @@ namespace Azure.AI.Projects.Agents
 
             _value = value;
         }
-
-        /// <summary> Direct reference to a specific agent version. </summary>
-        public static VersionIndicatorType VersionRef { get; } = new VersionIndicatorType(VersionRefValue);
 
         /// <summary> Determines if two <see cref="VersionIndicatorType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

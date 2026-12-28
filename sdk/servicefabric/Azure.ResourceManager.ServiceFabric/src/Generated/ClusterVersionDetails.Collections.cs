@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ServiceFabric
             public override IEnumerable<Page<ClusterCodeVersionsResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
-                ClusterCodeVersionsListResult result = ClusterCodeVersionsListResult.FromResponse(response);
+                ClusterCodeVersionsResultListResult result = ClusterCodeVersionsResultListResult.FromResponse(response);
                 yield return Page<ClusterCodeVersionsResult>.FromValues((IReadOnlyList<ClusterCodeVersionsResult>)result.Value, null, response);
             }
 
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.ServiceFabric
             private async IAsyncEnumerable<Page<ClusterCodeVersionsResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                ClusterCodeVersionsListResult result = ClusterCodeVersionsListResult.FromResponse(response);
+                ClusterCodeVersionsResultListResult result = ClusterCodeVersionsResultListResult.FromResponse(response);
                 yield return Page<ClusterCodeVersionsResult>.FromValues((IReadOnlyList<ClusterCodeVersionsResult>)result.Value, null, response);
             }
 
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.ServiceFabric
             public override IEnumerable<Page<ClusterCodeVersionsResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
-                ClusterCodeVersionsListResult result = ClusterCodeVersionsListResult.FromResponse(response);
+                ClusterCodeVersionsResultListResult result = ClusterCodeVersionsResultListResult.FromResponse(response);
                 yield return Page<ClusterCodeVersionsResult>.FromValues((IReadOnlyList<ClusterCodeVersionsResult>)result.Value, null, response);
             }
 
@@ -254,7 +254,7 @@ namespace Azure.ResourceManager.ServiceFabric
             private async IAsyncEnumerable<Page<ClusterCodeVersionsResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                ClusterCodeVersionsListResult result = ClusterCodeVersionsListResult.FromResponse(response);
+                ClusterCodeVersionsResultListResult result = ClusterCodeVersionsResultListResult.FromResponse(response);
                 yield return Page<ClusterCodeVersionsResult>.FromValues((IReadOnlyList<ClusterCodeVersionsResult>)result.Value, null, response);
             }
 

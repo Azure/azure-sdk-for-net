@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    LogCaptureConfigurationListResult result = LogCaptureConfigurationListResult.FromResponse(response);
+                    HorizonDBLogCaptureConfigurationListResult result = HorizonDBLogCaptureConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBLogCaptureConfigurationData>.FromValues((IReadOnlyList<HorizonDBLogCaptureConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    LogCaptureConfigurationListResult result = LogCaptureConfigurationListResult.FromResponse(response);
+                    HorizonDBLogCaptureConfigurationListResult result = HorizonDBLogCaptureConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBLogCaptureConfigurationData>.FromValues((IReadOnlyList<HorizonDBLogCaptureConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.StandbyPool
                     {
                         yield break;
                     }
-                    StandbyVirtualMachineResourceListResult result = StandbyVirtualMachineResourceListResult.FromResponse(response);
+                    StandbyVirtualMachineListResult result = StandbyVirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<StandbyVirtualMachineData>.FromValues((IReadOnlyList<StandbyVirtualMachineData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.StandbyPool
                     {
                         yield break;
                     }
-                    StandbyVirtualMachineResourceListResult result = StandbyVirtualMachineResourceListResult.FromResponse(response);
+                    StandbyVirtualMachineListResult result = StandbyVirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<StandbyVirtualMachineData>.FromValues((IReadOnlyList<StandbyVirtualMachineData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

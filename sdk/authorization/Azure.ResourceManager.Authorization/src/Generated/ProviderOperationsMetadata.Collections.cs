@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    ProviderOperationsMetadataListResult result = ProviderOperationsMetadataListResult.FromResponse(response);
+                    AuthorizationProviderOperationsMetadataListResult result = AuthorizationProviderOperationsMetadataListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AuthorizationProviderOperationsMetadataData>.FromValues((IReadOnlyList<AuthorizationProviderOperationsMetadataData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    ProviderOperationsMetadataListResult result = ProviderOperationsMetadataListResult.FromResponse(response);
+                    AuthorizationProviderOperationsMetadataListResult result = AuthorizationProviderOperationsMetadataListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AuthorizationProviderOperationsMetadataData>.FromValues((IReadOnlyList<AuthorizationProviderOperationsMetadataData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

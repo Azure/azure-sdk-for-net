@@ -37,6 +37,6 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         }
 
         /// <summary> The name of the kind of vectorization method being configured for use with vector search. </summary>
-        internal VectorSearchVectorizerKind Kind { get; set; }
+        public VectorSearchVectorizerKind Kind { get; internal set; }
     }
 }

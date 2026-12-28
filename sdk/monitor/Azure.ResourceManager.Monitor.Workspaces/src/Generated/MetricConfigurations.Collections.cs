@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
                     {
                         yield break;
                     }
-                    MetricConfigurationResourceListResult result = MetricConfigurationResourceListResult.FromResponse(response);
+                    MetricConfigurationListResult result = MetricConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MetricConfigurationData>.FromValues((IReadOnlyList<MetricConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
                     {
                         yield break;
                     }
-                    MetricConfigurationResourceListResult result = MetricConfigurationResourceListResult.FromResponse(response);
+                    MetricConfigurationListResult result = MetricConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MetricConfigurationData>.FromValues((IReadOnlyList<MetricConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -240,7 +240,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
                     {
                         yield break;
                     }
-                    PagedMetricConfigurationResource result = PagedMetricConfigurationResource.FromResponse(response);
+                    PagedMetricConfiguration result = PagedMetricConfiguration.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MetricConfigurationData>.FromValues((IReadOnlyList<MetricConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
                     {
                         yield break;
                     }
-                    PagedMetricConfigurationResource result = PagedMetricConfigurationResource.FromResponse(response);
+                    PagedMetricConfiguration result = PagedMetricConfiguration.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MetricConfigurationData>.FromValues((IReadOnlyList<MetricConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

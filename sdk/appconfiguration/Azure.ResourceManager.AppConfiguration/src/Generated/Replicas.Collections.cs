@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.AppConfiguration
                     {
                         yield break;
                     }
-                    ReplicaListResult result = ReplicaListResult.FromResponse(response);
+                    AppConfigurationReplicaListResult result = AppConfigurationReplicaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppConfigurationReplicaData>.FromValues((IReadOnlyList<AppConfigurationReplicaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.AppConfiguration
                     {
                         yield break;
                     }
-                    ReplicaListResult result = ReplicaListResult.FromResponse(response);
+                    AppConfigurationReplicaListResult result = AppConfigurationReplicaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppConfigurationReplicaData>.FromValues((IReadOnlyList<AppConfigurationReplicaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

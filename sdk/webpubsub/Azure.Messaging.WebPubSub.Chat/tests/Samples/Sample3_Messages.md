@@ -4,12 +4,12 @@ Messages are sent by connected clients over the WebSocket connection. The servic
 
 ## Read message history
 
-Message history is read from a conversation. A room's `DefaultConversation` identifies its conversation:
+Message history is read from a conversation. A room's `DefaultConversationId` identifies its conversation:
 
 ```C# Snippet:WebPubSubChatReadDetailedMessageHistory
 WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
-foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversation))
+foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversationId))
 {
     Console.WriteLine($"[{message.CreatedOn}] {message.CreatedBy}: {message.Content.Text}");
 }
@@ -25,7 +25,7 @@ with pagination parameters:
 
 ```C# Snippet:WebPubSubChatPageMessageHistory
 Pageable<WebPubSubChatMessage> messages = client.GetMessages(
-    room.DefaultConversation,
+    room.DefaultConversationId,
     new MessageQueryOptions { MaxPageSize = 50 });
 
 foreach (WebPubSubChatMessage message in messages)
@@ -37,7 +37,7 @@ foreach (WebPubSubChatMessage message in messages)
 ## Get conversation information
 
 ```C# Snippet:WebPubSubChatGetConversation
-WebPubSubChatConversation conversation = client.GetConversation(room.DefaultConversation).Value;
+WebPubSubChatConversation conversation = client.GetConversation(room.DefaultConversationId).Value;
 
 Console.WriteLine($"Conversation {conversation.Id} belongs to room {conversation.RoomId}");
 ```
@@ -54,7 +54,7 @@ var updatedMessage = new UpdateMessageOptions
 };
 
 client.UpdateMessage(
-    room.DefaultConversation,
+    room.DefaultConversationId,
     "<message-id>",
     updatedMessage);
 ```
@@ -66,16 +66,16 @@ Pass `MatchConditions` with the message's ETag to protect against concurrent cha
 ## Delete a message
 
 ```C# Snippet:WebPubSubChatDeleteMessage
-client.DeleteMessage(room.DefaultConversation, "<message-id>");
+client.DeleteMessage(room.DefaultConversationId, "<message-id>");
 ```
 
 ## Async APIs
 
 ```C# Snippet:WebPubSubChatManageMessagesAsync
-await foreach (WebPubSubChatMessage message in client.GetMessagesAsync(room.DefaultConversation))
+await foreach (WebPubSubChatMessage message in client.GetMessagesAsync(room.DefaultConversationId))
 {
     Console.WriteLine($"{message.CreatedBy}: {message.Content.Text}");
 }
 
-await client.DeleteMessageAsync(room.DefaultConversation, "<message-id>");
+await client.DeleteMessageAsync(room.DefaultConversationId, "<message-id>");
 ```

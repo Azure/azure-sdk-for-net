@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
                     {
                         yield break;
                     }
-                    NodePoolListResult result = NodePoolListResult.FromResponse(response);
+                    HcpOpenShiftClusterNodePoolListResult result = HcpOpenShiftClusterNodePoolListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HcpOpenShiftClusterNodePoolData>.FromValues((IReadOnlyList<HcpOpenShiftClusterNodePoolData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
                     {
                         yield break;
                     }
-                    NodePoolListResult result = NodePoolListResult.FromResponse(response);
+                    HcpOpenShiftClusterNodePoolListResult result = HcpOpenShiftClusterNodePoolListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HcpOpenShiftClusterNodePoolData>.FromValues((IReadOnlyList<HcpOpenShiftClusterNodePoolData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

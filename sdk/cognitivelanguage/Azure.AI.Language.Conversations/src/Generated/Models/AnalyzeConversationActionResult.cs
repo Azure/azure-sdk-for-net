@@ -36,6 +36,6 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> The base class of a conversation input task result. </summary>
-        internal AnalyzeConversationResultKind Kind { get; set; }
+        public AnalyzeConversationResultKind Kind { get; internal set; }
     }
 }

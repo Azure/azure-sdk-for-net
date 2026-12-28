@@ -1,0 +1,19 @@
+# NOTE: Please refer to https://aka.ms/azsdk/engsys/ci-yaml before editing this file.
+
+trigger:
+  branches:
+    include:
+    - main
+    - hotfix/*
+    - release/*
+  paths:
+    include:
+    - sdk/commonedgesitemanageroperations/Azure.ResourceManager.CommonEdgeSiteManagerOperations
+extends:
+  template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
+  parameters:
+    ServiceDirectory: commonedgesitemanageroperations
+    LimitForPullRequest: true
+    Artifacts:
+    - name: Azure.ResourceManager.CommonEdgeSiteManagerOperations
+      safeName: AzureResourceManagerCommonEdgeSiteManagerOperations

@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Exposed `ConversationContact.Kind` (`MessagePlatformKind`), `ConversationMessageContent.Kind` (`CommunicationMessageKind`), `ConversationParticipant.Kind` (`ParticipantKind`), `MessageTemplateBindings.Kind` (`MessageTemplateBindingsKind`), `MessageTemplateItem.Kind` (`CommunicationMessagesChannel`), and `MessageTemplateValue.Kind` (`MessageTemplateValueKind`).
+
 ### Breaking Changes
 
 ### Bugs Fixed

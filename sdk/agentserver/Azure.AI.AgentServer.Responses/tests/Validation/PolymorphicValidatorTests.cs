@@ -160,83 +160,83 @@ public class PolymorphicValidatorTests
     // US3 — Reject Invalid Tool-Specific Polymorphic Properties
     // =======================================================================
 
-    // T033: CodeInterpreterToolValidator accepts "container": "my-id" (string)
+    // T033: ToolCodeInterpreterToolValidator accepts "container": "my-id" (string)
     [Test]
     public void CodeInterpreterTool_ContainerString_IsValid()
     {
         var result = ValidateElement(
             """{"type": "code_interpreter", "container": "my-id"}""",
-            CodeInterpreterToolValidator.Validate);
+            ToolCodeInterpreterToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.True);
     }
 
-    // T034: CodeInterpreterToolValidator accepts "container": {"type": "auto"} (object)
+    // T034: ToolCodeInterpreterToolValidator accepts "container": {"type": "auto"} (object)
     [Test]
     public void CodeInterpreterTool_ContainerObject_IsValid()
     {
         var result = ValidateElement(
             """{"type": "code_interpreter", "container": {"type": "auto"}}""",
-            CodeInterpreterToolValidator.Validate);
+            ToolCodeInterpreterToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.True);
     }
 
-    // T035: CodeInterpreterToolValidator rejects "container": 42
+    // T035: ToolCodeInterpreterToolValidator rejects "container": 42
     [Test]
     public void CodeInterpreterTool_Container42_ReturnsError()
     {
         var result = ValidateElement(
             """{"type": "code_interpreter", "container": 42}""",
-            CodeInterpreterToolValidator.Validate);
+            ToolCodeInterpreterToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.container");
     }
 
-    // T036: MCPToolValidator rejects "allowed_tools": 42
+    // T036: ToolMcpToolValidator rejects "allowed_tools": 42
     [Test]
     public void McpTool_AllowedTools42_ReturnsError()
     {
         var result = ValidateElement(
             """{"type": "mcp", "server_label": "test", "server_url": "https://example.com", "allowed_tools": 42}""",
-            MCPToolValidator.Validate);
+            ToolMcpToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.allowed_tools");
     }
 
-    // T037: MCPToolValidator rejects "require_approval": 42
+    // T037: ToolMcpToolValidator rejects "require_approval": 42
     [Test]
     public void McpTool_RequireApproval42_ReturnsError()
     {
         var result = ValidateElement(
             """{"type": "mcp", "server_label": "test", "server_url": "https://example.com", "require_approval": 42}""",
-            MCPToolValidator.Validate);
+            ToolMcpToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.require_approval");
     }
 
-    // T038: FileSearchToolValidator rejects "filters": 42
+    // T038: ToolFileSearchToolValidator rejects "filters": 42
     [Test]
     public void FileSearchTool_Filters42_ReturnsError()
     {
         var result = ValidateElement(
             """{"type": "file_search", "vector_store_ids": [], "filters": 42}""",
-            FileSearchToolValidator.Validate);
+            ToolFileSearchToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.filters");
     }
 
-    // T039: FileSearchToolValidator accepts "filters": null (nullable)
+    // T039: ToolFileSearchToolValidator accepts "filters": null (nullable)
     [Test]
     public void FileSearchTool_FiltersNull_IsValid()
     {
         var result = ValidateElement(
             """{"type": "file_search", "vector_store_ids": [], "filters": null}""",
-            FileSearchToolValidator.Validate);
+            ToolFileSearchToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.True);
     }

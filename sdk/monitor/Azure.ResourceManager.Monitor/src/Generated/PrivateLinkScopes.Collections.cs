@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    AzureMonitorPrivateLinkScopeListResult result = AzureMonitorPrivateLinkScopeListResult.FromResponse(response);
+                    MonitorPrivateLinkScopeListResult result = MonitorPrivateLinkScopeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorPrivateLinkScopeData>.FromValues((IReadOnlyList<MonitorPrivateLinkScopeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    AzureMonitorPrivateLinkScopeListResult result = AzureMonitorPrivateLinkScopeListResult.FromResponse(response);
+                    MonitorPrivateLinkScopeListResult result = MonitorPrivateLinkScopeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorPrivateLinkScopeData>.FromValues((IReadOnlyList<MonitorPrivateLinkScopeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    AzureMonitorPrivateLinkScopeListResult result = AzureMonitorPrivateLinkScopeListResult.FromResponse(response);
+                    MonitorPrivateLinkScopeListResult result = MonitorPrivateLinkScopeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorPrivateLinkScopeData>.FromValues((IReadOnlyList<MonitorPrivateLinkScopeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    AzureMonitorPrivateLinkScopeListResult result = AzureMonitorPrivateLinkScopeListResult.FromResponse(response);
+                    MonitorPrivateLinkScopeListResult result = MonitorPrivateLinkScopeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorPrivateLinkScopeData>.FromValues((IReadOnlyList<MonitorPrivateLinkScopeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

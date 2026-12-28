@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobStepListResult result = JobStepListResult.FromResponse(response);
+                    SqlServerJobStepListResult result = SqlServerJobStepListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobStepData>.FromValues((IReadOnlyList<SqlServerJobStepData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobStepListResult result = JobStepListResult.FromResponse(response);
+                    SqlServerJobStepListResult result = SqlServerJobStepListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobStepData>.FromValues((IReadOnlyList<SqlServerJobStepData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobStepListResult result = JobStepListResult.FromResponse(response);
+                    SqlServerJobStepListResult result = SqlServerJobStepListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobStepData>.FromValues((IReadOnlyList<SqlServerJobStepData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobStepListResult result = JobStepListResult.FromResponse(response);
+                    SqlServerJobStepListResult result = SqlServerJobStepListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobStepData>.FromValues((IReadOnlyList<SqlServerJobStepData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

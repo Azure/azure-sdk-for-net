@@ -56,6 +56,6 @@ namespace Azure.AI.Discovery
         public ResponseError Error { get; }
 
         /// <summary> The type of operation. </summary>
-        internal KnowledgeBaseOperationType OperationType { get; set; }
+        public KnowledgeBaseOperationType OperationType { get; internal set; }
     }
 }

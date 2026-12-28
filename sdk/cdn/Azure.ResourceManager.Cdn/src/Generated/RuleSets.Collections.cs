@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    RuleSetListResult result = RuleSetListResult.FromResponse(response);
+                    FrontDoorRuleSetListResult result = FrontDoorRuleSetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorRuleSetData>.FromValues((IReadOnlyList<FrontDoorRuleSetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    RuleSetListResult result = RuleSetListResult.FromResponse(response);
+                    FrontDoorRuleSetListResult result = FrontDoorRuleSetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorRuleSetData>.FromValues((IReadOnlyList<FrontDoorRuleSetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.ApiCenter.Models
             }
             ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
-            ServiceUpdateProperties properties = default;
+            ApiCenterServiceUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.ApiCenter.Models
                     {
                         continue;
                     }
-                    properties = ServiceUpdateProperties.DeserializeServiceUpdateProperties(prop.Value, options);
+                    properties = ApiCenterServiceUpdateProperties.DeserializeApiCenterServiceUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

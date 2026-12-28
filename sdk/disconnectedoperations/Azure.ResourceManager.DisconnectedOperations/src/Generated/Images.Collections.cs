@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                     {
                         yield break;
                     }
-                    ImageListResult result = ImageListResult.FromResponse(response);
+                    DisconnectedOperationsImageListResult result = DisconnectedOperationsImageListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DisconnectedOperationsImageData>.FromValues((IReadOnlyList<DisconnectedOperationsImageData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                     {
                         yield break;
                     }
-                    ImageListResult result = ImageListResult.FromResponse(response);
+                    DisconnectedOperationsImageListResult result = DisconnectedOperationsImageListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DisconnectedOperationsImageData>.FromValues((IReadOnlyList<DisconnectedOperationsImageData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

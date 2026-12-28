@@ -405,7 +405,6 @@ namespace Azure.ResourceManager.AppService
     [ModelReaderWriterBuildable(typeof(RemotePrivateEndpointConnectionARMResourceProperties))]
     [ModelReaderWriterBuildable(typeof(RemotePrivateEndpointConnectionListResult))]
     [ModelReaderWriterBuildable(typeof(RemotePrivateEndpointConnectionProperties))]
-    [ModelReaderWriterBuildable(typeof(RequestHistoryListResult))]
     [ModelReaderWriterBuildable(typeof(RequestsBasedTrigger))]
     [ModelReaderWriterBuildable(typeof(ResourceHealthMetadataData))]
     [ModelReaderWriterBuildable(typeof(ResourceHealthMetadataListResult))]

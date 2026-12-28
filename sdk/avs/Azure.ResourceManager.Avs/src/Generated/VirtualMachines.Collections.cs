@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    VirtualMachinesList result = VirtualMachinesList.FromResponse(response);
+                    AvsPrivateCloudClusterVirtualMachinesList result = AvsPrivateCloudClusterVirtualMachinesList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudClusterVirtualMachineData>.FromValues((IReadOnlyList<AvsPrivateCloudClusterVirtualMachineData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    VirtualMachinesList result = VirtualMachinesList.FromResponse(response);
+                    AvsPrivateCloudClusterVirtualMachinesList result = AvsPrivateCloudClusterVirtualMachinesList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudClusterVirtualMachineData>.FromValues((IReadOnlyList<AvsPrivateCloudClusterVirtualMachineData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

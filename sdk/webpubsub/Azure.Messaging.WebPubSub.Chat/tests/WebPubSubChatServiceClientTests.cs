@@ -2,6 +2,8 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Threading;
@@ -9,6 +11,10 @@ using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Core.TestFramework;
+using Azure.Identity;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using NUnit.Framework;
 
 namespace Azure.Messaging.WebPubSub.Chat.Tests
@@ -92,8 +98,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(uri.ToString(), Does.StartWith("ws://localhost:8080/client/hubs/hub?access_token="));
         }
 
-        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_02_01_Preview, "2026-02-01-preview")]
-        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_08_01_Preview, "2026-08-01-preview")]
+        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_11_01, "2026-11-01")]
         public void KeyCredentialRequest_ReverseProxyUsesOriginalEndpointForJwtAudience(
             WebPubSubChatServiceClientOptions.ServiceVersion version, string apiVersion)
         {
@@ -141,8 +146,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(authorization, Is.EqualTo("Bearer test-token"));
         }
 
-        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_02_01_Preview, "2026-02-01-preview")]
-        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_08_01_Preview, "2026-08-01-preview")]
+        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_11_01, "2026-11-01")]
         public void GetMessages_MessageQueryOptions_AreAddedToRequest(
             WebPubSubChatServiceClientOptions.ServiceVersion version, string apiVersion)
         {
@@ -257,6 +261,202 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(transport.Requests, Has.Count.EqualTo(2));
             Assert.That(accessUri.Query, Does.Contain("access_token=test-client-token"));
         }
+
+#pragma warning disable SCME0002 // Testing experimental WebPubSubChatServiceClientSettings and WebPubSubChatServiceClientHostExtensions
+        [Test]
+        public void SettingsConstructor_NullSettings_Throws()
+        {
+            Assert.Throws<ArgumentNullException>(() => new WebPubSubChatServiceClient((WebPubSubChatServiceClientSettings)null));
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void SettingsConstructor_NullOrEmptyHub_Throws(string hub)
+        {
+            var settings = new WebPubSubChatServiceClientSettings
+            {
+                ConnectionString = FakeConnectionString,
+                Hub = hub,
+            };
+
+            Assert.That(() => new WebPubSubChatServiceClient(settings), Throws.InstanceOf<ArgumentException>());
+        }
+
+        [Test]
+        public void SettingsConstructor_WithoutCredentials_Throws()
+        {
+            var settings = new WebPubSubChatServiceClientSettings
+            {
+                Endpoint = new Uri("https://contoso.webpubsub.azure.com"),
+                Hub = "hub",
+            };
+
+            Assert.Throws<ArgumentException>(() => new WebPubSubChatServiceClient(settings));
+        }
+
+        [Test]
+        public void SettingsConstructor_TokenCredentialWithoutEndpoint_Throws()
+        {
+            var settings = new WebPubSubChatServiceClientSettings
+            {
+                Hub = "hub",
+                Credential = new CredentialSettings(null)
+                {
+                    TokenProvider = new StaticTokenCredential(),
+                },
+            };
+
+            Assert.Throws<ArgumentNullException>(() => new WebPubSubChatServiceClient(settings));
+        }
+
+        [Test]
+        public void SettingsConstructor_ConnectionStringFromConfigurationAndDi_MatchesDirectConstructor()
+        {
+            const string connectionString = $"Endpoint=https://contoso.webpubsub.azure.com;AccessKey={FakeAccessKey};Version=1.0;";
+            var configValues = new Dictionary<string, string>
+            {
+                ["Chat:ConnectionString"] = connectionString,
+                ["Chat:Hub"] = "hub",
+                ["Chat:Options:ReverseProxyEndpoint"] = "https://apim.contoso.com",
+            };
+
+            IConfiguration configuration = new ConfigurationBuilder()
+                .AddInMemoryCollection(configValues)
+                .Build();
+
+            var settingsTransport = new MockTransport(new MockResponse(201));
+            WebPubSubChatServiceClientSettings settings = configuration.GetAzureClientSettings<WebPubSubChatServiceClientSettings>("Chat");
+            settings.Options.Transport = settingsTransport;
+            var settingsClient = new WebPubSubChatServiceClient(settings);
+
+            HostApplicationBuilder hostBuilder = Host.CreateEmptyApplicationBuilder(null);
+            hostBuilder.Configuration.AddInMemoryCollection(configValues);
+            var diTransport = new MockTransport(new MockResponse(201));
+            hostBuilder.AddWebPubSubChatServiceClient("Chat", s => s.Options.Transport = diTransport);
+            using ServiceProvider serviceProvider = hostBuilder.Services.BuildServiceProvider();
+            WebPubSubChatServiceClient diClient = serviceProvider.GetRequiredService<WebPubSubChatServiceClient>();
+
+            foreach ((WebPubSubChatServiceClient client, MockTransport transport) in new[]
+            {
+                (settingsClient, settingsTransport),
+                (diClient, diTransport),
+            })
+            {
+                Assert.That(client.Hub, Is.EqualTo("hub"));
+
+                client.CreateOrReplaceRole("user.role", RequestContent.Create(BinaryData.FromString("{}")));
+
+                Uri requestUri = transport.SingleRequest.Uri.ToUri();
+                Assert.That(requestUri.Host, Is.EqualTo("apim.contoso.com"));
+                Assert.That(requestUri.PathAndQuery, Is.EqualTo("/api/hubs/hub/chat/roles/user.role?api-version=2026-11-01"));
+
+                Assert.That(transport.SingleRequest.Headers.TryGetValue("Authorization", out string authorization), Is.True);
+                JwtSecurityToken jwt = s_jwtTokenHandler.ReadJwtToken(authorization.Substring("Bearer ".Length));
+                Assert.That(
+                    jwt.Audiences,
+                    Is.EquivalentTo(new[] { "https://contoso.webpubsub.azure.com/api/hubs/hub/chat/roles/user.role?api-version=2026-11-01" }));
+
+                Uri accessUri = client.GetClientAccessUri(new ClientAccessUriOptions { UserId = "user1" });
+                Assert.That(accessUri.ToString(), Does.StartWith("wss://contoso.webpubsub.azure.com/client/hubs/hub?access_token="));
+            }
+        }
+
+        [Test]
+        public void SettingsConstructor_TokenCredentialFromConfigurationAndDi_MatchesDirectConstructor()
+        {
+            var configValues = new Dictionary<string, string>
+            {
+                ["Chat:Endpoint"] = "https://contoso.webpubsub.azure.com",
+                ["Chat:Hub"] = "hub",
+                ["Chat:Options:ReverseProxyEndpoint"] = "https://apim.contoso.com",
+            };
+
+            IConfiguration configuration = new ConfigurationBuilder()
+                .AddInMemoryCollection(configValues)
+                .Build();
+
+            MockResponse CreateTokenResponse()
+            {
+                var response = new MockResponse(200);
+                response.SetContent("{\"token\":\"test-client-token\"}");
+                return response;
+            }
+
+            var settingsTransport = new MockTransport(new MockResponse(201), CreateTokenResponse());
+            WebPubSubChatServiceClientSettings settings = configuration.GetAzureClientSettings<WebPubSubChatServiceClientSettings>("Chat");
+            settings.CredentialProvider = new StaticTokenCredential();
+            settings.Options.Transport = settingsTransport;
+            var settingsClient = new WebPubSubChatServiceClient(settings);
+
+            HostApplicationBuilder hostBuilder = Host.CreateEmptyApplicationBuilder(null);
+            hostBuilder.Configuration.AddInMemoryCollection(configValues);
+            var diTransport = new MockTransport(new MockResponse(201), CreateTokenResponse());
+            hostBuilder.AddWebPubSubChatServiceClient("Chat", s =>
+            {
+                s.CredentialProvider = new StaticTokenCredential();
+                s.Options.Transport = diTransport;
+            });
+            using ServiceProvider serviceProvider = hostBuilder.Services.BuildServiceProvider();
+            WebPubSubChatServiceClient diClient = serviceProvider.GetRequiredService<WebPubSubChatServiceClient>();
+
+            foreach ((WebPubSubChatServiceClient client, MockTransport transport) in new[]
+            {
+                (settingsClient, settingsTransport),
+                (diClient, diTransport),
+            })
+            {
+                Assert.That(client.Hub, Is.EqualTo("hub"));
+
+                client.CreateOrReplaceRole("user.role", RequestContent.Create(BinaryData.FromString("{}")));
+
+                Assert.That(transport.Requests[0].Uri.ToUri().Host, Is.EqualTo("apim.contoso.com"));
+                Assert.That(transport.Requests[0].Uri.ToUri().PathAndQuery, Is.EqualTo("/api/hubs/hub/chat/roles/user.role?api-version=2026-11-01"));
+                Assert.That(transport.Requests[0].Headers.TryGetValue("Authorization", out string authorization), Is.True);
+                Assert.That(authorization, Is.EqualTo("Bearer test-token"));
+
+                Uri accessUri = client.GetClientAccessUri(new ClientAccessUriOptions
+                {
+                    UserId = "user1",
+                    ExpiresAfter = TimeSpan.FromMinutes(2),
+                });
+                Assert.That(transport.Requests[1].Uri.ToUri().AbsolutePath, Is.EqualTo("/api/hubs/hub/:generateToken"));
+                Assert.That(accessUri.Query, Does.Contain("access_token=test-client-token"));
+            }
+        }
+
+        [Test]
+        public void SettingsConstructor_ApiKeyFromConfiguration_MatchesDirectConstructor()
+        {
+            var configValues = new Dictionary<string, string>
+            {
+                ["Chat:Endpoint"] = "https://contoso.webpubsub.azure.com",
+                ["Chat:Hub"] = "hub",
+                ["Chat:Credential:CredentialSource"] = "ApiKeyCredential",
+                ["Chat:Credential:Key"] = FakeAccessKey,
+            };
+
+            IConfiguration configuration = new ConfigurationBuilder()
+                .AddInMemoryCollection(configValues)
+                .Build();
+
+            var transport = new MockTransport(new MockResponse(201));
+            WebPubSubChatServiceClientSettings settings = configuration.GetAzureClientSettings<WebPubSubChatServiceClientSettings>("Chat");
+            settings.Options ??= new WebPubSubChatServiceClientOptions();
+            settings.Options.Transport = transport;
+
+            var client = new WebPubSubChatServiceClient(settings);
+            client.CreateOrReplaceRole("user.role", RequestContent.Create(BinaryData.FromString("{}")));
+
+            Assert.That(transport.SingleRequest.Headers.TryGetValue("Authorization", out string authorization), Is.True);
+            JwtSecurityToken jwt = s_jwtTokenHandler.ReadJwtToken(authorization.Substring("Bearer ".Length));
+            Assert.That(
+                jwt.Audiences,
+                Is.EquivalentTo(new[] { "https://contoso.webpubsub.azure.com/api/hubs/hub/chat/roles/user.role?api-version=2026-11-01" }));
+
+            Uri accessUri = client.GetClientAccessUri(new ClientAccessUriOptions { UserId = "user1" });
+            Assert.That(accessUri.ToString(), Does.StartWith("wss://contoso.webpubsub.azure.com/client/hubs/hub?access_token="));
+        }
+#pragma warning restore SCME0002
 
         private sealed class TestHeaderPolicy : HttpPipelineSynchronousPolicy
         {

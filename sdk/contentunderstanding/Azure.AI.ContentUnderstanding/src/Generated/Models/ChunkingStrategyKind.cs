@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.ContentUnderstanding
 {
     /// <summary> The kind of chunking strategy. </summary>
-    internal readonly partial struct ChunkingStrategyKind : IEquatable<ChunkingStrategyKind>
+    public readonly partial struct ChunkingStrategyKind : IEquatable<ChunkingStrategyKind>
     {
         private readonly string _value;
         /// <summary> Semantic chunking strategy. </summary>

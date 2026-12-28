@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    ClusterListResult result = ClusterListResult.FromResponse(response);
+                    CosmosDBForPostgreSqlClusterListResult result = CosmosDBForPostgreSqlClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CosmosDBForPostgreSqlClusterData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    ClusterListResult result = ClusterListResult.FromResponse(response);
+                    CosmosDBForPostgreSqlClusterListResult result = CosmosDBForPostgreSqlClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CosmosDBForPostgreSqlClusterData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    ClusterListResult result = ClusterListResult.FromResponse(response);
+                    CosmosDBForPostgreSqlClusterListResult result = CosmosDBForPostgreSqlClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CosmosDBForPostgreSqlClusterData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    ClusterListResult result = ClusterListResult.FromResponse(response);
+                    CosmosDBForPostgreSqlClusterListResult result = CosmosDBForPostgreSqlClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CosmosDBForPostgreSqlClusterData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

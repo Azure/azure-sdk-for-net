@@ -618,7 +618,6 @@ namespace Azure.ResourceManager.MachineLearning
     [ModelReaderWriterBuildable(typeof(WorkspaceConnectionServicePrincipal))]
     [ModelReaderWriterBuildable(typeof(WorkspaceConnectionSharedAccessSignature))]
     [ModelReaderWriterBuildable(typeof(WorkspaceHubConfig))]
-    [ModelReaderWriterBuildable(typeof(WorkspaceListResult))]
     [ModelReaderWriterBuildable(typeof(WorkspacePrivateEndpointResource))]
     [ModelReaderWriterBuildable(typeof(WorkspaceProperties))]
     public partial class AzureResourceManagerMachineLearningContext : ModelReaderWriterContext

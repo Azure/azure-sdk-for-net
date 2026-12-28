@@ -358,7 +358,7 @@ public class BuilderLifecycleTests
         var ci = stream.AddOutputItemCodeInterpreterCall();
         Assert.That(ci.OutputIndex, Is.EqualTo(4));
 
-        var ig = stream.AddOutputItemImageGenCall();
+        var ig = stream.AddOutputItemImageGenerationCall();
         Assert.That(ig.OutputIndex, Is.EqualTo(5));
 
         var mcp = stream.AddOutputItemMcpCall("s", "t");
@@ -403,7 +403,7 @@ public class BuilderLifecycleTests
         var stream = CreateStream();
         var events = new List<ResponseStreamEvent>();
 
-        var ig = stream.AddOutputItemImageGenCall();
+        var ig = stream.AddOutputItemImageGenerationCall();
         events.Add(ig.EmitAdded());
         events.Add(ig.EmitInProgress());
         events.Add(ig.EmitPartialImage("YmFzZTY0Y2h1bmsx"));

@@ -1219,6 +1219,7 @@ namespace Azure.AI.Language.Text.Authoring
         internal TextAuthoringDocumentEvalResult() { }
         public string Language { get { throw null; } }
         public string Location { get { throw null; } }
+        public Azure.AI.Language.Text.Authoring.TextAuthoringProjectKind ProjectKind { get { throw null; } }
         protected virtual Azure.AI.Language.Text.Authoring.TextAuthoringDocumentEvalResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Language.Text.Authoring.TextAuthoringDocumentEvalResult PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1253,6 +1254,7 @@ namespace Azure.AI.Language.Text.Authoring
     {
         internal TextAuthoringEvalSummary() { }
         public Azure.AI.Language.Text.Authoring.TextAuthoringEvaluationDetails EvaluationOptions { get { throw null; } }
+        public Azure.AI.Language.Text.Authoring.TextAuthoringProjectKind ProjectKind { get { throw null; } }
         protected virtual Azure.AI.Language.Text.Authoring.TextAuthoringEvalSummary JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static explicit operator Azure.AI.Language.Text.Authoring.TextAuthoringEvalSummary (Azure.Response response) { throw null; }

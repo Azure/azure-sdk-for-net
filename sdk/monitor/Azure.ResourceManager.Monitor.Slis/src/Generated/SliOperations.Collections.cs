@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Monitor.Slis
                     {
                         yield break;
                     }
-                    SliListResult result = SliListResult.FromResponse(response);
+                    MonitorSliListResult result = MonitorSliListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorSliData>.FromValues((IReadOnlyList<MonitorSliData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Monitor.Slis
                     {
                         yield break;
                     }
-                    SliListResult result = SliListResult.FromResponse(response);
+                    MonitorSliListResult result = MonitorSliListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorSliData>.FromValues((IReadOnlyList<MonitorSliData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

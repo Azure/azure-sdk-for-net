@@ -2,8 +2,80 @@
 <!-- https://learn.microsoft.com/dotnet/fundamentals/package-validation/diagnostic-ids -->
 <Suppressions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:Azure.AI.Projects.AgentInsightMonitorCreate</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:Azure.AI.Projects.AgentInsightOverviewSource</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:Azure.AI.Projects.AgentInsightRunCreate</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:Azure.AI.Projects.AgentInsightsOverview</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AgentInsightMonitor.get_Overview</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AgentInsightMonitors.Create(Azure.AI.Projects.AgentInsightMonitorCreate,System.Threading.CancellationToken)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AgentInsightMonitors.CreateAsync(Azure.AI.Projects.AgentInsightMonitorCreate,System.Threading.CancellationToken)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AgentInsightMonitors.CreateRun(System.Boolean,System.String,Azure.AI.Projects.AgentInsightRunCreate,System.String,System.Threading.CancellationToken)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AgentInsightMonitors.CreateRunAsync(System.Boolean,System.String,Azure.AI.Projects.AgentInsightRunCreate,System.String,System.Threading.CancellationToken)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AgentInsightMonitors.GetInsights(System.String,System.String,System.String,System.Nullable{System.Int32},System.Nullable{Azure.AI.Projects.Memory.MemoryStoreListOrder},System.String,System.Nullable{Azure.AI.Projects.AgentInsightSeverity},System.Nullable{Azure.AI.Projects.AgentInsightStatus},System.Nullable{System.Boolean},System.Threading.CancellationToken)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AgentInsightMonitors.GetInsightsAsync(System.String,System.String,System.String,System.Nullable{System.Int32},System.Nullable{Azure.AI.Projects.Memory.MemoryStoreListOrder},System.String,System.Nullable{Azure.AI.Projects.AgentInsightSeverity},System.Nullable{Azure.AI.Projects.AgentInsightStatus},System.Nullable{System.Boolean},System.Threading.CancellationToken)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AgentInsightRun.get_Inputs</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.AgentInsightMonitor(System.String,System.String,System.Boolean,System.Double,System.String,System.Nullable{System.DateTimeOffset},Azure.AI.Projects.AgentInsightEstimatedCost,Azure.AI.Projects.AgentInsightSuspension,Azure.AI.Projects.AgentInsightsOverview,System.DateTimeOffset)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.AgentInsightMonitorCreate(System.String,System.Nullable{System.Boolean},System.Nullable{System.Double},System.String)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.AgentInsightMonitorListItem(System.String,System.String,System.Boolean,System.Double,System.String,System.Nullable{System.DateTimeOffset},Azure.AI.Projects.AgentInsightEstimatedCost,Azure.AI.Projects.AgentInsightSuspension,System.DateTimeOffset)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.AgentInsightRunCreate(System.Nullable{System.Double})</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.AgentInsightsOverview(System.String,Azure.AI.Projects.AgentInsightOverviewSource,System.DateTimeOffset)</Target>
+  </Suppression>
+  <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.CodeBasedEvaluatorDefinition(System.BinaryData,System.BinaryData,System.Collections.Generic.IDictionary{System.String,Azure.AI.Projects.Evaluation.EvaluatorMetric},System.String)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.EndpointBasedEvaluatorDefinition(System.BinaryData,System.BinaryData,System.Collections.Generic.IDictionary{System.String,Azure.AI.Projects.Evaluation.EvaluatorMetric},System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>

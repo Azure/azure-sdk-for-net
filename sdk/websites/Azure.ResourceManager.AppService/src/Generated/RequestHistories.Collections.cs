@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.AppService
                     {
                         yield break;
                     }
-                    RequestHistoryListResult result = RequestHistoryListResult.FromResponse(response);
+                    WebAppRequestHistoryListResult result = WebAppRequestHistoryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WebAppRequestHistoryData>.FromValues((IReadOnlyList<WebAppRequestHistoryData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.AppService
                     {
                         yield break;
                     }
-                    RequestHistoryListResult result = RequestHistoryListResult.FromResponse(response);
+                    WebAppRequestHistoryListResult result = WebAppRequestHistoryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WebAppRequestHistoryData>.FromValues((IReadOnlyList<WebAppRequestHistoryData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

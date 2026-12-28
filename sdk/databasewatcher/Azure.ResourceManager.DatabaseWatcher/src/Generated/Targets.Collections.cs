@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    TargetListResult result = TargetListResult.FromResponse(response);
+                    DatabaseWatcherTargetListResult result = DatabaseWatcherTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseWatcherTargetData>.FromValues((IReadOnlyList<DatabaseWatcherTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    TargetListResult result = TargetListResult.FromResponse(response);
+                    DatabaseWatcherTargetListResult result = DatabaseWatcherTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseWatcherTargetData>.FromValues((IReadOnlyList<DatabaseWatcherTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

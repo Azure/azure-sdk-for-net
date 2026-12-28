@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    IdentityBindingListResult result = IdentityBindingListResult.FromResponse(response);
+                    ManagedClusterIdentityBindingListResult result = ManagedClusterIdentityBindingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedClusterIdentityBindingData>.FromValues((IReadOnlyList<ManagedClusterIdentityBindingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    IdentityBindingListResult result = IdentityBindingListResult.FromResponse(response);
+                    ManagedClusterIdentityBindingListResult result = ManagedClusterIdentityBindingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedClusterIdentityBindingData>.FromValues((IReadOnlyList<ManagedClusterIdentityBindingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

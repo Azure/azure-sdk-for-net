@@ -17,11 +17,16 @@ parameters:
 
 steps:
   - ${{ if not(contains(variables['Build.DefinitionName'], '-pr - ')) }}:
-    - template: /eng/common/pipelines/templates/steps/sparse-checkout.yml
-      parameters:
-          Paths:
-            - "/*"
-            - "!SessionRecords"
+    - checkout: self
+      fetchFilter: tree:0
+      fetchTags: false
+      # PR code checks use the merge base to skip unaffected generation.
+      ${{ if eq(variables['Build.Reason'], 'PullRequest') }}:
+        fetchDepth: 0
+      ${{ else }}:
+        fetchDepth: 1
+      sparseCheckoutPatterns: '/* !/*/ /eng /.config /* !SessionRecords'
+    - template: /eng/pipelines/templates/steps/pin-pr-checkout.yml
 
   - template: /eng/pipelines/templates/steps/install-dotnet.yml
 

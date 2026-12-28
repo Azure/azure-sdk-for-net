@@ -12,7 +12,7 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The partner connector type is KafkaAzureCosmosDBSink. </summary>
-    public partial class KafkaAzureCosmosDBSinkConnectorInfo : PartnerInfoBase
+    public partial class KafkaAzureCosmosDBSinkConnectorInfo : ConfluentPartnerConnectorInfo
     {
         /// <summary> Initializes a new instance of <see cref="KafkaAzureCosmosDBSinkConnectorInfo"/>. </summary>
         public KafkaAzureCosmosDBSinkConnectorInfo() : base(PartnerConnectorType.KafkaAzureCosmosDBSink)

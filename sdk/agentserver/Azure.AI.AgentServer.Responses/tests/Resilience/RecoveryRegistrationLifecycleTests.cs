@@ -51,7 +51,7 @@ public sealed class RecoveryRegistrationLifecycleTests : IDisposable
     private TestWebApplicationFactory NewResilientFactory(TestHandler handler)
         => new(
             handler,
-            configureOptions: o => o.ResilientBackground = true,
+            configureOptions: o => o.IsResilientBackgroundEnabled = true,
             configureTestServices: services =>
             {
                 // Hermetic durable composition rooted in a temp directory (no env mutation).

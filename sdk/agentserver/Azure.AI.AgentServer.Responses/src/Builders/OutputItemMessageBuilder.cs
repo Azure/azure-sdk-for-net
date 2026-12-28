@@ -17,13 +17,13 @@ namespace Azure.AI.AgentServer.Responses;
 [Experimental("OPENAI001")]
 public class OutputItemMessageBuilder : OutputItemBuilder<OutputItemMessage>
 {
-    private long _contentIndex;
+    private int _contentIndex;
     private readonly List<object> _contentBuilders = new();
 
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemMessageBuilder"/>.
     /// </summary>
-    internal OutputItemMessageBuilder(ResponseEventStream stream, long outputIndex, string itemId)
+    internal OutputItemMessageBuilder(ResponseEventStream stream, int outputIndex, string itemId)
         : base(stream, outputIndex, itemId)
     {
     }
@@ -83,9 +83,9 @@ public class OutputItemMessageBuilder : OutputItemBuilder<OutputItemMessage>
     /// </summary>
     /// <param name="text">The complete text to emit.</param>
     /// <returns>An enumerable of events: <c>content_part.added</c> → <c>output_text.delta</c> → <c>output_text.done</c> → <c>content_part.done</c>.</returns>
-    public virtual IEnumerable<ResponseStreamEvent> TextContent(string text)
+    public virtual IEnumerable<ResponseStreamEvent> EmitTextContent(string text)
     {
-        return TextContent(text, Array.Empty<Annotation>());
+        return EmitTextContent(text, Array.Empty<Annotation>());
     }
 
     /// <summary>
@@ -97,7 +97,7 @@ public class OutputItemMessageBuilder : OutputItemBuilder<OutputItemMessage>
     /// <param name="text">The complete text to emit.</param>
     /// <param name="annotations">The annotations to attach to this text content part.</param>
     /// <returns>An enumerable of events: <c>content_part.added</c> → <c>output_text.delta</c> → <c>output_text.done</c> → N × <c>annotation.added</c> → <c>content_part.done</c>.</returns>
-    public virtual IEnumerable<ResponseStreamEvent> TextContent(
+    public virtual IEnumerable<ResponseStreamEvent> EmitTextContent(
         string text, IEnumerable<Annotation> annotations)
     {
         var annotationList = annotations as IList<Annotation> ?? annotations.ToList();
@@ -122,7 +122,7 @@ public class OutputItemMessageBuilder : OutputItemBuilder<OutputItemMessage>
     /// <param name="chunks">An async enumerable of text chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: <c>content_part.added</c> → N × <c>output_text.delta</c> → <c>output_text.done</c> → <c>content_part.done</c>.</returns>
-    public virtual async IAsyncEnumerable<ResponseStreamEvent> TextContent(
+    public virtual async IAsyncEnumerable<ResponseStreamEvent> EmitTextContent(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
@@ -144,7 +144,7 @@ public class OutputItemMessageBuilder : OutputItemBuilder<OutputItemMessage>
     /// </summary>
     /// <param name="text">The complete refusal text to emit.</param>
     /// <returns>An enumerable of events: <c>content_part.added</c> → <c>refusal.delta</c> → <c>refusal.done</c> → <c>content_part.done</c>.</returns>
-    public virtual IEnumerable<ResponseStreamEvent> RefusalContent(string text)
+    public virtual IEnumerable<ResponseStreamEvent> EmitRefusalContent(string text)
     {
         var builder = AddRefusalContent();
         yield return builder.EmitAdded();
@@ -161,7 +161,7 @@ public class OutputItemMessageBuilder : OutputItemBuilder<OutputItemMessage>
     /// <param name="chunks">An async enumerable of refusal text chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: <c>content_part.added</c> → N × <c>refusal.delta</c> → <c>refusal.done</c> → <c>content_part.done</c>.</returns>
-    public virtual async IAsyncEnumerable<ResponseStreamEvent> RefusalContent(
+    public virtual async IAsyncEnumerable<ResponseStreamEvent> EmitRefusalContent(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {

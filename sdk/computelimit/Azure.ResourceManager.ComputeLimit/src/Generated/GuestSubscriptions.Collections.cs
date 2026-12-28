@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ComputeLimit
                     {
                         yield break;
                     }
-                    GuestSubscriptionListResult result = GuestSubscriptionListResult.FromResponse(response);
+                    ComputeLimitGuestSubscriptionListResult result = ComputeLimitGuestSubscriptionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeLimitGuestSubscriptionData>.FromValues((IReadOnlyList<ComputeLimitGuestSubscriptionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ComputeLimit
                     {
                         yield break;
                     }
-                    GuestSubscriptionListResult result = GuestSubscriptionListResult.FromResponse(response);
+                    ComputeLimitGuestSubscriptionListResult result = ComputeLimitGuestSubscriptionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeLimitGuestSubscriptionData>.FromValues((IReadOnlyList<ComputeLimitGuestSubscriptionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

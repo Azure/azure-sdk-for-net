@@ -113,7 +113,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             if (options.Format != "W")
             {
                 writer.WritePropertyName("etag"u8);
-                writer.WriteStringValue(Etag.ToString());
+                writer.WriteStringValue(ETag.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {

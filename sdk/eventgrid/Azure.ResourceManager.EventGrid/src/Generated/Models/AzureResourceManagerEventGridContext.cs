@@ -68,6 +68,8 @@ namespace Azure.ResourceManager.EventGrid
     [ModelReaderWriterBuildable(typeof(EventGridInputSchemaMapping))]
     [ModelReaderWriterBuildable(typeof(EventGridJsonInputSchemaMapping))]
     [ModelReaderWriterBuildable(typeof(EventGridKeyEncryptionKeyIdentity))]
+    [ModelReaderWriterBuildable(typeof(EventGridNamespaceAutoScaleConfiguration))]
+    [ModelReaderWriterBuildable(typeof(EventGridNamespaceAutoScalePatch))]
     [ModelReaderWriterBuildable(typeof(EventGridNamespaceClientData))]
     [ModelReaderWriterBuildable(typeof(EventGridNamespaceClientGroupData))]
     [ModelReaderWriterBuildable(typeof(EventGridNamespaceClientGroupResource))]

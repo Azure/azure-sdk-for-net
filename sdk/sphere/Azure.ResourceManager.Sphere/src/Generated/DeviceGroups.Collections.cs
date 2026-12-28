@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeviceGroupListResult result = DeviceGroupListResult.FromResponse(response);
+                    SphereDeviceGroupListResult result = SphereDeviceGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeviceGroupData>.FromValues((IReadOnlyList<SphereDeviceGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeviceGroupListResult result = DeviceGroupListResult.FromResponse(response);
+                    SphereDeviceGroupListResult result = SphereDeviceGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeviceGroupData>.FromValues((IReadOnlyList<SphereDeviceGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

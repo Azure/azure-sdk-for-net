@@ -3,6 +3,7 @@
 
 using System;
 using System.Net;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -104,6 +105,43 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
             Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
         }
 
+        [TestCase("a.b")]
+        [TestCase("a/b")]
+        [TestCase("a,b")]
+        [TestCase("a b")]
+        [TestCase("caf\u00e9")]
+        public async Task TestProcessRequest_InvalidConnectionIdWithMatchingSignatureUnauthorized(string connectionId)
+        {
+            var executor = new Mock<ITriggeredFunctionExecutor>();
+            var dispatcher = SetupDispatcher(connectionString: TestConnectionString, executor: executor);
+            var request = TestHelpers.CreateHttpRequestMessage(TestHub, TestNamespace, TestSocketId, TestType, TestEvent, connectionId,
+                new[] { ComputeSignature(TestKey.AccessKey, connectionId) }, origin: new[] { TestOrigin });
+            var response = await dispatcher.ExecuteAsync(request);
+            Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
+            executor.Verify(e => e.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()), Times.Never());
+        }
+
+        [TestCase]
+        public async Task TestProcessRequest_DuplicateConnectionIdHeaderBadRequest()
+        {
+            var dispatcher = SetupDispatcher(connectionString: TestConnectionString);
+            var request = TestHelpers.CreateHttpRequestMessage(TestHub, TestNamespace, TestSocketId, TestType, TestEvent, TestKey.ConnectionId, ValidSignature, origin: new[] { TestOrigin });
+            request.Headers.Add(Constants.Headers.CloudEvents.ConnectionId, "other");
+            var response = await dispatcher.ExecuteAsync(request);
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [TestCase(null, false)]
+        [TestCase("", false)]
+        [TestCase("a.b", false)]
+        [TestCase("a,b", false)]
+        [TestCase("_aZ-09", true)]
+        public void TestIsValidSignature_ValidatesConnectionIdWhenValidationSkipped(string connectionId, bool valid)
+        {
+            var context = new WebPubSubConnectionContext(TestType, TestEvent, TestHub, connectionId);
+            Assert.AreEqual(valid, context.IsValidSignature(null));
+        }
+
         [TestCase]
         public async Task TestProcessRequest_ConnectionIdNullBadRequest()
         {
@@ -182,6 +220,12 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
             var request = TestHelpers.CreateHttpRequestMessage(TestHub, TestNamespace, TestSocketId, WebPubSubEventType.User, Constants.Events.MessageEvent, TestKey.ConnectionId, ValidSignature, contentType: mediaType, payload: Encoding.UTF8.GetBytes("Hello"));
             var response = await dispatcher.ExecuteAsync(request).ConfigureAwait(false);
             Assert.AreEqual(expectedCode, response.StatusCode);
+        }
+
+        private static string ComputeSignature(string accessKey, string connectionId)
+        {
+            using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(accessKey));
+            return "sha256=" + BitConverter.ToString(hmac.ComputeHash(Encoding.UTF8.GetBytes(connectionId))).Replace("-", "");
         }
 
         private static WebPubSubForSocketIOTriggerDispatcher SetupDispatcher(string hub = TestHub, string @namespace = "/", WebPubSubEventType type = TestType, string eventName = TestEvent, string connectionString = null, Mock<ITriggeredFunctionExecutor> executor = null)

@@ -53,7 +53,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         public int Id { get; }
 
         /// <summary> The type of the activity record. </summary>
-        internal KnowledgeBaseActivityRecordType Type { get; set; }
+        public KnowledgeBaseActivityRecordType Type { get; internal set; }
 
         /// <summary> The time at which the activity started. </summary>
         public DateTimeOffset? StartedOn { get; }

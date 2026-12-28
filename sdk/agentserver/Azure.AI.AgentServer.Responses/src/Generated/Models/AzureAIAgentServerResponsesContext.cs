@@ -19,28 +19,28 @@ namespace Azure.AI.AgentServer.Responses
     [ModelReaderWriterBuildable(typeof(DirectToolCallCaller))]
     [ModelReaderWriterBuildable(typeof(ProgramToolCallCaller))]
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseConversationOptions is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ConversationReference))]
+    [ModelReaderWriterBuildable(typeof(ResponseConversationOptions))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseConversationOptions is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseError is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(Error))]
+    [ModelReaderWriterBuildable(typeof(OpenAI.Responses.ResponseError))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseError is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseIncompleteStatusDetails is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ResponseIncompleteStatusDetails))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseIncompleteStatusDetails is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseInputTokenUsageDetails is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ResponseUsageInputTokensDetails))]
+    [ModelReaderWriterBuildable(typeof(ResponseInputTokenUsageDetails))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseInputTokenUsageDetails is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(Item))]
+    [ModelReaderWriterBuildable(typeof(ResponseItem))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseItem is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseOutputTokenUsageDetails is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ResponseUsageOutputTokensDetails))]
+    [ModelReaderWriterBuildable(typeof(ResponseOutputTokenUsageDetails))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseOutputTokenUsageDetails is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseReasoningOptions is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ResponseReasoningOptions))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseReasoningOptions is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ResponseObject))]
+    [ModelReaderWriterBuildable(typeof(ResponseResult))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseResult is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseTextFormat is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ResponseTextFormat))]
@@ -49,10 +49,10 @@ namespace Azure.AI.AgentServer.Responses
     [ModelReaderWriterBuildable(typeof(ResponseTextOptions))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseTextOptions is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseTokenUsage is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ResponseUsage))]
+    [ModelReaderWriterBuildable(typeof(ResponseTokenUsage))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseTokenUsage is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseTool is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(Tool))]
+    [ModelReaderWriterBuildable(typeof(ResponseTool))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseTool is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseToolChoice is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ResponseToolChoice))]

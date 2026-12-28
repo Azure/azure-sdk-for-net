@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.Kusto
                     {
                         yield break;
                     }
-                    DatabaseListResult result = DatabaseListResult.FromResponse(response);
+                    KustoDatabaseListResult result = KustoDatabaseListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KustoDatabaseData>.FromValues((IReadOnlyList<KustoDatabaseData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Kusto
                     {
                         yield break;
                     }
-                    DatabaseListResult result = DatabaseListResult.FromResponse(response);
+                    KustoDatabaseListResult result = KustoDatabaseListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<KustoDatabaseData>.FromValues((IReadOnlyList<KustoDatabaseData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

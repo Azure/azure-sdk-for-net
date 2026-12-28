@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
 {
     internal partial class BulkCreateCustom
     {
-        internal partial class VirtualMachinesGetOperationStatusCollectionResultOfT : Pageable<ComputeBulkOperationResult>
+        internal partial class GetVirtualMachineOperationStatusesCollectionResultOfT : Pageable<ComputeBulkOperationResult>
         {
             private readonly BulkCreateCustom _client;
             private readonly Guid _subscriptionId;
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of VirtualMachinesGetOperationStatusCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetVirtualMachineOperationStatusesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BulkCreateCustom client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             /// <param name="name"> The name of the BulkCreateCustom. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public VirtualMachinesGetOperationStatusCollectionResultOfT(BulkCreateCustom client, Guid subscriptionId, string resourceGroupName, AzureLocation location, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVirtualMachineOperationStatusesCollectionResultOfT(BulkCreateCustom client, Guid subscriptionId, string resourceGroupName, AzureLocation location, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -48,10 +48,10 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of VirtualMachinesGetOperationStatusCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetVirtualMachineOperationStatusesCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of VirtualMachinesGetOperationStatusCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetVirtualMachineOperationStatusesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ComputeBulkOperationResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextVirtualMachinesGetOperationStatusRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _name, _context) : _client.CreateVirtualMachinesGetOperationStatusRequest(_subscriptionId, _resourceGroupName, _location, _name, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetVirtualMachineOperationStatusesRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _name, _context) : _client.CreateGetVirtualMachineOperationStatusesRequest(_subscriptionId, _resourceGroupName, _location, _name, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             }
         }
 
-        internal partial class VirtualMachinesGetOperationStatusAsyncCollectionResultOfT : AsyncPageable<ComputeBulkOperationResult>
+        internal partial class GetVirtualMachineOperationStatusesAsyncCollectionResultOfT : AsyncPageable<ComputeBulkOperationResult>
         {
             private readonly BulkCreateCustom _client;
             private readonly Guid _subscriptionId;
@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of VirtualMachinesGetOperationStatusAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetVirtualMachineOperationStatusesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BulkCreateCustom client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             /// <param name="name"> The name of the BulkCreateCustom. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public VirtualMachinesGetOperationStatusAsyncCollectionResultOfT(BulkCreateCustom client, Guid subscriptionId, string resourceGroupName, AzureLocation location, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVirtualMachineOperationStatusesAsyncCollectionResultOfT(BulkCreateCustom client, Guid subscriptionId, string resourceGroupName, AzureLocation location, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -121,10 +121,10 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of VirtualMachinesGetOperationStatusAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetVirtualMachineOperationStatusesAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of VirtualMachinesGetOperationStatusAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetVirtualMachineOperationStatusesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ComputeBulkOperationResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextVirtualMachinesGetOperationStatusRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _name, _context) : _client.CreateVirtualMachinesGetOperationStatusRequest(_subscriptionId, _resourceGroupName, _location, _name, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetVirtualMachineOperationStatusesRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _name, _context) : _client.CreateGetVirtualMachineOperationStatusesRequest(_subscriptionId, _resourceGroupName, _location, _name, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

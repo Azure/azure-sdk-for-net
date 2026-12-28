@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    FleetManagedNamespaceListResult result = FleetManagedNamespaceListResult.FromResponse(response);
+                    ContainerServiceFleetManagedNamespaceListResult result = ContainerServiceFleetManagedNamespaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetManagedNamespaceData>.FromValues((IReadOnlyList<ContainerServiceFleetManagedNamespaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    FleetManagedNamespaceListResult result = FleetManagedNamespaceListResult.FromResponse(response);
+                    ContainerServiceFleetManagedNamespaceListResult result = ContainerServiceFleetManagedNamespaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetManagedNamespaceData>.FromValues((IReadOnlyList<ContainerServiceFleetManagedNamespaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

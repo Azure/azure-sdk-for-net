@@ -52,6 +52,8 @@ Write-Host "Exported $($pullRequest.Files.Count) changed files at $($pullRequest
 $owners = @()
 if (!$ReadSetOnly) {
     $baseSha = if ($replay) { $env:REPLAY_BASE_SHA } else { $env:PR_BASE_SHA }
+    Export-PrReReviewSource -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -BaseSha $baseSha -InputDirectory $env:REVIEW_INPUT_DIR
+    Write-Host "Exported offline source trees at head $($pullRequest.HeadSha) and base $baseSha."
     try {
         $reported = Export-PrReReviewDependencyReport -Files $pullRequest.Files -RecoveredPatches $recoveredPatches -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -BaseSha $baseSha -InputDirectory $env:REVIEW_INPUT_DIR
         if ($reported) { Write-Host "Reported $reported changed package pins in dependency-report.md." }

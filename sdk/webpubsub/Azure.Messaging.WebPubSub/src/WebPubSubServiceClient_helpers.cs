@@ -20,6 +20,15 @@ namespace Azure.Messaging.WebPubSub
     {
         private const string ClientTokenResponseTokenPropertyName = "token";
 
+        private static void ValidatePathParameter(string value, string paramName)
+        {
+            Argument.AssertNotNullOrEmpty(value, paramName);
+            if (value == "." || value == "..")
+            {
+                throw new ArgumentException("Path parameters cannot be '.' or '..'.", paramName);
+            }
+        }
+
         /// <summary>
         /// Creates a URI with authentication token for the clients.
         /// </summary>
@@ -251,8 +260,20 @@ namespace Azure.Messaging.WebPubSub
            bool async = true,
            CancellationToken cancellationToken = default)
         {
-            var token = await GetClientAccessTokenCore(expiresAt, userId, roles, groups, clientProtocol, async, cancellationToken: cancellationToken).ConfigureAwait(false);
-            return GetClientAccessUriInternal(token, clientProtocol);
+            var uri = new RequestUriBuilder();
+            uri.Reset(Endpoint);
+            if (!uri.Path.EndsWith("/", StringComparison.Ordinal))
+            {
+                uri.AppendPath("/", escape: false);
+            }
+            uri.AppendPath(GetClientPathPrefix(clientProtocol), escape: false);
+            uri.AppendPath(_hub, escape: true);
+
+            string token = await GetClientAccessTokenCore(
+                expiresAt, userId, roles, groups, clientProtocol, uri.ToString(), async, cancellationToken).ConfigureAwait(false);
+            uri.Scheme = uri.Scheme == "http" ? "ws" : "wss";
+            uri.AppendQuery("access_token", token);
+            return uri.ToUri();
         }
 
         private Task<Uri> GetClientAccessUriInternal(
@@ -289,28 +310,11 @@ namespace Azure.Messaging.WebPubSub
             }
         }
 
-        private string GenerateTokenFromAzureKeyCredential(DateTimeOffset expiresAt, WebPubSubClientProtocol clientProtocol, string userId = default, IEnumerable<string> roles = default, IEnumerable<string> groups = default)
+        private static string GetClientPathPrefix(WebPubSubClientProtocol clientProtocol) => clientProtocol switch
         {
-            string endpoint = Endpoint.AbsoluteUri;
-            if (!endpoint.EndsWith("/", StringComparison.Ordinal))
-            {
-                endpoint += "/";
-            }
-
-            return WebPubSubClientAccessTokenGenerator.Generate(
-                _credential,
-                $"{endpoint}{GetRelativeClientEndpoint(clientProtocol)}",
-                expiresAt,
-                userId,
-                roles,
-                groups);
-        }
-
-        private string GetRelativeClientEndpoint(WebPubSubClientProtocol clientProtocol) => clientProtocol switch
-        {
-            WebPubSubClientProtocol.Default => $"client/hubs/{_hub}",
-            WebPubSubClientProtocol.Mqtt => $"clients/mqtt/hubs/{_hub}",
-            WebPubSubClientProtocol.SocketIO => $"clients/socketio/hubs/{_hub}",
+            WebPubSubClientProtocol.Default => "client/hubs/",
+            WebPubSubClientProtocol.Mqtt => "clients/mqtt/hubs/",
+            WebPubSubClientProtocol.SocketIO => "clients/socketio/hubs/",
             _ => throw new ArgumentOutOfRangeException(nameof(clientProtocol))
         };
 
@@ -320,6 +324,7 @@ namespace Azure.Messaging.WebPubSub
              IEnumerable<string> roles,
              IEnumerable<string> groups,
              WebPubSubClientProtocol clientAccess,
+             string audience,
              bool async,
              CancellationToken cancellationToken = default)
         {
@@ -348,22 +353,12 @@ namespace Azure.Messaging.WebPubSub
             }
             else if (_credential != null)
             {
-                return GenerateTokenFromAzureKeyCredential(expiresAt, clientAccess, userId, roles, groups);
+                return WebPubSubClientAccessTokenGenerator.Generate(_credential, audience, expiresAt, userId, roles, groups);
             }
             else
             {
                 throw new InvalidOperationException($"{nameof(WebPubSubServiceClient)} must be constructed with either a {typeof(TokenCredential)} or {typeof(AzureKeyCredential)} to generate client access URIs.");
             }
-        }
-
-        private Uri GetClientAccessUriInternal(string token, WebPubSubClientProtocol endpointType)
-        {
-            UriBuilder clientEndpoint = new(Endpoint)
-            {
-                Scheme = Endpoint.Scheme == "http" ? "ws" : "wss"
-            };
-
-            return new Uri($"{clientEndpoint}{GetRelativeClientEndpoint(endpointType)}?access_token={token}");
         }
     }
 }

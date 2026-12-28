@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    EventModelListResult result = EventModelListResult.FromResponse(response);
+                    DataReplicationEventListResult result = DataReplicationEventListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationEventData>.FromValues((IReadOnlyList<DataReplicationEventData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    EventModelListResult result = EventModelListResult.FromResponse(response);
+                    DataReplicationEventListResult result = DataReplicationEventListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationEventData>.FromValues((IReadOnlyList<DataReplicationEventData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

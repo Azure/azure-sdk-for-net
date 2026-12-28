@@ -25,6 +25,7 @@ using OpenAI.Conversations;
 using OpenAI.Files;
 using OpenAI.Responses;
 using OpenAI.VectorStores;
+using ProjectMemoryItemKind = Azure.AI.Projects.Memory.MemoryItemKind;
 
 namespace Azure.AI.Projects.Tests;
 #pragma warning disable OPENAICUA001
@@ -656,9 +657,9 @@ public class AgentsTests : AgentsTestBase
         await DeleteMemoryStoreMayBe(projectClient, MEMORY_STORE_NAME);
         MemoryStore store = await projectClient.MemoryStores.CreateMemoryStoreAsync(MEMORY_STORE_NAME, new MemoryStoreDefaultDefinition(TestEnvironment.MEMORY_STORE_CHAT_MODEL_DEPLOYMENT_NAME, TestEnvironment.MEMORY_STORE_EMBEDDING_MODEL_DEPLOYMENT_NAME));
         // Create
-        MemoryItem customerData = await projectClient.MemoryStores.CreateMemoryAsync(name: store.Name, scope: MEMORY_STORE_SCOPE, content: "The orange lover.", kind: MemoryItemKind.UserProfile);
-        MemoryItem orangeSKU = await projectClient.MemoryStores.CreateMemoryAsync(name: store.Name, scope: MEMORY_STORE_SCOPE, content: "Orange SKU is 658954.", kind: MemoryItemKind.ChatSummary);
-        MemoryItem other = await projectClient.MemoryStores.CreateMemoryAsync(name: store.Name, scope: "Out_of_scope", content: "Orange SKU is 658954.", kind: MemoryItemKind.ChatSummary);
+        MemoryItem customerData = await projectClient.MemoryStores.CreateMemoryAsync(name: store.Name, scope: MEMORY_STORE_SCOPE, content: "The orange lover.", kind: ProjectMemoryItemKind.UserProfile);
+        MemoryItem orangeSKU = await projectClient.MemoryStores.CreateMemoryAsync(name: store.Name, scope: MEMORY_STORE_SCOPE, content: "Orange SKU is 658954.", kind: ProjectMemoryItemKind.ChatSummary);
+        MemoryItem other = await projectClient.MemoryStores.CreateMemoryAsync(name: store.Name, scope: "Out_of_scope", content: "Orange SKU is 658954.", kind: ProjectMemoryItemKind.ChatSummary);
         Assert.That(customerData.Content, Is.EqualTo("The orange lover."));
         // Read
         MemoryItem item = await projectClient.MemoryStores.GetMemoryAsync(name: store.Name, memoryId: customerData.MemoryId);
@@ -703,7 +704,7 @@ public class AgentsTests : AgentsTestBase
                 name: store.Name,
                 content: $"Memory Item #{PAGE_SIZE - i}",
                 scope: MEMORY_STORE_SCOPE,
-                kind: MemoryItemKind.ChatSummary
+                kind: ProjectMemoryItemKind.ChatSummary
             );
         }
         List<MemoryItem> records = await projectClient.MemoryStores.GetMemoriesAsync(name: store.Name, scope: MEMORY_STORE_SCOPE, limit: PAGE_SIZE, order: "asc").ToListAsync();

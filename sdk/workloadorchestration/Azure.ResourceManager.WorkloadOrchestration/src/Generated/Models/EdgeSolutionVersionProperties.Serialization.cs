@@ -96,15 +96,29 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 writer.WritePropertyName("targetDisplayName"u8);
                 writer.WriteStringValue(TargetDisplayName);
             }
-            if (options.Format != "W" && Optional.IsDefined(Configuration))
+            if (options.Format != "W" && Optional.IsDefined(ConfigurationData))
             {
                 writer.WritePropertyName("configuration"u8);
-                writer.WriteStringValue(Configuration);
+#if NET6_0_OR_GREATER
+                writer.WriteRawValue(ConfigurationData);
+#else
+                using (JsonDocument document = JsonDocument.Parse(ConfigurationData))
+                {
+                    JsonSerializer.Serialize(writer, document.RootElement);
+                }
+#endif
             }
-            if (options.Format != "W" && Optional.IsDefined(TargetLevelConfiguration))
+            if (options.Format != "W" && Optional.IsDefined(TargetLevelConfigurationData))
             {
                 writer.WritePropertyName("targetLevelConfiguration"u8);
-                writer.WriteStringValue(TargetLevelConfiguration);
+#if NET6_0_OR_GREATER
+                writer.WriteRawValue(TargetLevelConfigurationData);
+#else
+                using (JsonDocument document = JsonDocument.Parse(TargetLevelConfigurationData))
+                {
+                    JsonSerializer.Serialize(writer, document.RootElement);
+                }
+#endif
             }
             writer.WritePropertyName("specification"u8);
             writer.WriteStartObject();
@@ -141,6 +155,21 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 writer.WritePropertyName("state"u8);
                 writer.WriteStringValue(State.Value.ToString());
             }
+            if (options.Format != "W" && Optional.IsDefined(CurrentStage))
+            {
+                writer.WritePropertyName("currentStage"u8);
+                writer.WriteObjectValue(CurrentStage, options);
+            }
+            if (options.Format != "W" && Optional.IsCollectionDefined(Stages))
+            {
+                writer.WritePropertyName("stages"u8);
+                writer.WriteStartArray();
+                foreach (SolutionVersionStage item in Stages)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
             if (options.Format != "W" && Optional.IsDefined(SolutionInstanceName))
             {
                 writer.WritePropertyName("solutionInstanceName"u8);
@@ -165,6 +194,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 writer.WritePropertyName("latestActionTrackingUri"u8);
                 writer.WriteStringValue(LatestActionTrackingUri);
+            }
+            if (options.Format != "W" && Optional.IsDefined(LatestActionTriggeredBy))
+            {
+                writer.WritePropertyName("latestActionTriggeredBy"u8);
+                writer.WriteStringValue(LatestActionTriggeredBy);
             }
             if (options.Format != "W" && Optional.IsDefined(ActionType))
             {
@@ -221,16 +255,19 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             string solutionTemplateVersionId = default;
             int? revision = default;
             string targetDisplayName = default;
-            string configuration = default;
-            string targetLevelConfiguration = default;
+            BinaryData configurationData = default;
+            BinaryData targetLevelConfigurationData = default;
             IDictionary<string, BinaryData> specification = default;
             string reviewId = default;
             string externalValidationId = default;
             SolutionInstanceState? state = default;
+            SolutionVersionStage currentStage = default;
+            IReadOnlyList<SolutionVersionStage> stages = default;
             string solutionInstanceName = default;
             IReadOnlyList<EdgeSolutionDependency> solutionDependencies = default;
             ResponseError errorDetails = default;
             string latestActionTrackingUri = default;
+            string latestActionTriggeredBy = default;
             EdgeJobType? actionType = default;
             WorkloadOrchestrationProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -257,12 +294,20 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 }
                 if (prop.NameEquals("configuration"u8))
                 {
-                    configuration = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    configurationData = prop.Value.GetUtf8Bytes();
                     continue;
                 }
                 if (prop.NameEquals("targetLevelConfiguration"u8))
                 {
-                    targetLevelConfiguration = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    targetLevelConfigurationData = prop.Value.GetUtf8Bytes();
                     continue;
                 }
                 if (prop.NameEquals("specification"u8))
@@ -301,6 +346,29 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     state = new SolutionInstanceState(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("currentStage"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    currentStage = SolutionVersionStage.DeserializeSolutionVersionStage(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("stages"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<SolutionVersionStage> array = new List<SolutionVersionStage>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(SolutionVersionStage.DeserializeSolutionVersionStage(item, options));
+                    }
+                    stages = array;
+                    continue;
+                }
                 if (prop.NameEquals("solutionInstanceName"u8))
                 {
                     solutionInstanceName = prop.Value.GetString();
@@ -334,6 +402,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     latestActionTrackingUri = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("latestActionTriggeredBy"u8))
+                {
+                    latestActionTriggeredBy = prop.Value.GetString();
+                    continue;
+                }
                 if (prop.NameEquals("actionType"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -361,16 +434,19 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 solutionTemplateVersionId,
                 revision,
                 targetDisplayName,
-                configuration,
-                targetLevelConfiguration,
+                configurationData,
+                targetLevelConfigurationData,
                 specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 reviewId,
                 externalValidationId,
                 state,
+                currentStage,
+                stages ?? new ChangeTrackingList<SolutionVersionStage>(),
                 solutionInstanceName,
                 solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependency>(),
                 errorDetails,
                 latestActionTrackingUri,
+                latestActionTriggeredBy,
                 actionType,
                 provisioningState,
                 additionalBinaryDataProperties);

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ServiceNetworking
                     {
                         yield break;
                     }
-                    SecurityPolicyListResult result = SecurityPolicyListResult.FromResponse(response);
+                    ApplicationGatewayForContainersSecurityPolicyListResult result = ApplicationGatewayForContainersSecurityPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApplicationGatewayForContainersSecurityPolicyData>.FromValues((IReadOnlyList<ApplicationGatewayForContainersSecurityPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ServiceNetworking
                     {
                         yield break;
                     }
-                    SecurityPolicyListResult result = SecurityPolicyListResult.FromResponse(response);
+                    ApplicationGatewayForContainersSecurityPolicyListResult result = ApplicationGatewayForContainersSecurityPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApplicationGatewayForContainersSecurityPolicyData>.FromValues((IReadOnlyList<ApplicationGatewayForContainersSecurityPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

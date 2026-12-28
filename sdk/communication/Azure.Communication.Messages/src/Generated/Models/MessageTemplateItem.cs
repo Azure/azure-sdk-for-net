@@ -55,6 +55,6 @@ namespace Azure.Communication.Messages
         public MessageTemplateStatus Status { get; }
 
         /// <summary> The type discriminator describing a template type. </summary>
-        internal CommunicationMessagesChannel Kind { get; set; }
+        public CommunicationMessagesChannel Kind { get; internal set; }
     }
 }

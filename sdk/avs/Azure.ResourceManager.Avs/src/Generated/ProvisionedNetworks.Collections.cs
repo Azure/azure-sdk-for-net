@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    ProvisionedNetworkListResult result = ProvisionedNetworkListResult.FromResponse(response);
+                    AvsProvisionedNetworkListResult result = AvsProvisionedNetworkListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsProvisionedNetworkData>.FromValues((IReadOnlyList<AvsProvisionedNetworkData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    ProvisionedNetworkListResult result = ProvisionedNetworkListResult.FromResponse(response);
+                    AvsProvisionedNetworkListResult result = AvsProvisionedNetworkListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsProvisionedNetworkData>.FromValues((IReadOnlyList<AvsProvisionedNetworkData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

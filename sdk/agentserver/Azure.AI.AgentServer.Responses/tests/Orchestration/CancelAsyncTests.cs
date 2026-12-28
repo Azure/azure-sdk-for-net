@@ -58,7 +58,7 @@ public class CancelAsyncTests : IDisposable
         // Spec: "Cannot cancel a synchronous response." (B1 — background check first)
         var response = new ResponseObject { Id = "resp_cancel_nbc", Model = "test", Status = ResponseStatus.Completed };
         await _provider.CreateResponseAsync(
-            new Responses.CreateResponsePersistRequest(response, null, null), PlatformContext.Empty);
+            new Responses.ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         var ex = Assert.ThrowsAsync<BadRequestException>(
             () => _orchestrator.CancelAsync("resp_cancel_nbc", PlatformContext.Empty));

@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Analytics.PlanetaryComputer
 {
     /// <summary> Represents the type of a GeoJSON geometry. </summary>
-    internal readonly partial struct GeometryKind : IEquatable<GeometryKind>
+    public readonly partial struct GeometryKind : IEquatable<GeometryKind>
     {
         private readonly string _value;
         /// <summary> Represents a Point geometry. </summary>

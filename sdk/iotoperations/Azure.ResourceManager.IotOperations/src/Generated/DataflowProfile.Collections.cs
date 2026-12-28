@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    DataflowProfileResourceListResult result = DataflowProfileResourceListResult.FromResponse(response);
+                    IotOperationsDataflowProfileListResult result = IotOperationsDataflowProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsDataflowProfileData>.FromValues((IReadOnlyList<IotOperationsDataflowProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    DataflowProfileResourceListResult result = DataflowProfileResourceListResult.FromResponse(response);
+                    IotOperationsDataflowProfileListResult result = IotOperationsDataflowProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsDataflowProfileData>.FromValues((IReadOnlyList<IotOperationsDataflowProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

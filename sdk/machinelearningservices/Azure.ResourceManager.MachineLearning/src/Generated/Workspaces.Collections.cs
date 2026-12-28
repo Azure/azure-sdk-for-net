@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.MachineLearning
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    MachineLearningWorkspaceListResult result = MachineLearningWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MachineLearningWorkspaceData>.FromValues((IReadOnlyList<MachineLearningWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.MachineLearning
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    MachineLearningWorkspaceListResult result = MachineLearningWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MachineLearningWorkspaceData>.FromValues((IReadOnlyList<MachineLearningWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -231,7 +231,7 @@ namespace Azure.ResourceManager.MachineLearning
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    MachineLearningWorkspaceListResult result = MachineLearningWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MachineLearningWorkspaceData>.FromValues((IReadOnlyList<MachineLearningWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -312,7 +312,7 @@ namespace Azure.ResourceManager.MachineLearning
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    MachineLearningWorkspaceListResult result = MachineLearningWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MachineLearningWorkspaceData>.FromValues((IReadOnlyList<MachineLearningWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

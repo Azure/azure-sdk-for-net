@@ -20,7 +20,6 @@ namespace Azure.ResourceManager.Search
     [ModelReaderWriterBuildable(typeof(DataPlaneAadOrApiKeyAuthOption))]
     [ModelReaderWriterBuildable(typeof(ListQueryKeysResult))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
-    [ModelReaderWriterBuildable(typeof(NetworkSecurityPerimeterConfigurationListResult))]
     [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionPropertiesPrivateEndpoint))]
     [ModelReaderWriterBuildable(typeof(PrivateLinkResourcesResult))]
     [ModelReaderWriterBuildable(typeof(QuotaUsageResult))]

@@ -60,7 +60,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectMetadata result = (PagedAnalyzeConversationAuthoringProjectMetadata)response;
+                    PagedConversationAuthoringProjectMetadata result = (PagedConversationAuthoringProjectMetadata)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -144,7 +144,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectMetadata result = (PagedAnalyzeConversationAuthoringProjectMetadata)response;
+                    PagedConversationAuthoringProjectMetadata result = (PagedConversationAuthoringProjectMetadata)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -229,7 +229,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectMetadata result = (PagedAnalyzeConversationAuthoringProjectMetadata)response;
+                    PagedConversationAuthoringProjectMetadata result = (PagedConversationAuthoringProjectMetadata)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectMetadata>.FromValues((IReadOnlyList<ConversationAuthoringProjectMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -308,7 +308,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectMetadata result = (PagedAnalyzeConversationAuthoringProjectMetadata)response;
+                    PagedConversationAuthoringProjectMetadata result = (PagedConversationAuthoringProjectMetadata)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectMetadata>.FromValues((IReadOnlyList<ConversationAuthoringProjectMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -391,7 +391,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringSupportedLanguage result = (PagedAnalyzeConversationAuthoringSupportedLanguage)response;
+                    PagedConversationAuthoringSupportedLanguage result = (PagedConversationAuthoringSupportedLanguage)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -478,7 +478,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringSupportedLanguage result = (PagedAnalyzeConversationAuthoringSupportedLanguage)response;
+                    PagedConversationAuthoringSupportedLanguage result = (PagedConversationAuthoringSupportedLanguage)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -566,7 +566,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringSupportedLanguage result = (PagedAnalyzeConversationAuthoringSupportedLanguage)response;
+                    PagedConversationAuthoringSupportedLanguage result = (PagedConversationAuthoringSupportedLanguage)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringSupportedLanguage>.FromValues((IReadOnlyList<ConversationAuthoringSupportedLanguage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -648,7 +648,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringSupportedLanguage result = (PagedAnalyzeConversationAuthoringSupportedLanguage)response;
+                    PagedConversationAuthoringSupportedLanguage result = (PagedConversationAuthoringSupportedLanguage)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringSupportedLanguage>.FromValues((IReadOnlyList<ConversationAuthoringSupportedLanguage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -728,7 +728,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedConversationAuthoringAssignedProjectDeploymentsMetadata)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -812,7 +812,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedConversationAuthoringAssignedProjectDeploymentsMetadata)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -897,7 +897,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedConversationAuthoringAssignedProjectDeploymentsMetadata)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringAssignedProjectDeploymentsMetadata>.FromValues((IReadOnlyList<ConversationAuthoringAssignedProjectDeploymentsMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -976,7 +976,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedConversationAuthoringAssignedProjectDeploymentsMetadata)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringAssignedProjectDeploymentsMetadata>.FromValues((IReadOnlyList<ConversationAuthoringAssignedProjectDeploymentsMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1062,7 +1062,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringPrebuiltEntity result = (PagedAnalyzeConversationAuthoringPrebuiltEntity)response;
+                    PagedConversationAuthoringPrebuiltEntity result = (PagedConversationAuthoringPrebuiltEntity)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1152,7 +1152,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringPrebuiltEntity result = (PagedAnalyzeConversationAuthoringPrebuiltEntity)response;
+                    PagedConversationAuthoringPrebuiltEntity result = (PagedConversationAuthoringPrebuiltEntity)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1243,7 +1243,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringPrebuiltEntity result = (PagedAnalyzeConversationAuthoringPrebuiltEntity)response;
+                    PagedConversationAuthoringPrebuiltEntity result = (PagedConversationAuthoringPrebuiltEntity)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringPrebuiltEntity>.FromValues((IReadOnlyList<ConversationAuthoringPrebuiltEntity>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1328,7 +1328,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringPrebuiltEntity result = (PagedAnalyzeConversationAuthoringPrebuiltEntity)response;
+                    PagedConversationAuthoringPrebuiltEntity result = (PagedConversationAuthoringPrebuiltEntity)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringPrebuiltEntity>.FromValues((IReadOnlyList<ConversationAuthoringPrebuiltEntity>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1411,7 +1411,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringTrainingConfigVersion result = (PagedAnalyzeConversationAuthoringTrainingConfigVersion)response;
+                    PagedConversationAuthoringTrainingConfigVersion result = (PagedConversationAuthoringTrainingConfigVersion)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1498,7 +1498,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringTrainingConfigVersion result = (PagedAnalyzeConversationAuthoringTrainingConfigVersion)response;
+                    PagedConversationAuthoringTrainingConfigVersion result = (PagedConversationAuthoringTrainingConfigVersion)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1586,7 +1586,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringTrainingConfigVersion result = (PagedAnalyzeConversationAuthoringTrainingConfigVersion)response;
+                    PagedConversationAuthoringTrainingConfigVersion result = (PagedConversationAuthoringTrainingConfigVersion)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringTrainingConfigVersion>.FromValues((IReadOnlyList<ConversationAuthoringTrainingConfigVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1668,7 +1668,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringTrainingConfigVersion result = (PagedAnalyzeConversationAuthoringTrainingConfigVersion)response;
+                    PagedConversationAuthoringTrainingConfigVersion result = (PagedConversationAuthoringTrainingConfigVersion)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringTrainingConfigVersion>.FromValues((IReadOnlyList<ConversationAuthoringTrainingConfigVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1751,7 +1751,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectTrainedModel result = (PagedAnalyzeConversationAuthoringProjectTrainedModel)response;
+                    PagedConversationAuthoringProjectTrainedModel result = (PagedConversationAuthoringProjectTrainedModel)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1838,7 +1838,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectTrainedModel result = (PagedAnalyzeConversationAuthoringProjectTrainedModel)response;
+                    PagedConversationAuthoringProjectTrainedModel result = (PagedConversationAuthoringProjectTrainedModel)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1926,7 +1926,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectTrainedModel result = (PagedAnalyzeConversationAuthoringProjectTrainedModel)response;
+                    PagedConversationAuthoringProjectTrainedModel result = (PagedConversationAuthoringProjectTrainedModel)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectTrainedModel>.FromValues((IReadOnlyList<ConversationAuthoringProjectTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2008,7 +2008,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectTrainedModel result = (PagedAnalyzeConversationAuthoringProjectTrainedModel)response;
+                    PagedConversationAuthoringProjectTrainedModel result = (PagedConversationAuthoringProjectTrainedModel)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectTrainedModel>.FromValues((IReadOnlyList<ConversationAuthoringProjectTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2091,7 +2091,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringTrainingJobState result = (PagedAnalyzeConversationAuthoringTrainingJobState)response;
+                    PagedConversationAuthoringTrainingState result = (PagedConversationAuthoringTrainingState)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2178,7 +2178,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringTrainingJobState result = (PagedAnalyzeConversationAuthoringTrainingJobState)response;
+                    PagedConversationAuthoringTrainingState result = (PagedConversationAuthoringTrainingState)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2266,7 +2266,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringTrainingJobState result = (PagedAnalyzeConversationAuthoringTrainingJobState)response;
+                    PagedConversationAuthoringTrainingState result = (PagedConversationAuthoringTrainingState)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringTrainingState>.FromValues((IReadOnlyList<ConversationAuthoringTrainingState>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2348,7 +2348,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringTrainingJobState result = (PagedAnalyzeConversationAuthoringTrainingJobState)response;
+                    PagedConversationAuthoringTrainingState result = (PagedConversationAuthoringTrainingState)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringTrainingState>.FromValues((IReadOnlyList<ConversationAuthoringTrainingState>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2431,7 +2431,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectResourceInfo result = (PagedAnalyzeConversationAuthoringProjectResourceInfo)response;
+                    PagedConversationAuthoringAssignedDeploymentResource result = (PagedConversationAuthoringAssignedDeploymentResource)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2518,7 +2518,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectResourceInfo result = (PagedAnalyzeConversationAuthoringProjectResourceInfo)response;
+                    PagedConversationAuthoringAssignedDeploymentResource result = (PagedConversationAuthoringAssignedDeploymentResource)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2606,7 +2606,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectResourceInfo result = (PagedAnalyzeConversationAuthoringProjectResourceInfo)response;
+                    PagedConversationAuthoringAssignedDeploymentResource result = (PagedConversationAuthoringAssignedDeploymentResource)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringAssignedDeploymentResource>.FromValues((IReadOnlyList<ConversationAuthoringAssignedDeploymentResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2688,7 +2688,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectResourceInfo result = (PagedAnalyzeConversationAuthoringProjectResourceInfo)response;
+                    PagedConversationAuthoringAssignedDeploymentResource result = (PagedConversationAuthoringAssignedDeploymentResource)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringAssignedDeploymentResource>.FromValues((IReadOnlyList<ConversationAuthoringAssignedDeploymentResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2771,7 +2771,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectDeployment result = (PagedAnalyzeConversationAuthoringProjectDeployment)response;
+                    PagedConversationAuthoringProjectDeployment result = (PagedConversationAuthoringProjectDeployment)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2858,7 +2858,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectDeployment result = (PagedAnalyzeConversationAuthoringProjectDeployment)response;
+                    PagedConversationAuthoringProjectDeployment result = (PagedConversationAuthoringProjectDeployment)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2946,7 +2946,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectDeployment result = (PagedAnalyzeConversationAuthoringProjectDeployment)response;
+                    PagedConversationAuthoringProjectDeployment result = (PagedConversationAuthoringProjectDeployment)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectDeployment>.FromValues((IReadOnlyList<ConversationAuthoringProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3028,7 +3028,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringProjectDeployment result = (PagedAnalyzeConversationAuthoringProjectDeployment)response;
+                    PagedConversationAuthoringProjectDeployment result = (PagedConversationAuthoringProjectDeployment)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectDeployment>.FromValues((IReadOnlyList<ConversationAuthoringProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3111,7 +3111,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringExportedTrainedModel result = (PagedAnalyzeConversationAuthoringExportedTrainedModel)response;
+                    PagedConversationAuthoringExportedTrainedModel result = (PagedConversationAuthoringExportedTrainedModel)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -3198,7 +3198,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringExportedTrainedModel result = (PagedAnalyzeConversationAuthoringExportedTrainedModel)response;
+                    PagedConversationAuthoringExportedTrainedModel result = (PagedConversationAuthoringExportedTrainedModel)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -3286,7 +3286,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringExportedTrainedModel result = (PagedAnalyzeConversationAuthoringExportedTrainedModel)response;
+                    PagedConversationAuthoringExportedTrainedModel result = (PagedConversationAuthoringExportedTrainedModel)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringExportedTrainedModel>.FromValues((IReadOnlyList<ConversationAuthoringExportedTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3368,7 +3368,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringExportedTrainedModel result = (PagedAnalyzeConversationAuthoringExportedTrainedModel)response;
+                    PagedConversationAuthoringExportedTrainedModel result = (PagedConversationAuthoringExportedTrainedModel)response;
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringExportedTrainedModel>.FromValues((IReadOnlyList<ConversationAuthoringExportedTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

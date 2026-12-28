@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                     {
                         yield break;
                     }
-                    AvsVmVolumeListResult result = AvsVmVolumeListResult.FromResponse(response);
+                    PureStorageAvsVmVolumeListResult result = PureStorageAvsVmVolumeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PureStorageAvsVmVolumeData>.FromValues((IReadOnlyList<PureStorageAvsVmVolumeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                     {
                         yield break;
                     }
-                    AvsVmVolumeListResult result = AvsVmVolumeListResult.FromResponse(response);
+                    PureStorageAvsVmVolumeListResult result = PureStorageAvsVmVolumeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PureStorageAvsVmVolumeData>.FromValues((IReadOnlyList<PureStorageAvsVmVolumeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

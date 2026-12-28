@@ -119,16 +119,19 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSub.Tests
             Assert.IsFalse(validator.IsValidSignature("abc", "sha256=deadbeef", "connectionId"));
         }
 
-        [Test]
-        public void TestIsValidSignature_WhenMatch_ReturnsTrue()
+        [TestCase("connectionId", true)]
+        [TestCase("mqtt-01_A", true)]
+        [TestCase("a.b", false)]
+        [TestCase("a/b", false)]
+        [TestCase("", false)]
+        public void TestIsValidSignature_WithMatchingSignature_ValidatesConnectionId(string connectionId, bool valid)
         {
-            var connectionId = "connectionId";
             var accessKey = "test-access-key";
             var access = new WebPubSubServiceAccess(new Uri("https://abc"), new KeyCredential(accessKey));
             var validator = new RequestValidator([access]);
 
             var signature = ComputeSignature(accessKey, connectionId);
-            Assert.IsTrue(validator.IsValidSignature("abc", signature, connectionId));
+            Assert.AreEqual(valid, validator.IsValidSignature("abc", signature, connectionId));
         }
 
         [TestCase]

@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    BookshelfListResult result = BookshelfListResult.FromResponse(response);
+                    DiscoveryBookshelfListResult result = DiscoveryBookshelfListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryBookshelfData>.FromValues((IReadOnlyList<DiscoveryBookshelfData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    BookshelfListResult result = BookshelfListResult.FromResponse(response);
+                    DiscoveryBookshelfListResult result = DiscoveryBookshelfListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryBookshelfData>.FromValues((IReadOnlyList<DiscoveryBookshelfData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    BookshelfListResult result = BookshelfListResult.FromResponse(response);
+                    DiscoveryBookshelfListResult result = DiscoveryBookshelfListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryBookshelfData>.FromValues((IReadOnlyList<DiscoveryBookshelfData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    BookshelfListResult result = BookshelfListResult.FromResponse(response);
+                    DiscoveryBookshelfListResult result = DiscoveryBookshelfListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryBookshelfData>.FromValues((IReadOnlyList<DiscoveryBookshelfData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

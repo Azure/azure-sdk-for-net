@@ -59,7 +59,7 @@ public sealed class CrashRecoveryReinvokeTests : IDisposable
         var provider = new FileResponsesProvider(_responsesDir);
         var envelope = new ResponseObject { Id = responseId, Model = "test-model", Status = ResponseStatus.InProgress };
         envelope.BackgroundModeEnabled = true;
-        await provider.CreateResponseAsync(new CreateResponsePersistRequest(envelope, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(envelope, null, null), PlatformContext.Empty);
 
         await CoreTaskRecoveryTestHelpers.SeedInterruptedTaskAsync(_tasksDir, new ResponseRecoveryPayload(
             responseId: responseId,
@@ -70,7 +70,7 @@ public sealed class CrashRecoveryReinvokeTests : IDisposable
     private TestWebApplicationFactory NewRecoveringHost(TestHandler handler)
         => new(
             handler,
-            configureOptions: o => o.ResilientBackground = true,
+            configureOptions: o => o.IsResilientBackgroundEnabled = true,
             configureTestServices: services =>
             {
                 services.AddSingleton<ResponsesProvider>(new FileResponsesProvider(_responsesDir));

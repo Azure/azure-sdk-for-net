@@ -7,6 +7,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+- Fixed bug where container names passed to `BlobBatch` APIs could contain CR or LF characters that altered the sub-request sent in a `BlobBatchClient` batch. Sub-requests with whitespace or control characters in the request path or query, or CR or LF in header names or values, are now rejected with an `ArgumentException` when the operation is added to the batch, and again when the batch is submitted.
 
 ### Other Changes
 

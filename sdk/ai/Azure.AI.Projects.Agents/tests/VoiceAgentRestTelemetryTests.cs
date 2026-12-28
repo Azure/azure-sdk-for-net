@@ -40,7 +40,7 @@ public class VoiceAgentRestTelemetryTests
           "status": "queued",
           "provider": "twilio",
           "connection_name": "private-connection",
-          "source": "+15555550102",
+          "source": { "type": "phone_number", "value": "+15555550102" },
           "phone_number": "+15555550101",
           "destination": { "type": "phone_number", "value": "+15555550101" },
           "structured_inputs": { "secret": "private-rest-content" },
@@ -202,7 +202,7 @@ public class VoiceAgentRestTelemetryTests
         await Mutate(client, "create_call_job", true, false);
 
         Assert.That(_activities.Where(a => a.Source.Name == SourceName), Is.Empty);
-        Assert.That(_activities.Any(a => a.OperationName == "BetaVoiceAgentsTelephony.CreateTelephonyCallJob"), Is.EqualTo(distributedTracing));
+        Assert.That(_activities.Any(a => a.OperationName == "VoiceAgentsTelephony.CreateTelephonyCallJob"), Is.EqualTo(distributedTracing));
         Assert.That(_activities, Has.Count.EqualTo(distributedTracing ? 1 : 0));
     }
 
@@ -230,6 +230,52 @@ public class VoiceAgentRestTelemetryTests
             Assert.That(span.ParentSpanId, Is.EqualTo(parent.SpanId));
         });
         AssertPrivateSafe(span);
+    }
+
+    private static IEnumerable<TestCaseData> LiveDefinitionTelemetryCases()
+    {
+        foreach (string operation in new[] { "create", "version", "update" })
+        {
+            foreach (bool isAsync in new[] { false, true })
+            {
+                foreach (bool recordContent in new[] { false, true })
+                {
+                    yield return new TestCaseData(operation, isAsync, recordContent);
+                }
+            }
+        }
+    }
+
+    [TestCaseSource(nameof(LiveDefinitionTelemetryCases))]
+    public async Task LiveDefinitionsUseExistingVoiceTelemetry(string operation, bool isAsync, bool recordContent)
+    {
+        SetContentRecording(recordContent);
+        const string definition = """
+            {"kind":"voice","sub_protocol":"live","model_type":"self_deployed","model":"gpt-live-1","instructions":"private-rest-content"}
+            """;
+        string response = AgentResponse.Replace("\"kind\": \"voice\"", "\"kind\": \"voice\", \"sub_protocol\": \"live\"")
+            .Replace("\"model_type\": \"managed\"", "\"model_type\": \"self_deployed\"")
+            .Replace("gpt-realtime", "gpt-live-1");
+        AgentAdministrationClient client = CreateClient(isAsync, _ => new MockPipelineResponse(200).WithContent(response));
+        await CreateVoiceDefinition(client, operation, isAsync, definition);
+
+        Activity span = GetOnlyGenAiSpan();
+        AssertCommon(span, "create_agent", "create_agent", 200);
+        Assert.Multiple(() =>
+        {
+            Assert.That(span.GetTagItem("gen_ai.agent.type"), Is.EqualTo("voice"));
+            Assert.That(span.GetTagItem("gen_ai.request.model"), Is.EqualTo("gpt-live-1"));
+            Assert.That(span.GetTagItem("gen_ai.agent.id"), Is.EqualTo("agent_123"));
+            Assert.That(span.GetTagItem("gen_ai.agent.version"), Is.EqualTo("1"));
+        });
+        if (recordContent)
+        {
+            AssertSystemInstructions(span, false, PrivateContent);
+        }
+        else
+        {
+            AssertPrivateSafe(span);
+        }
     }
 
     [TestCase("create", false)]
@@ -607,7 +653,7 @@ public class VoiceAgentRestTelemetryTests
             Assert.That(error.Message, Does.Contain("private-rest-error"));
         }
 
-        Activity span = GetOnlySdkSpan("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+        Activity span = GetOnlySdkSpan("VoiceAgentsTelephony.CreateTelephonyCallJob");
         Assert.That(span.Status, Is.EqualTo(noThrow ? ActivityStatusCode.Unset : ActivityStatusCode.Error));
         Assert.That(span.GetTagItem("error.type"), Is.EqualTo(noThrow ? null : "503"));
         Assert.That(span.GetTagItem("az.ai.voice_agents.operation"), Is.Null);
@@ -685,8 +731,8 @@ public class VoiceAgentRestTelemetryTests
     public async Task ReadsAndListsDoNotAddGenAiScopes(bool isAsync)
     {
         AgentAdministrationClient client = CreateClient(isAsync, _ => new MockPipelineResponse(200).WithContent("""{"data":[],"has_more":false}"""));
-        BetaVoiceAgentsTelephony telephony = client.GetBetaVoiceAgentTelephony();
-        BetaVoiceAgentsConversations conversations = client.GetBetaVoiceAgentEndpointConversations();
+        VoiceAgentsTelephony telephony = client.GetVoiceAgentTelephony();
+        VoiceAgentsConversations conversations = client.GetVoiceAgentEndpointConversations();
 
         if (isAsync)
         {
@@ -706,8 +752,8 @@ public class VoiceAgentRestTelemetryTests
         }
 
         Assert.That(_activities.Where(a => a.Source.Name == SourceName), Is.Empty);
-        Assert.That(_activities.Select(a => a.OperationName), Does.Contain("BetaVoiceAgentsTelephony.GetTelephonyCallJob"));
-        Assert.That(_activities.Select(a => a.OperationName), Does.Contain("BetaVoiceAgentsConversations.GetAgentConversation"));
+        Assert.That(_activities.Select(a => a.OperationName), Does.Contain("VoiceAgentsTelephony.GetTelephonyCallJob"));
+        Assert.That(_activities.Select(a => a.OperationName), Does.Contain("VoiceAgentsConversations.GetAgentConversation"));
     }
 
     [TestCase(false)]
@@ -717,7 +763,7 @@ public class VoiceAgentRestTelemetryTests
         AgentAdministrationClient client = CreateClient(isAsync, _ => new MockPipelineResponse(202).WithContent(ResponseBody));
         ClientResult result = await Mutate(client, "create_call_job", isAsync, false, new RequestOptions { BufferResponse = false });
 
-        Activity span = GetOnlySdkSpan("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+        Activity span = GetOnlySdkSpan("VoiceAgentsTelephony.CreateTelephonyCallJob");
         Assert.That(span.GetTagItem("az.ai.voice_agents.telephony.call_job.id"), Is.Null);
         Assert.That(span.GetTagItem("az.ai.voice_agents.call_job.status"), Is.Null);
         BinaryData responseContent = isAsync
@@ -735,7 +781,7 @@ public class VoiceAgentRestTelemetryTests
         ClientResult result = await Mutate(client, "create_call_job", isAsync, false);
 
         Assert.That(result.GetRawResponse().Content.ToString(), Is.EqualTo("not-json-private-rest-content"));
-        Activity span = GetOnlySdkSpan("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+        Activity span = GetOnlySdkSpan("VoiceAgentsTelephony.CreateTelephonyCallJob");
         Assert.That(span.Status, Is.EqualTo(ActivityStatusCode.Unset));
         Assert.That(span.GetTagItem("error.type"), Is.Null);
         Assert.That(span.GetTagItem("az.ai.voice_agents.telemetry.error.type"), Is.Null);
@@ -749,7 +795,7 @@ public class VoiceAgentRestTelemetryTests
     public async Task ConnectionProviderRetainsExistingSdkAndGenAiScopes(bool isAsync, bool enabled)
     {
         MockPipelineTransport transport = new(message =>
-            message.Request.Uri.AbsolutePath.EndsWith("/call_jobs", StringComparison.Ordinal)
+            message.Request.Uri.AbsolutePath.EndsWith("/telephony_call_jobs", StringComparison.Ordinal)
                 ? new MockPipelineResponse(202).WithContent(ResponseBody)
                 : message.Request.Method == "DELETE"
                     ? new MockPipelineResponse(204)
@@ -793,7 +839,7 @@ public class VoiceAgentRestTelemetryTests
         using Activity parent = new Activity("caller").SetIdFormat(ActivityIdFormat.W3C).Start();
         await Mutate(client, "create_call_job", isAsync, false);
 
-        Activity span = GetOnlySdkSpan("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+        Activity span = GetOnlySdkSpan("VoiceAgentsTelephony.CreateTelephonyCallJob");
         Assert.That(span.IsAllDataRequested, Is.False);
         Assert.That(span.ParentSpanId, Is.EqualTo(parent.SpanId));
         Assert.That(Activity.Current, Is.SameAs(parent));
@@ -830,17 +876,17 @@ public class VoiceAgentRestTelemetryTests
         _listener.Dispose();
         using ActivityListener generic = new()
         {
-            ShouldListenTo = source => source.Name == "Azure.AI.Projects.Agents.BetaVoiceAgentsConversations",
+            ShouldListenTo = source => source.Name == "Azure.AI.Projects.Agents.VoiceAgentsConversations",
             Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllDataAndRecorded,
             ActivityStopped = activity => _activities.Enqueue(activity)
         };
         ActivitySource.AddActivityListener(generic);
         AgentAdministrationClient client = CreateClient(true, _ => new MockPipelineResponse(204));
 
-        await client.GetBetaVoiceAgentEndpointConversations().DeleteAgentConversationAsync(AgentName, "conversation");
+        await client.GetVoiceAgentEndpointConversations().DeleteAgentConversationAsync(AgentName, "conversation");
 
         Assert.That(_activities, Has.Count.EqualTo(1));
-        Assert.That(_activities.Single().OperationName, Is.EqualTo("BetaVoiceAgentsConversations.DeleteAgentConversation"));
+        Assert.That(_activities.Single().OperationName, Is.EqualTo("VoiceAgentsConversations.DeleteAgentConversation"));
     }
 
     private Activity GetOnlyGenAiSpan()
@@ -996,15 +1042,15 @@ public class VoiceAgentRestTelemetryTests
 
     private static string MutationScopeName(string operation) => operation switch
     {
-        "create_call_job" => "BetaVoiceAgentsTelephony.CreateTelephonyCallJob",
-        "cancel_call_job" => "BetaVoiceAgentsTelephony.CancelTelephonyCallJob",
-        "replace_transfer_targets" => "BetaVoiceAgentsTelephony.ReplaceTelephonyTransferTargets",
-        "end_call" => "BetaVoiceAgentsTelephony.EndTelephonyCall",
-        "transfer_call" => "BetaVoiceAgentsTelephony.TransferTelephonyCall",
-        "create_binding" => "BetaVoiceAgentsTelephony.CreateTelephonyBinding",
-        "update_binding" => "BetaVoiceAgentsTelephony.UpdateTelephonyBinding",
-        "delete_binding" => "BetaVoiceAgentsTelephony.DeleteTelephonyBinding",
-        "delete" => "BetaVoiceAgentsConversations.DeleteAgentConversation",
+        "create_call_job" => "VoiceAgentsTelephony.CreateTelephonyCallJob",
+        "cancel_call_job" => "VoiceAgentsTelephony.CancelTelephonyCallJob",
+        "replace_transfer_targets" => "VoiceAgentsTelephony.ReplaceTelephonyTransferTargets",
+        "end_call" => "VoiceAgentsTelephony.EndTelephonyCall",
+        "transfer_call" => "VoiceAgentsTelephony.TransferTelephonyCall",
+        "create_binding" => "VoiceAgentsTelephony.CreateTelephonyBinding",
+        "update_binding" => "VoiceAgentsTelephony.UpdateTelephonyBinding",
+        "delete_binding" => "VoiceAgentsTelephony.DeleteTelephonyBinding",
+        "delete" => "VoiceAgentsConversations.DeleteAgentConversation",
         _ => throw new ArgumentOutOfRangeException(nameof(operation))
     };
 
@@ -1035,14 +1081,14 @@ public class VoiceAgentRestTelemetryTests
 
     private static async Task<ClientResult> Mutate(AgentAdministrationClient client, string operation, bool isAsync, bool typed, RequestOptions options = null)
     {
-        BetaVoiceAgentsConversations conversations = client.GetBetaVoiceAgentEndpointConversations();
-        BetaVoiceAgentsTelephony telephony = client.GetBetaVoiceAgentTelephony();
+        VoiceAgentsConversations conversations = client.GetVoiceAgentEndpointConversations();
+        VoiceAgentsTelephony telephony = client.GetVoiceAgentTelephony();
         if (typed)
         {
             return operation switch
             {
                 "delete" => isAsync ? await conversations.DeleteAgentConversationAsync(AgentName, "conv_123") : conversations.DeleteAgentConversation(AgentName, "conv_123"),
-                "create_binding" => isAsync ? await telephony.CreateTelephonyBindingAsync(AgentName, new CreateTwilioTelephonyBindingContent("private-connection", "+15555550101"), CancellationToken.None) : telephony.CreateTelephonyBinding(AgentName, new CreateTwilioTelephonyBindingContent("private-connection", "+15555550101"), CancellationToken.None),
+                "create_binding" => isAsync ? await telephony.CreateTelephonyBindingAsync(AgentName, new TwilioTelephonyBinding("private-connection", "+15555550101"), CancellationToken.None) : telephony.CreateTelephonyBinding(AgentName, new TwilioTelephonyBinding("private-connection", "+15555550101"), CancellationToken.None),
                 "delete_binding" => isAsync ? await telephony.DeleteTelephonyBindingAsync(AgentName, "binding_123", "*", CancellationToken.None) : telephony.DeleteTelephonyBinding(AgentName, "binding_123", "*", CancellationToken.None),
                 "create_call_job" => isAsync ? await telephony.CreateTelephonyCallJobAsync(AgentName, "private-idempotency", CallJobContent(), CancellationToken.None) : telephony.CreateTelephonyCallJob(AgentName, "private-idempotency", CallJobContent(), CancellationToken.None),
                 "cancel_call_job" => isAsync ? await telephony.CancelTelephonyCallJobAsync(AgentName, "job_123", "*", CancellationToken.None) : telephony.CancelTelephonyCallJob(AgentName, "job_123", "*", CancellationToken.None),
@@ -1054,7 +1100,7 @@ public class VoiceAgentRestTelemetryTests
         }
 
         options ??= new RequestOptions();
-        using BinaryContent content = JsonContent("""{"source":"+15555550102","destination":{"type":"phone_number","value":"+15555550101"},"messages":[{"content":"private-rest-content"}]}""");
+        using BinaryContent content = JsonContent("""{"source":{"type":"phone_number","value":"+15555550102"},"destination":{"type":"phone_number","value":"+15555550101"},"messages":[{"content":"private-rest-content"}]}""");
         return operation switch
         {
             "delete" => isAsync ? await conversations.DeleteAgentConversationAsync(AgentName, "conv_123", options) : conversations.DeleteAgentConversation(AgentName, "conv_123", options),
@@ -1070,9 +1116,9 @@ public class VoiceAgentRestTelemetryTests
         };
     }
 
-    private static CreateTelephonyCallJobContent CallJobContent()
+    private static TelephonyCallJobCreate CallJobContent()
     {
-        CreateTelephonyCallJobContent content = new(new TelephonyOutboundDestination(TelephonyOutboundDestinationType.PhoneNumber, "+15555550101"), "private-connection", "+15555550102") { Purpose = PrivateContent };
+        TelephonyCallJobCreate content = new(new PhoneNumber("+15555550101"), "private-connection", new PhoneNumber("+15555550102")) { Purpose = PrivateContent };
         content.StructuredInputs["secret"] = BinaryData.FromString("\"private-rest-content\"");
         return content;
     }

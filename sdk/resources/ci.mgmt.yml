@@ -12,7 +12,6 @@ trigger:
     - sdk/resources/Azure.ResourceManager.Resources.Bicep
     - sdk/resources/Azure.ResourceManager.Resources.Deployments
     - sdk/resources/Azure.ResourceManager.Resources.DeploymentStacks
-    - sdk/resources/Azure.ResourceManager.Resources.Policy
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
   parameters:
@@ -27,5 +26,3 @@ extends:
       safeName: AzureResourceManagerResourcesDeployments
     - name: Azure.ResourceManager.Resources.DeploymentStacks
       safeName: AzureResourceManagerResourcesDeploymentStacks
-    - name: Azure.ResourceManager.Resources.Policy
-      safeName: AzureResourceManagerResourcesPolicy

@@ -137,6 +137,9 @@ public static class ModelReaderWriter
 
     private static BinaryData WritePersistable<T>(IPersistableModel<T> model, ModelReaderWriterOptions options)
     {
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+        model = options.ResolveProxy(model);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         if (ShouldWriteAsJson(model, options, out IJsonModel<T>? jsonModel))
         {
             using (UnsafeBufferSequence.Reader reader = new ModelWriter<T>(jsonModel, options).ExtractReader())
@@ -267,7 +270,7 @@ public static class ModelReaderWriter
         }
         else if (returnObj is IPersistableModel<object> persistableModel)
         {
-            return persistableModel.Create(data, options);
+            return options.ReadWithProxies(persistableModel, data, returnType);
         }
         else
         {

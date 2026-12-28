@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    SharedPrivateLinkResourceListResult result = SharedPrivateLinkResourceListResult.FromResponse(response);
+                    DatabaseWatcherSharedPrivateLinkResourceListResult result = DatabaseWatcherSharedPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseWatcherSharedPrivateLinkResourceData>.FromValues((IReadOnlyList<DatabaseWatcherSharedPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    SharedPrivateLinkResourceListResult result = SharedPrivateLinkResourceListResult.FromResponse(response);
+                    DatabaseWatcherSharedPrivateLinkResourceListResult result = DatabaseWatcherSharedPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseWatcherSharedPrivateLinkResourceData>.FromValues((IReadOnlyList<DatabaseWatcherSharedPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

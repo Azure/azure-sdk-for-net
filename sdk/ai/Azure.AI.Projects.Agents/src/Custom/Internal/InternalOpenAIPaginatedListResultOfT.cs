@@ -42,6 +42,35 @@ internal partial class InternalOpenAIPaginatedListResultOfT<TData> : ReadOnlyCol
         JsonElement element,
         Func<JsonElement, ModelReaderWriterOptions, TData> dataItemDeserializer,
         ModelReaderWriterOptions options)
+        => DeserializePage(element, dataItemDeserializer, options, rawPageValues: null);
+
+    internal static InternalOpenAIPaginatedListResultOfT<TData> DeserializeBufferedPage(
+        ClientResult result,
+        Func<JsonElement, ModelReaderWriterOptions, TData> dataItemDeserializer)
+    {
+        using JsonDocument document = JsonDocument.Parse(result.GetRawResponse().Content);
+        return DeserializeInternalOpenAIPaginatedListResultOfT(document.RootElement, dataItemDeserializer, ModelReaderWriterOptions.Json);
+    }
+
+    internal static InternalOpenAIPaginatedListResultOfT<ClientResult> DeserializeRawPage(ClientResult result)
+    {
+        PipelineResponse response = result.GetRawResponse();
+        if (response.IsError)
+        {
+            return new(firstId: null, lastId: null, hasMore: false, data: [result]);
+        }
+
+        using JsonDocument document = JsonDocument.Parse(response.Content);
+        return InternalOpenAIPaginatedListResultOfT<ClientResult>.DeserializePage(
+            document.RootElement, dataItemDeserializer: null, ModelReaderWriterOptions.Json, rawPageValues: [result])
+            ?? throw new JsonException("A paginated response must be a JSON object.");
+    }
+
+    private static InternalOpenAIPaginatedListResultOfT<TData> DeserializePage(
+        JsonElement element,
+        Func<JsonElement, ModelReaderWriterOptions, TData> dataItemDeserializer,
+        ModelReaderWriterOptions options,
+        IList<TData> rawPageValues)
     {
         if (element.ValueKind != JsonValueKind.Object)
         {
@@ -51,7 +80,7 @@ internal partial class InternalOpenAIPaginatedListResultOfT<TData> : ReadOnlyCol
         string firstId = null;
         string lastId = null;
         bool hasMore = false;
-        List<TData> data = [];
+        IList<TData> data = rawPageValues ?? new List<TData>();
 
         foreach (JsonProperty topProperty in element.EnumerateObject())
         {
@@ -67,26 +96,13 @@ internal partial class InternalOpenAIPaginatedListResultOfT<TData> : ReadOnlyCol
             {
                 hasMore = topProperty.Value.GetBoolean();
             }
-            else if (topProperty.NameEquals("data"u8))
+            else if (rawPageValues == null &&
+                (topProperty.NameEquals("data"u8) || topProperty.NameEquals("entries"u8)) &&
+                topProperty.Value.ValueKind == JsonValueKind.Array)
             {
-                if (topProperty.Value.ValueKind == JsonValueKind.Array)
+                foreach (JsonElement dataElement in topProperty.Value.EnumerateArray())
                 {
-                    foreach (JsonElement dataElement in topProperty.Value.EnumerateArray())
-                    {
-                        TData dataItem = dataItemDeserializer.Invoke(dataElement, options);
-                        data.Add(dataItem);
-                    }
-                }
-            }
-            else if (topProperty.NameEquals("entries"u8))
-            {
-                if (topProperty.Value.ValueKind == JsonValueKind.Array)
-                {
-                    foreach (JsonElement dataElement in topProperty.Value.EnumerateArray())
-                    {
-                        TData dataItem = dataItemDeserializer.Invoke(dataElement, options);
-                        data.Add(dataItem);
-                    }
+                    data.Add(dataItemDeserializer.Invoke(dataElement, options));
                 }
             }
         }

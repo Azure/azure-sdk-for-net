@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    GiVersionListResult result = GiVersionListResult.FromResponse(response);
+                    OracleGIVersionListResult result = OracleGIVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleGIVersionData>.FromValues((IReadOnlyList<OracleGIVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    GiVersionListResult result = GiVersionListResult.FromResponse(response);
+                    OracleGIVersionListResult result = OracleGIVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleGIVersionData>.FromValues((IReadOnlyList<OracleGIVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

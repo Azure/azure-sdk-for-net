@@ -16,7 +16,7 @@ namespace _Type.Model.Inheritance.EnumDiscriminator
 
         internal Dog(DogKind kind, int weight, IDictionary<string, BinaryData> additionalBinaryDataProperties) => throw null;
 
-        internal DogKind Kind
+        public DogKind Kind
         {
             get => throw null;
             set => throw null;

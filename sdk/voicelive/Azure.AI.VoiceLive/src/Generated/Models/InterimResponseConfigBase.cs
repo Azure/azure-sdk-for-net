@@ -44,7 +44,7 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <summary> The type of interim response configuration. </summary>
-        internal InterimResponseConfigType Type { get; set; }
+        public InterimResponseConfigType Type { get; internal set; }
 
         /// <summary>
         /// List of triggers that can fire the interim response. Any trigger can activate it (OR logic).

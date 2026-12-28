@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    EnrollmentListResult result = EnrollmentListResult.FromResponse(response);
+                    UsagePlanEnrollmentListResult result = UsagePlanEnrollmentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<UsagePlanEnrollmentData>.FromValues((IReadOnlyList<UsagePlanEnrollmentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    EnrollmentListResult result = EnrollmentListResult.FromResponse(response);
+                    UsagePlanEnrollmentListResult result = UsagePlanEnrollmentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<UsagePlanEnrollmentData>.FromValues((IReadOnlyList<UsagePlanEnrollmentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

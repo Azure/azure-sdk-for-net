@@ -188,6 +188,48 @@ namespace Azure.Storage.Sas
             // "yyyy-MM-ddTHH:mm:ssZ"
             (time == new DateTimeOffset()) ? "" : time.ToUniversalTime().ToString(Constants.SasTimeFormatSeconds, CultureInfo.InvariantCulture);
 
+        /// <summary>
+        /// Throws if a value included in the SAS string-to-sign contains a newline,
+        /// since newline is the string-to-sign field separator.
+        /// </summary>
+        internal static void ValidateNoNewLine(string value, string fieldName)
+        {
+            if (value != null && value.IndexOf('\n') >= 0)
+            {
+                throw Errors.SasFieldContainsNewLine(fieldName);
+            }
+        }
+
+        /// <summary>
+        /// Joins the SAS string-to-sign fields with a newline separator, after ensuring
+        /// that no field contains a newline itself.
+        /// </summary>
+        internal static string JoinStringToSign(params (string Name, string Value)[] fields)
+        {
+            string[] values = new string[fields.Length];
+            for (int i = 0; i < fields.Length; i++)
+            {
+                ValidateNoNewLine(fields[i].Value, fields[i].Name);
+                values[i] = fields[i].Value;
+            }
+            return string.Join("\n", values);
+        }
+
+        private const string RequestHeadersFieldName = "RequestHeaders";
+        private const string RequestQueryParametersFieldName = "RequestQueryParameters";
+
+        private static void ValidateNoNewLineInEntry(KeyValuePair<string, string> entry, string fieldName)
+        {
+            if (entry.Key != null && entry.Key.IndexOf('\n') >= 0)
+            {
+                throw Errors.SasFieldEntryContainsNewLine(fieldName, isEntryName: true);
+            }
+            if (entry.Value != null && entry.Value.IndexOf('\n') >= 0)
+            {
+                throw Errors.SasFieldEntryContainsNewLine(fieldName, isEntryName: false);
+            }
+        }
+
         internal static string FormatRequestHeadersForSasSigning(Dictionary<string, string> requestHeaders)
         {
             if (requestHeaders == null || requestHeaders.Count == 0)
@@ -197,6 +239,7 @@ namespace Azure.Storage.Sas
             StringBuilder sb = new StringBuilder();
             foreach (var entry in requestHeaders)
             {
+                ValidateNoNewLineInEntry(entry, RequestHeadersFieldName);
                 sb
                 .Append(entry.Key)
                 .Append(':')
@@ -215,6 +258,7 @@ namespace Azure.Storage.Sas
             StringBuilder sb = new StringBuilder();
             foreach (var entry in requestQueryParameters)
             {
+                ValidateNoNewLineInEntry(entry, RequestQueryParametersFieldName);
                 sb
                 .Append('\n')
                 .Append(entry.Key)

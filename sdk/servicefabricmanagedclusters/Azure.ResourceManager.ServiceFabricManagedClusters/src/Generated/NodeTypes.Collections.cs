@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                     {
                         yield break;
                     }
-                    NodeTypeListResult result = NodeTypeListResult.FromResponse(response);
+                    ServiceFabricManagedNodeTypeListResult result = ServiceFabricManagedNodeTypeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceFabricManagedNodeTypeData>.FromValues((IReadOnlyList<ServiceFabricManagedNodeTypeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                     {
                         yield break;
                     }
-                    NodeTypeListResult result = NodeTypeListResult.FromResponse(response);
+                    ServiceFabricManagedNodeTypeListResult result = ServiceFabricManagedNodeTypeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceFabricManagedNodeTypeData>.FromValues((IReadOnlyList<ServiceFabricManagedNodeTypeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

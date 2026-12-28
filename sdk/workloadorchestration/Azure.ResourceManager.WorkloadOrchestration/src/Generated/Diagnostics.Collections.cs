@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    DiagnosticListResult result = DiagnosticListResult.FromResponse(response);
+                    EdgeDiagnosticListResult result = EdgeDiagnosticListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeDiagnosticData>.FromValues((IReadOnlyList<EdgeDiagnosticData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    DiagnosticListResult result = DiagnosticListResult.FromResponse(response);
+                    EdgeDiagnosticListResult result = EdgeDiagnosticListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeDiagnosticData>.FromValues((IReadOnlyList<EdgeDiagnosticData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    DiagnosticListResult result = DiagnosticListResult.FromResponse(response);
+                    EdgeDiagnosticListResult result = EdgeDiagnosticListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeDiagnosticData>.FromValues((IReadOnlyList<EdgeDiagnosticData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    DiagnosticListResult result = DiagnosticListResult.FromResponse(response);
+                    EdgeDiagnosticListResult result = EdgeDiagnosticListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeDiagnosticData>.FromValues((IReadOnlyList<EdgeDiagnosticData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -25,7 +25,7 @@ public class FunctionCallResponseTests
         events.Add(stream.EmitCreated());                              // 0
         events.Add(stream.EmitInProgress());                           // 1
 
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_abc");
+        var fc = stream.AddOutputItemFunctionCall("call_abc", "get_weather");
         events.Add(fc.EmitAdded());                                    // 2
         events.Add(fc.EmitArgumentsDelta("{\"loc"));                   // 3
         events.Add(fc.EmitArgumentsDelta("ation\":"));                 // 4

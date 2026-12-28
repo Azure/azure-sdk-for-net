@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.LargeInstance
                     {
                         yield break;
                     }
-                    AzureLargeInstanceListResult result = AzureLargeInstanceListResult.FromResponse(response);
+                    LargeInstanceListResult result = LargeInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LargeInstanceData>.FromValues((IReadOnlyList<LargeInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.LargeInstance
                     {
                         yield break;
                     }
-                    AzureLargeInstanceListResult result = AzureLargeInstanceListResult.FromResponse(response);
+                    LargeInstanceListResult result = LargeInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LargeInstanceData>.FromValues((IReadOnlyList<LargeInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.LargeInstance
                     {
                         yield break;
                     }
-                    AzureLargeInstanceListResult result = AzureLargeInstanceListResult.FromResponse(response);
+                    LargeInstanceListResult result = LargeInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LargeInstanceData>.FromValues((IReadOnlyList<LargeInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.LargeInstance
                     {
                         yield break;
                     }
-                    AzureLargeInstanceListResult result = AzureLargeInstanceListResult.FromResponse(response);
+                    LargeInstanceListResult result = LargeInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LargeInstanceData>.FromValues((IReadOnlyList<LargeInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -54,7 +54,7 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <summary> Content kind. </summary>
-        internal AnalysisContentKind Kind { get; set; }
+        public AnalysisContentKind Kind { get; internal set; }
 
         /// <summary> Detected MIME type of the content.  Ex. application/pdf, image/jpeg, etc. </summary>
         public string MimeType { get; }

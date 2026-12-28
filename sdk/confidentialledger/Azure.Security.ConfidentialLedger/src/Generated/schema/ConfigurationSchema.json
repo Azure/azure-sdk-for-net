@@ -40,6 +40,9 @@
         {
           "type": "object",
           "properties": {
+            "Version": {
+              "type": "string"
+            },
             "CertificateEndpoint": {
               "type": "string",
               "format": "uri"

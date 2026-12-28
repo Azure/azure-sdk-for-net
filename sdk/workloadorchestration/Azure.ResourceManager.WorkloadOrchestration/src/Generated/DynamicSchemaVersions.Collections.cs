@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    DynamicSchemaVersionListResult result = DynamicSchemaVersionListResult.FromResponse(response);
+                    EdgeDynamicSchemaVersionListResult result = EdgeDynamicSchemaVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeDynamicSchemaVersionData>.FromValues((IReadOnlyList<EdgeDynamicSchemaVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    DynamicSchemaVersionListResult result = DynamicSchemaVersionListResult.FromResponse(response);
+                    EdgeDynamicSchemaVersionListResult result = EdgeDynamicSchemaVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeDynamicSchemaVersionData>.FromValues((IReadOnlyList<EdgeDynamicSchemaVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

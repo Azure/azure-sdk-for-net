@@ -47,12 +47,12 @@ namespace Azure.ResourceManager.Maintenance.Tests
                 var mockable = new MockableMaintenanceSubscriptionResource(client, resourceId);
                 if (async)
                 {
-                    await using var enumerator = mockable.GetAllAsync().GetAsyncEnumerator();
+                    await using var enumerator = mockable.GetMaintenanceApplyUpdatesAsync().GetAsyncEnumerator();
                     Assert.That(await enumerator.MoveNextAsync(), Is.False);
                 }
                 else
                 {
-                    using var enumerator = mockable.GetAll().GetEnumerator();
+                    using var enumerator = mockable.GetMaintenanceApplyUpdates().GetEnumerator();
                     Assert.That(enumerator.MoveNext(), Is.False);
                 }
             }
@@ -96,6 +96,41 @@ namespace Azure.ResourceManager.Maintenance.Tests
             Assert.That(transport.Requests, Has.Count.EqualTo(1));
             var request = transport.Requests[0];
             Assert.That(request.Method, Is.EqualTo(RequestMethod.Get));
+            Assert.That(request.Uri.ToUri().Query, Is.EqualTo("?api-version=" + (hasOverride ? overrideVersion : "2025-10-01-preview")));
+        }
+
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public async Task CompatibilityCreateOrUpdateUsesResourceApiVersion(bool async, bool hasOverride)
+        {
+            const string subscriptionId = "00000000-0000-0000-0000-000000000001";
+            const string overrideVersion = "2099-01-01";
+            string id = $"/subscriptions/{subscriptionId}/resourceGroups/group/providers/Microsoft.Compute/virtualMachines/vm/providers/Microsoft.Maintenance/applyUpdates/default";
+            var response = new MockResponse(200).SetContent("{\"id\":\"" + id + "\",\"name\":\"default\",\"type\":\"Microsoft.Maintenance/applyUpdates\",\"properties\":{}}");
+            var transport = new MockTransport(response);
+            var options = new ArmClientOptions { Transport = transport };
+            options.SetApiVersion(ResourceGroupResource.ResourceType, "resource-group-version");
+            if (hasOverride)
+            {
+                options.SetApiVersion(MaintenanceApplyUpdateResource.ResourceType, overrideVersion);
+            }
+            var client = new ArmClient(new MockCredential(), subscriptionId, options);
+            var group = client.GetResourceGroupResource(ResourceGroupResource.CreateResourceIdentifier(subscriptionId, "group"));
+
+            if (async)
+            {
+                await group.CreateOrUpdateApplyUpdateAsync("Microsoft.Compute", "virtualMachines", "vm");
+            }
+            else
+            {
+                group.CreateOrUpdateApplyUpdate("Microsoft.Compute", "virtualMachines", "vm");
+            }
+
+            Assert.That(transport.Requests, Has.Count.EqualTo(1));
+            var request = transport.Requests[0];
+            Assert.That(request.Method, Is.EqualTo(RequestMethod.Put));
             Assert.That(request.Uri.ToUri().Query, Is.EqualTo("?api-version=" + (hasOverride ? overrideVersion : "2025-10-01-preview")));
         }
     }

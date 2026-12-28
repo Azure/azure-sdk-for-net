@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DevHub
                     {
                         yield break;
                     }
-                    WorkflowListResult result = WorkflowListResult.FromResponse(response);
+                    DevHubWorkflowListResult result = DevHubWorkflowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevHubWorkflowData>.FromValues((IReadOnlyList<DevHubWorkflowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DevHub
                     {
                         yield break;
                     }
-                    WorkflowListResult result = WorkflowListResult.FromResponse(response);
+                    DevHubWorkflowListResult result = DevHubWorkflowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevHubWorkflowData>.FromValues((IReadOnlyList<DevHubWorkflowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.DevHub
                     {
                         yield break;
                     }
-                    WorkflowListResult result = WorkflowListResult.FromResponse(response);
+                    DevHubWorkflowListResult result = DevHubWorkflowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevHubWorkflowData>.FromValues((IReadOnlyList<DevHubWorkflowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.DevHub
                     {
                         yield break;
                     }
-                    WorkflowListResult result = WorkflowListResult.FromResponse(response);
+                    DevHubWorkflowListResult result = DevHubWorkflowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevHubWorkflowData>.FromValues((IReadOnlyList<DevHubWorkflowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

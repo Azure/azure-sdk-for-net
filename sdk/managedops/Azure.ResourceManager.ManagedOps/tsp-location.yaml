@@ -1,5 +1,5 @@
 directory: specification/managedoperations/ManagedOps.Management
-commit: 3efbb43bb387ba25bf944bb29cff753cb4a8ad3e
+commit: b670e90683655c76c633b3f8fb78be1d9b7cc75d
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

@@ -129,7 +129,7 @@ public class ResponseEventStreamCheckpointTests : IDisposable
     private TestWebApplicationFactory NewResilientHost(TestHandler handler, ResponsesProvider provider)
         => new(
             handler,
-            configureOptions: o => o.ResilientBackground = true,
+            configureOptions: o => o.IsResilientBackgroundEnabled = true,
             configureTestServices: services =>
             {
                 services.AddSingleton<ResponsesProvider>(provider);
@@ -210,7 +210,7 @@ public class ResponseEventStreamCheckpointTests : IDisposable
         public int FailUpdateCallNumber { get; init; }
 
         public override Task CreateResponseAsync(
-            CreateResponsePersistRequest request, PlatformContext context, CancellationToken cancellationToken = default)
+            ResponseCreationContent request, PlatformContext context, CancellationToken cancellationToken = default)
         {
             Interlocked.Increment(ref _createCount);
             return _inner.CreateResponseAsync(request, context, cancellationToken);

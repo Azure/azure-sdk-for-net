@@ -8,6 +8,9 @@
 
 ### Bugs Fixed
 
+- Improved validation of upstream requests.
+- Strengthened identifier validation for room names, namespaces, and socket IDs across all Socket.IO output actions.
+
 ### Other Changes
 
 ## 1.1.0 (2026-12-03)

@@ -47,11 +47,12 @@ jobs:
       os: linux
     steps:
       - ${{ if not(contains(variables['Build.DefinitionName'], '-pr - ')) }}:
-        - template: /eng/common/pipelines/templates/steps/sparse-checkout.yml
-          parameters:
-            Paths:
-              - '/*'
-              - '!SessionRecords'
+        - checkout: self
+          fetchFilter: tree:0
+          fetchDepth: 0 # Package discovery compares the PR against its target branch.
+          fetchTags: false
+          sparseCheckoutPatterns: '/* !SessionRecords'
+        - template: /eng/pipelines/templates/steps/pin-pr-checkout.yml
       - ${{ parameters.PreGenerationSteps }}
       - ${{ each pool in parameters.Pools }}:
         - pwsh: |

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    StartStopManagedInstanceScheduleListResult result = StartStopManagedInstanceScheduleListResult.FromResponse(response);
+                    ManagedInstanceStartStopScheduleListResult result = ManagedInstanceStartStopScheduleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedInstanceStartStopScheduleData>.FromValues((IReadOnlyList<ManagedInstanceStartStopScheduleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    StartStopManagedInstanceScheduleListResult result = StartStopManagedInstanceScheduleListResult.FromResponse(response);
+                    ManagedInstanceStartStopScheduleListResult result = ManagedInstanceStartStopScheduleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedInstanceStartStopScheduleData>.FromValues((IReadOnlyList<ManagedInstanceStartStopScheduleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

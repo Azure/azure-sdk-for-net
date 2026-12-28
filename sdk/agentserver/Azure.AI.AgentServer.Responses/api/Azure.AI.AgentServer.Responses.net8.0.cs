@@ -15,36 +15,28 @@ namespace Azure.AI.AgentServer.Responses
         public string? Code { get { throw null; } }
         public string? ParamName { get { throw null; } }
     }
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-    public sealed partial class CreateResponsePersistRequest
+    public static partial class DataUri
     {
-        public CreateResponsePersistRequest(OpenAI.Responses.ResponseResult response, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem>? inputItems, System.Collections.Generic.IEnumerable<string>? historyItemIds) { }
-        public System.Collections.Generic.IEnumerable<string> HistoryItemIds { get { throw null; } }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem> InputItems { get { throw null; } }
-        public OpenAI.Responses.ResponseResult Response { get { throw null; } }
-    }
-    public static partial class DataUrl
-    {
-        public static byte[] DecodeBytes(string dataUrl) { throw null; }
+        public static byte[] DecodeBytes(string dataUri) { throw null; }
         public static byte[] DecodeBytes(System.Uri uri) { throw null; }
-        public static string? GetMediaType(string? dataUrl) { throw null; }
+        public static string? GetMediaType(string? dataUri) { throw null; }
         public static string? GetMediaType(System.Uri? uri) { throw null; }
-        public static bool IsDataUrl(string? value) { throw null; }
-        public static bool IsDataUrl(System.Uri? uri) { throw null; }
-        public static bool TryDecodeBytes(string? dataUrl, out byte[] bytes) { throw null; }
+        public static bool IsDataUri(string? value) { throw null; }
+        public static bool IsDataUri(System.Uri? uri) { throw null; }
+        public static bool TryDecodeBytes(string? dataUri, out byte[] bytes) { throw null; }
         public static bool TryDecodeBytes(System.Uri? uri, out byte[] bytes) { throw null; }
     }
     public partial class InMemoryProviderOptions
     {
         public InMemoryProviderOptions() { }
-        public System.TimeSpan EventStreamTtl { get { throw null; } set { } }
+        public System.TimeSpan EventStreamTimeToLive { get { throw null; } set { } }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public partial class OutputItemBuilder<T> where T : OpenAI.Responses.ResponseItem
     {
         protected OutputItemBuilder() { }
         public string ItemId { get { throw null; } }
-        public long OutputIndex { get { throw null; } }
+        public int OutputIndex { get { throw null; } }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded(T item) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone(T item) { throw null; }
     }
@@ -52,9 +44,9 @@ namespace Azure.AI.AgentServer.Responses
     public partial class OutputItemCodeInterpreterCallBuilder : Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.CodeInterpreterCallResponseItem>
     {
         protected OutputItemCodeInterpreterCallBuilder() { }
-        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> Code(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> Code(string code) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded() { throw null; }
+        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitCode(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitCode(string code) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseCodeInterpreterCallCodeDeltaUpdate EmitCodeDelta(string delta) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseCodeInterpreterCallCodeDoneUpdate EmitCodeDone(string code) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseCodeInterpreterCallCompletedUpdate EmitCompleted() { throw null; }
@@ -70,10 +62,10 @@ namespace Azure.AI.AgentServer.Responses
         public string Name { get { throw null; } }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone() { throw null; }
+        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitInput(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitInput(string input) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseCustomToolCallInputDeltaUpdate EmitInputDelta(string delta) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseCustomToolCallInputDoneUpdate EmitInputDone(string input) { throw null; }
-        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> Input(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> Input(string input) { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public partial class OutputItemFileSearchCallBuilder : Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.FileSearchCallResponseItem>
@@ -91,23 +83,23 @@ namespace Azure.AI.AgentServer.Responses
         protected OutputItemFunctionCallBuilder() { }
         public string CallId { get { throw null; } }
         public string Name { get { throw null; } }
-        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> Arguments(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> Arguments(string arguments) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded() { throw null; }
+        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitArguments(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitArguments(string arguments) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseFunctionCallArgumentsDeltaUpdate EmitArgumentsDelta(string delta) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseFunctionCallArgumentsDoneUpdate EmitArgumentsDone(string arguments) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone() { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-    public partial class OutputItemImageGenCallBuilder : Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.ImageGenerationCallResponseItem>
+    public partial class OutputItemImageGenerationCallBuilder : Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.ImageGenerationCallResponseItem>
     {
-        protected OutputItemImageGenCallBuilder() { }
+        protected OutputItemImageGenerationCallBuilder() { }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseImageGenerationCallCompletedUpdate EmitCompleted() { throw null; }
-        public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone(string result) { throw null; }
+        public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone(string resultBase64) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseImageGenerationCallGeneratingUpdate EmitGenerating() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseImageGenerationCallInProgressUpdate EmitInProgress() { throw null; }
-        public virtual OpenAI.Responses.StreamingResponseImageGenerationCallPartialImageUpdate EmitPartialImage(string partialImageB64) { throw null; }
+        public virtual OpenAI.Responses.StreamingResponseImageGenerationCallPartialImageUpdate EmitPartialImage(string partialImageBase64) { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public partial class OutputItemMcpCallBuilder : Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.McpToolCallItem>
@@ -115,9 +107,9 @@ namespace Azure.AI.AgentServer.Responses
         protected OutputItemMcpCallBuilder() { }
         public string Name { get { throw null; } }
         public string ServerLabel { get { throw null; } }
-        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> Arguments(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> Arguments(string arguments) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded() { throw null; }
+        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitArguments(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitArguments(string arguments) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseMcpCallArgumentsDeltaUpdate EmitArgumentsDelta(string delta) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseMcpCallArgumentsDoneUpdate EmitArgumentsDone(string arguments) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseMcpCallCompletedUpdate EmitCompleted() { throw null; }
@@ -144,11 +136,11 @@ namespace Azure.AI.AgentServer.Responses
         public virtual Azure.AI.AgentServer.Responses.TextContentBuilder AddTextContent() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone() { throw null; }
-        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> RefusalContent(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> RefusalContent(string text) { throw null; }
-        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> TextContent(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> TextContent(string text) { throw null; }
-        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> TextContent(string text, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseMessageAnnotation> annotations) { throw null; }
+        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitRefusalContent(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitRefusalContent(string text) { throw null; }
+        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitTextContent(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitTextContent(string text) { throw null; }
+        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitTextContent(string text, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseMessageAnnotation> annotations) { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public partial class OutputItemReasoningItemBuilder : Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.ReasoningResponseItem>
@@ -157,8 +149,8 @@ namespace Azure.AI.AgentServer.Responses
         public virtual Azure.AI.AgentServer.Responses.ReasoningSummaryPartBuilder AddSummaryPart() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone() { throw null; }
-        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> SummaryPart(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> SummaryPart(string text) { throw null; }
+        public virtual System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitSummaryPart(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitSummaryPart(string text) { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public partial class OutputItemWebSearchCallBuilder : Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.WebSearchCallResponseItem>
@@ -180,7 +172,7 @@ namespace Azure.AI.AgentServer.Responses
     {
         protected ReasoningSummaryPartBuilder() { }
         public string? FinalText { get { throw null; } }
-        public long SummaryIndex { get { throw null; } }
+        public int SummaryIndex { get { throw null; } }
         public virtual OpenAI.Responses.StreamingResponseReasoningSummaryPartAddedUpdate EmitAdded() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseReasoningSummaryPartDoneUpdate EmitDone() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseReasoningSummaryTextDeltaUpdate EmitTextDelta(string text) { throw null; }
@@ -190,7 +182,7 @@ namespace Azure.AI.AgentServer.Responses
     public partial class RefusalContentBuilder
     {
         protected RefusalContentBuilder() { }
-        public long ContentIndex { get { throw null; } }
+        public int ContentIndex { get { throw null; } }
         public string? FinalRefusal { get { throw null; } }
         public virtual OpenAI.Responses.StreamingResponseContentPartAddedUpdate EmitAdded() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseRefusalDeltaUpdate EmitDelta(string text) { throw null; }
@@ -201,9 +193,9 @@ namespace Azure.AI.AgentServer.Responses
     {
         public ResourceNotFoundException(string message) { }
         public ResourceNotFoundException(string message, System.Exception innerException) { }
-        public ResourceNotFoundException(string message, string? code, string? param) { }
+        public ResourceNotFoundException(string message, string? code, string? paramName) { }
         public string? Code { get { throw null; } }
-        public string? Param { get { throw null; } }
+        public string? ParamName { get { throw null; } }
     }
     public partial class ResponseContext
     {
@@ -245,7 +237,7 @@ namespace Azure.AI.AgentServer.Responses
         public static string NewFunctionCallOutputItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
         public static string NewFunctionShellCallItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
         public static string NewFunctionShellCallOutputItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
-        public static string NewImageGenCallItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
+        public static string NewImageGenerationCallItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
         public static string NewItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
         public static string NewLocalShellCallItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
         public static string NewLocalShellCallOutputItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
@@ -259,6 +251,14 @@ namespace Azure.AI.AgentServer.Responses
         public static string NewStructuredOutputItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
         public static string NewWebSearchCallItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
         public static string NewWorkflowActionItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
+    public sealed partial class ResponseCreationContent
+    {
+        public ResponseCreationContent(OpenAI.Responses.ResponseResult response, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem>? inputItems, System.Collections.Generic.IEnumerable<string>? historyItemIds) { }
+        public System.Collections.Generic.IEnumerable<string> HistoryItemIds { get { throw null; } }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem> InputItems { get { throw null; } }
+        public OpenAI.Responses.ResponseResult Response { get { throw null; } }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public partial class ResponseEventStream
@@ -276,8 +276,8 @@ namespace Azure.AI.AgentServer.Responses
         public virtual Azure.AI.AgentServer.Responses.OutputItemCustomToolCallBuilder AddOutputItemCustomToolCall(string callId, string name) { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.CustomToolCallOutputItem> AddOutputItemCustomToolCallOutput() { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemFileSearchCallBuilder AddOutputItemFileSearchCall() { throw null; }
-        public virtual Azure.AI.AgentServer.Responses.OutputItemFunctionCallBuilder AddOutputItemFunctionCall(string name, string callId) { throw null; }
-        public virtual Azure.AI.AgentServer.Responses.OutputItemImageGenCallBuilder AddOutputItemImageGenCall() { throw null; }
+        public virtual Azure.AI.AgentServer.Responses.OutputItemFunctionCallBuilder AddOutputItemFunctionCall(string callId, string name) { throw null; }
+        public virtual Azure.AI.AgentServer.Responses.OutputItemImageGenerationCallBuilder AddOutputItemImageGenerationCall() { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.McpToolCallApprovalRequestItem> AddOutputItemMcpApprovalRequest() { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.McpToolCallApprovalResponseItem> AddOutputItemMcpApprovalResponse() { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemMcpCallBuilder AddOutputItemMcpCall(string serverLabel, string name) { throw null; }
@@ -294,25 +294,25 @@ namespace Azure.AI.AgentServer.Responses
         public virtual OpenAI.Responses.StreamingResponseFailedUpdate EmitFailed(string message = "An internal server error occurred.", OpenAI.Responses.ResponseTokenUsage? usage = null) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseIncompleteUpdate EmitIncomplete(OpenAI.Responses.ResponseIncompleteStatusReason? reason = default(OpenAI.Responses.ResponseIncompleteStatusReason?), OpenAI.Responses.ResponseTokenUsage? usage = null) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseInProgressUpdate EmitInProgress() { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemApplyPatchCall(string callId, OpenAI.Responses.ApplyPatchCallStatus status, OpenAI.Responses.ApplyPatchOperation operation) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemApplyPatchCallOutput(string callId, OpenAI.Responses.ApplyPatchCallOutputStatus status) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemComputerCall(string callId, OpenAI.Responses.ComputerCallAction action, System.Collections.Generic.IEnumerable<OpenAI.Responses.ComputerCallSafetyCheck> pendingSafetyChecks, OpenAI.Responses.ComputerCallStatus status) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemComputerCallOutput(string callId, OpenAI.Responses.ComputerCallOutput output) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemCustomToolCallOutput(string callId, System.BinaryData output) { throw null; }
+        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemFunctionCall(string callId, string name, System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemFunctionCall(string callId, string name, string arguments) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemFunctionCallOutput(string callId, System.BinaryData output) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemImageGenerationCall(string resultBase64) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemMcpApprovalRequest(string serverLabel, string name, string arguments) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemMcpApprovalResponse(string approvalRequestId, bool approved) { throw null; }
+        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemMessage(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemMessage(string text) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemMessage(string text, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseMessageAnnotation> annotations) { throw null; }
+        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemReasoningItem(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemReasoningItem(string summaryText) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemStructuredOutputs(System.BinaryData output) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseQueuedUpdate EmitQueued() { throw null; }
-        public virtual long NextSequenceNumber() { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemApplyPatchCall(string callId, OpenAI.Responses.ApplyPatchCallStatus status, OpenAI.Responses.ApplyPatchOperation operation) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemApplyPatchCallOutput(string callId, OpenAI.Responses.ApplyPatchCallOutputStatus status) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemComputerCall(string callId, OpenAI.Responses.ComputerCallAction action, System.Collections.Generic.IEnumerable<OpenAI.Responses.ComputerCallSafetyCheck> pendingSafetyChecks, OpenAI.Responses.ComputerCallStatus status) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemComputerCallOutput(string callId, OpenAI.Responses.ComputerCallOutput output) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemCustomToolCallOutput(string callId, System.BinaryData output) { throw null; }
-        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemFunctionCall(string name, string callId, System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemFunctionCall(string name, string callId, string arguments) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemFunctionCallOutput(string callId, System.BinaryData output) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemImageGenCall(string resultBase64) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemMcpApprovalRequest(string serverLabel, string name, string arguments) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemMcpApprovalResponse(string approvalRequestId, bool approve) { throw null; }
-        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemMessage(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemMessage(string text) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemMessage(string text, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseMessageAnnotation> annotations) { throw null; }
-        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemReasoningItem(System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemReasoningItem(string summaryText) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> OutputItemStructuredOutputs(System.BinaryData output) { throw null; }
+        public virtual int NextSequenceNumber() { throw null; }
     }
     public abstract partial class ResponseHandler
     {
@@ -320,12 +320,31 @@ namespace Azure.AI.AgentServer.Responses
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
         public abstract System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> CreateAsync(OpenAI.Responses.CreateResponseOptions request, Azure.AI.AgentServer.Responses.ResponseContext context, System.Threading.CancellationToken cancellationToken);
     }
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-    public static partial class ResponseItemAttributionExtensions
+    public partial class ResponsesApiException : System.Exception
     {
-        public static Azure.AI.Extensions.OpenAI.AgentReference? get_AgentReference(OpenAI.Responses.CreateResponseOptions options) { throw null; }
-        public static Azure.AI.Extensions.OpenAI.AgentReference? get_AgentReference(OpenAI.Responses.ResponseResult response) { throw null; }
-        public static string? get_AgentSessionId(OpenAI.Responses.CreateResponseOptions options) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
+        public ResponsesApiException(OpenAI.Responses.ResponseError error, int statusCode) { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
+        public ResponsesApiException(OpenAI.Responses.ResponseError error, int statusCode, System.Exception innerException) { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
+        public OpenAI.Responses.ResponseError Error { get { throw null; } }
+        public int StatusCode { get { throw null; } }
+    }
+    public static partial class ResponsesBuilderExtensions
+    {
+        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddResponses(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, Azure.AI.AgentServer.Responses.ResponseHandler handler, System.Action<Azure.AI.AgentServer.Responses.ResponsesServerOptions>? configure = null) { throw null; }
+        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddResponses(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, System.Func<System.IServiceProvider, Azure.AI.AgentServer.Responses.ResponseHandler> factory, System.Action<Azure.AI.AgentServer.Responses.ResponsesServerOptions>? configure = null) { throw null; }
+        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddResponses<THandler>(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, System.Action<Azure.AI.AgentServer.Responses.ResponsesServerOptions>? configure = null) where THandler : Azure.AI.AgentServer.Responses.ResponseHandler { throw null; }
+    }
+    public abstract partial class ResponsesCancellationSignalProvider
+    {
+        protected ResponsesCancellationSignalProvider() { }
+        public abstract System.Threading.Tasks.Task CancelResponseAsync(string responseId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        public abstract System.Threading.Tasks.Task<System.Threading.CancellationToken> GetResponseCancellationTokenAsync(string responseId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
+    public static partial class ResponsesModelExtensions
+    {
         public static string? get_AgentSessionId(OpenAI.Responses.ResponseResult response) { throw null; }
         public static string? get_ApprovalRequestId(OpenAI.Responses.McpToolCallItem mcpCall) { throw null; }
         public static bool? get_Async(OpenAI.Responses.CustomToolCallItem customToolCall) { throw null; }
@@ -338,13 +357,9 @@ namespace Azure.AI.AgentServer.Responses
         public static string? get_ItemId(OpenAI.Responses.StreamingResponseUpdate update) { throw null; }
         public static string? get_Namespace(OpenAI.Responses.CustomToolCallItem customToolCall) { throw null; }
         public static int? get_OutputIndex(OpenAI.Responses.StreamingResponseUpdate update) { throw null; }
-        public static string? get_OutputText(OpenAI.Responses.ResponseResult response) { throw null; }
         public static System.BinaryData? get_PromptCacheBreakpoint(OpenAI.Responses.ResponseContentPart part) { throw null; }
         public static Azure.AI.AgentServer.Responses.Models.McpToolCallStatus? get_Status(OpenAI.Responses.McpToolCallItem mcpCall) { throw null; }
         public static string? get_Text(OpenAI.Responses.ReasoningSummaryPart part) { throw null; }
-        public static void set_AgentReference(OpenAI.Responses.CreateResponseOptions options, Azure.AI.Extensions.OpenAI.AgentReference? value) { }
-        public static void set_AgentReference(OpenAI.Responses.ResponseResult response, Azure.AI.Extensions.OpenAI.AgentReference? value) { }
-        public static void set_AgentSessionId(OpenAI.Responses.CreateResponseOptions options, string? value) { }
         public static void set_AgentSessionId(OpenAI.Responses.ResponseResult response, string? value) { }
         public static void set_ApprovalRequestId(OpenAI.Responses.McpToolCallItem mcpCall, string? value) { }
         public static void set_Async(OpenAI.Responses.CustomToolCallItem customToolCall, bool? value) { }
@@ -410,20 +425,15 @@ namespace Azure.AI.AgentServer.Responses
         public sealed partial class <G>$9441C364D6D7BED1E759B10623E362FD
         {
             internal <G>$9441C364D6D7BED1E759B10623E362FD() { }
-            public Azure.AI.Extensions.OpenAI.AgentReference? AgentReference { get { throw null; } set { } }
-            public string? AgentSessionId { get { throw null; } set { } }
             public static partial class <M>$73D78DE0E08E12A20252D1F424C77608
             {
-                public static void <Extension>$(OpenAI.Responses.CreateResponseOptions options) { }
             }
         }
         public sealed partial class <G>$D7C08262BAEC712802F8752B389F8208
         {
             internal <G>$D7C08262BAEC712802F8752B389F8208() { }
-            public Azure.AI.Extensions.OpenAI.AgentReference? AgentReference { get { throw null; } set { } }
             public string? AgentSessionId { get { throw null; } set { } }
             public System.DateTimeOffset? CompletedAt { get { throw null; } set { } }
-            public string? OutputText { get { throw null; } }
             public static partial class <M>$6084A2049E9FE8FAF79BB266A0023B34
             {
                 public static void <Extension>$(OpenAI.Responses.ResponseResult response) { }
@@ -451,33 +461,11 @@ namespace Azure.AI.AgentServer.Responses
             }
         }
     }
-    public partial class ResponsesApiException : System.Exception
-    {
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-        public ResponsesApiException(OpenAI.Responses.ResponseError error, int statusCode) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-        public ResponsesApiException(OpenAI.Responses.ResponseError error, int statusCode, System.Exception innerException) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-        public OpenAI.Responses.ResponseError Error { get { throw null; } }
-        public int StatusCode { get { throw null; } }
-    }
-    public static partial class ResponsesBuilderExtensions
-    {
-        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddResponses(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, Azure.AI.AgentServer.Responses.ResponseHandler handler, System.Action<Azure.AI.AgentServer.Responses.ResponsesServerOptions>? configure = null) { throw null; }
-        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddResponses(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, System.Func<System.IServiceProvider, Azure.AI.AgentServer.Responses.ResponseHandler> factory, System.Action<Azure.AI.AgentServer.Responses.ResponsesServerOptions>? configure = null) { throw null; }
-        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddResponses<THandler>(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, System.Action<Azure.AI.AgentServer.Responses.ResponsesServerOptions>? configure = null) where THandler : Azure.AI.AgentServer.Responses.ResponseHandler { throw null; }
-    }
-    public abstract partial class ResponsesCancellationSignalProvider
-    {
-        protected ResponsesCancellationSignalProvider() { }
-        public abstract System.Threading.Tasks.Task CancelResponseAsync(string responseId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
-        public abstract System.Threading.Tasks.Task<System.Threading.CancellationToken> GetResponseCancellationTokenAsync(string responseId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
-    }
     public abstract partial class ResponsesProvider
     {
         protected ResponsesProvider() { }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-        public abstract System.Threading.Tasks.Task CreateResponseAsync(Azure.AI.AgentServer.Responses.CreateResponsePersistRequest request, Azure.AI.AgentServer.Core.PlatformContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        public abstract System.Threading.Tasks.Task CreateResponseAsync(Azure.AI.AgentServer.Responses.ResponseCreationContent content, Azure.AI.AgentServer.Core.PlatformContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         public abstract System.Threading.Tasks.Task DeleteResponseAsync(string responseId, Azure.AI.AgentServer.Core.PlatformContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         public abstract System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<string>> GetHistoryItemIdsAsync(string? previousResponseId, string? conversationId, int limit, Azure.AI.AgentServer.Core.PlatformContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
@@ -509,10 +497,10 @@ namespace Azure.AI.AgentServer.Responses
         public ResponsesServerOptions() { }
         public int DefaultFetchHistoryCount { get { throw null; } set { } }
         public string? DefaultModel { get { throw null; } set { } }
-        public bool ResilientBackground { get { throw null; } set { } }
+        public bool IsResilientBackgroundEnabled { get { throw null; } set { } }
+        public bool IsSteeringEnabled { get { throw null; } set { } }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
         public System.Func<OpenAI.Responses.CreateResponseOptions, Azure.AI.AgentServer.Responses.ResponseContext, OpenAI.Responses.ResponseResult>? ResponseAcceptor { get { throw null; } set { } }
-        public bool SteerableConversations { get { throw null; } set { } }
     }
     public static partial class ResponsesServerServiceCollectionExtensions
     {
@@ -525,10 +513,10 @@ namespace Azure.AI.AgentServer.Responses
         public int DefaultFetchHistoryCount { get { throw null; } set { } }
         public string? DefaultModel { get { throw null; } set { } }
         public System.Uri? Endpoint { get { throw null; } set { } }
-        public bool ResilientBackground { get { throw null; } set { } }
+        public bool IsResilientBackgroundEnabled { get { throw null; } set { } }
+        public bool IsSteeringEnabled { get { throw null; } set { } }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
         public System.Func<OpenAI.Responses.CreateResponseOptions, Azure.AI.AgentServer.Responses.ResponseContext, OpenAI.Responses.ResponseResult>? ResponseAcceptor { get { throw null; } set { } }
-        public bool SteerableConversations { get { throw null; } set { } }
         protected override void BindCore(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
@@ -536,7 +524,7 @@ namespace Azure.AI.AgentServer.Responses
     {
         protected TextContentBuilder() { }
         public System.Collections.Generic.IReadOnlyList<OpenAI.Responses.ResponseMessageAnnotation> Annotations { get { throw null; } }
-        public long ContentIndex { get { throw null; } }
+        public int ContentIndex { get { throw null; } }
         public string? FinalText { get { throw null; } }
         public virtual OpenAI.Responses.StreamingResponseContentPartAddedUpdate EmitAdded() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseOutputTextAnnotationAddedUpdate EmitAnnotationAdded(OpenAI.Responses.ResponseMessageAnnotation annotation) { throw null; }
@@ -557,27 +545,9 @@ namespace Azure.AI.AgentServer.Responses
         public string Message { get { throw null; } }
         public string Path { get { throw null; } }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct WireFormatData
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public T To<T>() where T : System.ClientModel.Primitives.IPersistableModel<T> { throw null; }
-    }
-    public static partial class WireFormatExtensions
-    {
-        public static Azure.AI.AgentServer.Responses.WireFormatData Translate<T>(this T model) where T : System.ClientModel.Primitives.IPersistableModel<T> { throw null; }
-    }
 }
 namespace Azure.AI.AgentServer.Responses.Models
 {
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-    public static partial class CreateResponseExtensions
-    {
-        public static string? GetConversationId(this OpenAI.Responses.CreateResponseOptions request) { throw null; }
-        public static System.Collections.Generic.List<OpenAI.Responses.ResponseItem> GetInputExpanded(this OpenAI.Responses.CreateResponseOptions request) { throw null; }
-        public static System.BinaryData? GetInstructionsBinaryData(this OpenAI.Responses.CreateResponseOptions request) { throw null; }
-    }
     public partial class DirectToolCallCaller : Azure.AI.AgentServer.Responses.Models.ToolCallCaller, System.ClientModel.Primitives.IJsonModel<Azure.AI.AgentServer.Responses.Models.DirectToolCallCaller>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.AgentServer.Responses.Models.DirectToolCallCaller>
     {
         public DirectToolCallCaller() { }
@@ -596,6 +566,7 @@ namespace Azure.AI.AgentServer.Responses.Models
     {
         public static string GetInputText(this System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem> items) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public enum McpToolCallStatus
     {
         InProgress = 0,
@@ -621,22 +592,20 @@ namespace Azure.AI.AgentServer.Responses.Models
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public static partial class ResponseExtensions
     {
-        public static System.Collections.Generic.List<OpenAI.Responses.ResponseItem> GetInstructionItems(this OpenAI.Responses.ResponseResult response) { throw null; }
         public static void SetInstructions(this OpenAI.Responses.ResponseResult response, System.Collections.Generic.IList<OpenAI.Responses.ResponseItem> items) { }
         public static void SetInstructions(this OpenAI.Responses.ResponseResult response, string instructions) { }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public static partial class ResponsesModelFactory
     {
-        public static OpenAI.Responses.StreamingResponseCreatedUpdate ResponseCreatedEvent(OpenAI.Responses.ResponseResult response = null, long sequenceNumber = (long)0) { throw null; }
-        public static OpenAI.Responses.ResponseError ResponseErrorInfo(OpenAI.Responses.ResponseErrorCode code = default(OpenAI.Responses.ResponseErrorCode), string message = null) { throw null; }
-        public static OpenAI.Responses.ResponseResult ResponseObject(string id = null, string model = null, OpenAI.Responses.ResponseStatus? status = default(OpenAI.Responses.ResponseStatus?), System.DateTimeOffset createdAt = default(System.DateTimeOffset), OpenAI.Responses.ResponseError error = null, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem> output = null) { throw null; }
+        public static OpenAI.Responses.ResponseError ResponseError(OpenAI.Responses.ResponseErrorCode code = default(OpenAI.Responses.ResponseErrorCode), string message = null) { throw null; }
+        public static OpenAI.Responses.ResponseResult ResponseResult(string id = null, string model = null, OpenAI.Responses.ResponseStatus? status = default(OpenAI.Responses.ResponseStatus?), System.DateTimeOffset createdAt = default(System.DateTimeOffset), OpenAI.Responses.ResponseError error = null, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem> output = null) { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public static partial class ResponseSnapshotExtensions
     {
         public static OpenAI.Responses.ResponseResult Snapshot(this OpenAI.Responses.ResponseResult response) { throw null; }
-        public static void SnapshotEmbeddedResponse(this OpenAI.Responses.StreamingResponseUpdate evt, OpenAI.Responses.ResponseResult accumulator) { }
+        public static void SnapshotEmbeddedResponse(this OpenAI.Responses.StreamingResponseUpdate update, OpenAI.Responses.ResponseResult accumulator) { }
     }
     public abstract partial class ToolCallCaller : System.ClientModel.Primitives.IJsonModel<Azure.AI.AgentServer.Responses.Models.ToolCallCaller>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.AgentServer.Responses.Models.ToolCallCaller>
     {

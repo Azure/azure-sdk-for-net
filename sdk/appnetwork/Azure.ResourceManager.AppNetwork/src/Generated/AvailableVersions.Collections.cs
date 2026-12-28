@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.AppNetwork
                     {
                         yield break;
                     }
-                    AvailableVersionListResult result = AvailableVersionListResult.FromResponse(response);
+                    AppLinkAvailableVersionListResult result = AppLinkAvailableVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppLinkAvailableVersion>.FromValues((IReadOnlyList<AppLinkAvailableVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.AppNetwork
                     {
                         yield break;
                     }
-                    AvailableVersionListResult result = AvailableVersionListResult.FromResponse(response);
+                    AppLinkAvailableVersionListResult result = AppLinkAvailableVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppLinkAvailableVersion>.FromValues((IReadOnlyList<AppLinkAvailableVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

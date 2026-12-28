@@ -327,6 +327,7 @@ namespace Azure.AI.Language.Conversations.Models
     public abstract partial class AnalyzeConversationActionResult : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationActionResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationActionResult>
     {
         internal AnalyzeConversationActionResult() { }
+        public Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind Kind { get { throw null; } }
         protected virtual Azure.AI.Language.Conversations.Models.AnalyzeConversationActionResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static explicit operator Azure.AI.Language.Conversations.Models.AnalyzeConversationActionResult (Azure.Response response) { throw null; }
@@ -387,6 +388,7 @@ namespace Azure.AI.Language.Conversations.Models
     public abstract partial class AnalyzeConversationOperationResult : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResult>
     {
         internal AnalyzeConversationOperationResult() { }
+        public Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind Kind { get { throw null; } }
         public System.DateTimeOffset LastUpdateOn { get { throw null; } }
         public string Name { get { throw null; } }
         public Azure.AI.Language.Conversations.Models.ConversationActionState Status { get { throw null; } }
@@ -399,6 +401,24 @@ namespace Azure.AI.Language.Conversations.Models
         Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResult System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AnalyzeConversationOperationResultsKind : System.IEquatable<Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AnalyzeConversationOperationResultsKind(string value) { throw null; }
+        public static Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind CustomSummarizationOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind PiiOperationResults { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind SummarizationOperationResults { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind left, Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind left, Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationResultsKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AnalyzeConversationOperationState : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationState>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationOperationState>
     {
@@ -439,6 +459,23 @@ namespace Azure.AI.Language.Conversations.Models
         Azure.AI.Language.Conversations.Models.AnalyzeConversationResult System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnalyzeConversationResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AnalyzeConversationResultKind : System.IEquatable<Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AnalyzeConversationResultKind(string value) { throw null; }
+        public static Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind ConversationalAIResult { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind ConversationResult { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind left, Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind left, Azure.AI.Language.Conversations.Models.AnalyzeConversationResultKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AnswerSpan : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.AnswerSpan>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.AnswerSpan>
     {
@@ -839,6 +876,7 @@ namespace Azure.AI.Language.Conversations.Models
     public abstract partial class ConversationEntityExtraInformation : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.ConversationEntityExtraInformation>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.ConversationEntityExtraInformation>
     {
         internal ConversationEntityExtraInformation() { }
+        public Azure.AI.Language.Conversations.Models.ExtraInformationKind ExtraInformationKind { get { throw null; } }
         protected virtual Azure.AI.Language.Conversations.Models.ConversationEntityExtraInformation JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Language.Conversations.Models.ConversationEntityExtraInformation PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1445,6 +1483,24 @@ namespace Azure.AI.Language.Conversations.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.EntityTag>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.EntityTag>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ExtraInformationKind : System.IEquatable<Azure.AI.Language.Conversations.Models.ExtraInformationKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ExtraInformationKind(string value) { throw null; }
+        public static Azure.AI.Language.Conversations.Models.ExtraInformationKind EntitySubtype { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ExtraInformationKind ListKey { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ExtraInformationKind RegexKey { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Conversations.Models.ExtraInformationKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Conversations.Models.ExtraInformationKind left, Azure.AI.Language.Conversations.Models.ExtraInformationKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.ExtraInformationKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.ExtraInformationKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Conversations.Models.ExtraInformationKind left, Azure.AI.Language.Conversations.Models.ExtraInformationKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class InformationResolution : Azure.AI.Language.Conversations.Models.ResolutionBase, System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.InformationResolution>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.InformationResolution>
     {
         internal InformationResolution() { }
@@ -2001,6 +2057,7 @@ namespace Azure.AI.Language.Conversations.Models
     public abstract partial class PredictionBase : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.PredictionBase>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.PredictionBase>
     {
         internal PredictionBase() { }
+        public Azure.AI.Language.Conversations.Models.ProjectKind ProjectKind { get { throw null; } }
         public string TopIntent { get { throw null; } }
         protected virtual Azure.AI.Language.Conversations.Models.PredictionBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -2011,6 +2068,24 @@ namespace Azure.AI.Language.Conversations.Models
         Azure.AI.Language.Conversations.Models.PredictionBase System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.PredictionBase>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.PredictionBase>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.PredictionBase>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ProjectKind : System.IEquatable<Azure.AI.Language.Conversations.Models.ProjectKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ProjectKind(string value) { throw null; }
+        public static Azure.AI.Language.Conversations.Models.ProjectKind Conversation { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ProjectKind ConversationalAI { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ProjectKind Orchestration { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Conversations.Models.ProjectKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Conversations.Models.ProjectKind left, Azure.AI.Language.Conversations.Models.ProjectKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.ProjectKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.ProjectKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Conversations.Models.ProjectKind left, Azure.AI.Language.Conversations.Models.ProjectKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class QueryFilters : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.QueryFilters>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.QueryFilters>
     {
@@ -2221,6 +2296,7 @@ namespace Azure.AI.Language.Conversations.Models
     public abstract partial class ResolutionBase : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.ResolutionBase>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.ResolutionBase>
     {
         internal ResolutionBase() { }
+        public Azure.AI.Language.Conversations.Models.ResolutionKind ResolutionKind { get { throw null; } }
         protected virtual Azure.AI.Language.Conversations.Models.ResolutionBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Language.Conversations.Models.ResolutionBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2230,6 +2306,36 @@ namespace Azure.AI.Language.Conversations.Models
         Azure.AI.Language.Conversations.Models.ResolutionBase System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.ResolutionBase>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.ResolutionBase>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.ResolutionBase>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ResolutionKind : System.IEquatable<Azure.AI.Language.Conversations.Models.ResolutionKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ResolutionKind(string value) { throw null; }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind AgeResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind AreaResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind BooleanResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind CurrencyResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind DateTimeResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind InformationResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind LengthResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind NumberResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind NumericRangeResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind OrdinalResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind SpeedResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind TemperatureResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind TemporalSpanResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind VolumeResolution { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.ResolutionKind WeightResolution { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Conversations.Models.ResolutionKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Conversations.Models.ResolutionKind left, Azure.AI.Language.Conversations.Models.ResolutionKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.ResolutionKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.ResolutionKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Conversations.Models.ResolutionKind left, Azure.AI.Language.Conversations.Models.ResolutionKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class ShortAnswerConfig : System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.ShortAnswerConfig>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.ShortAnswerConfig>
     {
@@ -2414,6 +2520,7 @@ namespace Azure.AI.Language.Conversations.Models
         internal TargetIntentResult() { }
         public string ApiVersion { get { throw null; } }
         public double Confidence { get { throw null; } }
+        public Azure.AI.Language.Conversations.Models.TargetProjectKind TargetProjectKind { get { throw null; } }
         protected virtual Azure.AI.Language.Conversations.Models.TargetIntentResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Language.Conversations.Models.TargetIntentResult PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2423,6 +2530,25 @@ namespace Azure.AI.Language.Conversations.Models
         Azure.AI.Language.Conversations.Models.TargetIntentResult System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.TargetIntentResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.TargetIntentResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.TargetIntentResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct TargetProjectKind : System.IEquatable<Azure.AI.Language.Conversations.Models.TargetProjectKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public TargetProjectKind(string value) { throw null; }
+        public static Azure.AI.Language.Conversations.Models.TargetProjectKind Conversation { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.TargetProjectKind Luis { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.TargetProjectKind NonLinked { get { throw null; } }
+        public static Azure.AI.Language.Conversations.Models.TargetProjectKind QuestionAnswering { get { throw null; } }
+        public bool Equals(Azure.AI.Language.Conversations.Models.TargetProjectKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Language.Conversations.Models.TargetProjectKind left, Azure.AI.Language.Conversations.Models.TargetProjectKind right) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.TargetProjectKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Language.Conversations.Models.TargetProjectKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Language.Conversations.Models.TargetProjectKind left, Azure.AI.Language.Conversations.Models.TargetProjectKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class TemperatureResolution : Azure.AI.Language.Conversations.Models.ResolutionBase, System.ClientModel.Primitives.IJsonModel<Azure.AI.Language.Conversations.Models.TemperatureResolution>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Language.Conversations.Models.TemperatureResolution>
     {

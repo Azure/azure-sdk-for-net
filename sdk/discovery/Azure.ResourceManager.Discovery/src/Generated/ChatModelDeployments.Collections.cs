@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    ChatModelDeploymentListResult result = ChatModelDeploymentListResult.FromResponse(response);
+                    DiscoveryChatModelDeploymentListResult result = DiscoveryChatModelDeploymentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryChatModelDeploymentData>.FromValues((IReadOnlyList<DiscoveryChatModelDeploymentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    ChatModelDeploymentListResult result = ChatModelDeploymentListResult.FromResponse(response);
+                    DiscoveryChatModelDeploymentListResult result = DiscoveryChatModelDeploymentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryChatModelDeploymentData>.FromValues((IReadOnlyList<DiscoveryChatModelDeploymentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

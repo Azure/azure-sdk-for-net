@@ -10,6 +10,12 @@
 
 ### Other Changes
 
+## 1.6.1 (2026-12-18)
+
+### Bugs Fixed
+
+- Improved validation of upstream requests.
+
 ## 1.6.0 (2026-10-13)
 
 ### Features Added
