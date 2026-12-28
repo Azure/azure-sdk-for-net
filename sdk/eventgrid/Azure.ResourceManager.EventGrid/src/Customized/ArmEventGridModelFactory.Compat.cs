@@ -3,6 +3,12 @@
 
 #nullable disable
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Azure.Core;
+using Azure.ResourceManager.EventGrid;
+using Azure.ResourceManager.Models;
 using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.EventGrid.Models
@@ -22,8 +28,54 @@ namespace Azure.ResourceManager.EventGrid.Models
     [CodeGenSuppress("AdvancedFilter", typeof(AdvancedFilterOperatorType), typeof(string))]
     [CodeGenSuppress("DeadLetterDestination", typeof(DeadLetterEndPointType))]
     [CodeGenSuppress("EventGridFilter", typeof(FilterOperatorType), typeof(string))]
+    [CodeGenSuppress("EventGridNamespaceData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(NamespaceSku), typeof(ManagedServiceIdentity), typeof(IEnumerable<EventGridPrivateEndpointConnectionData>), typeof(Nullable<NamespaceProvisioningState>), typeof(TopicsConfiguration), typeof(TopicSpacesConfiguration), typeof(Nullable<bool>), typeof(Nullable<EventGridPublicNetworkAccess>), typeof(IEnumerable<EventGridInboundIPRule>), typeof(Nullable<TlsVersion>))]
     public static partial class ArmEventGridModelFactory
     {
+        // Preserve the optional parameters and discoverability shipped in 1.1.0; the generated compatibility overload makes every parameter required and hides the method.
+        /// <summary> Creates an Event Grid namespace data model for mocking. </summary>
+        /// <param name="id"> The resource identifier. </param>
+        /// <param name="name"> The resource name. </param>
+        /// <param name="resourceType"> The resource type. </param>
+        /// <param name="systemData"> Azure Resource Manager metadata. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The resource location. </param>
+        /// <param name="sku"> The namespace SKU. </param>
+        /// <param name="identity"> The namespace identity. </param>
+        /// <param name="privateEndpointConnections"> The private endpoint connections. </param>
+        /// <param name="provisioningState"> The namespace provisioning state. </param>
+        /// <param name="topicsConfiguration"> The topics configuration. </param>
+        /// <param name="topicSpacesConfiguration"> The topic spaces configuration. </param>
+        /// <param name="isZoneRedundant"> Whether the namespace is zone redundant. </param>
+        /// <param name="publicNetworkAccess"> The public network access setting. </param>
+        /// <param name="inboundIPRules"> The inbound IP rules. </param>
+        /// <param name="minimumTlsVersionAllowed"> The minimum allowed TLS version. </param>
+        /// <returns> A new <see cref="EventGrid.EventGridNamespaceData"/> instance for mocking. </returns>
+        public static EventGridNamespaceData EventGridNamespaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NamespaceSku sku = default, ManagedServiceIdentity identity = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, NamespaceProvisioningState? provisioningState = default, TopicsConfiguration topicsConfiguration = default, TopicSpacesConfiguration topicSpacesConfiguration = default, bool? isZoneRedundant = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, TlsVersion? minimumTlsVersionAllowed = default)
+        {
+            return new EventGridNamespaceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                privateEndpointConnections is null && provisioningState is null && topicsConfiguration is null && topicSpacesConfiguration is null && isZoneRedundant is null && publicNetworkAccess is null && inboundIPRules is null && minimumTlsVersionAllowed is null ? default : new NamespaceProperties(
+                    (privateEndpointConnections ?? new ChangeTrackingList<EventGridPrivateEndpointConnectionData>()).ToList(),
+                    provisioningState,
+                    topicsConfiguration,
+                    topicSpacesConfiguration,
+                    isZoneRedundant,
+                    publicNetworkAccess,
+                    (inboundIPRules ?? new ChangeTrackingList<EventGridInboundIPRule>()).ToList(),
+                    minimumTlsVersionAllowed,
+                    default,
+                    default,
+                    default),
+                sku,
+                identity,
+                default);
+        }
+
         /// <summary> Creates a Static Routing Enrichment model. </summary>
         /// <param name="key"> The tag key. </param>
         /// <param name="valueType"> The value type. </param>
