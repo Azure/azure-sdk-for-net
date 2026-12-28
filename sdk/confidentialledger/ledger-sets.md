@@ -78,6 +78,21 @@ Use [Azure SDK diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/main
 - For a 401, 403 or policy failure, check authorization on the selected ledger and renew credentials where needed. The set doesn't automatically replay a submission on a bearer challenge. Use the set options rather than relying on process-wide custom transports, retry policies or logging allowlists.
 - Initial credential acquisition counts toward `AttemptTimeout`. If it consistently takes longer, warm up the credential first or increase the attempt timeout within the total operation budget.
 
+## Migrate from a single ledger
+
+Start with your existing ledger. You don't need to copy entries or provision another ledger to try the set client.
+
+1. **Upgrade the package first.** Restore and build your application with the preview before changing how it writes. If NuGet reports `NU1605` or `NU1109`, check direct references and centrally pinned versions of `Azure.Core` and `Microsoft.Identity.Client`. Update conflicting pins to meet the dependency requirements in the restore message.
+2. **Update storage and readers.** Keep a distinct field for the set's `operation.Id`. A native ID such as `7.42` can occur on more than one ledger, so don't use it alone as a unique key. For older records, use the known original ledger name, not the first writer in today's configuration.
+
+   | Workload | Qualify an existing native ID | Submit new writes |
+   | --- | --- | --- |
+   | Confidential Ledger | `new ConfidentialLedgerEntryReference(ledgerName, transactionId, collectionId)` | `ConfidentialLedgerSetClient.PostLedgerEntryAsync` |
+   | Signing Transparency | `new CodeTransparencyEntryReference(ledgerName, entryId)` | `CodeTransparencySetClient.CreateEntryAsync` |
+
+3. **Switch new writes to the set.** Configure the existing ledger as the only `ReadWrite` destination. Submit each event through the set, not both clients. Use `WaitUntil.Started` and save `operation.Id` and `operation.UncertainAttempts` as separate fields in the same record before waiting. Direct writes through `GetLedgerClient` retain native retries. The set doesn't retry [ambiguous submissions](#handling-failures) by default.
+4. **Test recovery.** After a restart, read an older record and resume an accepted operation without another submission. If you [roll back to one writer](#onboard-drain-and-retire), keep readers that support both ID formats and every origin.
+
 ## Deploy independent ledgers
 
 The [Bicep example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-set.bicep) creates ordinary [ledger resources](https://learn.microsoft.com/azure/templates/microsoft.confidentialledger/2026-02-23/ledgers), not a managed set. Use a resource group and unique new names. Review quota, available regions, independent failure domains, network restrictions, per-ledger costs and capacity with a writer down. Ten is the client limit, not a service quota.
