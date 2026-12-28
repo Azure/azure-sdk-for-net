@@ -8,8 +8,6 @@
 
 ### Bugs Fixed
 
-- Changed `EventHubsFabricShortcutData.Location` to use `AzureLocation` instead of `string`.
-
 ### Other Changes
 
 ## 1.4.0-beta.2 (2026-11-25)
