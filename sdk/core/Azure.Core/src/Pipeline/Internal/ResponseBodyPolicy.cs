@@ -88,13 +88,15 @@ namespace Azure.Core.Pipeline
                     var bufferedStream = new MemoryStream();
                     if (async)
                     {
-                        await CopyToAsync(responseContentStream, bufferedStream, cts).ConfigureAwait(false);
+                        await CopyToAsync(responseContentStream, bufferedStream, cts, networkTimeout).ConfigureAwait(false);
                     }
                     else
                     {
-                        CopyTo(responseContentStream, bufferedStream, cts);
+                        CopyTo(responseContentStream, bufferedStream, cts, networkTimeout);
                     }
 
+                    // A stream disposed by the timeout may report EOF rather than throwing.
+                    cts.Token.ThrowIfCancellationRequested();
                     responseContentStream.Dispose();
                     bufferedStream.Position = 0;
                     message.Response.ContentStream = bufferedStream;
@@ -116,14 +118,14 @@ namespace Azure.Core.Pipeline
             }
         }
 
-        private async Task CopyToAsync(Stream source, Stream destination, CancellationTokenSource cancellationTokenSource)
+        private static async Task CopyToAsync(Stream source, Stream destination, CancellationTokenSource cancellationTokenSource, TimeSpan networkTimeout)
         {
             byte[] buffer = ArrayPool<byte>.Shared.Rent(DefaultCopyBufferSize);
             try
             {
                 while (true)
                 {
-                    cancellationTokenSource.CancelAfter(_networkTimeout);
+                    cancellationTokenSource.CancelAfter(networkTimeout);
 #pragma warning disable CA1835 // ReadAsync(Memory<>) overload is not available in all targets
                     int bytesRead = await source.ReadAsync(buffer, 0, buffer.Length, cancellationTokenSource.Token).ConfigureAwait(false);
 #pragma warning restore // ReadAsync(Memory<>) overload is not available in all targets
@@ -139,16 +141,18 @@ namespace Azure.Core.Pipeline
             }
         }
 
-        private void CopyTo(Stream source, Stream destination, CancellationTokenSource cancellationTokenSource)
+        private static void CopyTo(Stream source, Stream destination, CancellationTokenSource cancellationTokenSource, TimeSpan networkTimeout)
         {
             byte[] buffer = ArrayPool<byte>.Shared.Rent(DefaultCopyBufferSize);
             try
             {
-                int read;
-                while ((read = source.Read(buffer, 0, buffer.Length)) != 0)
+                while (true)
                 {
+                    cancellationTokenSource.CancelAfter(networkTimeout);
+                    int read = source.Read(buffer, 0, buffer.Length);
+                    if (read == 0)
+                        break;
                     cancellationTokenSource.Token.ThrowIfCancellationRequested();
-                    cancellationTokenSource.CancelAfter(_networkTimeout);
                     destination.Write(buffer, 0, read);
                 }
             }
