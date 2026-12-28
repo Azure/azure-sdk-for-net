@@ -10,6 +10,10 @@
 - Renamed `FaultSimulation.StartsOn` and `EndsOn` to `StartedOn` and `EndedOn`.
 - Renamed `FaultSimulationContent.ConstraintsExpiresOn` to `ConstraintsExpireOn`.
 
+### Bugs Fixed
+
+- Restored the `1.3.0` optional parameter contracts for the managed cluster and node type model factory overloads.
+
 ## 1.4.0-beta.2 (2026-12-16)
 
 ### Features Added

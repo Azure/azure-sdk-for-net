@@ -68,6 +68,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Tests
         {
             var disk = ArmServiceFabricManagedClustersModelFactory.NodeTypeVmssDataDisk(diskMBpsReadWrite: 200);
             var data = ArmServiceFabricManagedClustersModelFactory.ServiceFabricManagedNodeTypeData(
+                proxyAgentSettings: null,
                 dataDiskMBpsReadWrite: 400,
                 additionalDataDisks: new[] { disk });
 
@@ -95,6 +96,81 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Tests
                 isPrimary: true);
 
             Assert.That(data.IsPrimary, Is.True);
+        }
+
+        [Test]
+        public void GaModelFactoryCallsRemainSourceCompatible()
+        {
+            ServiceFabricManagedClusterData omittedClusterData = ArmServiceFabricManagedClustersModelFactory.ServiceFabricManagedClusterData();
+            ServiceFabricManagedClusterData nullSkuClusterData = ArmServiceFabricManagedClustersModelFactory.ServiceFabricManagedClusterData(skuName: null);
+            ServiceFabricManagedNodeTypeData omittedNodeTypeData = ArmServiceFabricManagedClustersModelFactory.ServiceFabricManagedNodeTypeData();
+            ServiceFabricManagedNodeTypeData namedTailNodeTypeData = ArmServiceFabricManagedClustersModelFactory.ServiceFabricManagedNodeTypeData(
+                vmManagedIdentityUserAssignedIdentities: null);
+            ServiceFabricManagedNodeTypeData positionalTailNodeTypeData = ArmServiceFabricManagedClustersModelFactory.ServiceFabricManagedNodeTypeData(
+                default(ResourceIdentifier), // id
+                default, // name
+                default, // resourceType
+                default, // systemData
+                default, // isPrimary
+                default, // vmInstanceCount
+                default, // dataDiskSizeInGB
+                default, // dataDiskType
+                default, // dataDiskLetter
+                default, // placementProperties
+                default, // capacities
+                default, // applicationPorts
+                default, // ephemeralPorts
+                default, // vmSize
+                default, // vmImagePublisher
+                default, // vmImageOffer
+                default, // vmImageSku
+                default, // vmImageVersion
+                default, // vmSecrets
+                default, // vmExtensions
+                default, // isStateless
+                default, // hasMultiplePlacementGroups
+                default, // frontendConfigurations
+                default, // networkSecurityRules
+                default, // additionalDataDisks
+                default, // isEncryptionAtHostEnabled
+                default, // provisioningState
+                default, // isAcceleratedNetworkingEnabled
+                default, // useDefaultPublicLoadBalancer
+                default, // useTempDataDisk
+                default, // isOverProvisioningEnabled
+                default, // zones
+                default, // isSpotVm
+                default, // hostGroupId
+                default, // useEphemeralOSDisk
+                default, // spotRestoreTimeout
+                default, // evictionPolicy
+                default, // vmImageResourceId
+                default, // subnetId
+                default, // vmSetupActions
+                default, // securityType
+                default, // securityEncryptionType
+                default, // isSecureBootEnabled
+                default, // isNodePublicIPEnabled
+                default, // isNodePublicIPv6Enabled
+                default, // vmSharedGalleryImageId
+                default, // natGatewayId
+                default, // natConfigurations
+                default, // vmImagePlan
+                default, // serviceArtifactReferenceId
+                default, // dscpConfigurationId
+                default, // additionalNetworkInterfaceConfigurations
+                default, // computerNamePrefix
+                default, // vmApplications
+                default, // isZoneBalanceEnabled
+                default, // isOutboundOnly
+                default, // enableResilientEphemeralOsDisk
+                default); // vmManagedIdentityUserAssignedIdentities
+
+            Assert.That(omittedClusterData, Is.Not.Null);
+            Assert.That(nullSkuClusterData, Is.Not.Null);
+            Assert.That(omittedNodeTypeData, Is.Not.Null);
+            Assert.That(namedTailNodeTypeData, Is.Not.Null);
+            Assert.That(positionalTailNodeTypeData, Is.Not.Null);
         }
 
         [Test]
