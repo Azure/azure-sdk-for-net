@@ -4752,11 +4752,11 @@ namespace Azure.ResourceManager.ApiManagement
             return GetApiManagementPortalRevisions().Get(portalRevisionId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of ApiManagementPrivateEndpointConnections in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of ApiManagementPrivateEndpointConnections and their operations over a ApiManagementPrivateEndpointConnectionResource. </returns>
-        public virtual ApiManagementPrivateEndpointConnectionCollection GetApiManagementPrivateEndpointConnections()
+        /// <summary> Gets a collection of ApiManagementServiceResourcePrivateEndpointConnections in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementServiceResourcePrivateEndpointConnections and their operations over a ApiManagementServiceResourcePrivateEndpointConnectionResource. </returns>
+        public virtual ApiManagementServiceResourcePrivateEndpointConnectionCollection GetApiManagementServiceResourcePrivateEndpointConnections()
         {
-            return GetCachedClient(client => new ApiManagementPrivateEndpointConnectionCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementServiceResourcePrivateEndpointConnectionCollection(client, Id));
         }
 
         /// <summary> Gets the details of the Private Endpoint Connection specified by its identifier. </summary>
@@ -4765,11 +4765,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ApiManagementPrivateEndpointConnectionResource>> GetApiManagementPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementServiceResourcePrivateEndpointConnectionResource>> GetApiManagementServiceResourcePrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return await GetApiManagementPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementServiceResourcePrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the details of the Private Endpoint Connection specified by its identifier. </summary>
@@ -4778,11 +4778,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ApiManagementPrivateEndpointConnectionResource> GetApiManagementPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementServiceResourcePrivateEndpointConnectionResource> GetApiManagementServiceResourcePrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return GetApiManagementPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
+            return GetApiManagementServiceResourcePrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
         }
 
         /// <summary> Gets a collection of ApiManagementPrivateLinkResources in the <see cref="ApiManagementServiceResource"/>. </summary>
