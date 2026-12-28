@@ -2,7 +2,7 @@
 
 A set can keep accepting **new, independent events** when one ledger is unavailable. It doesn't copy entries. After a ledger accepts a write, another ledger can't complete it or serve its history. If you need a single ordered history, keep using one ledger.
 
-Install `Azure.Security.ConfidentialLedger` with `--prerelease`. The examples use `Azure`, `Azure.Core`, `Azure.Security.ConfidentialLedger` and `Azure.Security.ConfidentialLedger.Models`. See [deployment, retries and rollover](../../ledger-sets.md) before enabling more than one writer.
+Install `Azure.Security.ConfidentialLedger` with `--prerelease`. The examples use `Azure`, `Azure.Core`, `Azure.Security.ConfidentialLedger` and `Azure.Security.ConfidentialLedger.Models`. See [deployment, retries and rollover](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md) before enabling more than one writer.
 
 ## Create a long-lived client
 
@@ -59,7 +59,7 @@ public static async Task<ConfidentialLedgerWriteResult> AppendAsync(
 
 `WaitUntil.Started` means **locally accepted**, not committed. `operation.Reference` contains the ledger name, native transaction ID and returned collection, including the effective default when you omit `collectionId`. `operation.Id` is its versioned string representation. `WaitUntil.Completed` waits for a matching `Committed` status in the original call. Neither waiting nor resuming can append again.
 
-On a `ConfidentialLedgerWriteException`, keep `LedgerName`, `Outcome`, `TransactionId`, `Reference` when available, and **all** `UncertainAttempts`. For an accepted write with a usable reference, resume rather than repost. If the outcome is uncertain, the ID was invalidated, or checkpoint storage failed, reconcile using your event record first. See [handling failures](../../ledger-sets.md#handling-failures) for cancellation and duplicates.
+On a `ConfidentialLedgerWriteException`, keep `LedgerName`, `Outcome`, `TransactionId`, `Reference` when available, and **all** `UncertainAttempts`. For an accepted write with a usable reference, resume rather than repost. If the outcome is uncertain, the ID was invalidated, or checkpoint storage failed, reconcile using your event record first. See [handling failures](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md#handling-failures) for cancellation and duplicates.
 
 ## Resume on the original ledger
 
@@ -127,7 +127,7 @@ This compares application data only. It is **not proof verification**. Follow th
 
 ## Configure ordered writers with dependency injection
 
-Put the reviewed `destinations` array from the [deployment example](../../ledger-sets.md#deploy-independent-ledgers) under `AuditLedgers` in trusted application configuration. This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton's lifetime.
+Put the reviewed `destinations` array from the [deployment example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md#deploy-independent-ledgers) under `AuditLedgers` in trusted application configuration. This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton's lifetime.
 
 ```C# Snippet:ConfidentialLedgerSet_Configure
 public static void AddAuditLedgers(IServiceCollection services, IConfiguration configuration, TokenCredential credential)

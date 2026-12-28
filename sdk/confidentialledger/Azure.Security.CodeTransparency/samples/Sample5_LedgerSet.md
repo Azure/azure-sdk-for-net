@@ -2,7 +2,7 @@
 
 A set can route new registrations to different Signing Transparency ledgers. It doesn't replicate statements or receipts. Once a ledger accepts a registration, an outage there can still prevent that registration from completing. Don't release an artifact until its required evidence has been obtained and verified.
 
-Install `Azure.Security.CodeTransparency` with `--prerelease`. The examples use `Azure` and `Azure.Security.CodeTransparency`. See [deployment, retries and rollover](../../ledger-sets.md) for the shared routing contract.
+Install `Azure.Security.CodeTransparency` with `--prerelease`. The examples use `Azure` and `Azure.Security.CodeTransparency`. See [deployment, retries and rollover](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md) for the shared routing contract.
 
 ## Create a long-lived client
 
@@ -21,7 +21,7 @@ public static CodeTransparencySetClient CreateClient(AzureKeyCredential credenti
 }
 ```
 
-Supply an `AzureKeyCredential` containing a [valid JWT](./Sample3_UseYourCredentials.md), without the `Bearer` prefix. Renew it with `credential.Update(newToken)` before expiry. Where every ledger explicitly permits registration without a token, use the constructor without a credential. The client never switches to anonymous access on an authentication failure. You still need a signed COSE statement.
+Supply an `AzureKeyCredential` containing a [valid JWT](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample3_UseYourCredentials.md), without the `Bearer` prefix. Renew it with `credential.Update(newToken)` before expiry. Where every ledger explicitly permits registration without a token, use the constructor without a credential. The client never switches to anonymous access on an authentication failure. You still need a signed COSE statement.
 
 ## Checkpoint, wait and verify
 
@@ -61,7 +61,7 @@ public static async Task<CodeTransparencyRegistrationResult> RegisterAndVerifyAs
 
 `WaitUntil.Started` can return after local acceptance (HTTP 303), before a receipt is ready. `WaitUntil.Completed` waits for the receipt in the original call. The operation checks the entry ID against the receipt but **does not verify** the proof. The example verifies the receipt against the original statement using the selected ledger's client. That synchronous verification can contact the ledger for keys and is separate from the operation timeout.
 
-On a `CodeTransparencyRegistrationException`, keep `LedgerName`, `Outcome`, `EntryId`, the available `Reference` and all `UncertainAttempts`. Repeated submissions can produce multiple valid receipts. A later success does not rule out another registration. If evidence retrieval or verification fails, withhold success and reconcile; don't restart the entire write. See [handling failures](../../ledger-sets.md#handling-failures).
+On a `CodeTransparencyRegistrationException`, keep `LedgerName`, `Outcome`, `EntryId`, the available `Reference` and all `UncertainAttempts`. Repeated submissions can produce multiple valid receipts. A later success does not rule out another registration. If evidence retrieval or verification fails, withhold success and reconcile; don't restart the entire write. See [handling failures](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md#handling-failures).
 
 ## Resume and retrieve a transparent statement
 
@@ -154,7 +154,7 @@ Use a populated trust store with `TrustStoreOnly` to prevent network fallback. F
 
 ## Configure ordered writers with dependency injection
 
-Put the reviewed `destinations` array from the [deployment example](../../ledger-sets.md#deploy-independent-ledgers) under `SigningLedgers` in trusted application configuration. This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton.
+Put the reviewed `destinations` array from the [deployment example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md#deploy-independent-ledgers) under `SigningLedgers` in trusted application configuration. This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton.
 
 ```C# Snippet:CodeTransparencySet_Configure
 public static void AddSigningLedgers(IServiceCollection services, IConfiguration configuration, AzureKeyCredential credential)

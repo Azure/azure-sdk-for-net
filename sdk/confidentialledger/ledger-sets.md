@@ -2,8 +2,8 @@
 
 A ledger set distributes **new writes**, not data. Each accepted write belongs to one ledger. If that ledger stops responding, the client can use another one for later writes, but it can't move the accepted write or read its history elsewhere. There is no replication, shared ordering or exactly-once guarantee.
 
-- [Azure Confidential Ledger: append, resume and read](./Azure.Security.ConfidentialLedger/samples/Sample6_LedgerSet.md)
-- [Signing Transparency: register, resume and verify](./Azure.Security.CodeTransparency/samples/Sample5_LedgerSet.md)
+- [Azure Confidential Ledger: append, resume and read](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample6_LedgerSet.md)
+- [Signing Transparency: register, resume and verify](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample5_LedgerSet.md)
 
 ## Choose a routing boundary
 
@@ -71,7 +71,7 @@ An HTTP 404 with error code `FrontendNotOpen` during submission or polling puts 
 
 ### Troubleshooting
 
-Use [Azure SDK diagnostics](../core/Azure.Core/samples/Diagnostics.md) to correlate requests with the set's routing, skip, primary redirect and poll events. Check the ledger name, phase and HTTP status. Don't log credentials, certificates, payloads, tags, locators, receipts or raw response bodies. Azure.Core HTTP logs and traces can include native transaction or entry IDs in request paths. Redact those paths before exporting diagnostics if the IDs are sensitive.
+Use [Azure SDK diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/Diagnostics.md) to correlate requests with the set's routing, skip, primary redirect and poll events. Check the ledger name, phase and HTTP status. Don't log credentials, certificates, payloads, tags, locators, receipts or raw response bodies. Azure.Core HTTP logs and traces can include native transaction or entry IDs in request paths. Redact those paths before exporting diagnostics if the IDs are sensitive.
 
 - If several cold members fail together, check connectivity to the Identity Service and the shared credential provider. Each ledger has its own TLS pin. The client coalesces identity lookups and throttles refresh after a mismatch. Signing Transparency requires a fresh lookup on the first new handshake after the five-minute pin lifetime. An authenticated connection can still be reused during an Identity Service outage, but a failed refresh never authorizes a new handshake with an expired pin or mismatched chain.
 - For redirect failures, allow the configured HTTPS host and its legitimate primary nodes on the same port. The client rejects changed operations and untrusted destinations. Never disable TLS verification to restore availability.
@@ -80,7 +80,7 @@ Use [Azure SDK diagnostics](../core/Azure.Core/samples/Diagnostics.md) to correl
 
 ## Deploy independent ledgers
 
-The [Bicep example](./ledger-set.bicep) creates ordinary [ledger resources](https://learn.microsoft.com/azure/templates/microsoft.confidentialledger/2026-02-23/ledgers), not a managed set. Use a resource group and unique new names. Review quota, available regions, independent failure domains, network restrictions, per-ledger costs and capacity with a writer down. Ten is the client limit, not a service quota.
+The [Bicep example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-set.bicep) creates ordinary [ledger resources](https://learn.microsoft.com/azure/templates/microsoft.confidentialledger/2026-02-23/ledgers), not a managed set. Use a resource group and unique new names. Review quota, available regions, independent failure domains, network restrictions, per-ledger costs and capacity with a writer down. Ten is the client limit, not a service quota.
 
 Supply a `members` parameter like this, using permitted regions and names you control:
 
