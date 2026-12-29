@@ -53,7 +53,7 @@ public class BasicCostManagementTests
             @description('The location for the resource(s) to be deployed.')
             param location string = resourceGroup().location
 
-            resource export 'Microsoft.CostManagement/exports@2025-03-01' = {
+            resource export 'Microsoft.CostManagement/exports@2026-06-01' = {
               name: take('export${uniqueString(resourceGroup().id)}', 24)
               location: location
               properties: {
