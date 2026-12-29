@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.Core;
 
 namespace Azure.AI.DocumentIntelligence
 {
@@ -49,6 +50,54 @@ namespace Azure.AI.DocumentIntelligence
         {
             return await _internalOperation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false);
         }
+
+        // The inherited wait loops expose public UpdateStatus responses, orphaning detached pending responses.
+        public override Response<BinaryData> WaitForCompletion(CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletion(cancellationToken);
+
+        // Preserve protocol polling ownership through interval-based synchronous waits on this ID-only decorator.
+        public override Response<BinaryData> WaitForCompletion(TimeSpan pollingInterval, CancellationToken cancellationToken) =>
+            _internalOperation.WaitForCompletion(pollingInterval, cancellationToken);
+
+        // Custom-delay waits must reach the protocol operation rather than the inherited public poller.
+        public override Response<BinaryData> WaitForCompletion(DelayStrategy delayStrategy, CancellationToken cancellationToken) =>
+            _internalOperation.WaitForCompletion(delayStrategy, cancellationToken);
+
+        // Delegate default asynchronous waits so pending responses remain owned by protocol polling.
+        public override ValueTask<Response<BinaryData>> WaitForCompletionAsync(CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionAsync(cancellationToken);
+
+        // Interval-based asynchronous waits also need ownership-preserving delegation without changing Value or Id.
+        public override ValueTask<Response<BinaryData>> WaitForCompletionAsync(TimeSpan pollingInterval, CancellationToken cancellationToken) =>
+            _internalOperation.WaitForCompletionAsync(pollingInterval, cancellationToken);
+
+        // The inherited asynchronous custom-delay loop otherwise loses detached intermediate responses.
+        public override ValueTask<Response<BinaryData>> WaitForCompletionAsync(DelayStrategy delayStrategy, CancellationToken cancellationToken) =>
+            _internalOperation.WaitForCompletionAsync(delayStrategy, cancellationToken);
+
+        // Raw waits must not orphan intermediate responses through public UpdateStatus calls either.
+        public override Response WaitForCompletionResponse(CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponse(cancellationToken);
+
+        // Preserve the protocol operation's ownership for interval-based raw synchronous waits.
+        public override Response WaitForCompletionResponse(TimeSpan pollingInterval, CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponse(pollingInterval, cancellationToken);
+
+        // Route custom-delay raw waits through the wrapped operation's ownership-aware poller.
+        public override Response WaitForCompletionResponse(DelayStrategy delayStrategy, CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponse(delayStrategy, cancellationToken);
+
+        // Raw asynchronous delegation preserves response ownership without forcing result conversion.
+        public override ValueTask<Response> WaitForCompletionResponseAsync(CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponseAsync(cancellationToken);
+
+        // Interval-based raw asynchronous waits need the same protocol ownership as generic waits.
+        public override ValueTask<Response> WaitForCompletionResponseAsync(TimeSpan pollingInterval, CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponseAsync(pollingInterval, cancellationToken);
+
+        // The inherited custom-delay raw asynchronous loop also treats pending responses as caller-owned.
+        public override ValueTask<Response> WaitForCompletionResponseAsync(DelayStrategy delayStrategy, CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponseAsync(delayStrategy, cancellationToken);
 
         private string GetOperationId()
         {
