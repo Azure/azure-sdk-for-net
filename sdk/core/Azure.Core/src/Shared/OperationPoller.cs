@@ -61,34 +61,64 @@ namespace Azure.Core
         private async ValueTask<Response> WaitForCompletionAsync(bool async, Operation operation, TimeSpan? delayHint, CancellationToken cancellationToken)
         {
             int retryNumber = 0;
-            while (true)
+            Response? pendingResponse = null;
+            try
             {
-                Response response = async ? await operation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false) : operation.UpdateStatus(cancellationToken);
-                if (operation.HasCompleted)
+                while (true)
                 {
-                    return operation.GetRawResponse();
+                    Response response = async ? await operation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false) : operation.UpdateStatus(cancellationToken);
+                    // Only responses consumed by this wait are owned here; explicit UpdateStatus results remain caller-owned.
+                    if (!ReferenceEquals(pendingResponse, response))
+                    {
+                        pendingResponse?.Dispose();
+                    }
+                    pendingResponse = null;
+                    if (operation.HasCompleted)
+                    {
+                        return operation.GetRawResponse();
+                    }
+
+                    pendingResponse = response;
+                    var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
+
+                    await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
                 }
-
-                var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
-
-                await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
+            }
+            finally
+            {
+                pendingResponse?.Dispose();
             }
         }
 
         private async ValueTask<Response> WaitForCompletionAsync(bool async, OperationInternalBase operation, TimeSpan? delayHint, CancellationToken cancellationToken)
         {
             int retryNumber = 0;
-            while (true)
+            Response? pendingResponse = null;
+            try
             {
-                Response response = async ? await operation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false) : operation.UpdateStatus(cancellationToken);
-                if (operation.HasCompleted)
+                while (true)
                 {
-                    return operation.RawResponse;
+                    Response response = async ? await operation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false) : operation.UpdateStatus(cancellationToken);
+                    // Only responses consumed by this wait are owned here; explicit UpdateStatus results remain caller-owned.
+                    if (!ReferenceEquals(pendingResponse, response))
+                    {
+                        pendingResponse?.Dispose();
+                    }
+                    pendingResponse = null;
+                    if (operation.HasCompleted)
+                    {
+                        return operation.RawResponse;
+                    }
+
+                    pendingResponse = response;
+                    var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
+
+                    await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
                 }
-
-                var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
-
-                await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
+            }
+            finally
+            {
+                pendingResponse?.Dispose();
             }
         }
 

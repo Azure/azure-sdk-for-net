@@ -253,9 +253,10 @@ namespace Azure.Core
             try
             {
                 var state = await _operation.UpdateStateAsync(async, cancellationToken).ConfigureAwait(false);
+                // Do not retain the last pending response after the final response replaces it.
+                Interlocked.Exchange(ref _rawResponse, state.RawResponse);
                 if (!state.HasCompleted)
                 {
-                    Interlocked.Exchange(ref _rawResponse, state.RawResponse);
                     return state.RawResponse;
                 }
 

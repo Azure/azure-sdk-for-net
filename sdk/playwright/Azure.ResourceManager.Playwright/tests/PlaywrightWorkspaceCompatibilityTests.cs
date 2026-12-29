@@ -104,14 +104,47 @@ namespace Azure.ResourceManager.Playwright.Tests
             StringAssert.Contains("api-version=2025-09-01", transport.Requests[0].Uri.ToString());
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task LegacyUpdateDisposesIntermediatePollingResponses(bool isAsync)
+        {
+            var id = PlaywrightWorkspaceResource.CreateResourceIdentifier("00000000-0000-0000-0000-000000000000", "test", "workspace");
+            string content = $"{{\"id\":\"{id}\",\"name\":\"workspace\",\"type\":\"Microsoft.LoadTestService/playwrightWorkspaces\",\"location\":\"eastus\",\"properties\":{{\"provisioningState\":\"Updating\"}}}}";
+            var initialResponse = new MockResponse(200).SetContent(content).AddHeader("Retry-After", "0");
+            using var firstPendingResponse = new StreamDisposingResponse(200);
+            firstPendingResponse.SetContent(content).AddHeader("Retry-After", "0");
+            using var lastPendingResponse = new StreamDisposingResponse(200);
+            lastPendingResponse.SetContent(content).AddHeader("Retry-After", "0");
+            using var completedResponse = new StreamDisposingResponse(200);
+            completedResponse.SetContent(content.Replace("Updating", "Succeeded"));
+            var transport = new MockTransport(initialResponse, firstPendingResponse, lastPendingResponse, completedResponse);
+            var options = new ArmClientOptions { Transport = transport };
+            options.SetApiVersion(PlaywrightWorkspaceResource.ResourceType, "2025-09-01");
+            var resource = new ArmClient(new MockCredential(), id.SubscriptionId, options).GetPlaywrightWorkspaceResource(id);
+
+            var patch = new PlaywrightWorkspacePatch();
+            var response = isAsync ? await resource.UpdateAsync(patch) : resource.Update(patch);
+
+            Assert.AreEqual(PlaywrightProvisioningState.Succeeded, response.Value.Data.Properties.ProvisioningState);
+            Assert.AreEqual(1, firstPendingResponse.DisposeCount);
+            Assert.AreEqual(1, lastPendingResponse.DisposeCount);
+            Assert.AreSame(completedResponse, response.GetRawResponse());
+            Assert.IsFalse(completedResponse.IsDisposed);
+            Assert.IsTrue(completedResponse.ContentStream.CanRead);
+            Assert.AreEqual(4, transport.Requests.Count);
+        }
+
         private sealed class StreamDisposingResponse : MockResponse
         {
+            public int DisposeCount { get; private set; }
+
             public StreamDisposingResponse(int status) : base(status)
             {
             }
 
             public override void Dispose()
             {
+                DisposeCount++;
                 ContentStream?.Dispose();
                 base.Dispose();
             }

@@ -64,7 +64,16 @@ namespace Azure.Core
             var state = await _nextLinkOperation.UpdateStateAsync(async, cancellationToken).ConfigureAwait(false);
             if (state.HasSucceeded)
             {
-                return OperationState<T>.Success(state.RawResponse, _resultSelector(state.RawResponse));
+                try
+                {
+                    return OperationState<T>.Success(state.RawResponse, _resultSelector(state.RawResponse));
+                }
+                catch
+                {
+                    // Failed deserialization cannot transfer the final response to a caller.
+                    state.RawResponse.Dispose();
+                    throw;
+                }
             }
 
             if (state.HasCompleted)

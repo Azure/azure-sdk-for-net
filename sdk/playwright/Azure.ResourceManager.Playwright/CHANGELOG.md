@@ -16,6 +16,7 @@
 ### Bugs Fixed
 
 - Fixed long-running workspace updates failing when a transport closes polling response streams on disposal.
+- Fixed long-running workspace updates leaking intermediate responses or responses with malformed polling content.
 
 ## 1.1.0-beta.2 (2026-06-23)
 
