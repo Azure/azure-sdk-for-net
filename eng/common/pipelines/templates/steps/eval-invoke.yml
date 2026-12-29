@@ -2,6 +2,8 @@
 # node script directly. UseAzSdkAuthentication=true wraps the same run in AzureCLI@2 so a live
 # MCP's Azure DevOps calls inherit the service-connection identity.
 # The shard's login-to-copilot template supplies the executor and prompt-judge token.
+# Copilot strips COPILOT_GITHUB_TOKEN from the MCP environment, so MCP auth uses
+# the AZSDK_COPILOT_GITHUB_TOKEN alias.
 # Callers may override the existing service connection through azureSubscription.
 
 parameters:
@@ -11,7 +13,7 @@ parameters:
     type: boolean
     default: false
   - name: threshold
-    # Pass-rate gate passed to `vally eval --threshold` and the shard verdict in invoke-eval-shard.js.
+    # Default gate; a pre-eval step can override it with EVAL_SHARD_THRESHOLD.
     type: number
     default: 0.8
   - name: azureSubscription
@@ -23,6 +25,9 @@ parameters:
     # JSON-escape dollar signs below so agent macros cannot rewrite argument data.
     type: object
     default: []
+  - name: evalEnvironment
+    type: object
+    default: {}
 
 steps:
   - ${{ if and(parameters.UseAzSdkAuthentication, eq(trim(parameters.azureSubscription), '')) }}:
@@ -47,7 +52,10 @@ steps:
             --threshold ${{ parameters.threshold }}
       env:
         COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
+        # Copilot strips COPILOT_GITHUB_TOKEN from MCP's environment; pass it under this alias.
+        AZSDK_COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
         VALLY_ARGUMENTS_JSON: ${{ replace(convertToJson(parameters.vallyArguments), '$', '\u0024') }}
+        ${{ insert }}: ${{ parameters.evalEnvironment }}
 
   - ${{ else }}:
     - script: |
@@ -60,4 +68,7 @@ steps:
       workingDirectory: ${{ parameters.vallyRoot }}
       env:
         COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
+        # Copilot strips COPILOT_GITHUB_TOKEN from MCP's environment; pass it under this alias.
+        AZSDK_COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
         VALLY_ARGUMENTS_JSON: ${{ replace(convertToJson(parameters.vallyArguments), '$', '\u0024') }}
+        ${{ insert }}: ${{ parameters.evalEnvironment }}

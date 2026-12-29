@@ -80,6 +80,14 @@ export function runShard({ evalArgs, shardName, outputDir, threshold = 0.8, vall
   const evalArgList = evalArgs.split(/\s+/).filter(Boolean);
   const thresholdArg = String(threshold);
   const supplementaryArgs = validateVallyArguments(vallyArguments);
+  for (let index = 0; index < supplementaryArgs.length; index++) {
+    if (supplementaryArgs[index] === "--executor-plugin"
+      && /^\.{1,2}[\\/]/.test(supplementaryArgs[index + 1] ?? "")) {
+      // Vally otherwise resolves these from each selected eval's directory.
+      supplementaryArgs[index + 1] = path.resolve(supplementaryArgs[index + 1]);
+      index++;
+    }
+  }
 
   console.log(
     `Running: vally eval ${evalArgs} --junit --threshold ${thresholdArg} --output-dir "${outputDir}"`
@@ -171,6 +179,15 @@ export function parseArgs(argv, env = process.env) {
       default:
         throw new Error(`Unknown argument: ${argv[i]}`);
     }
+  }
+  // A pre-eval setup step can select a threshold for its shard.
+  if (env.EVAL_SHARD_THRESHOLD !== undefined) {
+    const value = env.EVAL_SHARD_THRESHOLD.trim();
+    const threshold = Number(value);
+    if (!value || !Number.isFinite(threshold) || threshold < 0 || threshold > 1) {
+      throw new Error("EVAL_SHARD_THRESHOLD must be a number between 0 and 1.");
+    }
+    options.threshold = threshold;
   }
   if (!options.validateOnly) {
     for (const required of ["evalArgs", "shardName", "outputDir"]) {
