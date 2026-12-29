@@ -53,6 +53,7 @@ namespace SignalRServiceExtension.Tests
             {
                 HubName = HubName,
                 ConnectionToken = explicitConnectionToken ? "explicit-token" : null,
+                UserId = "verified-user",
                 IdToken = token,
                 AuthenticationExpiresOnClaimType = "deadline",
                 ClaimTypeList = new[] { "sub", "display" },
@@ -124,7 +125,7 @@ namespace SignalRServiceExtension.Tests
                 .ReturnsAsync(CreateResult());
 
             var provider = await binding.BuildForTestAsync(
-                new SignalRRefreshAttribute { HubName = HubName, IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)) },
+                new SignalRRefreshAttribute { HubName = HubName, UserId = "configured-user" },
                 CreateRequest());
 
             Assert.Equal(typeof(SignalRRefreshResult), provider.Type);
@@ -143,7 +144,7 @@ namespace SignalRServiceExtension.Tests
                 .ThrowsAsync(CreateServiceRejection(expected));
 
             var provider = await binding.BuildForTestAsync(
-                new SignalRRefreshAttribute { HubName = HubName, IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)) },
+                new SignalRRefreshAttribute { HubName = HubName, UserId = "configured-user" },
                 CreateRequest());
 
             var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
@@ -166,6 +167,7 @@ namespace SignalRServiceExtension.Tests
             var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
             {
                 HubName = HubName,
+                UserId = "configured-user",
                 IdToken = missingConnectionToken ? CreateToken(DateTimeOffset.UtcNow.AddHours(1)) : null,
                 AuthenticationExpiresOnClaimType = "exp",
             }, request);
@@ -187,6 +189,7 @@ namespace SignalRServiceExtension.Tests
             var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
             {
                 HubName = HubName,
+                UserId = "configured-user",
                 IdToken = "not-a-jwt",
                 AuthenticationExpiresOnClaimType = configureDeadline ? "exp" : null,
                 ClaimTypeList = projectClaims ? new[] { "sub" } : null,
@@ -199,9 +202,29 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Theory]
-        [InlineData("configured-user", "configured-user")]
-        [InlineData(" ", null)]
-        public async Task BindAsync_ExplicitUserIdIsForwardedForSameUserCheck(string userId, string expectedUserId)
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData(" ")]
+        public async Task BindAsync_MissingOrBlankUserId_ReturnsForbiddenWithoutRefreshing(string userId)
+        {
+            var (binding, service) = CreateBinding(useResultParameter: true);
+
+            var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                UserId = userId,
+                IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1), new Claim(ClaimTypes.NameIdentifier, "configured-user")),
+                ClaimTypeList = new[] { ClaimTypes.NameIdentifier },
+            }, CreateRequest());
+
+            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
+            Assert.Equal(403, result.StatusCode);
+            Assert.Null(result.ConnectionInfo);
+            service.VerifyNoOtherCalls();
+        }
+
+        [Fact]
+        public async Task BindAsync_ExplicitUserIdIsForwardedForSameUserCheck()
         {
             var (binding, service) = CreateBinding();
             RefreshConnectionAuthenticationOptions captured = null;
@@ -212,12 +235,11 @@ namespace SignalRServiceExtension.Tests
             var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
             {
                 HubName = HubName,
-                UserId = userId,
-                IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)),
+                UserId = "configured-user",
             }, CreateRequest());
 
             Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
-            Assert.Equal(expectedUserId, captured.UserId);
+            Assert.Equal("configured-user", captured.UserId);
             Assert.Empty(captured.Claims);
         }
 
@@ -271,6 +293,7 @@ namespace SignalRServiceExtension.Tests
             var attribute = new SignalRRefreshAttribute
             {
                 HubName = HubName,
+                UserId = "configured-user",
                 IdToken = failure == "missing-token" ? null : CreateToken(expiration, claims.ToArray()),
                 AuthenticationExpiresOnClaimType = "deadline",
             };
@@ -308,7 +331,7 @@ namespace SignalRServiceExtension.Tests
                 .ThrowsAsync(failure);
 
             var thrown = await Assert.ThrowsAnyAsync<AzureSignalRException>(() => binding.BuildForTestAsync(
-                new SignalRRefreshAttribute { HubName = HubName, IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)) },
+                new SignalRRefreshAttribute { HubName = HubName, UserId = "configured-user" },
                 CreateRequest()));
 
             Assert.Same(failure, thrown);
@@ -340,6 +363,7 @@ namespace SignalRServiceExtension.Tests
             {
                 HubName = HubName,
                 ConnectionToken = "explicit-token",
+                UserId = "configured-user",
             }, null);
 
             var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
