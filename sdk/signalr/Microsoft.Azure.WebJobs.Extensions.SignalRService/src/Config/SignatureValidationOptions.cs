@@ -8,6 +8,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     internal class SignatureValidationOptions
     {
         public List<string> AccessKeys { get; } = new List<string>();
-        public bool RequireValidation { get; set; } = true;
+        public bool RequireSignatureValidation { get; set; } = true;
     }
 }

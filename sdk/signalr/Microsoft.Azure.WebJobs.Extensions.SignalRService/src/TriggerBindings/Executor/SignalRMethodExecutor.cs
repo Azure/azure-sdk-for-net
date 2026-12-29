@@ -21,20 +21,19 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             ExecutionContext = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
         }
 
-        public abstract Task<HttpResponseMessage> ExecuteAsync(HttpRequestMessage request);
-
-        protected Task<FunctionResult> ExecuteWithAuthAsync(HttpRequestMessage request, ExecutionContext executor,
-            InvocationContext context, TaskCompletionSource<object> tcs = null)
+        public Task<HttpResponseMessage> ExecuteAsync(HttpRequestMessage request)
         {
-            if (!Resolver.ValidateSignature(request, executor.SignatureValidationOptions))
+            if (!Resolver.ValidateSignature(request, ExecutionContext.SignatureValidationOptions))
             {
-                throw new SignalRTriggerAuthorizeFailedException();
+                return Task.FromException<HttpResponseMessage>(new SignalRTriggerAuthorizeFailedException());
             }
 
-            return ExecuteAsyncCore(executor.Executor, context, tcs);
+            return ExecuteCoreAsync(request);
         }
 
-        private static async Task<FunctionResult> ExecuteAsyncCore(ITriggeredFunctionExecutor executor, InvocationContext context, TaskCompletionSource<object> tcs)
+        protected abstract Task<HttpResponseMessage> ExecuteCoreAsync(HttpRequestMessage request);
+
+        protected static async Task<FunctionResult> ExecuteFunctionAsync(ITriggeredFunctionExecutor executor, InvocationContext context, TaskCompletionSource<object> tcs = null)
         {
             var signalRTriggerEvent = new SignalRTriggerEvent
             {

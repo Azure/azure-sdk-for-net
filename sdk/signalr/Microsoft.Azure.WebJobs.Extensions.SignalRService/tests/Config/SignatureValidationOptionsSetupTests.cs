@@ -47,7 +47,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             var serviceManagerStore = new ServiceManagerStore(configuration, NullLoggerFactory.Instance, SingletonAzureComponentFactory.Instance, Options.Create(signalROptions));
             var hubContextStore = serviceManagerStore.GetOrAddByConnectionStringKey(Constants.AzureSignalRConnectionStringName);
             var signatureValidationOptions = hubContextStore.SignatureValidationOptions.CurrentValue;
-            Assert.Equal(expectedValidationRequirement, signatureValidationOptions.RequireValidation);
+            Assert.Equal(expectedValidationRequirement, signatureValidationOptions.RequireSignatureValidation);
             if (expectedValidationRequirement)
             {
                 Assert.True(expectedAccessKey.SequenceEqual(signatureValidationOptions.AccessKeys));
@@ -61,11 +61,11 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             configuration[Constants.AzureSignalRConnectionStringName] = AadConnectionString;
             var serviceManagerStore = new ServiceManagerStore(configuration, NullLoggerFactory.Instance, SingletonAzureComponentFactory.Instance, Options.Create(new SignalROptions()));
             var options = serviceManagerStore.GetOrAddByConnectionStringKey(Constants.AzureSignalRConnectionStringName).SignatureValidationOptions;
-            Assert.False(options.CurrentValue.RequireValidation);
+            Assert.False(options.CurrentValue.RequireSignatureValidation);
 
             configuration[Constants.AzureSignalRConnectionStringName] = AccessKeyConnectionString;
             configuration.Reload();
-            Assert.True(options.CurrentValue.RequireValidation);
+            Assert.True(options.CurrentValue.RequireSignatureValidation);
             Assert.Equal(FakeAccessKey, options.CurrentValue.AccessKeys.Single());
         }
     }

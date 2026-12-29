@@ -23,7 +23,7 @@ namespace SignalRServiceExtension.Tests.Trigger
 {
     public class SignalRMethodExecutorTests
     {
-        private static readonly IOptionsMonitor<SignatureValidationOptions> SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(o => o.CurrentValue == new SignatureValidationOptions() { RequireValidation = false });
+        private static readonly IOptionsMonitor<SignatureValidationOptions> SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(o => o.CurrentValue == new SignatureValidationOptions() { RequireSignatureValidation = false });
         private readonly ITriggeredFunctionExecutor _triggeredFunctionExecutor;
         private readonly TaskCompletionSource<TriggeredFunctionData> _triggeredFunctionDataTcs;
 

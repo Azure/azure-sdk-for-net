@@ -31,7 +31,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         // The algorithm is defined in spec: Hex_encoded(HMAC_SHA256(access-key, connection-id))
         public bool ValidateSignature(HttpRequestMessage request, IOptionsMonitor<SignatureValidationOptions> signatureValidationOptions)
         {
-            if (!signatureValidationOptions.CurrentValue.RequireValidation)
+            if (!signatureValidationOptions.CurrentValue.RequireSignatureValidation)
             {
                 return true;
             }

@@ -137,7 +137,7 @@ namespace SignalRServiceExtension.Tests
             dispatcher.Map(("hub", "connections", "connected"), new ExecutionContext
             {
                 Executor = executor.Object,
-                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireValidation == false)
+                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireSignatureValidation == false)
             });
             using var request = TestHelpers.CreateHttpRequestMessage("hub", "connections", "connected", "connection");
             request.Headers.Add("X-ASRS-Header-Encoding", encoding);
@@ -165,7 +165,7 @@ namespace SignalRServiceExtension.Tests
             dispatcher.Map(("hub", "connections", "connected"), new ExecutionContext
             {
                 Executor = executor.Object,
-                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireValidation == false)
+                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireSignatureValidation == false)
             });
             using var request = TestHelpers.CreateHttpRequestMessage("hub", "connections", "connected", "connection");
             request.Headers.Add("X-ASRS-Header-Encoding", "claims=v01");
@@ -185,7 +185,7 @@ namespace SignalRServiceExtension.Tests
             dispatcher.Map(("hub", "connections", "connected"), new ExecutionContext
             {
                 Executor = executor.Object,
-                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireValidation == false)
+                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireSignatureValidation == false)
             });
             using var request = TestHelpers.CreateHttpRequestMessage("hub", "connections", "connected", "connection");
             request.Headers.Add("X-ASRS-Header-Encoding", "claims=v01");
@@ -194,6 +194,48 @@ namespace SignalRServiceExtension.Tests
             using var response = await dispatcher.ExecuteAsync(request);
 
             Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+            executor.Verify(value => value.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [Theory]
+        [InlineData("connections", "connected", null)]
+        [InlineData("connections", "connected", "")]
+        [InlineData("connections", "connected", "invalid-id")]
+        [InlineData("connections", "disconnected", null)]
+        [InlineData("connections", "disconnected", "")]
+        [InlineData("connections", "disconnected", "invalid-id")]
+        [InlineData("messages", "sendMessage", null)]
+        [InlineData("messages", "sendMessage", "")]
+        [InlineData("messages", "sendMessage", "invalid-id")]
+        public async Task UnauthorizedRequestIsRejectedBeforeParsingContextOrPayload(string category, string @event, string connectionId)
+        {
+            var dispatcher = new SignalRTriggerDispatcher(new SignalRRequestResolver());
+            var executor = new Mock<ITriggeredFunctionExecutor>();
+            var options = new SignatureValidationOptions { RequireSignatureValidation = true };
+            options.AccessKeys.Add("test-access-key");
+
+            dispatcher.Map(("hub", category, @event), new ExecutionContext
+            {
+                Executor = executor.Object,
+                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(o => o.CurrentValue == options)
+            });
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, "http://localhost")
+            {
+                Content = new ByteArrayContent(System.Text.Encoding.UTF8.GetBytes("invalid-payload"))
+            };
+            request.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(Constants.JsonContentType);
+            request.Headers.Add(Constants.AsrsHubNameHeader, "hub");
+            request.Headers.Add(Constants.AsrsCategory, category);
+            request.Headers.Add(Constants.AsrsEvent, @event);
+            if (connectionId != null)
+            {
+                request.Headers.TryAddWithoutValidation(Constants.AsrsConnectionIdHeader, connectionId);
+            }
+
+            using var response = await dispatcher.ExecuteAsync(request);
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
             executor.Verify(value => value.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()), Times.Never);
         }
 

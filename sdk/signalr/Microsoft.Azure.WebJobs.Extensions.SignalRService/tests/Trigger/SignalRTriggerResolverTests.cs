@@ -139,9 +139,9 @@ namespace SignalRServiceExtension.Tests.Trigger
             return "sha256=" + BitConverter.ToString(hashBytes).Replace("-", "");
         }
 
-        internal static IOptionsMonitor<SignatureValidationOptions> CreateOptions(string[] accessKeys, bool requireValidation = true)
+        internal static IOptionsMonitor<SignatureValidationOptions> CreateOptions(string[] accessKeys, bool requireSignatureValidation = true)
         {
-            var options = new SignatureValidationOptions() { RequireValidation = requireValidation };
+            var options = new SignatureValidationOptions() { RequireSignatureValidation = requireSignatureValidation };
             options.AccessKeys.AddRange(accessKeys ?? Array.Empty<string>());
             return Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(o => o.CurrentValue == options);
         }

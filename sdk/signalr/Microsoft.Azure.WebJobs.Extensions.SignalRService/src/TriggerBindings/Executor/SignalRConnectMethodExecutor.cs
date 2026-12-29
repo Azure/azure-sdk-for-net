@@ -13,7 +13,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         {
         }
 
-        public override async Task<HttpResponseMessage> ExecuteAsync(HttpRequestMessage request)
+        protected override async Task<HttpResponseMessage> ExecuteCoreAsync(HttpRequestMessage request)
         {
             if (!Resolver.TryGetInvocationContext(request, out var context))
             {
@@ -21,7 +21,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 throw new SignalRTriggerException();
             }
 
-            var result = await ExecuteWithAuthAsync(request, ExecutionContext, context).ConfigureAwait(false);
+            var result = await ExecuteFunctionAsync(ExecutionContext.Executor, context).ConfigureAwait(false);
             if (!result.Succeeded)
             {
                 return new HttpResponseMessage(HttpStatusCode.Forbidden);
