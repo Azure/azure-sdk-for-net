@@ -19,7 +19,7 @@ parameters:
     default: opensource-api-connection
   - name: vallyArguments
     # Supplementary non-reserved --option value pairs and --switch flags, not shell text.
-    # --tag does not filter the matrix; callers must keep every planned eval non-empty.
+    # --tag filters stimuli, not the matrix; an entirely filtered shard still fails.
     # JSON-escape dollar signs below so agent macros cannot rewrite argument data.
     type: object
     default: []
