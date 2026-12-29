@@ -18,6 +18,7 @@
 - Fixed long-running workspace updates failing when a transport closes polling response streams on disposal.
 - Fixed long-running workspace updates leaking intermediate responses or responses with malformed polling content.
 - Fixed workspace operations disposing caller-visible responses after interrupted waits or immediate-result conversion failures.
+- Fixed concurrent status updates disposing polling responses during delay calculation.
 
 ## 1.1.0-beta.2 (2026-06-23)
 

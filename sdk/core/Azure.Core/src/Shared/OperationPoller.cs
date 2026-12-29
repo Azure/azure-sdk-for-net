@@ -60,6 +60,12 @@ namespace Azure.Core
 
         private async ValueTask<Response> WaitForCompletionAsync(bool async, Operation operation, TimeSpan? delayHint, CancellationToken cancellationToken)
         {
+            // SDK-owned operations preserve internal polling ownership even when reached through a public wait overload.
+            if (operation is IOperationInternal owningOperation)
+            {
+                return await WaitForCompletionAsync(async, owningOperation.OperationInternal, delayHint, cancellationToken).ConfigureAwait(false);
+            }
+
             int retryNumber = 0;
             while (true)
             {
@@ -80,15 +86,19 @@ namespace Azure.Core
             int retryNumber = 0;
             while (true)
             {
-                // OperationInternal coordinates cleanup with RawResponse access so observed responses remain caller-owned.
-                Response response = await operation.UpdateStatusAsync(async, isPolling: true, cancellationToken).ConfigureAwait(false);
-                if (operation.HasCompleted)
+                TimeSpan delay;
+                using (var responseLease = new OperationInternalBase.ResponseLease())
                 {
-                    return operation.RawResponse;
-                }
+                    Response response = await operation.UpdateStatusAsync(async, responseLease, cancellationToken).ConfigureAwait(false);
+                    if (operation.HasCompleted)
+                    {
+                        return operation.RawResponse;
+                    }
 
-                var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
-                await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
+                    var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
+                    delay = strategy.GetNextDelay(response, ++retryNumber);
+                }
+                await Delay(async, delay, cancellationToken).ConfigureAwait(false);
             }
         }
 

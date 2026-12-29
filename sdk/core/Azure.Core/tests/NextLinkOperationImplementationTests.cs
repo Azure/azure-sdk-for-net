@@ -136,7 +136,7 @@ namespace Azure.Core.Tests
         [Test]
         public async Task WaitForCompletionDisposesOnlyUnobservedInternalResponses(
             [Values(false, true)] bool isAsync,
-            [Values(false, true)] bool usePublicPoller,
+            [Values(0, 1, 2)] int waitMode,
             [Values(false, true)] bool observePendingResponse)
         {
             using var initialResponse = new StreamDisposingResponse(200);
@@ -168,12 +168,20 @@ namespace Azure.Core.Tests
 
             var exposed = isAsync ? await operation.UpdateStatusAsync() : operation.UpdateStatus();
             Response response;
-            if (usePublicPoller)
+            if (waitMode == 1)
             {
                 var poller = new OperationPoller();
                 response = isAsync
                     ? await poller.WaitForCompletionResponseAsync(operation, TimeSpan.Zero, default)
                     : poller.WaitForCompletionResponse(operation, TimeSpan.Zero, default);
+            }
+            else if (waitMode == 2)
+            {
+                var strategy = DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero);
+                var result = isAsync
+                    ? await operation.WaitForCompletionAsync(strategy, default)
+                    : operation.WaitForCompletion(strategy, default);
+                response = result.GetRawResponse();
             }
             else
             {
@@ -185,8 +193,8 @@ namespace Azure.Core.Tests
 
             Assert.AreEqual(42, operation.Value);
             Assert.AreSame(completedResponse, response);
-            Assert.AreEqual(usePublicPoller || observePendingResponse ? 0 : 1, firstPendingResponse.DisposeCount);
-            Assert.AreEqual(usePublicPoller ? 0 : 1, lastPendingResponse.DisposeCount);
+            Assert.AreEqual(observePendingResponse ? 0 : 1, firstPendingResponse.DisposeCount);
+            Assert.AreEqual(1, lastPendingResponse.DisposeCount);
             if (observePendingResponse)
             {
                 Assert.AreSame(firstPendingResponse, observedResponse);
@@ -198,6 +206,58 @@ namespace Azure.Core.Tests
             Assert.IsFalse(initialResponse.IsDisposed);
             Assert.IsFalse(completedResponse.IsDisposed);
             Assert.IsTrue(completedResponse.ContentStream.CanRead);
+        }
+
+        [Test]
+        public async Task RehydratedWaitDisposesIntermediateResponses(
+            [Values(false, true)] bool isAsync,
+            [Values(false, true)] bool typed,
+            [Values(false, true)] bool customDelay)
+        {
+            const string pendingContent = "{\"properties\":{\"provisioningState\":\"Updating\"}}";
+            using var initialResponse = new StreamDisposingResponse(200);
+            initialResponse.SetContent(pendingContent);
+            using var firstPendingResponse = new StreamDisposingResponse(200);
+            firstPendingResponse.SetContent(pendingContent);
+            using var lastPendingResponse = new StreamDisposingResponse(200);
+            lastPendingResponse.SetContent(pendingContent);
+            using var finalResponse = new StreamDisposingResponse(200);
+            finalResponse.SetContent("{\"version\":\"1.0.0\",\"id\":\"1\"}");
+            var pipeline = new HttpPipeline(new MockTransport(initialResponse, firstPendingResponse, lastPendingResponse, finalResponse), default);
+            var token = NextLinkOperationImplementation.GetRehydrationToken(
+                RequestMethod.Patch, new Uri("https://test/resource"), "https://test/resource", "None", null, "OriginalUri");
+            Operation operation;
+            if (typed)
+            {
+                operation = isAsync
+                    ? await Operation.RehydrateAsync<RehydrationToken>(pipeline, token)
+                    : Operation.Rehydrate<RehydrationToken>(pipeline, token);
+            }
+            else
+            {
+                operation = isAsync ? await Operation.RehydrateAsync(pipeline, token) : Operation.Rehydrate(pipeline, token);
+            }
+            Response response;
+            if (customDelay)
+            {
+                var strategy = DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero);
+                response = isAsync
+                    ? await operation.WaitForCompletionResponseAsync(strategy)
+                    : operation.WaitForCompletionResponse(strategy);
+            }
+            else
+            {
+                response = isAsync
+                    ? await operation.WaitForCompletionResponseAsync(TimeSpan.Zero)
+                    : operation.WaitForCompletionResponse(TimeSpan.Zero);
+            }
+
+            Assert.AreEqual(1, firstPendingResponse.DisposeCount);
+            Assert.AreEqual(1, lastPendingResponse.DisposeCount);
+            Assert.IsFalse(initialResponse.IsDisposed);
+            Assert.AreSame(finalResponse, response);
+            Assert.IsTrue(response.ContentStream.CanRead);
+            Assert.IsFalse(finalResponse.IsDisposed);
         }
 
         [TestCase(false)]

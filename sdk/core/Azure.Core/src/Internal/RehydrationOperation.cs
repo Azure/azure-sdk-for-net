@@ -7,10 +7,13 @@ using Azure.Core.Pipeline;
 
 namespace Azure.Core
 {
-    internal class RehydrationOperation : Operation
+    internal class RehydrationOperation : Operation, IOperationInternal
     {
         private readonly NextLinkOperationImplementation _nextLinkOperation;
         private readonly OperationInternal _operation;
+
+        // Public waits must retain internal ownership rather than exposing every detached polling response.
+        OperationInternalBase IOperationInternal.OperationInternal => _operation;
 
         public RehydrationOperation(NextLinkOperationImplementation nextLinkOperation, OperationState operationState, ClientOptions? options = null)
         {

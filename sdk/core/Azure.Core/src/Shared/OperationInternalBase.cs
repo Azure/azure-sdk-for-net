@@ -84,7 +84,7 @@ namespace Azure.Core
         /// </remarks>
         /// <exception cref="RequestFailedException">Thrown if there's been any issues during the connection, or if the operation has completed with failures.</exception>
         public async ValueTask<Response> UpdateStatusAsync(CancellationToken cancellationToken) =>
-            await UpdateStatusAsync(async: true, isPolling: false, cancellationToken).ConfigureAwait(false);
+            await UpdateStatusAsync(async: true, responseLease: null, cancellationToken).ConfigureAwait(false);
 
         /// <summary>
         /// Calls the server to get the latest status of the long-running operation, handling diagnostic scope creation for distributed
@@ -102,7 +102,7 @@ namespace Azure.Core
         /// </remarks>
         /// <exception cref="RequestFailedException">Thrown if there's been any issues during the connection, or if the operation has completed with failures.</exception>
         public Response UpdateStatus(CancellationToken cancellationToken) =>
-            UpdateStatusAsync(async: false, isPolling: false, cancellationToken).EnsureCompleted();
+            UpdateStatusAsync(async: false, responseLease: null, cancellationToken).EnsureCompleted();
 
         /// <summary>
         /// Periodically calls <see cref="UpdateStatusAsync(CancellationToken)"/> until the long-running operation completes.
@@ -213,8 +213,18 @@ namespace Azure.Core
             }
         }
 
-        // Only internal polls can transfer ownership; public UpdateStatus results may already be held by callers.
-        internal abstract ValueTask<Response> UpdateStatusAsync(bool async, bool isPolling, CancellationToken cancellationToken);
+        // A poll's lease prevents concurrent status updates from disposing a response while delay calculation reads it.
+        internal abstract ValueTask<Response> UpdateStatusAsync(bool async, ResponseLease? responseLease, CancellationToken cancellationToken);
+
+        // A wait retains its response through delay calculation even if another status update replaces it.
+        internal sealed class ResponseLease : IDisposable
+        {
+            private Action? _release;
+
+            public void SetRelease(Action release) => _release = release;
+
+            public void Dispose() => Interlocked.Exchange(ref _release, null)?.Invoke();
+        }
 
         protected DiagnosticScope CreateScope(string scopeName)
         {
@@ -231,5 +241,11 @@ namespace Azure.Core
             scope.Start();
             return scope;
         }
+    }
+
+    // Known SDK operations can expose their owning helper without assuming ownership of arbitrary Operation subclasses.
+    internal interface IOperationInternal
+    {
+        OperationInternalBase OperationInternal { get; }
     }
 }

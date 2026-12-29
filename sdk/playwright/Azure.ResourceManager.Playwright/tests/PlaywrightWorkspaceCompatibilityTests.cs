@@ -176,6 +176,50 @@ namespace Azure.ResourceManager.Playwright.Tests
             Assert.IsEmpty(transport.Requests);
         }
 
+        [Test]
+        public async Task ProtocolCustomDelayDisposesPendingResponses(
+            [Values(false, true)] bool isAsync,
+            [Values(false, true)] bool responseOnly)
+        {
+            const string pendingContent = "{\"properties\":{\"provisioningState\":\"Updating\"}}";
+            using var initialResponse = new StreamDisposingResponse(200);
+            initialResponse.SetContent(pendingContent);
+            using var firstPendingResponse = new StreamDisposingResponse(200);
+            firstPendingResponse.SetContent(pendingContent);
+            using var lastPendingResponse = new StreamDisposingResponse(200);
+            lastPendingResponse.SetContent(pendingContent);
+            using var finalResponse = new StreamDisposingResponse(200);
+            finalResponse.SetContent("{\"properties\":{\"provisioningState\":\"Succeeded\"}}");
+            var pipeline = new HttpPipeline(new MockTransport(firstPendingResponse, lastPendingResponse, finalResponse), default);
+            using var request = new MockRequest { Method = RequestMethod.Patch };
+            request.Uri.Reset(new Uri("https://test/resource"));
+            var operation = new ProtocolOperation<int>(new ClientDiagnostics(new ArmClientOptions()), pipeline, request,
+                initialResponse, OperationFinalStateVia.OriginalUri, "TestOperation", _ => 42);
+            var strategy = DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero);
+            Response response;
+            if (responseOnly)
+            {
+                response = isAsync
+                    ? await operation.WaitForCompletionResponseAsync(strategy)
+                    : operation.WaitForCompletionResponse(strategy);
+            }
+            else
+            {
+                var result = isAsync
+                    ? await operation.WaitForCompletionAsync(strategy, default)
+                    : operation.WaitForCompletion(strategy, default);
+                response = result.GetRawResponse();
+            }
+
+            Assert.AreEqual(42, operation.Value);
+            Assert.AreEqual(1, firstPendingResponse.DisposeCount);
+            Assert.AreEqual(1, lastPendingResponse.DisposeCount);
+            Assert.IsFalse(initialResponse.IsDisposed);
+            Assert.AreSame(finalResponse, response);
+            Assert.IsTrue(response.ContentStream.CanRead);
+            Assert.IsFalse(finalResponse.IsDisposed);
+        }
+
         private sealed class RetryingOperationSource : IOperationSource<int>
         {
             public bool FailConversion { get; set; } = true;
