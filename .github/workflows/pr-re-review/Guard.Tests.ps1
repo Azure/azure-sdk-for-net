@@ -941,6 +941,34 @@ Describe 'Compiled re-review input export' {
         @($mounts | Where-Object { $markersDirectory.StartsWith($_, [StringComparison]::Ordinal) }).Count | Should -Be 0
     }
 
+    It 'stages the read-coverage check and the markers outside the sandbox before removing the markers' {
+        $stage = [array]::IndexOf($script:AgentStepNames, 'Stage the read-coverage check outside the agent sandbox')
+        $stage | Should -BeGreaterThan ([array]::IndexOf($script:AgentStepNames, 'Upload exported-patch markers'))
+        $stage | Should -BeLessThan ([array]::IndexOf($script:AgentStepNames, 'Remove exported-patch markers from the runner'))
+        $run = (Get-AgentStep 'Stage the read-coverage check outside the agent sandbox').Lines -join "`n"
+        $run | Should -Match '\./\.pr-re-review-helpers/\.github/workflows/pr-re-review'
+        $run | Should -Match 'Invoke-PrReReviewReadCheck\.ps1'
+        $run | Should -Match 'PrReReviewGuard\.psm1'
+        $run | Should -Match '\$env:RUNNER_TEMP/pr-re-review-input/markers\.json'
+        $run | Should -Match '\$env:RUNNER_TEMP/pr-re-review-read-check'
+        $execute = (Get-AgentStep 'Execute GitHub Copilot CLI').Lines -join "`n"
+        $mounts = @([regex]::Matches($execute, '--mount "?([^":\s]+):([^":\s]+):r[ow]') | ForEach-Object { $_.Groups[2].Value.TrimEnd('/') + '/' })
+        @($mounts | Where-Object { '${RUNNER_TEMP}/pr-re-review-read-check/'.StartsWith($_, [StringComparison]::Ordinal) }).Count | Should -Be 0
+    }
+
+    # The tool runs on the runner, outside the sandbox, so it must not run anything the agent can edit in the workspace.
+    It 'runs check_read_coverage from the staged copy, against the sandbox''s session state' {
+        $frontmatter = ([IO.File]::ReadAllText((Join-Path $script:GuardDirectory '..' 'pr-re-review.md')) -split '(?m)^---\s*$', 3)[1]
+        $tool = [regex]::Match($frontmatter, '(?ms)^mcp-scripts:\s*\n  check_read_coverage:\s*\n((?:    .*\n|\s*\n)+)').Groups[1].Value
+        $tool | Should -Match '\$RUNNER_TEMP/pr-re-review-read-check/Invoke-PrReReviewReadCheck\.ps1'
+        $tool | Should -Match 'pwsh -NoProfile -NonInteractive -File'
+        $tool | Should -Not -Match 'pr-re-review-helpers|GITHUB_WORKSPACE'
+        $execute = (Get-AgentStep 'Execute GitHub Copilot CLI').Lines -join "`n"
+        $sessionState = [regex]::Match($execute, '--session-state-dir (\S+)').Groups[1].Value
+        $sessionState | Should -Not -BeNullOrEmpty
+        [regex]::Match($tool, '(?m)^\s+AGENT_SESSION_STATE: (\S+)\s*$').Groups[1].Value | Should -BeExactly $sessionState
+    }
+
     It '<Name> has no condition or continue-on-error that would start the agent without it' -ForEach @(
         @{ Name = 'Checkout trusted re-review helpers' }
         @{ Name = 'Export changed-file patches for the re-review' }
@@ -1157,7 +1185,7 @@ Describe 'Re-review prompt' {
         $step3 | Should -Match 'cut -c1-3000.*even when the command succeeds and the end marker remains visible'
         $step3 | Should -Match 'reread that entire part with plain `cat`, one part per command'
         $script:Step4 | Should -Match 'reconcile every `readFiles` entry in `files.json` with a successful, complete, unfiltered tool result'
-        $script:Step4 | Should -Match 'do not claim full coverage until this reconciliation succeeds'
+        $script:Step4 | Should -Match 'submit only after it reports that every part appears complete'
     }
 
     It 'routes <Area> to the changelog rule even when the changelog is unchanged' -ForEach @(
@@ -1181,6 +1209,12 @@ Describe 'Re-review prompt' {
         $stated = @([regex]::Matches($script:PromptBody, '\b(\d+)[- ]minutes?\b') | ForEach-Object { $_.Groups[1].Value })
         $stated | Should -Not -BeNullOrEmpty
         $stated | Select-Object -Unique | Should -Be $minutes
+    }
+
+    It 'has the agent run check_read_coverage before submitting and reread what it lists' {
+        $script:Step4 | Should -Match 'Before submitting, call `check_read_coverage`'
+        $script:Step4 | Should -Match '(?i)\bcall it again\b'
+        $script:Step4 | Should -Match '(?i)\bunavailable\b'
     }
 
     It 'reserves report_incomplete for failures that happen, not a size estimate' {

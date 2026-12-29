@@ -92,6 +92,20 @@ pre-agent-steps:
       name: pr-re-review-input
       path: ${{ runner.temp }}/pr-re-review-input
       if-no-files-found: error
+  # check_read_coverage runs on the runner, outside the agent's sandbox, and the agent can change files in the workspace,
+  # so the tool runs a copy of the trusted check, with the markers it compares against, from a folder the sandbox
+  # doesn't mount.
+  - name: Stage the read-coverage check outside the agent sandbox
+    shell: pwsh
+    run: |
+      $helpers = './.pr-re-review-helpers/.github/workflows/pr-re-review'
+      if (!(Test-Path -PathType Leaf "$helpers/Invoke-PrReReviewReadCheck.ps1")) {
+        Write-Host '::notice::The base branch predates the read-coverage check, so check_read_coverage is unavailable in this run.'
+        return
+      }
+      $check = "$env:RUNNER_TEMP/pr-re-review-read-check"
+      $null = New-Item -ItemType Directory -Force -Path $check
+      Copy-Item -LiteralPath "$helpers/Invoke-PrReReviewReadCheck.ps1", "$helpers/PrReReviewGuard.psm1", "$env:RUNNER_TEMP/pr-re-review-input/markers.json" -Destination $check
   # Each marker should reach the agent only by reading its patch, never all at once from this file.
   - name: Remove exported-patch markers from the runner
     run: rm -rf "${RUNNER_TEMP}/pr-re-review-input"
@@ -554,6 +568,19 @@ tools:
   github:
     toolsets: [context, repos, pull_requests, issues]
   bash: true
+mcp-scripts:
+  check_read_coverage:
+    description: "Lists the exported read files whose complete text has not appeared in one successful tool result in this run, the read check the publishing job makes. Call it before submit_pull_request_review."
+    run: |
+      check="$RUNNER_TEMP/pr-re-review-read-check/Invoke-PrReReviewReadCheck.ps1"
+      if [ ! -f "$check" ]; then
+        echo "check_read_coverage is unavailable in this run. Reconcile every readFiles entry yourself, as Step 4 describes."
+        exit 0
+      fi
+      pwsh -NoProfile -NonInteractive -File "$check"
+    env:
+      AGENT_SESSION_STATE: /tmp/gh-aw/sandbox/agent/session-state
+    timeout: 120
 sandbox:
   mcp:
     trusted-bots:
@@ -704,7 +731,7 @@ Submit a review only when the re-review is complete:
 - Step 2 verified every unresolved thread and every concern raised outside threads in the available history against current file content.
 - Step 3 read every changed file's `readFiles` in full and reviewed it.
 
-Before submitting, reconcile every `readFiles` entry in `files.json` with a successful, complete, unfiltered tool result from this run. A successful command, a visible end marker, or your intended read command is not evidence that omitted text was read. Reread any clipped, filtered, saved-only, or otherwise incomplete part as required in Step 3; do not claim full coverage until this reconciliation succeeds.
+Before submitting, call `check_read_coverage`. It makes the publishing job's read check against this run's tool log so far and lists every `readFiles` entry whose complete text has not appeared in one successful tool result, such as a part you skipped, filtered, or cut short. Read each listed part with plain `cat`, as Step 3 requires, then call it again; submit only after it reports that every part appears complete. If it reports that it is unavailable, reconcile every `readFiles` entry in `files.json` with a successful, complete, unfiltered tool result from this run yourself. A successful command, a visible end marker, or your intended read command is not evidence that omitted text was read.
 
 If any of these is not true, do not call `submit_pull_request_review`, `create_pull_request_review_comment`, or `noop`; call `report_incomplete` instead. Report incomplete only because of something that happened while you worked: a page failed to load, a tool was unavailable or returned an error, or the 60-minute limit is close while you are still reviewing. An estimate that the pull request is too large to finish is not a reason; keep reviewing until the work is done or one of those happens. In `report_incomplete`, give the counts you completed, list the files you reviewed, and state the work remaining and why. The publishing job blocks any review or inline comment from an incomplete re-review, and the run fails.
 

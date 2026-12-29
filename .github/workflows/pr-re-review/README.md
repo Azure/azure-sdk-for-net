@@ -33,6 +33,7 @@ The `pr-re-review-replay` artifact holds `replay-result.json`, and the job summa
 - `outcome`: `would-publish`, `blocked` (a review the guard would have refused), `incomplete` (`report_incomplete` or another incomplete-work output), or `no-review`.
 - `coverage`, `readCoverage`, and `reRaises`: the publication guard's checks, evaluated against the replayed history and files. `reRaises` uses the review threads that were public at the cutoff.
 - A passing `coverage` count does not override failed `readCoverage`. Clipping long generated lines (for example, with `cut -c1-3000`) is an incomplete read even if the command succeeds or an end marker appears. The agent must reread the entire affected part without filtering before claiming coverage.
+- Before submitting, the agent calls `check_read_coverage`, a read-only `mcp-scripts` tool that runs the publication guard's read check on the runner, outside the sandbox, and lists the read files whose full text no tool result has shown yet. The agent can change files in the workspace, so the workflow stages the check and a copy of the markers in a `RUNNER_TEMP` folder the sandbox doesn't mount.
 - `contaminated` and `contamination`: tool calls that read the pull request, its history, or code at any other commit. They can reveal what happened after the cutoff, such as the fixes, so do not score a contaminated run unless every flagged call failed and returned nothing.
 - `items`: everything the agent submitted, including the review body and inline comments to score.
 
@@ -132,7 +133,9 @@ confirm `get_review_comments` and `get_reviews` return readable history, includi
 Copilot's prior reviews and inline comments, and that conversation comments are
 read from the export (or `get_comments` fallback). Compilation and local tests alone do
 not validate hosted gateway access. Check that any filtering notices from
-`get_comments` and `get_reviews` are disclosed in the submitted review.
+`get_comments` and `get_reviews` are disclosed in the submitted review, and that
+`check_read_coverage` lists unread parts rather than reporting that it could not find
+the tool log, which it reads from gh-aw's session-state directory.
 
 ## Limits
 

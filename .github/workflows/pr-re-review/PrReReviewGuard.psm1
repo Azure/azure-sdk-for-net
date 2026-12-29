@@ -289,6 +289,24 @@ function Assert-PrReReviewReadCoverage {
         throw "The guard cannot verify read coverage without the agent's tool log at '$SessionLogPath'."
     }
 
+    $coverage = Get-PrReReviewUnreadParts -MarkersPath $MarkersPath -SessionLogPaths @($SessionLogPath)
+    $unread = @(foreach ($entry in $coverage.Unread) { $entry.Path })
+    if ($unread.Count -gt 0) {
+        $listed = ($unread | Select-Object -First 10) -join ', '
+        if ($unread.Count -gt 10) { $listed += ", and $($unread.Count - 10) more" }
+        throw "The agent's tool log contains complete content for $($coverage.Total - $unread.Count) of $($coverage.Total) exported patches; missing: $listed. A re-review that did not read every changed file must call report_incomplete instead of submitting a review."
+    }
+    return "Read coverage check passed: the agent's tool log contains all $($coverage.Total) exported patches. This check is not tamper-proof."
+}
+
+# Lists the exported files whose parts did not each appear, complete, in one successful tool result, naming the read
+# files to reread. The publication guard and the agent's check_read_coverage tool both use it, so they agree.
+function Get-PrReReviewUnreadParts {
+    param(
+        [Parameter(Mandatory)][string]$MarkersPath,
+        [Parameter(Mandatory)][AllowEmptyCollection()][string[]]$SessionLogPaths
+    )
+
     $files = @((ConvertFrom-PrReReviewJson ([IO.File]::ReadAllText($MarkersPath))).files)
     foreach ($file in $files) {
         if ($file -isnot [System.Collections.IDictionary] -or $file.marker -isnot [string] -or $file.marker.Length -lt 16 -or @($file.chunks).Count -eq 0) {
@@ -305,33 +323,47 @@ function Assert-PrReReviewReadCoverage {
     # so these matches are not tamper-proof evidence and cannot establish comprehension.
     # Each complete chunk must appear in one successful tool result.
     $results = [System.Collections.Generic.List[string]]::new()
-    foreach ($line in [IO.File]::ReadLines($SessionLogPath)) {
-        if (!$line.Contains('"tool.execution_complete"', [StringComparison]::Ordinal)) { continue }
-        try { $event = ConvertFrom-PrReReviewJson $line } catch { continue }
-        if ($event -isnot [System.Collections.IDictionary] -or $event.type -cne 'tool.execution_complete' -or $event.data.success -eq $false) { continue }
-        $content = $event.data.result.content
-        if ($null -eq $content) { continue }
-        $text = if ($content -is [string]) { $content } else { ConvertTo-Json -InputObject $content -Depth 20 -Compress }
-        $results.Add($text)
+    foreach ($sessionLogPath in $SessionLogPaths) {
+        foreach ($line in [IO.File]::ReadLines($sessionLogPath)) {
+            if (!$line.Contains('"tool.execution_complete"', [StringComparison]::Ordinal)) { continue }
+            try { $event = ConvertFrom-PrReReviewJson $line } catch { continue }
+            if ($event -isnot [System.Collections.IDictionary] -or $event.type -cne 'tool.execution_complete' -or $event.data.success -eq $false) { continue }
+            $content = $event.data.result.content
+            if ($null -eq $content) { continue }
+            $text = if ($content -is [string]) { $content } else { ConvertTo-Json -InputObject $content -Depth 20 -Compress }
+            $results.Add($text)
+        }
     }
 
-    $unread = @(
-        foreach ($file in $files) {
-            foreach ($chunk in $file.chunks) {
-                $expected = $chunk.content.TrimEnd([char[]]"`r`n")
-                if (!@($results | Where-Object { $_.Contains($expected, [StringComparison]::Ordinal) -or (Test-PrReReviewMaskedRead $_ $expected) }).Count) {
-                    [string]$file.path
-                    break
+    $masked = @($results | Where-Object { $_.Contains('******', [StringComparison]::Ordinal) })
+    # A part without a NUL can't match across the NUL between two results, so one search of the joined results finds
+    # exactly the parts that one result shows in full, far faster than searching each result in turn.
+    $joined = [string]::Join("`0", $results)
+    $unread = [System.Collections.Generic.List[object]]::new()
+    foreach ($file in $files) {
+        $parts = [System.Collections.Generic.List[string]]::new()
+        $number = 0
+        foreach ($chunk in $file.chunks) {
+            $number++
+            $expected = $chunk.content.TrimEnd([char[]]"`r`n")
+            $read = if ($expected.Contains("`0", [StringComparison]::Ordinal)) {
+                @($results | Where-Object { $_.Contains($expected, [StringComparison]::Ordinal) }).Count -gt 0
+            } else {
+                $joined.Contains($expected, [StringComparison]::Ordinal)
+            }
+            if (!$read) {
+                foreach ($result in $masked) {
+                    if (Test-PrReReviewMaskedRead $result $expected) {
+                        $read = $true
+                        break
+                    }
                 }
             }
+            if (!$read) { $parts.Add($(if ($chunk.file -is [string] -and $chunk.file) { $chunk.file } else { "part $number" })) }
         }
-    )
-    if ($unread.Count -gt 0) {
-        $listed = ($unread | Select-Object -First 10) -join ', '
-        if ($unread.Count -gt 10) { $listed += ", and $($unread.Count - 10) more" }
-        throw "The agent's tool log contains complete content for $($files.Count - $unread.Count) of $($files.Count) exported patches; missing: $listed. A re-review that did not read every changed file must call report_incomplete instead of submitting a review."
+        if ($parts.Count -gt 0) { $unread.Add([pscustomobject]@{ Path = [string]$file.path; Parts = $parts.ToArray() }) }
     }
-    return "Read coverage check passed: the agent's tool log contains all $($files.Count) exported patches. This check is not tamper-proof."
+    return [pscustomobject]@{ Total = $files.Count; Unread = $unread.ToArray() }
 }
 
 function Test-PrReReviewReplayCommit {
@@ -700,4 +732,4 @@ function Test-PrReReviewReplayStaged {
     return $publishSteps -gt 0 -and $stagedSteps -eq $publishSteps
 }
 
-Export-ModuleMember -Function ConvertFrom-PrReReviewJson, Get-PrReReviewCoverageTemplate, Get-PrReReviewTotals, Assert-PrReReviewOutput, Assert-PrReReviewReRaises, Assert-PrReReviewReadCoverage, Find-PrReReviewReplayContamination, Get-PrReReviewReplayResult, Test-PrReReviewReplayStaged
+Export-ModuleMember -Function ConvertFrom-PrReReviewJson, Get-PrReReviewCoverageTemplate, Get-PrReReviewTotals, Assert-PrReReviewOutput, Assert-PrReReviewReRaises, Assert-PrReReviewReadCoverage, Get-PrReReviewUnreadParts, Find-PrReReviewReplayContamination, Get-PrReReviewReplayResult, Test-PrReReviewReplayStaged
