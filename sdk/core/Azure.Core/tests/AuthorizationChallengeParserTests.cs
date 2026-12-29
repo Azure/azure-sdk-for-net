@@ -9,6 +9,13 @@ namespace Azure.Core.Tests
 {
     public class AuthorizationChallengeParserTests
     {
+        [TestCase("https://example.com/DsTsV2/72f988bf-86f1-41af-91ab-2d7cd011db47/", "72f988bf-86f1-41af-91ab-2d7cd011db47")]
+        [TestCase("https://example.com/dstsv2/", "dstsv2")]
+        public void GetTenantIdFromAuthorizationUri(string authorizationUri, string expectedTenantId)
+        {
+            Assert.AreEqual(expectedTenantId, AuthorizationChallengeParser.GetTenantIdFromAuthorizationUri(new Uri(authorizationUri)));
+        }
+
         private const string CaeInsufficientClaimsChallenge = "Bearer realm=\"\", authorization_uri=\"https://login.microsoftonline.com/common/oauth2/authorize\", client_id=\"00000003-0000-0000-c000-000000000000\", error=\"insufficient_claims\", claims=\"eyJhY2Nlc3NfdG9rZW4iOiB7ImZvbyI6ICJiYXIifX0=\"";
         private static readonly Challenge ParsedCaeInsufficientClaimsChallenge = new Challenge
         {

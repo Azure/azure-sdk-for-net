@@ -102,8 +102,7 @@ namespace Azure.Storage
 
                 var authUri = AuthorizationChallengeParser.GetChallengeParameterFromResponse(message.Response, "Bearer", "authorization_uri");
 
-                // tenantId should be the guid as seen in this example: https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/oauth2/authorize
-                tenantId = new Uri(authUri).Segments[1].Trim('/');
+                tenantId = AuthorizationChallengeParser.GetTenantIdFromAuthorizationUri(new Uri(authUri));
 
                 string resourceId = AuthorizationChallengeParser.GetChallengeParameterFromResponse(message.Response, "Bearer", "resource_id");
                 if (resourceId != null)

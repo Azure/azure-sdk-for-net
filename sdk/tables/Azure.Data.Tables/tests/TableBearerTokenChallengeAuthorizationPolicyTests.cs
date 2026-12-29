@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
@@ -101,6 +102,29 @@ namespace Azure.Data.Tables.Tests
             }
             // If enableTenantDiscovery is true, all but the first request should be authorized.
             Assert.That(transport.Requests.Skip(enableTenantDiscovery ? 1 : 0).All(r => r.Headers.TryGetValue("Authorization", out _)), Is.True);
+        }
+
+        [TestCase("https://example.dsts.core.windows.net/dstsv2/72f988bf-86f1-41af-91ab-2d7cd011db47")]
+        [TestCase("https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/oauth2/authorize")]
+        public async Task DiscoversTenantFromAuthorizationUri(string authorizationUri)
+        {
+            _expectedTenantId = "72f988bf-86f1-41af-91ab-2d7cd011db47";
+            var requestedTenantIds = new List<string>();
+            var capturingCred = new MockCredential
+            {
+                GetTokenCallback = (trc, _) => requestedTenantIds.Add(trc.TenantId)
+            };
+            var policy = new TableBearerTokenChallengeAuthorizationPolicy(capturingCred, _scopes[0], enableTenantDiscovery: true);
+            var challengeResponse = new MockResponse(401).WithHeader(
+                HttpHeader.Names.WwwAuthenticate,
+                $"Bearer authorization_uri=\"{authorizationUri}\"");
+            MockTransport transport = CreateMockTransport(challengeResponse, new MockResponse(200));
+
+            Response response = await SendGetRequest(transport, policy, uri: new Uri("https://example.com"));
+
+            Assert.That(response.Status, Is.EqualTo(200));
+            Assert.That(transport.Requests[1].Headers.TryGetValue("Authorization", out _), Is.True);
+            Assert.That(requestedTenantIds, Is.EqualTo(new[] { _expectedTenantId }));
         }
     }
 }

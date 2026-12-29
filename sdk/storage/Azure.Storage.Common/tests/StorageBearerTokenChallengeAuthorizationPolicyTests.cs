@@ -105,6 +105,29 @@ namespace Azure.Storage.Tests
             Assert.True(transport.Requests.Skip(enableTenantDiscovery ? 1 : 0).All(r => r.Headers.TryGetValue("Authorization", out _)));
         }
 
+        [TestCase("https://example.dsts.core.windows.net/dstsv2/72f988bf-86f1-41af-91ab-2d7cd011db47")]
+        [TestCase("https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/oauth2/authorize")]
+        public async Task DiscoversTenantFromAuthorizationUri(string authorizationUri)
+        {
+            expectedTenantId = "72f988bf-86f1-41af-91ab-2d7cd011db47";
+            var requestedTenantIds = new List<string>();
+            var capturingCred = new MockCredential
+            {
+                GetTokenCallback = (trc, _) => requestedTenantIds.Add(trc.TenantId)
+            };
+            var policy = new StorageBearerTokenChallengeAuthorizationPolicy(capturingCred, scopes, enableTenantDiscovery: true);
+            var challengeResponse = new MockResponse(401).WithHeader(
+                HttpHeader.Names.WwwAuthenticate,
+                $"Bearer authorization_uri=\"{authorizationUri}\", resource_id=\"https://storage.azure.com\"");
+            MockTransport transport = CreateMockTransport(challengeResponse, new MockResponse(200));
+
+            Response response = await SendGetRequest(transport, policy, uri: new Uri("https://example.com"));
+
+            Assert.AreEqual(200, response.Status);
+            Assert.True(transport.Requests[1].Headers.TryGetValue("Authorization", out _));
+            Assert.That(requestedTenantIds, Is.EqualTo(new[] { expectedTenantId }));
+        }
+
         [Test]
         public async Task UsesScopeFromBearerChallange()
         {

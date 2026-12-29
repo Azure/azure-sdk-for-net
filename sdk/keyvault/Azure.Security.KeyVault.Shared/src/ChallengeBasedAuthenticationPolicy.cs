@@ -442,11 +442,7 @@ namespace Azure.Security.KeyVault
             internal ChallengeParameters(Uri authorizationUri, string[] scopes)
             {
                 AuthorizationUri = authorizationUri;
-                TenantId = authorizationUri.Segments[1].Trim('/');
-                if (TenantId.Equals("dstsv2", StringComparison.OrdinalIgnoreCase) && authorizationUri.Segments.Length > 2)
-                {
-                    TenantId = authorizationUri.Segments[2].Trim('/');
-                }
+                TenantId = AuthorizationChallengeParser.GetTenantIdFromAuthorizationUri(authorizationUri);
                 Scopes = scopes;
             }
 
