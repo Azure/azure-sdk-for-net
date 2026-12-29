@@ -61,64 +61,34 @@ namespace Azure.Core
         private async ValueTask<Response> WaitForCompletionAsync(bool async, Operation operation, TimeSpan? delayHint, CancellationToken cancellationToken)
         {
             int retryNumber = 0;
-            Response? pendingResponse = null;
-            try
+            while (true)
             {
-                while (true)
+                // An arbitrary Operation exposes UpdateStatus responses and provides no ownership-transfer contract.
+                Response response = async ? await operation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false) : operation.UpdateStatus(cancellationToken);
+                if (operation.HasCompleted)
                 {
-                    Response response = async ? await operation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false) : operation.UpdateStatus(cancellationToken);
-                    // Only responses consumed by this wait are owned here; explicit UpdateStatus results remain caller-owned.
-                    if (!ReferenceEquals(pendingResponse, response))
-                    {
-                        pendingResponse?.Dispose();
-                    }
-                    pendingResponse = null;
-                    if (operation.HasCompleted)
-                    {
-                        return operation.GetRawResponse();
-                    }
-
-                    pendingResponse = response;
-                    var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
-
-                    await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
+                    return operation.GetRawResponse();
                 }
-            }
-            finally
-            {
-                pendingResponse?.Dispose();
+
+                var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
+                await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
             }
         }
 
         private async ValueTask<Response> WaitForCompletionAsync(bool async, OperationInternalBase operation, TimeSpan? delayHint, CancellationToken cancellationToken)
         {
             int retryNumber = 0;
-            Response? pendingResponse = null;
-            try
+            while (true)
             {
-                while (true)
+                // OperationInternal coordinates cleanup with RawResponse access so observed responses remain caller-owned.
+                Response response = await operation.UpdateStatusAsync(async, isPolling: true, cancellationToken).ConfigureAwait(false);
+                if (operation.HasCompleted)
                 {
-                    Response response = async ? await operation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false) : operation.UpdateStatus(cancellationToken);
-                    // Only responses consumed by this wait are owned here; explicit UpdateStatus results remain caller-owned.
-                    if (!ReferenceEquals(pendingResponse, response))
-                    {
-                        pendingResponse?.Dispose();
-                    }
-                    pendingResponse = null;
-                    if (operation.HasCompleted)
-                    {
-                        return operation.RawResponse;
-                    }
-
-                    pendingResponse = response;
-                    var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
-
-                    await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
+                    return operation.RawResponse;
                 }
-            }
-            finally
-            {
-                pendingResponse?.Dispose();
+
+                var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
+                await Delay(async, strategy.GetNextDelay(response, ++retryNumber), cancellationToken).ConfigureAwait(false);
             }
         }
 

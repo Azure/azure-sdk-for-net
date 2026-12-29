@@ -59,6 +59,12 @@ namespace Azure.Core
         /// <inheritdoc />
         public override ValueTask<Response<T>> WaitForCompletionAsync(TimeSpan pollingInterval, CancellationToken cancellationToken = default) => _operation.WaitForCompletionAsync(pollingInterval, cancellationToken);
 
+        // Use the owning internal wait for sync calls too; the public poller cannot track raw-response exposure.
+        public override Response<T> WaitForCompletion(CancellationToken cancellationToken = default) => _operation.WaitForCompletion(cancellationToken);
+
+        // Interval-based sync waits need the same response-ownership tracking as the default wait.
+        public override Response<T> WaitForCompletion(TimeSpan pollingInterval, CancellationToken cancellationToken) => _operation.WaitForCompletion(pollingInterval, cancellationToken);
+
         async ValueTask<OperationState<T>> IOperation<T>.UpdateStateAsync(bool async, CancellationToken cancellationToken)
         {
             var state = await _nextLinkOperation.UpdateStateAsync(async, cancellationToken).ConfigureAwait(false);
@@ -70,8 +76,11 @@ namespace Azure.Core
                 }
                 catch
                 {
-                    // Failed deserialization cannot transfer the final response to a caller.
-                    state.RawResponse.Dispose();
+                    // Immediate completion reuses the caller-visible initial response rather than fetching an owned result.
+                    if (_nextLinkOperation is NextLinkOperationImplementation)
+                    {
+                        state.RawResponse.Dispose();
+                    }
                     throw;
                 }
             }

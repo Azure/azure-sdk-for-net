@@ -1,9 +1,12 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.Core.TestFramework;
 using Azure.ResourceManager.Playwright.Models;
 using Moq;
@@ -132,6 +135,63 @@ namespace Azure.ResourceManager.Playwright.Tests
             Assert.IsFalse(completedResponse.IsDisposed);
             Assert.IsTrue(completedResponse.ContentStream.CanRead);
             Assert.AreEqual(4, transport.Requests.Count);
+        }
+
+        [Test]
+        public async Task ImmediateConversionFailurePreservesInitialResponse(
+            [Values(false, true)] bool isAsync,
+            [Values(false, true)] bool cancelConversion)
+        {
+            using var initialResponse = new StreamDisposingResponse(200);
+            initialResponse.SetContent("{\"properties\":{\"provisioningState\":\"Succeeded\"}}");
+            using var cancellationSource = new CancellationTokenSource();
+            if (cancelConversion)
+            {
+                cancellationSource.Cancel();
+            }
+            var source = new RetryingOperationSource();
+            var transport = new MockTransport();
+            using var request = new MockRequest { Method = RequestMethod.Patch };
+            request.Uri.Reset(new Uri("https://test/resource"));
+            var operation = new PlaywrightArmOperation<int>(
+                source, new ClientDiagnostics(new ArmClientOptions()), new HttpPipeline(transport, default),
+                request, initialResponse, OperationFinalStateVia.OriginalUri);
+            var exposedResponse = operation.GetRawResponse();
+            Exception exception = isAsync
+                ? Assert.CatchAsync<Exception>(async () => await operation.UpdateStatusAsync(cancellationSource.Token))
+                : Assert.Catch<Exception>(() => operation.UpdateStatus(cancellationSource.Token));
+
+            Assert.IsInstanceOf(cancelConversion ? typeof(OperationCanceledException) : typeof(JsonException), exception);
+            Assert.AreSame(initialResponse, operation.GetRawResponse());
+            Assert.AreSame(initialResponse, exposedResponse);
+            Assert.AreEqual(0, initialResponse.DisposeCount);
+            Assert.IsTrue(exposedResponse.ContentStream.CanRead);
+            Assert.IsFalse(operation.HasCompleted);
+
+            source.FailConversion = false;
+            var response = isAsync ? await operation.UpdateStatusAsync() : operation.UpdateStatus();
+            Assert.AreSame(initialResponse, response);
+            Assert.AreEqual(42, operation.Value);
+            Assert.IsTrue(operation.GetRawResponse().ContentStream.CanRead);
+            Assert.IsEmpty(transport.Requests);
+        }
+
+        private sealed class RetryingOperationSource : IOperationSource<int>
+        {
+            public bool FailConversion { get; set; } = true;
+
+            public int CreateResult(Response response, CancellationToken cancellationToken)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (FailConversion)
+                {
+                    throw new JsonException("Result conversion failed.");
+                }
+                return 42;
+            }
+
+            public ValueTask<int> CreateResultAsync(Response response, CancellationToken cancellationToken)
+                => new(CreateResult(response, cancellationToken));
         }
 
         private sealed class StreamDisposingResponse : MockResponse

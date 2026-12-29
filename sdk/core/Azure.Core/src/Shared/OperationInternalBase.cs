@@ -84,7 +84,7 @@ namespace Azure.Core
         /// </remarks>
         /// <exception cref="RequestFailedException">Thrown if there's been any issues during the connection, or if the operation has completed with failures.</exception>
         public async ValueTask<Response> UpdateStatusAsync(CancellationToken cancellationToken) =>
-            await UpdateStatusAsync(async: true, cancellationToken).ConfigureAwait(false);
+            await UpdateStatusAsync(async: true, isPolling: false, cancellationToken).ConfigureAwait(false);
 
         /// <summary>
         /// Calls the server to get the latest status of the long-running operation, handling diagnostic scope creation for distributed
@@ -102,7 +102,7 @@ namespace Azure.Core
         /// </remarks>
         /// <exception cref="RequestFailedException">Thrown if there's been any issues during the connection, or if the operation has completed with failures.</exception>
         public Response UpdateStatus(CancellationToken cancellationToken) =>
-            UpdateStatusAsync(async: false, cancellationToken).EnsureCompleted();
+            UpdateStatusAsync(async: false, isPolling: false, cancellationToken).EnsureCompleted();
 
         /// <summary>
         /// Periodically calls <see cref="UpdateStatusAsync(CancellationToken)"/> until the long-running operation completes.
@@ -213,7 +213,8 @@ namespace Azure.Core
             }
         }
 
-        protected abstract ValueTask<Response> UpdateStatusAsync(bool async, CancellationToken cancellationToken);
+        // Only internal polls can transfer ownership; public UpdateStatus results may already be held by callers.
+        internal abstract ValueTask<Response> UpdateStatusAsync(bool async, bool isPolling, CancellationToken cancellationToken);
 
         protected DiagnosticScope CreateScope(string scopeName)
         {

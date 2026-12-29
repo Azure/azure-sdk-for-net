@@ -53,7 +53,9 @@ namespace Azure.Core
     {
         private readonly IOperation<T> _operation;
         private readonly AsyncLockWithValue<OperationState<T>> _stateLock;
+        private readonly object _rawResponseLock = new();
         private Response _rawResponse;
+        private bool _ownsRawResponse;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OperationInternal"/> class in a final successful state.
@@ -116,7 +118,18 @@ namespace Azure.Core
             _stateLock = new AsyncLockWithValue<OperationState<T>>(finalState);
         }
 
-        public override Response RawResponse => _stateLock.TryGetValue(out var state) ? state.RawResponse : _rawResponse;
+        public override Response RawResponse
+        {
+            get
+            {
+                lock (_rawResponseLock)
+                {
+                    // A caller can retain a response observed during a wait, even after a later poll replaces it.
+                    _ownsRawResponse = false;
+                    return _rawResponse;
+                }
+            }
+        }
 
         public override bool HasCompleted => _stateLock.HasValue;
 
@@ -238,7 +251,7 @@ namespace Azure.Core
             return Response.FromValue(Value, rawResponse);
         }
 
-        protected override async ValueTask<Response> UpdateStatusAsync(bool async, CancellationToken cancellationToken)
+        internal override async ValueTask<Response> UpdateStatusAsync(bool async, bool isPolling, CancellationToken cancellationToken)
         {
             // If _stateLock has the final state, lockOrValue will contain that state, and no lock is acquired.
             // If _stateLock doesn't have the state, GetLockOrValueAsync will acquire the lock that will be released when lockOrValue is disposed
@@ -253,8 +266,25 @@ namespace Azure.Core
             try
             {
                 var state = await _operation.UpdateStateAsync(async, cancellationToken).ConfigureAwait(false);
-                // Do not retain the last pending response after the final response replaces it.
-                Interlocked.Exchange(ref _rawResponse, state.RawResponse);
+                Response? responseToDispose = null;
+                lock (_rawResponseLock)
+                {
+                    if (!ReferenceEquals(_rawResponse, state.RawResponse))
+                    {
+                        if (_ownsRawResponse)
+                        {
+                            responseToDispose = _rawResponse;
+                        }
+                        _rawResponse = state.RawResponse;
+                        _ownsRawResponse = isPolling && !state.HasCompleted;
+                    }
+                    else if (!isPolling || state.HasCompleted)
+                    {
+                        _ownsRawResponse = false;
+                    }
+                }
+                // Only superseded, unobserved wait responses are disposable. The current response must survive an interrupted wait.
+                responseToDispose?.Dispose();
                 if (!state.HasCompleted)
                 {
                     return state.RawResponse;

@@ -702,8 +702,11 @@ namespace Azure.Core
                     }
                     catch
                     {
-                        // Failed deserialization cannot transfer the final response to a caller.
-                        state.RawResponse.Dispose();
+                        // CompletedOperation reuses the already-exposed initial response; only a newly fetched result is owned here.
+                        if (_operation is NextLinkOperationImplementation)
+                        {
+                            state.RawResponse.Dispose();
+                        }
                         throw;
                     }
                 }

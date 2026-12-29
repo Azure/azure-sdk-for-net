@@ -133,11 +133,11 @@ namespace Azure.Core.Tests
             Assert.AreEqual(finalGet ? 3 : 2, transport.Requests.Count);
         }
 
-        [TestCase(false, false)]
-        [TestCase(true, false)]
-        [TestCase(false, true)]
-        [TestCase(true, true)]
-        public async Task WaitForCompletionDisposesOnlyInternallyConsumedResponses(bool isAsync, bool usePublicPoller)
+        [Test]
+        public async Task WaitForCompletionDisposesOnlyUnobservedInternalResponses(
+            [Values(false, true)] bool isAsync,
+            [Values(false, true)] bool usePublicPoller,
+            [Values(false, true)] bool observePendingResponse)
         {
             using var initialResponse = new StreamDisposingResponse(200);
             initialResponse.SetContent("{\"properties\":{\"provisioningState\":\"Updating\"}}");
@@ -149,10 +149,21 @@ namespace Azure.Core.Tests
             lastPendingResponse.SetContent("{\"properties\":{\"provisioningState\":\"Updating\"}}");
             using var completedResponse = new StreamDisposingResponse(200);
             completedResponse.SetContent("{\"properties\":{\"provisioningState\":\"Succeeded\"}}");
-            var pipeline = new HttpPipeline(new MockTransport(exposedResponse, firstPendingResponse, lastPendingResponse, completedResponse), default);
+            ProtocolOperation<int> operation = null;
+            Response observedResponse = null;
+            var responses = new[] { exposedResponse, firstPendingResponse, lastPendingResponse, completedResponse };
+            int responseIndex = 0;
+            var pipeline = new HttpPipeline(new MockTransport(_ =>
+            {
+                if (observePendingResponse && responseIndex == 2)
+                {
+                    observedResponse = operation.GetRawResponse();
+                }
+                return responses[responseIndex++];
+            }), default);
             using var request = new MockRequest { Method = RequestMethod.Patch };
             request.Uri.Reset(new Uri("https://test/resource"));
-            var operation = new ProtocolOperation<int>(
+            operation = new ProtocolOperation<int>(
                 new ClientDiagnostics(new MockClientOptions()), pipeline, request, initialResponse, OperationFinalStateVia.OriginalUri, "TestOperation", _ => 42);
 
             var exposed = isAsync ? await operation.UpdateStatusAsync() : operation.UpdateStatus();
@@ -174,8 +185,13 @@ namespace Azure.Core.Tests
 
             Assert.AreEqual(42, operation.Value);
             Assert.AreSame(completedResponse, response);
-            Assert.AreEqual(1, firstPendingResponse.DisposeCount);
-            Assert.AreEqual(1, lastPendingResponse.DisposeCount);
+            Assert.AreEqual(usePublicPoller || observePendingResponse ? 0 : 1, firstPendingResponse.DisposeCount);
+            Assert.AreEqual(usePublicPoller ? 0 : 1, lastPendingResponse.DisposeCount);
+            if (observePendingResponse)
+            {
+                Assert.AreSame(firstPendingResponse, observedResponse);
+                Assert.IsTrue(observedResponse.ContentStream.CanRead);
+            }
             Assert.AreSame(exposedResponse, exposed);
             Assert.IsFalse(exposedResponse.IsDisposed);
             Assert.IsTrue(exposedResponse.ContentStream.CanRead);
@@ -242,19 +258,27 @@ namespace Azure.Core.Tests
             Assert.IsFalse(finalResponse.ContentStream.CanRead);
         }
 
-        [TestCase(false, false)]
-        [TestCase(true, false)]
-        [TestCase(false, true)]
-        [TestCase(true, true)]
-        public void CanceledWaitDisposesInternallyConsumedResponse(bool isAsync, bool usePublicPoller)
+        [Test]
+        public void InterruptedWaitPreservesCurrentResponse(
+            [Values(false, true)] bool isAsync,
+            [Values(false, true)] bool usePublicPoller,
+            [Values(false, true)] bool failNextPoll)
         {
             using var cancellationSource = new CancellationTokenSource();
             var initialResponse = new MockResponse(200).SetContent("{\"properties\":{\"provisioningState\":\"Updating\"}}");
             using var response = new StreamDisposingResponse(200);
             response.SetContent("{\"properties\":{\"provisioningState\":\"Updating\"}}");
+            int pollCount = 0;
             var transport = new MockTransport(_ =>
             {
-                cancellationSource.Cancel();
+                if (++pollCount == 2)
+                {
+                    throw new InvalidOperationException("The next poll failed.");
+                }
+                if (!failNextPoll)
+                {
+                    cancellationSource.Cancel();
+                }
                 return response;
             });
             using var request = new MockRequest { Method = RequestMethod.Patch };
@@ -266,7 +290,7 @@ namespace Azure.Core.Tests
 
             if (isAsync)
             {
-                Assert.CatchAsync<OperationCanceledException>(async () =>
+                var exception = Assert.CatchAsync<Exception>(async () =>
                 {
                     if (usePublicPoller)
                     {
@@ -277,10 +301,11 @@ namespace Azure.Core.Tests
                         await operation.WaitForCompletionAsync(TimeSpan.Zero, cancellationSource.Token);
                     }
                 });
+                Assert.IsInstanceOf(failNextPoll ? typeof(InvalidOperationException) : typeof(OperationCanceledException), exception);
             }
             else
             {
-                Assert.Catch<OperationCanceledException>(() =>
+                var exception = Assert.Catch<Exception>(() =>
                 {
                     if (usePublicPoller)
                     {
@@ -291,10 +316,59 @@ namespace Azure.Core.Tests
                         operation.WaitForCompletion(TimeSpan.Zero, cancellationSource.Token);
                     }
                 });
+                Assert.IsInstanceOf(failNextPoll ? typeof(InvalidOperationException) : typeof(OperationCanceledException), exception);
             }
 
-            Assert.AreEqual(1, response.DisposeCount);
-            Assert.IsFalse(response.ContentStream.CanRead);
+            Assert.AreSame(response, operation.GetRawResponse());
+            Assert.AreEqual(0, response.DisposeCount);
+            Assert.IsTrue(operation.GetRawResponse().ContentStream.CanRead);
+        }
+
+        [Test]
+        public async Task ImmediateProtocolConversionFailurePreservesInitialResponse(
+            [Values(false, true)] bool isAsync,
+            [Values(false, true)] bool cancelConversion)
+        {
+            using var initialResponse = new StreamDisposingResponse(200);
+            initialResponse.SetContent("{\"properties\":{\"provisioningState\":\"Succeeded\"}}");
+            using var cancellationSource = new CancellationTokenSource();
+            cancellationSource.Cancel();
+            bool failConversion = true;
+            var transport = new MockTransport();
+            using var request = new MockRequest { Method = RequestMethod.Patch };
+            request.Uri.Reset(new Uri("https://test/resource"));
+            var operation = new ProtocolOperation<int>(
+                new ClientDiagnostics(new MockClientOptions()), new HttpPipeline(transport, default), request, initialResponse,
+                OperationFinalStateVia.OriginalUri, "TestOperation", _ =>
+                {
+                    if (failConversion)
+                    {
+                        if (cancelConversion)
+                        {
+                            cancellationSource.Token.ThrowIfCancellationRequested();
+                        }
+                        throw new JsonException("Result conversion failed.");
+                    }
+                    return 42;
+                });
+            Response exposedResponse = operation.GetRawResponse();
+            Exception exception = isAsync
+                ? Assert.CatchAsync<Exception>(async () => await operation.UpdateStatusAsync())
+                : Assert.Catch<Exception>(() => operation.UpdateStatus());
+
+            Assert.IsInstanceOf(cancelConversion ? typeof(OperationCanceledException) : typeof(JsonException), exception);
+            Assert.AreSame(initialResponse, operation.GetRawResponse());
+            Assert.AreSame(initialResponse, exposedResponse);
+            Assert.AreEqual(0, initialResponse.DisposeCount);
+            Assert.IsTrue(exposedResponse.ContentStream.CanRead);
+            Assert.IsFalse(operation.HasCompleted);
+
+            failConversion = false;
+            var response = isAsync ? await operation.UpdateStatusAsync() : operation.UpdateStatus();
+            Assert.AreSame(initialResponse, response);
+            Assert.AreEqual(42, operation.Value);
+            Assert.IsTrue(operation.GetRawResponse().ContentStream.CanRead);
+            Assert.IsEmpty(transport.Requests);
         }
 
         [Test]
