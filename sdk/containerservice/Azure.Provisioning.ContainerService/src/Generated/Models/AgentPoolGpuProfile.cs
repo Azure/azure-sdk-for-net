@@ -11,9 +11,10 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.ContainerService
 {
     /// <summary> GPU settings for the Agent Pool. </summary>
-    internal partial class AgentPoolGpuProfile : ProvisionableConstruct
+    public partial class AgentPoolGpuProfile : ProvisionableConstruct
     {
         private BicepValue<AgentPoolGpuDriver> _driver;
+        private AgentPoolNvidiaGpuProfile _nvidia;
 
         /// <summary> Creates a new AgentPoolGpuProfile. </summary>
         public AgentPoolGpuProfile()
@@ -35,11 +36,44 @@ namespace Azure.Provisioning.ContainerService
             }
         }
 
+        /// <summary> Gets or sets the Nvidia. </summary>
+        internal AgentPoolNvidiaGpuProfile Nvidia
+        {
+            get
+            {
+                Initialize();
+                return _nvidia;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _nvidia, value);
+            }
+        }
+
+        /// <summary> Gets or sets the ManagementMode. </summary>
+        public BicepValue<GpuManagementMode> NvidiaManagementMode
+        {
+            get
+            {
+                return Nvidia is null ? default : Nvidia.ManagementMode;
+            }
+            set
+            {
+                if (Nvidia is null)
+                {
+                    Nvidia = new AgentPoolNvidiaGpuProfile();
+                }
+                Nvidia.ManagementMode = value;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for AgentPoolGpuProfile. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _driver = DefineProperty<AgentPoolGpuDriver>(nameof(Driver), new string[] { "driver" });
+            _nvidia = DefineModelProperty<AgentPoolNvidiaGpuProfile>(nameof(Nvidia), new string[] { "nvidia" });
             DefineAdditionalProperties();
         }
 
