@@ -15,11 +15,11 @@ namespace Azure.ResourceManager.Resources.Models
     public readonly partial struct DataBoundaryRegion : IEquatable<DataBoundaryRegion>
     {
         private readonly string _value;
-        /// <summary> NotDefined. </summary>
+        /// <summary> No data boundary has been defined. </summary>
         private const string NotDefinedValue = "NotDefined";
-        /// <summary> Global. </summary>
+        /// <summary> The data boundary is global rather than region-specific. </summary>
         private const string GlobalValue = "Global";
-        /// <summary> EU. </summary>
+        /// <summary> The data boundary is the European Union. </summary>
         private const string EUValue = "EU";
 
         /// <summary> Initializes a new instance of <see cref="DataBoundaryRegion"/>. </summary>
@@ -32,13 +32,13 @@ namespace Azure.ResourceManager.Resources.Models
             _value = value;
         }
 
-        /// <summary> NotDefined. </summary>
+        /// <summary> No data boundary has been defined. </summary>
         public static DataBoundaryRegion NotDefined { get; } = new DataBoundaryRegion(NotDefinedValue);
 
-        /// <summary> Global. </summary>
+        /// <summary> The data boundary is global rather than region-specific. </summary>
         public static DataBoundaryRegion Global { get; } = new DataBoundaryRegion(GlobalValue);
 
-        /// <summary> EU. </summary>
+        /// <summary> The data boundary is the European Union. </summary>
         public static DataBoundaryRegion EU { get; } = new DataBoundaryRegion(EUValue);
 
         /// <summary> Determines if two <see cref="DataBoundaryRegion"/> values are the same. </summary>

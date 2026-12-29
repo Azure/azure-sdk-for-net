@@ -11,11 +11,11 @@ using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Models
 {
-    /// <summary></summary>
+    /// <summary> The fixed name of the data boundary resource. </summary>
     public readonly partial struct DataBoundaryName : IEquatable<DataBoundaryName>
     {
         private readonly string _value;
-        /// <summary> default. </summary>
+        /// <summary> The name used in requests for the data boundary resource. </summary>
         private const string DefaultValue = "default";
 
         /// <summary> Initializes a new instance of <see cref="DataBoundaryName"/>. </summary>
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Resources.Models
             _value = value;
         }
 
-        /// <summary> default. </summary>
+        /// <summary> The name used in requests for the data boundary resource. </summary>
         public static DataBoundaryName Default { get; } = new DataBoundaryName(DefaultValue);
 
         /// <summary> Determines if two <see cref="DataBoundaryName"/> values are the same. </summary>

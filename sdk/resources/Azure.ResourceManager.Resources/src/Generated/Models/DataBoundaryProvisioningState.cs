@@ -15,19 +15,19 @@ namespace Azure.ResourceManager.Resources.Models
     public readonly partial struct DataBoundaryProvisioningState : IEquatable<DataBoundaryProvisioningState>
     {
         private readonly string _value;
-        /// <summary> Accepted. </summary>
+        /// <summary> The service accepted the provisioning request. </summary>
         private const string AcceptedValue = "Accepted";
-        /// <summary> Running. </summary>
+        /// <summary> The provisioning operation is in progress. </summary>
         private const string RunningValue = "Running";
-        /// <summary> Creating. </summary>
+        /// <summary> The service is creating the resource. </summary>
         private const string CreatingValue = "Creating";
-        /// <summary> Canceled. </summary>
+        /// <summary> The provisioning operation was canceled. </summary>
         private const string CanceledValue = "Canceled";
-        /// <summary> Failed. </summary>
+        /// <summary> The provisioning operation failed. </summary>
         private const string FailedValue = "Failed";
-        /// <summary> Succeeded. </summary>
+        /// <summary> The provisioning operation completed successfully. </summary>
         private const string SucceededValue = "Succeeded";
-        /// <summary> Updating. </summary>
+        /// <summary> The service is updating the resource. </summary>
         private const string UpdatingValue = "Updating";
 
         /// <summary> Initializes a new instance of <see cref="DataBoundaryProvisioningState"/>. </summary>
@@ -40,25 +40,25 @@ namespace Azure.ResourceManager.Resources.Models
             _value = value;
         }
 
-        /// <summary> Accepted. </summary>
+        /// <summary> The service accepted the provisioning request. </summary>
         public static DataBoundaryProvisioningState Accepted { get; } = new DataBoundaryProvisioningState(AcceptedValue);
 
-        /// <summary> Running. </summary>
+        /// <summary> The provisioning operation is in progress. </summary>
         public static DataBoundaryProvisioningState Running { get; } = new DataBoundaryProvisioningState(RunningValue);
 
-        /// <summary> Creating. </summary>
+        /// <summary> The service is creating the resource. </summary>
         public static DataBoundaryProvisioningState Creating { get; } = new DataBoundaryProvisioningState(CreatingValue);
 
-        /// <summary> Canceled. </summary>
+        /// <summary> The provisioning operation was canceled. </summary>
         public static DataBoundaryProvisioningState Canceled { get; } = new DataBoundaryProvisioningState(CanceledValue);
 
-        /// <summary> Failed. </summary>
+        /// <summary> The provisioning operation failed. </summary>
         public static DataBoundaryProvisioningState Failed { get; } = new DataBoundaryProvisioningState(FailedValue);
 
-        /// <summary> Succeeded. </summary>
+        /// <summary> The provisioning operation completed successfully. </summary>
         public static DataBoundaryProvisioningState Succeeded { get; } = new DataBoundaryProvisioningState(SucceededValue);
 
-        /// <summary> Updating. </summary>
+        /// <summary> The service is updating the resource. </summary>
         public static DataBoundaryProvisioningState Updating { get; } = new DataBoundaryProvisioningState(UpdatingValue);
 
         /// <summary> Determines if two <see cref="DataBoundaryProvisioningState"/> values are the same. </summary>
