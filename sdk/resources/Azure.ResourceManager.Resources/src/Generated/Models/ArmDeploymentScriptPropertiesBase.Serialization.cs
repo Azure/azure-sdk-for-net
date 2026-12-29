@@ -78,43 +78,6 @@ namespace Azure.ResourceManager.Resources.Models
             {
                 throw new FormatException($"The model {nameof(ArmDeploymentScriptPropertiesBase)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ContainerSettings))
-            {
-                writer.WritePropertyName("containerSettings"u8);
-                writer.WriteObjectValue(ContainerSettings, options);
-            }
-            if (Optional.IsDefined(StorageAccountSettings))
-            {
-                writer.WritePropertyName("storageAccountSettings"u8);
-                writer.WriteObjectValue(StorageAccountSettings, options);
-            }
-            if (Optional.IsDefined(CleanupPreference))
-            {
-                writer.WritePropertyName("cleanupPreference"u8);
-                writer.WriteStringValue(CleanupPreference.Value.ToString());
-            }
-            if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
-            {
-                writer.WritePropertyName("provisioningState"u8);
-                writer.WriteStringValue(ProvisioningState.Value.ToString());
-            }
-            if (options.Format != "W" && Optional.IsDefined(Status))
-            {
-                writer.WritePropertyName("status"u8);
-                writer.WriteObjectValue(Status, options);
-            }
-            if (options.Format != "W" && Optional.IsDefined(Outputs))
-            {
-                writer.WritePropertyName("outputs"u8);
-#if NET6_0_OR_GREATER
-                writer.WriteRawValue(Outputs);
-#else
-                using (JsonDocument document = JsonDocument.Parse(Outputs))
-                {
-                    JsonSerializer.Serialize(writer, document.RootElement);
-                }
-#endif
-            }
             if (Optional.IsDefined(PrimaryScriptUri))
             {
                 writer.WritePropertyName("primaryScriptUri"u8);
@@ -167,6 +130,43 @@ namespace Azure.ResourceManager.Resources.Models
                 writer.WritePropertyName("timeout"u8);
                 writer.WriteStringValue(Timeout.Value, "P");
             }
+            if (Optional.IsDefined(ContainerSettings))
+            {
+                writer.WritePropertyName("containerSettings"u8);
+                writer.WriteObjectValue(ContainerSettings, options);
+            }
+            if (Optional.IsDefined(StorageAccountSettings))
+            {
+                writer.WritePropertyName("storageAccountSettings"u8);
+                writer.WriteObjectValue(StorageAccountSettings, options);
+            }
+            if (Optional.IsDefined(CleanupPreference))
+            {
+                writer.WritePropertyName("cleanupPreference"u8);
+                writer.WriteStringValue(CleanupPreference.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
+            {
+                writer.WritePropertyName("provisioningState"u8);
+                writer.WriteStringValue(ProvisioningState.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(Status))
+            {
+                writer.WritePropertyName("status"u8);
+                writer.WriteObjectValue(Status, options);
+            }
+            if (options.Format != "W" && Optional.IsDefined(Outputs))
+            {
+                writer.WritePropertyName("outputs"u8);
+#if NET6_0_OR_GREATER
+                writer.WriteRawValue(Outputs);
+#else
+                using (JsonDocument document = JsonDocument.Parse(Outputs))
+                {
+                    JsonSerializer.Serialize(writer, document.RootElement);
+                }
+#endif
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -209,12 +209,6 @@ namespace Azure.ResourceManager.Resources.Models
             {
                 return null;
             }
-            ScriptContainerConfiguration containerSettings = default;
-            ScriptStorageConfiguration storageAccountSettings = default;
-            ScriptCleanupOptions? cleanupPreference = default;
-            ScriptProvisioningState? provisioningState = default;
-            ScriptStatus status = default;
-            BinaryData outputs = default;
             Uri primaryScriptUri = default;
             IList<Uri> supportingScriptUris = default;
             string scriptContent = default;
@@ -223,63 +217,15 @@ namespace Azure.ResourceManager.Resources.Models
             string forceUpdateTag = default;
             TimeSpan retentionInterval = default;
             TimeSpan? timeout = default;
+            ScriptContainerConfiguration containerSettings = default;
+            ScriptStorageConfiguration storageAccountSettings = default;
+            ScriptCleanupOptions? cleanupPreference = default;
+            ScriptProvisioningState? provisioningState = default;
+            ScriptStatus status = default;
+            BinaryData outputs = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("containerSettings"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    containerSettings = ScriptContainerConfiguration.DeserializeScriptContainerConfiguration(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("storageAccountSettings"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    storageAccountSettings = ScriptStorageConfiguration.DeserializeScriptStorageConfiguration(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("cleanupPreference"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    cleanupPreference = new ScriptCleanupOptions(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("provisioningState"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    provisioningState = new ScriptProvisioningState(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("status"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    status = ScriptStatus.DeserializeScriptStatus(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("outputs"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    outputs = prop.Value.GetUtf8Bytes();
-                    continue;
-                }
                 if (prop.NameEquals("primaryScriptUri"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -353,18 +299,66 @@ namespace Azure.ResourceManager.Resources.Models
                     timeout = prop.Value.GetTimeSpan("P");
                     continue;
                 }
+                if (prop.NameEquals("containerSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    containerSettings = ScriptContainerConfiguration.DeserializeScriptContainerConfiguration(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("storageAccountSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    storageAccountSettings = ScriptStorageConfiguration.DeserializeScriptStorageConfiguration(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("cleanupPreference"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    cleanupPreference = new ScriptCleanupOptions(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("provisioningState"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    provisioningState = new ScriptProvisioningState(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("status"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    status = ScriptStatus.DeserializeScriptStatus(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("outputs"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    outputs = prop.Value.GetUtf8Bytes();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new ArmDeploymentScriptPropertiesBase(
-                containerSettings,
-                storageAccountSettings,
-                cleanupPreference,
-                provisioningState,
-                status,
-                outputs,
                 primaryScriptUri,
                 supportingScriptUris ?? new ChangeTrackingList<Uri>(),
                 scriptContent,
@@ -373,6 +367,12 @@ namespace Azure.ResourceManager.Resources.Models
                 forceUpdateTag,
                 retentionInterval,
                 timeout,
+                containerSettings,
+                storageAccountSettings,
+                cleanupPreference,
+                provisioningState,
+                status,
+                outputs,
                 additionalBinaryDataProperties);
         }
     }

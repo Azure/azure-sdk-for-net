@@ -20,6 +20,54 @@ namespace Azure.ResourceManager.Resources.Tests
 
         [TestCase("AzureCLI")]
         [TestCase("AzurePowerShell")]
+        [TestCase("Other")]
+        public void DeploymentScriptPreservesTrackedPropertiesForJsonAndWire(string kind)
+        {
+            var data = BinaryData.FromString($"{{\"kind\":\"{kind}\",\"location\":\"westus2\",\"tags\":{{\"environment\":\"test\"}},\"properties\":{{}}}}");
+            foreach (var options in new[] { ModelReaderWriterOptions.Json, new ModelReaderWriterOptions("W") })
+            {
+                var script = ModelReaderWriter.Read<ArmDeploymentScriptData>(data, options, AzureResourceManagerResourcesContext.Default);
+                Assert.AreEqual(AzureLocation.WestUS2, script.Location);
+                Assert.AreEqual("test", script.Tags["environment"]);
+                using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(script, options, AzureResourceManagerResourcesContext.Default));
+                Assert.AreEqual(1, document.RootElement.EnumerateObject().Count(p => p.Name == "location"));
+                Assert.AreEqual(1, document.RootElement.EnumerateObject().Count(p => p.Name == "tags"));
+                Assert.AreEqual("westus2", document.RootElement.GetProperty("location").GetString());
+                Assert.AreEqual("test", document.RootElement.GetProperty("tags").GetProperty("environment").GetString());
+            }
+        }
+
+        [TestCase("AzureCLI")]
+        [TestCase("AzurePowerShell")]
+        public void ConcreteDeploymentScriptReadPreservesTrackedProperties(string kind)
+        {
+            var data = BinaryData.FromString($"{{\"kind\":\"{kind}\",\"location\":\"westus2\",\"tags\":{{\"environment\":\"test\"}},\"properties\":{{}}}}");
+            ArmDeploymentScriptData script = kind == "AzureCLI"
+                ? ModelReaderWriter.Read<AzureCliScript>(data, ModelReaderWriterOptions.Json, AzureResourceManagerResourcesContext.Default)
+                : ModelReaderWriter.Read<AzurePowerShellScript>(data, ModelReaderWriterOptions.Json, AzureResourceManagerResourcesContext.Default);
+            Assert.AreEqual(AzureLocation.WestUS2, script.Location);
+            Assert.AreEqual("test", script.Tags["environment"]);
+        }
+
+        [Test]
+        public void DeploymentScriptFactoriesPreserveOptionalTrackedProperties()
+        {
+            var tags = new Dictionary<string, string> { ["environment"] = "test" };
+            ArmDeploymentScriptData[] scripts =
+            {
+                ArmResourcesModelFactory.ArmDeploymentScriptData(location: AzureLocation.WestUS2, tags: tags),
+                ArmResourcesModelFactory.AzureCliScript(location: AzureLocation.WestUS2, tags: tags, containerSettings: null),
+                ArmResourcesModelFactory.AzurePowerShellScript(location: AzureLocation.WestUS2, tags: tags, containerSettings: null)
+            };
+            foreach (var script in scripts)
+            {
+                Assert.AreEqual(AzureLocation.WestUS2, script.Location);
+                Assert.AreEqual("test", script.Tags["environment"]);
+            }
+        }
+
+        [TestCase("AzureCLI")]
+        [TestCase("AzurePowerShell")]
         public void DeploymentScriptRoundTripsResourceAndFlattenedProperties(string kind)
         {
             BinaryData json = BinaryData.FromObjectAsJson(new

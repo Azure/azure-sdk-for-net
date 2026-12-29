@@ -127,7 +127,6 @@ namespace Azure.ResourceManager.Resources
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
             _userAgent.Apply(message);
-            request.Headers.SetValue("Accept", "application/json");
             return message;
         }
 

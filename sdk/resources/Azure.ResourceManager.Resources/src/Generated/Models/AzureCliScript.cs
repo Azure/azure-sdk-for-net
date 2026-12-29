@@ -17,11 +17,10 @@ namespace Azure.ResourceManager.Resources.Models
     public partial class AzureCliScript : ArmDeploymentScriptData
     {
         /// <summary> Initializes a new instance of <see cref="AzureCliScript"/>. </summary>
-        /// <param name="location"> The location of the ACI and the storage account for the deployment script. </param>
         /// <param name="retentionInterval"> Interval for which the service retains the script resource after it reaches a terminal state. Resource will be deleted when this duration expires. Duration is based on ISO 8601 pattern (for example P1D means one day). </param>
         /// <param name="azCliVersion"> Azure CLI module version to be used. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="azCliVersion"/> is null. </exception>
-        public AzureCliScript(AzureLocation location, TimeSpan retentionInterval, string azCliVersion) : base(location, ScriptType.AzureCLI)
+        public AzureCliScript(TimeSpan retentionInterval, string azCliVersion) : base(ScriptType.AzureCLI)
         {
             Argument.AssertNotNull(azCliVersion, nameof(azCliVersion));
 
@@ -33,13 +32,11 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
-        /// <param name="location"> The location of the ACI and the storage account for the deployment script. </param>
-        /// <param name="tags"> Resource tags. </param>
         /// <param name="kind"> Type of the script. </param>
+        /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Properties of the Azure CLI script object. </param>
-        internal AzureCliScript(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ArmDeploymentScriptManagedIdentity identity, AzureLocation location, IDictionary<string, string> tags, ScriptType kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, AzureCliScriptProperties properties) : base(id, name, resourceType, systemData, identity, location, tags, kind, additionalBinaryDataProperties)
+        internal AzureCliScript(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScriptType kind, ArmDeploymentScriptManagedIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties, AzureCliScriptProperties properties) : base(id, name, resourceType, systemData, kind, identity, additionalBinaryDataProperties)
         {
             Properties = properties;
         }
@@ -47,90 +44,6 @@ namespace Azure.ResourceManager.Resources.Models
         /// <summary> Properties of the Azure CLI script object. </summary>
         [WirePath("properties")]
         internal AzureCliScriptProperties Properties { get; set; }
-
-        /// <summary> Container settings. </summary>
-        [WirePath("properties.containerSettings")]
-        public ScriptContainerConfiguration ContainerSettings
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ContainerSettings;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new AzureCliScriptProperties();
-                }
-                Properties.ContainerSettings = value;
-            }
-        }
-
-        /// <summary> Storage Account settings. </summary>
-        [WirePath("properties.storageAccountSettings")]
-        public ScriptStorageConfiguration StorageAccountSettings
-        {
-            get
-            {
-                return Properties is null ? default : Properties.StorageAccountSettings;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new AzureCliScriptProperties();
-                }
-                Properties.StorageAccountSettings = value;
-            }
-        }
-
-        /// <summary> The clean up preference when the script execution gets in a terminal state. Default setting is 'Always'. </summary>
-        [WirePath("properties.cleanupPreference")]
-        public ScriptCleanupOptions? CleanupPreference
-        {
-            get
-            {
-                return Properties is null ? default : Properties.CleanupPreference;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new AzureCliScriptProperties();
-                }
-                Properties.CleanupPreference = value;
-            }
-        }
-
-        /// <summary> State of the script execution. This only appears in the response. </summary>
-        [WirePath("properties.provisioningState")]
-        public ScriptProvisioningState? ProvisioningState
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ProvisioningState;
-            }
-        }
-
-        /// <summary> Contains the results of script execution. </summary>
-        [WirePath("properties.status")]
-        public ScriptStatus Status
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Status;
-            }
-        }
-
-        /// <summary> List of script outputs. </summary>
-        [WirePath("properties.outputs")]
-        public BinaryData Outputs
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Outputs;
-            }
-        }
 
         /// <summary> Uri for the script. This is the entry point for the external script. </summary>
         [WirePath("properties.primaryScriptUri")]
@@ -265,6 +178,90 @@ namespace Azure.ResourceManager.Resources.Models
                     Properties = new AzureCliScriptProperties();
                 }
                 Properties.Timeout = value;
+            }
+        }
+
+        /// <summary> Container settings. </summary>
+        [WirePath("properties.containerSettings")]
+        public ScriptContainerConfiguration ContainerSettings
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ContainerSettings;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new AzureCliScriptProperties();
+                }
+                Properties.ContainerSettings = value;
+            }
+        }
+
+        /// <summary> Storage Account settings. </summary>
+        [WirePath("properties.storageAccountSettings")]
+        public ScriptStorageConfiguration StorageAccountSettings
+        {
+            get
+            {
+                return Properties is null ? default : Properties.StorageAccountSettings;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new AzureCliScriptProperties();
+                }
+                Properties.StorageAccountSettings = value;
+            }
+        }
+
+        /// <summary> The clean up preference when the script execution gets in a terminal state. Default setting is 'Always'. </summary>
+        [WirePath("properties.cleanupPreference")]
+        public ScriptCleanupOptions? CleanupPreference
+        {
+            get
+            {
+                return Properties is null ? default : Properties.CleanupPreference;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new AzureCliScriptProperties();
+                }
+                Properties.CleanupPreference = value;
+            }
+        }
+
+        /// <summary> State of the script execution. This only appears in the response. </summary>
+        [WirePath("properties.provisioningState")]
+        public ScriptProvisioningState? ProvisioningState
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ProvisioningState;
+            }
+        }
+
+        /// <summary> Contains the results of script execution. </summary>
+        [WirePath("properties.status")]
+        public ScriptStatus Status
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Status;
+            }
+        }
+
+        /// <summary> List of script outputs. </summary>
+        [WirePath("properties.outputs")]
+        public BinaryData Outputs
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Outputs;
             }
         }
 

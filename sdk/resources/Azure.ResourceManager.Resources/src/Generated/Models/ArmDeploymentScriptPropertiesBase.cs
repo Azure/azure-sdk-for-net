@@ -27,12 +27,6 @@ namespace Azure.ResourceManager.Resources.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ArmDeploymentScriptPropertiesBase"/>. </summary>
-        /// <param name="containerSettings"> Container settings. </param>
-        /// <param name="storageAccountSettings"> Storage Account settings. </param>
-        /// <param name="cleanupPreference"> The clean up preference when the script execution gets in a terminal state. Default setting is 'Always'. </param>
-        /// <param name="provisioningState"> State of the script execution. This only appears in the response. </param>
-        /// <param name="status"> Contains the results of script execution. </param>
-        /// <param name="outputs"> List of script outputs. </param>
         /// <param name="primaryScriptUri"> Uri for the script. This is the entry point for the external script. </param>
         /// <param name="supportingScriptUris"> Supporting files for the external script. </param>
         /// <param name="scriptContent"> Script body. </param>
@@ -41,15 +35,15 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="forceUpdateTag"> Gets or sets how the deployment script should be forced to execute even if the script resource has not changed. Can be current time stamp or a GUID. </param>
         /// <param name="retentionInterval"> Interval for which the service retains the script resource after it reaches a terminal state. Resource will be deleted when this duration expires. Duration is based on ISO 8601 pattern (for example P1D means one day). </param>
         /// <param name="timeout"> Maximum allowed script execution time specified in ISO 8601 format. Default value is P1D. </param>
+        /// <param name="containerSettings"> Container settings. </param>
+        /// <param name="storageAccountSettings"> Storage Account settings. </param>
+        /// <param name="cleanupPreference"> The clean up preference when the script execution gets in a terminal state. Default setting is 'Always'. </param>
+        /// <param name="provisioningState"> State of the script execution. This only appears in the response. </param>
+        /// <param name="status"> Contains the results of script execution. </param>
+        /// <param name="outputs"> List of script outputs. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArmDeploymentScriptPropertiesBase(ScriptContainerConfiguration containerSettings, ScriptStorageConfiguration storageAccountSettings, ScriptCleanupOptions? cleanupPreference, ScriptProvisioningState? provisioningState, ScriptStatus status, BinaryData outputs, Uri primaryScriptUri, IList<Uri> supportingScriptUris, string scriptContent, string arguments, IList<ScriptEnvironmentVariable> environmentVariables, string forceUpdateTag, TimeSpan retentionInterval, TimeSpan? timeout, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ArmDeploymentScriptPropertiesBase(Uri primaryScriptUri, IList<Uri> supportingScriptUris, string scriptContent, string arguments, IList<ScriptEnvironmentVariable> environmentVariables, string forceUpdateTag, TimeSpan retentionInterval, TimeSpan? timeout, ScriptContainerConfiguration containerSettings, ScriptStorageConfiguration storageAccountSettings, ScriptCleanupOptions? cleanupPreference, ScriptProvisioningState? provisioningState, ScriptStatus status, BinaryData outputs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ContainerSettings = containerSettings;
-            StorageAccountSettings = storageAccountSettings;
-            CleanupPreference = cleanupPreference;
-            ProvisioningState = provisioningState;
-            Status = status;
-            Outputs = outputs;
             PrimaryScriptUri = primaryScriptUri;
             SupportingScriptUris = supportingScriptUris;
             ScriptContent = scriptContent;
@@ -58,8 +52,46 @@ namespace Azure.ResourceManager.Resources.Models
             ForceUpdateTag = forceUpdateTag;
             RetentionInterval = retentionInterval;
             Timeout = timeout;
+            ContainerSettings = containerSettings;
+            StorageAccountSettings = storageAccountSettings;
+            CleanupPreference = cleanupPreference;
+            ProvisioningState = provisioningState;
+            Status = status;
+            Outputs = outputs;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Uri for the script. This is the entry point for the external script. </summary>
+        [WirePath("primaryScriptUri")]
+        public Uri PrimaryScriptUri { get; set; }
+
+        /// <summary> Supporting files for the external script. </summary>
+        [WirePath("supportingScriptUris")]
+        public IList<Uri> SupportingScriptUris { get; } = new ChangeTrackingList<Uri>();
+
+        /// <summary> Script body. </summary>
+        [WirePath("scriptContent")]
+        public string ScriptContent { get; set; }
+
+        /// <summary> Command line arguments to pass to the script. Arguments are separated by spaces. ex: -Name blue* -Location 'West US 2'. </summary>
+        [WirePath("arguments")]
+        public string Arguments { get; set; }
+
+        /// <summary> The environment variables to pass over to the script. </summary>
+        [WirePath("environmentVariables")]
+        public IList<ScriptEnvironmentVariable> EnvironmentVariables { get; } = new ChangeTrackingList<ScriptEnvironmentVariable>();
+
+        /// <summary> Gets or sets how the deployment script should be forced to execute even if the script resource has not changed. Can be current time stamp or a GUID. </summary>
+        [WirePath("forceUpdateTag")]
+        public string ForceUpdateTag { get; set; }
+
+        /// <summary> Interval for which the service retains the script resource after it reaches a terminal state. Resource will be deleted when this duration expires. Duration is based on ISO 8601 pattern (for example P1D means one day). </summary>
+        [WirePath("retentionInterval")]
+        public TimeSpan RetentionInterval { get; set; }
+
+        /// <summary> Maximum allowed script execution time specified in ISO 8601 format. Default value is P1D. </summary>
+        [WirePath("timeout")]
+        public TimeSpan? Timeout { get; set; }
 
         /// <summary> Container settings. </summary>
         [WirePath("containerSettings")]
@@ -109,37 +141,5 @@ namespace Azure.ResourceManager.Resources.Models
         /// </summary>
         [WirePath("outputs")]
         public BinaryData Outputs { get; }
-
-        /// <summary> Uri for the script. This is the entry point for the external script. </summary>
-        [WirePath("primaryScriptUri")]
-        public Uri PrimaryScriptUri { get; set; }
-
-        /// <summary> Supporting files for the external script. </summary>
-        [WirePath("supportingScriptUris")]
-        public IList<Uri> SupportingScriptUris { get; } = new ChangeTrackingList<Uri>();
-
-        /// <summary> Script body. </summary>
-        [WirePath("scriptContent")]
-        public string ScriptContent { get; set; }
-
-        /// <summary> Command line arguments to pass to the script. Arguments are separated by spaces. ex: -Name blue* -Location 'West US 2'. </summary>
-        [WirePath("arguments")]
-        public string Arguments { get; set; }
-
-        /// <summary> The environment variables to pass over to the script. </summary>
-        [WirePath("environmentVariables")]
-        public IList<ScriptEnvironmentVariable> EnvironmentVariables { get; } = new ChangeTrackingList<ScriptEnvironmentVariable>();
-
-        /// <summary> Gets or sets how the deployment script should be forced to execute even if the script resource has not changed. Can be current time stamp or a GUID. </summary>
-        [WirePath("forceUpdateTag")]
-        public string ForceUpdateTag { get; set; }
-
-        /// <summary> Interval for which the service retains the script resource after it reaches a terminal state. Resource will be deleted when this duration expires. Duration is based on ISO 8601 pattern (for example P1D means one day). </summary>
-        [WirePath("retentionInterval")]
-        public TimeSpan RetentionInterval { get; set; }
-
-        /// <summary> Maximum allowed script execution time specified in ISO 8601 format. Default value is P1D. </summary>
-        [WirePath("timeout")]
-        public TimeSpan? Timeout { get; set; }
     }
 }
