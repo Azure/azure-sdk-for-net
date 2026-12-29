@@ -26,22 +26,26 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayOnDemandProbe"/>. </summary>
         /// <param name="protocol"> The protocol used for the probe. </param>
         /// <param name="host"> Host name to send the probe to. </param>
+        /// <param name="serverNameIndication"> Server name indication for TLS protocol probe. </param>
         /// <param name="path"> Relative path of probe. Valid path starts from '/'. Probe is sent to &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;. </param>
         /// <param name="timeout"> The probe timeout in seconds. Probe marked as failed if valid response is not received with this timeout period. Acceptable values are from 1 second to 86400 seconds. </param>
         /// <param name="pickHostNameFromBackendHttpSettings"> Whether the host header should be picked from the backend http settings. Default value is false. </param>
         /// <param name="isProbeProxyProtocolHeaderEnabled"> Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false. </param>
+        /// <param name="pickServerNameIndicationFromBackendSettings"> Whether to pick server name indication from the backend settings for Tls protocol. Default value is true. </param>
         /// <param name="match"> Criterion for classifying a healthy probe response. </param>
         /// <param name="backendAddressPool"> Reference to backend pool of application gateway to which probe request will be sent. </param>
         /// <param name="backendHttpSettings"> Reference to backend http setting of application gateway to be used for test probe. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationGatewayOnDemandProbe(ApplicationGatewayProtocol? protocol, string host, string path, int? timeout, bool? pickHostNameFromBackendHttpSettings, bool? isProbeProxyProtocolHeaderEnabled, ApplicationGatewayProbeHealthResponseMatch match, NetworkSubResource backendAddressPool, NetworkSubResource backendHttpSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationGatewayOnDemandProbe(ApplicationGatewayProtocol? protocol, string host, string serverNameIndication, string path, int? timeout, bool? pickHostNameFromBackendHttpSettings, bool? isProbeProxyProtocolHeaderEnabled, bool? pickServerNameIndicationFromBackendSettings, ApplicationGatewayProbeHealthResponseMatch match, NetworkSubResource backendAddressPool, NetworkSubResource backendHttpSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Protocol = protocol;
             Host = host;
+            ServerNameIndication = serverNameIndication;
             Path = path;
             Timeout = timeout;
             PickHostNameFromBackendHttpSettings = pickHostNameFromBackendHttpSettings;
             IsProbeProxyProtocolHeaderEnabled = isProbeProxyProtocolHeaderEnabled;
+            PickServerNameIndicationFromBackendSettings = pickServerNameIndicationFromBackendSettings;
             Match = match;
             BackendAddressPool = backendAddressPool;
             BackendHttpSettings = backendHttpSettings;
@@ -55,6 +59,10 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Host name to send the probe to. </summary>
         [WirePath("host")]
         public string Host { get; set; }
+
+        /// <summary> Server name indication for TLS protocol probe. </summary>
+        [WirePath("serverNameIndication")]
+        public string ServerNameIndication { get; set; }
 
         /// <summary> Relative path of probe. Valid path starts from '/'. Probe is sent to &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;. </summary>
         [WirePath("path")]
@@ -71,6 +79,10 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false. </summary>
         [WirePath("enableProbeProxyProtocolHeader")]
         public bool? IsProbeProxyProtocolHeaderEnabled { get; set; }
+
+        /// <summary> Whether to pick server name indication from the backend settings for Tls protocol. Default value is true. </summary>
+        [WirePath("pickServerNameIndicationFromBackendSettings")]
+        public bool? PickServerNameIndicationFromBackendSettings { get; set; }
 
         /// <summary> Criterion for classifying a healthy probe response. </summary>
         [WirePath("match")]

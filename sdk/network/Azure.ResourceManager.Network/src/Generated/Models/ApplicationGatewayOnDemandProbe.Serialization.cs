@@ -95,6 +95,11 @@ namespace Azure.ResourceManager.Network.Models
                 writer.WritePropertyName("host"u8);
                 writer.WriteStringValue(Host);
             }
+            if (Optional.IsDefined(ServerNameIndication))
+            {
+                writer.WritePropertyName("serverNameIndication"u8);
+                writer.WriteStringValue(ServerNameIndication);
+            }
             if (Optional.IsDefined(Path))
             {
                 writer.WritePropertyName("path"u8);
@@ -114,6 +119,11 @@ namespace Azure.ResourceManager.Network.Models
             {
                 writer.WritePropertyName("enableProbeProxyProtocolHeader"u8);
                 writer.WriteBooleanValue(IsProbeProxyProtocolHeaderEnabled.Value);
+            }
+            if (Optional.IsDefined(PickServerNameIndicationFromBackendSettings))
+            {
+                writer.WritePropertyName("pickServerNameIndicationFromBackendSettings"u8);
+                writer.WriteBooleanValue(PickServerNameIndicationFromBackendSettings.Value);
             }
             if (Optional.IsDefined(Match))
             {
@@ -174,10 +184,12 @@ namespace Azure.ResourceManager.Network.Models
             }
             ApplicationGatewayProtocol? protocol = default;
             string host = default;
+            string serverNameIndication = default;
             string path = default;
             int? timeout = default;
             bool? pickHostNameFromBackendHttpSettings = default;
             bool? isProbeProxyProtocolHeaderEnabled = default;
+            bool? pickServerNameIndicationFromBackendSettings = default;
             ApplicationGatewayProbeHealthResponseMatch match = default;
             NetworkSubResource backendAddressPool = default;
             NetworkSubResource backendHttpSettings = default;
@@ -196,6 +208,11 @@ namespace Azure.ResourceManager.Network.Models
                 if (prop.NameEquals("host"u8))
                 {
                     host = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("serverNameIndication"u8))
+                {
+                    serverNameIndication = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("path"u8))
@@ -228,6 +245,15 @@ namespace Azure.ResourceManager.Network.Models
                         continue;
                     }
                     isProbeProxyProtocolHeaderEnabled = prop.Value.GetBoolean();
+                    continue;
+                }
+                if (prop.NameEquals("pickServerNameIndicationFromBackendSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    pickServerNameIndicationFromBackendSettings = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("match"u8))
@@ -265,10 +291,12 @@ namespace Azure.ResourceManager.Network.Models
             return new ApplicationGatewayOnDemandProbe(
                 protocol,
                 host,
+                serverNameIndication,
                 path,
                 timeout,
                 pickHostNameFromBackendHttpSettings,
                 isProbeProxyProtocolHeaderEnabled,
+                pickServerNameIndicationFromBackendSettings,
                 match,
                 backendAddressPool,
                 backendHttpSettings,

@@ -165,6 +165,60 @@ namespace Azure.ResourceManager.Network.Models
             }
         }
 
+        /// <summary> Whether to pick server name indication from the backend server name for Tls protocol. Default value is false. </summary>
+        [WirePath("properties.pickServerNameIndicationFromBackendAddress")]
+        public bool? PickServerNameIndicationFromBackendAddress
+        {
+            get
+            {
+                return Properties is null ? default : Properties.PickServerNameIndicationFromBackendAddress;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayBackendSettingsPropertiesFormat();
+                }
+                Properties.PickServerNameIndicationFromBackendAddress = value;
+            }
+        }
+
+        /// <summary> Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true. </summary>
+        [WirePath("properties.validateCertChainAndExpiry")]
+        public bool? IsValidateCertChainAndExpiryEnabled
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsValidateCertChainAndExpiryEnabled;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayBackendSettingsPropertiesFormat();
+                }
+                Properties.IsValidateCertChainAndExpiryEnabled = value;
+            }
+        }
+
+        /// <summary> When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication (SNI) value. Default value is true. </summary>
+        [WirePath("properties.validateSNI")]
+        public bool? IsValidateSniEnabled
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsValidateSniEnabled;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayBackendSettingsPropertiesFormat();
+                }
+                Properties.IsValidateSniEnabled = value;
+            }
+        }
+
         /// <summary> The provisioning state of the backend HTTP settings resource. </summary>
         [WirePath("properties.provisioningState")]
         public NetworkProvisioningState? ProvisioningState

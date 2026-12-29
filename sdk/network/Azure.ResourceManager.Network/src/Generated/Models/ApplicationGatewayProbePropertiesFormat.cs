@@ -25,6 +25,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayProbePropertiesFormat"/>. </summary>
         /// <param name="protocol"> The protocol used for the probe. </param>
         /// <param name="host"> Host name to send the probe to. </param>
+        /// <param name="serverNameIndication"> Server name indication for TLS protocol probe. </param>
         /// <param name="path"> Relative path of probe. Valid path starts from '/'. Probe is sent to &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;. </param>
         /// <param name="intervalInSeconds"> The probing interval in seconds. This is the time interval between two consecutive probes. Acceptable values are from 1 second to 86400 seconds. </param>
         /// <param name="timeoutInSeconds"> The probe timeout in seconds. Probe marked as failed if valid response is not received with this timeout period. Acceptable values are from 1 second to 86400 seconds. </param>
@@ -34,13 +35,15 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="minServers"> Minimum number of servers that are always marked healthy. Default value is 0. </param>
         /// <param name="match"> Criterion for classifying a healthy probe response. </param>
         /// <param name="isProbeProxyProtocolHeaderEnabled"> Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false. </param>
+        /// <param name="pickServerNameIndicationFromBackendSettings"> Whether to pick server name indication from the backend settings for Tls protocol. Default value is true. </param>
         /// <param name="provisioningState"> The provisioning state of the probe resource. </param>
         /// <param name="port"> Custom port which will be used for probing the backend servers. The valid value ranges from 1 to 65535. In case not set, port from http settings will be used. This property is valid for Basic, Standard_v2 and WAF_v2 only. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationGatewayProbePropertiesFormat(ApplicationGatewayProtocol? protocol, string host, string path, int? intervalInSeconds, int? timeoutInSeconds, int? unhealthyThreshold, bool? pickHostNameFromBackendHttpSettings, bool? pickHostNameFromBackendSettings, int? minServers, ApplicationGatewayProbeHealthResponseMatch match, bool? isProbeProxyProtocolHeaderEnabled, NetworkProvisioningState? provisioningState, int? port, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationGatewayProbePropertiesFormat(ApplicationGatewayProtocol? protocol, string host, string serverNameIndication, string path, int? intervalInSeconds, int? timeoutInSeconds, int? unhealthyThreshold, bool? pickHostNameFromBackendHttpSettings, bool? pickHostNameFromBackendSettings, int? minServers, ApplicationGatewayProbeHealthResponseMatch match, bool? isProbeProxyProtocolHeaderEnabled, bool? pickServerNameIndicationFromBackendSettings, NetworkProvisioningState? provisioningState, int? port, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Protocol = protocol;
             Host = host;
+            ServerNameIndication = serverNameIndication;
             Path = path;
             IntervalInSeconds = intervalInSeconds;
             TimeoutInSeconds = timeoutInSeconds;
@@ -50,6 +53,7 @@ namespace Azure.ResourceManager.Network.Models
             MinServers = minServers;
             Match = match;
             IsProbeProxyProtocolHeaderEnabled = isProbeProxyProtocolHeaderEnabled;
+            PickServerNameIndicationFromBackendSettings = pickServerNameIndicationFromBackendSettings;
             ProvisioningState = provisioningState;
             Port = port;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -62,6 +66,10 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Host name to send the probe to. </summary>
         [WirePath("host")]
         public string Host { get; set; }
+
+        /// <summary> Server name indication for TLS protocol probe. </summary>
+        [WirePath("serverNameIndication")]
+        public string ServerNameIndication { get; set; }
 
         /// <summary> Relative path of probe. Valid path starts from '/'. Probe is sent to &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;. </summary>
         [WirePath("path")]
@@ -98,6 +106,10 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false. </summary>
         [WirePath("enableProbeProxyProtocolHeader")]
         public bool? IsProbeProxyProtocolHeaderEnabled { get; set; }
+
+        /// <summary> Whether to pick server name indication from the backend settings for Tls protocol. Default value is true. </summary>
+        [WirePath("pickServerNameIndicationFromBackendSettings")]
+        public bool? PickServerNameIndicationFromBackendSettings { get; set; }
 
         /// <summary> The provisioning state of the probe resource. </summary>
         [WirePath("provisioningState")]

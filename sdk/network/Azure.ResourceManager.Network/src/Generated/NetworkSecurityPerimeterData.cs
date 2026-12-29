@@ -63,5 +63,23 @@ namespace Azure.ResourceManager.Network
                 return Properties is null ? default : Properties.PerimeterGuid;
             }
         }
+
+        /// <summary> The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation. </summary>
+        [WirePath("properties.createMode")]
+        public NetworkSecurityPerimeterCreateMode? CreateMode
+        {
+            get
+            {
+                return Properties is null ? default : Properties.CreateMode;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new NetworkSecurityPerimeterProperties();
+                }
+                Properties.CreateMode = value;
+            }
+        }
     }
 }
