@@ -48,6 +48,7 @@ jobs:
           itemPattern: |
             eval-result-*/results.jsonl
             eval-result-*/shard.json
+            eval-result-*/eval-selection.json
             eval-result-*/**/*.junit.xml
           targetPath: $(Pipeline.Workspace)/eval-results
 

@@ -167,6 +167,14 @@ describe("build-eval-summary", () => {
     assert.match(markdown, /No eval testcases were found/);
   });
 
+  it("does not report success when every testcase was skipped", () => {
+    const markdown = formatEvalSummaryMarkdown({
+      empty: { shardName: "empty", total: 1, failed: 0, skipped: 1, durationS: 0, failures: [] },
+    });
+    assert.match(markdown, /results — NO RESULTS/);
+    assert.doesNotMatch(markdown, /results — PASSED/);
+  });
+
   it("falls back to a meaningful shard name when not under eval-result-*", () => {
     const fbRoot = path.join(root, "fallback");
     const dir = path.join(fbRoot, "_unit5", "2026-06-17T23-53-02-457Z");

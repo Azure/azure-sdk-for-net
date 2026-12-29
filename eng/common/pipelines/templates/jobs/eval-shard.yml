@@ -11,7 +11,7 @@ parameters:
     type: string
     default: /eng/common/pipelines/templates/steps/eval-invoke.yml
   - name: vallyArguments
-    # --tag does not filter the supplied matrix; each planned eval must retain matching stimuli.
+    # --tag filters stimuli, not the matrix; an entirely filtered shard still fails.
     type: object
     default: []
   - name: failOnFailedTests
