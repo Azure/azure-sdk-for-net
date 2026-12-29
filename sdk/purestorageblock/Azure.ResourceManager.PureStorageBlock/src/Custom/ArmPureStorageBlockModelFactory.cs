@@ -14,6 +14,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     // 1.0.1 signatures and optional defaults so positional and named-argument callers still compile.
     [CodeGenSuppress("PureStorageReservationPatch", typeof(IDictionary<string, string>), typeof(PureStorageUserDetails))]
     [CodeGenSuppress("PureStoragePoolPatch", typeof(ManagedServiceIdentity), typeof(IDictionary<string, string>), typeof(long?))]
+    // The new properties-wrapper overload makes GA calls with a null/default third argument
+    // ambiguous with the nullable bandwidth overload. Suppress it; callers can still assign
+    // Properties on the returned patch to configure console settings.
+    [CodeGenSuppress("PureStoragePoolPatch", typeof(ManagedServiceIdentity), typeof(IDictionary<string, string>), typeof(PureStoragePoolUpdateProperties))]
     public static partial class ArmPureStorageBlockModelFactory
     {
         // Preserve the provisionedSize named argument for the customized patch property. The

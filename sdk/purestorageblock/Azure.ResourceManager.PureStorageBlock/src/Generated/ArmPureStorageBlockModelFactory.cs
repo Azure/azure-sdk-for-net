@@ -377,18 +377,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new PlatformConsoleSubnet(id, managementIPAddress, (serviceBackendIPs ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <summary> The type used for update operations of the StoragePool. </summary>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.PureStoragePoolPatch"/> instance for mocking. </returns>
-        public static PureStoragePoolPatch PureStoragePoolPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, PureStoragePoolUpdateProperties properties)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PureStoragePoolPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
-        }
-
         /// <summary> The updatable properties of the StoragePool. </summary>
         /// <param name="provisionedBandwidthMbPerSec"> Total bandwidth provisioned for the pool, in MB/s. </param>
         /// <param name="platformConsoleSettings"> Platform console access settings for the storage pool. </param>

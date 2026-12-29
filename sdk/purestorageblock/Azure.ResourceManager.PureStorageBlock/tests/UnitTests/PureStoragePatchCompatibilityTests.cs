@@ -63,6 +63,27 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
         }
 
         [Test]
+        public void PoolFactoryPreservesNullAndDefaultLiteralBinding()
+        {
+            var identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned);
+            var tags = new Dictionary<string, string> { ["env"] = "test" };
+            foreach (var patch in new[]
+            {
+                ArmPureStorageBlockModelFactory.PureStoragePoolPatch(identity, tags, null),
+                ArmPureStorageBlockModelFactory.PureStoragePoolPatch(identity, tags, default),
+            })
+            {
+                Assert.That(patch.Identity, Is.SameAs(identity));
+                Assert.That(patch.Tags, Is.EquivalentTo(tags));
+                Assert.That(patch.Properties, Is.Null);
+                patch.Properties = ArmPureStorageBlockModelFactory.PureStoragePoolUpdateProperties(
+                    platformConsoleSettings: new PlatformConsoleSettings());
+                using JsonDocument doc = JsonDocument.Parse(ModelReaderWriter.Write(patch, Wire, AzureResourceManagerPureStorageBlockContext.Default));
+                Assert.That(doc.RootElement.GetProperty("properties").TryGetProperty("platformConsoleSettings", out _), Is.True);
+            }
+        }
+
+        [Test]
         public void PoolBandwidthSpellingsShareStateAndWireProperty()
         {
             var patch = new PureStoragePoolPatch();
