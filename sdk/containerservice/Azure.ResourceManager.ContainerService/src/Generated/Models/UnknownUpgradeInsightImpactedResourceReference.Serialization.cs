@@ -13,59 +13,59 @@ using Azure.ResourceManager.ContainerService;
 
 namespace Azure.ResourceManager.ContainerService.Models
 {
-    internal partial class UnknownUpgradeInsightImpactedResourceInfo : UpgradeInsightImpactedResourceInfo, IJsonModel<UpgradeInsightImpactedResourceInfo>
+    internal partial class UnknownUpgradeInsightImpactedResourceReference : UpgradeInsightImpactedResourceReference, IJsonModel<UpgradeInsightImpactedResourceReference>
     {
-        /// <summary> Initializes a new instance of <see cref="UnknownUpgradeInsightImpactedResourceInfo"/> for deserialization. </summary>
-        internal UnknownUpgradeInsightImpactedResourceInfo()
+        /// <summary> Initializes a new instance of <see cref="UnknownUpgradeInsightImpactedResourceReference"/> for deserialization. </summary>
+        internal UnknownUpgradeInsightImpactedResourceReference()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override UpgradeInsightImpactedResourceInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override UpgradeInsightImpactedResourceReference PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UpgradeInsightImpactedResourceInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<UpgradeInsightImpactedResourceReference>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeUpgradeInsightImpactedResourceInfo(document.RootElement, options);
+                        return DeserializeUpgradeInsightImpactedResourceReference(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(UpgradeInsightImpactedResourceInfo)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(UpgradeInsightImpactedResourceReference)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UpgradeInsightImpactedResourceInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<UpgradeInsightImpactedResourceReference>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerContainerServiceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(UpgradeInsightImpactedResourceInfo)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(UpgradeInsightImpactedResourceReference)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<UpgradeInsightImpactedResourceInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<UpgradeInsightImpactedResourceReference>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UpgradeInsightImpactedResourceInfo IPersistableModel<UpgradeInsightImpactedResourceInfo>.Create(BinaryData data, ModelReaderWriterOptions options)
+        UpgradeInsightImpactedResourceReference IPersistableModel<UpgradeInsightImpactedResourceReference>.Create(BinaryData data, ModelReaderWriterOptions options)
         {
             return PersistableModelCreateCore(data, options);
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<UpgradeInsightImpactedResourceInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<UpgradeInsightImpactedResourceReference>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<UpgradeInsightImpactedResourceInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<UpgradeInsightImpactedResourceReference>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -76,37 +76,37 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UpgradeInsightImpactedResourceInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<UpgradeInsightImpactedResourceReference>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(UpgradeInsightImpactedResourceInfo)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(UpgradeInsightImpactedResourceReference)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UpgradeInsightImpactedResourceInfo IJsonModel<UpgradeInsightImpactedResourceInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        UpgradeInsightImpactedResourceReference IJsonModel<UpgradeInsightImpactedResourceReference>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             return JsonModelCreateCore(ref reader, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override UpgradeInsightImpactedResourceInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override UpgradeInsightImpactedResourceReference JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UpgradeInsightImpactedResourceInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<UpgradeInsightImpactedResourceReference>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(UpgradeInsightImpactedResourceInfo)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(UpgradeInsightImpactedResourceReference)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeUpgradeInsightImpactedResourceInfo(document.RootElement, options);
+            return DeserializeUpgradeInsightImpactedResourceReference(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static UnknownUpgradeInsightImpactedResourceInfo DeserializeUnknownUpgradeInsightImpactedResourceInfo(JsonElement element, ModelReaderWriterOptions options)
+        internal static UnknownUpgradeInsightImpactedResourceReference DeserializeUnknownUpgradeInsightImpactedResourceReference(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UnknownUpgradeInsightImpactedResourceInfo(kind, resourceType, additionalBinaryDataProperties);
+            return new UnknownUpgradeInsightImpactedResourceReference(kind, resourceType, additionalBinaryDataProperties);
         }
     }
 }

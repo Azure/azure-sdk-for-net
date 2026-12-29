@@ -12,7 +12,6 @@ using Azure.ResourceManager.ContainerService;
 
 namespace Azure.ResourceManager.ContainerService.Models
 {
-    /// <summary> Properties used to configure planned maintenance for a Managed Cluster. </summary>
     internal partial class MaintenanceConfigurationProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

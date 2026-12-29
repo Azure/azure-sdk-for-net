@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             {
                 writer.WritePropertyName("impactedResources"u8);
                 writer.WriteStartArray();
-                foreach (UpgradeInsightImpactedResourceInfo item in ImpactedResources)
+                foreach (UpgradeInsightImpactedResourceReference item in ImpactedResources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             ContainerServiceUpgradeIssueType? issueType = default;
             ContainerServiceUpgradeIssueSeverity? severity = default;
             string message = default;
-            IReadOnlyList<UpgradeInsightImpactedResourceInfo> impactedResources = default;
+            IReadOnlyList<UpgradeInsightImpactedResourceReference> impactedResources = default;
             IReadOnlyList<UpgradeInsightRecommendedAction> recommendedActions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -188,10 +188,10 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    List<UpgradeInsightImpactedResourceInfo> array = new List<UpgradeInsightImpactedResourceInfo>();
+                    List<UpgradeInsightImpactedResourceReference> array = new List<UpgradeInsightImpactedResourceReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UpgradeInsightImpactedResourceInfo.DeserializeUpgradeInsightImpactedResourceInfo(item, options));
+                        array.Add(UpgradeInsightImpactedResourceReference.DeserializeUpgradeInsightImpactedResourceReference(item, options));
                     }
                     impactedResources = array;
                     continue;
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 issueType,
                 severity,
                 message,
-                impactedResources ?? new ChangeTrackingList<UpgradeInsightImpactedResourceInfo>(),
+                impactedResources ?? new ChangeTrackingList<UpgradeInsightImpactedResourceReference>(),
                 recommendedActions ?? new ChangeTrackingList<UpgradeInsightRecommendedAction>(),
                 additionalBinaryDataProperties);
         }

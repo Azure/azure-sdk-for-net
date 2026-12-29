@@ -210,12 +210,12 @@ namespace Azure.ResourceManager.ContainerService
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="properties"> Parameters supplied to the Update maintenance window Tags operation. </param>
+        /// <param name="containerServiceTagsObject"> Parameters supplied to the Update maintenance window Tags operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public virtual async Task<Response<ContainerServiceManagedMaintenanceWindowResource>> UpdateAsync(ContainerServiceTagsObject properties, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="containerServiceTagsObject"/> is null. </exception>
+        public virtual async Task<Response<ContainerServiceManagedMaintenanceWindowResource>> UpdateAsync(ContainerServiceTagsObject containerServiceTagsObject, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(properties, nameof(properties));
+            Argument.AssertNotNull(containerServiceTagsObject, nameof(containerServiceTagsObject));
 
             using DiagnosticScope scope = _maintenanceWindowsClientDiagnostics.CreateScope("ContainerServiceManagedMaintenanceWindowResource.Update");
             scope.Start();
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.ContainerService
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _maintenanceWindowsRestClient.CreateUpdateTagsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ContainerServiceTagsObject.ToRequestContent(properties), context);
+                HttpMessage message = _maintenanceWindowsRestClient.CreateUpdateTagsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ContainerServiceTagsObject.ToRequestContent(containerServiceTagsObject), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ContainerServiceManagedMaintenanceWindowData> response = Response.FromValue(ContainerServiceManagedMaintenanceWindowData.FromResponse(result), result);
                 if (response.Value == null)
@@ -262,12 +262,12 @@ namespace Azure.ResourceManager.ContainerService
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="properties"> Parameters supplied to the Update maintenance window Tags operation. </param>
+        /// <param name="containerServiceTagsObject"> Parameters supplied to the Update maintenance window Tags operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public virtual Response<ContainerServiceManagedMaintenanceWindowResource> Update(ContainerServiceTagsObject properties, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="containerServiceTagsObject"/> is null. </exception>
+        public virtual Response<ContainerServiceManagedMaintenanceWindowResource> Update(ContainerServiceTagsObject containerServiceTagsObject, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(properties, nameof(properties));
+            Argument.AssertNotNull(containerServiceTagsObject, nameof(containerServiceTagsObject));
 
             using DiagnosticScope scope = _maintenanceWindowsClientDiagnostics.CreateScope("ContainerServiceManagedMaintenanceWindowResource.Update");
             scope.Start();
@@ -277,7 +277,7 @@ namespace Azure.ResourceManager.ContainerService
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _maintenanceWindowsRestClient.CreateUpdateTagsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ContainerServiceTagsObject.ToRequestContent(properties), context);
+                HttpMessage message = _maintenanceWindowsRestClient.CreateUpdateTagsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ContainerServiceTagsObject.ToRequestContent(containerServiceTagsObject), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ContainerServiceManagedMaintenanceWindowData> response = Response.FromValue(ContainerServiceManagedMaintenanceWindowData.FromResponse(result), result);
                 if (response.Value == null)

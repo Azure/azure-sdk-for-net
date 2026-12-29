@@ -380,11 +380,11 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Kube-reserved values for kubelet. When a value is not set, the system-computed default based on VM size is used. See [AKS node resource reservations](https://aka.ms/aks/nodereservations) for details on computed defaults. Only applicable for Linux nodepools. </summary>
         /// <param name="cpuMillicores"> The amount of CPU reserved for Kubernetes system daemons, in millicores. Must be greater than or equal to 140. For example, a value of 200 means 200m (0.2 CPU cores). </param>
-        /// <param name="memoryMB"> The amount of memory reserved for Kubernetes system daemons, in MiB. Must be greater than or equal to 750. </param>
+        /// <param name="memoryInMebibytes"> The amount of memory reserved for Kubernetes system daemons, in MiB. Must be greater than or equal to 750. </param>
         /// <returns> A new <see cref="Models.KubeletReservedResources"/> instance for mocking. </returns>
-        public static KubeletReservedResources KubeletReservedResources(int? cpuMillicores = default, int? memoryMB = default)
+        public static KubeletReservedResources KubeletReservedResources(int? cpuMillicores = default, int? memoryInMebibytes = default)
         {
-            return new KubeletReservedResources(cpuMillicores, memoryMB, default);
+            return new KubeletReservedResources(cpuMillicores, memoryInMebibytes, default);
         }
 
         /// <summary> Hard eviction thresholds for kubelet. These thresholds trigger pod eviction when node resources drop below the specified values. Values must be greater than or equal to the documented minimums for each signal. Supported formats are Ki, Mi, Gi, or percentages using %. </summary>
@@ -489,31 +489,6 @@ namespace Azure.ResourceManager.ContainerService.Models
                 vmMaxMapCount,
                 vmSwappiness,
                 vmVfsCachePressure,
-                default);
-        }
-
-        /// <param name="nodePublicIPTags"> IPTags of instance-level public IPs. </param>
-        /// <param name="nodePublicIPPrefixIds"> The resource IDs of public IP prefixes for node public IPs. At most one IPv4 and one IPv6 prefix may be specified. Order does not matter; the RP determines IP version from the referenced resource's publicIPAddressVersion. Requires enableNodePublicIP to be true on the agent pool. Mutually exclusive with the top-level nodePublicIPPrefixID property. Immutable after node pool creation. To change prefixes, delete and recreate the node pool. For more information, see https://aka.ms/aks/ipv6-ilpip. </param>
-        /// <param name="allowedHostPorts"> The port ranges that are allowed to access. The specified ranges are allowed to overlap. </param>
-        /// <param name="applicationSecurityGroups"> The IDs of the application security groups which agent pool will associate when created. </param>
-        /// <param name="secondaryNetworkInterfaces"> Secondary network interface configurations for each VM in the agent pool. Each entry is a template: one physical NIC per entry is provisioned on every VM instance. These interfaces are created at agent pool creation time and are immutable. The length of the list must be less than the NIC capacity minus 1 for the VM size of the agent pool (AKS manages the primary NIC). For example, a Standard_D8a_v4 VM supports up to 4 NICs, so the maximum number of secondary interfaces allowed is 3. For mixed-SKU VM pools the effective capacity is the minimum across all SKUs: count(secondaryNetworkInterfaces) + 1 &lt;= min(maxNICs). For more information, see https://aka.ms/aks/multi-nic. </param>
-        /// <param name="dranetMode"> The DRANET mode for the agent pool. </param>
-        /// <returns> A new <see cref="Models.AgentPoolNetworkProfile"/> instance for mocking. </returns>
-        public static AgentPoolNetworkProfile AgentPoolNetworkProfile(IEnumerable<ContainerServiceIPTag> nodePublicIPTags = default, IEnumerable<ResourceIdentifier> nodePublicIPPrefixIds = default, IEnumerable<AgentPoolNetworkPortRange> allowedHostPorts = default, IEnumerable<ResourceIdentifier> applicationSecurityGroups = default, IEnumerable<AgentPoolNetworkInterface> secondaryNetworkInterfaces = default, DranetMode? dranetMode = default)
-        {
-            nodePublicIPTags ??= new ChangeTrackingList<ContainerServiceIPTag>();
-            nodePublicIPPrefixIds ??= new ChangeTrackingList<ResourceIdentifier>();
-            allowedHostPorts ??= new ChangeTrackingList<AgentPoolNetworkPortRange>();
-            applicationSecurityGroups ??= new ChangeTrackingList<ResourceIdentifier>();
-            secondaryNetworkInterfaces ??= new ChangeTrackingList<AgentPoolNetworkInterface>();
-
-            return new AgentPoolNetworkProfile(
-                (nodePublicIPTags ?? new ChangeTrackingList<ContainerServiceIPTag>()).ToList(),
-                (nodePublicIPPrefixIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                (allowedHostPorts ?? new ChangeTrackingList<AgentPoolNetworkPortRange>()).ToList(),
-                (applicationSecurityGroups ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                (secondaryNetworkInterfaces ?? new ChangeTrackingList<AgentPoolNetworkInterface>()).ToList(),
-                dranetMode is null ? default : new DRANETProfile(dranetMode, default),
                 default);
         }
 
@@ -706,7 +681,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="targetAgentPoolName"> Target agent pool name. </param>
         /// <param name="token"> Short-lived bootstrap token for kubelet. Do not cache or log. </param>
         /// <returns> A new <see cref="Models.AgentPoolBootstrapAzureConfig"/> instance for mocking. </returns>
-        public static AgentPoolBootstrapAzureConfig AgentPoolBootstrapAzureConfig(string resourceManagerEndpoint = default, ResourceIdentifier targetClusterResourceId = default, string targetAgentPoolName = default, string token = default)
+        public static AgentPoolBootstrapAzureConfig AgentPoolBootstrapAzureConfig(Uri resourceManagerEndpoint = default, ResourceIdentifier targetClusterResourceId = default, string targetAgentPoolName = default, string token = default)
         {
             return new AgentPoolBootstrapAzureConfig(resourceManagerEndpoint, targetClusterResourceId is null ? default : new BootstrapTargetCluster(targetClusterResourceId, default), targetAgentPoolName, token is null ? default : new BootstrapTokenInfo(token, default), default);
         }
@@ -1233,59 +1208,6 @@ namespace Azure.ResourceManager.ContainerService.Models
             return new ManagedClusterOidcIssuerProfile(issuerUriInfo, isEnabled, default);
         }
 
-        /// <param name="networkPlugin"> Network plugin used for building the Kubernetes network. </param>
-        /// <param name="networkPluginMode"> The mode the network plugin should use. </param>
-        /// <param name="networkPolicy"> Network policy used for building the Kubernetes network. </param>
-        /// <param name="networkMode"> The network mode Azure CNI is configured with. This cannot be specified if networkPlugin is anything other than 'azure'. </param>
-        /// <param name="networkDataplane"> Network dataplane used in the Kubernetes cluster. </param>
-        /// <param name="advancedNetworking"> Advanced Networking profile for enabling observability and security feature suite on a cluster. For more information see aka.ms/aksadvancednetworking. </param>
-        /// <param name="podCidr"> A CIDR notation IP range from which to assign pod IPs when kubenet is used. </param>
-        /// <param name="serviceCidr"> A CIDR notation IP range from which to assign service cluster IPs. It must not overlap with any Subnet IP ranges. </param>
-        /// <param name="dnsServiceIP"> An IP address assigned to the Kubernetes DNS service. It must be within the Kubernetes service address range specified in serviceCidr. </param>
-        /// <param name="outboundType"> The outbound (egress) routing method. This can only be set at cluster creation time and cannot be changed later. For more information see [egress outbound type](https://docs.microsoft.com/azure/aks/egress-outboundtype). </param>
-        /// <param name="loadBalancerSku"> The load balancer sku for the managed cluster. The default is 'standard'. See [Azure Load Balancer SKUs](https://docs.microsoft.com/azure/load-balancer/skus) for more information about the differences between load balancer SKUs. </param>
-        /// <param name="loadBalancerProfile"> Profile of the cluster load balancer. </param>
-        /// <param name="clusterApiConnectivityProfile"> Configuration for accessing the managed cluster API through Bastion or Cloud Shell. </param>
-        /// <param name="natGatewayProfile"> Profile of the cluster NAT gateway. </param>
-        /// <param name="natGatewayId"> The Azure resource ID of the NAT gateway to use for egress at cluster startup when outboundType is 'userAssignedNATGateway' using StandardV2 Public IP, backend pool type is podIP, and load balancer type is service SKU. This is of the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/natGateways/{natGatewayName}'. When using managed NATGateway this field is auto populated. For more information, see https://aka.ms/aks/container-native-slb. </param>
-        /// <param name="isStaticEgressGatewayAddonEnabled"> Enable Static Egress Gateway addon. Indicates if Static Egress Gateway addon is enabled or not. </param>
-        /// <param name="podCidrs"> The CIDR notation IP ranges from which to assign pod IPs. One IPv4 CIDR is expected for single-stack networking. Two CIDRs, one for each IP family (IPv4/IPv6), is expected for dual-stack networking. </param>
-        /// <param name="serviceCidrs"> The CIDR notation IP ranges from which to assign service cluster IPs. One IPv4 CIDR is expected for single-stack networking. Two CIDRs, one for each IP family (IPv4/IPv6), is expected for dual-stack networking. They must not overlap with any Subnet IP ranges. </param>
-        /// <param name="networkIPFamilies"> The IP families used to specify IP versions available to the cluster. IP families are used to determine single-stack or dual-stack clusters. For single-stack, the expected value is IPv4. For dual-stack, the expected values are IPv4 and IPv6. </param>
-        /// <param name="podLinkLocalAccess"> Defines access to special link local addresses (Azure Instance Metadata Service, aka IMDS) for pods with hostNetwork=false. if not specified, the default is 'IMDS'. </param>
-        /// <param name="kubeProxyConfig"> Holds configuration customizations for kube-proxy. Any values not defined will use the kube-proxy defaulting behavior. See https://v&lt;version&gt;.docs.kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/ where &lt;version&gt; is represented by a &lt;major version&gt;-&lt;minor version&gt; string. Kubernetes version 1.23 would be '1-23'. </param>
-        /// <returns> A new <see cref="Models.ContainerServiceNetworkProfile"/> instance for mocking. </returns>
-        public static ContainerServiceNetworkProfile ContainerServiceNetworkProfile(ContainerServiceNetworkPlugin? networkPlugin = default, ContainerServiceNetworkPluginMode? networkPluginMode = default, ContainerServiceNetworkPolicy? networkPolicy = default, ContainerServiceNetworkMode? networkMode = default, NetworkDataplane? networkDataplane = default, ManagedClusterAdvancedNetworking advancedNetworking = default, string podCidr = default, string serviceCidr = default, string dnsServiceIP = default, ContainerServiceOutboundType? outboundType = default, ContainerServiceLoadBalancerSku? loadBalancerSku = default, ManagedClusterLoadBalancerProfile loadBalancerProfile = default, ClusterApiConnectivityProfile clusterApiConnectivityProfile = default, ManagedClusterNatGatewayProfile natGatewayProfile = default, ResourceIdentifier natGatewayId = default, bool? isStaticEgressGatewayAddonEnabled = default, IEnumerable<string> podCidrs = default, IEnumerable<string> serviceCidrs = default, IEnumerable<ContainerServiceIPFamily> networkIPFamilies = default, AgentPoolPodLinkLocalAccess? podLinkLocalAccess = default, ContainerServiceNetworkProfileKubeProxyConfig kubeProxyConfig = default)
-        {
-            podCidrs ??= new ChangeTrackingList<string>();
-            serviceCidrs ??= new ChangeTrackingList<string>();
-            networkIPFamilies ??= new ChangeTrackingList<ContainerServiceIPFamily>();
-
-            return new ContainerServiceNetworkProfile(
-                networkPlugin,
-                networkPluginMode,
-                networkPolicy,
-                networkMode,
-                networkDataplane,
-                advancedNetworking,
-                podCidr,
-                serviceCidr,
-                dnsServiceIP,
-                outboundType,
-                loadBalancerSku,
-                loadBalancerProfile,
-                clusterApiConnectivityProfile,
-                natGatewayProfile,
-                natGatewayId,
-                isStaticEgressGatewayAddonEnabled is null ? default : new ManagedClusterStaticEgressGatewayProfile(isStaticEgressGatewayAddonEnabled, default),
-                (podCidrs ?? new ChangeTrackingList<string>()).ToList(),
-                (serviceCidrs ?? new ChangeTrackingList<string>()).ToList(),
-                (networkIPFamilies ?? new ChangeTrackingList<ContainerServiceIPFamily>()).ToList(),
-                podLinkLocalAccess,
-                kubeProxyConfig,
-                default);
-        }
-
         /// <param name="isEnabled"> Indicates the enablement of Advanced Networking functionalities of observability and security on AKS clusters. When this is set to true, all observability and security features will be set to enabled unless explicitly disabled. If not specified, the default is false. </param>
         /// <param name="isObservabilityEnabled"> Indicates the enablement of Advanced Networking observability functionalities on clusters. </param>
         /// <param name="security"> Security profile to enable security features on cilium based cluster. </param>
@@ -1652,56 +1574,6 @@ namespace Azure.ResourceManager.ContainerService.Models
                 default);
         }
 
-        /// <summary> Cluster HTTP proxy configuration. </summary>
-        /// <param name="httpProxy"> The HTTP proxy server endpoint to use. </param>
-        /// <param name="httpsProxy"> The HTTPS proxy server endpoint to use. </param>
-        /// <param name="noProxy"> The endpoints that should not go through proxy. </param>
-        /// <param name="effectiveNoProxy"> A read-only list of all endpoints for which traffic should not be sent to the proxy. This list is a superset of noProxy and values injected by AKS. </param>
-        /// <param name="trustedCA"> Alternative CA cert to use for connecting to proxy servers. </param>
-        /// <param name="isHttpProxyEnabled"> Whether to enable HTTP proxy. If disabled, the specified proxy configuration will be not be set on pods and nodes. If not specified, the default is true. </param>
-        /// <returns> A new <see cref="Models.ManagedClusterHttpProxyConfig"/> instance for mocking. </returns>
-        public static ManagedClusterHttpProxyConfig ManagedClusterHttpProxyConfig(string httpProxy = default, string httpsProxy = default, IEnumerable<string> noProxy = default, IEnumerable<string> effectiveNoProxy = default, string trustedCA = default, bool? isHttpProxyEnabled = default)
-        {
-            noProxy ??= new ChangeTrackingList<string>();
-            effectiveNoProxy ??= new ChangeTrackingList<string>();
-
-            return new ManagedClusterHttpProxyConfig(
-                httpProxy,
-                httpsProxy,
-                (noProxy ?? new ChangeTrackingList<string>()).ToList(),
-                (effectiveNoProxy ?? new ChangeTrackingList<string>()).ToList(),
-                trustedCA,
-                isHttpProxyEnabled,
-                default);
-        }
-
-        /// <param name="defender"> Microsoft Defender settings for the security profile. </param>
-        /// <param name="azureKeyVaultKms"> Azure Key Vault [key management service](https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/) settings for the security profile. </param>
-        /// <param name="infrastructureEncryption"> Whether to enable encryption at rest of Kubernetes resource objects using service-managed keys. More information on this can be found under https://aka.ms/aks/kubernetesResourceObjectEncryption. </param>
-        /// <param name="isWorkloadIdentityEnabled"> Whether to enable workload identity. </param>
-        /// <param name="imageCleaner"> Image Cleaner settings for the security profile. </param>
-        /// <param name="isImageIntegrityEnabled"> Whether to enable image integrity. The default value is false. </param>
-        /// <param name="isNodeRestrictionEnabled"> Whether to enable Node Restriction. </param>
-        /// <param name="customCATrustCertificates"> A list of up to 10 base64 encoded CAs that will be added to the trust store on all nodes in the cluster. For more information see [Custom CA Trust Certificates](https://learn.microsoft.com/en-us/azure/aks/custom-certificate-authority). </param>
-        /// <param name="serviceAccountImagePullProfile"> Defines service account based image pull settings. </param>
-        /// <returns> A new <see cref="Models.ManagedClusterSecurityProfile"/> instance for mocking. </returns>
-        public static ManagedClusterSecurityProfile ManagedClusterSecurityProfile(ManagedClusterSecurityProfileDefender defender = default, ManagedClusterSecurityProfileKeyVaultKms azureKeyVaultKms = default, KubernetesResourceObjectInfrastructureEncryption? infrastructureEncryption = default, bool? isWorkloadIdentityEnabled = default, ManagedClusterSecurityProfileImageCleaner imageCleaner = default, bool? isImageIntegrityEnabled = default, bool? isNodeRestrictionEnabled = default, IEnumerable<byte[]> customCATrustCertificates = default, ServiceAccountImagePullProfile serviceAccountImagePullProfile = default)
-        {
-            customCATrustCertificates ??= new ChangeTrackingList<byte[]>();
-
-            return new ManagedClusterSecurityProfile(
-                defender,
-                azureKeyVaultKms,
-                infrastructureEncryption is null ? default : new KubernetesResourceObjectEncryptionProfile(infrastructureEncryption, default),
-                isWorkloadIdentityEnabled is null ? default : new ManagedClusterSecurityProfileWorkloadIdentity(isWorkloadIdentityEnabled, default),
-                imageCleaner,
-                isImageIntegrityEnabled is null ? default : new ManagedClusterSecurityProfileImageIntegrity(isImageIntegrityEnabled, default),
-                isNodeRestrictionEnabled is null ? default : new ManagedClusterSecurityProfileNodeRestriction(isNodeRestrictionEnabled, default),
-                (customCATrustCertificates ?? new ChangeTrackingList<byte[]>()).ToList(),
-                serviceAccountImagePullProfile,
-                default);
-        }
-
         /// <param name="logAnalyticsWorkspaceResourceId"> Resource ID of the Log Analytics workspace to be associated with Microsoft Defender. When Microsoft Defender is enabled, this field is required and must be a valid workspace resource ID. When Microsoft Defender is disabled, leave the field empty. </param>
         /// <param name="isSecurityMonitoringEnabled"> Whether to enable Defender threat detection. </param>
         /// <param name="securityGating"> Microsoft Defender settings for security gating. This validates container images eligibility for deployment based on Defender for Containers security findings. Using Admission Controller, it either audits or prevents deployment of images that do not meet security standards. For more information, see https://aka.ms/KubernetesDefenderAuditRule. </param>
@@ -1759,16 +1631,6 @@ namespace Azure.ResourceManager.ContainerService.Models
         public static ServiceAccountImagePullProfile ServiceAccountImagePullProfile(bool? isEnabled = default, ResourceIdentifier defaultManagedIdentityId = default)
         {
             return new ServiceAccountImagePullProfile(isEnabled, defaultManagedIdentityId, default);
-        }
-
-        /// <param name="diskCsiDriver"> AzureDisk CSI Driver settings for the storage profile. </param>
-        /// <param name="isFileCsiDriverEnabled"> Whether to enable AzureFile CSI Driver. The default value is true. </param>
-        /// <param name="isSnapshotControllerEnabled"> Whether to enable Snapshot Controller. The default value is true. </param>
-        /// <param name="isBlobCsiDriverEnabled"> Whether to enable AzureBlob CSI Driver. The default value is false. </param>
-        /// <returns> A new <see cref="Models.ManagedClusterStorageProfile"/> instance for mocking. </returns>
-        public static ManagedClusterStorageProfile ManagedClusterStorageProfile(ManagedClusterStorageProfileDiskCsiDriver diskCsiDriver = default, bool? isFileCsiDriverEnabled = default, bool? isSnapshotControllerEnabled = default, bool? isBlobCsiDriverEnabled = default)
-        {
-            return new ManagedClusterStorageProfile(diskCsiDriver, isFileCsiDriverEnabled is null ? default : new ManagedClusterStorageProfileFileCsiDriver(isFileCsiDriverEnabled, default), isSnapshotControllerEnabled is null ? default : new ManagedClusterStorageProfileSnapshotController(isSnapshotControllerEnabled, default), isBlobCsiDriverEnabled is null ? default : new ManagedClusterStorageProfileBlobCsiDriver(isBlobCsiDriverEnabled, default), default);
         }
 
         /// <summary> AzureDisk CSI Driver settings for the storage profile. </summary>
@@ -2403,26 +2265,6 @@ namespace Azure.ResourceManager.ContainerService.Models
             return new MeshUpgradeProfileProperties(revision, (upgrades ?? new ChangeTrackingList<string>()).ToList(), (compatibleWith ?? new ChangeTrackingList<CompatibleVersions>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="timesInWeek"> Time slots during the week when planned maintenance is allowed to proceed. If two array entries specify the same day of the week, the applied configuration is the union of times in both entries. </param>
-        /// <param name="notAllowedTimes"> Time slots on which upgrade is not allowed. </param>
-        /// <param name="maintenanceWindowId"> The fully qualified resource ID of the maintenance window that this maintenance configuration is linked to. When set, the schedule is derived read-only from the linked maintenance window — maintenanceWindow becomes a computed field. When absent (the default), the schedule is defined inline via the maintenanceWindow property. The caller must have read access to the target maintenance window. </param>
-        /// <param name="maintenanceWindow"> Maintenance window for the maintenance configuration. </param>
-        /// <returns> A new <see cref="ContainerService.ContainerServiceMaintenanceConfigurationData"/> instance for mocking. </returns>
-        public static ContainerServiceMaintenanceConfigurationData ContainerServiceMaintenanceConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ContainerServiceTimeInWeek> timesInWeek = default, IEnumerable<ContainerServiceTimeSpan> notAllowedTimes = default, ResourceIdentifier maintenanceWindowId = default, ContainerServiceMaintenanceWindow maintenanceWindow = default)
-        {
-            return new ContainerServiceMaintenanceConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                timesInWeek is null && notAllowedTimes is null && maintenanceWindowId is null && maintenanceWindow is null ? default : new MaintenanceConfigurationProperties((timesInWeek ?? new ChangeTrackingList<ContainerServiceTimeInWeek>()).ToList(), (notAllowedTimes ?? new ChangeTrackingList<ContainerServiceTimeSpan>()).ToList(), maintenanceWindowId, maintenanceWindow, default),
-                default);
-        }
-
         /// <summary> Time in a week. </summary>
         /// <param name="day"> The day of the week. </param>
         /// <param name="hourSlots"> A list of hours in the day used to identify a time range. Each integer hour represents a time range beginning at 0m after the hour ending at the next hour (non-inclusive). 0 corresponds to 00:00 UTC, 23 corresponds to 23:00 UTC. Specifying [0, 1] means the 00:00 - 02:00 UTC time range. </param>
@@ -2727,51 +2569,6 @@ namespace Azure.ResourceManager.ContainerService.Models
                 systemData,
                 properties,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
-                default);
-        }
-
-        /// <param name="network"> network properties of the machine. </param>
-        /// <param name="resourceId"> Azure resource id of the machine. It can be used to GET underlying VM Instance. </param>
-        /// <param name="hardware"> The hardware and GPU settings of the machine. </param>
-        /// <param name="operatingSystem"> The operating system and disk used by the machine. </param>
-        /// <param name="kubernetes"> The Kubernetes configurations used by the machine. </param>
-        /// <param name="mode"> Machine only allows 'System' and 'User' mode. </param>
-        /// <param name="security"> The security settings of the machine. </param>
-        /// <param name="priority"> The priority for the machine. If not specified, the default is 'Regular'. </param>
-        /// <param name="evictionPolicy"> The eviction policy for machine. This cannot be specified unless the priority is 'Spot'. If not specified, the default is 'Delete'. </param>
-        /// <param name="billingSpotMaxPrice"> The max price (in US Dollars) you are willing to pay for spot instances. Possible values are any decimal value greater than zero or -1 which indicates default price to be up-to on-demand. For more details on spot pricing, see [spot VMs pricing](https://docs.microsoft.com/azure/virtual-machines/spot-vms#pricing). </param>
-        /// <param name="nodeImageVersion"> The version of node image. </param>
-        /// <param name="provisioningState"> The current deployment or provisioning state. </param>
-        /// <param name="tags"> The tags to be persisted on the machine. </param>
-        /// <param name="eTag"> Unique read-only string used to implement optimistic concurrency. The eTag value will change when the resource is updated. Specify an if-match or if-none-match header with the eTag value for a subsequent request to enable optimistic concurrency per the normal eTag convention. </param>
-        /// <param name="status"> Contains read-only information about the machine. </param>
-        /// <param name="localDnsProfile"> Configures the per-node local DNS, with VnetDNS and KubeDNS overrides. LocalDNS helps improve performance and reliability of DNS resolution in an AKS cluster. For more details see aka.ms/aks/localdns. </param>
-        /// <param name="capacityReservationGroupId"> The fully qualified resource ID of the Capacity Reservation Group to provide virtual machines from a reserved group of Machines. This is of the form: '/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Compute/capacityreservationgroups/{capacityReservationGroupName}' Customers use it to create a Machine with a specified CRG. For more information see [Capacity Reservation](aka.ms/CapacityReservation). </param>
-        /// <param name="isDisconnectToleranceEnabled"> Whether nodes keep running their local workloads when disconnected from the API server. The default is true for FlexNode agent pools. Turn it off to keep standard Kubernetes behavior, where pods on an unreachable node are evicted and rescheduled on other nodes. </param>
-        /// <returns> A new <see cref="Models.ContainerServiceMachineProperties"/> instance for mocking. </returns>
-        public static ContainerServiceMachineProperties ContainerServiceMachineProperties(ContainerServiceMachineNetworkProperties network = default, ResourceIdentifier resourceId = default, ContainerServiceMachineHardwareProfile hardware = default, ContainerServiceMachineOSProfile operatingSystem = default, ContainerServiceMachineKubernetesProfile kubernetes = default, AgentPoolMode? mode = default, ContainerServiceMachineSecurityProfile security = default, ScaleSetPriority? priority = default, ScaleSetEvictionPolicy? evictionPolicy = default, float? billingSpotMaxPrice = default, string nodeImageVersion = default, string provisioningState = default, IDictionary<string, string> tags = default, ETag? eTag = default, ContainerServiceMachineStatus status = default, LocalDnsProfile localDnsProfile = default, ResourceIdentifier capacityReservationGroupId = default, bool? isDisconnectToleranceEnabled = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new ContainerServiceMachineProperties(
-                network,
-                resourceId,
-                hardware,
-                operatingSystem,
-                kubernetes,
-                mode,
-                security,
-                priority,
-                evictionPolicy,
-                billingSpotMaxPrice is null ? default : new MachineBillingProfile(billingSpotMaxPrice, default),
-                nodeImageVersion,
-                provisioningState,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                eTag,
-                status,
-                localDnsProfile,
-                capacityReservationGroupId is null ? default : new CapacityReservation(capacityReservationGroupId is null ? default : new CapacityReservationGroup(capacityReservationGroupId, default), default),
-                isDisconnectToleranceEnabled is null ? default : new MachineFlexNodesProfile(isDisconnectToleranceEnabled is null ? default : new DisconnectToleranceProfile(isDisconnectToleranceEnabled, default), default),
                 default);
         }
 
@@ -3105,28 +2902,6 @@ namespace Azure.ResourceManager.ContainerService.Models
             return new ManagedClusterLabelSelectorRequirement(key, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <summary> The IdentityBinding resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
-        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
-        /// <returns> A new <see cref="ContainerService.ManagedClusterIdentityBindingData"/> instance for mocking. </returns>
-        public static ManagedClusterIdentityBindingData ManagedClusterIdentityBindingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedClusterIdentityBindingProperties properties = default, string managedBy = default, ETag? eTag = default)
-        {
-            return new ManagedClusterIdentityBindingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                managedBy,
-                eTag,
-                default);
-        }
-
         /// <param name="managedIdentity"> Managed identity profile for the identity binding. </param>
         /// <param name="oidcIssuerUri"> The OIDC issuer URL of the IdentityBinding. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
@@ -3237,7 +3012,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="uri"> The issuer URL. The URL must begin with the scheme https and cannot contain a query string or fragment. This must match the "iss" claim in the presented JWT, and the issuer returned from discovery. </param>
         /// <param name="audiences"> The set of acceptable audiences the JWT must be issued to. At least one is required. When multiple is set, AudienceMatchPolicy is used in API Server configuration. </param>
         /// <returns> A new <see cref="Models.ManagedClusterJwtAuthenticatorIssuer"/> instance for mocking. </returns>
-        public static ManagedClusterJwtAuthenticatorIssuer ManagedClusterJwtAuthenticatorIssuer(string uri = default, IEnumerable<string> audiences = default)
+        public static ManagedClusterJwtAuthenticatorIssuer ManagedClusterJwtAuthenticatorIssuer(Uri uri = default, IEnumerable<string> audiences = default)
         {
             audiences ??= new ChangeTrackingList<string>();
 
@@ -3762,16 +3537,16 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// actions can be returned in the future without a breaking change.
         /// </param>
         /// <returns> A new <see cref="Models.ContainerServiceDetectedUpgradeIssue"/> instance for mocking. </returns>
-        public static ContainerServiceDetectedUpgradeIssue ContainerServiceDetectedUpgradeIssue(ContainerServiceUpgradeIssueType? issueType = default, ContainerServiceUpgradeIssueSeverity? severity = default, string message = default, IEnumerable<UpgradeInsightImpactedResourceInfo> impactedResources = default, IEnumerable<UpgradeInsightRecommendedAction> recommendedActions = default)
+        public static ContainerServiceDetectedUpgradeIssue ContainerServiceDetectedUpgradeIssue(ContainerServiceUpgradeIssueType? issueType = default, ContainerServiceUpgradeIssueSeverity? severity = default, string message = default, IEnumerable<UpgradeInsightImpactedResourceReference> impactedResources = default, IEnumerable<UpgradeInsightRecommendedAction> recommendedActions = default)
         {
-            impactedResources ??= new ChangeTrackingList<UpgradeInsightImpactedResourceInfo>();
+            impactedResources ??= new ChangeTrackingList<UpgradeInsightImpactedResourceReference>();
             recommendedActions ??= new ChangeTrackingList<UpgradeInsightRecommendedAction>();
 
             return new ContainerServiceDetectedUpgradeIssue(
                 issueType,
                 severity,
                 message,
-                (impactedResources ?? new ChangeTrackingList<UpgradeInsightImpactedResourceInfo>()).ToList(),
+                (impactedResources ?? new ChangeTrackingList<UpgradeInsightImpactedResourceReference>()).ToList(),
                 (recommendedActions ?? new ChangeTrackingList<UpgradeInsightRecommendedAction>()).ToList(),
                 default);
         }
@@ -3780,33 +3555,33 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// A resource impacted by a detected upgrade issue. The concrete shape is determined
         /// by `kind`: an ARM resource is identified by its ARM resource ID, while a Kubernetes
         /// resource is identified by its namespace and name.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.UpgradeInsightArmImpactedResourceInfo"/> and <see cref="Models.UpgradeInsightKubernetesImpactedResourceInfo"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.UpgradeInsightArmImpactedResourceReference"/> and <see cref="Models.UpgradeInsightKubernetesImpactedResourceReference"/>.
         /// </summary>
         /// <param name="kind"> The category of the impacted resource. </param>
         /// <param name="resourceType"> The type of the impacted resource (for example, Microsoft.Network/virtualNetworks/subnets or PodDisruptionBudget). </param>
-        /// <returns> A new <see cref="Models.UpgradeInsightImpactedResourceInfo"/> instance for mocking. </returns>
-        public static UpgradeInsightImpactedResourceInfo UpgradeInsightImpactedResourceInfo(string kind = default, string resourceType = default)
+        /// <returns> A new <see cref="Models.UpgradeInsightImpactedResourceReference"/> instance for mocking. </returns>
+        public static UpgradeInsightImpactedResourceReference UpgradeInsightImpactedResourceReference(string kind = default, string resourceType = default)
         {
-            return new UnknownUpgradeInsightImpactedResourceInfo(kind is null ? default : new ImpactedResourceKind(kind), resourceType, default);
+            return new UnknownUpgradeInsightImpactedResourceReference(kind is null ? default : new ImpactedResourceKind(kind), resourceType, default);
         }
 
         /// <summary> An Azure Resource Manager (ARM) resource impacted by a detected upgrade issue, identified by its ARM resource ID. </summary>
         /// <param name="resourceType"> The type of the impacted resource (for example, Microsoft.Network/virtualNetworks/subnets or PodDisruptionBudget). </param>
         /// <param name="resourceId"> The ARM resource ID of the impacted resource. </param>
-        /// <returns> A new <see cref="Models.UpgradeInsightArmImpactedResourceInfo"/> instance for mocking. </returns>
-        public static UpgradeInsightArmImpactedResourceInfo UpgradeInsightArmImpactedResourceInfo(string resourceType = default, ResourceIdentifier resourceId = default)
+        /// <returns> A new <see cref="Models.UpgradeInsightArmImpactedResourceReference"/> instance for mocking. </returns>
+        public static UpgradeInsightArmImpactedResourceReference UpgradeInsightArmImpactedResourceReference(string resourceType = default, ResourceIdentifier resourceId = default)
         {
-            return new UpgradeInsightArmImpactedResourceInfo(ImpactedResourceKind.Arm, resourceType, default, resourceId);
+            return new UpgradeInsightArmImpactedResourceReference(ImpactedResourceKind.Arm, resourceType, default, resourceId);
         }
 
         /// <summary> A Kubernetes resource impacted by a detected upgrade issue, identified by its namespace and name. </summary>
         /// <param name="resourceType"> The type of the impacted resource (for example, Microsoft.Network/virtualNetworks/subnets or PodDisruptionBudget). </param>
         /// <param name="namespace"> The Kubernetes namespace of the impacted resource, if applicable. </param>
         /// <param name="name"> The name of the impacted Kubernetes resource. </param>
-        /// <returns> A new <see cref="Models.UpgradeInsightKubernetesImpactedResourceInfo"/> instance for mocking. </returns>
-        public static UpgradeInsightKubernetesImpactedResourceInfo UpgradeInsightKubernetesImpactedResourceInfo(string resourceType = default, string @namespace = default, string name = default)
+        /// <returns> A new <see cref="Models.UpgradeInsightKubernetesImpactedResourceReference"/> instance for mocking. </returns>
+        public static UpgradeInsightKubernetesImpactedResourceReference UpgradeInsightKubernetesImpactedResourceReference(string resourceType = default, string @namespace = default, string name = default)
         {
-            return new UpgradeInsightKubernetesImpactedResourceInfo(ImpactedResourceKind.Kubernetes, resourceType, default, @namespace, name);
+            return new UpgradeInsightKubernetesImpactedResourceReference(ImpactedResourceKind.Kubernetes, resourceType, default, @namespace, name);
         }
 
         /// <summary> A recommended action to resolve a detected upgrade issue. </summary>

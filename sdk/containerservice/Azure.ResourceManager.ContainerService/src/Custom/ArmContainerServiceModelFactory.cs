@@ -10,13 +10,308 @@ using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Models;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 // NOTE: The following customization is intentionally retained for backward compatibility.
 namespace Azure.ResourceManager.ContainerService.Models
 {
     /// <summary> Model factory for models. </summary>
+    // The preview replaces GA flattened factory arguments with wrapper objects.
+    // Suppress those competing overloads so restoring GA defaults below also keeps
+    // zero-argument and positional-null calls unambiguous. New preview arguments
+    // are appended after the GA prefix. See https://github.com/Azure/azure-sdk-for-net/issues/65159.
+    [CodeGenSuppress("ManagedClusterStorageProfile", typeof(ManagedClusterStorageProfileDiskCsiDriver), typeof(bool?), typeof(bool?), typeof(bool?))]
+    [CodeGenSuppress("ContainerServiceMachineProperties", typeof(ContainerServiceMachineNetworkProperties), typeof(ResourceIdentifier), typeof(ContainerServiceMachineHardwareProfile), typeof(ContainerServiceMachineOSProfile), typeof(ContainerServiceMachineKubernetesProfile), typeof(AgentPoolMode?), typeof(ContainerServiceMachineSecurityProfile), typeof(ScaleSetPriority?), typeof(ScaleSetEvictionPolicy?), typeof(float?), typeof(string), typeof(string), typeof(IDictionary<string, string>), typeof(ETag?), typeof(ContainerServiceMachineStatus), typeof(LocalDnsProfile), typeof(ResourceIdentifier), typeof(bool?))]
+    [CodeGenSuppress("AgentPoolNetworkProfile", typeof(IEnumerable<ContainerServiceIPTag>), typeof(IEnumerable<ResourceIdentifier>), typeof(IEnumerable<AgentPoolNetworkPortRange>), typeof(IEnumerable<ResourceIdentifier>), typeof(IEnumerable<AgentPoolNetworkInterface>), typeof(DranetMode?))]
+    [CodeGenSuppress("ContainerServiceNetworkProfile", typeof(ContainerServiceNetworkPlugin?), typeof(ContainerServiceNetworkPluginMode?), typeof(ContainerServiceNetworkPolicy?), typeof(ContainerServiceNetworkMode?), typeof(NetworkDataplane?), typeof(ManagedClusterAdvancedNetworking), typeof(string), typeof(string), typeof(string), typeof(ContainerServiceOutboundType?), typeof(ContainerServiceLoadBalancerSku?), typeof(ManagedClusterLoadBalancerProfile), typeof(ClusterApiConnectivityProfile), typeof(ManagedClusterNatGatewayProfile), typeof(ResourceIdentifier), typeof(bool?), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(IEnumerable<ContainerServiceIPFamily>), typeof(AgentPoolPodLinkLocalAccess?), typeof(ContainerServiceNetworkProfileKubeProxyConfig))]
+    [CodeGenSuppress("ManagedClusterHttpProxyConfig", typeof(string), typeof(string), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(string), typeof(bool?))]
+    [CodeGenSuppress("ContainerServiceMaintenanceConfigurationData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IEnumerable<ContainerServiceTimeInWeek>), typeof(IEnumerable<ContainerServiceTimeSpan>), typeof(ResourceIdentifier), typeof(ContainerServiceMaintenanceWindow))]
+    [CodeGenSuppress("ManagedClusterIdentityBindingData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(ManagedClusterIdentityBindingProperties), typeof(ResourceIdentifier), typeof(ETag?))]
+    [CodeGenSuppress("ManagedClusterSecurityProfile", typeof(ManagedClusterSecurityProfileDefender), typeof(ManagedClusterSecurityProfileKeyVaultKms), typeof(KubernetesResourceObjectInfrastructureEncryption?), typeof(bool?), typeof(ManagedClusterSecurityProfileImageCleaner), typeof(bool?), typeof(bool?), typeof(IEnumerable<byte[]>), typeof(ServiceAccountImagePullProfile))]
     public static partial class ArmContainerServiceModelFactory
     {
+        // The preview inserts managedBy before the GA eTag argument, leaving only
+        // a hidden all-required GA shim. Keep the visible optional GA prefix and
+        // append managedBy so both discovery and positional calls remain stable.
+        /// <summary> Initializes an identity binding for mocking. </summary>
+        /// <param name="id"> The resource ID. </param>
+        /// <param name="name"> The resource name. </param>
+        /// <param name="resourceType"> The resource type. </param>
+        /// <param name="systemData"> Resource system data. </param>
+        /// <param name="properties"> Identity binding properties. </param>
+        /// <param name="eTag"> The resource entity tag. </param>
+        /// <param name="managedBy"> The resource that manages this identity binding. </param>
+        /// <returns> An identity binding for mocking. </returns>
+        public static ManagedClusterIdentityBindingData ManagedClusterIdentityBindingData(
+            ResourceIdentifier id = default, string name = default,
+            ResourceType resourceType = default, SystemData systemData = default,
+            ManagedClusterIdentityBindingProperties properties = default,
+            ETag? eTag = default, ResourceIdentifier managedBy = default)
+        {
+            return new ManagedClusterIdentityBindingData(id, name, resourceType, systemData, properties, managedBy, eTag, default);
+        }
+
+        // New security flags otherwise precede the GA certificate collection.
+        // Appending them preserves its positional slot without relying on the
+        // generator's hidden GA shim. The older five-argument binary shim stays.
+        /// <summary> Initializes a cluster security profile for mocking. </summary>
+        /// <param name="defender"> Defender settings. </param>
+        /// <param name="azureKeyVaultKms"> Key Vault KMS settings. </param>
+        /// <param name="infrastructureEncryption"> Infrastructure encryption settings. </param>
+        /// <param name="isWorkloadIdentityEnabled"> Whether workload identity is enabled. </param>
+        /// <param name="imageCleaner"> Image Cleaner settings. </param>
+        /// <param name="customCATrustCertificates"> Custom CA trust certificates. </param>
+        /// <param name="isImageIntegrityEnabled"> Whether image integrity is enabled. </param>
+        /// <param name="isNodeRestrictionEnabled"> Whether Node Restriction is enabled. </param>
+        /// <param name="serviceAccountImagePullProfile"> Service account image pull settings. </param>
+        /// <returns> A cluster security profile for mocking. </returns>
+        public static ManagedClusterSecurityProfile ManagedClusterSecurityProfile(
+            ManagedClusterSecurityProfileDefender defender = default,
+            ManagedClusterSecurityProfileKeyVaultKms azureKeyVaultKms = default,
+            KubernetesResourceObjectInfrastructureEncryption? infrastructureEncryption = default,
+            bool? isWorkloadIdentityEnabled = default,
+            ManagedClusterSecurityProfileImageCleaner imageCleaner = default,
+            IEnumerable<byte[]> customCATrustCertificates = default,
+            bool? isImageIntegrityEnabled = default,
+            bool? isNodeRestrictionEnabled = default,
+            ServiceAccountImagePullProfile serviceAccountImagePullProfile = default)
+        {
+            return new ManagedClusterSecurityProfile(
+                defender, azureKeyVaultKms,
+                infrastructureEncryption is null ? default : new KubernetesResourceObjectEncryptionProfile(infrastructureEncryption, default),
+                isWorkloadIdentityEnabled is null ? default : new ManagedClusterSecurityProfileWorkloadIdentity(isWorkloadIdentityEnabled, default),
+                imageCleaner,
+                isImageIntegrityEnabled is null ? default : new ManagedClusterSecurityProfileImageIntegrity(isImageIntegrityEnabled, default),
+                isNodeRestrictionEnabled is null ? default : new ManagedClusterSecurityProfileNodeRestriction(isNodeRestrictionEnabled, default),
+                (customCATrustCertificates ?? new ChangeTrackingList<byte[]>()).ToList(),
+                serviceAccountImagePullProfile, default);
+        }
+
+        // Customizing the internal maintenance properties for AKS wire semantics
+        // makes the generator omit its primary flattened factory. Restore the GA
+        // optional prefix and append the new linked-window ID rather than leaving
+        // only an all-required binary shim. See https://github.com/Azure/azure-sdk-for-net/issues/65159.
+        /// <summary> Initializes a maintenance configuration for mocking. </summary>
+        /// <param name="id"> The resource ID. </param>
+        /// <param name="name"> The resource name. </param>
+        /// <param name="resourceType"> The resource type. </param>
+        /// <param name="systemData"> Resource system data. </param>
+        /// <param name="timesInWeek"> Allowed maintenance times. </param>
+        /// <param name="notAllowedTimes"> Excluded maintenance times. </param>
+        /// <param name="maintenanceWindow"> The inline or computed maintenance schedule. </param>
+        /// <param name="maintenanceWindowId"> The linked maintenance window ID. </param>
+        /// <returns> A maintenance configuration for mocking. </returns>
+        public static ContainerServiceMaintenanceConfigurationData ContainerServiceMaintenanceConfigurationData(
+            ResourceIdentifier id = default, string name = default,
+            ResourceType resourceType = default, SystemData systemData = default,
+            IEnumerable<ContainerServiceTimeInWeek> timesInWeek = default,
+            IEnumerable<ContainerServiceTimeSpan> notAllowedTimes = default,
+            ContainerServiceMaintenanceWindow maintenanceWindow = default,
+            ResourceIdentifier maintenanceWindowId = default)
+        {
+            return new ContainerServiceMaintenanceConfigurationData(id, name, resourceType, systemData,
+                timesInWeek is null && notAllowedTimes is null && maintenanceWindowId is null && maintenanceWindow is null
+                    ? default
+                    : new MaintenanceConfigurationProperties(
+                        (timesInWeek ?? new ChangeTrackingList<ContainerServiceTimeInWeek>()).ToList(),
+                        (notAllowedTimes ?? new ChangeTrackingList<ContainerServiceTimeSpan>()).ToList(),
+                        maintenanceWindowId, maintenanceWindow, default),
+                default);
+        }
+
+        // Generated compatibility overloads strip optional defaults when a new
+        // wrapper-based overload exists. Keep the shipped GA parameters first and
+        // append the new wrapper so omitted/named/null arguments remain callable.
+        /// <summary> Initializes a new instance of <see cref="Models.ManagedClusterStorageProfile"/> for mocking. </summary>
+        /// <param name="isDiskCsiDriverEnabled"> Whether to enable the Azure Disk CSI driver. </param>
+        /// <param name="isFileCsiDriverEnabled"> Whether to enable the Azure File CSI driver. </param>
+        /// <param name="isSnapshotControllerEnabled"> Whether to enable the snapshot controller. </param>
+        /// <param name="isBlobCsiDriverEnabled"> Whether to enable the Azure Blob CSI driver. </param>
+        /// <param name="diskCsiDriver"> Detailed disk driver settings, instead of <paramref name="isDiskCsiDriverEnabled"/>. </param>
+        /// <returns> A new storage profile for mocking. </returns>
+        public static ManagedClusterStorageProfile ManagedClusterStorageProfile(
+            bool? isDiskCsiDriverEnabled = default,
+            bool? isFileCsiDriverEnabled = default,
+            bool? isSnapshotControllerEnabled = default,
+            bool? isBlobCsiDriverEnabled = default,
+            ManagedClusterStorageProfileDiskCsiDriver diskCsiDriver = default)
+        {
+            if (isDiskCsiDriverEnabled.HasValue && diskCsiDriver != null)
+            {
+                throw new ArgumentException("Specify either the disk driver settings or its enabled flag, not both.", nameof(diskCsiDriver));
+            }
+            return new ManagedClusterStorageProfile(
+                diskCsiDriver ?? (isDiskCsiDriverEnabled is null ? default : new ManagedClusterStorageProfileDiskCsiDriver(isDiskCsiDriverEnabled, default, default)),
+                isFileCsiDriverEnabled is null ? default : new ManagedClusterStorageProfileFileCsiDriver(isFileCsiDriverEnabled, default),
+                isSnapshotControllerEnabled is null ? default : new ManagedClusterStorageProfileSnapshotController(isSnapshotControllerEnabled, default),
+                isBlobCsiDriverEnabled is null ? default : new ManagedClusterStorageProfileBlobCsiDriver(isBlobCsiDriverEnabled, default),
+                default);
+        }
+
+        // Preserve the GA networkIPAddresses name and optional resourceId before
+        // the preview arguments. The generated replacement accepts network instead
+        // and cannot bind old named calls; its GA shim makes both args mandatory.
+        /// <summary> Initializes a new instance of <see cref="Models.ContainerServiceMachineProperties"/> for mocking. </summary>
+        /// <param name="networkIPAddresses"> IPv4 and IPv6 addresses of the machine. </param>
+        /// <param name="resourceId"> The ARM resource ID of the underlying machine. </param>
+        /// <param name="network"> Detailed network settings, instead of <paramref name="networkIPAddresses"/>. </param>
+        /// <param name="hardware"> Machine hardware settings. </param>
+        /// <param name="operatingSystem"> Machine operating system settings. </param>
+        /// <param name="kubernetes"> Machine Kubernetes settings. </param>
+        /// <param name="mode"> The agent pool mode. </param>
+        /// <param name="security"> Machine security settings. </param>
+        /// <param name="priority"> The virtual machine priority. </param>
+        /// <param name="evictionPolicy"> The spot eviction policy. </param>
+        /// <param name="billingSpotMaxPrice"> The maximum spot price. </param>
+        /// <param name="nodeImageVersion"> The node image version. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="tags"> Machine tags. </param>
+        /// <param name="eTag"> The machine entity tag. </param>
+        /// <param name="status"> Machine status. </param>
+        /// <param name="localDnsProfile"> Local DNS settings. </param>
+        /// <param name="capacityReservationGroupId"> The capacity reservation group ID. </param>
+        /// <param name="isDisconnectToleranceEnabled"> Whether disconnect tolerance is enabled. </param>
+        /// <returns> A new machine properties instance for mocking. </returns>
+        public static ContainerServiceMachineProperties ContainerServiceMachineProperties(
+            IEnumerable<ContainerServiceMachineIPAddress> networkIPAddresses = null,
+            ResourceIdentifier resourceId = null,
+            ContainerServiceMachineNetworkProperties network = default,
+            ContainerServiceMachineHardwareProfile hardware = default,
+            ContainerServiceMachineOSProfile operatingSystem = default,
+            ContainerServiceMachineKubernetesProfile kubernetes = default,
+            AgentPoolMode? mode = default,
+            ContainerServiceMachineSecurityProfile security = default,
+            ScaleSetPriority? priority = default,
+            ScaleSetEvictionPolicy? evictionPolicy = default,
+            float? billingSpotMaxPrice = default,
+            string nodeImageVersion = default,
+            string provisioningState = default,
+            IDictionary<string, string> tags = default,
+            ETag? eTag = default,
+            ContainerServiceMachineStatus status = default,
+            LocalDnsProfile localDnsProfile = default,
+            ResourceIdentifier capacityReservationGroupId = default,
+            bool? isDisconnectToleranceEnabled = default)
+        {
+            if (networkIPAddresses != null && network != null)
+            {
+                throw new ArgumentException("Specify either the network settings or its IP addresses, not both.", nameof(network));
+            }
+            return new ContainerServiceMachineProperties(
+                network ?? (networkIPAddresses is null ? default : ContainerServiceMachineNetworkProperties(ipAddresses: networkIPAddresses)),
+                resourceId, hardware, operatingSystem, kubernetes, mode, security, priority,
+                evictionPolicy, billingSpotMaxPrice is null ? default : new MachineBillingProfile(billingSpotMaxPrice, default), nodeImageVersion, provisioningState,
+                tags ?? new ChangeTrackingDictionary<string, string>(), eTag, status, localDnsProfile,
+                capacityReservationGroupId is null ? default : new CapacityReservation(new CapacityReservationGroup(capacityReservationGroupId, default), default),
+                isDisconnectToleranceEnabled is null ? default : new MachineFlexNodesProfile(new DisconnectToleranceProfile(isDisconnectToleranceEnabled, default), default),
+                default);
+        }
+
+        // New preview fields inserted before GA optional parameters bind positional
+        // calls to the wrong fields. Append them; retain the generated GA binary
+        // overloads. See https://github.com/Azure/azure-sdk-for-net/issues/65616.
+        /// <summary> Initializes an agent pool network profile for mocking. </summary>
+        /// <param name="nodePublicIPTags"> Public IP tags. </param>
+        /// <param name="allowedHostPorts"> Allowed host ports. </param>
+        /// <param name="applicationSecurityGroups"> Application security group IDs. </param>
+        /// <param name="dranetMode"> The DRANET mode. </param>
+        /// <param name="nodePublicIPPrefixIds"> Node public IP prefix IDs. </param>
+        /// <param name="secondaryNetworkInterfaces"> Secondary network interfaces. </param>
+        /// <returns> A network profile for mocking. </returns>
+        public static AgentPoolNetworkProfile AgentPoolNetworkProfile(
+            IEnumerable<ContainerServiceIPTag> nodePublicIPTags = default,
+            IEnumerable<AgentPoolNetworkPortRange> allowedHostPorts = default,
+            IEnumerable<ResourceIdentifier> applicationSecurityGroups = default,
+            DranetMode? dranetMode = default,
+            IEnumerable<ResourceIdentifier> nodePublicIPPrefixIds = default,
+            IEnumerable<AgentPoolNetworkInterface> secondaryNetworkInterfaces = default)
+        {
+            return new AgentPoolNetworkProfile(
+                (nodePublicIPTags ?? new ChangeTrackingList<ContainerServiceIPTag>()).ToList(),
+                (nodePublicIPPrefixIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                (allowedHostPorts ?? new ChangeTrackingList<AgentPoolNetworkPortRange>()).ToList(),
+                (applicationSecurityGroups ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                (secondaryNetworkInterfaces ?? new ChangeTrackingList<AgentPoolNetworkInterface>()).ToList(),
+                dranetMode is null ? default : new DRANETProfile(dranetMode, default), default);
+        }
+
+        // Inserting effectiveNoProxy before trustedCA breaks GA positional calls.
+        // Append the preview field while keeping the five GA optional arguments.
+        /// <summary> Initializes HTTP proxy settings for mocking. </summary>
+        /// <param name="httpProxy"> The HTTP proxy. </param>
+        /// <param name="httpsProxy"> The HTTPS proxy. </param>
+        /// <param name="noProxy"> Endpoints that bypass the proxy. </param>
+        /// <param name="trustedCA"> The trusted CA certificate. </param>
+        /// <param name="isHttpProxyEnabled"> Whether the proxy is enabled. </param>
+        /// <param name="effectiveNoProxy"> Effective endpoints that bypass the proxy. </param>
+        /// <returns> HTTP proxy settings for mocking. </returns>
+        public static ManagedClusterHttpProxyConfig ManagedClusterHttpProxyConfig(
+            string httpProxy = default, string httpsProxy = default,
+            IEnumerable<string> noProxy = default, string trustedCA = default,
+            bool? isHttpProxyEnabled = default, IEnumerable<string> effectiveNoProxy = default)
+        {
+            return new ManagedClusterHttpProxyConfig(httpProxy, httpsProxy,
+                (noProxy ?? new ChangeTrackingList<string>()).ToList(),
+                (effectiveNoProxy ?? new ChangeTrackingList<string>()).ToList(),
+                trustedCA, isHttpProxyEnabled, default);
+        }
+
+        // Preview connectivity/NAT fields otherwise move the GA NAT profile and
+        // every following positional argument. Keep the entire GA prefix intact.
+        /// <summary> Initializes a cluster network profile for mocking. </summary>
+        /// <param name="networkPlugin"> The network plugin. </param>
+        /// <param name="networkPluginMode"> The network plugin mode. </param>
+        /// <param name="networkPolicy"> The network policy. </param>
+        /// <param name="networkMode"> The network mode. </param>
+        /// <param name="networkDataplane"> The network data plane. </param>
+        /// <param name="advancedNetworking"> Advanced networking settings. </param>
+        /// <param name="podCidr"> The pod CIDR. </param>
+        /// <param name="serviceCidr"> The service CIDR. </param>
+        /// <param name="dnsServiceIP"> The DNS service IP address. </param>
+        /// <param name="outboundType"> The outbound type. </param>
+        /// <param name="loadBalancerSku"> The load balancer SKU. </param>
+        /// <param name="loadBalancerProfile"> Load balancer settings. </param>
+        /// <param name="natGatewayProfile"> NAT gateway settings. </param>
+        /// <param name="isStaticEgressGatewayAddonEnabled"> Whether static egress is enabled. </param>
+        /// <param name="podCidrs"> Pod CIDRs. </param>
+        /// <param name="serviceCidrs"> Service CIDRs. </param>
+        /// <param name="networkIPFamilies"> Network IP families. </param>
+        /// <param name="clusterApiConnectivityProfile"> Cluster API connectivity settings. </param>
+        /// <param name="natGatewayId"> The NAT gateway resource ID. </param>
+        /// <param name="podLinkLocalAccess"> Pod link-local access settings. </param>
+        /// <param name="kubeProxyConfig"> Kube-proxy settings. </param>
+        /// <returns> A cluster network profile for mocking. </returns>
+        public static ContainerServiceNetworkProfile ContainerServiceNetworkProfile(
+            ContainerServiceNetworkPlugin? networkPlugin = default,
+            ContainerServiceNetworkPluginMode? networkPluginMode = default,
+            ContainerServiceNetworkPolicy? networkPolicy = default,
+            ContainerServiceNetworkMode? networkMode = default,
+            NetworkDataplane? networkDataplane = default,
+            ManagedClusterAdvancedNetworking advancedNetworking = default,
+            string podCidr = default, string serviceCidr = default, string dnsServiceIP = default,
+            ContainerServiceOutboundType? outboundType = default,
+            ContainerServiceLoadBalancerSku? loadBalancerSku = default,
+            ManagedClusterLoadBalancerProfile loadBalancerProfile = default,
+            ManagedClusterNatGatewayProfile natGatewayProfile = default,
+            bool? isStaticEgressGatewayAddonEnabled = default,
+            IEnumerable<string> podCidrs = default, IEnumerable<string> serviceCidrs = default,
+            IEnumerable<ContainerServiceIPFamily> networkIPFamilies = default,
+            ClusterApiConnectivityProfile clusterApiConnectivityProfile = default,
+            ResourceIdentifier natGatewayId = default,
+            AgentPoolPodLinkLocalAccess? podLinkLocalAccess = default,
+            ContainerServiceNetworkProfileKubeProxyConfig kubeProxyConfig = default)
+        {
+            return new ContainerServiceNetworkProfile(networkPlugin, networkPluginMode,
+                networkPolicy, networkMode, networkDataplane, advancedNetworking,
+                podCidr, serviceCidr, dnsServiceIP, outboundType, loadBalancerSku,
+                loadBalancerProfile, clusterApiConnectivityProfile, natGatewayProfile, natGatewayId,
+                isStaticEgressGatewayAddonEnabled is null ? default : new ManagedClusterStaticEgressGatewayProfile(isStaticEgressGatewayAddonEnabled, default),
+                (podCidrs ?? new ChangeTrackingList<string>()).ToList(),
+                (serviceCidrs ?? new ChangeTrackingList<string>()).ToList(),
+                (networkIPFamilies ?? new ChangeTrackingList<ContainerServiceIPFamily>()).ToList(),
+                podLinkLocalAccess, kubeProxyConfig, default);
+        }
+
         /// <summary> Initializes a new instance of <see cref="Models.ManagedClusterAccessProfile"/> for mocking. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -818,8 +1113,9 @@ namespace Azure.ResourceManager.ContainerService.Models
         }
 
         // Keep the 1.11.0 overload: preview nests the override under ClusterUpgradeSettings.
+        // It must remain visible because it is the shipped GA signature, not just
+        // a historical binary shim; hiding it removes the GA overload from discovery.
         /// <summary> Initializes a new instance of <see cref="ContainerService.ContainerServiceManagedClusterData"/> for mocking. </summary>
-        [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerServiceManagedClusterData ContainerServiceManagedClusterData(
             ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData,
             IDictionary<string, string> tags, AzureLocation location, string provisioningState, int? maxAgentPools,

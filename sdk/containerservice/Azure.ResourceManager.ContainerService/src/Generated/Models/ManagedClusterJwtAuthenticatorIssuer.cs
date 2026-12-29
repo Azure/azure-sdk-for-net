@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="uri"> The issuer URL. The URL must begin with the scheme https and cannot contain a query string or fragment. This must match the "iss" claim in the presented JWT, and the issuer returned from discovery. </param>
         /// <param name="audiences"> The set of acceptable audiences the JWT must be issued to. At least one is required. When multiple is set, AudienceMatchPolicy is used in API Server configuration. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="uri"/> or <paramref name="audiences"/> is null. </exception>
-        public ManagedClusterJwtAuthenticatorIssuer(string uri, IEnumerable<string> audiences)
+        public ManagedClusterJwtAuthenticatorIssuer(Uri uri, IEnumerable<string> audiences)
         {
             Argument.AssertNotNull(uri, nameof(uri));
             Argument.AssertNotNull(audiences, nameof(audiences));
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="uri"> The issuer URL. The URL must begin with the scheme https and cannot contain a query string or fragment. This must match the "iss" claim in the presented JWT, and the issuer returned from discovery. </param>
         /// <param name="audiences"> The set of acceptable audiences the JWT must be issued to. At least one is required. When multiple is set, AudienceMatchPolicy is used in API Server configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedClusterJwtAuthenticatorIssuer(string uri, IList<string> audiences, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedClusterJwtAuthenticatorIssuer(Uri uri, IList<string> audiences, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Uri = uri;
             Audiences = audiences;
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> The issuer URL. The URL must begin with the scheme https and cannot contain a query string or fragment. This must match the "iss" claim in the presented JWT, and the issuer returned from discovery. </summary>
         [WirePath("url")]
-        public string Uri { get; set; }
+        public Uri Uri { get; set; }
 
         /// <summary> The set of acceptable audiences the JWT must be issued to. At least one is required. When multiple is set, AudienceMatchPolicy is used in API Server configuration. </summary>
         [WirePath("audiences")]

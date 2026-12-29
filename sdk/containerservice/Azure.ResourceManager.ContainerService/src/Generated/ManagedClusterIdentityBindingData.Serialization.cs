@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.ContainerService
             ResourceType resourceType = default;
             SystemData systemData = default;
             ManagedClusterIdentityBindingProperties properties = default;
-            string managedBy = default;
+            ResourceIdentifier managedBy = default;
             ETag? eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -206,7 +206,11 @@ namespace Azure.ResourceManager.ContainerService
                 }
                 if (prop.NameEquals("managedBy"u8))
                 {
-                    managedBy = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    managedBy = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("eTag"u8))

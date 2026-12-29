@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="targetAgentPoolName"> Target agent pool name. </param>
         /// <param name="bootstrapTokenDetail"> Bootstrap token for node enrollment. Do not cache or log. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentPoolBootstrapAzureConfig(string resourceManagerEndpoint, BootstrapTargetCluster targetCluster, string targetAgentPoolName, BootstrapTokenInfo bootstrapTokenDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentPoolBootstrapAzureConfig(Uri resourceManagerEndpoint, BootstrapTargetCluster targetCluster, string targetAgentPoolName, BootstrapTokenInfo bootstrapTokenDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResourceManagerEndpoint = resourceManagerEndpoint;
             TargetCluster = targetCluster;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Azure Resource Manager endpoint for the cloud environment. </summary>
         [WirePath("resourceManagerEndpoint")]
-        public string ResourceManagerEndpoint { get; }
+        public Uri ResourceManagerEndpoint { get; }
 
         /// <summary> Target cluster identity. </summary>
         [WirePath("targetCluster")]

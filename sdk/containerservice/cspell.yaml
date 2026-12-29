@@ -2,6 +2,7 @@ import:
   - ../../.vscode/cspell.json
 words:
   - cuda
+  - mebibytes
   - veth
 overrides:
   - filename: '**/sdk/containerservice/Azure.ResourceManager.ContainerService/**/*.cs'

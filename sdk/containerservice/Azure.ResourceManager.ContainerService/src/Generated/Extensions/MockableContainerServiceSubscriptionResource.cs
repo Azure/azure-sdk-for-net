@@ -678,13 +678,13 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ContainerServiceNodeImageVersion"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ContainerServiceNodeImageVersion> GetNodeImageVersionsAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ContainerServiceNodeImageVersion> GetContainerServiceNodeImageVersionsAsync(AzureLocation location, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceOperationGroup.GetNodeImageVersionsAsyncCollectionResultOfT(ContainerServiceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetNodeImageVersions");
+            return new ContainerServiceOperationGroup.GetContainerServiceNodeImageVersionsAsyncCollectionResultOfT(ContainerServiceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetContainerServiceNodeImageVersions");
         }
 
         /// <summary>
@@ -707,13 +707,13 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ContainerServiceNodeImageVersion"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ContainerServiceNodeImageVersion> GetNodeImageVersions(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual Pageable<ContainerServiceNodeImageVersion> GetContainerServiceNodeImageVersions(AzureLocation location, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceOperationGroup.GetNodeImageVersionsCollectionResultOfT(ContainerServiceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetNodeImageVersions");
+            return new ContainerServiceOperationGroup.GetContainerServiceNodeImageVersionsCollectionResultOfT(ContainerServiceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetContainerServiceNodeImageVersions");
         }
 
         /// <summary>
@@ -737,19 +737,19 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <param name="includeExtendedLocations"> To Include Extended Locations information or not in the response. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ContainerServiceVmSku"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ContainerServiceVmSku> GetVmSkusAsync(AzureLocation location, bool? includeExtendedLocations = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ContainerServiceVmSku> GetContainerServiceVmSkusAsync(AzureLocation location, bool? includeExtendedLocations = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new VmSkusOperationGroup.GetVmSkusAsyncCollectionResultOfT(
+            return new VmSkusOperationGroup.GetContainerServiceVmSkusAsyncCollectionResultOfT(
                 VmSkusOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,
                 includeExtendedLocations,
                 context,
-                "MockableContainerServiceSubscriptionResource.GetVmSkus");
+                "MockableContainerServiceSubscriptionResource.GetContainerServiceVmSkus");
         }
 
         /// <summary>
@@ -773,19 +773,19 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <param name="includeExtendedLocations"> To Include Extended Locations information or not in the response. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ContainerServiceVmSku"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ContainerServiceVmSku> GetVmSkus(AzureLocation location, bool? includeExtendedLocations = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<ContainerServiceVmSku> GetContainerServiceVmSkus(AzureLocation location, bool? includeExtendedLocations = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new VmSkusOperationGroup.GetVmSkusCollectionResultOfT(
+            return new VmSkusOperationGroup.GetContainerServiceVmSkusCollectionResultOfT(
                 VmSkusOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,
                 includeExtendedLocations,
                 context,
-                "MockableContainerServiceSubscriptionResource.GetVmSkus");
+                "MockableContainerServiceSubscriptionResource.GetContainerServiceVmSkus");
         }
     }
 }

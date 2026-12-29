@@ -24,12 +24,12 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Initializes a new instance of <see cref="KubeletReservedResources"/>. </summary>
         /// <param name="cpuMillicores"> The amount of CPU reserved for Kubernetes system daemons, in millicores. Must be greater than or equal to 140. For example, a value of 200 means 200m (0.2 CPU cores). </param>
-        /// <param name="memoryMB"> The amount of memory reserved for Kubernetes system daemons, in MiB. Must be greater than or equal to 750. </param>
+        /// <param name="memoryInMebibytes"> The amount of memory reserved for Kubernetes system daemons, in MiB. Must be greater than or equal to 750. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KubeletReservedResources(int? cpuMillicores, int? memoryMB, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal KubeletReservedResources(int? cpuMillicores, int? memoryInMebibytes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CpuMillicores = cpuMillicores;
-            MemoryMB = memoryMB;
+            MemoryInMebibytes = memoryInMebibytes;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -39,6 +39,6 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> The amount of memory reserved for Kubernetes system daemons, in MiB. Must be greater than or equal to 750. </summary>
         [WirePath("memoryMB")]
-        public int? MemoryMB { get; set; }
+        public int? MemoryInMebibytes { get; set; }
     }
 }

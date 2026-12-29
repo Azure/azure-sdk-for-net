@@ -3,6 +3,7 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text.Json;
@@ -13,6 +14,153 @@ namespace Azure.ResourceManager.ContainerService.Tests
 {
     public class ContainerServiceModelFactoryTests
     {
+        [Test]
+        public void StorageFactoryPreservesGaOptionalAndPositionalArguments()
+        {
+            Assert.IsNull(ArmContainerServiceModelFactory.ManagedClusterStorageProfile().IsDiskCsiDriverEnabled);
+            Assert.IsTrue(ArmContainerServiceModelFactory.ManagedClusterStorageProfile(isDiskCsiDriverEnabled: true).IsDiskCsiDriverEnabled);
+            Assert.IsTrue(ArmContainerServiceModelFactory.ManagedClusterStorageProfile(isFileCsiDriverEnabled: true).IsFileCsiDriverEnabled);
+            Assert.IsNull(ArmContainerServiceModelFactory.ManagedClusterStorageProfile(null).IsDiskCsiDriverEnabled);
+            var profile = ArmContainerServiceModelFactory.ManagedClusterStorageProfile(null, true, false, null);
+            Assert.IsTrue(profile.IsFileCsiDriverEnabled);
+            Assert.IsFalse(profile.IsSnapshotControllerEnabled);
+            var disk = new ManagedClusterStorageProfileDiskCsiDriver();
+            Assert.AreSame(disk, ArmContainerServiceModelFactory.ManagedClusterStorageProfile(diskCsiDriver: disk).DiskCsiDriver);
+            Assert.Throws<ArgumentException>(() => ArmContainerServiceModelFactory.ManagedClusterStorageProfile(isDiskCsiDriverEnabled: true, diskCsiDriver: disk));
+        }
+
+        [Test]
+        public void MachineFactoryPreservesGaOptionalAndPositionalArguments()
+        {
+            var address = ArmContainerServiceModelFactory.ContainerServiceMachineIPAddress();
+            var addresses = new[] { address };
+            Assert.IsNull(ArmContainerServiceModelFactory.ContainerServiceMachineProperties().ResourceId);
+            Assert.IsNull(ArmContainerServiceModelFactory.ContainerServiceMachineProperties(null).ResourceId);
+            CollectionAssert.AreEqual(addresses, ArmContainerServiceModelFactory.ContainerServiceMachineProperties(networkIPAddresses: addresses).NetworkIPAddresses);
+            CollectionAssert.AreEqual(addresses, ArmContainerServiceModelFactory.ContainerServiceMachineProperties(addresses).NetworkIPAddresses);
+            var id = new Azure.Core.ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/vm");
+            Assert.AreEqual(id, ArmContainerServiceModelFactory.ContainerServiceMachineProperties(resourceId: id).ResourceId);
+            Assert.AreEqual(id, ArmContainerServiceModelFactory.ContainerServiceMachineProperties(addresses, id).ResourceId);
+            var network = new ContainerServiceMachineNetworkProperties();
+            Assert.AreSame(network, ArmContainerServiceModelFactory.ContainerServiceMachineProperties(network: network).Network);
+            Assert.Throws<ArgumentException>(() => ArmContainerServiceModelFactory.ContainerServiceMachineProperties(networkIPAddresses: addresses, network: network));
+        }
+
+        [Test]
+        public void IdentityAndSecurityFactoriesPreserveGaPrefixes()
+        {
+            var eTag = new ETag("test");
+            var manager = new Azure.Core.ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ContainerService/managedClusters/cluster");
+            Assert.AreEqual(eTag, ArmContainerServiceModelFactory.ManagedClusterIdentityBindingData(
+                null, null, default, null, null, eTag).ETag);
+            var identity = ArmContainerServiceModelFactory.ManagedClusterIdentityBindingData(eTag: eTag, managedBy: manager);
+            Assert.AreEqual(eTag, identity.ETag);
+            Assert.AreEqual(manager, identity.ManagedBy);
+            Assert.IsNull(ArmContainerServiceModelFactory.ManagedClusterIdentityBindingData().ETag);
+
+            var certificates = new[] { new byte[] { 1, 2, 3 } };
+            CollectionAssert.AreEqual(certificates, ArmContainerServiceModelFactory.ManagedClusterSecurityProfile(
+                null, null, null, null, null, certificates).CustomCATrustCertificates);
+            var security = ArmContainerServiceModelFactory.ManagedClusterSecurityProfile(
+                customCATrustCertificates: certificates, isImageIntegrityEnabled: true);
+            CollectionAssert.AreEqual(certificates, security.CustomCATrustCertificates);
+            Assert.IsTrue(security.IsImageIntegrityEnabled);
+        }
+
+        [Test]
+        public void NetworkAndProxyFactoriesPreserveGaPositionalPrefixes()
+        {
+            var port = new AgentPoolNetworkPortRange();
+            var profile = ArmContainerServiceModelFactory.AgentPoolNetworkProfile(null, new[] { port });
+            CollectionAssert.AreEqual(new[] { port }, profile.AllowedHostPorts);
+            var nat = new ManagedClusterNatGatewayProfile();
+            var cluster = ArmContainerServiceModelFactory.ContainerServiceNetworkProfile(
+                null, null, null, null, null, null, null, null, null, null, null, null, nat);
+            Assert.AreSame(nat, cluster.NatGatewayProfile);
+            var proxy = ArmContainerServiceModelFactory.ManagedClusterHttpProxyConfig(null, null, null, "certificate");
+            Assert.AreEqual("certificate", proxy.TrustedCA);
+            Assert.IsEmpty(ArmContainerServiceModelFactory.AgentPoolNetworkProfile(allowedHostPorts: new[] { port }).NodePublicIPPrefixIds);
+            Assert.AreSame(nat, ArmContainerServiceModelFactory.ContainerServiceNetworkProfile(natGatewayProfile: nat).NatGatewayProfile);
+            Assert.AreEqual("certificate", ArmContainerServiceModelFactory.ManagedClusterHttpProxyConfig(trustedCA: "certificate").TrustedCA);
+        }
+
+        [Test]
+        public void MachineConstructorCopiesZonesIntoWireRequest()
+        {
+            var zones = new List<string> { "1", "2" };
+            var machine = new ContainerServiceMachineData(zones);
+            zones.Clear();
+
+            CollectionAssert.AreEqual(new[] { "1", "2" }, machine.Zones);
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(machine, new ModelReaderWriterOptions("W")).ToString());
+            Assert.AreEqual("1", json.RootElement.GetProperty("zones")[0].GetString());
+            Assert.IsEmpty(new ContainerServiceMachineData().Zones);
+            Assert.Throws<ArgumentNullException>(() => new ContainerServiceMachineData(null));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void LinkedMaintenanceWindowIsComputedOnlyOnWire(bool linked)
+        {
+            var id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ContainerService/maintenanceWindows/window";
+            Assert.IsNull(ArmContainerServiceModelFactory.ContainerServiceMaintenanceConfigurationData().MaintenanceWindow);
+            Assert.AreEqual(id, ArmContainerServiceModelFactory.ContainerServiceMaintenanceConfigurationData(
+                maintenanceWindowId: new Azure.Core.ResourceIdentifier(id)).MaintenanceWindowId.ToString());
+            var configuration = ModelReaderWriter.Read<ContainerServiceMaintenanceConfigurationData>(BinaryData.FromString(
+                "{\"properties\":{\"maintenanceWindow\":{\"durationHours\":4},\"timeInWeek\":[{\"day\":\"Monday\",\"hourSlots\":[1]}],\"futureField\":\"preserved\"" +
+                (linked ? ",\"maintenanceWindowId\":\"" + id + "\"" : "") + "}}"));
+
+            using var persisted = JsonDocument.Parse(ModelReaderWriter.Write(configuration).ToString());
+            Assert.IsTrue(persisted.RootElement.GetProperty("properties").TryGetProperty("maintenanceWindow", out _));
+            Assert.AreEqual("preserved", persisted.RootElement.GetProperty("properties").GetProperty("futureField").GetString());
+            using var wire = JsonDocument.Parse(ModelReaderWriter.Write(configuration, new ModelReaderWriterOptions("W")).ToString());
+            var properties = wire.RootElement.GetProperty("properties");
+            Assert.AreEqual(!linked, properties.TryGetProperty("maintenanceWindow", out _));
+            Assert.AreEqual(linked, properties.TryGetProperty("maintenanceWindowId", out _));
+            Assert.AreEqual(1, properties.GetProperty("timeInWeek")[0].GetProperty("hourSlots")[0].GetInt32());
+            Assert.IsFalse(properties.TryGetProperty("futureField", out _));
+        }
+
+        [TestCase("Arm", typeof(UpgradeInsightArmImpactedResourceReference))]
+        [TestCase("Kubernetes", typeof(UpgradeInsightKubernetesImpactedResourceReference))]
+        public void UpgradeInsightPayloadNamesPreserveDiscriminator(string kind, Type expectedType)
+        {
+            var resourceId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/vm";
+            var json = BinaryData.FromString(
+                $"{{\"kind\":\"{kind}\",\"resourceType\":\"Pod\",\"resourceId\":\"{resourceId}\",\"namespace\":\"default\",\"name\":\"pod\"}}");
+            var payload = ModelReaderWriter.Read<UpgradeInsightImpactedResourceReference>(json);
+
+            Assert.IsInstanceOf(expectedType, payload);
+            using var result = JsonDocument.Parse(ModelReaderWriter.Write(payload).ToString());
+            Assert.AreEqual(kind, result.RootElement.GetProperty("kind").GetString());
+            Assert.AreEqual("Pod", result.RootElement.GetProperty("resourceType").GetString());
+            if (payload is UpgradeInsightArmImpactedResourceReference arm)
+            {
+                Assert.AreEqual(resourceId, arm.ResourceId.ToString());
+                Assert.AreEqual(resourceId, result.RootElement.GetProperty("resourceId").GetString());
+            }
+            else
+            {
+                var kubernetes = (UpgradeInsightKubernetesImpactedResourceReference)payload;
+                Assert.AreEqual("default", kubernetes.Namespace);
+                Assert.AreEqual("pod", kubernetes.Name);
+                Assert.AreEqual("default", result.RootElement.GetProperty("namespace").GetString());
+                Assert.AreEqual("pod", result.RootElement.GetProperty("name").GetString());
+            }
+        }
+
+        [Test]
+        public void UpgradeInsightPayloadPreservesUnknownDiscriminator()
+        {
+            var payload = ModelReaderWriter.Read<UpgradeInsightImpactedResourceReference>(
+                BinaryData.FromString("{\"kind\":\"Future\",\"resourceType\":\"Custom\",\"futureField\":\"value\"}"));
+
+            using var result = JsonDocument.Parse(ModelReaderWriter.Write(payload).ToString());
+            Assert.AreEqual("Future", result.RootElement.GetProperty("kind").GetString());
+            Assert.AreEqual("Custom", result.RootElement.GetProperty("resourceType").GetString());
+            Assert.AreEqual("value", result.RootElement.GetProperty("futureField").GetString());
+        }
+
         [Test]
         public void SecurityProfileFactoryPreservesPositionalNullArguments()
         {

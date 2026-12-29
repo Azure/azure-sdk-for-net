@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             if (options.Format != "W" && Optional.IsDefined(ResourceManagerEndpoint))
             {
                 writer.WritePropertyName("resourceManagerEndpoint"u8);
-                writer.WriteStringValue(ResourceManagerEndpoint);
+                writer.WriteStringValue(ResourceManagerEndpoint.AbsoluteUri);
             }
             if (options.Format != "W" && Optional.IsDefined(TargetCluster))
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             {
                 return null;
             }
-            string resourceManagerEndpoint = default;
+            Uri resourceManagerEndpoint = default;
             BootstrapTargetCluster targetCluster = default;
             string targetAgentPoolName = default;
             BootstrapTokenInfo bootstrapTokenDetail = default;
@@ -145,7 +145,11 @@ namespace Azure.ResourceManager.ContainerService.Models
             {
                 if (prop.NameEquals("resourceManagerEndpoint"u8))
                 {
-                    resourceManagerEndpoint = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    resourceManagerEndpoint = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("targetCluster"u8))

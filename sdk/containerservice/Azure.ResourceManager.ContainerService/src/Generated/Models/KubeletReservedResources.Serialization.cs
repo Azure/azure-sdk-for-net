@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.ContainerService.Models
                 writer.WritePropertyName("cpuMillicores"u8);
                 writer.WriteNumberValue(CpuMillicores.Value);
             }
-            if (Optional.IsDefined(MemoryMB))
+            if (Optional.IsDefined(MemoryInMebibytes))
             {
                 writer.WritePropertyName("memoryMB"u8);
-                writer.WriteNumberValue(MemoryMB.Value);
+                writer.WriteNumberValue(MemoryInMebibytes.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 return null;
             }
             int? cpuMillicores = default;
-            int? memoryMB = default;
+            int? memoryInMebibytes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    memoryMB = prop.Value.GetInt32();
+                    memoryInMebibytes = prop.Value.GetInt32();
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new KubeletReservedResources(cpuMillicores, memoryMB, additionalBinaryDataProperties);
+            return new KubeletReservedResources(cpuMillicores, memoryInMebibytes, additionalBinaryDataProperties);
         }
     }
 }

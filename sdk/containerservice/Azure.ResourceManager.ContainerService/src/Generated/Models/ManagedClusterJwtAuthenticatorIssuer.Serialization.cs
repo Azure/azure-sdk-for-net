@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 throw new FormatException($"The model {nameof(ManagedClusterJwtAuthenticatorIssuer)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("url"u8);
-            writer.WriteStringValue(Uri);
+            writer.WriteStringValue(Uri.AbsoluteUri);
             writer.WritePropertyName("audiences"u8);
             writer.WriteStartArray();
             foreach (string item in Audiences)
@@ -135,14 +135,14 @@ namespace Azure.ResourceManager.ContainerService.Models
             {
                 return null;
             }
-            string uri = default;
+            Uri uri = default;
             IList<string> audiences = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("url"u8))
                 {
-                    uri = prop.Value.GetString();
+                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("audiences"u8))

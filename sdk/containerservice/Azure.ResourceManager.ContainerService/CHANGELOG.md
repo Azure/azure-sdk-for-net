@@ -7,10 +7,14 @@
 - Updated the AKS API version to `2026-10-02-preview`.
 - Added disconnect-tolerance settings for FlexNode agent pools and machines.
 - Added upgrade gating for clusters and agent pools, and component versions grouped by Kubernetes release in agent pool upgrade profiles.
+- Added upgrade insight generation and queries, including impacted-resource references.
+- Added machine create/update, deletion, and bootstrap-data operations, with machine zones and hardware, operating system, and Kubernetes settings.
+- Added application load balancing, Quick Attach Detach, and autoscaling for managed add-ons.
+- Added linked maintenance windows, identity bindings, JWT authenticators, and regional node-image and VM SKU discovery.
 
-### Breaking Changes
+### Other Changes
 
-These changes affect callers upgrading from `1.11.0-beta.1`, not the `1.11.0` stable release:
+Beta migration notes: these changes affect callers upgrading from `1.11.0-beta.1`, not the `1.11.0` stable release:
 
 - `BootstrapKubeletConfig.CaCertData` is now `CACertificateData`. The model factory parameter changed from `caCertData` to `caCertificateData`.
 - On `AgentPoolUpgradeSettings` and `ClusterUpgradeSettings`, use `IsUpgradeGatingEnabled` instead of `IsEnabled`. The model factory parameter changed from `isEnabled` to `isUpgradeGatingEnabled`.
@@ -18,6 +22,11 @@ These changes affect callers upgrading from `1.11.0-beta.1`, not the `1.11.0` st
 - `ManagedClusterLoadBalancerLabelSelector` and `ManagedClusterLoadBalancerLabelSelectorRequirement` are now `ManagedClusterLabelSelector` and `ManagedClusterLabelSelectorRequirement`.
 - `ContainerServiceVmSku.Locations` and `ContainerServiceVmSkuRestrictionInfo.Locations` now return `IReadOnlyList<AzureLocation>` instead of `IReadOnlyList<string>`. Use `AzureLocation.Name` for the region name.
 - `SoftEvictionThreshold` and `SoftEvictionGracePeriod` are now `KubeletSoftEvictionThreshold` and `KubeletSoftEvictionGracePeriod`. The property names on `KubeletConfig` are unchanged.
+- Upgrade-insight impacted-resource models use the `UpgradeInsightImpactedResourceReference`, `UpgradeInsightArmImpactedResourceReference`, and `UpgradeInsightKubernetesImpactedResourceReference` names.
+- `KubeletReservedResources.MemoryMB` is now `MemoryInMebibytes`, with factory parameter `memoryInMebibytes`; its `memoryMB` JSON field is unchanged.
+- `ManagedClusterIdentityBindingData.ManagedBy` uses `ResourceIdentifier`. The JWT issuer URL and bootstrap ARM endpoint use `Uri`.
+- Subscription discovery methods are named `GetContainerServiceVmSkus` and `GetContainerServiceNodeImageVersions`, including their async counterparts. Maintenance-window tags updates use the `containerServiceTagsObject` body parameter.
+- Use `TransitEncryptionType.Mtls` for the `mTLS` wire value.
 
 ## 1.11.0 (2026-12-22)
 

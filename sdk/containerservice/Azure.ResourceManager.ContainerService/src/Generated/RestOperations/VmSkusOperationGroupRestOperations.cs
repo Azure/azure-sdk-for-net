@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ContainerService
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetVmSkusRequest(Guid subscriptionId, AzureLocation location, bool? includeExtendedLocations, RequestContext context)
+        internal HttpMessage CreateGetContainerServiceVmSkusRequest(Guid subscriptionId, AzureLocation location, bool? includeExtendedLocations, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.ContainerService
             return message;
         }
 
-        internal HttpMessage CreateNextGetVmSkusRequest(Uri nextPage, Guid subscriptionId, AzureLocation location, bool? includeExtendedLocations, RequestContext context)
+        internal HttpMessage CreateNextGetContainerServiceVmSkusRequest(Uri nextPage, Guid subscriptionId, AzureLocation location, bool? includeExtendedLocations, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
