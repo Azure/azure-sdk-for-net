@@ -13,6 +13,7 @@ namespace Azure.AI.Translation.Text
     internal static class UriExtensions
     {
         private const string PLATFORM_HOST = "cognitiveservices";
+        private const string FOUNDRY_HOST_SUFFIX = ".services.ai.azure.com";
 
         /// <summary>
         /// Checks the uri and decides whether it is platform host.
@@ -21,7 +22,8 @@ namespace Azure.AI.Translation.Text
         /// <returns>True - uri is pointing to platform. False otherwise.</returns>
         internal static bool IsPlatformHost(this Uri uri)
         {
-            return uri.Host?.Contains(PLATFORM_HOST) == true;
+            return uri.Host?.Contains(PLATFORM_HOST) == true
+                || uri.Host?.EndsWith(FOUNDRY_HOST_SUFFIX, StringComparison.OrdinalIgnoreCase) == true;
         }
     }
 }
