@@ -35,6 +35,8 @@ namespace Azure.Provisioning.RedisEnterprise
             public static readonly string V2026_02_01_PREVIEW;
             public static readonly string V2026_05_01_PREVIEW;
             public static readonly string V2026_06_01_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class AccessPolicyAssignmentProvisioningError : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -85,6 +87,7 @@ namespace Azure.Provisioning.RedisEnterprise
     {
         public RedisEnterpriseCluster(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.RedisEnterprise.RedisEnterpriseCustomerManagedKeyEncryption CustomerManagedKeyEncryption { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.RedisEnterprise.RedisEnterpriseFirewallRule> FirewallRules { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RedisEnterprise.RedisEnterpriseHighAvailability> HighAvailability { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> HostName { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
@@ -123,6 +126,8 @@ namespace Azure.Provisioning.RedisEnterprise
             public static readonly string V2026_02_01_PREVIEW;
             public static readonly string V2026_05_01_PREVIEW;
             public static readonly string V2026_06_01_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public enum RedisEnterpriseClusteringPolicy
@@ -217,6 +222,8 @@ namespace Azure.Provisioning.RedisEnterprise
             public static readonly string V2026_02_01_PREVIEW;
             public static readonly string V2026_05_01_PREVIEW;
             public static readonly string V2026_06_01_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class RedisEnterpriseDatabaseGeoReplication : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -249,6 +256,13 @@ namespace Azure.Provisioning.RedisEnterprise
         VolatileTtl = 5,
         VolatileRandom = 6,
         NoEviction = 7,
+    }
+    public partial class RedisEnterpriseFirewallRule : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RedisEnterpriseFirewallRule() { }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> SourceAddressPrefix { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public enum RedisEnterpriseHighAvailability
     {
@@ -308,6 +322,8 @@ namespace Azure.Provisioning.RedisEnterprise
             public static readonly string V2026_02_01_PREVIEW;
             public static readonly string V2026_05_01_PREVIEW;
             public static readonly string V2026_06_01_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class RedisEnterpriseMigrationProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -316,6 +332,7 @@ namespace Azure.Provisioning.RedisEnterprise
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> CreatedOn { get { throw null; } }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> LastModifiedOn { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RedisEnterprise.RedisEnterpriseMigrationProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> RollbackEligibilityExpiresOn { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> StatusDetails { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TargetResourceId { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
@@ -330,6 +347,9 @@ namespace Azure.Provisioning.RedisEnterprise
         Cancelling = 5,
         Cancelled = 6,
         CancellationFailed = 7,
+        Unlinking = 8,
+        Unlinked = 9,
+        UnlinkFailed = 10,
     }
     public partial class RedisEnterpriseModule : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -367,6 +387,8 @@ namespace Azure.Provisioning.RedisEnterprise
             public static readonly string V2026_02_01_PREVIEW;
             public static readonly string V2026_05_01_PREVIEW;
             public static readonly string V2026_06_01_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public enum RedisEnterprisePrivateEndpointConnectionProvisioningState

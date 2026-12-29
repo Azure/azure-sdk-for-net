@@ -17,6 +17,7 @@ namespace Azure.Provisioning.RedisEnterprise
         private BicepValue<RedisEnterpriseTlsVersion> _minimumTlsVersion;
         private ClusterPropertiesEncryption _encryption;
         private MaintenanceConfiguration _maintenanceConfiguration;
+        private BicepList<RedisEnterpriseFirewallRule> _firewallRules;
         private BicepValue<string> _hostName;
         private BicepValue<RedisEnterpriseProvisioningStatus> _provisioningState;
         private BicepValue<RedisEnterpriseRedundancyMode> _redundancyMode;
@@ -87,6 +88,21 @@ namespace Azure.Provisioning.RedisEnterprise
             {
                 Initialize();
                 AssignOrReplace(ref _maintenanceConfiguration, value);
+            }
+        }
+
+        /// <summary> Gets or sets the FirewallRules. </summary>
+        public BicepList<RedisEnterpriseFirewallRule> FirewallRules
+        {
+            get
+            {
+                Initialize();
+                return _firewallRules;
+            }
+            set
+            {
+                Initialize();
+                _firewallRules.Assign(value);
             }
         }
 
@@ -202,6 +218,7 @@ namespace Azure.Provisioning.RedisEnterprise
             _minimumTlsVersion = DefineProperty<RedisEnterpriseTlsVersion>(nameof(MinimumTlsVersion), new string[] { "minimumTlsVersion" });
             _encryption = DefineModelProperty<ClusterPropertiesEncryption>(nameof(Encryption), new string[] { "encryption" });
             _maintenanceConfiguration = DefineModelProperty<MaintenanceConfiguration>(nameof(MaintenanceConfiguration), new string[] { "maintenanceConfiguration" });
+            _firewallRules = DefineListProperty<RedisEnterpriseFirewallRule>(nameof(FirewallRules), new string[] { "firewallRules" });
             _hostName = DefineProperty<string>(nameof(HostName), new string[] { "hostName" }, isOutput: true);
             _provisioningState = DefineProperty<RedisEnterpriseProvisioningStatus>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _redundancyMode = DefineProperty<RedisEnterpriseRedundancyMode>(nameof(RedundancyMode), new string[] { "redundancyMode" }, isOutput: true);
