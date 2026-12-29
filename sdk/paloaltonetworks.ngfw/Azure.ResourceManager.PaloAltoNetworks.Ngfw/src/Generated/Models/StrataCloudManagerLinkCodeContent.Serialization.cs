@@ -9,61 +9,72 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
-    /// <summary> This field is only present if Strata Cloud Manager is managing the policy for this firewall. </summary>
-    internal partial class StrataCloudManagerConfig : IJsonModel<StrataCloudManagerConfig>
+    /// <summary> The Strata Cloud Manager link code to resolve. </summary>
+    public partial class StrataCloudManagerLinkCodeContent : IJsonModel<StrataCloudManagerLinkCodeContent>
     {
-        /// <summary> Initializes a new instance of <see cref="StrataCloudManagerConfig"/> for deserialization. </summary>
-        internal StrataCloudManagerConfig()
+        /// <summary> Initializes a new instance of <see cref="StrataCloudManagerLinkCodeContent"/> for deserialization. </summary>
+        internal StrataCloudManagerLinkCodeContent()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual StrataCloudManagerConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual StrataCloudManagerLinkCodeContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerLinkCodeContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeStrataCloudManagerConfig(document.RootElement, options);
+                        return DeserializeStrataCloudManagerLinkCodeContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(StrataCloudManagerConfig)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(StrataCloudManagerLinkCodeContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerLinkCodeContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPaloAltoNetworksNgfwContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(StrataCloudManagerConfig)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(StrataCloudManagerLinkCodeContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<StrataCloudManagerConfig>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<StrataCloudManagerLinkCodeContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StrataCloudManagerConfig IPersistableModel<StrataCloudManagerConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        StrataCloudManagerLinkCodeContent IPersistableModel<StrataCloudManagerLinkCodeContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<StrataCloudManagerConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<StrataCloudManagerLinkCodeContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+
+        /// <param name="strataCloudManagerLinkCodeContent"> The <see cref="StrataCloudManagerLinkCodeContent"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(StrataCloudManagerLinkCodeContent strataCloudManagerLinkCodeContent)
+        {
+            if (strataCloudManagerLinkCodeContent == null)
+            {
+                return null;
+            }
+            return RequestContent.Create(strataCloudManagerLinkCodeContent, ModelSerializationExtensions.WireOptions);
+        }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<StrataCloudManagerConfig>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<StrataCloudManagerLinkCodeContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,13 +85,13 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerLinkCodeContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(StrataCloudManagerConfig)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(StrataCloudManagerLinkCodeContent)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("cloudManagerName"u8);
-            writer.WriteStringValue(CloudManagerName);
+            writer.WritePropertyName("scmLinkCode"u8);
+            writer.WriteStringValue(LinkCode);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -100,36 +111,36 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StrataCloudManagerConfig IJsonModel<StrataCloudManagerConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        StrataCloudManagerLinkCodeContent IJsonModel<StrataCloudManagerLinkCodeContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual StrataCloudManagerConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual StrataCloudManagerLinkCodeContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerLinkCodeContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(StrataCloudManagerConfig)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(StrataCloudManagerLinkCodeContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeStrataCloudManagerConfig(document.RootElement, options);
+            return DeserializeStrataCloudManagerLinkCodeContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static StrataCloudManagerConfig DeserializeStrataCloudManagerConfig(JsonElement element, ModelReaderWriterOptions options)
+        internal static StrataCloudManagerLinkCodeContent DeserializeStrataCloudManagerLinkCodeContent(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            string cloudManagerName = default;
+            string linkCode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("cloudManagerName"u8))
+                if (prop.NameEquals("scmLinkCode"u8))
                 {
-                    cloudManagerName = prop.Value.GetString();
+                    linkCode = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -137,7 +148,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new StrataCloudManagerConfig(cloudManagerName, additionalBinaryDataProperties);
+            return new StrataCloudManagerLinkCodeContent(linkCode, additionalBinaryDataProperties);
         }
     }
 }
