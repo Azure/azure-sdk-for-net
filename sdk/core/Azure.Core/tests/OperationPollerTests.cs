@@ -56,7 +56,9 @@ namespace Azure.Core.Tests.DelayStrategies
         }
 
         [Test]
-        public async Task ConcurrentStatusUpdateDoesNotDisposeResponseUsedByDelay([Values(false, true)] bool isAsync)
+        public async Task ConcurrentStatusUpdateDoesNotDisposeResponseUsedByDelay(
+            [Values(false, true)] bool isAsync,
+            [Values(false, true)] bool builtInStrategy)
         {
             using var pendingResponse = new DisposalSensitiveResponse();
             using var completedResponse = new MockResponse(200);
@@ -69,7 +71,20 @@ namespace Azure.Core.Tests.DelayStrategies
                     ? OperationState.Pending(pendingResponse)
                     : OperationState.Success(completedResponse)));
             var operation = new OperationInternal(implementation.Object, new ClientDiagnostics(ClientOptions.Default), new MockResponse(200));
-            var poller = new OperationPoller(new BlockingDelayStrategy(delayEntered, resumeDelay));
+            if (builtInStrategy)
+            {
+                pendingResponse.BeforeHeaderRead = () =>
+                {
+                    delayEntered.Set();
+                    if (!resumeDelay.Wait(TimeSpan.FromSeconds(10)))
+                    {
+                        throw new TimeoutException("Concurrent status update did not finish.");
+                    }
+                };
+            }
+            var poller = new OperationPoller(builtInStrategy
+                ? DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero)
+                : new BlockingDelayStrategy(delayEntered, resumeDelay));
 
             var wait = Task.Run(async () => isAsync
                 ? await poller.WaitForCompletionResponseAsync(operation, null, default)
@@ -87,7 +102,42 @@ namespace Azure.Core.Tests.DelayStrategies
             }
 
             Assert.AreSame(completedResponse, await wait);
-            Assert.AreEqual(1, pendingResponse.DisposeCount);
+            Assert.AreEqual(builtInStrategy ? 1 : 0, pendingResponse.DisposeCount);
+            Assert.IsFalse(completedResponse.IsDisposed);
+        }
+
+        [Test]
+        public async Task CustomStrategyCanRetainResponsesAcrossCallbacks([Values(false, true)] bool isAsync)
+        {
+            using var firstResponse = new DisposalSensitiveResponse();
+            using var secondResponse = new DisposalSensitiveResponse();
+            using var completedResponse = new MockResponse(200);
+            var states = new Queue<OperationState>(new[]
+            {
+                OperationState.Pending(firstResponse),
+                OperationState.Pending(secondResponse),
+                OperationState.Success(completedResponse)
+            });
+            var implementation = new Mock<IOperation>();
+            implementation.Setup(value => value.UpdateStateAsync(It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+                .Returns(() => new ValueTask<OperationState>(states.Dequeue()));
+            var operation = new OperationInternal(implementation.Object, new ClientDiagnostics(ClientOptions.Default), new MockResponse(200));
+            var strategy = new RetainingDelayStrategy();
+            var poller = new OperationPoller(strategy);
+
+            var response = isAsync
+                ? await poller.WaitForCompletionResponseAsync(operation, null, default)
+                : poller.WaitForCompletionResponse(operation, null, default);
+
+            Assert.AreSame(completedResponse, response);
+            Assert.AreEqual(2, strategy.Responses.Count);
+            Assert.AreSame(firstResponse, strategy.Responses[0]);
+            Assert.AreSame(secondResponse, strategy.Responses[1]);
+            foreach (var retained in strategy.Responses)
+            {
+                Assert.DoesNotThrow(() => retained.Headers.TryGetValue("Retry-After", out _));
+                Assert.AreEqual(0, retained.DisposeCount);
+            }
             Assert.IsFalse(completedResponse.IsDisposed);
         }
 
@@ -112,6 +162,21 @@ namespace Azure.Core.Tests.DelayStrategies
             Assert.AreSame(finalResponse, response);
             Assert.IsFalse(pendingResponse.IsDisposed);
             Assert.IsFalse(finalResponse.IsDisposed);
+        }
+
+        private sealed class RetainingDelayStrategy : DelayStrategy
+        {
+            public List<DisposalSensitiveResponse> Responses { get; } = new();
+
+            protected override TimeSpan GetNextDelayCore(Response response, int retryNumber)
+            {
+                foreach (var previous in Responses)
+                {
+                    _ = previous.Headers.TryGetValue("Retry-After", out _);
+                }
+                Responses.Add((DisposalSensitiveResponse)response);
+                return TimeSpan.Zero;
+            }
         }
 
         private sealed class BlockingDelayStrategy : DelayStrategy
@@ -140,11 +205,15 @@ namespace Azure.Core.Tests.DelayStrategies
         private sealed class DisposalSensitiveResponse : MockResponse
         {
             public int DisposeCount { get; private set; }
+            public Action BeforeHeaderRead { get; set; }
 
             public DisposalSensitiveResponse() : base(200) { }
 
             protected override bool TryGetHeader(string name, out string value)
             {
+                var beforeRead = BeforeHeaderRead;
+                BeforeHeaderRead = null;
+                beforeRead?.Invoke();
                 if (IsDisposed)
                 {
                     throw new ObjectDisposedException(nameof(DisposalSensitiveResponse));

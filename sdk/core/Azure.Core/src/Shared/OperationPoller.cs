@@ -15,6 +15,10 @@ namespace Azure.Core
     /// </summary>
     internal sealed class OperationPoller
     {
+        // Factory implementations are internal to Azure.Core, but this shared poller also compiles into consumer assemblies.
+        // Cache their exact runtime types so only known non-retaining strategies allow disposal after delay calculation.
+        private static readonly Type s_fixedDelayStrategyType = DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero).GetType();
+        private static readonly Type s_exponentialDelayStrategyType = DelayStrategy.CreateExponentialDelayStrategy().GetType();
         private readonly DelayStrategy _delayStrategy;
 
         public OperationPoller(DelayStrategy? strategy = null)
@@ -83,11 +87,18 @@ namespace Azure.Core
 
         private async ValueTask<Response> WaitForCompletionAsync(bool async, OperationInternalBase operation, TimeSpan? delayHint, CancellationToken cancellationToken)
         {
+            var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
+            var strategyType = strategy.GetType();
+            // Public callbacks can retain responses for comparison with later polls; those responses become caller-owned.
+            bool preserveResponse = strategyType != s_fixedDelayStrategyType
+                && strategyType != s_exponentialDelayStrategyType
+                && strategyType != typeof(FixedDelayWithNoJitterStrategy)
+                && strategyType != typeof(SequentialDelayStrategy);
             int retryNumber = 0;
             while (true)
             {
                 TimeSpan delay;
-                using (var responseLease = new OperationInternalBase.ResponseLease())
+                using (var responseLease = new OperationInternalBase.ResponseLease(preserveResponse))
                 {
                     Response response = await operation.UpdateStatusAsync(async, responseLease, cancellationToken).ConfigureAwait(false);
                     if (operation.HasCompleted)
@@ -95,7 +106,6 @@ namespace Azure.Core
                         return operation.RawResponse;
                     }
 
-                    var strategy = delayHint.HasValue ? new FixedDelayWithNoJitterStrategy(delayHint.Value) : _delayStrategy;
                     delay = strategy.GetNextDelay(response, ++retryNumber);
                 }
                 await Delay(async, delay, cancellationToken).ConfigureAwait(false);

@@ -221,6 +221,11 @@ namespace Azure.Core
         {
             private Action? _release;
 
+            // User-defined delay strategies can retain responses beyond the lease, so ownership must transfer before polling returns.
+            public bool PreserveResponse { get; }
+
+            public ResponseLease(bool preserveResponse) => PreserveResponse = preserveResponse;
+
             public void SetRelease(Action release) => _release = release;
 
             public void Dispose() => Interlocked.Exchange(ref _release, null)?.Invoke();

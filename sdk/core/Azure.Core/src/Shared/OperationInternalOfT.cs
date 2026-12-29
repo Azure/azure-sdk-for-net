@@ -272,9 +272,10 @@ namespace Azure.Core
                     {
                         _rawResponse.IsCurrent = false;
                         responseToDispose = TakeDisposableResponse(_rawResponse);
-                        _rawResponse = new ResponseOwnership(state.RawResponse, responseLease != null && !state.HasCompleted);
+                        // Custom delay callbacks observe the response just like callers of public UpdateStatus.
+                        _rawResponse = new ResponseOwnership(state.RawResponse, responseLease != null && !responseLease.PreserveResponse && !state.HasCompleted);
                     }
-                    else if (responseLease == null || state.HasCompleted)
+                    else if (responseLease == null || responseLease.PreserveResponse || state.HasCompleted)
                     {
                         _rawResponse.IsOwned = false;
                     }

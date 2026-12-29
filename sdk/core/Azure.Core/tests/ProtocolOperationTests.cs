@@ -4,15 +4,90 @@
 using System;
 using System.IO;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.Pipeline;
 using Azure.Core.TestFramework;
+using Moq;
 using NUnit.Framework;
 
 namespace Azure.Core.Tests
 {
     public class ProtocolOperationTests
     {
+        [Test]
+        public async Task ConvertedResponseOnlyCustomDelayWaitDoesNotConvertValue([Values(false, true)] bool isAsync)
+        {
+            using var rawResponse = new MockResponse(200);
+            using var cancellationSource = new CancellationTokenSource();
+            var strategy = DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero);
+            var underlying = new Mock<Operation<int>>();
+            underlying.Setup(value => value.WaitForCompletionResponse(strategy, cancellationSource.Token)).Returns(rawResponse);
+            underlying.Setup(value => value.WaitForCompletionResponseAsync(strategy, cancellationSource.Token))
+                .Returns(new ValueTask<Response>(rawResponse));
+            var operation = ProtocolOperationHelpers.Convert<int, string>(underlying.Object,
+                _ => throw new FormatException("Raw waits must not convert the result."),
+                new ClientDiagnostics(ClientOptions.Default), "ConvertedOperation");
+
+            var response = isAsync
+                ? await operation.WaitForCompletionResponseAsync(strategy, cancellationSource.Token)
+                : operation.WaitForCompletionResponse(strategy, cancellationSource.Token);
+
+            Assert.AreSame(rawResponse, response);
+            Assert.IsFalse(rawResponse.IsDisposed);
+        }
+
+        [Test]
+        public async Task ConvertedCustomDelayWaitPreservesConversionAndRetry([Values(false, true)] bool isAsync)
+        {
+            using var rawResponse = new MockResponse(200);
+            using var cancellationSource = new CancellationTokenSource();
+            var strategy = DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero);
+            var underlying = new Mock<Operation<int>>();
+            underlying.Setup(value => value.WaitForCompletion(strategy, cancellationSource.Token))
+                .Returns(Response.FromValue(42, rawResponse));
+            underlying.Setup(value => value.WaitForCompletionAsync(strategy, cancellationSource.Token))
+                .Returns(new ValueTask<Response<int>>(Response.FromValue(42, rawResponse)));
+            int conversions = 0;
+            var operation = ProtocolOperationHelpers.Convert<int, string>(underlying.Object, response =>
+            {
+                Assert.AreSame(rawResponse, response);
+                if (++conversions == 1)
+                {
+                    throw new FormatException("Conversion failed.");
+                }
+                return "converted";
+            }, new ClientDiagnostics(ClientOptions.Default), "ConvertedOperation");
+
+            if (isAsync)
+            {
+                Assert.ThrowsAsync<FormatException>(async () => await operation.WaitForCompletionAsync(strategy, cancellationSource.Token));
+            }
+            else
+            {
+                Assert.Throws<FormatException>(() => operation.WaitForCompletion(strategy, cancellationSource.Token));
+            }
+            Assert.IsFalse(rawResponse.IsDisposed);
+
+            var result = isAsync
+                ? await operation.WaitForCompletionAsync(strategy, cancellationSource.Token)
+                : operation.WaitForCompletion(strategy, cancellationSource.Token);
+
+            Assert.AreEqual("converted", result.Value);
+            Assert.AreEqual("converted", operation.Value);
+            Assert.AreEqual(2, conversions);
+            Assert.AreSame(rawResponse, result.GetRawResponse());
+            Assert.IsFalse(rawResponse.IsDisposed);
+            if (isAsync)
+            {
+                underlying.Verify(value => value.WaitForCompletionAsync(strategy, cancellationSource.Token), Times.Exactly(2));
+            }
+            else
+            {
+                underlying.Verify(value => value.WaitForCompletion(strategy, cancellationSource.Token), Times.Exactly(2));
+            }
+        }
+
         [Test]
         public void GetRehydrationToken()
         {

@@ -179,7 +179,8 @@ namespace Azure.ResourceManager.Playwright.Tests
         [Test]
         public async Task ProtocolCustomDelayDisposesPendingResponses(
             [Values(false, true)] bool isAsync,
-            [Values(false, true)] bool responseOnly)
+            [Values(false, true)] bool responseOnly,
+            [Values(false, true)] bool convert)
         {
             const string pendingContent = "{\"properties\":{\"provisioningState\":\"Updating\"}}";
             using var initialResponse = new StreamDisposingResponse(200);
@@ -193,8 +194,13 @@ namespace Azure.ResourceManager.Playwright.Tests
             var pipeline = new HttpPipeline(new MockTransport(firstPendingResponse, lastPendingResponse, finalResponse), default);
             using var request = new MockRequest { Method = RequestMethod.Patch };
             request.Uri.Reset(new Uri("https://test/resource"));
-            var operation = new ProtocolOperation<int>(new ClientDiagnostics(new ArmClientOptions()), pipeline, request,
+            var diagnostics = new ClientDiagnostics(new ArmClientOptions());
+            var protocolOperation = new ProtocolOperation<int>(diagnostics, pipeline, request,
                 initialResponse, OperationFinalStateVia.OriginalUri, "TestOperation", _ => 42);
+            int conversions = 0;
+            Operation<int> operation = convert
+                ? ProtocolOperationHelpers.Convert<int, int>(protocolOperation, _ => { conversions++; return 84; }, diagnostics, "ConvertedOperation")
+                : protocolOperation;
             var strategy = DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero);
             Response response;
             if (responseOnly)
@@ -211,7 +217,9 @@ namespace Azure.ResourceManager.Playwright.Tests
                 response = result.GetRawResponse();
             }
 
-            Assert.AreEqual(42, operation.Value);
+            Assert.AreEqual(convert ? 84 : 42, operation.Value);
+            Assert.AreEqual(convert ? 84 : 42, operation.Value);
+            Assert.AreEqual(convert ? 1 : 0, conversions);
             Assert.AreEqual(1, firstPendingResponse.DisposeCount);
             Assert.AreEqual(1, lastPendingResponse.DisposeCount);
             Assert.IsFalse(initialResponse.IsDisposed);
