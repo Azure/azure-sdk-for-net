@@ -5,6 +5,8 @@ using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.SignalR.Protocol;
@@ -225,12 +227,14 @@ namespace SignalRServiceExtension.Tests
 
             using var request = new HttpRequestMessage(HttpMethod.Post, "http://localhost")
             {
-                Content = new ByteArrayContent(System.Text.Encoding.UTF8.GetBytes("invalid-payload"))
+                Content = new ByteArrayContent(Encoding.UTF8.GetBytes("invalid-payload"))
             };
             request.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(Constants.JsonContentType);
             request.Headers.Add(Constants.AsrsHubNameHeader, "hub");
             request.Headers.Add(Constants.AsrsCategory, category);
             request.Headers.Add(Constants.AsrsEvent, @event);
+            request.Headers.Add("X-ASRS-Header-Encoding", "claims=v01");
+            request.Headers.Add(Constants.AsrsUserClaims, "missing-separator");
             if (connectionId != null)
             {
                 request.Headers.TryAddWithoutValidation(Constants.AsrsConnectionIdHeader, connectionId);
@@ -240,6 +244,48 @@ namespace SignalRServiceExtension.Tests
 
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
             executor.Verify(value => value.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [Theory]
+        [InlineData("connections", "connected", "{\"type\":10}")]
+        [InlineData("connections", "disconnected", "{\"type\":11,\"error\":\"closed\"}")]
+        [InlineData("messages", "sendMessage", "{\"type\":1,\"target\":\"sendMessage\",\"arguments\":[\"hello\"]}")]
+        public async Task AuthorizedRequestInvokesFunction(string category, string @event, string jsonPayload)
+        {
+            const string accessKey = "test-access-key";
+            const string connectionId = "Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_02";
+            string signature;
+            using (var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(accessKey)))
+            {
+                signature = "sha256=" + BitConverter.ToString(hmac.ComputeHash(Encoding.UTF8.GetBytes(connectionId))).Replace("-", "");
+            }
+
+            var dispatcher = new SignalRTriggerDispatcher(new SignalRRequestResolver());
+            var executor = new Mock<ITriggeredFunctionExecutor>();
+            executor.Setup(value => value.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new FunctionResult(true));
+
+            var options = new SignatureValidationOptions { RequireSignatureValidation = true };
+            options.AccessKeys.Add(accessKey);
+
+            dispatcher.Map(("hub", category, @event), new ExecutionContext
+            {
+                Executor = executor.Object,
+                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(o => o.CurrentValue == options)
+            });
+
+            using var request = TestHelpers.CreateHttpRequestMessage(
+                "hub",
+                category,
+                @event,
+                connectionId,
+                content: Encoding.UTF8.GetBytes(jsonPayload),
+                signatures: new[] { signature });
+
+            using var response = await dispatcher.ExecuteAsync(request);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            executor.Verify(value => value.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()), Times.Once);
         }
 
         private class TestRequestResolver : IRequestResolver
