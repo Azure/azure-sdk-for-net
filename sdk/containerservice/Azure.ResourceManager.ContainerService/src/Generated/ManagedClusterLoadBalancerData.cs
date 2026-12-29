@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> Only services that must match this selector can be placed on this load balancer. </summary>
         [WirePath("properties.serviceLabelSelector")]
-        public ManagedClusterLoadBalancerLabelSelector ServiceLabelSelector
+        public ManagedClusterLabelSelector ServiceLabelSelector
         {
             get
             {
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> Services created in namespaces that match the selector can be placed on this load balancer. </summary>
         [WirePath("properties.serviceNamespaceSelector")]
-        public ManagedClusterLoadBalancerLabelSelector ServiceNamespaceSelector
+        public ManagedClusterLabelSelector ServiceNamespaceSelector
         {
             get
             {
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> Nodes that match this selector will be possible members of this load balancer. </summary>
         [WirePath("properties.nodeSelector")]
-        public ManagedClusterLoadBalancerLabelSelector NodeSelector
+        public ManagedClusterLabelSelector NodeSelector
         {
             get
             {

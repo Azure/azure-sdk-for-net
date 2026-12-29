@@ -12,23 +12,23 @@ using Azure.ResourceManager.ContainerService;
 namespace Azure.ResourceManager.ContainerService.Models
 {
     /// <summary> A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all objects. A null label selector matches no objects. </summary>
-    public partial class ManagedClusterLoadBalancerLabelSelector
+    public partial class ManagedClusterLabelSelector
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ManagedClusterLoadBalancerLabelSelector"/>. </summary>
-        public ManagedClusterLoadBalancerLabelSelector()
+        /// <summary> Initializes a new instance of <see cref="ManagedClusterLabelSelector"/>. </summary>
+        public ManagedClusterLabelSelector()
         {
             MatchLabels = new ChangeTrackingList<string>();
-            MatchExpressions = new ChangeTrackingList<ManagedClusterLoadBalancerLabelSelectorRequirement>();
+            MatchExpressions = new ChangeTrackingList<ManagedClusterLabelSelectorRequirement>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ManagedClusterLoadBalancerLabelSelector"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ManagedClusterLabelSelector"/>. </summary>
         /// <param name="matchLabels"> matchLabels is an array of {key=value} pairs. A single {key=value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is `key`, the operator is `In`, and the values array contains only `value`. The requirements are ANDed. </param>
         /// <param name="matchExpressions"> matchExpressions is a list of label selector requirements. The requirements are ANDed. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedClusterLoadBalancerLabelSelector(IList<string> matchLabels, IList<ManagedClusterLoadBalancerLabelSelectorRequirement> matchExpressions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedClusterLabelSelector(IList<string> matchLabels, IList<ManagedClusterLabelSelectorRequirement> matchExpressions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MatchLabels = matchLabels;
             MatchExpressions = matchExpressions;
@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> matchExpressions is a list of label selector requirements. The requirements are ANDed. </summary>
         [WirePath("matchExpressions")]
-        public IList<ManagedClusterLoadBalancerLabelSelectorRequirement> MatchExpressions { get; }
+        public IList<ManagedClusterLabelSelectorRequirement> MatchExpressions { get; }
     }
 }

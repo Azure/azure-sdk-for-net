@@ -308,9 +308,9 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="drainTimeoutInMinutes"> The drain timeout for a node. The amount of time (in minutes) to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. If not specified, the default is 30 minutes. </param>
         /// <param name="nodeSoakDurationInMinutes"> The soak duration for a node. The amount of time (in minutes) to wait after draining a node and before reimaging it and moving on to next node. If not specified, the default is 0 minutes. </param>
         /// <param name="undrainableNodeBehavior"> Defines the behavior for undrainable nodes during upgrade. The most common cause of undrainable nodes is Pod Disruption Budgets (PDBs), but other issues, such as pod termination grace period is exceeding the remaining per-node drain timeout or pod is still being in a running state, can also cause undrainable nodes. </param>
-        /// <param name="isEnabled"> Whether upgrade gating is enabled. Defaults to `false` when unset, except on a newly created agent pool in a cluster where upgrade gating is enabled, which defaults to `true`. When `true`, upgrade-gated health checks are enabled for upgrades in the corresponding scope. Setting this to `true` at the cluster scope enables gating for the entire cluster, including all agent pool upgrades. When the cluster scope is unset or `false`, an agent pool can opt in independently by setting this to `true`. When the cluster scope is `true`, an agent pool cannot set this to `false`. Force upgrade (`overrideSettings.forceUpgrade`) overrides the gate: while the override window is active, the upgrade skips health signal validation and proceeds. </param>
+        /// <param name="isUpgradeGatingEnabled"> Whether upgrade gating is enabled. Defaults to `false` when unset, except on a newly created agent pool in a cluster where upgrade gating is enabled, which defaults to `true`. When `true`, upgrade-gated health checks are enabled for upgrades in the corresponding scope. Setting this to `true` at the cluster scope enables gating for the entire cluster, including all agent pool upgrades. When the cluster scope is unset or `false`, an agent pool can opt in independently by setting this to `true`. When the cluster scope is `true`, an agent pool cannot set this to `false`. Force upgrade (`overrideSettings.forceUpgrade`) overrides the gate: while the override window is active, the upgrade skips health signal validation and proceeds. </param>
         /// <returns> A new <see cref="Models.AgentPoolUpgradeSettings"/> instance for mocking. </returns>
-        public static AgentPoolUpgradeSettings AgentPoolUpgradeSettings(string maxSurge, string maxUnavailable, string maxBlockedNodes, int? drainTimeoutInMinutes, int? nodeSoakDurationInMinutes, UndrainableNodeBehavior? undrainableNodeBehavior, bool? isEnabled = default)
+        public static AgentPoolUpgradeSettings AgentPoolUpgradeSettings(string maxSurge, string maxUnavailable, string maxBlockedNodes, int? drainTimeoutInMinutes, int? nodeSoakDurationInMinutes, UndrainableNodeBehavior? undrainableNodeBehavior, bool? isUpgradeGatingEnabled = default)
         {
             return new AgentPoolUpgradeSettings(
                 maxSurge,
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 drainTimeoutInMinutes,
                 nodeSoakDurationInMinutes,
                 undrainableNodeBehavior,
-                isEnabled is null ? default : new UpgradeGateSettings(isEnabled, default),
+                isUpgradeGatingEnabled is null ? default : new UpgradeGateSettings(isUpgradeGatingEnabled, default),
                 default);
         }
 
@@ -353,7 +353,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="softEvictionGracePeriod"> Grace periods for soft eviction signals — how long a threshold must be held before pod eviction. Same defaulting and pairing rules as softEvictionThreshold. Values are Go-style duration strings (e.g. '1m30s'); supported units are 'ns', 'us', 'ms', 's', 'm', and 'h'. Only applicable for Linux nodepools. </param>
         /// <param name="evictionMaxPodGracePeriodInSeconds"> Maximum grace period, in seconds, for pods to terminate during a soft eviction; caps the pod's terminationGracePeriodSeconds. Default is 60, applied when the cluster's `enableNodeHardening` property is true. Only applicable for Linux nodepools. </param>
         /// <returns> A new <see cref="Models.KubeletConfig"/> instance for mocking. </returns>
-        public static KubeletConfig KubeletConfig(string cpuManagerPolicy = default, bool? isCpuCfsQuotaEnabled = default, string cpuCfsQuotaPeriod = default, int? imageGcHighThreshold = default, int? imageGcLowThreshold = default, string topologyManagerPolicy = default, IEnumerable<string> allowedUnsafeSysctls = default, bool? shouldFailStartWithSwapOn = default, int? containerLogMaxSizeInMB = default, int? containerLogMaxFiles = default, int? podMaxPids = default, ContainerServiceSeccompDefault? seccompDefault = default, KubeletReservedResources kubeReserved = default, KubeletHardEvictionThreshold hardEvictionThreshold = default, SoftEvictionThreshold softEvictionThreshold = default, SoftEvictionGracePeriod softEvictionGracePeriod = default, int? evictionMaxPodGracePeriodInSeconds = default)
+        public static KubeletConfig KubeletConfig(string cpuManagerPolicy = default, bool? isCpuCfsQuotaEnabled = default, string cpuCfsQuotaPeriod = default, int? imageGcHighThreshold = default, int? imageGcLowThreshold = default, string topologyManagerPolicy = default, IEnumerable<string> allowedUnsafeSysctls = default, bool? shouldFailStartWithSwapOn = default, int? containerLogMaxSizeInMB = default, int? containerLogMaxFiles = default, int? podMaxPids = default, ContainerServiceSeccompDefault? seccompDefault = default, KubeletReservedResources kubeReserved = default, KubeletHardEvictionThreshold hardEvictionThreshold = default, KubeletSoftEvictionThreshold softEvictionThreshold = default, KubeletSoftEvictionGracePeriod softEvictionGracePeriod = default, int? evictionMaxPodGracePeriodInSeconds = default)
         {
             allowedUnsafeSysctls ??= new ChangeTrackingList<string>();
 
@@ -401,20 +401,20 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="memoryAvailable"> The threshold for available memory below which soft pod eviction is triggered. Accepts absolute values (e.g. '500Mi') or percentage values (e.g. '5%'). Absolute minimum is 100Mi; percentage minimum is 2%. Default uses a capacity-based step ladder: 500Mi for nodes with &lt;=8GiB, 750Mi for 16GiB, and 1024Mi (1Gi) for &gt;=32GiB. Must also be greater than the effective hardEvictionThreshold.memoryAvailable. </param>
         /// <param name="nodeFsAvailable"> The threshold for available node filesystem space below which soft pod eviction is triggered. Accepts absolute values (e.g. '1Gi') or percentage values (e.g. '10%'). Default is '12%'. Must be greater than or equal to 10% and greater than the effective hardEvictionThreshold.nodeFsAvailable. </param>
         /// <param name="nodeFsInodesFree"> The threshold for available inodes on the node filesystem below which soft pod eviction is triggered. Accepts absolute inode counts (e.g. '100000') or percentage values (e.g. '5%'). Default is '7%'. Percentage values must be greater than or equal to 5% and greater than the effective hardEvictionThreshold.nodeFsInodesFree. </param>
-        /// <returns> A new <see cref="Models.SoftEvictionThreshold"/> instance for mocking. </returns>
-        public static SoftEvictionThreshold SoftEvictionThreshold(string memoryAvailable = default, string nodeFsAvailable = default, string nodeFsInodesFree = default)
+        /// <returns> A new <see cref="Models.KubeletSoftEvictionThreshold"/> instance for mocking. </returns>
+        public static KubeletSoftEvictionThreshold KubeletSoftEvictionThreshold(string memoryAvailable = default, string nodeFsAvailable = default, string nodeFsInodesFree = default)
         {
-            return new SoftEvictionThreshold(memoryAvailable, nodeFsAvailable, nodeFsInodesFree, default);
+            return new KubeletSoftEvictionThreshold(memoryAvailable, nodeFsAvailable, nodeFsInodesFree, default);
         }
 
         /// <summary> Grace periods for kubelet soft eviction thresholds. Each field is a Go-style duration string (e.g. '1m30s') that specifies how long the corresponding soft eviction signal must be crossed before pod eviction is triggered. A grace period only applies when the matching soft eviction threshold is set. </summary>
         /// <param name="memoryAvailable"> The grace period for the memoryAvailable soft eviction signal, expressed as a Go-style duration string (e.g. '30s', '1m30s'). Supported units are 'ns', 'us', 'ms', 's', 'm', and 'h'. Must be greater than or equal to '30s'. Default is '30s'. </param>
         /// <param name="nodeFsAvailable"> The grace period for the nodeFsAvailable soft eviction signal, expressed as a Go-style duration string (e.g. '30s', '1m30s'). Supported units are 'ns', 'us', 'ms', 's', 'm', and 'h'. Must be greater than or equal to '30s'. Default is '2m'. </param>
         /// <param name="nodeFsInodesFree"> The grace period for the nodeFsInodesFree soft eviction signal, expressed as a Go-style duration string (e.g. '30s', '1m30s'). Supported units are 'ns', 'us', 'ms', 's', 'm', and 'h'. Must be greater than or equal to '30s'. Default is '2m'. </param>
-        /// <returns> A new <see cref="Models.SoftEvictionGracePeriod"/> instance for mocking. </returns>
-        public static SoftEvictionGracePeriod SoftEvictionGracePeriod(string memoryAvailable = default, string nodeFsAvailable = default, string nodeFsInodesFree = default)
+        /// <returns> A new <see cref="Models.KubeletSoftEvictionGracePeriod"/> instance for mocking. </returns>
+        public static KubeletSoftEvictionGracePeriod KubeletSoftEvictionGracePeriod(string memoryAvailable = default, string nodeFsAvailable = default, string nodeFsInodesFree = default)
         {
-            return new SoftEvictionGracePeriod(memoryAvailable, nodeFsAvailable, nodeFsInodesFree, default);
+            return new KubeletSoftEvictionGracePeriod(memoryAvailable, nodeFsAvailable, nodeFsInodesFree, default);
         }
 
         /// <summary> OS configurations of Linux agent nodes. See [AKS custom node configuration](https://docs.microsoft.com/azure/aks/custom-node-configuration) for more details. </summary>
@@ -752,11 +752,11 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Kubelet configuration returned as part of FlexNode bootstrap data. </summary>
         /// <param name="clusterFqdn"> FQDN of the Kubernetes API server. </param>
-        /// <param name="caCertData"> Base64-encoded PEM certificate of the cluster CA. Do not cache or log. </param>
+        /// <param name="caCertificateData"> Base64-encoded PEM certificate of the cluster CA. Do not cache or log. </param>
         /// <returns> A new <see cref="Models.BootstrapKubeletConfig"/> instance for mocking. </returns>
-        public static BootstrapKubeletConfig BootstrapKubeletConfig(string clusterFqdn = default, string caCertData = default)
+        public static BootstrapKubeletConfig BootstrapKubeletConfig(string clusterFqdn = default, string caCertificateData = default)
         {
-            return new BootstrapKubeletConfig(clusterFqdn, caCertData, default);
+            return new BootstrapKubeletConfig(clusterFqdn, caCertificateData, default);
         }
 
         /// <summary> Agent pool. </summary>
@@ -1542,11 +1542,11 @@ namespace Azure.ResourceManager.ContainerService.Models
         }
 
         /// <param name="overrideSettings"> Settings for overrides. </param>
-        /// <param name="isEnabled"> Whether upgrade gating is enabled. Defaults to `false` when unset, except on a newly created agent pool in a cluster where upgrade gating is enabled, which defaults to `true`. When `true`, upgrade-gated health checks are enabled for upgrades in the corresponding scope. Setting this to `true` at the cluster scope enables gating for the entire cluster, including all agent pool upgrades. When the cluster scope is unset or `false`, an agent pool can opt in independently by setting this to `true`. When the cluster scope is `true`, an agent pool cannot set this to `false`. Force upgrade (`overrideSettings.forceUpgrade`) overrides the gate: while the override window is active, the upgrade skips health signal validation and proceeds. </param>
+        /// <param name="isUpgradeGatingEnabled"> Whether upgrade gating is enabled. Defaults to `false` when unset, except on a newly created agent pool in a cluster where upgrade gating is enabled, which defaults to `true`. When `true`, upgrade-gated health checks are enabled for upgrades in the corresponding scope. Setting this to `true` at the cluster scope enables gating for the entire cluster, including all agent pool upgrades. When the cluster scope is unset or `false`, an agent pool can opt in independently by setting this to `true`. When the cluster scope is `true`, an agent pool cannot set this to `false`. Force upgrade (`overrideSettings.forceUpgrade`) overrides the gate: while the override window is active, the upgrade skips health signal validation and proceeds. </param>
         /// <returns> A new <see cref="Models.ClusterUpgradeSettings"/> instance for mocking. </returns>
-        public static ClusterUpgradeSettings ClusterUpgradeSettings(UpgradeOverrideSettings overrideSettings = default, bool? isEnabled = default)
+        public static ClusterUpgradeSettings ClusterUpgradeSettings(UpgradeOverrideSettings overrideSettings = default, bool? isUpgradeGatingEnabled = default)
         {
-            return new ClusterUpgradeSettings(overrideSettings, isEnabled is null ? default : new UpgradeGateSettings(isEnabled, default), default);
+            return new ClusterUpgradeSettings(overrideSettings, isUpgradeGatingEnabled is null ? default : new UpgradeGateSettings(isUpgradeGatingEnabled, default), default);
         }
 
         /// <summary> Settings for overrides when upgrading a cluster. </summary>
@@ -3063,7 +3063,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="nodeSelector"> Nodes that match this selector will be possible members of this load balancer. </param>
         /// <param name="provisioningState"> The current provisioning state. </param>
         /// <returns> A new <see cref="ContainerService.ManagedClusterLoadBalancerData"/> instance for mocking. </returns>
-        public static ManagedClusterLoadBalancerData ManagedClusterLoadBalancerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string primaryAgentPoolName = default, bool? isServicePlacementAllowed = default, ManagedClusterLoadBalancerLabelSelector serviceLabelSelector = default, ManagedClusterLoadBalancerLabelSelector serviceNamespaceSelector = default, ManagedClusterLoadBalancerLabelSelector nodeSelector = default, string provisioningState = default)
+        public static ManagedClusterLoadBalancerData ManagedClusterLoadBalancerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string primaryAgentPoolName = default, bool? isServicePlacementAllowed = default, ManagedClusterLabelSelector serviceLabelSelector = default, ManagedClusterLabelSelector serviceNamespaceSelector = default, ManagedClusterLabelSelector nodeSelector = default, string provisioningState = default)
         {
             return new ManagedClusterLoadBalancerData(
                 id,
@@ -3084,25 +3084,25 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <summary> A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all objects. A null label selector matches no objects. </summary>
         /// <param name="matchLabels"> matchLabels is an array of {key=value} pairs. A single {key=value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is `key`, the operator is `In`, and the values array contains only `value`. The requirements are ANDed. </param>
         /// <param name="matchExpressions"> matchExpressions is a list of label selector requirements. The requirements are ANDed. </param>
-        /// <returns> A new <see cref="Models.ManagedClusterLoadBalancerLabelSelector"/> instance for mocking. </returns>
-        public static ManagedClusterLoadBalancerLabelSelector ManagedClusterLoadBalancerLabelSelector(IEnumerable<string> matchLabels = default, IEnumerable<ManagedClusterLoadBalancerLabelSelectorRequirement> matchExpressions = default)
+        /// <returns> A new <see cref="Models.ManagedClusterLabelSelector"/> instance for mocking. </returns>
+        public static ManagedClusterLabelSelector ManagedClusterLabelSelector(IEnumerable<string> matchLabels = default, IEnumerable<ManagedClusterLabelSelectorRequirement> matchExpressions = default)
         {
             matchLabels ??= new ChangeTrackingList<string>();
-            matchExpressions ??= new ChangeTrackingList<ManagedClusterLoadBalancerLabelSelectorRequirement>();
+            matchExpressions ??= new ChangeTrackingList<ManagedClusterLabelSelectorRequirement>();
 
-            return new ManagedClusterLoadBalancerLabelSelector((matchLabels ?? new ChangeTrackingList<string>()).ToList(), (matchExpressions ?? new ChangeTrackingList<ManagedClusterLoadBalancerLabelSelectorRequirement>()).ToList(), default);
+            return new ManagedClusterLabelSelector((matchLabels ?? new ChangeTrackingList<string>()).ToList(), (matchExpressions ?? new ChangeTrackingList<ManagedClusterLabelSelectorRequirement>()).ToList(), default);
         }
 
         /// <summary> A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. </summary>
         /// <param name="key"> key is the label key that the selector applies to. </param>
         /// <param name="operator"> operator represents a key's relationship to a set of values. Valid operators are In and NotIn. </param>
         /// <param name="values"> values is an array of string values, the values array must be non-empty. </param>
-        /// <returns> A new <see cref="Models.ManagedClusterLoadBalancerLabelSelectorRequirement"/> instance for mocking. </returns>
-        public static ManagedClusterLoadBalancerLabelSelectorRequirement ManagedClusterLoadBalancerLabelSelectorRequirement(string key = default, ManagedClusterLabelSelectorOperator? @operator = default, IEnumerable<string> values = default)
+        /// <returns> A new <see cref="Models.ManagedClusterLabelSelectorRequirement"/> instance for mocking. </returns>
+        public static ManagedClusterLabelSelectorRequirement ManagedClusterLabelSelectorRequirement(string key = default, ManagedClusterLabelSelectorOperator? @operator = default, IEnumerable<string> values = default)
         {
             values ??= new ChangeTrackingList<string>();
 
-            return new ManagedClusterLoadBalancerLabelSelectorRequirement(key, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new ManagedClusterLabelSelectorRequirement(key, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> The IdentityBinding resource. </summary>
@@ -3179,7 +3179,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// authorized. When provided, it must be non-empty.
         /// </param>
         /// <returns> A new <see cref="Models.ManagedClusterIdentityBindingAllowedSubject"/> instance for mocking. </returns>
-        public static ManagedClusterIdentityBindingAllowedSubject ManagedClusterIdentityBindingAllowedSubject(ManagedClusterLoadBalancerLabelSelector namespaceSelector = default, ManagedClusterLoadBalancerLabelSelector serviceAccountSelector = default)
+        public static ManagedClusterIdentityBindingAllowedSubject ManagedClusterIdentityBindingAllowedSubject(ManagedClusterLabelSelector namespaceSelector = default, ManagedClusterLabelSelector serviceAccountSelector = default)
         {
             return new ManagedClusterIdentityBindingAllowedSubject(namespaceSelector, serviceAccountSelector, default);
         }
@@ -3437,9 +3437,9 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="capabilities"> A name value pair to describe the capability. </param>
         /// <param name="restrictions"> The restrictions because of which SKU cannot be used. This is empty if there are no restrictions. </param>
         /// <returns> A new <see cref="Models.ContainerServiceVmSku"/> instance for mocking. </returns>
-        public static ContainerServiceVmSku ContainerServiceVmSku(string resourceType = default, string name = default, string tier = default, string size = default, string family = default, string kind = default, ContainerServiceVmSkuCapacity capacity = default, IEnumerable<string> locations = default, IEnumerable<ContainerServiceVmSkuLocationInfo> locationInfo = default, IEnumerable<string> apiVersions = default, IEnumerable<ContainerServiceVmSkuCosts> costs = default, IEnumerable<ContainerServiceVmSkuCapabilities> capabilities = default, IEnumerable<ContainerServiceVmSkuRestrictions> restrictions = default)
+        public static ContainerServiceVmSku ContainerServiceVmSku(string resourceType = default, string name = default, string tier = default, string size = default, string family = default, string kind = default, ContainerServiceVmSkuCapacity capacity = default, IEnumerable<AzureLocation> locations = default, IEnumerable<ContainerServiceVmSkuLocationInfo> locationInfo = default, IEnumerable<string> apiVersions = default, IEnumerable<ContainerServiceVmSkuCosts> costs = default, IEnumerable<ContainerServiceVmSkuCapabilities> capabilities = default, IEnumerable<ContainerServiceVmSkuRestrictions> restrictions = default)
         {
-            locations ??= new ChangeTrackingList<string>();
+            locations ??= new ChangeTrackingList<AzureLocation>();
             locationInfo ??= new ChangeTrackingList<ContainerServiceVmSkuLocationInfo>();
             apiVersions ??= new ChangeTrackingList<string>();
             costs ??= new ChangeTrackingList<ContainerServiceVmSkuCosts>();
@@ -3454,7 +3454,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 family,
                 kind,
                 capacity,
-                (locations ?? new ChangeTrackingList<string>()).ToList(),
+                (locations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 (locationInfo ?? new ChangeTrackingList<ContainerServiceVmSkuLocationInfo>()).ToList(),
                 (apiVersions ?? new ChangeTrackingList<string>()).ToList(),
                 (costs ?? new ChangeTrackingList<ContainerServiceVmSkuCosts>()).ToList(),
@@ -3544,12 +3544,12 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="locations"> Locations where the SKU is restricted. </param>
         /// <param name="zones"> List of availability zones where the SKU is restricted. </param>
         /// <returns> A new <see cref="Models.ContainerServiceVmSkuRestrictionInfo"/> instance for mocking. </returns>
-        public static ContainerServiceVmSkuRestrictionInfo ContainerServiceVmSkuRestrictionInfo(IEnumerable<string> locations = default, IEnumerable<string> zones = default)
+        public static ContainerServiceVmSkuRestrictionInfo ContainerServiceVmSkuRestrictionInfo(IEnumerable<AzureLocation> locations = default, IEnumerable<string> zones = default)
         {
-            locations ??= new ChangeTrackingList<string>();
+            locations ??= new ChangeTrackingList<AzureLocation>();
             zones ??= new ChangeTrackingList<string>();
 
-            return new ContainerServiceVmSkuRestrictionInfo((locations ?? new ChangeTrackingList<string>()).ToList(), (zones ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new ContainerServiceVmSkuRestrictionInfo((locations ?? new ChangeTrackingList<AzureLocation>()).ToList(), (zones ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary>

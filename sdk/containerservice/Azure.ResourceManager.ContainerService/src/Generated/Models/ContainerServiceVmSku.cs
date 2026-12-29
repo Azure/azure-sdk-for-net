@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.ContainerService;
 
 namespace Azure.ResourceManager.ContainerService.Models
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <summary> Initializes a new instance of <see cref="ContainerServiceVmSku"/>. </summary>
         internal ContainerServiceVmSku()
         {
-            Locations = new ChangeTrackingList<string>();
+            Locations = new ChangeTrackingList<AzureLocation>();
             LocationInfo = new ChangeTrackingList<ContainerServiceVmSkuLocationInfo>();
             ApiVersions = new ChangeTrackingList<string>();
             Costs = new ChangeTrackingList<ContainerServiceVmSkuCosts>();
@@ -43,7 +44,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="capabilities"> A name value pair to describe the capability. </param>
         /// <param name="restrictions"> The restrictions because of which SKU cannot be used. This is empty if there are no restrictions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerServiceVmSku(string resourceType, string name, string tier, string size, string family, string kind, ContainerServiceVmSkuCapacity capacity, IReadOnlyList<string> locations, IReadOnlyList<ContainerServiceVmSkuLocationInfo> locationInfo, IReadOnlyList<string> apiVersions, IReadOnlyList<ContainerServiceVmSkuCosts> costs, IReadOnlyList<ContainerServiceVmSkuCapabilities> capabilities, IReadOnlyList<ContainerServiceVmSkuRestrictions> restrictions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerServiceVmSku(string resourceType, string name, string tier, string size, string family, string kind, ContainerServiceVmSkuCapacity capacity, IReadOnlyList<AzureLocation> locations, IReadOnlyList<ContainerServiceVmSkuLocationInfo> locationInfo, IReadOnlyList<string> apiVersions, IReadOnlyList<ContainerServiceVmSkuCosts> costs, IReadOnlyList<ContainerServiceVmSkuCapabilities> capabilities, IReadOnlyList<ContainerServiceVmSkuRestrictions> restrictions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResourceType = resourceType;
             Name = name;
@@ -91,7 +92,7 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> The set of locations that the SKU is available. </summary>
         [WirePath("locations")]
-        public IReadOnlyList<string> Locations { get; }
+        public IReadOnlyList<AzureLocation> Locations { get; }
 
         /// <summary> A list of locations and availability zones in those locations where the SKU is available. </summary>
         [WirePath("locationInfo")]

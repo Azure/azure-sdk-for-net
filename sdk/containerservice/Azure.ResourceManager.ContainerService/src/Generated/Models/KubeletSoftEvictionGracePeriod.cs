@@ -12,22 +12,22 @@ using Azure.ResourceManager.ContainerService;
 namespace Azure.ResourceManager.ContainerService.Models
 {
     /// <summary> Grace periods for kubelet soft eviction thresholds. Each field is a Go-style duration string (e.g. '1m30s') that specifies how long the corresponding soft eviction signal must be crossed before pod eviction is triggered. A grace period only applies when the matching soft eviction threshold is set. </summary>
-    public partial class SoftEvictionGracePeriod
+    public partial class KubeletSoftEvictionGracePeriod
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SoftEvictionGracePeriod"/>. </summary>
-        public SoftEvictionGracePeriod()
+        /// <summary> Initializes a new instance of <see cref="KubeletSoftEvictionGracePeriod"/>. </summary>
+        public KubeletSoftEvictionGracePeriod()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="SoftEvictionGracePeriod"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="KubeletSoftEvictionGracePeriod"/>. </summary>
         /// <param name="memoryAvailable"> The grace period for the memoryAvailable soft eviction signal, expressed as a Go-style duration string (e.g. '30s', '1m30s'). Supported units are 'ns', 'us', 'ms', 's', 'm', and 'h'. Must be greater than or equal to '30s'. Default is '30s'. </param>
         /// <param name="nodeFsAvailable"> The grace period for the nodeFsAvailable soft eviction signal, expressed as a Go-style duration string (e.g. '30s', '1m30s'). Supported units are 'ns', 'us', 'ms', 's', 'm', and 'h'. Must be greater than or equal to '30s'. Default is '2m'. </param>
         /// <param name="nodeFsInodesFree"> The grace period for the nodeFsInodesFree soft eviction signal, expressed as a Go-style duration string (e.g. '30s', '1m30s'). Supported units are 'ns', 'us', 'ms', 's', 'm', and 'h'. Must be greater than or equal to '30s'. Default is '2m'. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SoftEvictionGracePeriod(string memoryAvailable, string nodeFsAvailable, string nodeFsInodesFree, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal KubeletSoftEvictionGracePeriod(string memoryAvailable, string nodeFsAvailable, string nodeFsInodesFree, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MemoryAvailable = memoryAvailable;
             NodeFsAvailable = nodeFsAvailable;

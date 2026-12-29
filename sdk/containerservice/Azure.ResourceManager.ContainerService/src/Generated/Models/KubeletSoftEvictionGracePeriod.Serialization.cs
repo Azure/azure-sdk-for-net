@@ -14,51 +14,51 @@ using Azure.ResourceManager.ContainerService;
 namespace Azure.ResourceManager.ContainerService.Models
 {
     /// <summary> Grace periods for kubelet soft eviction thresholds. Each field is a Go-style duration string (e.g. '1m30s') that specifies how long the corresponding soft eviction signal must be crossed before pod eviction is triggered. A grace period only applies when the matching soft eviction threshold is set. </summary>
-    public partial class SoftEvictionGracePeriod : IJsonModel<SoftEvictionGracePeriod>
+    public partial class KubeletSoftEvictionGracePeriod : IJsonModel<KubeletSoftEvictionGracePeriod>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SoftEvictionGracePeriod PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual KubeletSoftEvictionGracePeriod PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftEvictionGracePeriod>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KubeletSoftEvictionGracePeriod>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSoftEvictionGracePeriod(document.RootElement, options);
+                        return DeserializeKubeletSoftEvictionGracePeriod(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SoftEvictionGracePeriod)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(KubeletSoftEvictionGracePeriod)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftEvictionGracePeriod>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KubeletSoftEvictionGracePeriod>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerContainerServiceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SoftEvictionGracePeriod)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(KubeletSoftEvictionGracePeriod)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SoftEvictionGracePeriod>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KubeletSoftEvictionGracePeriod>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SoftEvictionGracePeriod IPersistableModel<SoftEvictionGracePeriod>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        KubeletSoftEvictionGracePeriod IPersistableModel<KubeletSoftEvictionGracePeriod>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SoftEvictionGracePeriod>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<KubeletSoftEvictionGracePeriod>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SoftEvictionGracePeriod>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<KubeletSoftEvictionGracePeriod>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftEvictionGracePeriod>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KubeletSoftEvictionGracePeriod>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SoftEvictionGracePeriod)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(KubeletSoftEvictionGracePeriod)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(MemoryAvailable))
             {
@@ -108,24 +108,24 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SoftEvictionGracePeriod IJsonModel<SoftEvictionGracePeriod>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        KubeletSoftEvictionGracePeriod IJsonModel<KubeletSoftEvictionGracePeriod>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SoftEvictionGracePeriod JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual KubeletSoftEvictionGracePeriod JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftEvictionGracePeriod>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KubeletSoftEvictionGracePeriod>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SoftEvictionGracePeriod)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(KubeletSoftEvictionGracePeriod)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSoftEvictionGracePeriod(document.RootElement, options);
+            return DeserializeKubeletSoftEvictionGracePeriod(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SoftEvictionGracePeriod DeserializeSoftEvictionGracePeriod(JsonElement element, ModelReaderWriterOptions options)
+        internal static KubeletSoftEvictionGracePeriod DeserializeKubeletSoftEvictionGracePeriod(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SoftEvictionGracePeriod(memoryAvailable, nodeFsAvailable, nodeFsInodesFree, additionalBinaryDataProperties);
+            return new KubeletSoftEvictionGracePeriod(memoryAvailable, nodeFsAvailable, nodeFsInodesFree, additionalBinaryDataProperties);
         }
     }
 }

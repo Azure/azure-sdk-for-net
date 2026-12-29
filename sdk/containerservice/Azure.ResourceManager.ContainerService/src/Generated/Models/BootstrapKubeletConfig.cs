@@ -24,12 +24,12 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Initializes a new instance of <see cref="BootstrapKubeletConfig"/>. </summary>
         /// <param name="clusterFqdn"> FQDN of the Kubernetes API server. </param>
-        /// <param name="caCertData"> Base64-encoded PEM certificate of the cluster CA. Do not cache or log. </param>
+        /// <param name="caCertificateData"> Base64-encoded PEM certificate of the cluster CA. Do not cache or log. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BootstrapKubeletConfig(string clusterFqdn, string caCertData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BootstrapKubeletConfig(string clusterFqdn, string caCertificateData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ClusterFqdn = clusterFqdn;
-            CaCertData = caCertData;
+            CACertificateData = caCertificateData;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -39,6 +39,6 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Base64-encoded PEM certificate of the cluster CA. Do not cache or log. </summary>
         [WirePath("caCertData")]
-        public string CaCertData { get; }
+        public string CACertificateData { get; }
     }
 }

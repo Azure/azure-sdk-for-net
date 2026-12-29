@@ -14,51 +14,51 @@ using Azure.ResourceManager.ContainerService;
 namespace Azure.ResourceManager.ContainerService.Models
 {
     /// <summary> A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all objects. A null label selector matches no objects. </summary>
-    public partial class ManagedClusterLoadBalancerLabelSelector : IJsonModel<ManagedClusterLoadBalancerLabelSelector>
+    public partial class ManagedClusterLabelSelector : IJsonModel<ManagedClusterLabelSelector>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ManagedClusterLoadBalancerLabelSelector PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ManagedClusterLabelSelector PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ManagedClusterLoadBalancerLabelSelector>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ManagedClusterLabelSelector>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeManagedClusterLoadBalancerLabelSelector(document.RootElement, options);
+                        return DeserializeManagedClusterLabelSelector(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ManagedClusterLoadBalancerLabelSelector)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ManagedClusterLabelSelector)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ManagedClusterLoadBalancerLabelSelector>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ManagedClusterLabelSelector>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerContainerServiceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ManagedClusterLoadBalancerLabelSelector)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ManagedClusterLabelSelector)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ManagedClusterLoadBalancerLabelSelector>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ManagedClusterLabelSelector>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ManagedClusterLoadBalancerLabelSelector IPersistableModel<ManagedClusterLoadBalancerLabelSelector>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ManagedClusterLabelSelector IPersistableModel<ManagedClusterLabelSelector>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ManagedClusterLoadBalancerLabelSelector>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ManagedClusterLabelSelector>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ManagedClusterLoadBalancerLabelSelector>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ManagedClusterLabelSelector>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ManagedClusterLoadBalancerLabelSelector>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ManagedClusterLabelSelector>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ManagedClusterLoadBalancerLabelSelector)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ManagedClusterLabelSelector)} does not support writing '{format}' format.");
             }
             if (Optional.IsCollectionDefined(MatchLabels))
             {
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             {
                 writer.WritePropertyName("matchExpressions"u8);
                 writer.WriteStartArray();
-                foreach (ManagedClusterLoadBalancerLabelSelectorRequirement item in MatchExpressions)
+                foreach (ManagedClusterLabelSelectorRequirement item in MatchExpressions)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -118,31 +118,31 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ManagedClusterLoadBalancerLabelSelector IJsonModel<ManagedClusterLoadBalancerLabelSelector>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ManagedClusterLabelSelector IJsonModel<ManagedClusterLabelSelector>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ManagedClusterLoadBalancerLabelSelector JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ManagedClusterLabelSelector JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ManagedClusterLoadBalancerLabelSelector>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ManagedClusterLabelSelector>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ManagedClusterLoadBalancerLabelSelector)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ManagedClusterLabelSelector)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeManagedClusterLoadBalancerLabelSelector(document.RootElement, options);
+            return DeserializeManagedClusterLabelSelector(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ManagedClusterLoadBalancerLabelSelector DeserializeManagedClusterLoadBalancerLabelSelector(JsonElement element, ModelReaderWriterOptions options)
+        internal static ManagedClusterLabelSelector DeserializeManagedClusterLabelSelector(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
             IList<string> matchLabels = default;
-            IList<ManagedClusterLoadBalancerLabelSelectorRequirement> matchExpressions = default;
+            IList<ManagedClusterLabelSelectorRequirement> matchExpressions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -173,10 +173,10 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    List<ManagedClusterLoadBalancerLabelSelectorRequirement> array = new List<ManagedClusterLoadBalancerLabelSelectorRequirement>();
+                    List<ManagedClusterLabelSelectorRequirement> array = new List<ManagedClusterLabelSelectorRequirement>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ManagedClusterLoadBalancerLabelSelectorRequirement.DeserializeManagedClusterLoadBalancerLabelSelectorRequirement(item, options));
+                        array.Add(ManagedClusterLabelSelectorRequirement.DeserializeManagedClusterLabelSelectorRequirement(item, options));
                     }
                     matchExpressions = array;
                     continue;
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ManagedClusterLoadBalancerLabelSelector(matchLabels ?? new ChangeTrackingList<string>(), matchExpressions ?? new ChangeTrackingList<ManagedClusterLoadBalancerLabelSelectorRequirement>(), additionalBinaryDataProperties);
+            return new ManagedClusterLabelSelector(matchLabels ?? new ChangeTrackingList<string>(), matchExpressions ?? new ChangeTrackingList<ManagedClusterLabelSelectorRequirement>(), additionalBinaryDataProperties);
         }
     }
 }

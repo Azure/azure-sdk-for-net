@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="nodeSelector"> Nodes that match this selector will be possible members of this load balancer. </param>
         /// <param name="provisioningState"> The current provisioning state. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedClusterLoadBalancerProperties(string primaryAgentPoolName, bool? isServicePlacementAllowed, ManagedClusterLoadBalancerLabelSelector serviceLabelSelector, ManagedClusterLoadBalancerLabelSelector serviceNamespaceSelector, ManagedClusterLoadBalancerLabelSelector nodeSelector, string provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedClusterLoadBalancerProperties(string primaryAgentPoolName, bool? isServicePlacementAllowed, ManagedClusterLabelSelector serviceLabelSelector, ManagedClusterLabelSelector serviceNamespaceSelector, ManagedClusterLabelSelector nodeSelector, string provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PrimaryAgentPoolName = primaryAgentPoolName;
             IsServicePlacementAllowed = isServicePlacementAllowed;
@@ -56,15 +56,15 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Only services that must match this selector can be placed on this load balancer. </summary>
         [WirePath("serviceLabelSelector")]
-        public ManagedClusterLoadBalancerLabelSelector ServiceLabelSelector { get; set; }
+        public ManagedClusterLabelSelector ServiceLabelSelector { get; set; }
 
         /// <summary> Services created in namespaces that match the selector can be placed on this load balancer. </summary>
         [WirePath("serviceNamespaceSelector")]
-        public ManagedClusterLoadBalancerLabelSelector ServiceNamespaceSelector { get; set; }
+        public ManagedClusterLabelSelector ServiceNamespaceSelector { get; set; }
 
         /// <summary> Nodes that match this selector will be possible members of this load balancer. </summary>
         [WirePath("nodeSelector")]
-        public ManagedClusterLoadBalancerLabelSelector NodeSelector { get; set; }
+        public ManagedClusterLabelSelector NodeSelector { get; set; }
 
         /// <summary> The current provisioning state. </summary>
         [WirePath("provisioningState")]

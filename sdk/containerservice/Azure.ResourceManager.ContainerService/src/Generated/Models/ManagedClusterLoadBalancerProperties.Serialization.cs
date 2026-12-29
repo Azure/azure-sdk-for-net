@@ -150,9 +150,9 @@ namespace Azure.ResourceManager.ContainerService.Models
             }
             string primaryAgentPoolName = default;
             bool? isServicePlacementAllowed = default;
-            ManagedClusterLoadBalancerLabelSelector serviceLabelSelector = default;
-            ManagedClusterLoadBalancerLabelSelector serviceNamespaceSelector = default;
-            ManagedClusterLoadBalancerLabelSelector nodeSelector = default;
+            ManagedClusterLabelSelector serviceLabelSelector = default;
+            ManagedClusterLabelSelector serviceNamespaceSelector = default;
+            ManagedClusterLabelSelector nodeSelector = default;
             string provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    serviceLabelSelector = ManagedClusterLoadBalancerLabelSelector.DeserializeManagedClusterLoadBalancerLabelSelector(prop.Value, options);
+                    serviceLabelSelector = ManagedClusterLabelSelector.DeserializeManagedClusterLabelSelector(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("serviceNamespaceSelector"u8))
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    serviceNamespaceSelector = ManagedClusterLoadBalancerLabelSelector.DeserializeManagedClusterLoadBalancerLabelSelector(prop.Value, options);
+                    serviceNamespaceSelector = ManagedClusterLabelSelector.DeserializeManagedClusterLabelSelector(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("nodeSelector"u8))
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    nodeSelector = ManagedClusterLoadBalancerLabelSelector.DeserializeManagedClusterLoadBalancerLabelSelector(prop.Value, options);
+                    nodeSelector = ManagedClusterLabelSelector.DeserializeManagedClusterLabelSelector(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))

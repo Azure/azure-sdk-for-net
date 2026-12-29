@@ -14,51 +14,51 @@ using Azure.ResourceManager.ContainerService;
 namespace Azure.ResourceManager.ContainerService.Models
 {
     /// <summary> Soft eviction thresholds for kubelet. These thresholds trigger graceful pod eviction when node resources drop below the specified values for at least the corresponding grace period defined in softEvictionGracePeriod. Supported formats are Ki, Mi, Gi, or percentages using %. </summary>
-    public partial class SoftEvictionThreshold : IJsonModel<SoftEvictionThreshold>
+    public partial class KubeletSoftEvictionThreshold : IJsonModel<KubeletSoftEvictionThreshold>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SoftEvictionThreshold PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual KubeletSoftEvictionThreshold PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftEvictionThreshold>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KubeletSoftEvictionThreshold>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSoftEvictionThreshold(document.RootElement, options);
+                        return DeserializeKubeletSoftEvictionThreshold(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SoftEvictionThreshold)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(KubeletSoftEvictionThreshold)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftEvictionThreshold>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KubeletSoftEvictionThreshold>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerContainerServiceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SoftEvictionThreshold)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(KubeletSoftEvictionThreshold)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SoftEvictionThreshold>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KubeletSoftEvictionThreshold>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SoftEvictionThreshold IPersistableModel<SoftEvictionThreshold>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        KubeletSoftEvictionThreshold IPersistableModel<KubeletSoftEvictionThreshold>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SoftEvictionThreshold>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<KubeletSoftEvictionThreshold>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SoftEvictionThreshold>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<KubeletSoftEvictionThreshold>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftEvictionThreshold>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KubeletSoftEvictionThreshold>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SoftEvictionThreshold)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(KubeletSoftEvictionThreshold)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(MemoryAvailable))
             {
@@ -108,24 +108,24 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SoftEvictionThreshold IJsonModel<SoftEvictionThreshold>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        KubeletSoftEvictionThreshold IJsonModel<KubeletSoftEvictionThreshold>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SoftEvictionThreshold JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual KubeletSoftEvictionThreshold JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftEvictionThreshold>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KubeletSoftEvictionThreshold>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SoftEvictionThreshold)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(KubeletSoftEvictionThreshold)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSoftEvictionThreshold(document.RootElement, options);
+            return DeserializeKubeletSoftEvictionThreshold(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SoftEvictionThreshold DeserializeSoftEvictionThreshold(JsonElement element, ModelReaderWriterOptions options)
+        internal static KubeletSoftEvictionThreshold DeserializeKubeletSoftEvictionThreshold(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SoftEvictionThreshold(memoryAvailable, nodeFsAvailable, nodeFsInodesFree, additionalBinaryDataProperties);
+            return new KubeletSoftEvictionThreshold(memoryAvailable, nodeFsAvailable, nodeFsInodesFree, additionalBinaryDataProperties);
         }
     }
 }

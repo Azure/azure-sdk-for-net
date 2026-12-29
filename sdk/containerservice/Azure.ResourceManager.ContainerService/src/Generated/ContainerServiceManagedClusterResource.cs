@@ -2233,11 +2233,11 @@ namespace Azure.ResourceManager.ContainerService
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<UpgradeInsightResource>> GenerateAsync(GenerateUpgradeInsightsContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<UpgradeInsightResource>> GenerateUpgradeInsightsAsync(GenerateUpgradeInsightsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = _upgradeInsightsClientDiagnostics.CreateScope("ContainerServiceManagedClusterResource.Generate");
+            using DiagnosticScope scope = _upgradeInsightsClientDiagnostics.CreateScope("ContainerServiceManagedClusterResource.GenerateUpgradeInsights");
             scope.Start();
             try
             {
@@ -2245,7 +2245,7 @@ namespace Azure.ResourceManager.ContainerService
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _upgradeInsightsRestClient.CreateGenerateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, GenerateUpgradeInsightsContent.ToRequestContent(content), context);
+                HttpMessage message = _upgradeInsightsRestClient.CreateGenerateUpgradeInsightsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, GenerateUpgradeInsightsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<UpgradeInsightData> response = Response.FromValue(UpgradeInsightData.FromResponse(result), result);
                 if (response.Value == null)
@@ -2291,11 +2291,11 @@ namespace Azure.ResourceManager.ContainerService
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<UpgradeInsightResource> Generate(GenerateUpgradeInsightsContent content, CancellationToken cancellationToken = default)
+        public virtual Response<UpgradeInsightResource> GenerateUpgradeInsights(GenerateUpgradeInsightsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = _upgradeInsightsClientDiagnostics.CreateScope("ContainerServiceManagedClusterResource.Generate");
+            using DiagnosticScope scope = _upgradeInsightsClientDiagnostics.CreateScope("ContainerServiceManagedClusterResource.GenerateUpgradeInsights");
             scope.Start();
             try
             {
@@ -2303,7 +2303,7 @@ namespace Azure.ResourceManager.ContainerService
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _upgradeInsightsRestClient.CreateGenerateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, GenerateUpgradeInsightsContent.ToRequestContent(content), context);
+                HttpMessage message = _upgradeInsightsRestClient.CreateGenerateUpgradeInsightsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, GenerateUpgradeInsightsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<UpgradeInsightData> response = Response.FromValue(UpgradeInsightData.FromResponse(result), result);
                 if (response.Value == null)

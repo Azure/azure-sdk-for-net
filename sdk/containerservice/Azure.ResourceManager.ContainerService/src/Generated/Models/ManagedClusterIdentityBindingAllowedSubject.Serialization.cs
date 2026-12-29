@@ -135,14 +135,14 @@ namespace Azure.ResourceManager.ContainerService.Models
             {
                 return null;
             }
-            ManagedClusterLoadBalancerLabelSelector namespaceSelector = default;
-            ManagedClusterLoadBalancerLabelSelector serviceAccountSelector = default;
+            ManagedClusterLabelSelector namespaceSelector = default;
+            ManagedClusterLabelSelector serviceAccountSelector = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("namespaceSelector"u8))
                 {
-                    namespaceSelector = ManagedClusterLoadBalancerLabelSelector.DeserializeManagedClusterLoadBalancerLabelSelector(prop.Value, options);
+                    namespaceSelector = ManagedClusterLabelSelector.DeserializeManagedClusterLabelSelector(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("serviceAccountSelector"u8))
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    serviceAccountSelector = ManagedClusterLoadBalancerLabelSelector.DeserializeManagedClusterLoadBalancerLabelSelector(prop.Value, options);
+                    serviceAccountSelector = ManagedClusterLabelSelector.DeserializeManagedClusterLabelSelector(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -211,13 +211,37 @@ namespace Azure.ResourceManager.ContainerService.Tests
             var settings = new UpgradeOverrideSettings();
 
             Assert.IsNull(cluster.UpgradeOverrideSettings);
-            cluster.UpgradeSettings = new ClusterUpgradeSettings { IsEnabled = true };
+            cluster.UpgradeSettings = new ClusterUpgradeSettings { IsUpgradeGatingEnabled = true };
             cluster.UpgradeOverrideSettings = settings;
             Assert.AreSame(settings, cluster.UpgradeSettings.OverrideSettings);
             Assert.AreSame(settings, cluster.UpgradeOverrideSettings);
             cluster.UpgradeOverrideSettings = null;
             Assert.IsNull(cluster.UpgradeSettings.OverrideSettings);
-            Assert.IsTrue(cluster.UpgradeSettings.IsEnabled);
+            Assert.IsTrue(cluster.UpgradeSettings.IsUpgradeGatingEnabled);
+        }
+
+        [Test]
+        public void UpgradeGatingPreservesExplicitOptOut()
+        {
+            var pool = new AgentPoolUpgradeSettings { IsUpgradeGatingEnabled = false };
+            var data = ModelReaderWriter.Write(pool);
+            using var json = JsonDocument.Parse(data.ToString());
+
+            Assert.IsFalse(json.RootElement.GetProperty("upgradeGateSettings").GetProperty("enabled").GetBoolean());
+            Assert.IsFalse(ModelReaderWriter.Read<AgentPoolUpgradeSettings>(data).IsUpgradeGatingEnabled);
+            Assert.IsFalse(ModelReaderWriter.Read<ClusterUpgradeSettings>(data).IsUpgradeGatingEnabled);
+        }
+
+        [Test]
+        public void VmSkuAndRestrictionLocationsReadAzureRegions()
+        {
+            var data = BinaryData.FromString("{\"locations\":[\"eastus\",\"westus2\"]}");
+            var sku = ModelReaderWriter.Read<ContainerServiceVmSku>(data);
+            var restriction = ModelReaderWriter.Read<ContainerServiceVmSkuRestrictionInfo>(data);
+            var expected = new[] { Azure.Core.AzureLocation.EastUS, Azure.Core.AzureLocation.WestUS2 };
+
+            CollectionAssert.AreEqual(expected, sku.Locations);
+            CollectionAssert.AreEqual(expected, restriction.Locations);
         }
 
         [TestCase(true)]

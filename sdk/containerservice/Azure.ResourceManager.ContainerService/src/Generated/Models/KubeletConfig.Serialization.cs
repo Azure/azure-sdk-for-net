@@ -225,8 +225,8 @@ namespace Azure.ResourceManager.ContainerService.Models
             ContainerServiceSeccompDefault? seccompDefault = default;
             KubeletReservedResources kubeReserved = default;
             KubeletHardEvictionThreshold hardEvictionThreshold = default;
-            SoftEvictionThreshold softEvictionThreshold = default;
-            SoftEvictionGracePeriod softEvictionGracePeriod = default;
+            KubeletSoftEvictionThreshold softEvictionThreshold = default;
+            KubeletSoftEvictionGracePeriod softEvictionGracePeriod = default;
             int? evictionMaxPodGracePeriodInSeconds = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -363,7 +363,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    softEvictionThreshold = SoftEvictionThreshold.DeserializeSoftEvictionThreshold(prop.Value, options);
+                    softEvictionThreshold = KubeletSoftEvictionThreshold.DeserializeKubeletSoftEvictionThreshold(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("softEvictionGracePeriod"u8))
@@ -372,7 +372,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    softEvictionGracePeriod = SoftEvictionGracePeriod.DeserializeSoftEvictionGracePeriod(prop.Value, options);
+                    softEvictionGracePeriod = KubeletSoftEvictionGracePeriod.DeserializeKubeletSoftEvictionGracePeriod(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("evictionMaxPodGracePeriodInSeconds"u8))

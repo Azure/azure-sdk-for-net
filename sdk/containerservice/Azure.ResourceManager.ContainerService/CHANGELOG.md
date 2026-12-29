@@ -8,6 +8,17 @@
 - Added disconnect-tolerance settings for FlexNode agent pools and machines.
 - Added upgrade gating for clusters and agent pools, and component versions grouped by Kubernetes release in agent pool upgrade profiles.
 
+### Breaking Changes
+
+These changes affect callers upgrading from `1.11.0-beta.1`, not the `1.11.0` stable release:
+
+- `BootstrapKubeletConfig.CaCertData` is now `CACertificateData`. The model factory parameter changed from `caCertData` to `caCertificateData`.
+- On `AgentPoolUpgradeSettings` and `ClusterUpgradeSettings`, use `IsUpgradeGatingEnabled` instead of `IsEnabled`. The model factory parameter changed from `isEnabled` to `isUpgradeGatingEnabled`.
+- On `ContainerServiceManagedClusterResource`, use `GenerateUpgradeInsights` and `GenerateUpgradeInsightsAsync` instead of `Generate` and `GenerateAsync`.
+- `ManagedClusterLoadBalancerLabelSelector` and `ManagedClusterLoadBalancerLabelSelectorRequirement` are now `ManagedClusterLabelSelector` and `ManagedClusterLabelSelectorRequirement`.
+- `ContainerServiceVmSku.Locations` and `ContainerServiceVmSkuRestrictionInfo.Locations` now return `IReadOnlyList<AzureLocation>` instead of `IReadOnlyList<string>`. Use `AzureLocation.Name` for the region name.
+- `SoftEvictionThreshold` and `SoftEvictionGracePeriod` are now `KubeletSoftEvictionThreshold` and `KubeletSoftEvictionGracePeriod`. The property names on `KubeletConfig` are unchanged.
+
 ## 1.11.0 (2026-12-22)
 
 ### Features Added

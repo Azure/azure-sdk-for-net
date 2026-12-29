@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.ContainerService.Models
                 writer.WritePropertyName("clusterFQDN"u8);
                 writer.WriteStringValue(ClusterFqdn);
             }
-            if (options.Format != "W" && Optional.IsDefined(CaCertData))
+            if (options.Format != "W" && Optional.IsDefined(CACertificateData))
             {
                 writer.WritePropertyName("caCertData"u8);
-                writer.WriteStringValue(CaCertData);
+                writer.WriteStringValue(CACertificateData);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 return null;
             }
             string clusterFqdn = default;
-            string caCertData = default;
+            string caCertificateData = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 }
                 if (prop.NameEquals("caCertData"u8))
                 {
-                    caCertData = prop.Value.GetString();
+                    caCertificateData = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BootstrapKubeletConfig(clusterFqdn, caCertData, additionalBinaryDataProperties);
+            return new BootstrapKubeletConfig(clusterFqdn, caCertificateData, additionalBinaryDataProperties);
         }
     }
 }

@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// name.
         /// </param>
         /// <exception cref="ArgumentNullException"> <paramref name="namespaceSelector"/> is null. </exception>
-        public ManagedClusterIdentityBindingAllowedSubject(ManagedClusterLoadBalancerLabelSelector namespaceSelector)
+        public ManagedClusterIdentityBindingAllowedSubject(ManagedClusterLabelSelector namespaceSelector)
         {
             Argument.AssertNotNull(namespaceSelector, nameof(namespaceSelector));
 
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// authorized. When provided, it must be non-empty.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedClusterIdentityBindingAllowedSubject(ManagedClusterLoadBalancerLabelSelector namespaceSelector, ManagedClusterLoadBalancerLabelSelector serviceAccountSelector, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedClusterIdentityBindingAllowedSubject(ManagedClusterLabelSelector namespaceSelector, ManagedClusterLabelSelector serviceAccountSelector, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NamespaceSelector = namespaceSelector;
             ServiceAccountSelector = serviceAccountSelector;
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// name.
         /// </summary>
         [WirePath("namespaceSelector")]
-        public ManagedClusterLoadBalancerLabelSelector NamespaceSelector { get; set; }
+        public ManagedClusterLabelSelector NamespaceSelector { get; set; }
 
         /// <summary>
         /// Optional label selector matching the service accounts (within the
@@ -79,6 +79,6 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// authorized. When provided, it must be non-empty.
         /// </summary>
         [WirePath("serviceAccountSelector")]
-        public ManagedClusterLoadBalancerLabelSelector ServiceAccountSelector { get; set; }
+        public ManagedClusterLabelSelector ServiceAccountSelector { get; set; }
     }
 }
