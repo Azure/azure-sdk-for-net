@@ -15,6 +15,7 @@
 
 ### Bugs Fixed
 
+- Fixed long-running operation polling disposing response streams before reading their state or returning the final response.
 - Fixed `RequestHeaders.Add` and `RequestHeaders.SetValue` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
 
 ### Other Changes

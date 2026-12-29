@@ -255,6 +255,7 @@ namespace Azure.Core
                 Response finalResponse;
                 if (finalUri != null)
                 {
+                    response.Dispose();
                     finalResponse = async
                         ? await GetResponseAsync(finalUri, cancellationToken).ConfigureAwait(false)
                         : GetResponse(finalUri, cancellationToken);
@@ -432,7 +433,10 @@ namespace Azure.Core
             {
                 return new EmptyResponse(HttpStatusCode.NoContent, message.Response.ClientRequestId);
             }
-            return message.Response;
+            // Transfer ownership so disposing the message cannot close the stream before the operation reads it.
+            Response response = message.Response;
+            message.Response = null!;
+            return response;
         }
 
         private async ValueTask<Response> GetResponseAsync(string uri, CancellationToken cancellationToken)
@@ -445,7 +449,10 @@ namespace Azure.Core
             {
                 return new EmptyResponse(HttpStatusCode.NoContent, message.Response.ClientRequestId);
             }
-            return message.Response;
+            // Transfer ownership so disposing the message cannot close the stream before the operation reads it.
+            Response response = message.Response;
+            message.Response = null!;
+            return response;
         }
 
         /// <summary>

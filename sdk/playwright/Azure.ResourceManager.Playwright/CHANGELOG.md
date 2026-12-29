@@ -13,6 +13,10 @@
 - Workspace updates now follow the service's long-running PATCH semantics, including when an older API version is selected. The legacy `Update` and `UpdateAsync` signatures remain available, but wait for the new long-running operation instead of preserving the previous synchronous request path.
 - The fallback paths in `AddTag`, `SetTags`, and `RemoveTag`, and their async counterparts, call the new long-running update overloads rather than overrides of the legacy update overloads.
 
+### Bugs Fixed
+
+- Fixed long-running workspace updates failing when a transport closes polling response streams on disposal.
+
 ## 1.1.0-beta.2 (2026-06-23)
 
 ### Other Changes

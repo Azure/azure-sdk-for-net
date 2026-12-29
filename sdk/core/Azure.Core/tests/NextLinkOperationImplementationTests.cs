@@ -70,17 +70,64 @@ namespace Azure.Core.Tests
             Assert.AreEqual(requestMethod, operation.RequestMethod);
         }
 
-        [Test]
-        public async Task FinalGetForDeleteLRO()
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task FinalGetForDeleteLRO(bool isAsync)
         {
             var operationId = Guid.NewGuid().ToString();
             var requestMethod = RequestMethod.Delete;
             var rehydrationToken = new RehydrationToken(null, null, "None", $"https://test.com/operations/{operationId}?api-version=2019-12-01", "https://test", requestMethod, null, OperationFinalStateVia.AzureAsyncOperation.ToString());
-            var operation = (NextLinkOperationImplementation)NextLinkOperationImplementation.Create(CreateMockHttpPipeline(HttpStatusCode.NotFound), rehydrationToken);
+            using var response = new StreamDisposingResponse(404);
+            response.SetContent("{}");
+            var pipeline = new HttpPipeline(new MockTransport(response), default);
+            var operation = (NextLinkOperationImplementation)NextLinkOperationImplementation.Create(pipeline, rehydrationToken);
             Assert.NotNull(operation);
 
-            var result = await operation.UpdateStateAsync(async: true, default);
+            var result = await operation.UpdateStateAsync(isAsync, default);
             Assert.AreEqual(204, result.RawResponse.Status);
+            Assert.IsTrue(response.IsDisposed);
+            Assert.IsFalse(response.ContentStream.CanRead);
+        }
+
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(true, true)]
+        public async Task PollingTransfersResponseOwnership(bool isAsync, bool finalGet)
+        {
+            var initialResponse = new MockResponse(200).SetContent("{\"properties\":{\"provisioningState\":\"Updating\"}}");
+            if (finalGet)
+            {
+                initialResponse = new MockResponse(202).AddHeader("Operation-Location", "https://test/operations/1");
+            }
+
+            using var pendingResponse = new StreamDisposingResponse(200);
+            pendingResponse.SetContent(finalGet ? "{\"status\":\"Running\"}" : "{\"properties\":{\"provisioningState\":\"Updating\"}}");
+            using var completedResponse = new StreamDisposingResponse(200);
+            completedResponse.SetContent(finalGet ? "{\"status\":\"Succeeded\"}" : "{\"properties\":{\"provisioningState\":\"Succeeded\"}}");
+            using var finalResponse = new StreamDisposingResponse(200);
+            finalResponse.SetContent("{\"name\":\"resource\"}");
+            var transport = new MockTransport(pendingResponse, completedResponse, finalResponse);
+            var pipeline = new HttpPipeline(transport, default);
+            var operation = NextLinkOperationImplementation.Create(
+                pipeline, RequestMethod.Patch, new Uri("https://test/resource"), initialResponse, OperationFinalStateVia.OriginalUri);
+
+            var pending = await operation.UpdateStateAsync(isAsync, default);
+
+            Assert.IsFalse(pending.HasCompleted);
+            Assert.AreSame(pendingResponse, pending.RawResponse);
+            Assert.IsFalse(pendingResponse.IsDisposed);
+            Assert.IsTrue(pendingResponse.ContentStream.CanRead);
+
+            var completed = await operation.UpdateStateAsync(isAsync, default);
+            var expectedResponse = finalGet ? finalResponse : completedResponse;
+
+            Assert.IsTrue(completed.HasSucceeded);
+            Assert.AreSame(expectedResponse, completed.RawResponse);
+            Assert.IsFalse(expectedResponse.IsDisposed);
+            Assert.IsTrue(expectedResponse.ContentStream.CanRead);
+            Assert.AreEqual(finalGet, completedResponse.IsDisposed);
+            Assert.AreEqual(finalGet ? 3 : 2, transport.Requests.Count);
         }
 
         [Test]
@@ -120,6 +167,19 @@ namespace Azure.Core.Tests
 
         private class MockClientOptions : ClientOptions
         {
+        }
+
+        private sealed class StreamDisposingResponse : MockResponse
+        {
+            public StreamDisposingResponse(int status) : base(status)
+            {
+            }
+
+            public override void Dispose()
+            {
+                ContentStream?.Dispose();
+                base.Dispose();
+            }
         }
     }
 }

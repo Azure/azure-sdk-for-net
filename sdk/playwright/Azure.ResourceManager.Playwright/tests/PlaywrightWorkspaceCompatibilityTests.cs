@@ -62,7 +62,8 @@ namespace Azure.ResourceManager.Playwright.Tests
             var rawResponse = new MockResponse(200).SetContent(
                 $"{{\"id\":\"{id}\",\"name\":\"workspace\",\"type\":\"Microsoft.LoadTestService/playwrightWorkspaces\",\"location\":\"eastus\",\"properties\":{{\"provisioningState\":\"{provisioningState}\"}}}}");
             rawResponse.AddHeader("Retry-After", "0");
-            var completedResponse = new MockResponse(200).SetContent(
+            using var completedResponse = new StreamDisposingResponse(200);
+            completedResponse.SetContent(
                 $"{{\"id\":\"{id}\",\"name\":\"workspace\",\"type\":\"Microsoft.LoadTestService/playwrightWorkspaces\",\"location\":\"eastus\",\"properties\":{{\"provisioningState\":\"Succeeded\"}}}}");
             var transport = new MockTransport(rawResponse, completedResponse);
             var options = new ArmClientOptions { Transport = transport };
@@ -79,6 +80,9 @@ namespace Azure.ResourceManager.Playwright.Tests
 
                 Assert.AreEqual(id, response.Value.Id);
                 Assert.AreEqual(PlaywrightProvisioningState.Succeeded, response.Value.Data.Properties.ProvisioningState);
+                Assert.AreSame(completedResponse, response.GetRawResponse());
+                Assert.IsFalse(completedResponse.IsDisposed);
+                Assert.IsTrue(completedResponse.ContentStream.CanRead);
                 Assert.AreEqual(2, transport.Requests.Count);
                 Assert.AreEqual(RequestMethod.Get, transport.Requests[1].Method);
             }
@@ -98,6 +102,19 @@ namespace Azure.ResourceManager.Playwright.Tests
 
             Assert.AreEqual(RequestMethod.Patch, transport.Requests[0].Method);
             StringAssert.Contains("api-version=2025-09-01", transport.Requests[0].Uri.ToString());
+        }
+
+        private sealed class StreamDisposingResponse : MockResponse
+        {
+            public StreamDisposingResponse(int status) : base(status)
+            {
+            }
+
+            public override void Dispose()
+            {
+                ContentStream?.Dispose();
+                base.Dispose();
+            }
         }
     }
 }
