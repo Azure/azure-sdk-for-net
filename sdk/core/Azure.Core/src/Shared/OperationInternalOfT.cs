@@ -272,10 +272,10 @@ namespace Azure.Core
                     {
                         _rawResponse.IsCurrent = false;
                         responseToDispose = TakeDisposableResponse(_rawResponse);
-                        // Custom delay callbacks observe the response just like callers of public UpdateStatus.
-                        _rawResponse = new ResponseOwnership(state.RawResponse, responseLease != null && !responseLease.PreserveResponse && !state.HasCompleted);
+                        // Keep ownership until the poller actually exposes the leased response to a custom callback.
+                        _rawResponse = new ResponseOwnership(state.RawResponse, responseLease != null && !state.HasCompleted);
                     }
-                    else if (responseLease == null || responseLease.PreserveResponse || state.HasCompleted)
+                    else if (responseLease == null || state.HasCompleted)
                     {
                         _rawResponse.IsOwned = false;
                     }
@@ -283,7 +283,7 @@ namespace Azure.Core
                     {
                         var ownership = _rawResponse;
                         ownership.Readers++;
-                        responseLease.SetRelease(() => ReleaseResponse(ownership));
+                        responseLease.SetRelease(preserveResponse => ReleaseResponse(ownership, preserveResponse));
                     }
                 }
                 // Superseded responses remain alive until the poller finishes reading their headers.
@@ -309,11 +309,15 @@ namespace Azure.Core
         }
 
         // Releasing the last polling reader can reclaim a superseded response, but never a caller-observed one.
-        private void ReleaseResponse(ResponseOwnership ownership)
+        private void ReleaseResponse(ResponseOwnership ownership, bool preserveResponse)
         {
             Response? responseToDispose;
             lock (_rawResponseLock)
             {
+                if (preserveResponse)
+                {
+                    ownership.IsOwned = false;
+                }
                 ownership.Readers--;
                 responseToDispose = TakeDisposableResponse(ownership);
             }

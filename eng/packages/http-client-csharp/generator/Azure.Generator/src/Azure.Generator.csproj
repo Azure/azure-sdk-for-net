@@ -29,6 +29,7 @@
   </Target>
 
   <!-- Include shared code from Azure.Core. CopyToOutputDirectory is required to make roslyn reduce work -->
+  <!-- OperationPoller needs the local SequentialDelayStrategy type for response-ownership detection; the package's internal type is inaccessible. -->
   <ItemGroup>
     <Compile Include="
       $(MSBuildThisFileDirectory)..\..\..\..\..\..\sdk\core\Azure.Core\src\Shared\AzurePipelineResponse.cs;
@@ -56,6 +57,7 @@
       $(MSBuildThisFileDirectory)..\..\..\..\..\..\sdk\core\Azure.Core\src\Shared\TaskExtensions.cs;
       $(MSBuildThisFileDirectory)..\..\..\..\..\..\sdk\core\Azure.Core\src\Shared\OperationPoller.cs;
       $(MSBuildThisFileDirectory)..\..\..\..\..\..\sdk\core\Azure.Core\src\Shared\FixedDelayWithNoJitterStrategy.cs;
+      $(MSBuildThisFileDirectory)..\..\..\..\..\..\sdk\core\Azure.Core\src\Shared\SequentialDelayStrategy.cs;
       $(MSBuildThisFileDirectory)..\..\..\..\..\..\sdk\core\Azure.Core\src\Shared\IXmlSerializable.cs;
       $(MSBuildThisFileDirectory)..\..\..\..\..\..\sdk\core\Azure.Core\src\Shared\XmlWriterContent.cs;">
       <LinkBase>Shared/Core</LinkBase>

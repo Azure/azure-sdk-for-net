@@ -10,6 +10,8 @@
 
 ### Bugs Fixed
 
+- Fixed long-running operation wrappers leaking intermediate polling responses during synchronous and custom-delay waits.
+
 ### Other Changes
 
 ## 1.2.0-beta.3 (2026-08-11)

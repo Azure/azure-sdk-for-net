@@ -56,6 +56,44 @@ namespace Azure.Core.Tests.DelayStrategies
         }
 
         [Test]
+        public async Task CompletionBeforeCustomDelayDoesNotOrphanUnobservedResponse([Values(false, true)] bool isAsync)
+        {
+            using var pendingResponse = new DisposalSensitiveResponse();
+            using var completedResponse = new MockResponse(200);
+            using var checkEntered = new ManualResetEventSlim();
+            using var resumeCheck = new ManualResetEventSlim();
+            int calls = 0;
+            var implementation = new Mock<IOperation>();
+            implementation.Setup(value => value.UpdateStateAsync(It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+                .Returns(() => new ValueTask<OperationState>(Interlocked.Increment(ref calls) == 1
+                    ? OperationState.Pending(pendingResponse)
+                    : OperationState.Success(completedResponse)));
+            var operation = new CompletionCheckOperation(implementation.Object, checkEntered, resumeCheck);
+            var strategy = new RetainingDelayStrategy();
+            var poller = new OperationPoller(strategy);
+
+            var wait = Task.Run(async () => isAsync
+                ? await poller.WaitForCompletionResponseAsync(operation, null, default)
+                : poller.WaitForCompletionResponse(operation, null, default));
+            try
+            {
+                Assert.IsTrue(checkEntered.Wait(TimeSpan.FromSeconds(10)));
+                var response = isAsync ? await operation.UpdateStatusAsync(default) : operation.UpdateStatus(default);
+                Assert.AreSame(completedResponse, response);
+                Assert.IsFalse(pendingResponse.IsDisposed);
+            }
+            finally
+            {
+                resumeCheck.Set();
+            }
+
+            Assert.AreSame(completedResponse, await wait);
+            Assert.IsEmpty(strategy.Responses);
+            Assert.AreEqual(1, pendingResponse.DisposeCount);
+            Assert.IsFalse(completedResponse.IsDisposed);
+        }
+
+        [Test]
         public async Task ConcurrentStatusUpdateDoesNotDisposeResponseUsedByDelay(
             [Values(false, true)] bool isAsync,
             [Values(false, true)] bool builtInStrategy)
@@ -162,6 +200,32 @@ namespace Azure.Core.Tests.DelayStrategies
             Assert.AreSame(finalResponse, response);
             Assert.IsFalse(pendingResponse.IsDisposed);
             Assert.IsFalse(finalResponse.IsDisposed);
+        }
+
+        private sealed class CompletionCheckOperation : OperationInternal
+        {
+            private readonly ManualResetEventSlim _entered;
+            private readonly ManualResetEventSlim _resume;
+
+            public CompletionCheckOperation(IOperation implementation, ManualResetEventSlim entered, ManualResetEventSlim resume)
+                : base(implementation, new ClientDiagnostics(ClientOptions.Default), new MockResponse(200))
+            {
+                _entered = entered;
+                _resume = resume;
+            }
+
+            public override bool HasCompleted
+            {
+                get
+                {
+                    _entered.Set();
+                    if (!_resume.Wait(TimeSpan.FromSeconds(10)))
+                    {
+                        throw new TimeoutException("Concurrent completion did not finish.");
+                    }
+                    return base.HasCompleted;
+                }
+            }
         }
 
         private sealed class RetainingDelayStrategy : DelayStrategy

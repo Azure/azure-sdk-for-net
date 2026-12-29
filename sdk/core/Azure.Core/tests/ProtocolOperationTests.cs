@@ -15,6 +15,41 @@ namespace Azure.Core.Tests
 {
     public class ProtocolOperationTests
     {
+        [TestCase(false, 0)]
+        [TestCase(false, 1)]
+        [TestCase(false, 2)]
+        [TestCase(true, 2)]
+        public async Task CompletedFailedConvertedRawWaitReturnsFinalResponse(bool isAsync, int waitMode)
+        {
+            using var initialResponse = new MockResponse(202);
+            initialResponse.AddHeader("Operation-Location", "https://test/operations/123");
+            using var finalResponse = new MockResponse(200);
+            finalResponse.SetContent("{\"status\":\"Failed\",\"error\":{\"code\":\"failed\",\"message\":\"Operation failed.\"}}");
+            using var request = new MockRequest { Method = RequestMethod.Post };
+            request.Uri.Reset(new Uri("https://test/resource"));
+            var diagnostics = new ClientDiagnostics(ClientOptions.Default);
+            var underlying = new ProtocolOperation<int>(diagnostics, new HttpPipeline(new MockTransport(finalResponse)),
+                request, initialResponse, OperationFinalStateVia.OperationLocation, "TestOperation", _ => 42);
+            Assert.Throws<RequestFailedException>(() => underlying.UpdateStatus());
+            Assert.IsTrue(underlying.HasCompleted);
+            var operation = ProtocolOperationHelpers.Convert<int, string>(underlying,
+                _ => throw new FormatException("Raw waits must not convert a failed result."), diagnostics, "ConvertedOperation");
+            var strategy = DelayStrategy.CreateFixedDelayStrategy(TimeSpan.Zero);
+
+            var response = isAsync
+                ? await operation.WaitForCompletionResponseAsync(strategy)
+                : waitMode switch
+                {
+                    0 => operation.WaitForCompletionResponse(),
+                    1 => operation.WaitForCompletionResponse(TimeSpan.Zero),
+                    _ => operation.WaitForCompletionResponse(strategy)
+                };
+
+            Assert.AreSame(finalResponse, response);
+            Assert.IsFalse(finalResponse.IsDisposed);
+            Assert.IsTrue(finalResponse.ContentStream.CanRead);
+        }
+
         [Test]
         public async Task ConvertedResponseOnlyCustomDelayWaitDoesNotConvertValue([Values(false, true)] bool isAsync)
         {

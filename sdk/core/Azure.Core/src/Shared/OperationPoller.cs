@@ -98,7 +98,7 @@ namespace Azure.Core
             while (true)
             {
                 TimeSpan delay;
-                using (var responseLease = new OperationInternalBase.ResponseLease(preserveResponse))
+                using (var responseLease = new OperationInternalBase.ResponseLease())
                 {
                     Response response = await operation.UpdateStatusAsync(async, responseLease, cancellationToken).ConfigureAwait(false);
                     if (operation.HasCompleted)
@@ -106,6 +106,11 @@ namespace Azure.Core
                         return operation.RawResponse;
                     }
 
+                    // A concurrent completion can skip delay calculation; do not abandon an unobserved response in that case.
+                    if (preserveResponse)
+                    {
+                        responseLease.PreserveResponse();
+                    }
                     delay = strategy.GetNextDelay(response, ++retryNumber);
                 }
                 await Delay(async, delay, cancellationToken).ConfigureAwait(false);

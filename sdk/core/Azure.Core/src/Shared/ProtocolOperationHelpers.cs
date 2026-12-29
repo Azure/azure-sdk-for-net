@@ -239,21 +239,21 @@ namespace Azure.Core
                 }
             }
 
-            // The base response-only sync loop otherwise bypasses the wrapped operation's ownership-aware wait.
+            // Preserve the completed wrapper's raw-response contract, including failures, while delegating active polling ownership.
             public override Response WaitForCompletionResponse(CancellationToken cancellationToken = default) =>
-                _operation.WaitForCompletionResponse(cancellationToken);
+                HasCompleted ? GetRawResponse() : _operation.WaitForCompletionResponse(cancellationToken);
 
             // Interval-based response-only waits must also delegate without adding result conversion.
             public override Response WaitForCompletionResponse(TimeSpan pollingInterval, CancellationToken cancellationToken = default) =>
-                _operation.WaitForCompletionResponse(pollingInterval, cancellationToken);
+                HasCompleted ? GetRawResponse() : _operation.WaitForCompletionResponse(pollingInterval, cancellationToken);
 
             // Delegate raw custom-delay waits without the ownership-losing public loop or a new conversion requirement.
             public override Response WaitForCompletionResponse(DelayStrategy delayStrategy, CancellationToken cancellationToken = default) =>
-                _operation.WaitForCompletionResponse(delayStrategy, cancellationToken);
+                HasCompleted ? GetRawResponse() : _operation.WaitForCompletionResponse(delayStrategy, cancellationToken);
 
             // The async raw custom-delay overload has the same ownership issue and must not force wrapper conversion.
             public override ValueTask<Response> WaitForCompletionResponseAsync(DelayStrategy delayStrategy, CancellationToken cancellationToken = default) =>
-                _operation.WaitForCompletionResponseAsync(delayStrategy, cancellationToken);
+                HasCompleted ? new ValueTask<Response>(GetRawResponse()) : _operation.WaitForCompletionResponseAsync(delayStrategy, cancellationToken);
 
             private TTo GetOrCreateValue()
                 => _response != null ? _response.Value : CreateResponseOfTTo(GetRawResponse()).Value;

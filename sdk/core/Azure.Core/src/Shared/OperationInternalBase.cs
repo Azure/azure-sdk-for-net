@@ -219,16 +219,15 @@ namespace Azure.Core
         // A wait retains its response through delay calculation even if another status update replaces it.
         internal sealed class ResponseLease : IDisposable
         {
-            private Action? _release;
+            private Action<bool>? _release;
+            private bool _preserveResponse;
 
-            // User-defined delay strategies can retain responses beyond the lease, so ownership must transfer before polling returns.
-            public bool PreserveResponse { get; }
+            // Only transfer ownership when the wait exposes the response, not when it merely intends to call a custom strategy.
+            public void PreserveResponse() => _preserveResponse = true;
 
-            public ResponseLease(bool preserveResponse) => PreserveResponse = preserveResponse;
+            public void SetRelease(Action<bool> release) => _release = release;
 
-            public void SetRelease(Action release) => _release = release;
-
-            public void Dispose() => Interlocked.Exchange(ref _release, null)?.Invoke();
+            public void Dispose() => Interlocked.Exchange(ref _release, null)?.Invoke(_preserveResponse);
         }
 
         protected DiagnosticScope CreateScope(string scopeName)
