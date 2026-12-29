@@ -11,7 +11,6 @@
 
 - Preview users should replace `AutoScaleConfiguration` with `EventGridNamespaceAutoScaleConfiguration`.
 - Preview users should replace `AutoScaleConfiguration.EnableAutoScale` with `EventGridNamespaceAutoScaleConfiguration.IsAutoScaleEnabled`.
-- Preview users should replace `IPAddressType` with `EventGridNamespaceIPAddressType`.
 
 ## 1.2.0-beta.1 (2026-09-09)
 
