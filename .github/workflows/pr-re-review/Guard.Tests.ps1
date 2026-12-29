@@ -663,18 +663,13 @@ Describe 'Compiled re-review publication guard' {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { "{""head"":{""sha"":""$('a' * 40)""},""base"":{""sha"":""$('b' * 40)""}}" }
     }
 
-    It 'checks out the publication guard from the export''s trusted ref, not a ref read from the artifact' {
-        $checkout = Get-Step 'Checkout trusted re-review publication guard'
-        (Get-StepMapping $checkout 'with')['ref'] | Should -BeExactly $script:TrustedHelpersRef
-    }
-
-    It 'checks out the guard without persisting credentials' {
-        $checkout = Get-Step 'Checkout trusted re-review publication guard'
-        Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
-        $with = Get-StepMapping $checkout 'with'
-        $with['ref'] | Should -BeExactly $script:TrustedHelpersRef
-        $with['persist-credentials'] | Should -BeExactly 'false'
-        $with['sparse-checkout'] | Should -BeExactly '.github/workflows/pr-re-review'
+    It 'downloads the publication guard from the immutable helpers snapshot' {
+        $download = Get-Step 'Download trusted re-review publication guard'
+        Get-StepProperty $download 'uses' | Should -BeExactly 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2'
+        $with = Get-StepMapping $download 'with'
+        $with['name'] | Should -BeExactly 'pr-re-review-helpers'
+        $with['path'] | Should -BeExactly '.github/workflows/pr-re-review'
+        (Get-YamlBlock (Get-CompiledJob 'safe_outputs') 'needs:' 4) -join "`n" | Should -Match '(?m)^\s+- size_gate$'
     }
 
     It 'publishes only when the guard''s helpers match the exported tree when <Label>' -ForEach @(
@@ -686,12 +681,22 @@ Describe 'Compiled re-review publication guard' {
         Get-StepProperty $verify 'shell' | Should -BeExactly 'pwsh'
         $script = [scriptblock]::Create(((Get-YamlBlock $verify.Lines.ToArray() 'run: |' 8) | ForEach-Object { $_.TrimStart() }) -join "`n")
         $previous = $env:RUNNER_TEMP
-        Push-Location $script:RepoRoot
+        $previousWorkspace = $env:GITHUB_WORKSPACE
+        $workspace = Join-Path $TestDrive ([guid]::NewGuid())
+        $snapshot = Join-Path $workspace '.github/workflows/pr-re-review'
+        [void][IO.Directory]::CreateDirectory($snapshot)
+        Push-Location $workspace
         try {
             $env:RUNNER_TEMP = Join-Path $TestDrive ([guid]::NewGuid())
+            $env:GITHUB_WORKSPACE = $workspace
             [void][IO.Directory]::CreateDirectory((Join-Path $env:RUNNER_TEMP 'pr-re-review-input'))
-            $tree = if ($Recorded -eq 'head') { git rev-parse HEAD:.github/workflows/pr-re-review } else { $Recorded }
-            [IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'pr-re-review-input' 'helpers-tree'), $tree)
+            $currentTree = git -C $script:RepoRoot rev-parse HEAD:.github/workflows/pr-re-review
+            $recordedTree = if ($Recorded -eq 'head') { $currentTree } else { $Recorded }
+            $commit = 'a' * 40
+            [IO.File]::WriteAllText((Join-Path $snapshot 'helpers-commit'), $commit)
+            [IO.File]::WriteAllText((Join-Path $snapshot 'helpers-tree'), $currentTree)
+            [IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'pr-re-review-input' 'helpers-commit'), $commit)
+            [IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'pr-re-review-input' 'helpers-tree'), $recordedTree)
             if ($Valid) {
                 { & $script } | Should -Not -Throw
             } else {
@@ -700,6 +705,7 @@ Describe 'Compiled re-review publication guard' {
         } finally {
             Pop-Location
             $env:RUNNER_TEMP = $previous
+            $env:GITHUB_WORKSPACE = $previousWorkspace
         }
     }
 
@@ -728,16 +734,15 @@ Describe 'Compiled re-review publication guard' {
         $download['path'] | Should -BeExactly $directory
     }
 
-    It 'grants the publishing job read access for that checkout' {
+    It 'grants the publishing job only its required write access' {
         $permissions = (Get-YamlBlock (Get-CompiledJob) 'permissions:' 4) -replace '\s+#.*$', ''
-        $permissions | Should -Contain '      contents: read'
-        $permissions | Should -Contain '      pull-requests: write'
+        @($permissions | Where-Object { $_ -match ': write$' }) | Should -Be @('      pull-requests: write')
     }
 
     It 'runs after the agent output and markers are in place and before anything is published' {
         $located = [array]::IndexOf($script:StepNames, 'Setup agent output environment variable')
         $markers = [array]::IndexOf($script:StepNames, 'Download exported-patch markers')
-        $checkout = [array]::IndexOf($script:StepNames, 'Checkout trusted re-review publication guard')
+        $checkout = [array]::IndexOf($script:StepNames, 'Download trusted re-review publication guard')
         $verify = [array]::IndexOf($script:StepNames, 'Verify re-review helpers match the export')
         $guard = [array]::IndexOf($script:StepNames, 'Require complete re-review coverage before publishing')
         $publish = [array]::IndexOf($script:StepNames, 'Process Safe Outputs')
@@ -751,7 +756,7 @@ Describe 'Compiled re-review publication guard' {
 
     It '<Name> has no condition or continue-on-error that could bypass a failed guard' -ForEach @(
         @{ Name = 'Download exported-patch markers' }
-        @{ Name = 'Checkout trusted re-review publication guard' }
+        @{ Name = 'Download trusted re-review publication guard' }
         @{ Name = 'Verify re-review helpers match the export' }
         @{ Name = 'Process Safe Outputs' }
     ) {
@@ -880,7 +885,7 @@ Describe 'Compiled re-review input export' {
     It 'exports with the trusted helpers, then hides the markers before the agent starts' {
         $order = @(
             'Restore agent config folders from base branch'
-            'Checkout trusted re-review helpers'
+            'Download trusted re-review helpers'
             'Export changed-file patches for the re-review'
             'Upload exported-patch markers'
             'Remove exported-patch markers from the runner'
@@ -891,14 +896,12 @@ Describe 'Compiled re-review input export' {
         for ($i = 1; $i -lt $order.Count; $i++) { $order[$i] | Should -BeGreaterThan $order[$i - 1] }
     }
 
-    It 'checks out the helpers from a ref the pull request cannot change, not the stale base.sha snapshot' {
-        $checkout = Get-AgentStep 'Checkout trusted re-review helpers'
-        Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
-        $with = Get-StepMapping $checkout 'with'
-        $with['ref'] | Should -BeExactly $script:TrustedHelpersRef
-        $with['path'] | Should -BeExactly '.pr-re-review-helpers'
-        $with['persist-credentials'] | Should -BeExactly 'false'
-        $with['sparse-checkout'] | Should -BeExactly '.github/workflows/pr-re-review'
+    It 'downloads the helpers snapshot captured by the size gate' {
+        $download = Get-AgentStep 'Download trusted re-review helpers'
+        Get-StepProperty $download 'uses' | Should -BeExactly 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2'
+        $with = Get-StepMapping $download 'with'
+        $with['name'] | Should -BeExactly 'pr-re-review-helpers'
+        $with['path'] | Should -BeExactly '.pr-re-review-helpers/.github/workflows/pr-re-review'
     }
 
     It 'writes the patches where the agent reads them and the markers where the guard downloads them' {
@@ -909,7 +912,9 @@ Describe 'Compiled re-review input export' {
         $run | Should -Match 'base branch does not contain the re-review exporter'
         $run | Should -Match '\./\.pr-re-review-helpers/\.github/workflows/pr-re-review/Invoke-PrReReviewInputExport\.ps1'
         $run | Should -Not -Match '(?m)^\s+\./\.github/workflows/pr-re-review/Invoke-PrReReviewInputExport\.ps1$'
-        $run | Should -Match 'rev-parse HEAD:\.github/workflows/pr-re-review'
+        $run | Should -Match 'helpers-commit'
+        $run | Should -Match 'helpers-tree'
+        $run | Should -Match 'pr-re-review-input/helpers-commit'
         $run | Should -Match 'pr-re-review-input/helpers-tree'
         $environment = Get-StepMapping $export 'env'
         $environment['GH_TOKEN'] | Should -BeExactly '${{ github.token }}'
@@ -942,7 +947,7 @@ Describe 'Compiled re-review input export' {
     }
 
     It '<Name> has no condition or continue-on-error that would start the agent without it' -ForEach @(
-        @{ Name = 'Checkout trusted re-review helpers' }
+        @{ Name = 'Download trusted re-review helpers' }
         @{ Name = 'Export changed-file patches for the re-review' }
         @{ Name = 'Upload exported-patch markers' }
         @{ Name = 'Remove exported-patch markers from the runner' }
@@ -969,6 +974,25 @@ Describe 'Compiled re-review size gate' {
     It 'holds the agent job until the size gate has measured the read set' {
         $needs = Get-YamlBlock (Get-CompiledJob 'agent') 'needs:' 4
         $needs | Should -Contain '      - size_gate'
+    }
+
+    It 'uploads an immutable validated helpers snapshot for downstream jobs' {
+        $snapshot = Get-GateStep 'Snapshot trusted re-review helpers'
+        $run = $snapshot.Lines -join "`n"
+        $run | Should -Match 'rev-parse HEAD'
+        $run | Should -Match 'rev-parse HEAD:\.github/workflows/pr-re-review'
+        $run | Should -Match '\$LASTEXITCODE -ne 0'
+        $run | Should -Match '\[0-9a-f\]\{40\}'
+        $run | Should -Match '\[0-9a-f\]\{64\}'
+        $run | Should -Match 'helpers-commit'
+        $run | Should -Match 'helpers-tree'
+
+        $upload = Get-GateStep 'Upload trusted re-review helpers'
+        Get-StepProperty $upload 'uses' | Should -BeExactly 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2'
+        $with = Get-StepMapping $upload 'with'
+        $with['name'] | Should -BeExactly 'pr-re-review-helpers'
+        $with['path'] | Should -BeExactly '.pr-re-review-helpers/.github/workflows/pr-re-review'
+        $with['if-no-files-found'] | Should -BeExactly 'error'
     }
 
     It 'gives the agent job time to set up and upload beyond the agentic step''s limit' {
