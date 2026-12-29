@@ -1,12 +1,12 @@
-# Registering with a ledger set (preview)
+# Route registrations across multiple ledgers (preview)
 
-A set can route new registrations to different Signing Transparency ledgers. It doesn't replicate statements or receipts. Once a ledger accepts a registration, an outage there can still prevent that registration from completing. Don't release an artifact until its required evidence has been obtained and verified.
+`CodeTransparencySetClient` routes new registrations across independent Signing Transparency ledgers. A ledger set is the list of destinations you configure on the client. It doesn't replicate statements or receipts. Once a ledger accepts a registration, an outage there can still prevent that registration from completing. Don't release an artifact until its required evidence has been obtained and verified.
 
-Install `Azure.Security.CodeTransparency` with `--prerelease`. The examples use `Azure` and `Azure.Security.CodeTransparency`. See [deployment, retries and rollover](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md) for the shared routing contract.
+Install `Azure.Security.CodeTransparency` with `--prerelease`. The examples use `Azure` and `Azure.Security.CodeTransparency`.
 
 ## Create a long-lived client
 
-Start with one `ReadWrite` destination. You need authorization to register directly with each writer. Installing the SDK or being able to read a ledger doesn't grant that access. Use the actual ledger URIs and add a writer only after validating its registration policy, authentication and verifier configuration. The example shows two enabled writers and a `Read` destination excluded from automatic registrations.
+Use one to ten distinct Azure public cloud ledger endpoints. Start with one `ReadWrite` destination. You need authorization to register directly with each writer. Installing the SDK or being able to read a ledger doesn't grant that access. Add a writer only after validating its registration policy, authentication and verifier configuration. The example shows two enabled writers and a `Read` destination excluded from automatic registrations.
 
 ```C# Snippet:CodeTransparencySet_Create
 public static CodeTransparencySetClient CreateClient(AzureKeyCredential credential)
@@ -61,7 +61,9 @@ public static async Task<CodeTransparencyRegistrationResult> RegisterAndVerifyAs
 
 `WaitUntil.Started` can return after local acceptance (HTTP 303), before a receipt is ready. `WaitUntil.Completed` waits for the receipt in the original call. The operation checks the entry ID against the receipt but **does not verify** the proof. The example verifies the receipt against the original statement using the selected ledger's client. That synchronous verification can contact the ledger for keys and is separate from the operation timeout.
 
-On a `CodeTransparencyRegistrationException`, keep `LedgerName`, `Outcome`, `EntryId`, the available `Reference` and all `UncertainAttempts`. Repeated submissions can produce multiple valid receipts. A later success does not rule out another registration. If evidence retrieval or verification fails, withhold success and reconcile; don't restart the entire write. See [handling failures](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md#handling-failures).
+On a `CodeTransparencyRegistrationException`, keep `LedgerName`, `Outcome`, `EntryId`, the available `Reference` and all `UncertainAttempts`. Cancellation can carry the same exception in `InnerException`. If evidence retrieval or verification fails, withhold success and reconcile; don't restart the entire registration.
+
+Don't wrap registration in an unconditional retry. `IsAmbiguousWriteRetryEnabled` is off by default. Enabling it can produce multiple valid registrations and receipts. A later success doesn't rule out an earlier registration. The client never resubmits after observing acceptance.
 
 ## Resume and retrieve a transparent statement
 
@@ -80,7 +82,7 @@ public static async Task<BinaryData> ResumeAndReadAsync(
 }
 ```
 
-The final GET is optional. It downloads a transparent statement, not the bytes verified in the preceding step. Verify any downloaded evidence before relying on it. To read an already completed entry directly, pass `CodeTransparencyEntryReference.Parse(savedId)` to `GetEntryStatementAsync`. A legacy bare entry ID requires its known origin.
+The final GET is optional. It downloads a transparent statement, not the bytes verified in the preceding step. Verify any downloaded evidence before relying on it. To read an already completed entry directly, pass `CodeTransparencyEntryReference.Parse(savedId)` to `GetEntryStatementAsync`. For a legacy entry ID, use `new CodeTransparencyEntryReference(ledgerName, entryId)` with the **known** original ledger.
 
 ## Use strict placement
 
@@ -154,7 +156,19 @@ Use a populated trust store with `TrustStoreOnly` to prevent network fallback. F
 
 ## Configure ordered writers with dependency injection
 
-Put the reviewed `destinations` array from the [deployment example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md#deploy-independent-ledgers) under `SigningLedgers` in trusted application configuration. This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton.
+Put the approved endpoints in preference order in trusted application configuration. The `access` setting controls automatic registration, not permissions.
+
+```json
+{
+  "SigningLedgers": [
+    { "endpoint": "https://sign-a.confidential-ledger.azure.com", "access": "readwrite" },
+    { "endpoint": "https://sign-b.confidential-ledger.azure.com", "access": "readwrite" },
+    { "endpoint": "https://sign-history.confidential-ledger.azure.com", "access": "read" }
+  ]
+}
+```
+
+This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton's lifetime. The client takes a snapshot at construction. When changing writers, keep previous issuers available for pending registrations and verification.
 
 ```C# Snippet:CodeTransparencySet_Configure
 public static void AddSigningLedgers(IServiceCollection services, IConfiguration configuration, AzureKeyCredential credential)

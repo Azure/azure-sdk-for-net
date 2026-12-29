@@ -14,4 +14,4 @@ description: Samples for the Azure.Security.CodeTransparency client library.
 - [Download and verification of a receipt](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample2_ReceiptDownloadVerification.md)
 - [Use your credentials](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample3_UseYourCredentials.md)
 - [Deserialize transparent statement](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample4_DeserializeTransparentStatement.md)
-- [Ledger sets (preview) - Route registrations, resume receipt retrieval and verify offline](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample5_LedgerSet.md)
+- [Multi-ledger write routing (preview) - Resume receipt retrieval and verify offline](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample5_LedgerSet.md)

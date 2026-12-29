@@ -1,12 +1,12 @@
-# Writing to a ledger set (preview)
+# Route writes across multiple ledgers (preview)
 
-A set can keep accepting **new, independent events** when one ledger is unavailable. It doesn't copy entries. After a ledger accepts a write, another ledger can't complete it or serve its history. If you need a single ordered history, keep using one ledger.
+`ConfidentialLedgerSetClient` can route **new, independent events** to another ledger during an outage. A ledger set is the list of destinations you configure on the client. It doesn't copy entries. After a ledger accepts a write, another ledger can't complete it or serve its history. If you need a single ordered history, keep using one ledger.
 
-Install `Azure.Security.ConfidentialLedger` with `--prerelease`. The examples use `Azure`, `Azure.Core`, `Azure.Security.ConfidentialLedger` and `Azure.Security.ConfidentialLedger.Models`. See [deployment, retries and rollover](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md) before enabling more than one writer.
+Install `Azure.Security.ConfidentialLedger` with `--prerelease`. The examples use `Azure`, `Azure.Core`, `Azure.Security.ConfidentialLedger` and `Azure.Security.ConfidentialLedger.Models`.
 
 ## Create a long-lived client
 
-Start with just the first `ReadWrite` destination. Replace the example URLs with your ledger URIs. The example shows a second writer enabled after the application can resolve saved references. `Read` keeps an old ledger accessible without giving it new automatic writes.
+Use one to ten distinct Azure public cloud ledger endpoints. Start with your existing ledger as the only `ReadWrite` destination. Enable a second writer only when it can accept the same events and all readers can resolve references from either ledger. The example also keeps a historical ledger as `Read`, which excludes it from automatic writes without changing permissions.
 
 ```C# Snippet:ConfidentialLedgerSet_Create
 public static ConfidentialLedgerSetClient CreateClient(TokenCredential credential)
@@ -59,7 +59,9 @@ public static async Task<ConfidentialLedgerWriteResult> AppendAsync(
 
 `WaitUntil.Started` means **locally accepted**, not committed. `operation.Reference` contains the ledger name, native transaction ID and returned collection, including the effective default when you omit `collectionId`. `operation.Id` is its versioned string representation. `WaitUntil.Completed` waits for a matching `Committed` status in the original call. Neither waiting nor resuming can append again.
 
-On a `ConfidentialLedgerWriteException`, keep `LedgerName`, `Outcome`, `TransactionId`, `Reference` when available, and **all** `UncertainAttempts`. For an accepted write with a usable reference, resume rather than repost. If the outcome is uncertain, the ID was invalidated, or checkpoint storage failed, reconcile using your event record first. See [handling failures](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md#handling-failures) for cancellation and duplicates.
+On a `ConfidentialLedgerWriteException`, keep `LedgerName`, `Outcome`, `TransactionId`, `Reference` when available, and **all** `UncertainAttempts`. Cancellation can carry the same exception in `InnerException`. For an accepted write with a usable reference, resume rather than repost. If the outcome is uncertain, the ID was invalidated, or checkpoint storage failed, reconcile using your event record first.
+
+Don't wrap the append in an unconditional retry. `IsAmbiguousWriteRetryEnabled` is off by default. Enabling it can create duplicates, even on one ledger. A later success doesn't rule out an earlier write. The client never resubmits after observing acceptance.
 
 ## Resume on the original ledger
 
@@ -75,13 +77,13 @@ public static async Task<LedgerQueryResult> ResumeAndReadAsync(
 }
 ```
 
-If commitment is already known, use `ConfidentialLedgerEntryReference.Parse(savedId)` and `GetLedgerEntryAsync` directly. A historical read can still be `Loading`. Check for `ConfidentialLedgerQueryState.Ready` before using `Entry`; retry the read at the same origin if necessary. If you only have a legacy transaction ID, construct a reference with the **known** ledger name and collection. Never search for the first ledger that returns that ID.
+If commitment is already known, use `ConfidentialLedgerEntryReference.Parse(savedId)` and `GetLedgerEntryAsync` directly. A historical read can still be `Loading`. Check for `ConfidentialLedgerQueryState.Ready` before using `Entry`; retry the read at the same origin if necessary. For a legacy transaction ID, use `new ConfidentialLedgerEntryReference(ledgerName, transactionId, collectionId)` with the **known** original ledger and collection. Never search for the first ledger that returns that ID.
 
 ## Keep related events together
 
 The default is round-robin, not collection affinity. Use the named overload for every writer to a stream that requires one origin. It never switches ledgers, even on failure. Checkpoint and wait on the returned operation as above.
 
-Tags require public ledgers. Omit `tags` for private ledgers such as those in the deployment example. Set appends reject pre- and post-hooks; use the native client for hooks.
+Tags require public ledgers. Omit `tags` for private ledgers. The set client rejects pre- and post-hooks; use the single-ledger client for hooks.
 
 ```C# Snippet:ConfidentialLedgerSet_Named
 public static ConfidentialLedgerWriteOperation AppendToAssignedLedger(
@@ -127,7 +129,19 @@ This compares application data only. It is **not proof verification**. Follow th
 
 ## Configure ordered writers with dependency injection
 
-Put the reviewed `destinations` array from the [deployment example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/ledger-sets.md#deploy-independent-ledgers) under `AuditLedgers` in trusted application configuration. This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton's lifetime.
+Put the approved endpoints in preference order in trusted application configuration. Choose `access` in the application, independently of how you deployed the ledgers.
+
+```json
+{
+  "AuditLedgers": [
+    { "endpoint": "https://audit-a.confidential-ledger.azure.com", "access": "readwrite" },
+    { "endpoint": "https://audit-b.confidential-ledger.azure.com", "access": "readwrite" },
+    { "endpoint": "https://audit-history.confidential-ledger.azure.com", "access": "read" }
+  ]
+}
+```
+
+This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton's lifetime. The client takes a snapshot at construction. When changing writers, keep previous origins available for reads and pending operations.
 
 ```C# Snippet:ConfidentialLedgerSet_Configure
 public static void AddAuditLedgers(IServiceCollection services, IConfiguration configuration, TokenCredential credential)
