@@ -782,7 +782,7 @@ namespace Azure.Provisioning.ContainerService
         }
 
         /// <summary> Gets or sets the GpuProfile. </summary>
-        internal AgentPoolGpuProfile GpuProfile
+        public AgentPoolGpuProfile GpuProfile
         {
             get
             {
@@ -934,23 +934,6 @@ namespace Azure.Provisioning.ContainerService
                     WindowsProfile = new AgentPoolWindowsProfile();
                 }
                 WindowsProfile.IsOutboundNatDisabled = value;
-            }
-        }
-
-        /// <summary> Gets or sets the Driver. </summary>
-        public BicepValue<AgentPoolGpuDriver> GpuDriver
-        {
-            get
-            {
-                return GpuProfile is null ? default : GpuProfile.Driver;
-            }
-            set
-            {
-                if (GpuProfile is null)
-                {
-                    GpuProfile = new AgentPoolGpuProfile();
-                }
-                GpuProfile.Driver = value;
             }
         }
 
