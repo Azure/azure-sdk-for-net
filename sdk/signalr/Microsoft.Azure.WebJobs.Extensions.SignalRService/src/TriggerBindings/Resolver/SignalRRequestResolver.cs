@@ -83,20 +83,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 return false;
             }
 
-            // Azure SignalR Service uses 31-character Base64Url V2 connection IDs ending in "02";
-            // Microsoft.Azure.SignalR.Emulator uses 22-character ASP.NET Core Base64Url connection IDs.
-            if (connectionId.Length == 31)
-            {
-                if (!connectionId.EndsWith("02", StringComparison.Ordinal))
-                {
-                    return false;
-                }
-            }
-            else if (connectionId.Length != 22)
-            {
-                return false;
-            }
-
             foreach (char c in connectionId)
             {
                 if (c is not (>= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '0' and <= '9' or '-' or '_'))

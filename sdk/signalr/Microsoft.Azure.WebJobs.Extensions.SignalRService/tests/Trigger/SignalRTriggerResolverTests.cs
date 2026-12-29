@@ -18,14 +18,14 @@ namespace SignalRServiceExtension.Tests.Trigger
     {
         public static IEnumerable<object[]> SignatureTestData()
         {
-            var connectionId = "Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_02";
+            var connectionId = "0f9c97a2f0bf4706afe87a14e0797b11";
             var accessKeys = CreateOptions(new string[] { "7aab239577fd4f24bc919802fb629f5f", "a5f2815d0d0c4b00bd27e832432f91ab" });
             var wrongAccessKeys = CreateOptions(new string[] { Guid.NewGuid().ToString() });
 
             var signatures = new string[]
             {
-                "sha256=a2c3fe17f7b6685aa7502c26a2f423fb7327c0bc2cdef3e57db44f130712db3a",
-                "sha256=8098a2453ba2c095a032423897370b02b35ab5536c996f24fa6fce5b63ad2701"
+                "sha256=7767effcb3946f3e1de039df4b986ef02c110b1469d02c0a06f41b3b727ab561",
+                "sha256=d4aefb65547a00a9881fa8ac8bd03d0faf77af9da5205d45c6e57cbda4377760"
             };
 
             var req = TestHelpers.CreateHttpRequestMessage(string.Empty, string.Empty, string.Empty, connectionId,
@@ -50,36 +50,19 @@ namespace SignalRServiceExtension.Tests.Trigger
         }
 
         [Theory]
+        [InlineData("connectionId", true)]
         [InlineData("Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_02", true)]
-        [InlineData("_-0123456789abcdefghijABCDEFG02", true)]
         [InlineData("0123456789abcdefghij_A", true)]
-        [InlineData("_-0123456789azAZ_-0199", true)]
-        [InlineData("0123456789abcdefghij02", true)]
+        [InlineData("_-0123456789azAZ", true)]
+        [InlineData("", false)]
         [InlineData("a.b", false)]
         [InlineData("abc_123-XYZ.def_456-UVW", false)]
-        [InlineData("0123456789.bcdefghij_A", false)]
-        [InlineData("Z4g9Q2mK8v.p1xR7tYw3nB6cDfHj_02", false)]
-        [InlineData("Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_01", false)]
-        [InlineData("Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_00", false)]
-        [InlineData("02g9Q2mK8vLp1xR7tYw3nB6cDfHj_ab", false)]
-        [InlineData("", false)]
-        [InlineData("0123456789abcdefghij_", false)]
-        [InlineData("0123456789abcdefghij_AB", false)]
-        [InlineData("Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj02", false)]
-        [InlineData("Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj__02", false)]
-        [InlineData("0f9c97a2f0bf4706afe87a14e0797b11", false)]
-        [InlineData("0123456789 bcdefghij_A", false)]
-        [InlineData("Z4g9Q2mK8v p1xR7tYw3nB6cDfHj_02", false)]
-        [InlineData("0123456789/bcdefghij_A", false)]
-        [InlineData("Z4g9Q2mK8v/p1xR7tYw3nB6cDfHj_02", false)]
-        [InlineData("0123456789+bcdefghij_A", false)]
-        [InlineData("Z4g9Q2mK8v+p1xR7tYw3nB6cDfHj_02", false)]
-        [InlineData("0123456789=bcdefghij_A", false)]
-        [InlineData("Z4g9Q2mK8v=p1xR7tYw3nB6cDfHj_02", false)]
-        [InlineData("0123456789\nbcdefghij_A", false)]
-        [InlineData("Z4g9Q2mK8v\np1xR7tYw3nB6cDfHj_02", false)]
-        [InlineData("0123456789\u00e9bcdefghij_A", false)]
-        [InlineData("Z4g9Q2mK8v\u00e9p1xR7tYw3nB6cDfHj_02", false)]
+        [InlineData("a b", false)]
+        [InlineData("a/b", false)]
+        [InlineData("a+b", false)]
+        [InlineData("a=b", false)]
+        [InlineData("a\nb", false)]
+        [InlineData("a\u00e9b", false)]
         public void ValidateSignatureValidatesConnectionId(string connectionId, bool expected)
         {
             const string accessKey = "test-access-key";

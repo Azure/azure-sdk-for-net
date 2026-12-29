@@ -200,13 +200,16 @@ namespace SignalRServiceExtension.Tests
         [Theory]
         [InlineData("connections", "connected", null)]
         [InlineData("connections", "connected", "")]
-        [InlineData("connections", "connected", "invalid-id")]
+        [InlineData("connections", "connected", "a.b")]
+        [InlineData("connections", "connected", "valid-id")]
         [InlineData("connections", "disconnected", null)]
         [InlineData("connections", "disconnected", "")]
-        [InlineData("connections", "disconnected", "invalid-id")]
+        [InlineData("connections", "disconnected", "a.b")]
+        [InlineData("connections", "disconnected", "valid-id")]
         [InlineData("messages", "sendMessage", null)]
         [InlineData("messages", "sendMessage", "")]
-        [InlineData("messages", "sendMessage", "invalid-id")]
+        [InlineData("messages", "sendMessage", "a.b")]
+        [InlineData("messages", "sendMessage", "valid-id")]
         public async Task UnauthorizedRequestIsRejectedBeforeParsingContextOrPayload(string category, string @event, string connectionId)
         {
             var dispatcher = new SignalRTriggerDispatcher(new SignalRRequestResolver());
