@@ -1,6 +1,6 @@
 # Release History
 
-## 1.11.0-beta.2 (Unreleased)
+## 1.12.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,22 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.11.0 (2026-12-22)
+
+### Features Added
+
+- Upgraded api-version to 2026-10-01.
+- Added control-plane scaling configuration with `ManagedClusterControlPlaneScalingSize` values `H2`, `H4`, `H8`, and `Disabled`.
+- Added `ContainerServiceOSSku.Ubuntu2604`.
+
+### Breaking Changes
+
+- `ArmClient.GetManagedClusterUpgradeProfileResource` and `ArmClient.GetAgentPoolUpgradeProfileResource` now throw `ArgumentException` when an upgrade-profile resource ID has a singleton name other than `default` (compared case-insensitively). This validation is by design: these resources always send requests to `/upgradeProfiles/default`; previously, a different name such as `latest` was accepted but did not change the request target. Use the corresponding resource type's `CreateResourceIdentifier` method to construct a matching ID.
+
+### Other Changes
+
+- Preview-only APIs introduced in `1.11.0-beta.1` are not included in this stable release targeting API version `2026-10-01`.
 
 ## 1.11.0-beta.1 (2026-11-18)
 

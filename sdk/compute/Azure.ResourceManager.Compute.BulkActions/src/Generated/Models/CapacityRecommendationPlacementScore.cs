@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -28,7 +29,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="score"> The placement score, eg High, Medium or Low. </param>
         /// <param name="isQuotaAvailable"> Whether quota is available for the SKU, region and zone combination. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityRecommendationPlacementScore(string sku, string region, string availabilityZone, string score, bool? isQuotaAvailable, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityRecommendationPlacementScore(string sku, AzureLocation? region, string availabilityZone, string score, bool? isQuotaAvailable, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Sku = sku;
             Region = region;
@@ -42,7 +43,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public string Sku { get; }
 
         /// <summary> The Azure region. </summary>
-        public string Region { get; }
+        public AzureLocation? Region { get; }
 
         /// <summary> The availability zone identifier, present only when availabilityZones was requested. </summary>
         public string AvailabilityZone { get; }

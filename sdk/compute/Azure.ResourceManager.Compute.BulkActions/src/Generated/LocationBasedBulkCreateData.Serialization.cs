@@ -13,6 +13,7 @@ using System.Text.Json;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions.Models;
+using Azure.ResourceManager.Compute.Models;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Models;
 
@@ -130,7 +131,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             if (Optional.IsDefined(Identity))
             {
                 writer.WritePropertyName("identity"u8);
-                ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
+                WriteIdentity(writer, options);
             }
             if (Optional.IsDefined(Plan))
             {
@@ -187,7 +188,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             AzureLocation location = default;
             IList<string> zones = default;
             ExtendedLocation extendedLocation = default;
-            BulkActionsVirtualMachinePlacement placement = default;
+            VirtualMachinePlacement placement = default;
             ManagedServiceIdentity identity = default;
             ArmPlan plan = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -270,7 +271,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
                     {
                         continue;
                     }
-                    placement = BulkActionsVirtualMachinePlacement.DeserializeBulkActionsVirtualMachinePlacement(prop.Value, options);
+                    placement = ModelReaderWriter.Read<VirtualMachinePlacement>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))

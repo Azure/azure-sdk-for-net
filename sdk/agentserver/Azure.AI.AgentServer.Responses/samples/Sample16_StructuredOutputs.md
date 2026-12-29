@@ -18,7 +18,7 @@ dotnet add package Azure.AI.AgentServer.Responses
 
 ## Implement the handler
 
-Use the `OutputItemStructuredOutputs()` convenience method to emit a complete structured output item in one call. The method takes a `BinaryData` parameter — serialize your object with `BinaryData.FromObjectAsJson()`. The payload shape is entirely up to you — analytics, file references, classification labels, or any combination:
+Use the `EmitOutputItemStructuredOutputs()` convenience method to emit a complete structured output item in one call. The method takes a `BinaryData` parameter — serialize your object with `BinaryData.FromObjectAsJson()`. The payload shape is entirely up to you — analytics, file references, classification labels, or any combination:
 
 ```C# Snippet:Responses_Sample16_StructuredOutputHandler
 public class StructuredOutputHandler : ResponseHandler
@@ -49,7 +49,7 @@ public class StructuredOutputHandler : ResponseHandler
         };
 
         // Emit as a structured outputs item.
-        foreach (var evt in stream.OutputItemStructuredOutputs(
+        foreach (var evt in stream.EmitOutputItemStructuredOutputs(
             BinaryData.FromObjectAsJson(result)))
         {
             yield return evt;

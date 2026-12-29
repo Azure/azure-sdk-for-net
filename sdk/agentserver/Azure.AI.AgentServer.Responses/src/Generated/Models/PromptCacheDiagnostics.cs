@@ -34,7 +34,7 @@ namespace Azure.AI.AgentServer.Responses.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal PromptCacheDiagnosticsType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public PromptCacheDiagnosticsType Type { get; internal set; }
     }
 }

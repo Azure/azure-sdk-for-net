@@ -224,7 +224,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                         if (operation is AddSocketToRoomAction addToRoom)
                         {
                             // Fail JSON output conversion early; the collector also validates direct .NET actions.
-                            Utilities.ValidateRoomJoinIdentifiers(addToRoom.Room, addToRoom.Namespace, addToRoom.SocketId);
+                            Utilities.ValidateSocketRoomIdentifiers(addToRoom.Room, addToRoom.Namespace, addToRoom.SocketId);
                         }
 
                         return operation;

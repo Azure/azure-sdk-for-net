@@ -16,10 +16,10 @@
 
 ## Summary
 
-- Total libraries: 493
-- Management Plane (MPG): 277
+- Total libraries: 492
+- Management Plane (MPG): 276
   - Autorest/Swagger: 39
-  - New Emitter (TypeSpec): 238
+  - New Emitter (TypeSpec): 237
   - Old TypeSpec: 0
 - Data Plane (DPG): 130
   - Autorest/Swagger: 28
@@ -141,7 +141,7 @@ Libraries that have not yet been migrated to the new TypeSpec emitter. Total: 28
 
 Libraries that provide resource management APIs for Azure services and have been migrated to the new TypeSpec emitter.
 
-**Migration Status**: 238 / 238 (100%)
+**Migration Status**: 237 / 237 (100%)
 
 | Service | Library | New Emitter |
 | ------- | ------- | ----------- |
@@ -346,7 +346,6 @@ Libraries that provide resource management APIs for Azure services and have been
 | resources | Azure.ResourceManager.Resources.Bicep | ✅ |
 | resources | Azure.ResourceManager.Resources.Deployments | ✅ |
 | resources | Azure.ResourceManager.Resources.DeploymentStacks | ✅ |
-| resources | Azure.ResourceManager.Resources.Policy | ✅ |
 | search | Azure.ResourceManager.Search | ✅ |
 | secretsstoreextension | Azure.ResourceManager.SecretsStoreExtension | ✅ |
 | securitycenter | Azure.ResourceManager.SecurityCenter | ✅ |

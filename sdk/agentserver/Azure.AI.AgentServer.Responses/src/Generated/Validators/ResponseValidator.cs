@@ -31,6 +31,19 @@ internal static partial class ResponseValidator
             return ValidationResult.Failure(errors);
         }
 
+        // Required (nullable): access_programs
+        if (!element.TryGetProperty("access_programs", out var accessProgramsProp))
+            errors.Add(new ValidationError("$.access_programs", "Required property 'access_programs' is missing"));
+        else if (accessProgramsProp.ValueKind != JsonValueKind.Null)
+        {
+            var accessProgramsResult = AccessProgramsBodyValidator.Validate(accessProgramsProp);
+            if (!accessProgramsResult.IsValid)
+            {
+                foreach (var e in accessProgramsResult.Errors)
+                    errors.Add(new ValidationError("$.access_programs" + e.Path.Substring(1), e.Message));
+            }
+        }
+
         // Optional: agent
         if (element.TryGetProperty("agent", out var agentProp))
         {
@@ -139,6 +152,17 @@ internal static partial class ResponseValidator
                 errors.Add(new ValidationError("$.id", $"Expected string, got {idProp.ValueKind}"));
         }
 
+        // Optional: image
+        if (element.TryGetProperty("image", out var imageProp))
+        {
+            var imageResult = ResolvedImageOptionsValidator.Validate(imageProp);
+            if (!imageResult.IsValid)
+            {
+                foreach (var e in imageResult.Errors)
+                    errors.Add(new ValidationError("$.image" + e.Path.Substring(1), e.Message));
+            }
+        }
+
         // Required (nullable): incomplete_details
         if (!element.TryGetProperty("incomplete_details", out var incompleteDetailsProp))
             errors.Add(new ValidationError("$.incomplete_details", "Required property 'incomplete_details' is missing"));
@@ -152,10 +176,31 @@ internal static partial class ResponseValidator
             }
         }
 
-        // Required (nullable): instructions
+        // Optional: input_transformations
+        if (element.TryGetProperty("input_transformations", out var inputTransformationsProp))
+        {
+            if (inputTransformationsProp.ValueKind != JsonValueKind.Array)
+                errors.Add(new ValidationError("$.input_transformations", $"Expected array, got {inputTransformationsProp.ValueKind}"));
+            else
+            {
+                var inputTransformationsIdx = 0;
+                foreach (var item in inputTransformationsProp.EnumerateArray())
+                {
+                    var itemResult = ReasoningInputTransformationValidator.Validate(item);
+                    if (!itemResult.IsValid)
+                    {
+                        foreach (var e in itemResult.Errors)
+                            errors.Add(new ValidationError($"$.input_transformations[{inputTransformationsIdx}]" + e.Path.Substring(1), e.Message));
+                    }
+                    inputTransformationsIdx++;
+                }
+            }
+        }
+
+        // Required: instructions
         if (!element.TryGetProperty("instructions", out var instructionsProp))
             errors.Add(new ValidationError("$.instructions", "Required property 'instructions' is missing"));
-        else if (instructionsProp.ValueKind != JsonValueKind.Null)
+        else
         {
             if (instructionsProp.ValueKind != JsonValueKind.String && instructionsProp.ValueKind != JsonValueKind.Array)
                 errors.Add(new ValidationError("$.instructions", $"Expected string or array, got {instructionsProp.ValueKind}"));
@@ -405,6 +450,17 @@ internal static partial class ResponseValidator
             }
         }
 
+        // Optional: tool_usage
+        if (element.TryGetProperty("tool_usage", out var toolUsageProp))
+        {
+            var toolUsageResult = ResponseToolUsageValidator.Validate(toolUsageProp);
+            if (!toolUsageResult.IsValid)
+            {
+                foreach (var e in toolUsageResult.Errors)
+                    errors.Add(new ValidationError("$.tool_usage" + e.Path.Substring(1), e.Message));
+            }
+        }
+
         // Optional: tools
         if (element.TryGetProperty("tools", out var toolsProp))
         {
@@ -450,7 +506,7 @@ internal static partial class ResponseValidator
         }
 
         // Optional: usage
-        if (element.TryGetProperty("usage", out var usageProp))
+        if (element.TryGetProperty("usage", out var usageProp) && usageProp.ValueKind != JsonValueKind.Null)
         {
             var usageResult = ResponseUsageValidator.Validate(usageProp);
             if (!usageResult.IsValid)
@@ -461,7 +517,7 @@ internal static partial class ResponseValidator
         }
 
         // Optional: user
-        if (element.TryGetProperty("user", out var userProp))
+        if (element.TryGetProperty("user", out var userProp) && userProp.ValueKind != JsonValueKind.Null)
         {
             if (userProp.ValueKind != JsonValueKind.String)
                 errors.Add(new ValidationError("$.user", $"Expected string, got {userProp.ValueKind}"));

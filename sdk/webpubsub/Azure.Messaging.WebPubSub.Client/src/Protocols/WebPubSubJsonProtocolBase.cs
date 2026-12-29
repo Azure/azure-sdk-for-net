@@ -63,10 +63,6 @@ namespace Azure.Messaging.WebPubSub.Clients
         private const string TargetPropertyName = "target";
         private static readonly JsonEncodedText TargetPropertyNameBytes = JsonEncodedText.Encode(TargetPropertyName);
 
-        private const byte Quote = (byte)'"';
-        private const byte KeyValueSeperator = (byte)':';
-        private const byte ListSeparator = (byte)',';
-
         public ReadOnlyMemory<byte> GetMessageBytes(WebPubSubMessage message)
         {
             using var writer = new MemoryBufferWriter();
@@ -406,7 +402,7 @@ namespace Azure.Messaging.WebPubSub.Clients
                         }
                         writer.WriteBoolean(NoEchoPropertyNameBytes, sendToGroupMessage.NoEcho);
                         writer.WriteString(DataTypePropertyNameBytes, sendToGroupMessage.DataType.ToString());
-                        WriteData(output, writer, sendToGroupMessage.Data, sendToGroupMessage.DataType);
+                        WriteData(writer, sendToGroupMessage.Data, sendToGroupMessage.DataType);
                         break;
                     case SendEventMessage sendEventMessage:
                         writer.WriteString(TypePropertyNameBytes, SendEventTypeBytes);
@@ -416,7 +412,7 @@ namespace Azure.Messaging.WebPubSub.Clients
                             writer.WriteNumber(AckIdPropertyNameBytes, sendEventMessage.AckId.Value);
                         }
                         writer.WriteString(DataTypePropertyNameBytes, sendEventMessage.DataType.ToString());
-                        WriteData(output, writer, sendEventMessage.Data, sendEventMessage.DataType);
+                        WriteData(writer, sendEventMessage.Data, sendEventMessage.DataType);
                         break;
                     case SequenceAckMessage sequenceAckMessage:
                         writer.WriteString(TypePropertyNameBytes, SequenceAckTypeBytes);
@@ -428,7 +424,7 @@ namespace Azure.Messaging.WebPubSub.Clients
                         writer.WriteString(TargetPropertyNameBytes, invokeMessage.Target);
                         writer.WriteString(EventPropertyNameBytes, invokeMessage.EventName);
                         writer.WriteString(DataTypePropertyNameBytes, invokeMessage.DataType.ToString());
-                        WriteData(output, writer, invokeMessage.Data, invokeMessage.DataType);
+                        WriteData(writer, invokeMessage.Data, invokeMessage.DataType);
                         break;
                     case CancelInvocationMessage cancelInvocationMessage:
                         writer.WriteString(TypePropertyNameBytes, CancelInvocationTypeBytes);
@@ -455,7 +451,7 @@ namespace Azure.Messaging.WebPubSub.Clients
             }
         }
 
-        private static void WriteData(IBufferWriter<byte> buffer, Utf8JsonWriter writer, BinaryData data, WebPubSubDataType dataType)
+        private static void WriteData(Utf8JsonWriter writer, BinaryData data, WebPubSubDataType dataType)
         {
             switch (dataType)
             {
@@ -463,16 +459,9 @@ namespace Azure.Messaging.WebPubSub.Clients
                     writer.WriteString(DataPropertyNameBytes, data);
                     break;
                 case WebPubSubDataType.Json:
-                    writer.Flush();
-                    var length = DataPropertyNameBytes.EncodedUtf8Bytes.Length + 4; // ListSeparator + Quota + DataPropertyNameBytes + Quota + KeyValueSeperator
-                    var span = buffer.GetSpan(length);
-                    span[0] = ListSeparator;
-                    span[1] = Quote;
-                    DataPropertyNameBytes.EncodedUtf8Bytes.CopyTo(span.Slice(2));
-                    span[length - 2] = Quote;
-                    span[length - 1] = KeyValueSeperator;
-                    buffer.Advance(length);
-                    buffer.Write(data.ToMemory().Span);
+                    writer.WritePropertyName(DataPropertyNameBytes);
+                    // Validate the content is exactly one JSON value so the produced frame is always well-formed.
+                    writer.WriteRawValue(data.ToMemory().Span, skipInputValidation: false);
                     break;
                 case WebPubSubDataType.Binary:
                 case WebPubSubDataType.Protobuf:

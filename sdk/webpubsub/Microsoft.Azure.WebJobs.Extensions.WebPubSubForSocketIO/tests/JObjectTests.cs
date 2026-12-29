@@ -137,7 +137,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
         [TestCase("room", "Room")]
         [TestCase("namespace", "Namespace")]
         [TestCase("socketId", "SocketId")]
-        public void AddSocketToRoom_RejectsReplacedSurrogate(string propertyName, string parameterName)
+        public void AddSocketToRoom_RejectsInvalidJsonIdentifier(string propertyName, string parameterName)
         {
             var input = JObject.Parse(@"{ actionName: ""addSocketToRoom"", socketId: ""sid"", room: ""rm1"" }");
             input[propertyName] = JToken.Parse(@"""\ud800""");

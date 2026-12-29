@@ -20,7 +20,7 @@ internal sealed class ResponsesResilientTaskEnablementSetup :
 
     public void PostConfigure(string? name, ResilientTaskOptions options)
     {
-        if (_responsesOptions.Value.ResilientBackground || _responsesOptions.Value.SteerableConversations)
+        if (_responsesOptions.Value.IsResilientBackgroundEnabled || _responsesOptions.Value.IsSteeringEnabled)
         {
             options.Enabled = true;
         }

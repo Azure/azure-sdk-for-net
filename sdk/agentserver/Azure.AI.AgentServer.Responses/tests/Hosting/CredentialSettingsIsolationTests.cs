@@ -94,7 +94,7 @@ public class CredentialSettingsIsolationTests
             AddAmbient();
         }
 
-        services.AddResponsesServerCore(o => o.ResilientBackground = true, storage);
+        services.AddResponsesServerCore(o => o.IsResilientBackgroundEnabled = true, storage);
         if (!ambientFirst)
         {
             AddAmbient();
@@ -144,7 +144,7 @@ public class CredentialSettingsIsolationTests
             services.AddSingleton(ambientPipeline);
         }
 
-        services.AddResponsesServerCore(o => o.ResilientBackground = true, storage);
+        services.AddResponsesServerCore(o => o.IsResilientBackgroundEnabled = true, storage);
 
         if (!ambientFirst)
         {

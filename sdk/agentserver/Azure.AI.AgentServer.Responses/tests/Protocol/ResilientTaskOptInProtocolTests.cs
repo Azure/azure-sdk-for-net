@@ -55,7 +55,7 @@ public sealed class ResilientTaskOptInProtocolTests
     public async Task ResilientBackground_AutomaticallyEnablesTaskRuntime()
     {
         await AssertTaskRuntimeUsedAsync(
-            configureOptions: options => options.ResilientBackground = true,
+            configureOptions: options => options.IsResilientBackgroundEnabled = true,
             configureServices: null);
     }
 
@@ -63,7 +63,7 @@ public sealed class ResilientTaskOptInProtocolTests
     public async Task ResilientBackground_CannotBeSilentlyDisabledByLaterConfiguration()
     {
         await AssertTaskRuntimeUsedAsync(
-            configureOptions: options => options.ResilientBackground = true,
+            configureOptions: options => options.IsResilientBackgroundEnabled = true,
             configureServices: services => services.SetResilientTasksEnabled(false));
     }
 
@@ -81,7 +81,7 @@ public sealed class ResilientTaskOptInProtocolTests
     public async Task SteerableConversations_AutomaticallyEnablesTaskRuntime(bool stream)
     {
         await AssertTaskRuntimeUsedAsync(
-            configureOptions: options => options.SteerableConversations = true,
+            configureOptions: options => options.IsSteeringEnabled = true,
             configureServices: null,
             stream: stream);
     }
@@ -90,7 +90,7 @@ public sealed class ResilientTaskOptInProtocolTests
     public async Task SteerableConversations_CannotBeSilentlyDisabledByLaterConfiguration()
     {
         await AssertTaskRuntimeUsedAsync(
-            configureOptions: options => options.SteerableConversations = true,
+            configureOptions: options => options.IsSteeringEnabled = true,
             configureServices: services => services.SetResilientTasksEnabled(false));
     }
 

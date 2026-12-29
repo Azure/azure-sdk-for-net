@@ -52,7 +52,7 @@ public class FileBase64Handler : ResponseHandler
             reply = "No inline file data found in the input.";
         }
 
-        foreach (var evt in stream.OutputItemMessage(reply))
+        foreach (var evt in stream.EmitOutputItemMessage(reply))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -96,7 +96,7 @@ public class FileUrlHandler : ResponseHandler
             reply = "No file URL found in the input.";
         }
 
-        foreach (var evt in stream.OutputItemMessage(reply))
+        foreach (var evt in stream.EmitOutputItemMessage(reply))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -140,7 +140,7 @@ public class FileIdHandler : ResponseHandler
             reply = "No file ID found in the input.";
         }
 
-        foreach (var evt in stream.OutputItemMessage(reply))
+        foreach (var evt in stream.EmitOutputItemMessage(reply))
             yield return evt;
 
         yield return stream.EmitCompleted();

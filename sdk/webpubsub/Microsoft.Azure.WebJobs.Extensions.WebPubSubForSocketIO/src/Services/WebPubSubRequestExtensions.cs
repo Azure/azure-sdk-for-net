@@ -19,6 +19,11 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
     {
         internal static bool IsValidSignature(this WebPubSubConnectionContext connectionContext, WebPubSubValidationOptions options)
         {
+            if (!ConnectionIdValidator.IsValid(connectionContext.ConnectionId))
+            {
+                return false;
+            }
+
             // no options skip validation.
             if (options == null || !options.ContainsHost())
             {

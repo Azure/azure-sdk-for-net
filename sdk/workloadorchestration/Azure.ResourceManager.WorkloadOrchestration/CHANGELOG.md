@@ -1,6 +1,6 @@
 # Release History
 
-## 1.1.0-beta.1 (Unreleased)
+## 1.1.0-beta.2 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,23 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.1.0-beta.1 (2026-12-22)
+
+### Features Added
+
+- Added support for service API version `2026-05-01-preview`, which is now the default.
+- Added solution deployments, solution and configuration-template metadata and schemas, and hierarchy configuration metadata and versions.
+- Added bulk solution review, unstaging, hierarchy selection, and solution stage and job state information.
+
+### Other Changes
+
+- Updated configuration and schema value properties whose wire shape changed from `string` to `string | object` in `2026-05-01-preview` to expose `BinaryData` replacements, and marked the GA 1.0.1 `string` properties and `string` constructors as `[Obsolete]` compatibility shims (when the service returns an object, the obsolete `string` shims return the raw JSON text):
+  - `EdgeConfigTemplateVersionProperties.Configurations` -> `ConfigurationsData` (and `EdgeConfigTemplateVersionProperties(string)` -> `EdgeConfigTemplateVersionProperties.FromConfigurationsData(BinaryData)`).
+  - `EdgeSchemaVersionProperties.Value` -> `ValueData` (and `EdgeSchemaVersionProperties(string)` -> `EdgeSchemaVersionProperties.FromValueData(BinaryData)`).
+  - `EdgeSolutionTemplateVersionProperties.Configurations` -> `ConfigurationsData` (and `EdgeSolutionTemplateVersionProperties(string, IDictionary<string, BinaryData>)` -> `EdgeSolutionTemplateVersionProperties(IDictionary<string, BinaryData>)` with `ConfigurationsData`).
+  - `EdgeSolutionVersionProperties.Configuration` -> `ConfigurationData` and `EdgeSolutionVersionProperties.TargetLevelConfiguration` -> `TargetLevelConfigurationData`.
+  - `ArmWorkloadOrchestrationModelFactory` methods for `EdgeConfigTemplateVersionProperties`, `EdgeSchemaVersionProperties`, `EdgeSolutionTemplateVersionProperties`, and `EdgeSolutionVersionProperties` preserve their GA 1.0.1 parameter order and defaults while exposing optional `BinaryData` parameters (`configurationsData`, `valueData`, `configurationData`, and `targetLevelConfigurationData`).
 
 ## 1.0.1 (2026-06-30)
 

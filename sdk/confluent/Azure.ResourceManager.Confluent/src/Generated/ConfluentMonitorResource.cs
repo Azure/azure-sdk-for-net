@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.Confluent
         {
             TryGetApiVersion(ResourceType, out string confluentMonitorApiVersion);
             _monitorResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
-            _monitorResourcesRestClient = new MonitorResources(_monitorResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, confluentMonitorApiVersion ?? "2026-10-21-preview");
+            _monitorResourcesRestClient = new MonitorResources(_monitorResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, confluentMonitorApiVersion ?? "2026-12-10-preview");
             ValidateResourceId(id);
         }
 
@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.Confluent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-21-preview. </description>
+        /// <description> 2026-12-10-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.Confluent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-21-preview. </description>
+        /// <description> 2026-12-10-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Confluent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-21-preview. </description>
+        /// <description> 2026-12-10-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -263,7 +263,7 @@ namespace Azure.ResourceManager.Confluent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-21-preview. </description>
+        /// <description> 2026-12-10-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Confluent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-21-preview. </description>
+        /// <description> 2026-12-10-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -373,7 +373,7 @@ namespace Azure.ResourceManager.Confluent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-21-preview. </description>
+        /// <description> 2026-12-10-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>

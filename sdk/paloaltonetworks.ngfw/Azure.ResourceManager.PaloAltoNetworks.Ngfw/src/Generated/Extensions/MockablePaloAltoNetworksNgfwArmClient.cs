@@ -57,6 +57,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             return new LogIngestionSettingsResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> object. </returns>
+        public virtual PaloAltoNetworksMarketplaceOfferResource GetPaloAltoNetworksMarketplaceOfferResource(ResourceIdentifier id)
+        {
+            return new PaloAltoNetworksMarketplaceOfferResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="GlobalRulestackResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="GlobalRulestackResource"/> object. </returns>

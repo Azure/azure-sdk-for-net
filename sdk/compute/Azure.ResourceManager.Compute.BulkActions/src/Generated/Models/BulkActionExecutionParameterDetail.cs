@@ -27,14 +27,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="BulkActionExecutionParameterDetail"/>. </summary>
         /// <param name="retryPolicy"> The retry settings for the bulk action. </param>
         /// <param name="shouldVerifyVmAgentHealth"> If true, Bulk Actions verifies the virtual machine guest agent health after a start operation. Setting this property to true for any other operation causes the request to fail. </param>
-        /// <param name="capacityRecommendationParameters"> Capacity recommendation parameters for the request. When provided on an executeStart request, the service computes placement recommendations only if the VM fails to start due to an allocation failure; the recommendations for the desired sizes and locations are then surfaced in the operation's capacityRecommendation response. </param>
+        /// <param name="capacityRecommendationSettings"> Capacity recommendation parameters for the request. When provided on an executeStart request, the service computes placement recommendations only if the VM fails to start due to an allocation failure; the recommendations for the desired sizes and locations are then surfaced in the operation's capacityRecommendation response. </param>
         /// <param name="additionalCreateParameters"> Additional configuration for Create. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionExecutionParameterDetail(BulkOperationRetryPolicy retryPolicy, bool? shouldVerifyVmAgentHealth, BulkActionsCapacityRecommendationParametersContent capacityRecommendationParameters, IDictionary<string, BinaryData> additionalCreateParameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionExecutionParameterDetail(BulkOperationRetryPolicy retryPolicy, bool? shouldVerifyVmAgentHealth, BulkActionCapacityRecommendationSettings capacityRecommendationSettings, IDictionary<string, BinaryData> additionalCreateParameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RetryPolicy = retryPolicy;
             ShouldVerifyVmAgentHealth = shouldVerifyVmAgentHealth;
-            CapacityRecommendationParameters = capacityRecommendationParameters;
+            CapacityRecommendationSettings = capacityRecommendationSettings;
             AdditionalCreateParameters = additionalCreateParameters;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public bool? ShouldVerifyVmAgentHealth { get; set; }
 
         /// <summary> Capacity recommendation parameters for the request. When provided on an executeStart request, the service computes placement recommendations only if the VM fails to start due to an allocation failure; the recommendations for the desired sizes and locations are then surfaced in the operation's capacityRecommendation response. </summary>
-        public BulkActionsCapacityRecommendationParametersContent CapacityRecommendationParameters { get; set; }
+        public BulkActionCapacityRecommendationSettings CapacityRecommendationSettings { get; set; }
 
         /// <summary>
         /// Additional configuration for Create.

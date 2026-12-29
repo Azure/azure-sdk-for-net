@@ -112,7 +112,7 @@ internal static class IdGenerator
     /// <summary>Generates a new image generation call item ID with the <c>ig</c> prefix.</summary>
     /// <param name="partitionKeyHint">Optional existing ID for partition key propagation.</param>
     /// <returns>An image generation call item ID in the format <c>ig_{partitionKey}{entropy}</c>.</returns>
-    public static string NewImageGenCallItemId(string? partitionKeyHint = "")
+    public static string NewImageGenerationCallItemId(string? partitionKeyHint = "")
         => NewId("ig", partitionKeyHint);
 
     /// <summary>Generates a new MCP tool call item ID with the <c>mcp</c> prefix.</summary>
@@ -258,7 +258,7 @@ internal static class IdGenerator
             ComputerCallOutputItemParam => NewComputerCallOutputItemId(partitionKeyHint),
             ItemFileSearchToolCall => NewFileSearchCallItemId(partitionKeyHint),
             ItemWebSearchToolCall => NewWebSearchCallItemId(partitionKeyHint),
-            ItemImageGenToolCall => NewImageGenCallItemId(partitionKeyHint),
+            ItemImageGenToolCall => NewImageGenerationCallItemId(partitionKeyHint),
             ItemCodeInterpreterToolCall => NewCodeInterpreterCallItemId(partitionKeyHint),
             ApplyPatchToolCallItemParam => NewApplyPatchCallItemId(partitionKeyHint),
             ApplyPatchToolCallOutputItemParam => NewApplyPatchCallOutputItemId(partitionKeyHint),

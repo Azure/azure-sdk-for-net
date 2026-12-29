@@ -147,7 +147,7 @@ or periodic recovery loop. Starting a registered task throws a
 `ResilientTaskException` with `ResilientTaskErrorCode.NotEnabled`.
 
 Responses applications opt in independently through
-`ResponsesServerOptions.ResilientBackground` or `SteerableConversations`. A
+`ResponsesServerOptions.IsResilientBackgroundEnabled` or `IsSteeringEnabled`. A
 Responses opt-in does not enable Invocations tasks in a composed host, and
 the Core switch alone does not opt Responses in. Application tasks started
 within a Responses handler inherit its protocol scope and recover only when

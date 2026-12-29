@@ -49,6 +49,17 @@ internal static partial class OutputItemImageGenToolCallValidator
                 errors.Add(new ValidationError("$.background", $"Value '{backgroundProp.GetString()}' is not valid. Allowed: transparent, opaque, auto"));
         }
 
+        // Optional: error
+        if (element.TryGetProperty("error", out var errorValProp))
+        {
+            var errorValResult = ImageGenToolCallErrorValidator.Validate(errorValProp);
+            if (!errorValResult.IsValid)
+            {
+                foreach (var e in errorValResult.Errors)
+                    errors.Add(new ValidationError("$.error" + e.Path.Substring(1), e.Message));
+            }
+        }
+
         // Required: id
         if (!element.TryGetProperty("id", out var idProp))
             errors.Add(new ValidationError("$.id", "Required property 'id' is missing"));
@@ -63,8 +74,8 @@ internal static partial class OutputItemImageGenToolCallValidator
         {
             if (outputFormatProp.ValueKind != JsonValueKind.String)
                 errors.Add(new ValidationError("$.output_format", $"Expected string, got {outputFormatProp.ValueKind}"));
-            else if (outputFormatProp.GetString() is not ("png" or "webp" or "jpeg"))
-                errors.Add(new ValidationError("$.output_format", $"Value '{outputFormatProp.GetString()}' is not valid. Allowed: png, webp, jpeg"));
+            else if (outputFormatProp.GetString() is not ("png" or "webp" or "jpeg" or "gif" or "svg"))
+                errors.Add(new ValidationError("$.output_format", $"Value '{outputFormatProp.GetString()}' is not valid. Allowed: png, webp, jpeg, gif, svg"));
         }
 
         // Optional: quality
@@ -93,7 +104,7 @@ internal static partial class OutputItemImageGenToolCallValidator
         }
 
         // Optional: size
-        if (element.TryGetProperty("size", out var sizeProp) && sizeProp.ValueKind != JsonValueKind.Null)
+        if (element.TryGetProperty("size", out var sizeProp))
         {
             if (sizeProp.ValueKind != JsonValueKind.String)
                 errors.Add(new ValidationError("$.size", $"Expected string, got {sizeProp.ValueKind}"));
@@ -108,6 +119,17 @@ internal static partial class OutputItemImageGenToolCallValidator
                 errors.Add(new ValidationError("$.status", $"Expected string, got {statusProp.ValueKind}"));
             else if (statusProp.GetString() is not ("in_progress" or "completed" or "generating" or "failed"))
                 errors.Add(new ValidationError("$.status", $"Value '{statusProp.GetString()}' is not valid. Allowed: in_progress, completed, generating, failed"));
+        }
+
+        // Optional: svg_usage
+        if (element.TryGetProperty("svg_usage", out var svgUsageProp))
+        {
+            var svgUsageResult = SvgUsageValidator.Validate(svgUsageProp);
+            if (!svgUsageResult.IsValid)
+            {
+                foreach (var e in svgUsageResult.Errors)
+                    errors.Add(new ValidationError("$.svg_usage" + e.Path.Substring(1), e.Message));
+            }
         }
 
         // Required: type

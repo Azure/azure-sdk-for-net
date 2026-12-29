@@ -84,6 +84,16 @@ namespace Azure.ResourceManager.Network.Models
                 writer.WritePropertyName("perimeterGuid"u8);
                 writer.WriteStringValue(PerimeterGuid.Value);
             }
+            if (Optional.IsDefined(CreateMode))
+            {
+                writer.WritePropertyName("createMode"u8);
+                writer.WriteStringValue(CreateMode.Value.ToString());
+            }
+            if (Optional.IsDefined(RemotePerimeterId))
+            {
+                writer.WritePropertyName("remotePerimeterId"u8);
+                writer.WriteStringValue(RemotePerimeterId);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -128,6 +138,8 @@ namespace Azure.ResourceManager.Network.Models
             }
             NetworkSecurityPerimeterProvisioningState? provisioningState = default;
             Guid? perimeterGuid = default;
+            NetworkSecurityPerimeterCreateMode? createMode = default;
+            string remotePerimeterId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,12 +161,26 @@ namespace Azure.ResourceManager.Network.Models
                     perimeterGuid = new Guid(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("createMode"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    createMode = new NetworkSecurityPerimeterCreateMode(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("remotePerimeterId"u8))
+                {
+                    remotePerimeterId = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NetworkSecurityPerimeterProperties(provisioningState, perimeterGuid, additionalBinaryDataProperties);
+            return new NetworkSecurityPerimeterProperties(provisioningState, perimeterGuid, createMode, remotePerimeterId, additionalBinaryDataProperties);
         }
     }
 }

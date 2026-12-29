@@ -34,7 +34,7 @@ namespace Azure.AI.AgentServer.Responses.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal ModerationEntryType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public ModerationEntryType Type { get; internal set; }
     }
 }

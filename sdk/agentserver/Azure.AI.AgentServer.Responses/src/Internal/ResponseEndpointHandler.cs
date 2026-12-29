@@ -228,7 +228,7 @@ internal sealed class ResponseEndpointHandler
         // hosted environments (hosted selects the hosted task store), so ANY conversation routes
         // multi-turn — a plain conversation_id chain gets concurrency protection (concurrent overlap
         // → 409 conversation_locked) when Responses enables task execution.
-        var steerable = _options.Value.SteerableConversations;
+        var steerable = _options.Value.IsSteeringEnabled;
         bool multiTurnAvailable = true;
         bool pickMultiTurn = multiTurnAvailable
             && (steerable
@@ -278,7 +278,7 @@ internal sealed class ResponseEndpointHandler
         // x-platform-error-source (see ResilientStartFailureProtocolTests) — .NET returns a clean HTTP
         // error rather than a 200 + error event because, unlike Starlette, the SSE headers are not yet
         // committed when StartResilientTurnAsync runs.
-        bool useResilientTask = (_options.Value.ResilientBackground || _options.Value.SteerableConversations)
+        bool useResilientTask = (_options.Value.IsResilientBackgroundEnabled || _options.Value.IsSteeringEnabled)
             && _resilientTaskOptions.Value.Enabled
             && (store || (pickMultiTurn && (isBackground || !isStreaming)));
 
@@ -575,7 +575,7 @@ internal sealed class ResponseEndpointHandler
                 // would throw ResourceNotFoundException for it. Return the in-memory terminal snapshot
                 // directly, mirroring the inline foreground path. (store=false still routes through the
                 // multi-turn task above for conversation/steering arbitration — e.g. under
-                // SteerableConversations=true — it just isn't persisted for later retrieval.)
+                // IsSteeringEnabled=true — it just isn't persisted for later retrieval.)
                 if (!store)
                 {
                     httpContext.Items[SessionIdResponseHeaderFilter.SessionIdKey] = execution.AgentSessionId;
@@ -633,7 +633,7 @@ internal sealed class ResponseEndpointHandler
         var disposition = ResponseResilienceDispatch.DecideDisposition(
             store: request.StoredOutputEnabled != false,
             background: request.BackgroundModeEnabled == true,
-            resilientBackground: _options.Value.ResilientBackground);
+            resilientBackground: _options.Value.IsResilientBackgroundEnabled);
 
         var payload = new ResponseRecoveryPayload(
             responseId: responseId,

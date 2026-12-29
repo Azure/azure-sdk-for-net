@@ -61,7 +61,7 @@ public class ResourceNotFoundExceptionTests
 
         Assert.That(ex.Message, Is.EqualTo("Response 'resp_123' not found."));
         Assert.That(ex.Code, Is.Null);
-        Assert.That(ex.Param, Is.Null);
+        Assert.That(ex.ParamName, Is.Null);
         Assert.That(ex.InnerException, Is.Null);
     }
 
@@ -72,7 +72,7 @@ public class ResourceNotFoundExceptionTests
 
         Assert.That(ex.Message, Is.EqualTo("Response not found."));
         Assert.That(ex.Code, Is.EqualTo("invalid_request_error"));
-        Assert.That(ex.Param, Is.EqualTo("response_id"));
+        Assert.That(ex.ParamName, Is.EqualTo("response_id"));
     }
 
     [Test]
@@ -84,7 +84,7 @@ public class ResourceNotFoundExceptionTests
         Assert.That(ex.Message, Is.EqualTo("Not found"));
         Assert.That(ex.InnerException, Is.SameAs(inner));
         Assert.That(ex.Code, Is.Null);
-        Assert.That(ex.Param, Is.Null);
+        Assert.That(ex.ParamName, Is.Null);
     }
 
     [Test]

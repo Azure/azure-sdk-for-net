@@ -84,6 +84,16 @@ namespace Azure.ResourceManager.Network.Models
                 writer.WritePropertyName("privateIPAddress"u8);
                 writer.WriteStringValue(PrivateIPAddress);
             }
+            if (Optional.IsDefined(PublicIPv6s))
+            {
+                writer.WritePropertyName("publicIPv6s"u8);
+                writer.WriteObjectValue(PublicIPv6s, options);
+            }
+            if (Optional.IsDefined(PrivateIPv6Address))
+            {
+                writer.WritePropertyName("privateIPv6Address"u8);
+                writer.WriteStringValue(PrivateIPv6Address);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -128,6 +138,8 @@ namespace Azure.ResourceManager.Network.Models
             }
             HubPublicIPAddresses publicIPs = default;
             string privateIPAddress = default;
+            HubPublicIPAddresses publicIPv6s = default;
+            string privateIPv6Address = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -145,12 +157,26 @@ namespace Azure.ResourceManager.Network.Models
                     privateIPAddress = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("publicIPv6s"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    publicIPv6s = HubPublicIPAddresses.DeserializeHubPublicIPAddresses(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("privateIPv6Address"u8))
+                {
+                    privateIPv6Address = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HubIPAddresses(publicIPs, privateIPAddress, additionalBinaryDataProperties);
+            return new HubIPAddresses(publicIPs, privateIPAddress, publicIPv6s, privateIPv6Address, additionalBinaryDataProperties);
         }
     }
 }

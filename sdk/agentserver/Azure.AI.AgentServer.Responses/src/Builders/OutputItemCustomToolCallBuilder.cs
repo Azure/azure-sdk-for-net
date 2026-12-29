@@ -22,7 +22,7 @@ public class OutputItemCustomToolCallBuilder : OutputItemBuilder<global::OpenAI.
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemCustomToolCallBuilder"/>.
     /// </summary>
-    internal OutputItemCustomToolCallBuilder(ResponseEventStream stream, long outputIndex, string itemId, string callId, string name)
+    internal OutputItemCustomToolCallBuilder(ResponseEventStream stream, int outputIndex, string itemId, string callId, string name)
         : base(stream, outputIndex, itemId)
     {
         _callId = callId;
@@ -68,7 +68,7 @@ public class OutputItemCustomToolCallBuilder : OutputItemBuilder<global::OpenAI.
     {
         return (ResponseCustomToolCallInputDeltaEvent)OpenAIModelFactory.CreateStreamingUpdate(
             "response.custom_tool_call_input.delta",
-            (int)_stream.NextSequenceNumber(),
+            _stream.NextSequenceNumber(),
             writer =>
             {
                 writer.WriteNumber("output_index"u8, _outputIndex);
@@ -87,7 +87,7 @@ public class OutputItemCustomToolCallBuilder : OutputItemBuilder<global::OpenAI.
         _finalInput = input;
         return (ResponseCustomToolCallInputDoneEvent)OpenAIModelFactory.CreateStreamingUpdate(
             "response.custom_tool_call_input.done",
-            (int)_stream.NextSequenceNumber(),
+            _stream.NextSequenceNumber(),
             writer =>
             {
                 writer.WriteNumber("output_index"u8, _outputIndex);
@@ -101,7 +101,7 @@ public class OutputItemCustomToolCallBuilder : OutputItemBuilder<global::OpenAI.
     /// </summary>
     /// <param name="input">The complete input text.</param>
     /// <returns>An enumerable of <see cref="ResponseStreamEvent"/> for the input.</returns>
-    public IEnumerable<ResponseStreamEvent> Input(string input)
+    public virtual IEnumerable<ResponseStreamEvent> EmitInput(string input)
     {
         yield return EmitInputDelta(input);
         yield return EmitInputDone(input);
@@ -114,7 +114,7 @@ public class OutputItemCustomToolCallBuilder : OutputItemBuilder<global::OpenAI.
     /// <param name="chunks">An async sequence of input text chunks.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>An async enumerable of <see cref="ResponseStreamEvent"/> for the input.</returns>
-    public async IAsyncEnumerable<ResponseStreamEvent> Input(
+    public virtual async IAsyncEnumerable<ResponseStreamEvent> EmitInput(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {

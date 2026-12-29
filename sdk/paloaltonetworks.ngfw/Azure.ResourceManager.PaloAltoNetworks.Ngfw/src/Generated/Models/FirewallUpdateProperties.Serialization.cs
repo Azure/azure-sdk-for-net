@@ -100,10 +100,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 writer.WritePropertyName("panoramaConfig"u8);
                 writer.WriteObjectValue(PanoramaConfig, options);
             }
-            if (Optional.IsDefined(StrataCloudManagerConfig))
+            if (Optional.IsDefined(StrataCloudManagerConfiguration))
             {
                 writer.WritePropertyName("strataCloudManagerConfig"u8);
-                writer.WriteObjectValue(StrataCloudManagerConfig, options);
+                writer.WriteObjectValue(StrataCloudManagerConfiguration, options);
             }
             if (Optional.IsDefined(AssociatedRulestack))
             {
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             FirewallBooleanType? isPanoramaManaged = default;
             FirewallBooleanType? isStrataCloudManaged = default;
             FirewallPanoramaConfiguration panoramaConfig = default;
-            StrataCloudManagerConfig strataCloudManagerConfig = default;
+            StrataCloudManagerConfiguration strataCloudManagerConfiguration = default;
             RulestackDetails associatedRulestack = default;
             FirewallDnsSettings dnsSettings = default;
             IList<FirewallFrontendSetting> frontEndSettings = default;
@@ -242,7 +242,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     {
                         continue;
                     }
-                    strataCloudManagerConfig = StrataCloudManagerConfig.DeserializeStrataCloudManagerConfig(prop.Value, options);
+                    strataCloudManagerConfiguration = StrataCloudManagerConfiguration.DeserializeStrataCloudManagerConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("associatedRulestack"u8))
@@ -306,7 +306,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 isPanoramaManaged,
                 isStrataCloudManaged,
                 panoramaConfig,
-                strataCloudManagerConfig,
+                strataCloudManagerConfiguration,
                 associatedRulestack,
                 dnsSettings,
                 frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>(),

@@ -17,7 +17,7 @@ dotnet add package Azure.AI.AgentServer.Responses
 
 ## Implement the handler
 
-Use the `OutputItemMessage(text, annotations)` convenience method to emit a message with annotations in one call. Each `FilePathMessageAnnotation` takes a `fileId` (a file path or any identifier your file store uses) and an `index`:
+Use the `EmitOutputItemMessage(text, annotations)` convenience method to emit a message with annotations in one call. Each `FilePathMessageAnnotation` takes a `fileId` (a file path or any identifier your file store uses) and an `index`:
 
 ```C# Snippet:Responses_Sample15_FileAnnotationsHandler
 public class FileAnnotationsHandler : ResponseHandler
@@ -46,7 +46,7 @@ public class FileAnnotationsHandler : ResponseHandler
         };
 
         // Emit a message with the annotations attached to the text content.
-        foreach (var evt in stream.OutputItemMessage(
+        foreach (var evt in stream.EmitOutputItemMessage(
             "Here are your files and sources.",
             annotations))
         {

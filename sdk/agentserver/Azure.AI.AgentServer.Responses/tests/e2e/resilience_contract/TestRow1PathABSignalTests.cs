@@ -14,7 +14,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.E2E.ResilienceContract;
 
 /// <summary>
 /// Row 1 graceful-shutdown termination paths (US4). Row 1 = <c>store=true</c>, <c>background=true</c>
-/// with <c>ResilientBackground=true</c>. The two in-grace paths are exercised with a real host
+/// with <c>IsResilientBackgroundEnabled=true</c>. The two in-grace paths are exercised with a real host
 /// shutdown (<see cref="TestWebApplicationFactory.StopAsync"/> = SIGTERM analog):
 /// <list type="bullet">
 /// <item><b>Path A</b> (SIGTERM, long grace) — the handler reaches a natural terminal within the

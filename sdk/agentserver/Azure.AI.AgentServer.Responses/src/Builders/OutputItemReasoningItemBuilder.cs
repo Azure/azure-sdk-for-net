@@ -16,13 +16,13 @@ namespace Azure.AI.AgentServer.Responses;
 [Experimental("OPENAI001")]
 public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReasoningItem>
 {
-    private long _summaryIndex;
+    private int _summaryIndex;
     private readonly List<ReasoningSummaryPartBuilder> _summaryBuilders = new();
 
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemReasoningItemBuilder"/>.
     /// </summary>
-    internal OutputItemReasoningItemBuilder(ResponseEventStream stream, long outputIndex, string itemId)
+    internal OutputItemReasoningItemBuilder(ResponseEventStream stream, int outputIndex, string itemId)
         : base(stream, outputIndex, itemId)
     {
     }
@@ -71,7 +71,7 @@ public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReason
     /// </summary>
     /// <param name="text">The complete summary text.</param>
     /// <returns>An enumerable of events: <c>reasoning_summary_part.added</c> → <c>reasoning_summary_text.delta</c> → <c>reasoning_summary_text.done</c> → <c>reasoning_summary_part.done</c>.</returns>
-    public virtual IEnumerable<ResponseStreamEvent> SummaryPart(string text)
+    public virtual IEnumerable<ResponseStreamEvent> EmitSummaryPart(string text)
     {
         var builder = AddSummaryPart();
         yield return builder.EmitAdded();
@@ -88,7 +88,7 @@ public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReason
     /// <param name="chunks">An async enumerable of summary text chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: <c>reasoning_summary_part.added</c> → N × <c>reasoning_summary_text.delta</c> → <c>reasoning_summary_text.done</c> → <c>reasoning_summary_part.done</c>.</returns>
-    public virtual async IAsyncEnumerable<ResponseStreamEvent> SummaryPart(
+    public virtual async IAsyncEnumerable<ResponseStreamEvent> EmitSummaryPart(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {

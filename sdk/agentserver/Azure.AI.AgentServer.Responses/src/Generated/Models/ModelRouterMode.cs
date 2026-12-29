@@ -56,7 +56,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="ModelRouterMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ModelRouterMode?(string value) => value == null ? null : new ModelRouterMode(value);
+        public static implicit operator ModelRouterMode?(string value) => value == null ? (ModelRouterMode?)null : new ModelRouterMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

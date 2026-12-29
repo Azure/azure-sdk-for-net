@@ -27,6 +27,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             Argument.AssertNotNull(specification, nameof(specification));
 
             Specification = specification;
+            Stages = new ChangeTrackingList<SolutionVersionStage>();
             SolutionDependencies = new ChangeTrackingList<EdgeSolutionDependency>();
         }
 
@@ -34,34 +35,40 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="solutionTemplateVersionId"> Solution Template Version Id. </param>
         /// <param name="revision"> Revision number of resolved config for this solution version. </param>
         /// <param name="targetDisplayName"> Name of applicable target's display name. </param>
-        /// <param name="configuration"> Resolved configuration values. </param>
-        /// <param name="targetLevelConfiguration"> Configuration on the line level across all solution template versions. </param>
+        /// <param name="configurationData"> Resolved configuration values. </param>
+        /// <param name="targetLevelConfigurationData"> Configuration on the line level across all solution template versions. </param>
         /// <param name="specification"> App components spec. </param>
         /// <param name="reviewId"> Review id of resolved config for this solution version. </param>
         /// <param name="externalValidationId"> External validation id. </param>
         /// <param name="state"> State of solution instance. </param>
+        /// <param name="currentStage"> Current Stage of revision. </param>
+        /// <param name="stages"> Stages of revision. </param>
         /// <param name="solutionInstanceName"> Solution instance name. </param>
         /// <param name="solutionDependencies"> Solution Dependency Context. </param>
         /// <param name="errorDetails"> Error Details if any failure is there. </param>
         /// <param name="latestActionTrackingUri"> The URI for tracking the latest action performed on this solution version. </param>
+        /// <param name="latestActionTriggeredBy"> Object Id of user who triggered the latest action on this solution version. </param>
         /// <param name="actionType"> The type of the latest action performed on this solution version. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeSolutionVersionProperties(string solutionTemplateVersionId, int? revision, string targetDisplayName, string configuration, string targetLevelConfiguration, IDictionary<string, BinaryData> specification, string reviewId, string externalValidationId, SolutionInstanceState? state, string solutionInstanceName, IReadOnlyList<EdgeSolutionDependency> solutionDependencies, ResponseError errorDetails, string latestActionTrackingUri, EdgeJobType? actionType, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeSolutionVersionProperties(string solutionTemplateVersionId, int? revision, string targetDisplayName, BinaryData configurationData, BinaryData targetLevelConfigurationData, IDictionary<string, BinaryData> specification, string reviewId, string externalValidationId, SolutionInstanceState? state, SolutionVersionStage currentStage, IReadOnlyList<SolutionVersionStage> stages, string solutionInstanceName, IReadOnlyList<EdgeSolutionDependency> solutionDependencies, ResponseError errorDetails, string latestActionTrackingUri, string latestActionTriggeredBy, EdgeJobType? actionType, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SolutionTemplateVersionId = solutionTemplateVersionId;
             Revision = revision;
             TargetDisplayName = targetDisplayName;
-            Configuration = configuration;
-            TargetLevelConfiguration = targetLevelConfiguration;
+            ConfigurationData = configurationData;
+            TargetLevelConfigurationData = targetLevelConfigurationData;
             Specification = specification;
             ReviewId = reviewId;
             ExternalValidationId = externalValidationId;
             State = state;
+            CurrentStage = currentStage;
+            Stages = stages;
             SolutionInstanceName = solutionInstanceName;
             SolutionDependencies = solutionDependencies;
             ErrorDetails = errorDetails;
             LatestActionTrackingUri = latestActionTrackingUri;
+            LatestActionTriggeredBy = latestActionTriggeredBy;
             ActionType = actionType;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -76,11 +83,87 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <summary> Name of applicable target's display name. </summary>
         public string TargetDisplayName { get; }
 
-        /// <summary> Resolved configuration values. </summary>
-        public string Configuration { get; }
+        /// <summary>
+        /// Resolved configuration values
+        /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
+        /// <para> To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>. </para>
+        /// <para>
+        /// <remarks>
+        /// Supported types:
+        /// <list type="bullet">
+        /// <item>
+        /// <description> <see cref="string"/>. </description>
+        /// </item>
+        /// <item>
+        /// <description> <see cref="IDictionary{TKey,TValue}"/> where <c>TKey</c> is of type <see cref="string"/>, where <c>TValue</c> is of type <see cref="BinaryData"/>. </description>
+        /// </item>
+        /// </list>
+        /// </remarks>
+        /// </para>
+        /// <para>
+        /// Examples:
+        /// <list type="bullet">
+        /// <item>
+        /// <term> BinaryData.FromObjectAsJson("foo"). </term>
+        /// <description> Creates a payload of "foo". </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromString("\"foo\""). </term>
+        /// <description> Creates a payload of "foo". </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromObjectAsJson(new { key = "value" }). </term>
+        /// <description> Creates a payload of { "key": "value" }. </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromString("{\"key\": \"value\"}"). </term>
+        /// <description> Creates a payload of { "key": "value" }. </description>
+        /// </item>
+        /// </list>
+        /// </para>
+        /// </summary>
+        public BinaryData ConfigurationData { get; }
 
-        /// <summary> Configuration on the line level across all solution template versions. </summary>
-        public string TargetLevelConfiguration { get; }
+        /// <summary>
+        /// Configuration on the line level across all solution template versions
+        /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
+        /// <para> To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>. </para>
+        /// <para>
+        /// <remarks>
+        /// Supported types:
+        /// <list type="bullet">
+        /// <item>
+        /// <description> <see cref="string"/>. </description>
+        /// </item>
+        /// <item>
+        /// <description> <see cref="IDictionary{TKey,TValue}"/> where <c>TKey</c> is of type <see cref="string"/>, where <c>TValue</c> is of type <see cref="BinaryData"/>. </description>
+        /// </item>
+        /// </list>
+        /// </remarks>
+        /// </para>
+        /// <para>
+        /// Examples:
+        /// <list type="bullet">
+        /// <item>
+        /// <term> BinaryData.FromObjectAsJson("foo"). </term>
+        /// <description> Creates a payload of "foo". </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromString("\"foo\""). </term>
+        /// <description> Creates a payload of "foo". </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromObjectAsJson(new { key = "value" }). </term>
+        /// <description> Creates a payload of { "key": "value" }. </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromString("{\"key\": \"value\"}"). </term>
+        /// <description> Creates a payload of { "key": "value" }. </description>
+        /// </item>
+        /// </list>
+        /// </para>
+        /// </summary>
+        public BinaryData TargetLevelConfigurationData { get; }
 
         /// <summary>
         /// App components spec
@@ -119,6 +202,12 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <summary> State of solution instance. </summary>
         public SolutionInstanceState? State { get; }
 
+        /// <summary> Current Stage of revision. </summary>
+        public SolutionVersionStage CurrentStage { get; }
+
+        /// <summary> Stages of revision. </summary>
+        public IReadOnlyList<SolutionVersionStage> Stages { get; }
+
         /// <summary> Solution instance name. </summary>
         public string SolutionInstanceName { get; }
 
@@ -130,6 +219,9 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 
         /// <summary> The URI for tracking the latest action performed on this solution version. </summary>
         public string LatestActionTrackingUri { get; }
+
+        /// <summary> Object Id of user who triggered the latest action on this solution version. </summary>
+        public string LatestActionTriggeredBy { get; }
 
         /// <summary> The type of the latest action performed on this solution version. </summary>
         public EdgeJobType? ActionType { get; }

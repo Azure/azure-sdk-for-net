@@ -15,6 +15,13 @@ namespace Azure.Provisioning.WebPubSub
         public Azure.Provisioning.BicepValue<Azure.Provisioning.WebPubSub.WebPubSubSkuTier> Tier { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class ChatSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public ChatSettings() { }
+        public Azure.Provisioning.BicepValue<string> Mode { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> PersistentStorageId { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public partial class LiveTraceCategory : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public LiveTraceCategory() { }
@@ -28,6 +35,24 @@ namespace Azure.Provisioning.WebPubSub
         public Azure.Provisioning.BicepList<Azure.Provisioning.WebPubSub.LiveTraceCategory> Categories { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> IsEnabled { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
+    }
+    public partial class PersistentStorage : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public PersistentStorage(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.WebPubSub.WebPubSubService Parent { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.WebPubSub.WebPubSubProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> StorageAccountId { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.WebPubSub.PersistentStorage FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
+        }
     }
     public partial class PrivateEndpointAcl : Azure.Provisioning.WebPubSub.PublicNetworkAcls
     {
@@ -113,6 +138,8 @@ namespace Azure.Provisioning.WebPubSub
         public static partial class ResourceVersions
         {
             public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class WebPubSubCustomDomain : Azure.Provisioning.Primitives.ProvisionableResource
@@ -130,12 +157,15 @@ namespace Azure.Provisioning.WebPubSub
         public static partial class ResourceVersions
         {
             public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class WebPubSubEventHandler : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public WebPubSubEventHandler() { }
         public Azure.Provisioning.WebPubSub.UpstreamAuthSettings Auth { get { throw null; } set { } }
+        public Azure.Provisioning.WebPubSub.WebPubSubGroupPresenceEventFilters GroupPresenceEvents { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<string> SystemEvents { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> UrlTemplate { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> UserEventPattern { get { throw null; } set { } }
@@ -172,6 +202,20 @@ namespace Azure.Provisioning.WebPubSub
         public Azure.Provisioning.BicepValue<string> UserEventPattern { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class WebPubSubGroupPresenceEventFilters : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public WebPubSubGroupPresenceEventFilters() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.WebPubSub.WebPubSubGroupPresenceEventName> EventNames { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> GroupFilters { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum WebPubSubGroupPresenceEventName
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="joined")]
+        Joined = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="left")]
+        Left = 1,
+    }
     public partial class WebPubSubHub : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public WebPubSubHub(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
@@ -189,12 +233,15 @@ namespace Azure.Provisioning.WebPubSub
             public static readonly string V2023_02_01;
             public static readonly string V2024_03_01;
             public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class WebPubSubHubProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public WebPubSubHubProperties() { }
         public Azure.Provisioning.BicepValue<string> AnonymousConnectPolicy { get { throw null; } set { } }
+        public Azure.Provisioning.WebPubSub.ChatSettings Chat { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.WebPubSub.WebPubSubEventHandler> EventHandlers { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.WebPubSub.WebPubSubEventListener> EventListeners { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> WebSocketKeepAliveIntervalInSeconds { get { throw null; } set { } }
@@ -245,6 +292,8 @@ namespace Azure.Provisioning.WebPubSub
             public static readonly string V2023_02_01;
             public static readonly string V2024_03_01;
             public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     [System.ObsoleteAttribute("This class is deprecated and it will be removed in a future version. Please use WebPubSubPrivateEndpointConnection instead.")]
@@ -306,6 +355,8 @@ namespace Azure.Provisioning.WebPubSub
         public static partial class ResourceVersions
         {
             public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class WebPubSubReplicaSharedPrivateLink : Azure.Provisioning.Primitives.ProvisionableResource
@@ -327,6 +378,8 @@ namespace Azure.Provisioning.WebPubSub
         public static partial class ResourceVersions
         {
             public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public enum WebPubSubRequestType
@@ -385,6 +438,8 @@ namespace Azure.Provisioning.WebPubSub
             public static readonly string V2023_02_01;
             public static readonly string V2024_03_01;
             public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public enum WebPubSubServiceKind
@@ -415,6 +470,8 @@ namespace Azure.Provisioning.WebPubSub
             public static readonly string V2023_02_01;
             public static readonly string V2024_03_01;
             public static readonly string V2025_01_01_PREVIEW;
+            public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     [System.ObsoleteAttribute("This class is deprecated and it will be removed in a future version. Please use WebPubSubSharedPrivateLink instead.")]
