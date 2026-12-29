@@ -34,19 +34,21 @@ This example demonstrates how to create a Virtual Enclave resource.
 Infrastructure infra = new();
 
 VirtualEnclave enclave =
-    new(nameof(enclave), VirtualEnclave.ResourceVersions.V2026_03_01_PREVIEW)
+    new(nameof(enclave), VirtualEnclave.ResourceVersions.V2026_10_01_PREVIEW)
     {
         Properties = new VirtualEnclaveProperties
         {
             CommunityResourceId = new ResourceIdentifier(
                 "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.Mission/communities/example"),
-            EnclaveVirtualNetwork = new EnclaveVirtualNetwork
+            AddressSpaces =
             {
-                NetworkName = "enclave-vnet",
-                NetworkSize = "small",
-                CustomCidrRange = "10.0.0.0/16",
-                AllowSubnetCommunication = true,
+                new AddressSpaceEntry
+                {
+                    AddressSpace = "10.0.0.0",
+                    PrefixLength = 16,
+                },
             },
+            AllowSubnetCommunication = true,
             IsBastionEnabled = false,
         },
     };

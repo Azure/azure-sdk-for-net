@@ -19,19 +19,21 @@ public class BasicEnclaveTests
                 Infrastructure infra = new();
 
                 VirtualEnclave enclave =
-                    new(nameof(enclave), VirtualEnclave.ResourceVersions.V2026_03_01_PREVIEW)
+                    new(nameof(enclave), VirtualEnclave.ResourceVersions.V2026_10_01_PREVIEW)
                     {
                         Properties = new VirtualEnclaveProperties
                         {
                             CommunityResourceId = new ResourceIdentifier(
                                 "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.Mission/communities/example"),
-                            EnclaveVirtualNetwork = new EnclaveVirtualNetwork
+                            AddressSpaces =
                             {
-                                NetworkName = "enclave-vnet",
-                                NetworkSize = "small",
-                                CustomCidrRange = "10.0.0.0/16",
-                                AllowSubnetCommunication = true,
+                                new AddressSpaceEntry
+                                {
+                                    AddressSpace = "10.0.0.0",
+                                    PrefixLength = 16,
+                                },
                             },
+                            AllowSubnetCommunication = true,
                             IsBastionEnabled = false,
                         },
                     };
@@ -51,18 +53,19 @@ public class BasicEnclaveTests
             @description('The location for the resource(s) to be deployed.')
             param location string = resourceGroup().location
 
-            resource enclave 'Microsoft.Mission/virtualEnclaves@2026-03-01-preview' = {
+            resource enclave 'Microsoft.Mission/virtualEnclaves@2026-10-01-preview' = {
               name: take('enclave-${uniqueString(resourceGroup().id)}', 24)
               location: location
               properties: {
+                addressSpaces: [
+                  {
+                    addressSpace: '10.0.0.0'
+                    prefixLength: 16
+                  }
+                ]
+                allowSubnetCommunication: true
                 bastionEnabled: false
                 communityResourceId: '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.Mission/communities/example'
-                enclaveVirtualNetwork: {
-                  allowSubnetCommunication: true
-                  customCidrRange: '10.0.0.0/16'
-                  networkName: 'enclave-vnet'
-                  networkSize: 'small'
-                }
               }
             }
             """);
