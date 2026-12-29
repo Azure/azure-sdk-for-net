@@ -14,9 +14,11 @@ namespace Azure.ResourceManager.Playwright.Tests
 {
     public class PlaywrightWorkspaceCompatibilityTests
     {
-        [TestCase(false)]
-        [TestCase(true)]
-        public async Task LegacyUpdateWaitsForCompletionAndReturnsResponse(bool isAsync)
+        [TestCase(false, "2025-09-01")]
+        [TestCase(true, "2025-09-01")]
+        [TestCase(false, "2026-12-01-preview")]
+        [TestCase(true, "2026-12-01-preview")]
+        public async Task LegacyUpdateWaitsForCompletionAndReturnsResponse(bool isAsync, string apiVersion)
         {
             var patch = new PlaywrightWorkspacePatch();
             using var cancellationSource = new CancellationTokenSource();
@@ -26,7 +28,9 @@ namespace Azure.ResourceManager.Playwright.Tests
             operation.SetupGet(value => value.Value).Returns(workspace);
             operation.Setup(value => value.GetRawResponse()).Returns(rawResponse);
             var resource = new Mock<PlaywrightWorkspaceResource> { CallBase = true };
-            resource.Protected().Setup<ArmClient>("Client").Returns(new ArmClient(new MockCredential()));
+            var options = new ArmClientOptions();
+            options.SetApiVersion(PlaywrightWorkspaceResource.ResourceType, apiVersion);
+            resource.Protected().Setup<ArmClient>("Client").Returns(new ArmClient(new MockCredential(), defaultSubscriptionId: null, options));
             resource.Setup(value => value.Update(WaitUntil.Completed, patch, cancellationSource.Token)).Returns(operation.Object);
             resource.Setup(value => value.UpdateAsync(WaitUntil.Completed, patch, cancellationSource.Token)).ReturnsAsync(operation.Object);
 
@@ -52,27 +56,46 @@ namespace Azure.ResourceManager.Playwright.Tests
         [TestCase(true, "Canceled")]
         [TestCase(false, "Updating")]
         [TestCase(true, "Updating")]
-        public async Task GaUpdateReturnsSuccessfulResponseWithoutPolling(bool isAsync, string provisioningState)
+        public async Task LegacyUpdateUsesLongRunningOperationStateForOlderApiVersion(bool isAsync, string provisioningState)
         {
             var id = PlaywrightWorkspaceResource.CreateResourceIdentifier("00000000-0000-0000-0000-000000000000", "test", "workspace");
             var rawResponse = new MockResponse(200).SetContent(
                 $"{{\"id\":\"{id}\",\"name\":\"workspace\",\"type\":\"Microsoft.LoadTestService/playwrightWorkspaces\",\"location\":\"eastus\",\"properties\":{{\"provisioningState\":\"{provisioningState}\"}}}}");
-            var transport = new MockTransport(rawResponse);
+            rawResponse.AddHeader("Retry-After", "0");
+            var completedResponse = new MockResponse(200).SetContent(
+                $"{{\"id\":\"{id}\",\"name\":\"workspace\",\"type\":\"Microsoft.LoadTestService/playwrightWorkspaces\",\"location\":\"eastus\",\"properties\":{{\"provisioningState\":\"Succeeded\"}}}}");
+            var transport = new MockTransport(rawResponse, completedResponse);
             var options = new ArmClientOptions { Transport = transport };
             options.SetApiVersion(PlaywrightWorkspaceResource.ResourceType, "2025-09-01");
             var client = new ArmClient(new MockCredential(), id.SubscriptionId, options);
             var resource = client.GetPlaywrightWorkspaceResource(id);
             var patch = new PlaywrightWorkspacePatch();
 
-            Response<PlaywrightWorkspaceResource> response = isAsync
-                ? await resource.UpdateAsync(patch)
-                : resource.Update(patch);
+            if (provisioningState == "Updating")
+            {
+                Response<PlaywrightWorkspaceResource> response = isAsync
+                    ? await resource.UpdateAsync(patch)
+                    : resource.Update(patch);
 
-            Assert.AreEqual(id, response.Value.Id);
-            Assert.AreEqual(new PlaywrightProvisioningState(provisioningState), response.Value.Data.Properties.ProvisioningState);
-            Assert.AreSame(rawResponse, response.GetRawResponse());
-            Assert.IsFalse(rawResponse.IsDisposed);
-            Assert.AreEqual(1, transport.Requests.Count);
+                Assert.AreEqual(id, response.Value.Id);
+                Assert.AreEqual(PlaywrightProvisioningState.Succeeded, response.Value.Data.Properties.ProvisioningState);
+                Assert.AreEqual(2, transport.Requests.Count);
+                Assert.AreEqual(RequestMethod.Get, transport.Requests[1].Method);
+            }
+            else
+            {
+                if (isAsync)
+                {
+                    Assert.ThrowsAsync<RequestFailedException>(async () => await resource.UpdateAsync(patch));
+                }
+                else
+                {
+                    Assert.Throws<RequestFailedException>(() => resource.Update(patch));
+                }
+
+                Assert.AreEqual(1, transport.Requests.Count);
+            }
+
             Assert.AreEqual(RequestMethod.Patch, transport.Requests[0].Method);
             StringAssert.Contains("api-version=2025-09-01", transport.Requests[0].Uri.ToString());
         }
