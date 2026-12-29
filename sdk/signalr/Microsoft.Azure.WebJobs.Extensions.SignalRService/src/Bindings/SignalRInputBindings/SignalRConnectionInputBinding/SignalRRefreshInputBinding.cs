@@ -49,11 +49,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 return CreateValueProvider(StatusCodes.Status400BadRequest);
             }
 
-            if (string.IsNullOrWhiteSpace(attrResolved.UserId))
-            {
-                return CreateValueProvider(StatusCodes.Status403Forbidden);
-            }
-
             DateTimeOffset? authenticationExpiresOn;
             IList<Claim> claims;
             try

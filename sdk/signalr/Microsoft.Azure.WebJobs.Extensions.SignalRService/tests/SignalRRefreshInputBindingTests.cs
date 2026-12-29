@@ -39,6 +39,7 @@ namespace SignalRServiceExtension.Tests
             var tokenExpiration = deadline.AddMinutes(30);
             var token = CreateToken(tokenExpiration,
                 new Claim("deadline", deadline.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture)),
+                new Claim("iss", "https://issuer"),
                 new Claim("sub", "verified-user"),
                 new Claim("display", "verified-claim"),
                 new Claim("private", "not-requested"));
@@ -53,10 +54,9 @@ namespace SignalRServiceExtension.Tests
             {
                 HubName = HubName,
                 ConnectionToken = explicitConnectionToken ? "explicit-token" : null,
-                UserId = "verified-user",
                 IdToken = token,
                 AuthenticationExpiresOnClaimType = "deadline",
-                ClaimTypeList = new[] { "sub", "display" },
+                ClaimTypeList = new[] { "iss", "sub", "display" },
                 TokenLifetimeSeconds = 300,
             };
 
@@ -66,7 +66,14 @@ namespace SignalRServiceExtension.Tests
             Assert.Equal(111, info.TokenLifetimeSeconds);
             Assert.Equal(DateTimeOffset.FromUnixTimeSeconds(deadline.ToUnixTimeSeconds()), captured.AuthenticationExpiresOn);
             Assert.Equal(TimeSpan.FromSeconds(300), captured.TokenLifetime);
-            Assert.Equal(new[] { ("sub", "verified-user"), ("display", "verified-claim") }, captured.Claims.Select(c => (c.Type, c.Value)));
+            Assert.Null(captured.UserId);
+            Assert.Equal(new[]
+            {
+                ("asrs.u.iss", "https://issuer"),
+                ("sub", "verified-user"),
+                ("display", "verified-claim"),
+            }, captured.Claims.Select(c => (c.Type, c.Value)));
+            Assert.DoesNotContain(captured.Claims, claim => claim.Type == "iss");
         }
 
         [Theory]
@@ -205,9 +212,13 @@ namespace SignalRServiceExtension.Tests
         [InlineData(null)]
         [InlineData("")]
         [InlineData(" ")]
-        public async Task BindAsync_MissingOrBlankUserId_ReturnsForbiddenWithoutRefreshing(string userId)
+        public async Task BindAsync_MissingOrBlankUserId_ForwardsNameIdentifierForServiceValidation(string userId)
         {
             var (binding, service) = CreateBinding(useResultParameter: true);
+            RefreshConnectionAuthenticationOptions captured = null;
+            service.Setup(c => c.RefreshConnectionAuthenticationAsync(ConnectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
+                .Callback<string, RefreshConnectionAuthenticationOptions, CancellationToken>((_, options, _) => captured = options)
+                .ThrowsAsync(new AzureSignalRConnectionUserMismatchException("Service rejected the refresh."));
 
             var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
             {
@@ -220,7 +231,11 @@ namespace SignalRServiceExtension.Tests
             var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
             Assert.Equal(403, result.StatusCode);
             Assert.Null(result.ConnectionInfo);
-            service.VerifyNoOtherCalls();
+            Assert.NotNull(captured);
+            Assert.Null(captured.UserId);
+            var claim = Assert.Single(captured.Claims);
+            Assert.Equal(ClaimTypes.NameIdentifier, claim.Type);
+            Assert.Equal("configured-user", claim.Value);
         }
 
         [Fact]
