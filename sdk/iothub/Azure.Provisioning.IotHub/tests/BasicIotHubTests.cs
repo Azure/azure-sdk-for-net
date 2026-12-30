@@ -9,6 +9,33 @@ namespace Azure.Provisioning.IotHub.Tests;
 
 public class BasicIotHubTests
 {
+    private static Trycep CreateGatewayVersionOutputTest(bool explicitlyAssignProperties)
+    {
+        return new Trycep().Define(
+            ctx =>
+            {
+                Infrastructure infra = new();
+
+                IotHubDescription hub =
+                    new(nameof(hub), IotHubDescription.ResourceVersions.V2026_11_01)
+                    {
+                        Sku = new IotHubSkuInfo
+                        {
+                            Name = IotHubSku.S1,
+                            Capacity = 1,
+                        },
+                    };
+                if (explicitlyAssignProperties)
+                {
+                    hub.Properties = new IotHubProperties();
+                }
+                infra.Add(hub);
+
+                infra.Add(new ProvisioningOutput("gatewayVersion", typeof(string)) { Value = hub.Properties.GatewayVersion });
+                return infra;
+            });
+    }
+
     internal static Trycep CreateIotHubTest()
     {
         return new Trycep().Define(
@@ -64,6 +91,29 @@ public class BasicIotHubTests
             output iotHubName string = hub.name
 
             output resourceId string = hub.id
+            """);
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task GatewayVersionUsesNestedOutputExpression(bool explicitlyAssignProperties)
+    {
+        await using Trycep test = CreateGatewayVersionOutputTest(explicitlyAssignProperties);
+        test.Compare(
+            """
+            @description('The location for the resource(s) to be deployed.')
+            param location string = resourceGroup().location
+
+            resource hub 'Microsoft.Devices/IotHubs@2026-11-01' = {
+              name: take('hub${uniqueString(resourceGroup().id)}', 24)
+              location: location
+              sku: {
+                capacity: 1
+                name: 'S1'
+              }
+            }
+
+            output gatewayVersion string = hub.properties.iotHubDetails.gatewayVersion
             """);
     }
 }
