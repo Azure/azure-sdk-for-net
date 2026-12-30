@@ -1,4 +1,4 @@
 directory: specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement
-commit: f04fec2838cc3919acc8ea9bcb4736a9975b774e
+commit: 9549769136134db4f16992be23cfc45d08de7149
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json
