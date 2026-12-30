@@ -25,6 +25,9 @@ namespace Azure.Provisioning.Sql
         private BicepValue<SqlServerFailoverModeType> _failoverMode;
         private BicepValue<SeedingModeType> _seedingMode;
         private BicepValue<LinkModeType> _linkMode;
+        private BicepValue<string> _mostRecentErrorCode;
+        private BicepValue<DateTimeOffset> _mostRecentErrorOn;
+        private BicepValue<string> _mostRecentErrorMessage;
         private BicepList<DistributedAvailabilityGroupDatabase> _databases;
 
         /// <summary> Creates a new DistributedAvailabilityGroupProperties. </summary>
@@ -182,6 +185,36 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets the MostRecentErrorCode. </summary>
+        public BicepValue<string> MostRecentErrorCode
+        {
+            get
+            {
+                Initialize();
+                return _mostRecentErrorCode;
+            }
+        }
+
+        /// <summary> Gets the MostRecentErrorOn. </summary>
+        public BicepValue<DateTimeOffset> MostRecentErrorOn
+        {
+            get
+            {
+                Initialize();
+                return _mostRecentErrorOn;
+            }
+        }
+
+        /// <summary> Gets the MostRecentErrorMessage. </summary>
+        public BicepValue<string> MostRecentErrorMessage
+        {
+            get
+            {
+                Initialize();
+                return _mostRecentErrorMessage;
+            }
+        }
+
         /// <summary> Gets or sets the Databases. </summary>
         public BicepList<DistributedAvailabilityGroupDatabase> Databases
         {
@@ -212,6 +245,9 @@ namespace Azure.Provisioning.Sql
             _failoverMode = DefineProperty<SqlServerFailoverModeType>(nameof(FailoverMode), new string[] { "failoverMode" });
             _seedingMode = DefineProperty<SeedingModeType>(nameof(SeedingMode), new string[] { "seedingMode" });
             _linkMode = DefineProperty<LinkModeType>(nameof(LinkMode), new string[] { "linkMode" });
+            _mostRecentErrorCode = DefineProperty<string>(nameof(MostRecentErrorCode), new string[] { "mostRecentError" }, isOutput: true);
+            _mostRecentErrorOn = DefineProperty<DateTimeOffset>(nameof(MostRecentErrorOn), new string[] { "mostRecentErrorTime" }, isOutput: true, format: "O");
+            _mostRecentErrorMessage = DefineProperty<string>(nameof(MostRecentErrorMessage), new string[] { "mostRecentErrorMessage" }, isOutput: true);
             _databases = DefineListProperty<DistributedAvailabilityGroupDatabase>(nameof(Databases), new string[] { "databases" });
             DefineAdditionalProperties();
         }

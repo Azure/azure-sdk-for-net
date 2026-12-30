@@ -22,6 +22,7 @@ namespace Azure.Provisioning.Sql
         private BicepValue<bool> _isAzureMonitorTargetEnabled;
         private BicepValue<int> _queueDelayMs;
         private BicepValue<bool> _isManagedIdentityInUse;
+        private BicepList<string> _requiredFields;
         private BicepValue<BlobAuditingPolicyState> _state;
         private BicepValue<string> _storageEndpoint;
         private BicepValue<string> _storageAccountAccessKey;
@@ -152,6 +153,21 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets or sets the RequiredFields. </summary>
+        public BicepList<string> RequiredFields
+        {
+            get
+            {
+                Initialize();
+                return _requiredFields;
+            }
+            set
+            {
+                Initialize();
+                _requiredFields.Assign(value);
+            }
+        }
+
         /// <summary> Gets or sets the State. </summary>
         public BicepValue<BlobAuditingPolicyState> State
         {
@@ -224,6 +240,7 @@ namespace Azure.Provisioning.Sql
             _isAzureMonitorTargetEnabled = DefineProperty<bool>(nameof(IsAzureMonitorTargetEnabled), new string[] { "isAzureMonitorTargetEnabled" });
             _queueDelayMs = DefineProperty<int>(nameof(QueueDelayMs), new string[] { "queueDelayMs" });
             _isManagedIdentityInUse = DefineProperty<bool>(nameof(IsManagedIdentityInUse), new string[] { "isManagedIdentityInUse" });
+            _requiredFields = DefineListProperty<string>(nameof(RequiredFields), new string[] { "requiredFields" });
             _state = DefineProperty<BlobAuditingPolicyState>(nameof(State), new string[] { "state" }, isRequired: true);
             _storageEndpoint = DefineProperty<string>(nameof(StorageEndpoint), new string[] { "storageEndpoint" });
             _storageAccountAccessKey = DefineProperty<string>(nameof(StorageAccountAccessKey), new string[] { "storageAccountAccessKey" });
