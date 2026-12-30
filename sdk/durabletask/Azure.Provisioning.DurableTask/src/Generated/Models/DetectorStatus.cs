@@ -14,7 +14,6 @@ namespace Azure.Provisioning.DurableTask
     public partial class DetectorStatus : ProvisionableConstruct
     {
         private BicepValue<string> _message;
-        private BicepValue<DetectorStatusId> _statusId;
 
         /// <summary> Creates a new DetectorStatus. </summary>
         public DetectorStatus()
@@ -31,22 +30,11 @@ namespace Azure.Provisioning.DurableTask
             }
         }
 
-        /// <summary> Gets the StatusId. </summary>
-        public BicepValue<DetectorStatusId> StatusId
-        {
-            get
-            {
-                Initialize();
-                return _statusId;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for DetectorStatus. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _message = DefineProperty<string>(nameof(Message), new string[] { "message" }, isOutput: true);
-            _statusId = DefineProperty<DetectorStatusId>(nameof(StatusId), new string[] { "statusId" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

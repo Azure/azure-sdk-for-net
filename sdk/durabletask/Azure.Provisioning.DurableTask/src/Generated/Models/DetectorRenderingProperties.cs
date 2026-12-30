@@ -13,23 +13,12 @@ namespace Azure.Provisioning.DurableTask
     /// <summary> The rendering information for a detector dataset. </summary>
     public partial class DetectorRenderingProperties : ProvisionableConstruct
     {
-        private BicepValue<DetectorRenderingType> _type;
         private BicepValue<string> _title;
         private BicepValue<string> _description;
 
         /// <summary> Creates a new DetectorRenderingProperties. </summary>
         public DetectorRenderingProperties()
         {
-        }
-
-        /// <summary> Gets the Type. </summary>
-        public BicepValue<DetectorRenderingType> Type
-        {
-            get
-            {
-                Initialize();
-                return _type;
-            }
         }
 
         /// <summary> Gets the Title. </summary>
@@ -56,7 +45,6 @@ namespace Azure.Provisioning.DurableTask
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _type = DefineProperty<DetectorRenderingType>(nameof(Type), new string[] { "type" }, isOutput: true);
             _title = DefineProperty<string>(nameof(Title), new string[] { "title" }, isOutput: true);
             _description = DefineProperty<string>(nameof(Description), new string[] { "description" }, isOutput: true);
             DefineAdditionalProperties();

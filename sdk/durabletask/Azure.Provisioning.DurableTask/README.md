@@ -49,6 +49,35 @@ DurableTaskScheduler scheduler =
 infra.Add(scheduler);
 ```
 
+### Create a Task Queue
+
+This example demonstrates how to create a task queue under an existing Durable Task hub.
+
+```C# Snippet:DurableTaskTaskQueue
+Infrastructure infra = new();
+
+DurableTaskScheduler scheduler = DurableTaskScheduler.FromExisting(nameof(scheduler));
+scheduler.Name = "scheduler";
+infra.Add(scheduler);
+
+DurableTaskHub hub = DurableTaskHub.FromExisting(nameof(hub));
+hub.Name = "hub";
+hub.Parent = scheduler;
+infra.Add(hub);
+
+TaskQueue queue =
+    new(nameof(queue))
+    {
+        Name = "queue",
+        Parent = hub,
+        Properties = new TaskQueueProperties
+        {
+            ThroughputActionsPerSecond = 5,
+        },
+    };
+infra.Add(queue);
+```
+
 ## Troubleshooting
 
 - File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).

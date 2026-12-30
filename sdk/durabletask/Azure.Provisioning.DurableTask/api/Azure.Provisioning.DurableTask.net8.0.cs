@@ -35,49 +35,15 @@ namespace Azure.Provisioning.DurableTask
         public DetectorRenderingProperties() { }
         public Azure.Provisioning.BicepValue<string> Description { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Title { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.DurableTask.DetectorRenderingType> Type { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> Type { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
-    }
-    public enum DetectorRenderingType
-    {
-        [System.Runtime.Serialization.DataMemberAttribute(Name="1")]
-        Table = 0,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="2")]
-        TimeSeriesGraph = 1,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="3")]
-        TimeSeriesPerInstanceGraph = 2,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="4")]
-        PieChart = 3,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="5")]
-        DataSummary = 4,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="6")]
-        EmailSnippet = 5,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="7")]
-        Insight = 6,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="8")]
-        DynamicInsight = 7,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="9")]
-        Markdown = 8,
     }
     public partial class DetectorStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DetectorStatus() { }
         public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.DurableTask.DetectorStatusId> StatusId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> StatusId { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
-    }
-    public enum DetectorStatusId
-    {
-        [System.Runtime.Serialization.DataMemberAttribute(Name="0")]
-        Critical = 0,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="1")]
-        Warning = 1,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="2")]
-        Info = 2,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="3")]
-        Success = 3,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="4")]
-        None = 4,
     }
     public partial class DetectorTable : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
