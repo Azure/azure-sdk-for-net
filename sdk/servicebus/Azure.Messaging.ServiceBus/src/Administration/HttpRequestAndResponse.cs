@@ -121,10 +121,10 @@ namespace Azure.Messaging.ServiceBus.Administration
                 innerException: ex);
         }
 
-        private Task<string> GetToken(Uri requestUri) =>
-            GetTokenAsync(requestUri.GetLeftPart(UriPartial.Path));
+        private Task<string> GetToken(Uri requestUri, CancellationToken cancellationToken) =>
+            GetTokenAsync(requestUri.GetLeftPart(UriPartial.Path), cancellationToken);
 
-        public async Task<string> GetTokenAsync(string requestUri)
+        public async Task<string> GetTokenAsync(string requestUri, CancellationToken cancellationToken)
         {
             var scope = requestUri;
             var credential = (ServiceBusTokenCredential)_tokenCredential;
@@ -132,7 +132,7 @@ namespace Azure.Messaging.ServiceBus.Administration
             {
                 scope = Constants.DefaultScope;
             }
-            AccessToken token = await _tokenCredential.GetTokenAsync(new TokenRequestContext([scope]), CancellationToken.None).ConfigureAwait(false);
+            AccessToken token = await _tokenCredential.GetTokenAsync(new TokenRequestContext([scope]), cancellationToken).ConfigureAwait(false);
             return token.Token;
         }
 
@@ -223,7 +223,7 @@ namespace Azure.Messaging.ServiceBus.Administration
             var credential = (ServiceBusTokenCredential)_tokenCredential;
             if (!string.IsNullOrWhiteSpace(forwardTo))
             {
-                var token = await GetTokenAsync(forwardTo).ConfigureAwait(false);
+                var token = await GetTokenAsync(forwardTo, cancellationToken).ConfigureAwait(false);
                 request.Headers.Add(
                     AdministrationClientConstants.ServiceBusSupplementartyAuthorizationHeaderName,
                     credential.IsSharedAccessCredential ? token : $"Bearer {token}");
@@ -231,7 +231,7 @@ namespace Azure.Messaging.ServiceBus.Administration
 
             if (!string.IsNullOrWhiteSpace(fwdDeadLetterTo))
             {
-                var token = await GetTokenAsync(fwdDeadLetterTo).ConfigureAwait(false);
+                var token = await GetTokenAsync(fwdDeadLetterTo, cancellationToken).ConfigureAwait(false);
                 request.Headers.Add(
                     AdministrationClientConstants.ServiceBusDlqSupplementaryAuthorizationHeaderName,
                     credential.IsSharedAccessCredential ? token : $"Bearer {token}");
@@ -281,7 +281,7 @@ namespace Azure.Messaging.ServiceBus.Administration
             var credential = (ServiceBusTokenCredential)_tokenCredential;
             if (credential.IsSharedAccessCredential)
             {
-                var token = await GetToken(request.Uri.ToUri()).ConfigureAwait(false);
+                var token = await GetToken(request.Uri.ToUri(), cancellationToken).ConfigureAwait(false);
                 request.Headers.Add("Authorization", token);
             }
 

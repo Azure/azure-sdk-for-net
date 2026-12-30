@@ -259,5 +259,44 @@ namespace Azure.Messaging.ServiceBus.Tests.Management
             var expectedScheme = useTls ? "https" : "http";
             Assert.AreEqual(expectedScheme, requestResponse.BuildDefaultUri("dummy").Scheme);
         }
+
+        [Test]
+        public async Task PutEntityAsyncForwardsCancellationTokenToSupplementaryTokenAcquisition()
+        {
+            System.Threading.CancellationToken observedToken = default;
+            var mockCredential = new Moq.Mock<Azure.Core.TokenCredential>();
+            mockCredential
+                .Setup(c => c.GetTokenAsync(Moq.It.IsAny<Azure.Core.TokenRequestContext>(), Moq.It.IsAny<System.Threading.CancellationToken>()))
+                .Returns<Azure.Core.TokenRequestContext, System.Threading.CancellationToken>((_, token) =>
+                {
+                    observedToken = token;
+                    return new ValueTask<Azure.Core.AccessToken>(new Azure.Core.AccessToken("tok", DateTimeOffset.UtcNow.AddHours(1)));
+                });
+
+            var options = new ServiceBusAdministrationClientOptions
+            {
+                Transport = new Azure.Core.TestFramework.MockTransport(new Azure.Core.TestFramework.MockResponse(200))
+            };
+            var pipeline = HttpPipelineBuilder.Build(options);
+            var requestResponse = new HttpRequestAndResponse(
+                pipeline,
+                new ClientDiagnostics(options),
+                new Azure.Messaging.ServiceBus.Authorization.ServiceBusTokenCredential(mockCredential.Object),
+                "fakeNamespace.servicebus.windows.net",
+                ServiceBusAdministrationClientOptions.ServiceVersion.V2017_04,
+                -1,
+                true);
+
+            using var cts = new System.Threading.CancellationTokenSource();
+            await requestResponse.PutEntityAsync(
+                entityPath: "queue-a",
+                requestBody: "<entry/>",
+                isUpdate: false,
+                forwardTo: "queue-b",
+                fwdDeadLetterTo: null,
+                cancellationToken: cts.Token);
+
+            Assert.That(observedToken, Is.EqualTo(cts.Token));
+        }
     }
 }
