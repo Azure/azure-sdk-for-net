@@ -68,6 +68,77 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.PersistentStorage
             return null;
         }
 
+        // Check parents first. Inspecting just the leaf would already have followed any
+        // redirected parent, even if the leaf does not yet exist.
+        internal static void ValidateDirectory(string path, Action<string>? createDirectory = null)
+        {
+            var fullPath = Path.GetFullPath(path);
+            var root = Path.GetPathRoot(fullPath)!;
+            int end = root.Length;
+            while (true)
+            {
+                string current = fullPath.Substring(0, end);
+                FileAttributes attributes;
+                try
+                {
+                    attributes = File.GetAttributes(current);
+                }
+                catch (IOException ex) when (createDirectory != null && end > root.Length && (ex is FileNotFoundException || ex is DirectoryNotFoundException))
+                {
+                    createDirectory(current);
+                    attributes = File.GetAttributes(current);
+                }
+
+                if ((attributes & (FileAttributes.Directory | FileAttributes.ReparsePoint)) != FileAttributes.Directory)
+                {
+                    throw new IOException("Offline storage requires a directory without symbolic links or reparse points.");
+                }
+
+                if (end == fullPath.Length)
+                {
+                    return;
+                }
+
+                end = fullPath.IndexOf(Path.DirectorySeparatorChar, end + 1);
+                if (end < 0)
+                {
+                    end = fullPath.Length;
+                }
+            }
+        }
+
+        internal static void CreatePrivateDirectory(string path)
+        {
+#if NET
+            if (!OperatingSystem.IsWindows())
+            {
+                Directory.CreateDirectory(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+                return;
+            }
+#endif
+            Directory.CreateDirectory(path);
+        }
+
+        internal static bool IsUsableDirectory(string path)
+        {
+            try
+            {
+                ValidateDirectory(path);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException)
+            {
+                AzureMonitorExporterEventSource.Log.ErrorCreatingStorageFolder(path, ex);
+                return false;
+            }
+        }
+
+        internal static bool IsRegularFile(string path)
+        {
+            var info = new FileInfo(path);
+            return info.Exists && (info.Attributes & FileAttributes.ReparsePoint) == 0;
+        }
+
         /// <summary>
         /// Creates directory for storing telemetry.
         /// </summary>
@@ -84,9 +155,9 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.PersistentStorage
             }
 
             // these names need to be separate to use the correct OS specific DirectorySeparatorChar.
-            createdDirectoryPath = Path.Combine(path, "Microsoft", "AzureMonitor");
             try
             {
+                createdDirectoryPath = Path.Combine(path, "Microsoft", "AzureMonitor");
                 platform.CreateDirectory(createdDirectoryPath);
                 return true;
             }

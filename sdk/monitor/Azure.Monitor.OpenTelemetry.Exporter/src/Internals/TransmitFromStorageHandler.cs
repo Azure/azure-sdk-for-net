@@ -14,6 +14,7 @@ using Azure.Monitor.OpenTelemetry.Exporter.Internals.ConnectionString;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.CustomerSdkStats;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.Diagnostics;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.NetworkSdkStats;
+using Azure.Monitor.OpenTelemetry.Exporter.Internals.PersistentStorage;
 using OpenTelemetry;
 using OpenTelemetry.PersistentStorage.Abstractions;
 
@@ -45,8 +46,6 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
         private const int MaxBatchBytes = 2 * 1024 * 1024;
 
         private const int MaxDrainMilliseconds = 30000;
-
-        private const string LeaseTimestampFormat = "yyyy-MM-ddTHHmmss.fffffffZ";
 
         /// <summary>
         /// Set by tests that assert on storage contents and cannot tolerate a background drain.
@@ -432,14 +431,11 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
         }
 
         /// <summary>
-        /// A leased blob is renamed to "*.lock", which matches neither the provider's blob
-        /// enumeration nor its retention sweep. The provider only un-leases during a maintenance
-        /// tick, which a short-lived process never reaches, so a run that died mid-upload would
-        /// otherwise strand that telemetry permanently.
+        /// Reclaim leases before each drain, including startup after a run died mid-upload.
         /// </summary>
         private void ReclaimExpiredLeases()
         {
-            if (_storageDirectory == null || !Directory.Exists(_storageDirectory))
+            if (_storageDirectory == null || !StorageHelper.IsUsableDirectory(_storageDirectory))
             {
                 return;
             }
@@ -450,16 +446,17 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                 // skew the target path.
                 var fileName = Path.GetFileName(file);
                 var separatorIndex = fileName.LastIndexOf('@');
-                if (separatorIndex < 0)
+                if (separatorIndex < 0 || !RetryBlobProvider.TryGetCreationTime(fileName.Substring(0, separatorIndex), out _))
                 {
                     continue;
                 }
 
-                if (!TryGetLeaseExpiry(fileName, out var expiry) || expiry > DateTime.UtcNow)
+                if (!TryGetLeaseExpiry(fileName, out var expiry) || expiry > DateTime.UtcNow || !StorageHelper.IsRegularFile(file))
                 {
                     continue;
                 }
 
+                StorageHelper.ValidateDirectory(_storageDirectory);
                 try
                 {
                     File.Move(file, Path.Combine(_storageDirectory, fileName.Substring(0, separatorIndex)));
@@ -485,7 +482,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
 
             return DateTime.TryParseExact(
                 withoutExtension.Substring(separatorIndex + 1),
-                LeaseTimestampFormat,
+                RetryBlobProvider.TimestampFormat,
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
                 out expiry);
