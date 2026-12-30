@@ -159,9 +159,11 @@ namespace Azure.ResourceManager.Resources.Tests
             StringAssert.Contains("api-version=2021-01-01", transport.SingleRequest.Uri.ToUri().Query);
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public async Task ScopedDataBoundaryGetUsesExplicitName(bool isAsync)
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public async Task ScopedDataBoundaryGetUsesRequestedName(bool isAsync, bool useLegacyOverload)
         {
             string scope = "/subscriptions/00000000-0000-0000-0000-000000000001";
             string requestedId = scope + "/providers/Microsoft.Resources/dataBoundaries/requested";
@@ -175,11 +177,12 @@ namespace Azure.ResourceManager.Resources.Tests
             }).ToString());
             var transport = new MockTransport(response);
             var client = new ArmClient(new MockCredential(), default, new ArmClientOptions { Transport = transport });
-            DataBoundaryResource boundary = client.GetDataBoundaryResource(new ResourceIdentifier(scope + "/providers/Microsoft.Resources/dataBoundaries/default"));
+            DataBoundaryResource boundary = client.GetDataBoundaryResource(new ResourceIdentifier(
+                useLegacyOverload ? scope + "/providers/Microsoft.Resources/dataBoundaries/default" : requestedId));
 
-            Response<DataBoundaryResource> result = isAsync
-                ? await boundary.GetAsync(new DataBoundaryName("requested"))
-                : boundary.Get(new DataBoundaryName("requested"));
+            Response<DataBoundaryResource> result = useLegacyOverload
+                ? (isAsync ? await boundary.GetAsync(new DataBoundaryName("requested")) : boundary.Get(new DataBoundaryName("requested")))
+                : (isAsync ? await boundary.GetAsync() : boundary.Get());
 
             Assert.AreEqual(new ResourceIdentifier(requestedId), result.Value.Id);
             Assert.AreEqual(requestedId, transport.SingleRequest.Uri.ToUri().AbsolutePath);

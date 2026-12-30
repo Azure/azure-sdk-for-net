@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Resources.Tests
             string scope = "/subscriptions/2145a411-d149-4010-84d4-40fe8a55db44";
             ResourceIdentifier resourceId = DataBoundaryResource.CreateResourceIdentifier(scope, name);
             DataBoundaryResource dataBoundary = Client.GetDataBoundaryResource(resourceId);
-            DataBoundaryResource result = await dataBoundary.GetAsync(name);
+            DataBoundaryResource result = await dataBoundary.GetAsync();
             DataBoundaryData resourceData = result.Data;
             Assert.AreEqual(DataBoundaryRegion.Global, resourceData.Properties.DataBoundary);
             Assert.AreEqual(DataBoundaryProvisioningState.Succeeded, resourceData.Properties.ProvisioningState);
