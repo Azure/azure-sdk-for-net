@@ -17,6 +17,7 @@ namespace Azure.Provisioning.Enclave
         private BicepValue<VirtualEnclaveCommunityEndpointDestinationType> _destinationType;
         private BicepList<VirtualEnclaveCommunityEndpointProtocol> _protocols;
         private BicepValue<ResourceIdentifier> _transitHubResourceId;
+        private BicepValue<VirtualEnclaveCommunityEndpointRuleDirection> _direction;
         private BicepValue<string> _endpointRuleName;
         private BicepValue<string> _destination;
         private BicepValue<string> _ports;
@@ -68,6 +69,21 @@ namespace Azure.Provisioning.Enclave
             {
                 Initialize();
                 _transitHubResourceId.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the Direction. </summary>
+        public BicepValue<VirtualEnclaveCommunityEndpointRuleDirection> Direction
+        {
+            get
+            {
+                Initialize();
+                return _direction;
+            }
+            set
+            {
+                Initialize();
+                _direction.Assign(value);
             }
         }
 
@@ -123,6 +139,7 @@ namespace Azure.Provisioning.Enclave
             _destinationType = DefineProperty<VirtualEnclaveCommunityEndpointDestinationType>(nameof(DestinationType), new string[] { "destinationType" });
             _protocols = DefineListProperty<VirtualEnclaveCommunityEndpointProtocol>(nameof(Protocols), new string[] { "protocols" });
             _transitHubResourceId = DefineProperty<ResourceIdentifier>(nameof(TransitHubResourceId), new string[] { "transitHubResourceId" });
+            _direction = DefineProperty<VirtualEnclaveCommunityEndpointRuleDirection>(nameof(Direction), new string[] { "direction" });
             _endpointRuleName = DefineProperty<string>(nameof(EndpointRuleName), new string[] { "endpointRuleName" });
             _destination = DefineProperty<string>(nameof(Destination), new string[] { "destination" });
             _ports = DefineProperty<string>(nameof(Ports), new string[] { "ports" });
