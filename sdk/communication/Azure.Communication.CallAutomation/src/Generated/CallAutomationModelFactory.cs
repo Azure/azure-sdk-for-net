@@ -54,10 +54,20 @@ namespace Azure.Communication.CallAutomation
         /// If Dtmf input is recognized, then Label will be the identifier for the choice detected and phrases will be set to null
         /// </param>
         /// <param name="confidence"> The confidence level of the recognized speech, if available, ranges from 0.0 to 1.0. </param>
+        /// <param name="languageIdentified"> The identified language for a spoken phrase. </param>
+        /// <param name="sentimentAnalysisResult"></param>
         /// <returns> A new <see cref="CallAutomation.ChoiceResult"/> instance for mocking. </returns>
-        public static ChoiceResult ChoiceResult(string label = null, string recognizedPhrase = null, double? confidence = null)
+        public static ChoiceResult ChoiceResult(string label = null, string recognizedPhrase = null, double? confidence = null, string languageIdentified = null, SentimentAnalysisResult sentimentAnalysisResult = null)
         {
-            return new ChoiceResult(label, recognizedPhrase, confidence);
+            return new ChoiceResult(label, recognizedPhrase, confidence, languageIdentified, sentimentAnalysisResult);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="CallAutomation.SentimentAnalysisResult"/>. </summary>
+        /// <param name="sentiment"> Gets or sets the value of the sentiment detected (positive, negative, neutral, mixed). </param>
+        /// <returns> A new <see cref="CallAutomation.SentimentAnalysisResult"/> instance for mocking. </returns>
+        public static SentimentAnalysisResult SentimentAnalysisResult(string sentiment = null)
+        {
+            return new SentimentAnalysisResult(sentiment);
         }
 
         /// <summary> Initializes a new instance of <see cref="CallAutomation.DtmfResult"/>. </summary>
@@ -140,10 +150,12 @@ namespace Azure.Communication.CallAutomation
         /// <summary> Initializes a new instance of <see cref="CallAutomation.SpeechResult"/>. </summary>
         /// <param name="speech"> The recognized speech in string. </param>
         /// <param name="confidence"> The confidence level of the recognized speech, if available, ranges from 0.0 to 1.0. </param>
+        /// <param name="languageIdentified"> The identified language. </param>
+        /// <param name="sentimentAnalysisResult"></param>
         /// <returns> A new <see cref="CallAutomation.SpeechResult"/> instance for mocking. </returns>
-        public static SpeechResult SpeechResult(string speech = null, double? confidence = null)
+        public static SpeechResult SpeechResult(string speech = null, double? confidence = null, string languageIdentified = null, SentimentAnalysisResult sentimentAnalysisResult = null)
         {
-            return new SpeechResult(speech, confidence);
+            return new SpeechResult(speech, confidence, languageIdentified, sentimentAnalysisResult);
         }
 
         /// <summary> Initializes a new instance of <see cref="CallAutomation.StartRecordingFailed"/>. </summary>
@@ -165,6 +177,35 @@ namespace Azure.Communication.CallAutomation
                 resultInformation);
         }
 
+        /// <summary> Initializes a new instance of <see cref="CallAutomation.TranscriptionCallSummaryUpdated"/>. </summary>
+        /// <param name="transcriptionUpdate"></param>
+        /// <param name="callConnectionId"> Call connection ID. </param>
+        /// <param name="serverCallId"> Server call ID. </param>
+        /// <param name="correlationId"> Correlation ID for event to call correlation. Also called ChainId for skype chain ID. </param>
+        /// <param name="operationContext"> Used by customers when calling mid-call actions to correlate the request to the response event. </param>
+        /// <param name="resultInformation"></param>
+        /// <returns> A new <see cref="CallAutomation.TranscriptionCallSummaryUpdated"/> instance for mocking. </returns>
+        public static TranscriptionCallSummaryUpdated TranscriptionCallSummaryUpdated(TranscriptionUpdate transcriptionUpdate = null, string callConnectionId = null, string serverCallId = null, string correlationId = null, string operationContext = null, ResultInformation resultInformation = null)
+        {
+            return new TranscriptionCallSummaryUpdated(
+                transcriptionUpdate,
+                callConnectionId,
+                serverCallId,
+                correlationId,
+                operationContext,
+                resultInformation);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="CallAutomation.TranscriptionUpdate"/>. </summary>
+        /// <param name="transcriptionStatus"></param>
+        /// <param name="transcriptionStatusDetails"></param>
+        /// <param name="transcriptionMessage"> Optional message providing additional context about the transcription update. </param>
+        /// <returns> A new <see cref="CallAutomation.TranscriptionUpdate"/> instance for mocking. </returns>
+        public static TranscriptionUpdate TranscriptionUpdate(TranscriptionStatus? transcriptionStatus = null, TranscriptionStatusDetails? transcriptionStatusDetails = null, string transcriptionMessage = null)
+        {
+            return new TranscriptionUpdate(transcriptionStatus, transcriptionStatusDetails, transcriptionMessage);
+        }
+
         /// <summary> Initializes a new instance of <see cref="CallAutomation.TranscriptionFailed"/>. </summary>
         /// <param name="transcriptionUpdate"></param>
         /// <param name="callConnectionId"> Call connection ID. </param>
@@ -182,15 +223,6 @@ namespace Azure.Communication.CallAutomation
                 correlationId,
                 operationContext,
                 resultInformation);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="CallAutomation.TranscriptionUpdate"/>. </summary>
-        /// <param name="transcriptionStatus"></param>
-        /// <param name="transcriptionStatusDetails"></param>
-        /// <returns> A new <see cref="CallAutomation.TranscriptionUpdate"/> instance for mocking. </returns>
-        public static TranscriptionUpdate TranscriptionUpdate(TranscriptionStatus? transcriptionStatus = null, TranscriptionStatusDetails? transcriptionStatusDetails = null)
-        {
-            return new TranscriptionUpdate(transcriptionStatus, transcriptionStatusDetails);
         }
 
         /// <summary> Initializes a new instance of <see cref="CallAutomation.TranscriptionStarted"/>. </summary>

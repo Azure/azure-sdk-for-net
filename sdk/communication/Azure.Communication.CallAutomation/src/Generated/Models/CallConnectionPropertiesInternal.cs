@@ -32,7 +32,8 @@ namespace Azure.Communication.CallAutomation
         /// <param name="mediaStreamingSubscription"> Media streaming Subscription Object. </param>
         /// <param name="transcriptionSubscription"> Transcription Subscription Object. </param>
         /// <param name="answeredFor"> A phone number. </param>
-        internal CallConnectionPropertiesInternal(string callConnectionId, string serverCallId, IReadOnlyList<CommunicationIdentifierModel> targets, CallConnectionState? callConnectionState, string callbackUri, PhoneNumberIdentifierModel sourceCallerIdNumber, string sourceDisplayName, CommunicationIdentifierModel source, string correlationId, CommunicationUserIdentifierModel answeredBy, MediaStreamingSubscriptionInternal mediaStreamingSubscription, TranscriptionSubscriptionInternal transcriptionSubscription, PhoneNumberIdentifierModel answeredFor)
+        /// <param name="dtmfConfigurationOptions"> Represents the configuration for DTMF functionality in calls. </param>
+        internal CallConnectionPropertiesInternal(string callConnectionId, string serverCallId, IReadOnlyList<CommunicationIdentifierModel> targets, CallConnectionState? callConnectionState, string callbackUri, PhoneNumberIdentifierModel sourceCallerIdNumber, string sourceDisplayName, CommunicationIdentifierModel source, string correlationId, CommunicationUserIdentifierModel answeredBy, MediaStreamingSubscriptionInternal mediaStreamingSubscription, TranscriptionSubscriptionInternal transcriptionSubscription, PhoneNumberIdentifierModel answeredFor, DtmfConfigurationOptionsInternal dtmfConfigurationOptions)
         {
             CallConnectionId = callConnectionId;
             ServerCallId = serverCallId;
@@ -47,6 +48,7 @@ namespace Azure.Communication.CallAutomation
             MediaStreamingSubscription = mediaStreamingSubscription;
             TranscriptionSubscription = transcriptionSubscription;
             AnsweredFor = answeredFor;
+            DtmfConfigurationOptions = dtmfConfigurationOptions;
         }
 
         /// <summary> The call connection id. </summary>
@@ -75,5 +77,7 @@ namespace Azure.Communication.CallAutomation
         public TranscriptionSubscriptionInternal TranscriptionSubscription { get; }
         /// <summary> A phone number. </summary>
         public PhoneNumberIdentifierModel AnsweredFor { get; }
+        /// <summary> Represents the configuration for DTMF functionality in calls. </summary>
+        public DtmfConfigurationOptionsInternal DtmfConfigurationOptions { get; }
     }
 }

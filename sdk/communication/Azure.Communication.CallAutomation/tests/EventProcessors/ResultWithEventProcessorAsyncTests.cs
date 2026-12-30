@@ -37,7 +37,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(CallConnected)));
             Assert.That(returnedResult.SuccessResult.CallConnectionId, Is.EqualTo(CallConnectionId));
@@ -60,7 +60,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
             CreateCallEventResult returnedResult = await response.Value.WaitForEventProcessorAsync();
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(CreateCallFailed)));
@@ -89,7 +89,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(CallConnected)));
             Assert.That(returnedResult.SuccessResult.CallConnectionId, Is.EqualTo(CallConnectionId));
@@ -111,7 +111,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
             ConnectCallEventResult returnedResult = await response.Value.WaitForEventProcessorAsync();
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(ConnectFailed)));
@@ -139,7 +139,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(CallConnected)));
             Assert.That(returnedResult.SuccessResult.CallConnectionId, Is.EqualTo(CallConnectionId));
@@ -172,7 +172,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult, Is.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(CallTransferAccepted)));
@@ -201,7 +201,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(CallTransferFailed)));
@@ -228,7 +228,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult, Is.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(AddParticipantSucceeded)));
@@ -255,7 +255,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(AddParticipantFailed)));
@@ -283,7 +283,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult, Is.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(PlayCompleted)));
@@ -311,7 +311,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(PlayFailed)));
@@ -337,7 +337,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.PlayCanceledSucessEvent, Is.Not.Null);
             Assert.That(returnedResult.RecognizeCanceledSucessEvent, Is.Null);
             Assert.That(returnedResult.PlayCanceledSucessEvent.GetType(), Is.EqualTo(typeof(PlayCanceled)));
@@ -362,7 +362,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.RecognizeCanceledSucessEvent, Is.Not.Null);
             Assert.That(returnedResult.PlayCanceledSucessEvent, Is.Null);
             Assert.That(returnedResult.RecognizeCanceledSucessEvent.GetType(), Is.EqualTo(typeof(RecognizeCanceled)));
@@ -387,7 +387,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult, Is.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(RecognizeCompleted)));
@@ -415,7 +415,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(RecognizeFailed)));
@@ -442,7 +442,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult, Is.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(RemoveParticipantSucceeded)));
@@ -469,7 +469,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(RemoveParticipantFailed)));
@@ -498,7 +498,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult, Is.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(SendDtmfTonesCompleted)));
@@ -527,7 +527,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(SendDtmfTonesFailed)));
@@ -552,14 +552,14 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
                 ServerCallId,
                 CorelationId,
                 invitationId,
-                new ResultInformation(400, 4000, "resultInformation", null, null),
+                new ResultInformation(400, 4000, "resultInformation",null,null),
                 OperationContext));
 
             CancelAddParticipantEventResult returnedResult = await response.Value.WaitForEventProcessorAsync();
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(false));
+            Assert.That(returnedResult.IsSuccess, Is.False);
             Assert.That(returnedResult.FailureResult, Is.Not.Null);
             Assert.That(returnedResult.SuccessResult, Is.Null);
             Assert.That(returnedResult.FailureResult.GetType(), Is.EqualTo(typeof(CancelAddParticipantFailed)));
@@ -590,7 +590,7 @@ namespace Azure.Communication.CallAutomation.Tests.EventProcessors
 
             // Assert
             Assert.That(returnedResult, Is.Not.Null);
-            Assert.That(returnedResult.IsSuccess, Is.EqualTo(true));
+            Assert.That(returnedResult.IsSuccess, Is.True);
             Assert.That(returnedResult.SuccessResult, Is.Not.Null);
             Assert.That(returnedResult.FailureResult, Is.Null);
             Assert.That(returnedResult.SuccessResult.GetType(), Is.EqualTo(typeof(CancelAddParticipantSucceeded)));

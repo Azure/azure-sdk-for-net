@@ -809,6 +809,16 @@ namespace Azure.Communication.CallAutomation
                     recognizeConfigurationsInternal.SpeechLanguage = recognizeChoiceOptions.SpeechLanguage;
                 }
 
+                if (recognizeChoiceOptions.SpeechLanguages != null && recognizeChoiceOptions.SpeechLanguages.Any())
+                {
+                    foreach (string language in recognizeChoiceOptions.SpeechLanguages)
+                    {
+                        recognizeConfigurationsInternal.SpeechLanguages.Add(language);
+                    }
+                }
+
+                recognizeConfigurationsInternal.EnableSentimentAnalysis = recognizeChoiceOptions.IsSentimentAnalysisEnabled;
+
                 if (!String.IsNullOrEmpty(recognizeChoiceOptions.SpeechModelEndpointId))
                 {
                     recognizeConfigurationsInternal.SpeechRecognitionModelEndpointId = recognizeChoiceOptions.SpeechModelEndpointId;
@@ -832,6 +842,14 @@ namespace Azure.Communication.CallAutomation
                     EndSilenceTimeoutInMs = (long)recognizeSpeechOptions.EndSilenceTimeout.TotalMilliseconds
                 };
 
+                if (recognizeSpeechOptions.PhraseList != null && recognizeSpeechOptions.PhraseList.Any())
+                {
+                    foreach (var phrase in recognizeSpeechOptions.PhraseList)
+                    {
+                        speechConfigurations.PhraseList.Add(phrase);
+                    }
+                }
+
                 RecognizeOptionsInternal recognizeConfigurationsInternal = new RecognizeOptionsInternal(CommunicationIdentifierSerializer.Serialize(recognizeSpeechOptions.TargetParticipant))
                 {
                     InterruptPrompt = recognizeSpeechOptions.InterruptPrompt,
@@ -843,6 +861,16 @@ namespace Azure.Communication.CallAutomation
                 {
                     recognizeConfigurationsInternal.SpeechLanguage = recognizeSpeechOptions.SpeechLanguage;
                 }
+
+                if (recognizeSpeechOptions.SpeechLanguages != null && recognizeSpeechOptions.SpeechLanguages.Any())
+                {
+                    foreach (string language in recognizeSpeechOptions.SpeechLanguages)
+                    {
+                        recognizeConfigurationsInternal.SpeechLanguages.Add(language);
+                    }
+                }
+
+                recognizeConfigurationsInternal.EnableSentimentAnalysis = recognizeSpeechOptions.IsSentimentAnalysisEnabled;
 
                 if (!String.IsNullOrEmpty(recognizeSpeechOptions.SpeechModelEndpointId))
                 {
@@ -867,6 +895,14 @@ namespace Azure.Communication.CallAutomation
                     EndSilenceTimeoutInMs = (long)recognizeSpeechOrDtmfOptions.EndSilenceTimeout.TotalMilliseconds
                 };
 
+                if (recognizeSpeechOrDtmfOptions.PhraseList != null && recognizeSpeechOrDtmfOptions.PhraseList.Any())
+                {
+                    foreach (var phrase in recognizeSpeechOrDtmfOptions.PhraseList)
+                    {
+                        speechConfigurations.PhraseList.Add(phrase);
+                    }
+                }
+
                 DtmfOptionsInternal dtmfConfigurations = new DtmfOptionsInternal()
                 {
                     InterToneTimeoutInSeconds = (int)recognizeSpeechOrDtmfOptions.InterToneTimeout.TotalSeconds,
@@ -886,6 +922,16 @@ namespace Azure.Communication.CallAutomation
                 {
                     recognizeConfigurationsInternal.SpeechLanguage = recognizeSpeechOrDtmfOptions.SpeechLanguage;
                 }
+
+                if (recognizeSpeechOrDtmfOptions.SpeechLanguages != null && recognizeSpeechOrDtmfOptions.SpeechLanguages.Any())
+                {
+                    foreach (string language in recognizeSpeechOrDtmfOptions.SpeechLanguages)
+                    {
+                        recognizeConfigurationsInternal.SpeechLanguages.Add(language);
+                    }
+                }
+
+                recognizeConfigurationsInternal.EnableSentimentAnalysis = recognizeSpeechOrDtmfOptions.IsSentimentAnalysisEnabled;
 
                 if (!String.IsNullOrEmpty(recognizeSpeechOrDtmfOptions.SpeechModelEndpointId))
                 {
@@ -1276,9 +1322,34 @@ namespace Azure.Communication.CallAutomation
             scope.Start();
             try
             {
-                var request = options == default
-                    ? new StartTranscriptionRequestInternal()
-                    : new StartTranscriptionRequestInternal() { Locale = options.Locale, OperationContext = options.OperationContext, OperationCallbackUri = options.OperationCallbackUri?.AbsoluteUri, SpeechRecognitionModelEndpointId = options.SpeechRecognitionModelEndpointId };
+                StartTranscriptionRequestInternal request = new StartTranscriptionRequestInternal();
+
+                if ( options != default)
+                {
+                    request.Locale = options.Locale;
+                    request.OperationContext = options.OperationContext;
+                    request.OperationCallbackUri = options.OperationCallbackUri?.AbsoluteUri;
+                    request.SpeechRecognitionModelEndpointId = options.SpeechRecognitionModelEndpointId;
+                    request.PiiRedactionOptions = options.PiiRedactionOptions == null ? null : new PiiRedactionOptionsInternal(options.PiiRedactionOptions.IsEnabled, options.PiiRedactionOptions.RedactionType);
+                    request.EnableSentimentAnalysis = options.IsSentimentAnalysisEnabled;
+                    request.SummarizationOptions = options.SummarizationOptions == null ? null : new SummarizationOptionsInternal(options.SummarizationOptions.IsEndCallSummaryEnabled, options.SummarizationOptions.Locale);
+
+                    if (options.Locales != null && options.Locales.Any())
+                    {
+                        foreach (string locale in options.Locales)
+                        {
+                            request.Locales.Add(locale);
+                        }
+                    }
+
+                    if (options?.PhraseList != null)
+                    {
+                        foreach (var phrase in options.PhraseList)
+                        {
+                            request.PhraseList.Add(phrase);
+                        }
+                    }
+                }
 
                 return CallMediaRestClient.StartTranscription(CallConnectionId, request, cancellationToken);
             }
@@ -1301,9 +1372,34 @@ namespace Azure.Communication.CallAutomation
             scope.Start();
             try
             {
-                var request = options == default
-                    ? new StartTranscriptionRequestInternal()
-                    : new StartTranscriptionRequestInternal() { Locale = options.Locale, OperationContext = options.OperationContext, OperationCallbackUri = options.OperationCallbackUri?.AbsoluteUri, SpeechModelEndpointId = options.SpeechRecognitionModelEndpointId };
+                StartTranscriptionRequestInternal request = new StartTranscriptionRequestInternal();
+
+                if (options != default)
+                {
+                    request.Locale = options.Locale;
+                    request.OperationContext = options.OperationContext;
+                    request.OperationCallbackUri = options.OperationCallbackUri?.AbsoluteUri;
+                    request.SpeechRecognitionModelEndpointId = options.SpeechRecognitionModelEndpointId;
+                    request.PiiRedactionOptions = options.PiiRedactionOptions == null ? null : new PiiRedactionOptionsInternal(options.PiiRedactionOptions.IsEnabled, options.PiiRedactionOptions.RedactionType);
+                    request.EnableSentimentAnalysis = options.IsSentimentAnalysisEnabled;
+                    request.SummarizationOptions = options.SummarizationOptions == null ? null : new SummarizationOptionsInternal(options.SummarizationOptions.IsEndCallSummaryEnabled, options.SummarizationOptions.Locale);
+
+                    if (options.Locales != null && options.Locales.Any())
+                    {
+                        foreach (string locale in options.Locales)
+                        {
+                            request.Locales.Add(locale);
+                        }
+                    }
+
+                    if (options?.PhraseList != null)
+                    {
+                        foreach (var phrase in options.PhraseList)
+                        {
+                            request.PhraseList.Add(phrase);
+                        }
+                    }
+                }
 
                 return await CallMediaRestClient.StartTranscriptionAsync(CallConnectionId, request, cancellationToken).ConfigureAwait(false);
             }
@@ -1376,11 +1472,10 @@ namespace Azure.Communication.CallAutomation
             scope.Start();
             try
             {
-                UpdateTranscriptionRequestInternal request = new UpdateTranscriptionRequestInternal(
-                    locale: locale,
-                    speechModelEndpointId: null,
-                    operationContext: null,
-                    operationCallbackUri: null);
+                UpdateTranscriptionRequestInternal request = new UpdateTranscriptionRequestInternal()
+                {
+                    Locale = locale
+                };
                 return CallMediaRestClient.UpdateTranscription(CallConnectionId, request, cancellationToken);
             }
             catch (Exception ex)
@@ -1402,7 +1497,24 @@ namespace Azure.Communication.CallAutomation
             scope.Start();
             try
             {
-                UpdateTranscriptionRequestInternal request = new(options.Locale, options.SpeechRecognitionModelEndpointId, options.OperationContext, options.OperationCallbackUri?.AbsoluteUri);
+                UpdateTranscriptionRequestInternal request = new UpdateTranscriptionRequestInternal()
+                {
+                    Locale = options.Locale,
+                    SpeechModelEndpointId = options.SpeechRecognitionModelEndpointId,
+                    OperationContext = options.OperationContext,
+                    OperationCallbackUri = options.OperationCallbackUri?.AbsoluteUri,
+                    PiiRedactionOptions = options.PiiRedactionOptions == null ? null : new PiiRedactionOptionsInternal(options.PiiRedactionOptions.IsEnabled, options.PiiRedactionOptions.RedactionType),
+                    EnableSentimentAnalysis = options.IsSentimentAnalysisEnabled,
+                    SummarizationOptions = options.SummarizationOptions == null ? null : new SummarizationOptionsInternal(options.SummarizationOptions.IsEndCallSummaryEnabled, options.SummarizationOptions.Locale)
+                };
+
+                if (options?.PhraseList != null)
+                {
+                    foreach (var phrase in options.PhraseList)
+                    {
+                        request.PhraseList.Add(phrase);
+                    }
+                }
 
                 return CallMediaRestClient.UpdateTranscription(CallConnectionId, request, cancellationToken);
             }
@@ -1425,11 +1537,10 @@ namespace Azure.Communication.CallAutomation
             scope.Start();
             try
             {
-                UpdateTranscriptionRequestInternal request = new UpdateTranscriptionRequestInternal(
-                    locale: locale,
-                    speechModelEndpointId: null,
-                    operationContext: null,
-                    operationCallbackUri: null);
+                UpdateTranscriptionRequestInternal request = new UpdateTranscriptionRequestInternal()
+                {
+                    Locale = locale
+                };
                 return await CallMediaRestClient.UpdateTranscriptionAsync(CallConnectionId, request, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception ex)
@@ -1451,9 +1562,85 @@ namespace Azure.Communication.CallAutomation
             scope.Start();
             try
             {
-                UpdateTranscriptionRequestInternal request = new(options.Locale, options.SpeechRecognitionModelEndpointId, options.OperationContext, options.OperationCallbackUri?.AbsoluteUri);
+                UpdateTranscriptionRequestInternal request = new UpdateTranscriptionRequestInternal()
+                {
+                    Locale = options.Locale,
+                    SpeechModelEndpointId = options.SpeechRecognitionModelEndpointId,
+                    OperationContext = options.OperationContext,
+                    OperationCallbackUri = options.OperationCallbackUri?.AbsoluteUri,
+                    PiiRedactionOptions = options.PiiRedactionOptions == null ? null : new PiiRedactionOptionsInternal(options.PiiRedactionOptions.IsEnabled, options.PiiRedactionOptions.RedactionType),
+                    EnableSentimentAnalysis = options.IsSentimentAnalysisEnabled,
+                    SummarizationOptions = options.SummarizationOptions == null ? null : new SummarizationOptionsInternal(options.SummarizationOptions.IsEndCallSummaryEnabled, options.SummarizationOptions.Locale)
+                };
+
+                if (options?.PhraseList != null)
+                {
+                    foreach (var phrase in options.PhraseList)
+                    {
+                        request.PhraseList.Add(phrase);
+                    }
+                }
 
                 return await CallMediaRestClient.UpdateTranscriptionAsync(CallConnectionId, request, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                scope.Failed(ex);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Gets a summary of the call so far.
+        /// </summary>
+        /// <param name="options">An optional object containing options and configurations for summarizing the call.</param>
+        /// <param name="cancellationToken">An optional <see cref="CancellationToken"/> to cancel the request.</param>
+        /// <returns>Returns an HTTP response with a 202 status code for success, or an HTTP failure error code in case of an error.</returns>
+        public virtual Response SummarizeCall(SummarizeCallOptions options = default, CancellationToken cancellationToken = default)
+        {
+            using DiagnosticScope scope = _clientDiagnostics.CreateScope($"{nameof(CallMedia)}.{nameof(SummarizeCall)}");
+            scope.Start();
+            try
+            {
+                var request = options == default ? new SummarizeCallRequestInternal() : new SummarizeCallRequestInternal(
+                    operationContext: options.OperationContext,
+                    operationCallbackUri: options.OperationCallbackUri?.AbsoluteUri,
+                    summarizationOptions: options.SummarizationOptions == null ? null : new SummarizationOptionsInternal(options.SummarizationOptions?.IsEndCallSummaryEnabled, options.SummarizationOptions?.Locale)
+                );
+
+                return CallMediaRestClient.SummarizeCall(CallConnectionId,
+                    request,
+                    cancellationToken);
+            }
+            catch (Exception ex)
+            {
+                scope.Failed(ex);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Gets a summary of the call so far.
+        /// </summary>
+        /// <param name="options">An optional object containing options and configurations for summarizing the call.</param>
+        /// <param name="cancellationToken">An optional <see cref="CancellationToken"/> to cancel the request.</param>
+        /// <returns>Returns an HTTP response with a 202 status code for success, or an HTTP failure error code in case of an error.</returns>
+        public virtual async Task<Response> SummarizeCallAsync(SummarizeCallOptions options = default, CancellationToken cancellationToken = default)
+        {
+            using DiagnosticScope scope = _clientDiagnostics.CreateScope($"{nameof(CallMedia)}.{nameof(SummarizeCall)}");
+            scope.Start();
+            try
+            {
+                var request = options == default? new SummarizeCallRequestInternal() : new SummarizeCallRequestInternal(
+                    operationContext: options.OperationContext,
+                    operationCallbackUri: options.OperationCallbackUri?.AbsoluteUri,
+                    summarizationOptions: options.SummarizationOptions == null ? null :
+                    new SummarizationOptionsInternal(options.SummarizationOptions?.IsEndCallSummaryEnabled, options.SummarizationOptions?.Locale)
+                );
+
+                return await CallMediaRestClient.SummarizeCallAsync(CallConnectionId,
+                    request,
+                    cancellationToken).ConfigureAwait(false);
             }
             catch (Exception ex)
             {

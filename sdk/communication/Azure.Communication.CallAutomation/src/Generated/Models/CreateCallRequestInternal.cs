@@ -46,7 +46,9 @@ namespace Azure.Communication.CallAutomation
         /// The available derived classes include <see cref="WebSocketTranscriptionOptionsInternal"/>.
         /// </param>
         /// <param name="teamsAppSource"> A Microsoft Teams application. </param>
-        internal CreateCallRequestInternal(IList<CommunicationIdentifierModel> targets, PhoneNumberIdentifierModel sourceCallerIdNumber, string sourceDisplayName, CommunicationUserIdentifierModel source, string operationContext, string callbackUri, CallIntelligenceOptionsInternal callIntelligenceOptions, MediaStreamingOptionsInternal mediaStreamingOptions, TranscriptionOptionsInternal transcriptionOptions, MicrosoftTeamsAppIdentifierModel teamsAppSource)
+        /// <param name="enableLoopbackAudio"> Enables loopback audio functionality for the call. </param>
+        /// <param name="dtmfOptions"> Represents the configuration for DTMF functionality in calls. </param>
+        internal CreateCallRequestInternal(IList<CommunicationIdentifierModel> targets, PhoneNumberIdentifierModel sourceCallerIdNumber, string sourceDisplayName, CommunicationUserIdentifierModel source, string operationContext, string callbackUri, CallIntelligenceOptionsInternal callIntelligenceOptions, MediaStreamingOptionsInternal mediaStreamingOptions, TranscriptionOptionsInternal transcriptionOptions, MicrosoftTeamsAppIdentifierModel teamsAppSource, bool? enableLoopbackAudio, DtmfConfigurationOptionsInternal dtmfOptions)
         {
             Targets = targets;
             SourceCallerIdNumber = sourceCallerIdNumber;
@@ -58,6 +60,8 @@ namespace Azure.Communication.CallAutomation
             MediaStreamingOptions = mediaStreamingOptions;
             TranscriptionOptions = transcriptionOptions;
             TeamsAppSource = teamsAppSource;
+            EnableLoopbackAudio = enableLoopbackAudio;
+            DtmfOptions = dtmfOptions;
         }
 
         /// <summary> The targets of the call. </summary>
@@ -88,5 +92,9 @@ namespace Azure.Communication.CallAutomation
         public TranscriptionOptionsInternal TranscriptionOptions { get; set; }
         /// <summary> A Microsoft Teams application. </summary>
         public MicrosoftTeamsAppIdentifierModel TeamsAppSource { get; set; }
+        /// <summary> Enables loopback audio functionality for the call. </summary>
+        public bool? EnableLoopbackAudio { get; set; }
+        /// <summary> Represents the configuration for DTMF functionality in calls. </summary>
+        public DtmfConfigurationOptionsInternal DtmfOptions { get; set; }
     }
 }

@@ -58,9 +58,9 @@ namespace Azure.Communication.CallAutomation.Tests.MediaStreaming
         private static void ValidateAudioData(AudioData streamingAudio)
         {
             Assert.That(streamingAudio, Is.Not.Null);
-            Assert.That(streamingAudio.Data.ToArray(), Is.EqualTo(Convert.FromBase64String("AQIDBAU=")).AsCollection);
+            Assert.That(streamingAudio.Data.ToArray(), Is.EqualTo(Convert.FromBase64String("AQIDBAU=")));
             Assert.That(streamingAudio.Timestamp.Year, Is.EqualTo(2022));
-            Assert.That(streamingAudio.Participant is CommunicationIdentifier, Is.True);
+            Assert.That(streamingAudio.Participant, Is.InstanceOf<CommunicationIdentifier>());
             Assert.That(streamingAudio.Participant.RawId, Is.EqualTo("participantId"));
             Assert.That(streamingAudio.IsSilent, Is.False);
         }
@@ -101,7 +101,10 @@ namespace Azure.Communication.CallAutomation.Tests.MediaStreaming
                     "\"locale\":\"en-US\"," +
                     "\"callConnectionId\":\"callConnectionId\"," +
                     "\"correlationId\":\"correlationId\"," +
-                    "\"speechRecognitionModelEndpointId\":\"speechRecognitionModelEndpointId\"" +
+                    "\"speechRecognitionModelEndpointId\":\"speechRecognitionModelEndpointId\"," +
+                    "\"locales\":[\"en-us\", \"hi-in\"]," +
+                    "\"enableSentimentAnalysis\":true," +
+                    "\"piiRedactionOptions\":{ \"enable\":true,\"redactionType\":\"maskWithCharacter\"}" +
                 "}" +
             "}";
 
@@ -136,7 +139,11 @@ namespace Azure.Communication.CallAutomation.Tests.MediaStreaming
                         "}" +
                     "]," +
                     "\"participantRawID\":\"abc12345\"," +
-                    "\"resultStatus\":\"final\"" +
+                    "\"resultStatus\":\"final\"," +
+                    "\"sentimentAnalysisResult\":{" +
+                    "\"sentiment\":\"neutral\"" +
+                    "}," +
+                    "\"languageIdentified\":\"en-US\"" +
                 "}" +
             "}";
 
@@ -168,6 +175,11 @@ namespace Azure.Communication.CallAutomation.Tests.MediaStreaming
             Assert.That(transcriptionMetadata.CallConnectionId, Is.EqualTo("callConnectionId"));
             Assert.That(transcriptionMetadata.CorrelationId, Is.EqualTo("correlationId"));
             Assert.That(transcriptionMetadata.SpeechRecognitionModelEndpointId, Is.EqualTo("speechRecognitionModelEndpointId"));
+            Assert.That(transcriptionMetadata.Locales, Does.Contain("en-us"));
+            Assert.That(transcriptionMetadata.Locales, Does.Contain("hi-in"));
+            Assert.That(transcriptionMetadata.IsSentimentAnalysisEnabled, Is.True);
+            Assert.That(transcriptionMetadata.PiiRedactionOptions.IsEnabled, Is.True);
+            Assert.That(transcriptionMetadata.PiiRedactionOptions.RedactionType.ToString(), Is.EqualTo("maskWithCharacter"));
         }
 
         private static void ValidateTranscriptionDataWithWordsNull(TranscriptionData transcription)
@@ -178,7 +190,7 @@ namespace Azure.Communication.CallAutomation.Tests.MediaStreaming
             Assert.That(transcription.Offset.Ticks, Is.EqualTo(49876484));
             Assert.That(transcription.Duration.Ticks, Is.EqualTo(9200000));
 
-            Assert.That(transcription.Participant is CommunicationIdentifier, Is.True);
+            Assert.That(transcription.Participant, Is.InstanceOf<CommunicationIdentifier>());
             Assert.That(transcription.Participant.RawId, Is.EqualTo("abc12345"));
             Console.WriteLine(transcription.ResultState.ToString());
             Assert.That(transcription.ResultState, Is.EqualTo(TranscriptionResultState.Intermediate));
@@ -203,10 +215,12 @@ namespace Azure.Communication.CallAutomation.Tests.MediaStreaming
             Assert.That(words[1].Offset.Ticks, Is.EqualTo(6));
             Assert.That(words[1].Duration.Ticks, Is.EqualTo(1));
 
-            Assert.That(transcription.Participant is CommunicationIdentifier, Is.True);
+            Assert.That(transcription.Participant, Is.InstanceOf<CommunicationIdentifier>());
             Assert.That(transcription.Participant.RawId, Is.EqualTo("abc12345"));
             Console.WriteLine(transcription.ResultState.ToString());
             Assert.That(transcription.ResultState, Is.EqualTo(TranscriptionResultState.Final));
+            Assert.That(transcription.SentimentAnalysisResult.Sentiment, Is.EqualTo("neutral"));
+            Assert.That(transcription.LanguageIdentified, Is.EqualTo("en-US"));
         }
         #endregion
     }

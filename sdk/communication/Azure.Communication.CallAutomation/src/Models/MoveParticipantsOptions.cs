@@ -15,11 +15,11 @@ namespace Azure.Communication.CallAutomation
         /// Creates a new MoveParticipantsOptions object.
         /// </summary>
         /// <param name="targetParticipants">Participants to move.</param>
-        /// <param name="fromCallId">The call connection ID from which to move the participants.</param>
-        public MoveParticipantsOptions(IEnumerable<CommunicationIdentifier> targetParticipants, string fromCallId)
+        /// <param name="fromCall">The call connection ID from which to move the participants.</param>
+        public MoveParticipantsOptions(IEnumerable<CommunicationIdentifier> targetParticipants, string fromCall)
         {
             TargetParticipants = targetParticipants ?? throw new ArgumentNullException(nameof(targetParticipants));
-            FromCallId = fromCallId ?? throw new ArgumentNullException(nameof(fromCallId));
+            FromCall = fromCall ?? throw new ArgumentNullException(nameof(fromCall));
         }
 
         /// <summary>
@@ -30,7 +30,7 @@ namespace Azure.Communication.CallAutomation
         /// <summary>
         /// The call connection ID from which to move the participants.
         /// </summary>
-        public string FromCallId { get; }
+        public string FromCall { get; }
 
         /// <summary>
         /// The operationContext for this move participants call.

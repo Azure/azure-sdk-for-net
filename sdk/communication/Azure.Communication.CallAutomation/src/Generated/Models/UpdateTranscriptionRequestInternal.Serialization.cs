@@ -35,6 +35,31 @@ namespace Azure.Communication.CallAutomation
                 writer.WritePropertyName("operationCallbackUri"u8);
                 writer.WriteStringValue(OperationCallbackUri);
             }
+            if (Optional.IsDefined(PiiRedactionOptions))
+            {
+                writer.WritePropertyName("piiRedactionOptions"u8);
+                writer.WriteObjectValue(PiiRedactionOptions);
+            }
+            if (Optional.IsDefined(EnableSentimentAnalysis))
+            {
+                writer.WritePropertyName("enableSentimentAnalysis"u8);
+                writer.WriteBooleanValue(EnableSentimentAnalysis.Value);
+            }
+            if (Optional.IsDefined(SummarizationOptions))
+            {
+                writer.WritePropertyName("summarizationOptions"u8);
+                writer.WriteObjectValue(SummarizationOptions);
+            }
+            if (Optional.IsCollectionDefined(PhraseList))
+            {
+                writer.WritePropertyName("phraseList"u8);
+                writer.WriteStartArray();
+                foreach (var item in PhraseList)
+                {
+                    writer.WriteStringValue(item);
+                }
+                writer.WriteEndArray();
+            }
             writer.WriteEndObject();
         }
 

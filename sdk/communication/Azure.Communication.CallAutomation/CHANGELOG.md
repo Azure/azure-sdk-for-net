@@ -1,27 +1,30 @@
 # Release History
 
-## 1.7.0-beta.1 (Unreleased)
+
+## 1.7.0-beta.1 (2026-10-05)
+
+- PhraseList and PhraseListGrammar are now supported in Recognize API, enabling the use of custom phrase lists for improved speech recognition accuracy.
+- PhraseList and PhraseListGrammar are now supported in Transcription API, allowing for enhanced transcription capabilities with custom phrase lists.
+- Group calls now support DTMFConfigurationOptions to enable DTMF broadcast, allowing DTMF tones to be transmitted during group calls and DTMF recognition settings to be configured for more flexible call interactions.
 
 ### Features Added
 
-### Breaking Changes
+- Support for MicrosoftTeamsAppIdentifier CommunicationIdentifier
 
-### Bugs Fixed
+## 1.6.0-beta.2 (2026-02-03)
 
-### Other Changes
+### Features Added
 
-## 1.6.0 (2026-06-18)
+- Support for MicrosoftTeamsAppIdentifier CommunicationIdentifier
+
+## 1.6.0-beta.1 (2025-08-25)
 
 ### Features Added
 
 - Added support for moving a participant from one call to another, enabling seamless participant transfer between active calls.
 - Added support for retrieving Teams phone call details, including the ability to specify a custom calling context for enhanced integration scenarios.
-
-## 1.5.1 (2026-01-29)
-
-### Features Added
-
-- Support for MicrosoftTeamsAppIdentifier CommunicationIdentifier
+- Added support for Personally Identifiable Information (PII) redaction and summarization in transcription, improving privacy and providing concise summaries of transcribed content.
+- Added support for sentiment analysis in both speech and choice recognition, allowing detection of participant sentiment during call interactions.
 
 ## 1.5.0 (2025-08-25)
 
@@ -148,7 +151,7 @@
 - CallSource has been flattened out.
 - CallInvite model replaces previous models for handling outbound calls.
 
-## 1.0.0-beta.1 (2022-11-07)
+## 1.0.0-beta.1 (2022-11-07)  **Deprecated** - This version is no longer supported and won't receive updates.
 This is a refresh of Azure Communication Service's Calling-Server library. It is now called Call Automation. Call Automation enables developers to build call workflows. Personalise customer interactions by listening to call events and take actions based on your business logic. For more information, please see the [README][read_me].
 
 This is a Public Preview version, so breaking changes are possible in subsequent releases as we improve the product. To provide feedback, please submit an issue in our [Azure SDK for .NET GitHub repo](https://github.com/Azure/azure-sdk-for-net/issues).

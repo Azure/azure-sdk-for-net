@@ -113,6 +113,8 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
                 VoiceName = "LULU"
             },
             SpeechLanguage = "en-US",
+            SpeechLanguages = new List<string>() { "en-US", "fr-FR" },
+            IsSentimentAnalysisEnabled = true,
             SpeechModelEndpointId = "customModelEndpointId"
         };
 
@@ -147,7 +149,36 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
                 VoiceName = "LULU"
             },
             SpeechLanguage = "en-US",
+            SpeechLanguages = new List<string>() { "en-US", "fr-FR" },
+            IsSentimentAnalysisEnabled = true,
             SpeechModelEndpointId = "customModelEndpointId"
+        };
+
+        private static CallMediaRecognizeSpeechOptions _speechRecognizeOptionsWithPhraseList = new CallMediaRecognizeSpeechOptions(new CommunicationUserIdentifier("targetUserId"))
+        {
+            InterruptCallMediaOperation = true,
+            InitialSilenceTimeout = TimeSpan.FromSeconds(5),
+            EndSilenceTimeout = TimeSpan.FromMilliseconds(500),
+            InterruptPrompt = true,
+            OperationContext = "operationContext",
+            Prompt = new TextSource("PlayTTS test text.")
+            {
+                SourceLocale = "en-US",
+                VoiceKind = VoiceKind.Female,
+                VoiceName = "LULU"
+            },
+            SpeechLanguage = "en-US",
+            SpeechLanguages = new List<string>() { "en-US", "fr-FR" },
+            IsSentimentAnalysisEnabled = true,
+            SpeechModelEndpointId = "customModelEndpointId",
+            PhraseList = new List<string>
+                        {
+                            "Vicodin",
+                            "Zocor",
+                            "Lisinopril",
+                            "Synthroid",
+                            "Norvasc",
+                        }
         };
 
         private static CallMediaRecognizeSpeechOptions _speechRecognizeOptionsWithMultiplePlaySources = new CallMediaRecognizeSpeechOptions(new CommunicationUserIdentifier("targetUserId"))
@@ -182,7 +213,36 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
                 VoiceName = "LULU"
             },
             SpeechLanguage = "en-US",
+            SpeechLanguages = new List<string>() { "en-US", "fr-FR" },
+            IsSentimentAnalysisEnabled = true,
             SpeechModelEndpointId = "customModelEndpointId"
+        };
+
+        private static CallMediaRecognizeSpeechOrDtmfOptions _speechOrDtmfRecognizeOptionsWithPhraseList = new CallMediaRecognizeSpeechOrDtmfOptions(new CommunicationUserIdentifier("targetUserId"), 10)
+        {
+            InterruptCallMediaOperation = true,
+            InitialSilenceTimeout = TimeSpan.FromSeconds(5),
+            EndSilenceTimeout = TimeSpan.FromMilliseconds(500),
+            InterruptPrompt = true,
+            OperationContext = "operationContext",
+            Prompt = new TextSource("PlayTTS test text.")
+            {
+                SourceLocale = "en-US",
+                VoiceKind = VoiceKind.Female,
+                VoiceName = "LULU"
+            },
+            SpeechLanguage = "en-US",
+            SpeechLanguages = new List<string>() { "en-US", "fr-FR" },
+            IsSentimentAnalysisEnabled = true,
+            SpeechModelEndpointId = "customModelEndpointId",
+            PhraseList = new List<string>
+                        {
+                            "Vicodin",
+                            "Zocor",
+                            "Lisinopril",
+                            "Synthroid",
+                            "Norvasc",
+                        }
         };
 
         private static CallMediaRecognizeSpeechOrDtmfOptions _speechOrDtmfRecognizeOptionsWithMultiplePlaySources = new CallMediaRecognizeSpeechOrDtmfOptions(new CommunicationUserIdentifier("targetUserId"), 10)
@@ -312,6 +372,15 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
             Assert.That(result.Status, Is.EqualTo((int)HttpStatusCode.Accepted));
         }
 
+        [TestCaseSource(nameof(TestData_SummarizeCallOperationsAsync))]
+        public async Task SummarizeCallOperationsAsync_Return202Accepted(Func<CallMedia, Task<Response>> operation)
+        {
+            _callMedia = GetCallMedia(202);
+            var result = await operation(_callMedia);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo((int)HttpStatusCode.Accepted));
+        }
+
         [TestCaseSource(nameof(TestData_StartMediaStreamingOperationsAsync))]
         public async Task StartMediaStreamingOperationsAsync_Return202Accepted(Func<CallMedia, Task<Response>> operation)
         {
@@ -420,6 +489,15 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
             Assert.That(result.Status, Is.EqualTo((int)HttpStatusCode.Accepted));
         }
 
+        [TestCaseSource(nameof(TestData_SummarizeCallOperations))]
+        public void SummarizeCallOperations_Return202Accepted(Func<CallMedia, Response> operation)
+        {
+            _callMedia = GetCallMedia(202);
+            var result = operation(_callMedia);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo((int)HttpStatusCode.Accepted));
+        }
+
         [TestCaseSource(nameof(TestData_StartMediaStreamingOperations))]
         public void StartMediaStreamingOperations_Return202Accepted(Func<CallMedia, Response> operation)
         {
@@ -520,6 +598,16 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
 
         [TestCaseSource(nameof(TestData_StopTranscriptionOperationsAsync))]
         public void StopTranscriptionOperationsAsync_Return404NotFound(Func<CallMedia, Task<Response>> operation)
+        {
+            _callMedia = GetCallMedia(404);
+            RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(
+                async () => await operation(_callMedia));
+            Assert.That(ex, Is.Not.Null);
+            Assert.That(ex?.Status, Is.EqualTo(404));
+        }
+
+        [TestCaseSource(nameof(TestData_SummarizeCallOperationsAsync))]
+        public void SummarizeCallOperationsAsync_Return404NotFound(Func<CallMedia, Task<Response>> operation)
         {
             _callMedia = GetCallMedia(404);
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(
@@ -640,6 +728,16 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
 
         [TestCaseSource(nameof(TestData_UpdateTranscriptionOperations))]
         public void UpdateTranscriptionOperations_Return404NotFound(Func<CallMedia, Response> operation)
+        {
+            _callMedia = GetCallMedia(404);
+            RequestFailedException? ex = Assert.Throws<RequestFailedException>(
+                () => operation(_callMedia));
+            Assert.That(ex, Is.Not.Null);
+            Assert.That(ex?.Status, Is.EqualTo(404));
+        }
+
+        [TestCaseSource(nameof(TestData_SummarizeCallOperations))]
+        public void SummarizeCallOperations_Return404NotFound(Func<CallMedia, Response> operation)
         {
             _callMedia = GetCallMedia(404);
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(
@@ -795,6 +893,14 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
                 new Func<CallMedia, Task<Response<StartRecognizingCallMediaResult>>>?[]
                 {
                    callMedia => callMedia.StartRecognizingAsync(_emptyRecognizeOptions)
+                },
+                new Func<CallMedia, Task<Response<StartRecognizingCallMediaResult>>>?[]
+                {
+                   callMedia => callMedia.StartRecognizingAsync(_speechRecognizeOptionsWithPhraseList)
+                },
+                 new Func<CallMedia, Task<Response<StartRecognizingCallMediaResult>>>?[]
+                {
+                   callMedia => callMedia.StartRecognizingAsync(_speechOrDtmfRecognizeOptionsWithPhraseList)
                 }
             };
         }
@@ -864,7 +970,15 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
                 new Func<CallMedia, Response<StartRecognizingCallMediaResult>>?[]
                 {
                    callMedia => callMedia.StartRecognizing(_emptyRecognizeOptions)
-                }
+                },
+                 new Func<CallMedia, Response<StartRecognizingCallMediaResult>>?[]
+                {
+                   callMedia => callMedia.StartRecognizing(_speechRecognizeOptionsWithPhraseList)
+                },
+                  new Func<CallMedia, Response<StartRecognizingCallMediaResult>>?[]
+                {
+                   callMedia => callMedia.StartRecognizing(_speechOrDtmfRecognizeOptionsWithPhraseList)
+                },
             };
         }
 
@@ -990,6 +1104,33 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
                 new Func<CallMedia, Task<Response>>?[]
                 {
                    callMedia => callMedia.StartTranscriptionAsync(new StartTranscriptionOptions(){OperationContext = "OperationContext"})
+                },
+                new Func<CallMedia, Task<Response>>?[]
+                {
+                   callMedia => callMedia.StartTranscriptionAsync(new StartTranscriptionOptions()
+                   {
+                       OperationContext = "OperationContext",
+                       PiiRedactionOptions = new PiiRedactionOptions()
+                       {
+                           IsEnabled = true,
+                           RedactionType = RedactionType.MaskWithCharacter
+                       },
+                       SummarizationOptions = new SummarizationOptions()
+                       {
+                           IsEndCallSummaryEnabled = true,
+                           Locale="en-US"
+                       },
+                       IsSentimentAnalysisEnabled = true,
+                       Locales = new List<string>() { "en-US", "fr-FR" },
+                       PhraseList = new List<string>
+                        {
+                            "Vicodin",
+                            "Zocor",
+                            "Lisinopril",
+                            "Synthroid",
+                            "Norvasc",
+                        }
+                   })
                 }
             };
         }
@@ -1022,7 +1163,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
             {
                 new Func<CallMedia, Response>?[]
                 {
-                   callMedia => callMedia.UpdateTranscription(new UpdateTranscriptionOptions("locale"))
+                   callMedia => callMedia.UpdateTranscription(new UpdateTranscriptionOptions("en-US"))
                 }
             };
         }
@@ -1037,7 +1178,58 @@ namespace Azure.Communication.CallAutomation.Tests.CallMedias
                 },
                 new Func<CallMedia, Task<Response>>?[]
                 {
-                   callMedia => callMedia.UpdateTranscriptionAsync(new UpdateTranscriptionOptions("locale"){SpeechRecognitionModelEndpointId = "customEndpoint", OperationContext="context" })
+                   callMedia => callMedia.UpdateTranscriptionAsync(new UpdateTranscriptionOptions("en-US") { OperationContext = "context" })
+                },
+                new Func<CallMedia, Task<Response>>?[]
+                {
+                   callMedia => callMedia.UpdateTranscriptionAsync(
+                       new UpdateTranscriptionOptions("en-US")
+                       {
+                           OperationContext = "OperationContext",
+                           SpeechRecognitionModelEndpointId = "customEndpoint",
+                           PiiRedactionOptions = new PiiRedactionOptions()
+                           {
+                               IsEnabled = true,
+                               RedactionType = RedactionType.MaskWithCharacter
+                           },
+                           SummarizationOptions = new SummarizationOptions()
+                           {
+                               IsEndCallSummaryEnabled = false,
+                               Locale = "en-US"
+                           },
+                           IsSentimentAnalysisEnabled = true,
+                           PhraseList = new List<string>
+                           {
+                               "Vicodin",
+                               "Zocor",
+                               "Lisinopril",
+                               "Synthroid",
+                               "Norvasc",
+                           }
+                       }
+                   )
+                }
+            };
+        }
+
+        private static IEnumerable<object?[]> TestData_SummarizeCallOperations()
+        {
+            return new[]
+            {
+                new Func<CallMedia, Response>?[]
+                {
+                   callMedia => callMedia.SummarizeCall(new SummarizeCallOptions(){OperationContext="OperationContext",OperationCallbackUri = new Uri("https://test"), SummarizationOptions = new SummarizationOptions(){ Locale="en-US", IsEndCallSummaryEnabled = true } })
+                }
+            };
+        }
+
+        private static IEnumerable<object?[]> TestData_SummarizeCallOperationsAsync()
+        {
+            return new[]
+            {
+                new Func<CallMedia, Task<Response>>?[]
+                {
+                   callMedia => callMedia.SummarizeCallAsync(new SummarizeCallOptions(){OperationContext="OperationContext",OperationCallbackUri = new Uri("https://test"), SummarizationOptions = new SummarizationOptions(){ Locale="en-US", IsEndCallSummaryEnabled = true } })
                 }
             };
         }
