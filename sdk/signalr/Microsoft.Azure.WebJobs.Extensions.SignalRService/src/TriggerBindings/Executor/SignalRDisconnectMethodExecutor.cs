@@ -15,7 +15,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         {
         }
 
-        public override async Task<HttpResponseMessage> ExecuteAsync(HttpRequestMessage request)
+        protected override async Task<HttpResponseMessage> ExecuteCoreAsync(HttpRequestMessage request)
         {
             if (!Resolver.TryGetInvocationContext(request, out var context))
             {
@@ -25,7 +25,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             var (message, _) = await Resolver.GetMessageAsync<CloseConnectionMessage>(request).ConfigureAwait(false);
             context.Error = message.Error;
 
-            await ExecuteWithAuthAsync(request, ExecutionContext, context).ConfigureAwait(false);
+            await ExecuteFunctionAsync(ExecutionContext.Executor, context).ConfigureAwait(false);
             return new HttpResponseMessage(HttpStatusCode.OK);
         }
     }

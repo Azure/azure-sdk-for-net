@@ -18,7 +18,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         {
         }
 
-        public override async Task<HttpResponseMessage> ExecuteAsync(HttpRequestMessage request)
+        protected override async Task<HttpResponseMessage> ExecuteCoreAsync(HttpRequestMessage request)
         {
             if (!Resolver.TryGetInvocationContext(request, out var context))
             {
@@ -39,7 +39,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             HttpResponseMessage response;
             CompletionMessage completionMessage = null;
 
-            var functionResult = await ExecuteWithAuthAsync(request, ExecutionContext, context, tcs).ConfigureAwait(false);
+            var functionResult = await ExecuteFunctionAsync(ExecutionContext.Executor, context, tcs).ConfigureAwait(false);
             if (tcs != null)
             {
                 if (!functionResult.Succeeded)

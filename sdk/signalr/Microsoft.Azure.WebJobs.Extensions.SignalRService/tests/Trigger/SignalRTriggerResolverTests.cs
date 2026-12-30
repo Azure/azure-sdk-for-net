@@ -4,6 +4,8 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.Azure.WebJobs.Extensions.SignalRService;
 using Microsoft.Extensions.Options;
 using Moq;
@@ -47,9 +49,82 @@ namespace SignalRServiceExtension.Tests.Trigger
             Assert.Equal(validate, resolver.ValidateSignature(request, signatureValidationOptions));
         }
 
-        internal static IOptionsMonitor<SignatureValidationOptions> CreateOptions(string[] accessKeys, bool requireValidation = true)
+        [Theory]
+        [InlineData("connectionId", true)]
+        [InlineData("Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_02", true)]
+        [InlineData("0123456789abcdefghij_A", true)]
+        [InlineData("_-0123456789azAZ", true)]
+        [InlineData("", false)]
+        [InlineData("a.b", false)]
+        [InlineData("abc_123-XYZ.def_456-UVW", false)]
+        [InlineData("a b", false)]
+        [InlineData("a/b", false)]
+        [InlineData("a+b", false)]
+        [InlineData("a=b", false)]
+        [InlineData("a\nb", false)]
+        [InlineData("a\u00e9b", false)]
+        public void ValidateSignatureValidatesConnectionId(string connectionId, bool expected)
         {
-            var options = new SignatureValidationOptions() { RequireValidation = requireValidation };
+            const string accessKey = "test-access-key";
+            var options = CreateOptions(new[] { accessKey });
+            var signature = ComputeSignature(accessKey, connectionId);
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, "http://localhost");
+            request.Headers.TryAddWithoutValidation(Constants.AsrsConnectionIdHeader, connectionId);
+            request.Headers.TryAddWithoutValidation(Constants.AsrsSignature, signature);
+
+            var resolver = new SignalRRequestResolver();
+            Assert.Equal(expected, resolver.ValidateSignature(request, options));
+            Assert.Equal(expected, SignalRRequestResolver.IsValidConnectionId(connectionId));
+        }
+
+        [Fact]
+        public void IsValidConnectionIdRejectsNull()
+        {
+            Assert.False(SignalRRequestResolver.IsValidConnectionId(null));
+        }
+
+        [Fact]
+        public void ValidateSignatureRejectsMissingConnectionIdHeader()
+        {
+            const string accessKey = "test-access-key";
+            var options = CreateOptions(new[] { accessKey });
+            var resolver = new SignalRRequestResolver();
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, "http://localhost");
+            request.Headers.TryAddWithoutValidation(Constants.AsrsSignature, ComputeSignature(accessKey, string.Empty));
+
+            Assert.False(resolver.ValidateSignature(request, options));
+        }
+
+        [Theory]
+        [InlineData("Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_02", "0123456789abcdefghij_A")]
+        [InlineData("Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_02", "Z4g9Q2mK8vLp1xR7tYw3nB6cDfHj_02")]
+        public void ValidateSignatureRejectsMultipleConnectionIdHeaders(string firstId, string secondId)
+        {
+            const string accessKey = "test-access-key";
+            var options = CreateOptions(new[] { accessKey });
+            var resolver = new SignalRRequestResolver();
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, "http://localhost");
+            request.Headers.TryAddWithoutValidation(Constants.AsrsConnectionIdHeader, new[] { firstId, secondId });
+            request.Headers.TryAddWithoutValidation(
+                Constants.AsrsSignature,
+                string.Join(",", ComputeSignature(accessKey, firstId), ComputeSignature(accessKey, secondId)));
+
+            Assert.False(resolver.ValidateSignature(request, options));
+        }
+
+        private static string ComputeSignature(string accessKey, string connectionId)
+        {
+            using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(accessKey));
+            var hashBytes = hmac.ComputeHash(Encoding.UTF8.GetBytes(connectionId ?? string.Empty));
+            return "sha256=" + BitConverter.ToString(hashBytes).Replace("-", "");
+        }
+
+        internal static IOptionsMonitor<SignatureValidationOptions> CreateOptions(string[] accessKeys, bool requireSignatureValidation = true)
+        {
+            var options = new SignatureValidationOptions() { RequireSignatureValidation = requireSignatureValidation };
             options.AccessKeys.AddRange(accessKeys ?? Array.Empty<string>());
             return Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(o => o.CurrentValue == options);
         }

@@ -45,7 +45,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 else
                 {
                     // Once there is one connection string without access key, the validation is not required. Currently we don't have mechanism to validate identity-based connection.
-                    options.RequireValidation = false;
+                    options.RequireSignatureValidation = false;
                     // Validation isn't required therefore no need to continue to get the access keys.
                     return;
                 }

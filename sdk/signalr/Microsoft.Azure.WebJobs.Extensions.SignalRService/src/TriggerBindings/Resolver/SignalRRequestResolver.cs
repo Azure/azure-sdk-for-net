@@ -31,11 +31,23 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         // The algorithm is defined in spec: Hex_encoded(HMAC_SHA256(access-key, connection-id))
         public bool ValidateSignature(HttpRequestMessage request, IOptionsMonitor<SignatureValidationOptions> signatureValidationOptions)
         {
-            if (!signatureValidationOptions.CurrentValue.RequireValidation)
+            if (!signatureValidationOptions.CurrentValue.RequireSignatureValidation)
             {
                 return true;
             }
 
+            if (!request.Headers.TryGetValues(Constants.AsrsConnectionIdHeader, out var connectionIdValues))
+            {
+                return false;
+            }
+
+            var connectionIds = connectionIdValues.ToArray();
+            if (connectionIds.Length != 1 || !IsValidConnectionId(connectionIds[0]))
+            {
+                return false;
+            }
+
+            var connectionIdBytes = Encoding.UTF8.GetBytes(connectionIds[0]);
             foreach (var accessKey in signatureValidationOptions.CurrentValue.AccessKeys)
             {
                 if (!string.IsNullOrEmpty(accessKey) &&
@@ -48,7 +60,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                     }
                     using (var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(accessKey)))
                     {
-                        var hashBytes = hmac.ComputeHash(Encoding.UTF8.GetBytes(request.Headers.GetValues(Constants.AsrsConnectionIdHeader).First()));
+                        var hashBytes = hmac.ComputeHash(connectionIdBytes);
                         var hash = "sha256=" + BitConverter.ToString(hashBytes).Replace("-", "");
                         if (signatures.Contains(hash, StringComparer.OrdinalIgnoreCase))
                         {
@@ -62,6 +74,24 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 }
             }
             return false;
+        }
+
+        internal static bool IsValidConnectionId(string connectionId)
+        {
+            if (string.IsNullOrEmpty(connectionId))
+            {
+                return false;
+            }
+
+            foreach (char c in connectionId)
+            {
+                if (c is not (>= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '0' and <= '9' or '-' or '_'))
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         public bool TryGetInvocationContext(HttpRequestMessage request, out InvocationContext context)

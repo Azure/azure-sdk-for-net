@@ -16,7 +16,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService.Tests
         public void ValidateSignatureWithAadAccessKeyFact()
         {
             var resolver = new SignalRRequestResolver();
-            Assert.True(resolver.ValidateSignature(new(), Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(o => o.CurrentValue.RequireValidation == false)));
+            Assert.True(resolver.ValidateSignature(new(), Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(o => o.CurrentValue.RequireSignatureValidation == false)));
         }
 
         [Fact]
