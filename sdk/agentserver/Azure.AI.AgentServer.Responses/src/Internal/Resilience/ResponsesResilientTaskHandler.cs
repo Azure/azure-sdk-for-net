@@ -2,7 +2,9 @@
 // Licensed under the MIT License.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using Azure.AI.AgentServer.Core;
+using Azure.AI.AgentServer.Core.Streaming;
 using Azure.AI.AgentServer.Core.Tasks;
 using Azure.AI.AgentServer.Responses.Models;
 using Microsoft.Extensions.Logging;
@@ -30,10 +32,14 @@ namespace Azure.AI.AgentServer.Responses.Internal.Resilience;
 internal sealed class ResponsesResilientTaskHandler
     : IResilientTaskHandler<ResponseTaskInput, ResponseTaskOutput>
 {
+    // Bounds the wait for a stream backing that no longer retains its last event.
+    private static readonly TimeSpan LastEventReadTimeout = TimeSpan.FromSeconds(1);
+
     private readonly ResponseOrchestrator _orchestrator;
     private readonly ResponsesProvider _provider;
     private readonly ResponsesCancellationSignalProvider _cancellationProvider;
     private readonly ResponseExecutionTracker _tracker;
+    private readonly AgentEventStreamRegistry _eventStreamRegistry;
     private readonly IOptions<ResponsesServerOptions> _options;
     private readonly ILogger<ResponseOrchestrator> _logger;
 
@@ -42,6 +48,7 @@ internal sealed class ResponsesResilientTaskHandler
         ResponsesProvider provider,
         ResponsesCancellationSignalProvider cancellationProvider,
         ResponseExecutionTracker tracker,
+        AgentEventStreamRegistry eventStreamRegistry,
         IOptions<ResponsesServerOptions> options,
         ILogger<ResponseOrchestrator> logger)
     {
@@ -49,6 +56,7 @@ internal sealed class ResponsesResilientTaskHandler
         _provider = provider;
         _cancellationProvider = cancellationProvider;
         _tracker = tracker;
+        _eventStreamRegistry = eventStreamRegistry;
         _options = options;
         _logger = logger;
     }
@@ -110,11 +118,20 @@ internal sealed class ResponsesResilientTaskHandler
                 throw;
             }
 
-            if (persisted is not null && ResponseOrchestrator.IsTerminalStatus(persisted.Status))
+            if (persisted is null)
+            {
+                _logger.LogInformation(
+                    "Recovery for {ResponseId} dropped: the provider returned no durable record.", responseId);
+                return ResponseTaskOutput.Dropped(responseId);
+            }
+
+            if (ResponseOrchestrator.IsTerminalStatus(persisted.Status))
             {
                 _logger.LogInformation(
                     "Recovery for {ResponseId} dropped: durable record already terminal ({Status}).",
                     responseId, persisted.Status);
+                await TrySettleRecoveredStreamAsync(responseId, platformContext, persisted, ctx)
+                    .ConfigureAwait(false);
                 return ResponseTaskOutput.Completed(responseId, persisted.Status);
             }
 
@@ -130,11 +147,13 @@ internal sealed class ResponsesResilientTaskHandler
                 // crash-failed overlay contract (responses-resilience-spec §7.2/§7.3). The prior
                 // snapshot is the authoritative record of what was durably accomplished; the
                 // failure is layered on top rather than discarding it.
-                persisted!.SetFailed(
+                persisted.SetFailed(
                     ResponseErrorCode.ServerError,
                     "The response was interrupted and is not eligible for recovery.",
                     shutdownReason: "crash_recovery");
-                await _provider.UpdateResponseAsync(persisted!, platformContext, cancellationToken)
+                await _provider.UpdateResponseAsync(persisted, platformContext, cancellationToken)
+                    .ConfigureAwait(false);
+                await TrySettleRecoveredStreamAsync(responseId, platformContext, persisted, ctx)
                     .ConfigureAwait(false);
                 return ResponseTaskOutput.Dropped(responseId);
             }
@@ -207,6 +226,144 @@ internal sealed class ResponsesResilientTaskHandler
 
         return ResponseTaskOutput.Completed(responseId, execution.Response?.Status);
     }
+
+    /// <summary>
+    /// Ends an existing replay stream with the terminal event for <paramref name="snapshot"/>, so a
+    /// client that reconnects does not reach end of stream without one. Best effort: neither a failure
+    /// here nor a late cancellation changes how the recovered task or the stored response settles.
+    /// </summary>
+    private async Task TrySettleRecoveredStreamAsync(
+        string responseId,
+        PlatformContext platformContext,
+        ResponseObject snapshot,
+        TaskContext<ResponseTaskInput> ctx)
+    {
+        try
+        {
+            string lifecycleId = ResponseStorePartition.FromContext(platformContext).GetLifecycleId(responseId);
+            AgentEventStream? stream = await FindReplayStreamAsync(lifecycleId, ctx, CancellationToken.None)
+                .ConfigureAwait(false);
+            if (stream is null)
+            {
+                return;
+            }
+
+            try
+            {
+                string? lastEventId = await stream.GetLastEventIdAsync(CancellationToken.None).ConfigureAwait(false);
+                EventStreamObserver.GetSequenceSeed(lastEventId, out long nextSequenceNumber, out bool hasEvents);
+
+                // The terminal event is published before Core closes the stream. A crash in between
+                // leaves an open stream that already has its terminal event, which must stay the only one.
+                if (hasEvents
+                    && await EndsWithTerminalEventAsync(stream, nextSequenceNumber - 1, CancellationToken.None)
+                        .ConfigureAwait(false))
+                {
+                    await stream.CloseAsync(CancellationToken.None).ConfigureAwait(false);
+                    return;
+                }
+
+                ResponseStreamEvent terminalEvent =
+                    CreateTerminalEvent(snapshot.Snapshot(), checked((int)nextSequenceNumber));
+                await stream.EmitAsync(
+                    ResponseWireStreamCodec.ToWireItem(terminalEvent, SharedJsonOptions.Instance),
+                    close: true,
+                    CancellationToken.None).ConfigureAwait(false);
+            }
+            catch (AgentEventStreamClosedException)
+            {
+                await stream.CloseAsync(CancellationToken.None).ConfigureAwait(false);
+            }
+        }
+        catch (AgentEventStreamNotFoundException)
+        {
+            // Nothing to settle: the stream expired or was deleted.
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "Replay stream settlement failed for recovered response {ResponseId}.", responseId);
+        }
+    }
+
+    /// <summary>
+    /// Finds the replay stream left by an earlier attempt, or returns <see langword="null"/> when there
+    /// is none.
+    /// </summary>
+    private async Task<AgentEventStream?> FindReplayStreamAsync(
+        string lifecycleId,
+        TaskContext<ResponseTaskInput> ctx,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await _eventStreamRegistry.GetAsync(lifecycleId, cancellationToken).ConfigureAwait(false);
+        }
+        catch (AgentEventStreamNotFoundException)
+        {
+            // After a process restart the registry only knows streams that were opened again, so a
+            // durable stream can still exist here.
+        }
+
+        // Only streaming turns publish to the task stream.
+        if (ctx.Input.Payload.Request.StreamingEnabled != true
+            || !string.Equals(ctx.InputId, lifecycleId, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        // The task writer reopens a durable stream, but creates one when none exists. A stream without
+        // events has nothing to replay, so remove it instead of leaving a new stream behind.
+        string? lastEventId = await ctx.Stream.GetLastEventIdAsync(cancellationToken).ConfigureAwait(false);
+        if (lastEventId is null)
+        {
+            await _eventStreamRegistry.DeleteAsync(lifecycleId, CancellationToken.None).ConfigureAwait(false);
+            return null;
+        }
+
+        return await _eventStreamRegistry.GetAsync(lifecycleId, cancellationToken).ConfigureAwait(false);
+    }
+
+    private static async Task<bool> EndsWithTerminalEventAsync(
+        AgentEventStream stream,
+        long lastSequenceNumber,
+        CancellationToken cancellationToken)
+    {
+        string lastEventId = lastSequenceNumber.ToString(CultureInfo.InvariantCulture);
+        string previousEventId = (lastSequenceNumber - 1).ToString(CultureInfo.InvariantCulture);
+
+        // An open stream keeps its subscribers waiting, so a last event that is no longer retained
+        // would otherwise never be reached.
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeoutCts.CancelAfter(LastEventReadTimeout);
+        try
+        {
+            await foreach (var item in stream.Subscribe(previousEventId, timeoutCts.Token).ConfigureAwait(false))
+            {
+                if (string.Equals(item.EventId, lastEventId, StringComparison.Ordinal))
+                {
+                    return item.EventType is "response.completed" or "response.failed" or "response.incomplete";
+                }
+            }
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+        }
+
+        return false;
+    }
+
+    // A cancelled response uses response.failed on the wire and keeps status "cancelled" in its payload.
+    private static ResponseStreamEvent CreateTerminalEvent(ResponseObject response, int sequenceNumber)
+        => response.Status switch
+        {
+            ResponseStatus.Completed =>
+                new ResponseCompletedEvent { SequenceNumber = sequenceNumber, Response = response },
+            ResponseStatus.Incomplete =>
+                new ResponseIncompleteEvent { SequenceNumber = sequenceNumber, Response = response },
+            ResponseStatus.Failed or ResponseStatus.Cancelled =>
+                new ResponseFailedEvent { SequenceNumber = sequenceNumber, Response = response },
+            _ => throw new InvalidOperationException($"Response status '{response.Status}' is not terminal."),
+        };
 
     private static void AttachContext(
         ResponseExecution execution,

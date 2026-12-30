@@ -162,6 +162,12 @@
   overwriting it with the request's conversation ID (or an empty value), so
   `gen_ai.conversation.id` stays correlated with the caller's conversation across agent
   handoffs ([#63636](https://github.com/Azure/azure-sdk-for-net/issues/63636)).
+- End an open SSE replay stream with the stored terminal event when recovery finds a response
+  that is already terminal, or marks an interrupted response failed. Clients that reconnect with
+  `GET /responses/{id}?stream=true` previously reached the end of the stream without a terminal
+  event.
+- Drop a recovered task when the `ResponsesProvider` returns no response, instead of failing the
+  task or running the handler without its persisted response.
 
 ### Other Changes
 - The package now depends on `OpenAI` 2.15.0 or later and on `Azure.AI.Extensions.OpenAI` 3.0.0 or later,
