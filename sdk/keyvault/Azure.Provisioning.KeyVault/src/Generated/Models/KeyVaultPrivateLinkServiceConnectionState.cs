@@ -15,7 +15,7 @@ namespace Azure.Provisioning.KeyVault
     {
         private BicepValue<KeyVaultPrivateEndpointServiceConnectionStatus> _status;
         private BicepValue<string> _description;
-        private BicepValue<KeyVaultActionsRequiredMessage> _actionsRequired;
+        private BicepValue<ActionsRequired> _actionsRequired;
 
         /// <summary> Creates a new KeyVaultPrivateLinkServiceConnectionState. </summary>
         public KeyVaultPrivateLinkServiceConnectionState()
@@ -53,7 +53,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets or sets the ActionsRequired. </summary>
-        public BicepValue<KeyVaultActionsRequiredMessage> ActionsRequired
+        public BicepValue<ActionsRequired> ActionsRequired
         {
             get
             {
@@ -73,7 +73,7 @@ namespace Azure.Provisioning.KeyVault
             base.DefineProvisionableProperties();
             _status = DefineProperty<KeyVaultPrivateEndpointServiceConnectionStatus>(nameof(Status), new string[] { "status" });
             _description = DefineProperty<string>(nameof(Description), new string[] { "description" });
-            _actionsRequired = DefineProperty<KeyVaultActionsRequiredMessage>(nameof(ActionsRequired), new string[] { "actionsRequired" });
+            _actionsRequired = DefineProperty<ActionsRequired>(nameof(ActionsRequired), new string[] { "actionsRequired" });
             DefineAdditionalProperties();
         }
 

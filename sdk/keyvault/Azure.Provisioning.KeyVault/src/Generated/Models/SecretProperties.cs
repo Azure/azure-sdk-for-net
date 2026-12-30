@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -17,7 +16,7 @@ namespace Azure.Provisioning.KeyVault
         private BicepValue<string> _value;
         private BicepValue<string> _contentType;
         private SecretAttributes _attributes;
-        private BicepValue<Uri> _secretUri;
+        private BicepValue<string> _secretUri;
         private BicepValue<string> _secretUriWithVersion;
 
         /// <summary> Creates a new SecretProperties. </summary>
@@ -71,7 +70,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets the SecretUri. </summary>
-        public BicepValue<Uri> SecretUri
+        public BicepValue<string> SecretUri
         {
             get
             {
@@ -97,7 +96,7 @@ namespace Azure.Provisioning.KeyVault
             _value = DefineProperty<string>(nameof(Value), new string[] { "value" });
             _contentType = DefineProperty<string>(nameof(ContentType), new string[] { "contentType" });
             _attributes = DefineModelProperty<SecretAttributes>(nameof(Attributes), new string[] { "attributes" });
-            _secretUri = DefineProperty<Uri>(nameof(SecretUri), new string[] { "secretUri" }, isOutput: true);
+            _secretUri = DefineProperty<string>(nameof(SecretUri), new string[] { "secretUri" }, isOutput: true);
             _secretUriWithVersion = DefineProperty<string>(nameof(SecretUriWithVersion), new string[] { "secretUriWithVersion" }, isOutput: true);
             DefineAdditionalProperties();
         }

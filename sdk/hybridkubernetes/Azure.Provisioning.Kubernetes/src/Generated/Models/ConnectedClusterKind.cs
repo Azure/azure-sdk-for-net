@@ -5,8 +5,6 @@
 
 #nullable disable
 
-using System.Runtime.Serialization;
-
 namespace Azure.Provisioning.Kubernetes
 {
     /// <summary> Indicates the kind of Arc connected cluster based on host infrastructure. </summary>
@@ -14,11 +12,9 @@ namespace Azure.Provisioning.Kubernetes
     {
         /// <summary> ProvisionedCluster. </summary>
         ProvisionedCluster = 0,
-        /// <summary> Aws. </summary>
-        [DataMember(Name = "AWS")]
-        Aws = 1,
+        /// <summary> AWS. </summary>
+        AWS = 1,
         /// <summary> Represents a connected cluster hosted on Google Cloud Platform (GCP). </summary>
-        [DataMember(Name = "GCP")]
-        Gcp = 2
+        GCP = 2
     }
 }

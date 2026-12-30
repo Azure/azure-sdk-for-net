@@ -15,10 +15,10 @@ namespace Azure.Provisioning.MySql
     internal partial class ServerBackupPropertiesV2 : ProvisionableConstruct
     {
         private BicepValue<string> _backupNameV2;
-        private BicepValue<MySqlFlexibleServerBackupType> _backupType;
+        private BicepValue<BackupType> _backupType;
         private BicepValue<DateTimeOffset> _completedOn;
         private BicepValue<string> _source;
-        private BicepValue<MySqlFlexibleServerBackupProvisioningState> _provisioningState;
+        private BicepValue<ProvisioningState> _provisioningState;
 
         /// <summary> Creates a new ServerBackupPropertiesV2. </summary>
         public ServerBackupPropertiesV2()
@@ -41,7 +41,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the BackupType. </summary>
-        public BicepValue<MySqlFlexibleServerBackupType> BackupType
+        public BicepValue<BackupType> BackupType
         {
             get
             {
@@ -86,7 +86,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<MySqlFlexibleServerBackupProvisioningState> ProvisioningState
+        public BicepValue<ProvisioningState> ProvisioningState
         {
             get
             {
@@ -100,10 +100,10 @@ namespace Azure.Provisioning.MySql
         {
             base.DefineProvisionableProperties();
             _backupNameV2 = DefineProperty<string>(nameof(BackupNameV2), new string[] { "backupNameV2" });
-            _backupType = DefineProperty<MySqlFlexibleServerBackupType>(nameof(BackupType), new string[] { "backupType" });
+            _backupType = DefineProperty<BackupType>(nameof(BackupType), new string[] { "backupType" });
             _completedOn = DefineProperty<DateTimeOffset>(nameof(CompletedOn), new string[] { "completedTime" }, format: "O");
             _source = DefineProperty<string>(nameof(Source), new string[] { "source" });
-            _provisioningState = DefineProperty<MySqlFlexibleServerBackupProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
+            _provisioningState = DefineProperty<ProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

@@ -5,28 +5,24 @@
 
 #nullable disable
 
-using System;
 using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
-using Azure.Provisioning.Authorization;
-using Azure.Provisioning.Expressions;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
-using Azure.Provisioning.Roles;
 
 namespace Azure.Provisioning.Kubernetes
 {
     /// <summary> Represents a connected cluster. </summary>
     public partial class ConnectedCluster : ProvisionableResource
     {
-        private BicepValue<ResourceIdentifier> _id;
+        private BicepValue<string> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
         private BicepDictionary<string> _tags;
         private BicepValue<AzureLocation> _location;
         private ConnectedClusterProperties _properties;
-        private ManagedServiceIdentity _identity;
+        private ConnectedClusterIdentity _identity;
         private BicepValue<ConnectedClusterKind> _kind;
 
         /// <summary> Creates a new ConnectedCluster. </summary>
@@ -37,7 +33,7 @@ namespace Azure.Provisioning.Kubernetes
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<ResourceIdentifier> Id
+        public BicepValue<string> Id
         {
             get
             {
@@ -117,7 +113,7 @@ namespace Azure.Provisioning.Kubernetes
         }
 
         /// <summary> Gets or sets the Identity. </summary>
-        public ManagedServiceIdentity Identity
+        public ConnectedClusterIdentity Identity
         {
             get
             {
@@ -150,13 +146,13 @@ namespace Azure.Provisioning.Kubernetes
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
+            _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
             _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isRequired: true);
             _properties = DefineModelProperty<ConnectedClusterProperties>(nameof(Properties), new string[] { "properties" }, isRequired: true);
-            _identity = DefineModelProperty<ManagedServiceIdentity>(nameof(Identity), new string[] { "identity" }, isRequired: true);
+            _identity = DefineModelProperty<ConnectedClusterIdentity>(nameof(Identity), new string[] { "identity" }, isRequired: true);
             _kind = DefineProperty<ConnectedClusterKind>(nameof(Kind), new string[] { "kind" });
             DefineAdditionalProperties();
         }
@@ -173,41 +169,6 @@ namespace Azure.Provisioning.Kubernetes
 
         /// <summary> Define additional provisionable properties for ConnectedCluster that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
-
-        /// <summary> Creates a role assignment for a user-assigned identity that grants access to this ConnectedCluster. </summary>
-        /// <param name="role"> The role to grant. </param>
-        /// <param name="identity"> The <see cref="UserAssignedIdentity"/>. </param>
-        /// <returns> The <see cref="RoleAssignment"/>. </returns>
-        public RoleAssignment CreateRoleAssignment(KubernetesBuiltInRole role, UserAssignedIdentity identity)
-        {
-            string roleName = KubernetesBuiltInRole.GetBuiltInRoleName(role);
-            RoleAssignment result = new RoleAssignment($"{BicepIdentifier}_{identity.BicepIdentifier}_{roleName}");
-            result.Name = BicepFunction.CreateGuid(Id, identity.PrincipalId, BicepFunction.GetSubscriptionResourceId("Microsoft.Authorization/roleDefinitions", role.ToString()));
-            result.Scope = new IdentifierExpression(BicepIdentifier);
-            result.PrincipalType = RoleManagementPrincipalType.ServicePrincipal;
-            result.RoleDefinitionId = BicepFunction.GetSubscriptionResourceId("Microsoft.Authorization/roleDefinitions", role.ToString());
-            result.PrincipalId = identity.PrincipalId;
-            return result;
-        }
-
-        /// <summary> Creates a role assignment for a principal that grants access to this ConnectedCluster. </summary>
-        /// <param name="role"> The role to grant. </param>
-        /// <param name="principalType"> The type of the principal to assign to. </param>
-        /// <param name="principalId"> The principal to assign to. </param>
-        /// <param name="bicepIdentifierSuffix"> Optional role assignment identifier name suffix. </param>
-        /// <returns> The <see cref="RoleAssignment"/>. </returns>
-        public RoleAssignment CreateRoleAssignment(KubernetesBuiltInRole role, BicepValue<RoleManagementPrincipalType> principalType, BicepValue<Guid> principalId, string bicepIdentifierSuffix = null)
-        {
-            string roleName = KubernetesBuiltInRole.GetBuiltInRoleName(role);
-            string suffixSep = bicepIdentifierSuffix is null ? "" : "_";
-            RoleAssignment result = new RoleAssignment($"{BicepIdentifier}_{roleName}{suffixSep}{bicepIdentifierSuffix}");
-            result.Name = BicepFunction.CreateGuid(Id, principalId, BicepFunction.GetSubscriptionResourceId("Microsoft.Authorization/roleDefinitions", role.ToString()));
-            result.Scope = new IdentifierExpression(BicepIdentifier);
-            result.PrincipalType = principalType;
-            result.RoleDefinitionId = BicepFunction.GetSubscriptionResourceId("Microsoft.Authorization/roleDefinitions", role.ToString());
-            result.PrincipalId = principalId;
-            return result;
-        }
 
         /// <summary></summary>
         public static partial class ResourceVersions

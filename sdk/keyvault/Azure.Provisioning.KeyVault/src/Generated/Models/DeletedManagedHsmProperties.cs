@@ -6,7 +6,6 @@
 #nullable disable
 
 using System;
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -15,8 +14,8 @@ namespace Azure.Provisioning.KeyVault
     /// <summary> Properties of the deleted managed HSM. </summary>
     public partial class DeletedManagedHsmProperties : ProvisionableConstruct
     {
-        private BicepValue<ResourceIdentifier> _managedHsmId;
-        private BicepValue<AzureLocation> _location;
+        private BicepValue<string> _mhsmId;
+        private BicepValue<string> _location;
         private BicepValue<DateTimeOffset> _deletedOn;
         private BicepValue<DateTimeOffset> _scheduledPurgeOn;
         private BicepValue<bool> _purgeProtectionEnabled;
@@ -27,18 +26,18 @@ namespace Azure.Provisioning.KeyVault
         {
         }
 
-        /// <summary> Gets the ManagedHsmId. </summary>
-        public BicepValue<ResourceIdentifier> ManagedHsmId
+        /// <summary> Gets the MhsmId. </summary>
+        public BicepValue<string> MhsmId
         {
             get
             {
                 Initialize();
-                return _managedHsmId;
+                return _mhsmId;
             }
         }
 
         /// <summary> Gets the Location. </summary>
-        public BicepValue<AzureLocation> Location
+        public BicepValue<string> Location
         {
             get
             {
@@ -91,8 +90,8 @@ namespace Azure.Provisioning.KeyVault
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _managedHsmId = DefineProperty<ResourceIdentifier>(nameof(ManagedHsmId), new string[] { "mhsmId" }, isOutput: true);
-            _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isOutput: true);
+            _mhsmId = DefineProperty<string>(nameof(MhsmId), new string[] { "mhsmId" }, isOutput: true);
+            _location = DefineProperty<string>(nameof(Location), new string[] { "location" }, isOutput: true);
             _deletedOn = DefineProperty<DateTimeOffset>(nameof(DeletedOn), new string[] { "deletionDate" }, isOutput: true, format: "O");
             _scheduledPurgeOn = DefineProperty<DateTimeOffset>(nameof(ScheduledPurgeOn), new string[] { "scheduledPurgeDate" }, isOutput: true, format: "O");
             _purgeProtectionEnabled = DefineProperty<bool>(nameof(PurgeProtectionEnabled), new string[] { "purgeProtectionEnabled" }, isOutput: true);

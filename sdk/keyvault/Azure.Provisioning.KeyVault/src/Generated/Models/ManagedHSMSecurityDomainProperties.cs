@@ -13,7 +13,7 @@ namespace Azure.Provisioning.KeyVault
     /// <summary> The security domain properties of the managed hsm. </summary>
     public partial class ManagedHSMSecurityDomainProperties : ProvisionableConstruct
     {
-        private BicepValue<ManagedHSMSecurityDomainActivationStatus> _activationStatus;
+        private BicepValue<ActivationStatus> _activationStatus;
         private BicepValue<string> _activationStatusMessage;
 
         /// <summary> Creates a new ManagedHSMSecurityDomainProperties. </summary>
@@ -22,7 +22,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets the ActivationStatus. </summary>
-        public BicepValue<ManagedHSMSecurityDomainActivationStatus> ActivationStatus
+        public BicepValue<ActivationStatus> ActivationStatus
         {
             get
             {
@@ -45,7 +45,7 @@ namespace Azure.Provisioning.KeyVault
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _activationStatus = DefineProperty<ManagedHSMSecurityDomainActivationStatus>(nameof(ActivationStatus), new string[] { "activationStatus" }, isOutput: true);
+            _activationStatus = DefineProperty<ActivationStatus>(nameof(ActivationStatus), new string[] { "activationStatus" }, isOutput: true);
             _activationStatusMessage = DefineProperty<string>(nameof(ActivationStatusMessage), new string[] { "activationStatusMessage" }, isOutput: true);
             DefineAdditionalProperties();
         }

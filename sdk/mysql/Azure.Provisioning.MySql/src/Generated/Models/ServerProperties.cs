@@ -6,7 +6,6 @@
 #nullable disable
 
 using System;
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -17,25 +16,25 @@ namespace Azure.Provisioning.MySql
     {
         private BicepValue<string> _administratorLogin;
         private BicepValue<string> _administratorLoginPassword;
-        private BicepValue<MySqlFlexibleServerVersion> _version;
+        private BicepValue<ServerVersion> _version;
         private BicepValue<string> _fullVersion;
         private BicepValue<string> _availabilityZone;
-        private BicepValue<MySqlFlexibleServerCreateMode> _createMode;
-        private BicepValue<ResourceIdentifier> _sourceServerResourceId;
-        private BicepValue<DateTimeOffset> _restorePointInOn;
-        private BicepValue<MySqlFlexibleServerReplicationRole> _replicationRole;
+        private BicepValue<CreateMode> _createMode;
+        private BicepValue<string> _sourceServerResourceId;
+        private BicepValue<DateTimeOffset> _restorePointInTime;
+        private BicepValue<ReplicationRole> _replicationRole;
         private BicepValue<int> _replicaCapacity;
-        private MySqlFlexibleServerDataEncryption _dataEncryption;
-        private BicepValue<MySqlFlexibleServerState> _state;
+        private DataEncryption _dataEncryption;
+        private BicepValue<ServerState> _state;
         private BicepValue<string> _fullyQualifiedDomainName;
         private BicepValue<int> _databasePort;
-        private MySqlFlexibleServerStorage _storage;
-        private MySqlFlexibleServerBackupProperties _backup;
-        private MySqlFlexibleServerHighAvailability _highAvailability;
-        private MySqlFlexibleServerNetwork _network;
-        private BicepList<MySqlFlexibleServersPrivateEndpointConnection> _serverPrivateEndpointConnections;
+        private Storage _storage;
+        private Backup _backup;
+        private HighAvailability _highAvailability;
+        private Network _network;
+        private BicepList<MySqlPrivateEndpointConnection> _privateEndpointConnections;
         private MaintenancePolicy _maintenancePolicy;
-        private MySqlFlexibleServerMaintenanceWindow _maintenanceWindow;
+        private MaintenanceWindow _maintenanceWindow;
         private ImportSourceProperties _importSourceProperties;
 
         /// <summary> Creates a new ServerProperties. </summary>
@@ -74,7 +73,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the Version. </summary>
-        public BicepValue<MySqlFlexibleServerVersion> Version
+        public BicepValue<ServerVersion> Version
         {
             get
             {
@@ -114,7 +113,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the CreateMode. </summary>
-        public BicepValue<MySqlFlexibleServerCreateMode> CreateMode
+        public BicepValue<CreateMode> CreateMode
         {
             get
             {
@@ -129,7 +128,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the SourceServerResourceId. </summary>
-        public BicepValue<ResourceIdentifier> SourceServerResourceId
+        public BicepValue<string> SourceServerResourceId
         {
             get
             {
@@ -143,23 +142,23 @@ namespace Azure.Provisioning.MySql
             }
         }
 
-        /// <summary> Gets or sets the RestorePointInOn. </summary>
-        public BicepValue<DateTimeOffset> RestorePointInOn
+        /// <summary> Gets or sets the RestorePointInTime. </summary>
+        public BicepValue<DateTimeOffset> RestorePointInTime
         {
             get
             {
                 Initialize();
-                return _restorePointInOn;
+                return _restorePointInTime;
             }
             set
             {
                 Initialize();
-                _restorePointInOn.Assign(value);
+                _restorePointInTime.Assign(value);
             }
         }
 
         /// <summary> Gets or sets the ReplicationRole. </summary>
-        public BicepValue<MySqlFlexibleServerReplicationRole> ReplicationRole
+        public BicepValue<ReplicationRole> ReplicationRole
         {
             get
             {
@@ -184,7 +183,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the DataEncryption. </summary>
-        public MySqlFlexibleServerDataEncryption DataEncryption
+        public DataEncryption DataEncryption
         {
             get
             {
@@ -199,7 +198,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the State. </summary>
-        public BicepValue<MySqlFlexibleServerState> State
+        public BicepValue<ServerState> State
         {
             get
             {
@@ -234,7 +233,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the Storage. </summary>
-        public MySqlFlexibleServerStorage Storage
+        public Storage Storage
         {
             get
             {
@@ -249,7 +248,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the Backup. </summary>
-        public MySqlFlexibleServerBackupProperties Backup
+        public Backup Backup
         {
             get
             {
@@ -264,7 +263,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the HighAvailability. </summary>
-        public MySqlFlexibleServerHighAvailability HighAvailability
+        public HighAvailability HighAvailability
         {
             get
             {
@@ -279,7 +278,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the Network. </summary>
-        public MySqlFlexibleServerNetwork Network
+        public Network Network
         {
             get
             {
@@ -293,13 +292,13 @@ namespace Azure.Provisioning.MySql
             }
         }
 
-        /// <summary> Gets the ServerPrivateEndpointConnections. </summary>
-        public BicepList<MySqlFlexibleServersPrivateEndpointConnection> ServerPrivateEndpointConnections
+        /// <summary> Gets the PrivateEndpointConnections. </summary>
+        public BicepList<MySqlPrivateEndpointConnection> PrivateEndpointConnections
         {
             get
             {
                 Initialize();
-                return _serverPrivateEndpointConnections;
+                return _privateEndpointConnections;
             }
         }
 
@@ -319,7 +318,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the MaintenanceWindow. </summary>
-        public MySqlFlexibleServerMaintenanceWindow MaintenanceWindow
+        public MaintenanceWindow MaintenanceWindow
         {
             get
             {
@@ -349,7 +348,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the PatchStrategy. </summary>
-        public BicepValue<MySqlFlexibleServerPatchStrategy> MaintenancePatchStrategy
+        public BicepValue<PatchStrategy> MaintenancePatchStrategy
         {
             get
             {
@@ -371,25 +370,25 @@ namespace Azure.Provisioning.MySql
             base.DefineProvisionableProperties();
             _administratorLogin = DefineProperty<string>(nameof(AdministratorLogin), new string[] { "administratorLogin" });
             _administratorLoginPassword = DefineProperty<string>(nameof(AdministratorLoginPassword), new string[] { "administratorLoginPassword" });
-            _version = DefineProperty<MySqlFlexibleServerVersion>(nameof(Version), new string[] { "version" });
+            _version = DefineProperty<ServerVersion>(nameof(Version), new string[] { "version" });
             _fullVersion = DefineProperty<string>(nameof(FullVersion), new string[] { "fullVersion" }, isOutput: true);
             _availabilityZone = DefineProperty<string>(nameof(AvailabilityZone), new string[] { "availabilityZone" });
-            _createMode = DefineProperty<MySqlFlexibleServerCreateMode>(nameof(CreateMode), new string[] { "createMode" });
-            _sourceServerResourceId = DefineProperty<ResourceIdentifier>(nameof(SourceServerResourceId), new string[] { "sourceServerResourceId" });
-            _restorePointInOn = DefineProperty<DateTimeOffset>(nameof(RestorePointInOn), new string[] { "restorePointInTime" }, format: "O");
-            _replicationRole = DefineProperty<MySqlFlexibleServerReplicationRole>(nameof(ReplicationRole), new string[] { "replicationRole" });
+            _createMode = DefineProperty<CreateMode>(nameof(CreateMode), new string[] { "createMode" });
+            _sourceServerResourceId = DefineProperty<string>(nameof(SourceServerResourceId), new string[] { "sourceServerResourceId" });
+            _restorePointInTime = DefineProperty<DateTimeOffset>(nameof(RestorePointInTime), new string[] { "restorePointInTime" }, format: "O");
+            _replicationRole = DefineProperty<ReplicationRole>(nameof(ReplicationRole), new string[] { "replicationRole" });
             _replicaCapacity = DefineProperty<int>(nameof(ReplicaCapacity), new string[] { "replicaCapacity" }, isOutput: true);
-            _dataEncryption = DefineModelProperty<MySqlFlexibleServerDataEncryption>(nameof(DataEncryption), new string[] { "dataEncryption" });
-            _state = DefineProperty<MySqlFlexibleServerState>(nameof(State), new string[] { "state" }, isOutput: true);
+            _dataEncryption = DefineModelProperty<DataEncryption>(nameof(DataEncryption), new string[] { "dataEncryption" });
+            _state = DefineProperty<ServerState>(nameof(State), new string[] { "state" }, isOutput: true);
             _fullyQualifiedDomainName = DefineProperty<string>(nameof(FullyQualifiedDomainName), new string[] { "fullyQualifiedDomainName" }, isOutput: true);
             _databasePort = DefineProperty<int>(nameof(DatabasePort), new string[] { "databasePort" });
-            _storage = DefineModelProperty<MySqlFlexibleServerStorage>(nameof(Storage), new string[] { "storage" });
-            _backup = DefineModelProperty<MySqlFlexibleServerBackupProperties>(nameof(Backup), new string[] { "backup" });
-            _highAvailability = DefineModelProperty<MySqlFlexibleServerHighAvailability>(nameof(HighAvailability), new string[] { "highAvailability" });
-            _network = DefineModelProperty<MySqlFlexibleServerNetwork>(nameof(Network), new string[] { "network" });
-            _serverPrivateEndpointConnections = DefineListProperty<MySqlFlexibleServersPrivateEndpointConnection>(nameof(ServerPrivateEndpointConnections), new string[] { "privateEndpointConnections" }, isOutput: true);
+            _storage = DefineModelProperty<Storage>(nameof(Storage), new string[] { "storage" });
+            _backup = DefineModelProperty<Backup>(nameof(Backup), new string[] { "backup" });
+            _highAvailability = DefineModelProperty<HighAvailability>(nameof(HighAvailability), new string[] { "highAvailability" });
+            _network = DefineModelProperty<Network>(nameof(Network), new string[] { "network" });
+            _privateEndpointConnections = DefineListProperty<MySqlPrivateEndpointConnection>(nameof(PrivateEndpointConnections), new string[] { "privateEndpointConnections" }, isOutput: true);
             _maintenancePolicy = DefineModelProperty<MaintenancePolicy>(nameof(MaintenancePolicy), new string[] { "maintenancePolicy" });
-            _maintenanceWindow = DefineModelProperty<MySqlFlexibleServerMaintenanceWindow>(nameof(MaintenanceWindow), new string[] { "maintenanceWindow" });
+            _maintenanceWindow = DefineModelProperty<MaintenanceWindow>(nameof(MaintenanceWindow), new string[] { "maintenanceWindow" });
             _importSourceProperties = DefineModelProperty<ImportSourceProperties>(nameof(ImportSourceProperties), new string[] { "importSourceProperties" });
             DefineAdditionalProperties();
         }
