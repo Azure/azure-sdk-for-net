@@ -1,14 +1,11 @@
 # Release History
 
-## 1.1.0-beta.1 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 1.1.0-beta.1 (2026-12-18)
 
 ### Bugs Fixed
 
-### Other Changes
+- Preserve native Agent Card identity on A2A protocol spans while retaining
+  Foundry deployment identity on the enclosing hosted invocation span.
 
 ## 1.0.0 (2026-11-24)
 
