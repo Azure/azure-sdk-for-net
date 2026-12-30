@@ -16,7 +16,7 @@ namespace Azure.Security.Ledger
     {
         internal const string IdHeader = "x-ms-ccf-transaction-id";
 
-        internal string Phase { get; set; } = "Identity";
+        internal LedgerWrite.Phase Phase { get; set; } = LedgerWrite.Phase.Identity;
         internal string CorrelationId { get; private set; }
         internal string ClientRequestId { get; set; }
         internal bool Dispatched { get; private set; }
@@ -91,7 +91,7 @@ namespace Azure.Security.Ledger
                 throw new InvalidOperationException("A controlled ledger request cannot be replayed by the pipeline.");
             }
             Dispatched = true;
-            Phase = method == RequestMethod.Post ? "Submit" : "Poll";
+            Phase = method == RequestMethod.Post ? LedgerWrite.Phase.Submit : LedgerWrite.Phase.Poll;
         }
 
         internal void Received(HttpMessage message)
@@ -114,7 +114,7 @@ namespace Azure.Security.Ledger
             Dispatched = false;
             Response = null;
             RetryAfter = TimeSpan.Zero;
-            Phase = "Authenticate";
+            Phase = LedgerWrite.Phase.Authenticate;
         }
     }
 }

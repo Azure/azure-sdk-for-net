@@ -158,7 +158,7 @@ namespace Azure.Security.Ledger
                                 ledger.EndRecovery(recoveringFrom.Value, cause == null && request.Response != null && !budget.Caller.IsCancellationRequested);
                             }
                         }
-                        Options.Log?.Result(ledger.Name, request.Phase, write.Outcome.ToString(), write.Status,
+                        Options.Log?.Result(ledger.Name, request.Phase.ToString(), write.Outcome.ToString(), write.Status,
                             (long)(Options.Clock() - before).TotalMilliseconds, write.RequestId, write.CorrelationId);
                         if (request.Accepted && (write.Response.Status / 100 == 2 || write.Response.Status == 303))
                         {

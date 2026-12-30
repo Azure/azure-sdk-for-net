@@ -24,6 +24,15 @@ namespace Azure.Security.Ledger
             Invalidated
         }
 
+        internal enum Phase
+        {
+            Select,
+            Identity,
+            Authenticate,
+            Submit,
+            Poll
+        }
+
         private readonly Func<LedgerWrite, Exception, RequestFailedException> _failure;
         private readonly Func<Response, string> _readError;
         private readonly List<string> _uncertain = new();
@@ -50,7 +59,7 @@ namespace Azure.Security.Ledger
         internal Exception SubmissionError { get; private set; }
         internal IReadOnlyList<string> UncertainAttempts { get; }
         internal State Outcome { get; set; }
-        internal LedgerRequest Request { get; set; } = new() { Phase = "Select" };
+        internal LedgerRequest Request { get; set; } = new() { Phase = Phase.Select };
         internal Response Response => Request.Response;
         internal Response ServiceResponse { get; private set; }
         internal int Status { get; private set; }
@@ -106,10 +115,11 @@ namespace Azure.Security.Ledger
                 cause = new TimeoutException("The ledger request timed out.", cause);
             }
             var failure = _failure(this, cause);
-            return caller.IsCancellationRequested
-                ? new OperationCanceledException("Waiting for the ledger was canceled.", failure, caller)
-                : failure;
+            return caller.IsCancellationRequested ? CreateCancellationException(failure, caller) : failure;
         }
+
+        internal static OperationCanceledException CreateCancellationException(Exception failure, CancellationToken caller) =>
+            new OperationCanceledException("Waiting for the ledger was canceled.", failure, caller);
 
         internal void FinishSubmission(CancellationToken caller)
         {
@@ -149,7 +159,7 @@ namespace Azure.Security.Ledger
             {
                 retry = true;
             }
-            else if (Request.Phase == "Identity")
+            else if (Request.Phase == Phase.Identity)
             {
                 // A shared Identity Service outage must not mark every cold ledger as unhealthy.
                 int status = (cause as RequestFailedException)?.Status ?? 0;

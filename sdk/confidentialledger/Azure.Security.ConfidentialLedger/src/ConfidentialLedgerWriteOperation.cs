@@ -127,6 +127,8 @@ namespace Azure.Security.ConfidentialLedger
         public override bool HasValue => _poller.HasValue;
 
         /// <inheritdoc/>
+        /// <exception cref="InvalidOperationException"> The write has not yet completed. </exception>
+        /// <exception cref="ConfidentialLedgerWriteException"> The accepted transaction was invalidated. </exception>
         public override ConfidentialLedgerWriteResult Value => _poller.Value;
 
         /// <inheritdoc/>

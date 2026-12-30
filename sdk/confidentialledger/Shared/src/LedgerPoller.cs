@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
@@ -18,7 +19,8 @@ namespace Azure.Security.Ledger
         private readonly Func<Response, TResult> _readResult;
         private readonly ClientDiagnostics _diagnostics;
         private readonly string _scopeName;
-        private TResult _value;
+        private volatile TResult _value;
+        private volatile ExceptionDispatchInfo _terminalFailure;
         private Response _response;
         private TimeSpan _nextPoll;
         private int _polling;
@@ -34,12 +36,20 @@ namespace Azure.Security.Ledger
             _value = initialResult;
             _response = write.Response;
             _nextPoll = write.Options.Clock() + write.Request.RetryAfter;
-            write.Request.Phase = "Poll";
+            write.Request.Phase = LedgerWrite.Phase.Poll;
         }
 
         internal bool HasValue => _value != null;
-        internal bool HasCompleted => HasValue || _write.Outcome == LedgerWrite.State.Invalidated;
-        internal TResult Value => _value ?? throw new InvalidOperationException("The ledger operation has not completed successfully.");
+        internal bool HasCompleted => HasValue || _terminalFailure != null;
+        internal TResult Value
+        {
+            get
+            {
+                _terminalFailure?.Throw();
+                return _value ?? throw new InvalidOperationException("The operation has not yet completed.");
+            }
+        }
+
         internal Response RawResponse => _response ?? throw new InvalidOperationException("The resumed operation has not been polled yet.");
 
         internal async ValueTask<Response<TResult>> WaitAsync(bool async, CancellationToken cancellationToken,
@@ -74,10 +84,11 @@ namespace Azure.Security.Ledger
             bool unavailable = false;
             try
             {
-                if (_write.Outcome == LedgerWrite.State.Invalidated)
+                if (_terminalFailure != null && cancellationToken.IsCancellationRequested)
                 {
-                    throw _write.Failure(null, cancellationToken);
+                    throw LedgerWrite.CreateCancellationException(_terminalFailure.SourceException, cancellationToken);
                 }
+                _terminalFailure?.Throw();
                 while (!HasValue)
                 {
                     TimeSpan now = _write.Options.Clock();
@@ -115,7 +126,7 @@ namespace Azure.Security.Ledger
                         _response = response;
                     }
                     int status = _write.Status;
-                    bool identity = request.Phase == "Identity";
+                    bool identity = request.Phase == LedgerWrite.Phase.Identity;
                     // A cached identity failure still carries the original relative Retry-After.
                     TimeSpan received = _write.Options.Clock();
                     _nextPoll = identity ? ledger.NextIdentityLookup : received + request.RetryAfter;
@@ -123,7 +134,7 @@ namespace Azure.Security.Ledger
                     bool retry = (identity || request.Dispatched) &&
                         (LedgerRequest.IsTransientStatus(status) || LedgerWrite.IsTransportFailure(cause) && (status == 0 || status / 100 == 2));
                     unavailable = identity ? status == 404 : retry;
-                    _write.Options.Log?.Result(ledger.Name, request.Phase, unavailable ? "Unavailable" : "Poll", status,
+                    _write.Options.Log?.Result(ledger.Name, request.Phase.ToString(), unavailable ? "Unavailable" : "Poll", status,
                         (long)(_write.Options.Clock() - now).TotalMilliseconds, _write.RequestId, _write.CorrelationId);
                     if (retry)
                     {
@@ -174,6 +185,10 @@ namespace Azure.Security.Ledger
             }
             catch (Exception e)
             {
+                if (_write.Outcome == LedgerWrite.State.Invalidated && e is RequestFailedException)
+                {
+                    _terminalFailure ??= ExceptionDispatchInfo.Capture(e);
+                }
                 if (!cancellationToken.IsCancellationRequested &&
                     (unavailable || pending >= 2 && (e is TimeoutException || budget.Token.IsCancellationRequested)))
                 {

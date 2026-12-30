@@ -142,6 +142,8 @@ namespace Azure.Security.CodeTransparency
         public override bool HasValue => _poller.HasValue;
 
         /// <inheritdoc/>
+        /// <exception cref="InvalidOperationException"> The registration has not yet completed. </exception>
+        /// <exception cref="CodeTransparencyRegistrationException"> The accepted transaction was invalidated. </exception>
         public override CodeTransparencyRegistrationResult Value => _poller.Value;
 
         /// <inheritdoc/>

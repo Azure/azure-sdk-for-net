@@ -52,7 +52,8 @@ namespace Azure.Security.CodeTransparency
         /// <summary> Gets or sets the number of additional writer passes. Defaults to one. Zero still allows each eligible writer once when safe. </summary>
         public int MaxAdditionalPasses { get => Settings.MaxAdditionalPasses; set => Settings.MaxAdditionalPasses = value; }
 
-        /// <summary> Gets or sets the timeout for one destination attempt, including primary redirects, or one receipt check. Defaults to five seconds. </summary>
+        /// <summary> Gets or sets the timeout for one registration attempt or receipt check. Defaults to five seconds. </summary>
+        /// <remarks> Allow time for ledger identity lookup and primary redirects. If you use a bearer token, obtain and renew it separately. </remarks>
         public TimeSpan AttemptTimeout { get => Settings.AttemptTimeout; set => Settings.AttemptTimeout = value; }
 
         /// <summary> Gets or sets the total budget for submission and requested completion, or for a subsequent wait. Defaults to 30 seconds. </summary>

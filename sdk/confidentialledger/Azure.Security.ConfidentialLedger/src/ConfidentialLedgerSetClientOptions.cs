@@ -52,7 +52,8 @@ namespace Azure.Security.ConfidentialLedger
         /// <summary> Gets or sets the number of additional writer passes. Defaults to one. Zero still allows each eligible writer once when safe. </summary>
         public int MaxAdditionalPasses { get => Settings.MaxAdditionalPasses; set => Settings.MaxAdditionalPasses = value; }
 
-        /// <summary> Gets or sets the timeout for one destination attempt, including primary redirects, or one status check. Defaults to five seconds. </summary>
+        /// <summary> Gets or sets the timeout for one append attempt or status check. Defaults to five seconds. </summary>
+        /// <remarks> Allow time for ledger identity lookup, token acquisition and primary redirects. If token acquisition times out, the next call may need to request a token again. </remarks>
         public TimeSpan AttemptTimeout { get => Settings.AttemptTimeout; set => Settings.AttemptTimeout = value; }
 
         /// <summary> Gets or sets the total budget for submission and requested completion, or for a subsequent wait. Defaults to 30 seconds. </summary>

@@ -253,10 +253,10 @@ namespace Azure.Security.ConfidentialLedger
     }
     public sealed partial class ConfidentialLedgerWriteException : Azure.RequestFailedException
     {
-        public ConfidentialLedgerWriteException(Azure.RequestFailedException failure, Azure.Security.ConfidentialLedger.ConfidentialLedgerWriteOutcome outcome, string phase, Azure.Security.ConfidentialLedger.ConfidentialLedgerEntryReference reference = null, string ledgerName = null, string transactionId = null, System.Collections.Generic.IEnumerable<string> uncertainAttempts = null) : base (default(string)) { }
+        public ConfidentialLedgerWriteException(Azure.RequestFailedException failure, Azure.Security.ConfidentialLedger.ConfidentialLedgerWriteOutcome outcome, Azure.Security.ConfidentialLedger.ConfidentialLedgerWritePhase phase, Azure.Security.ConfidentialLedger.ConfidentialLedgerEntryReference reference = null, string ledgerName = null, string transactionId = null, System.Collections.Generic.IEnumerable<string> uncertainAttempts = null) : base (default(string)) { }
         public string LedgerName { get { throw null; } }
         public Azure.Security.ConfidentialLedger.ConfidentialLedgerWriteOutcome Outcome { get { throw null; } }
-        public string Phase { get { throw null; } }
+        public Azure.Security.ConfidentialLedger.ConfidentialLedgerWritePhase Phase { get { throw null; } }
         public Azure.Security.ConfidentialLedger.ConfidentialLedgerEntryReference Reference { get { throw null; } }
         public Azure.Response ServiceResponse { get { throw null; } }
         public string TransactionId { get { throw null; } }
@@ -293,6 +293,14 @@ namespace Azure.Security.ConfidentialLedger
         Uncertain = 2,
         Accepted = 3,
         Invalidated = 4,
+    }
+    public enum ConfidentialLedgerWritePhase
+    {
+        Select = 0,
+        Identity = 1,
+        Authenticate = 2,
+        Submit = 3,
+        Poll = 4,
     }
     public sealed partial class ConfidentialLedgerWriteResult
     {

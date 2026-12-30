@@ -4,7 +4,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.Core;
 using Azure.Security.Ledger;
 
 namespace Azure.Security.ConfidentialLedger
@@ -15,17 +14,19 @@ namespace Azure.Security.ConfidentialLedger
         /// <summary> Creates a write failure for testing application recovery. </summary>
         /// <param name="failure"> Supplies the status, message, error code, inner exception and service response. </param>
         /// <param name="outcome"> The last submission's outcome. </param>
-        /// <param name="phase"> The failure phase. See <see cref="Phase"/>. </param>
+        /// <param name="phase"> The phase in which the write failed. </param>
         /// <param name="reference"> The recovered reference, if available. Supplies the ledger name and transaction ID. </param>
         /// <param name="ledgerName"> The selected ledger if no reference was recovered. </param>
         /// <param name="transactionId"> The observed transaction ID if no reference was recovered. </param>
         /// <param name="uncertainAttempts"> One ledger name per potentially executed submission, in order. </param>
-        public ConfidentialLedgerWriteException(RequestFailedException failure, ConfidentialLedgerWriteOutcome outcome, string phase,
+        /// <exception cref="ArgumentNullException"> <paramref name="failure"/> is null. </exception>
+        /// <exception cref="ArgumentException"> The phase is undefined or both a reference and separate identifiers were supplied. </exception>
+        public ConfidentialLedgerWriteException(RequestFailedException failure, ConfidentialLedgerWriteOutcome outcome, ConfidentialLedgerWritePhase phase,
             ConfidentialLedgerEntryReference reference = null, string ledgerName = null, string transactionId = null,
             IEnumerable<string> uncertainAttempts = null)
             : base(failure?.Status ?? throw new ArgumentNullException(nameof(failure)), failure.Message, failure.ErrorCode, failure.InnerException)
         {
-            Argument.AssertNotNullOrEmpty(phase, nameof(phase));
+            Azure.Core.Argument.AssertEnumDefined(typeof(ConfidentialLedgerWritePhase), phase, nameof(phase));
             if (reference != null && (ledgerName != null || transactionId != null))
             {
                 throw new ArgumentException("Specify a reference or separate identifiers, not both.", nameof(reference));
@@ -43,7 +44,7 @@ namespace Azure.Security.ConfidentialLedger
             : base(write.Status, write.Message, write.ErrorCode, cause)
         {
             LedgerName = write.Ledger?.Name;
-            Phase = write.Request.Phase;
+            Phase = (ConfidentialLedgerWritePhase)write.Request.Phase;
             Outcome = (ConfidentialLedgerWriteOutcome)write.Outcome;
             ServiceResponse = write.ServiceResponse;
             TransactionId = write.TransactionId;
@@ -57,9 +58,8 @@ namespace Azure.Security.ConfidentialLedger
         /// <summary> Gets the ledger name, if a destination was selected. </summary>
         public string LedgerName { get; }
 
-        /// <summary> Gets the failure phase: <c>Select</c> (writer selection), <c>Identity</c> (ledger identity lookup),
-        /// <c>Authenticate</c> (request authorization), <c>Submit</c> (append) or <c>Poll</c> (commitment check). </summary>
-        public string Phase { get; }
+        /// <summary> Gets the phase in which the write failed. </summary>
+        public ConfidentialLedgerWritePhase Phase { get; }
 
         /// <summary> Gets the last submission's outcome. </summary>
         public ConfidentialLedgerWriteOutcome Outcome { get; }

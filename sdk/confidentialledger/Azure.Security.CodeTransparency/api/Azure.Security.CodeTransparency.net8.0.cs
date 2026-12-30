@@ -144,11 +144,11 @@ namespace Azure.Security.CodeTransparency
     }
     public sealed partial class CodeTransparencyRegistrationException : Azure.RequestFailedException
     {
-        public CodeTransparencyRegistrationException(Azure.RequestFailedException failure, Azure.Security.CodeTransparency.CodeTransparencyRegistrationOutcome outcome, string phase, Azure.Security.CodeTransparency.CodeTransparencyEntryReference reference = null, string ledgerName = null, string entryId = null, System.Collections.Generic.IEnumerable<string> uncertainAttempts = null) : base (default(string)) { }
+        public CodeTransparencyRegistrationException(Azure.RequestFailedException failure, Azure.Security.CodeTransparency.CodeTransparencyRegistrationOutcome outcome, Azure.Security.CodeTransparency.CodeTransparencyRegistrationPhase phase, Azure.Security.CodeTransparency.CodeTransparencyEntryReference reference = null, string ledgerName = null, string entryId = null, System.Collections.Generic.IEnumerable<string> uncertainAttempts = null) : base (default(string)) { }
         public string EntryId { get { throw null; } }
         public string LedgerName { get { throw null; } }
         public Azure.Security.CodeTransparency.CodeTransparencyRegistrationOutcome Outcome { get { throw null; } }
-        public string Phase { get { throw null; } }
+        public Azure.Security.CodeTransparency.CodeTransparencyRegistrationPhase Phase { get { throw null; } }
         public Azure.Security.CodeTransparency.CodeTransparencyEntryReference Reference { get { throw null; } }
         public Azure.Response ServiceResponse { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<string> UncertainAttempts { get { throw null; } }
@@ -184,6 +184,14 @@ namespace Azure.Security.CodeTransparency
         Uncertain = 2,
         Accepted = 3,
         Invalidated = 4,
+    }
+    public enum CodeTransparencyRegistrationPhase
+    {
+        Select = 0,
+        Identity = 1,
+        Authenticate = 2,
+        Submit = 3,
+        Poll = 4,
     }
     public sealed partial class CodeTransparencyRegistrationResult
     {

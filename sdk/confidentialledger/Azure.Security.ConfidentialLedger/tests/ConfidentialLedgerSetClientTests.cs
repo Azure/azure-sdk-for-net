@@ -151,8 +151,9 @@ namespace Azure.Security.ConfidentialLedger.Tests
             Assert.That(actions, Is.SupersetOf(new[] { "Cooling", "Automatic", "Primary redirect", "Poll", "Pending", "Completed" }));
             Assert.IsTrue(events.Any(e => e.EventName == "Delay"));
             Assert.That(events.Select(e => e.Payload[e.PayloadNames.IndexOf("correlationId")]).Distinct().Single(), Is.Not.Empty);
-            var requests = events.Where(e => e.EventName == "Result").Select(e => e.Payload[e.PayloadNames.IndexOf("requestId")]);
-            Assert.AreEqual(new[] { "submit-id", "poll-id", "poll-id", "poll-id" }, requests);
+            var results = events.Where(e => e.EventName == "Result").ToArray();
+            Assert.AreEqual(new[] { "submit-id", "poll-id", "poll-id", "poll-id" }, results.Select(e => e.Payload[e.PayloadNames.IndexOf("requestId")]));
+            Assert.AreEqual(new[] { "Submit", "Poll", "Poll", "Poll" }, results.Select(e => e.Payload[e.PayloadNames.IndexOf("phase")]));
         }
 
         [Test]
@@ -231,6 +232,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
             using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { IsAmbiguousWriteRetryEnabled = true }, credential: credential);
             var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client));
             Assert.AreEqual(ConfidentialLedgerWriteOutcome.NotSubmitted, error.Outcome);
+            Assert.AreEqual(ConfidentialLedgerWritePhase.Authenticate, error.Phase);
             Assert.AreEqual("first", error.LedgerName);
             Assert.IsEmpty(error.UncertainAttempts);
             Assert.IsEmpty(transport.Requests);
@@ -323,13 +325,33 @@ namespace Azure.Security.ConfidentialLedger.Tests
         }
 
         [Test]
-        public void EarlierUncertaintySurvivesDefinitiveInvalidation()
+        public async Task EarlierUncertaintySurvivesDefinitiveInvalidation([Values] WaitUntil wait)
         {
             var transport = new MockTransport(new MockResponse(503), Accepted(),
                 new MockResponse(404).SetContent("{\"error\":{\"code\":\"InvalidTransactionId\"}}"), Accepted());
             using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { IsAmbiguousWriteRetryEnabled = true });
-            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, WaitUntil.Completed));
+            ConfidentialLedgerWriteException error;
+            if (wait == WaitUntil.Completed)
+            {
+                error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, wait));
+            }
+            else
+            {
+                var operation = await WriteAsync(client, wait);
+                Assert.Throws<InvalidOperationException>(() => _ = operation.Value);
+                error = IsAsync
+                    ? Assert.ThrowsAsync<ConfidentialLedgerWriteException>(async () => await operation.UpdateStatusAsync())
+                    : Assert.Throws<ConfidentialLedgerWriteException>(() => operation.UpdateStatus());
+                Assert.IsTrue(operation.HasCompleted);
+                Assert.IsFalse(operation.HasValue);
+                Assert.AreSame(error.ServiceResponse, operation.GetRawResponse());
+                Assert.AreSame(error, Assert.Throws<ConfidentialLedgerWriteException>(() => _ = operation.Value));
+                Assert.AreSame(error, Assert.Throws<ConfidentialLedgerWriteException>(() => operation.WaitForCompletion()));
+                var canceled = Assert.Throws<OperationCanceledException>(() => operation.UpdateStatus(new CancellationToken(true)));
+                Assert.AreSame(error, canceled.InnerException);
+            }
             Assert.AreEqual(ConfidentialLedgerWriteOutcome.Invalidated, error.Outcome);
+            Assert.AreEqual(ConfidentialLedgerWritePhase.Poll, error.Phase);
             Assert.AreEqual("second", error.Reference.LedgerName);
             Assert.AreEqual("7.42", error.TransactionId);
             Assert.AreEqual("InvalidTransactionId", error.ErrorCode);
@@ -343,7 +365,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
         {
             var reference = new ConfidentialLedgerEntryReference("first", "7.42", "orders");
             var failure = new RequestFailedException(new MockResponse(503));
-            var error = new ConfidentialLedgerWriteException(failure, ConfidentialLedgerWriteOutcome.Accepted, "Poll", reference);
+            var error = new ConfidentialLedgerWriteException(failure, ConfidentialLedgerWriteOutcome.Accepted, ConfidentialLedgerWritePhase.Poll, reference);
             var client = new Mock<ConfidentialLedgerSetClient>();
             client.Setup(c => c.PostLedgerEntryAsync(WaitUntil.Started, It.IsAny<LedgerEntry>(), "orders", null, default))
                 .ThrowsAsync(error);
@@ -352,7 +374,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
             Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => samples.LedgerSetSamples.AppendAsync(
                 client.Object, "order-1", (_, _) => throw new InvalidOperationException(), ex => recorded = ex, default));
             Assert.AreEqual(ConfidentialLedgerWriteOutcome.Accepted, recorded.Outcome);
-            Assert.AreEqual("Poll", recorded.Phase);
+            Assert.AreEqual(ConfidentialLedgerWritePhase.Poll, recorded.Phase);
             Assert.AreEqual("first", recorded.LedgerName);
             Assert.AreEqual("7.42", recorded.TransactionId);
             Assert.AreEqual(reference.ToString(), recorded.Reference.ToString());
@@ -476,6 +498,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
                 Assert.AreEqual(ConfidentialLedgerWriteOutcome.Accepted, error.Outcome);
             }
             Assert.IsFalse(operation.HasCompleted);
+            Assert.Throws<InvalidOperationException>(() => _ = operation.Value);
             Assert.AreEqual("7.42", (await operation.WaitForCompletionAsync()).Value.Reference.TransactionId);
             Assert.AreEqual(1, transport.Requests.Count(r => r.Method == RequestMethod.Post));
         }

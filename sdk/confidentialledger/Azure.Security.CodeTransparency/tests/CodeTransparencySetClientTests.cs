@@ -124,7 +124,7 @@ namespace Azure.Security.CodeTransparency.Tests
         {
             var attempts = new[] { "one", "two", "one" };
             var error = new CodeTransparencyRegistrationException(new RequestFailedException(503, "Unavailable"),
-                CodeTransparencyRegistrationOutcome.Uncertain, "Submit", ledgerName: "one", uncertainAttempts: attempts);
+                CodeTransparencyRegistrationOutcome.Uncertain, CodeTransparencyRegistrationPhase.Submit, ledgerName: "one", uncertainAttempts: attempts);
             attempts[0] = "changed";
             var client = new Mock<CodeTransparencySetClient>();
             client.Setup(c => c.CreateEntryAsync(WaitUntil.Started, Statement, default)).ThrowsAsync(error);
@@ -133,7 +133,7 @@ namespace Azure.Security.CodeTransparency.Tests
             Assert.ThrowsAsync<CodeTransparencyRegistrationException>(() => Samples.LedgerSetSamples.RegisterAndVerifyAsync(
                 client.Object, Statement, (_, _) => throw new InvalidOperationException(), ex => recorded = ex, default));
             Assert.AreEqual(CodeTransparencyRegistrationOutcome.Uncertain, recorded.Outcome);
-            Assert.AreEqual("Submit", recorded.Phase);
+            Assert.AreEqual(CodeTransparencyRegistrationPhase.Submit, recorded.Phase);
             Assert.AreEqual(503, recorded.Status);
             Assert.AreEqual("one", recorded.LedgerName);
             Assert.IsNull(recorded.Reference);
@@ -167,6 +167,7 @@ namespace Azure.Security.CodeTransparency.Tests
             });
             var error = Assert.ThrowsAsync<CodeTransparencyRegistrationException>(() => RegisterAsync(client, WaitUntil.Completed));
             Assert.AreEqual(CodeTransparencyRegistrationOutcome.Accepted, error.Outcome);
+            Assert.AreEqual(CodeTransparencyRegistrationPhase.Submit, error.Phase);
             Assert.AreEqual("8.198", error.Reference.EntryId);
             Assert.IsInstanceOf<IOException>(error.InnerException);
             Assert.AreEqual(A, transport.SingleRequest.Uri.Host);
@@ -441,10 +442,11 @@ namespace Azure.Security.CodeTransparency.Tests
             Assert.AreEqual(CodeTransparencyRegistrationOutcome.Accepted, error.Outcome);
             Assert.AreEqual(operation.Id, error.Reference.ToString());
             Assert.IsFalse(operation.HasCompleted);
+            Assert.Throws<InvalidOperationException>(() => _ = operation.Value);
         }
 
         [Test]
-        public void InvalidatedRegistrationIsTerminalAndDoesNotReplay()
+        public async Task InvalidatedRegistrationIsTerminalAndDoesNotReplay([Values] WaitUntil wait)
         {
             var writer = new CborWriter();
             writer.WriteStartMap(1);
@@ -455,10 +457,28 @@ namespace Azure.Security.CodeTransparency.Tests
             invalid.SetContent(writer.Encode());
             var transport = new MockTransport(Accepted(), invalid, Accepted());
             using var client = CreateClient(transport, new CodeTransparencySetClientOptions { IsAmbiguousWriteRetryEnabled = true });
-            var error = Assert.ThrowsAsync<CodeTransparencyRegistrationException>(() => RegisterAsync(client, WaitUntil.Completed));
+            CodeTransparencyRegistrationException error;
+            if (wait == WaitUntil.Completed)
+            {
+                error = Assert.ThrowsAsync<CodeTransparencyRegistrationException>(() => RegisterAsync(client, wait));
+            }
+            else
+            {
+                var operation = await RegisterAsync(client, wait);
+                Assert.Throws<InvalidOperationException>(() => _ = operation.Value);
+                error = IsAsync
+                    ? Assert.ThrowsAsync<CodeTransparencyRegistrationException>(async () => await operation.WaitForCompletionAsync())
+                    : Assert.Throws<CodeTransparencyRegistrationException>(() => operation.WaitForCompletion());
+                Assert.IsTrue(operation.HasCompleted);
+                Assert.IsFalse(operation.HasValue);
+                Assert.AreSame(error.ServiceResponse, operation.GetRawResponse());
+                Assert.AreSame(error, Assert.Throws<CodeTransparencyRegistrationException>(() => _ = operation.Value));
+                Assert.AreSame(error, Assert.ThrowsAsync<CodeTransparencyRegistrationException>(async () => await operation.UpdateStatusAsync()));
+            }
             Assert.AreEqual("8.198", error.Reference.EntryId);
             Assert.AreEqual("TransactionInvalid", error.ErrorCode);
             Assert.AreEqual(CodeTransparencyRegistrationOutcome.Invalidated, error.Outcome);
+            Assert.AreEqual(CodeTransparencyRegistrationPhase.Poll, error.Phase);
             Assert.AreEqual(2, transport.Requests.Count);
         }
 
@@ -523,6 +543,7 @@ namespace Azure.Security.CodeTransparency.Tests
             var error = Assert.ThrowsAsync<CodeTransparencyRegistrationException>(() => RegisterAsync(client, ledger: "one"));
             Assert.AreEqual("one", error.LedgerName);
             Assert.AreEqual(CodeTransparencyRegistrationOutcome.NotSubmitted, error.Outcome);
+            Assert.AreEqual(CodeTransparencyRegistrationPhase.Select, error.Phase);
             Assert.AreEqual("two", (await RegisterAsync(client)).Reference.LedgerName);
             Assert.AreEqual(new[] { A, A, B }, transport.Requests.Select(r => r.Uri.Host));
         }

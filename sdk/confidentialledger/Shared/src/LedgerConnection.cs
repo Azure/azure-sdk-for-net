@@ -156,7 +156,7 @@ namespace Azure.Security.Ledger
                 }
                 if (managed != null)
                 {
-                    managed.Phase = "Authenticate";
+                    managed.Phase = LedgerWrite.Phase.Authenticate;
                 }
                 else if (_nativeRedirects != null && message.Request.Method == RequestMethod.Post)
                 {
