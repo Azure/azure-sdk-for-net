@@ -891,9 +891,9 @@ namespace Azure.Provisioning.Cdn
         public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.AfdCustomizedCipherSuiteForTls13> CipherSuiteSetForTls13 { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class FrontDoorCustomDomainMtlsSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public abstract partial class FrontDoorCustomDomainMtlsSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
-        public FrontDoorCustomDomainMtlsSettings() { }
+        internal FrontDoorCustomDomainMtlsSettings() { }
         protected override void DefineProvisionableProperties() { }
     }
     public enum FrontDoorDeploymentStatus

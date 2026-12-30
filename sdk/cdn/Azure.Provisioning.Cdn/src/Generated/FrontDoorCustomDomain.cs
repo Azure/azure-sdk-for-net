@@ -9,6 +9,7 @@ using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.Provisioning.Cdn
 {
@@ -93,6 +94,24 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
+        /// <summary> The configuration specifying how to enable mutual TLS for the domain, including specifying allowed FQDNs and which server certificate(s) to use. </summary>
+        [CodeGenMember("MtlsSettings")]
+        public FrontDoorCustomDomainMtlsSettings MtlsSettings
+        {
+            get
+            {
+                return Properties is null ? default : Properties.MtlsSettings;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new FrontDoorCustomDomainProperties();
+                }
+                Properties.MtlsSettings = value;
+            }
+        }
+
         /// <summary> Gets the ProfileName. </summary>
         public BicepValue<string> ProfileName
         {
@@ -120,23 +139,6 @@ namespace Azure.Provisioning.Cdn
                     Properties = new FrontDoorCustomDomainProperties();
                 }
                 Properties.TlsSettings = value;
-            }
-        }
-
-        /// <summary> Gets or sets the MtlsSettings. </summary>
-        public FrontDoorCustomDomainMtlsSettings MtlsSettings
-        {
-            get
-            {
-                return Properties is null ? default : Properties.MtlsSettings;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorCustomDomainProperties();
-                }
-                Properties.MtlsSettings = value;
             }
         }
 

@@ -12,16 +12,11 @@ namespace Azure.Provisioning.Cdn
 {
     /// <summary>
     /// Contains the properties to configure mutual TLS for a custom domain with FQDN. Mutual TLS cannot be configured for custom domains with wildcard host names.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="ClientCertificateRequiredAndOriginValidatesAdvancedSettings"/>, <see cref="ClientCertificateRequiredAndValidatedAdvancedSettings"/>, <see cref="ClientCertificateValidatedIfPresentedAdvancedSettings"/>, and <see cref="CompleteMtlsPassthroughToOriginAdvancedSettings"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ClientCertificateRequiredAndOriginValidatesAdvancedSettings"/>, <see cref="ClientCertificateRequiredAndValidatedAdvancedSettings"/>, <see cref="ClientCertificateValidatedIfPresentedAdvancedSettings"/>, and <see cref="CompleteMtlsPassthroughToOriginAdvancedSettings"/>.
     /// </summary>
-    public partial class FrontDoorCustomDomainMtlsSettings : ProvisionableConstruct
+    public abstract partial class FrontDoorCustomDomainMtlsSettings : ProvisionableConstruct
     {
         private BicepValue<MtlsScenarioType> _scenario;
-
-        /// <summary> Creates a new FrontDoorCustomDomainMtlsSettings. </summary>
-        public FrontDoorCustomDomainMtlsSettings()
-        {
-        }
 
         /// <summary> Supported scenarios for establishing mTLS connection. </summary>
         internal BicepValue<MtlsScenarioType> Scenario
