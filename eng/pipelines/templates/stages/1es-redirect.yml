@@ -20,16 +20,20 @@ parameters:
 - name: oneESTemplateTag
   type: string
   default: release
-- name: UseOfficial
+- name: Use1ESOfficial
   type: boolean
   default: true
+- name: AllowAzureStorage
+  # Allows Azure Storage egress for the whole pipeline. Used to publish eval dashboard results.
+  type: boolean
+  default: false
 
 extends:
-  ${{ if and(parameters.UseOfficial, eq(parameters.oneESTemplateTag, 'canary')) }}:
+  ${{ if and(parameters.Use1ESOfficial, eq(parameters.oneESTemplateTag, 'canary')) }}:
     template: v1/1ES.Official.PipelineTemplate.yml@1ESPipelineTemplatesCanary
   ${{ elseif eq(parameters.oneESTemplateTag, 'canary') }}:
     template: v1/1ES.Unofficial.PipelineTemplate.yml@1ESPipelineTemplatesCanary
-  ${{ elseif and(parameters.UseOfficial, eq(variables['System.TeamProject'], 'internal')) }}:
+  ${{ elseif and(parameters.Use1ESOfficial, eq(variables['System.TeamProject'], 'internal')) }}:
     template: v1/1ES.Official.PipelineTemplate.yml@1ESPipelineTemplates
   ${{ else }}:
     template: v1/1ES.Unofficial.PipelineTemplate.yml@1ESPipelineTemplates
@@ -41,7 +45,10 @@ extends:
     settings:
       skipBuildTagsForGitHubPullRequests: true
       # Release jobs now publish NuGet packages through ESRP, so CFSClean can be enabled.
-      networkIsolationPolicy: Permissive, CFSClean, CFSClean2, CFSClean3
+      ${{ if parameters.AllowAzureStorage }}:
+        networkIsolationPolicy: Permissive, CFSClean, CFSClean2, CFSClean3, AzureStorage
+      ${{ else }}:
+        networkIsolationPolicy: Permissive, CFSClean, CFSClean2, CFSClean3
     sdl:
       ${{ if and(eq(variables['Build.DefinitionName'], 'net - core'), eq(variables['Build.SourceBranchName'], 'main'), eq(variables['System.TeamProject'], 'internal')) }}:
         autobaseline:
