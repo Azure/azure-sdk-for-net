@@ -11,6 +11,8 @@
 
 ### Bugs Fixed
 
+- Preserved references when copying Front Door mutual TLS settings from an existing domain or assigning settings already bound to another domain.
+
 ### Other Changes
 
 ## 1.0.0-beta.4 (2026-10-09)

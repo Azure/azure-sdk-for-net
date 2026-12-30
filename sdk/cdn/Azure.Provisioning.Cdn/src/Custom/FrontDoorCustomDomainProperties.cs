@@ -9,24 +9,45 @@ namespace Azure.Provisioning.Cdn
     {
         private FrontDoorCustomDomainMtlsSettings _mtlsSettings;
 
-        // The base model is abstract, and providing a default concrete model would enable mTLS implicitly.
+        // Keep a reference placeholder without enabling mTLS or reparenting a settings instance already in use.
         [CodeGenMember("MtlsSettings")]
         public FrontDoorCustomDomainMtlsSettings MtlsSettings
         {
-            get => _mtlsSettings;
+            get
+            {
+                Initialize();
+                return _mtlsSettings;
+            }
             set
             {
                 Initialize();
+                if (ReferenceEquals(value, _mtlsSettings))
+                {
+                    return;
+                }
                 if (value is null)
                 {
-                    ProvisionableProperties.Remove(nameof(MtlsSettings));
-                    _mtlsSettings = null;
+                    _mtlsSettings = DefineModelProperty<FrontDoorCustomDomainMtlsSettings>(
+                        nameof(MtlsSettings), ["mtlsSettings"], new FrontDoorCustomDomainMtlsSettingsReference());
+                }
+                else if (((IBicepValue)value).Self is null)
+                {
+                    AssignOrReplace(ref _mtlsSettings, value);
                 }
                 else
                 {
-                    _mtlsSettings = DefineModelProperty(nameof(MtlsSettings), ["mtlsSettings"], value);
+                    FrontDoorCustomDomainMtlsSettings reference = new FrontDoorCustomDomainMtlsSettingsReference();
+                    ((IBicepValue)reference).Assign(value);
+                    ((IBicepValue)reference).Expression = value.ToBicepExpression();
+                    AssignOrReplace(ref _mtlsSettings, reference);
                 }
             }
+        }
+
+        partial void DefineAdditionalProperties()
+        {
+            _mtlsSettings = DefineModelProperty<FrontDoorCustomDomainMtlsSettings>(
+                nameof(MtlsSettings), ["mtlsSettings"], new FrontDoorCustomDomainMtlsSettingsReference());
         }
     }
 }

@@ -38,7 +38,7 @@ public class BasicCdnTests
                     Name = "MyDomain",
                     HostName = "www.contoso.com"
                 };
-                Assert.That(domain.MtlsSettings, Is.Null);
+                Assert.That(((IBicepValue)domain.MtlsSettings).IsEmpty, Is.True);
                 if (settingsType is null)
                 {
                     domain.MtlsSettings = new CompleteMtlsPassthroughToOriginAdvancedSettings();
@@ -67,6 +67,87 @@ public class BasicCdnTests
                 hostName: 'www.contoso.com'{{mtlsBicep}}
               }
             }
+            """);
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task FrontDoorCustomDomainCopiesMtlsSettingsByReference(bool existing)
+    {
+        await using Trycep test = new Trycep().Define(
+            ctx =>
+            {
+                Infrastructure infra = new();
+                CdnProfile profile = CdnProfile.FromExisting("profile", CdnProfile.ResourceVersions.V2026_10_01);
+                profile.Name = "MyFrontDoor";
+                infra.Add(profile);
+
+                FrontDoorCustomDomain source = existing
+                    ? FrontDoorCustomDomain.FromExisting("source", FrontDoorCustomDomain.ResourceVersions.V2026_10_01)
+                    : new("source", FrontDoorCustomDomain.ResourceVersions.V2026_10_01);
+                source.Parent = profile;
+                source.Name = "SourceDomain";
+                if (!existing)
+                {
+                    source.HostName = "source.contoso.com";
+                    source.MtlsSettings = new ClientCertificateRequiredAndValidatedAdvancedSettings();
+                    source.MtlsSettings = source.MtlsSettings;
+                }
+                infra.Add(source);
+
+                FrontDoorCustomDomain target = new("target", FrontDoorCustomDomain.ResourceVersions.V2026_10_01)
+                {
+                    Parent = profile,
+                    Name = "TargetDomain",
+                    HostName = "target.contoso.com",
+                    MtlsSettings = new CompleteMtlsPassthroughToOriginAdvancedSettings()
+                };
+                target.MtlsSettings = source.MtlsSettings;
+                infra.Add(target);
+
+                if (!existing)
+                {
+                    ClientCertificateRequiredAndValidatedAdvancedSettings sourceSettings =
+                        (ClientCertificateRequiredAndValidatedAdvancedSettings)source.MtlsSettings;
+                    infra.Add(new ProvisioningOutput("revocationCheck", typeof(string))
+                    {
+                        Value = sourceSettings.CertificateRevocationCheck
+                    });
+                }
+                return infra;
+            });
+
+        string sourceProperties = existing ? "" :
+            """
+
+              properties: {
+                hostName: 'source.contoso.com'
+                mtlsSettings: {
+                  scenario: 'ClientCertificateRequiredAndValidated'
+                }
+              }
+            """;
+        string output = existing ? "" :
+            "\n\noutput revocationCheck string = source.properties.mtlsSettings.certificateRevocationCheck";
+        test.Compare(
+            $$"""
+            resource profile 'Microsoft.Cdn/profiles@2026-10-01' existing = {
+              name: 'MyFrontDoor'
+            }
+
+            resource source 'Microsoft.Cdn/profiles/customDomains@2026-10-01'{{(existing ? " existing" : "")}} = {
+              name: 'SourceDomain'
+              parent: profile{{sourceProperties}}
+            }
+
+            resource target 'Microsoft.Cdn/profiles/customDomains@2026-10-01' = {
+              name: 'TargetDomain'
+              parent: profile
+              properties: {
+                hostName: 'target.contoso.com'
+                mtlsSettings: source.properties.mtlsSettings
+              }
+            }{{output}}
             """);
     }
 
