@@ -6,7 +6,11 @@
 
 ### Breaking Changes
 
+- `UseEntraAuthentication` and `UseEntraAuthenticationAsync` now require `SSL Mode=VerifyFull`. An `InvalidOperationException` is thrown during configuration, and again before a token is released to a connection, if any other SSL mode (`Disable`, `Allow`, `Prefer`, `Require`, `VerifyCA`) is used. This prevents the Entra access token from being sent over plaintext or unverified TLS connections where it could be intercepted.
+
 ### Bugs Fixed
+
+- Updated README and samples to use `SSL Mode=VerifyFull` instead of `SSL Mode=Require`, which does not validate the server certificate.
 
 ### Other Changes
 

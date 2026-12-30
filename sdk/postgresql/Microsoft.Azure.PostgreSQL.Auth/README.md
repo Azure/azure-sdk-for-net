@@ -27,7 +27,7 @@ This library extends the Npgsql `NpgsqlDataSourceBuilder` with Entra ID authenti
 
 ```C# Snippet:PostgreSqlAuth_ReadMe_Authenticate
 var credential = new DefaultAzureCredential();
-var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require");
+var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull");
 builder.UseEntraAuthentication(credential);
 ```
 
@@ -38,6 +38,10 @@ builder.UseEntraAuthentication(credential);
 The library configures token-based authentication by:
 1. Extracting the username from the Entra ID token claims
 2. Setting up a password provider that supplies fresh tokens for each connection
+
+### Transport security
+
+The Entra ID access token is a bearer credential that is sent to the server as the password. To prevent it from being intercepted or sent to an impersonating server, the library requires `SSL Mode=VerifyFull`, which encrypts the connection and validates both the server certificate chain and host name. Any other SSL mode (including `Require`, which does not validate the certificate) causes `UseEntraAuthentication`/`UseEntraAuthenticationAsync` and each connection attempt to fail with an `InvalidOperationException` before a token is released.
 
 ### Supported identity types
 
@@ -64,7 +68,7 @@ The `UseEntraAuthentication` and `UseEntraAuthenticationAsync` extension methods
 
 ```C# Snippet:PostgreSqlAuth_ReadMe_Sync
 var credential = new DefaultAzureCredential();
-var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require");
+var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull");
 builder.UseEntraAuthentication(credential);
 ```
 
@@ -72,7 +76,7 @@ builder.UseEntraAuthentication(credential);
 
 ```C# Snippet:PostgreSqlAuth_ReadMe_Async
 var credential = new DefaultAzureCredential();
-var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require");
+var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull");
 await builder.UseEntraAuthenticationAsync(credential);
 ```
 
@@ -81,6 +85,7 @@ await builder.UseEntraAuthenticationAsync(credential);
 ### Common errors
 
 - **"Could not determine username from token claims"** — The token does not contain a recognized username claim. Ensure the identity has the correct permissions and the token contains one of: `upn`, `xms_mirid`, `preferred_username`, or `unique_name`.
+- **"Entra ID authentication requires 'SSL Mode=VerifyFull'"** — The connection string does not enforce verified TLS. Set `SSL Mode=VerifyFull` so the access token is only sent to a server whose identity has been verified.
 - **`NotSupportedException` when calling `Build()`** — A password is already set in the connection string. Remove the `Password` parameter when using Entra ID authentication.
 
 ### Logging

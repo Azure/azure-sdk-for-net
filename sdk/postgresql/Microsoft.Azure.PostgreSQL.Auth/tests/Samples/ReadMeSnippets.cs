@@ -22,7 +22,7 @@ namespace Microsoft.Azure.PostgreSQL.Auth.Tests.Samples
 
 #if SNIPPET
             var credential = new DefaultAzureCredential();
-            var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require");
+            var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull");
 #else
             var credential = new TestTokenCredential(PostgreSqlTestEnvironment.CreateValidJwtToken(PostgreSqlTestEnvironment.EntraUser));
             var builder = new NpgsqlDataSourceBuilder("Host=localhost;Database=testdb");
@@ -39,7 +39,7 @@ namespace Microsoft.Azure.PostgreSQL.Auth.Tests.Samples
 
 #if SNIPPET
             var credential = new DefaultAzureCredential();
-            var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require");
+            var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull");
 #else
             var credential = new TestTokenCredential(PostgreSqlTestEnvironment.CreateValidJwtToken(PostgreSqlTestEnvironment.EntraUser));
             var builder = new NpgsqlDataSourceBuilder("Host=localhost;Database=testdb");
@@ -56,7 +56,7 @@ namespace Microsoft.Azure.PostgreSQL.Auth.Tests.Samples
 
 #if SNIPPET
             var credential = new DefaultAzureCredential();
-            var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require");
+            var builder = new NpgsqlDataSourceBuilder("Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull");
 #else
             var credential = new TestTokenCredential(PostgreSqlTestEnvironment.CreateValidJwtToken(PostgreSqlTestEnvironment.EntraUser));
             var builder = new NpgsqlDataSourceBuilder("Host=localhost;Database=testdb");
