@@ -196,6 +196,28 @@ Describe 'Assert-PrReReviewReadCoverage' {
         }
     }
 
+    It 'allows skipping optional placeholder markers such as omitted API listings' {
+        $markers = New-ReviewInputMarkers $script:Paths
+        $markers.Files[2].optional = $true
+        [IO.File]::WriteAllText($markers.Path, (ConvertTo-Json @{ headSha = 'abc1234'; files = $markers.Files } -Depth 10))
+        $log = New-SessionLog @(
+            (New-ToolResult "$(New-PatchRead $markers.Files[0])`n$(New-PatchRead $markers.Files[1])")
+        )
+        $result = Assert-PrReReviewReadCoverage $script:CompleteOutput -MarkersPath $markers.Path -SessionLogPath $log
+        $result | Should -Match 'all 2 exported patches'
+    }
+
+    It 'does not treat a non-boolean optional field as optional' {
+        $markers = New-ReviewInputMarkers $script:Paths
+        $markers.Files[2].optional = 'true'
+        [IO.File]::WriteAllText($markers.Path, (ConvertTo-Json @{ headSha = 'abc1234'; files = $markers.Files } -Depth 10))
+        $log = New-SessionLog @(
+            (New-ToolResult "$(New-PatchRead $markers.Files[0])`n$(New-PatchRead $markers.Files[1])")
+        )
+        { Assert-PrReReviewReadCoverage $script:CompleteOutput -MarkersPath $markers.Path -SessionLogPath $log } |
+            Should -Throw -ExpectedMessage '*2 of 3*Azure.Widgets.net8.0.cs*'
+    }
+
     It 'leaves a run that submitted no review to terminal validation' {
         $markers = New-ReviewInputMarkers $script:Paths
         $output = New-AgentOutput @(@{ type = 'report_incomplete'; reason = 'Time limit close after 1 of 3 files.' })

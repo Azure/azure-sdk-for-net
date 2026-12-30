@@ -300,6 +300,7 @@ function Assert-PrReReviewReadCoverage {
             }
         }
     }
+    $requiredFiles = @($files | Where-Object { !($_.optional -is [bool] -and $_.optional) })
 
     # Check for ordinary missed or truncated reads. The agent can influence its session log,
     # so these matches are not tamper-proof evidence and cannot establish comprehension.
@@ -316,7 +317,7 @@ function Assert-PrReReviewReadCoverage {
     }
 
     $unread = @(
-        foreach ($file in $files) {
+        foreach ($file in $requiredFiles) {
             foreach ($chunk in $file.chunks) {
                 $expected = $chunk.content.TrimEnd([char[]]"`r`n")
                 if (!@($results | Where-Object { $_.Contains($expected, [StringComparison]::Ordinal) -or (Test-PrReReviewMaskedRead $_ $expected) }).Count) {
@@ -329,9 +330,9 @@ function Assert-PrReReviewReadCoverage {
     if ($unread.Count -gt 0) {
         $listed = ($unread | Select-Object -First 10) -join ', '
         if ($unread.Count -gt 10) { $listed += ", and $($unread.Count - 10) more" }
-        throw "The agent's tool log contains complete content for $($files.Count - $unread.Count) of $($files.Count) exported patches; missing: $listed. A re-review that did not read every changed file must call report_incomplete instead of submitting a review."
+        throw "The agent's tool log contains complete content for $($requiredFiles.Count - $unread.Count) of $($requiredFiles.Count) exported patches; missing: $listed. A re-review that did not read every changed file must call report_incomplete instead of submitting a review."
     }
-    return "Read coverage check passed: the agent's tool log contains all $($files.Count) exported patches. This check is not tamper-proof."
+    return "Read coverage check passed: the agent's tool log contains all $($requiredFiles.Count) exported patches. This check is not tamper-proof."
 }
 
 function Test-PrReReviewReplayCommit {
