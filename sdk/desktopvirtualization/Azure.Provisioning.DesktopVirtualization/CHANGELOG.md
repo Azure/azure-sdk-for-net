@@ -10,7 +10,6 @@
 ### Breaking Changes
 
 - Renamed `VirtualApplication.ShortcutsExtensionPutShortcutOnDesktop` to `VirtualApplication.ShortcutsExtensionShouldPutShortcutOnDesktop`.
-- Changed `VirtualApplicationGroup.DeploymentScope` from `ReadOnlyDeploymentScope` to `DesktopVirtualizationDeploymentScope` and removed `ReadOnlyDeploymentScope`.
 - Removed the `V2026_04_01_PREVIEW` resource-version fields. Use `V2026_09_01_PREVIEW`, or `V2026_04_16` where available.
 
 ### Bugs Fixed
