@@ -5,18 +5,17 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.ServiceNetworking
 {
     /// <summary> Association Properties. </summary>
-    internal partial class AssociationProperties : ProvisionableConstruct
+    public partial class AssociationProperties : ProvisionableConstruct
     {
-        private BicepValue<TrafficControllerAssociationType> _associationType;
+        private BicepValue<AssociationType> _associationType;
         private AssociationSubnet _subnet;
-        private BicepValue<ServiceNetworkingProvisioningState> _provisioningState;
+        private BicepValue<ProvisioningState> _provisioningState;
 
         /// <summary> Creates a new AssociationProperties. </summary>
         public AssociationProperties()
@@ -24,7 +23,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets or sets the AssociationType. </summary>
-        public BicepValue<TrafficControllerAssociationType> AssociationType
+        public BicepValue<AssociationType> AssociationType
         {
             get
             {
@@ -54,7 +53,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<ServiceNetworkingProvisioningState> ProvisioningState
+        public BicepValue<ProvisioningState> ProvisioningState
         {
             get
             {
@@ -64,7 +63,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> SubnetId
+        public BicepValue<string> SubnetId
         {
             get
             {
@@ -84,9 +83,9 @@ namespace Azure.Provisioning.ServiceNetworking
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _associationType = DefineProperty<TrafficControllerAssociationType>(nameof(AssociationType), new string[] { "associationType" }, isRequired: true);
+            _associationType = DefineProperty<AssociationType>(nameof(AssociationType), new string[] { "associationType" }, isRequired: true);
             _subnet = DefineModelProperty<AssociationSubnet>(nameof(Subnet), new string[] { "subnet" });
-            _provisioningState = DefineProperty<ServiceNetworkingProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
+            _provisioningState = DefineProperty<ProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

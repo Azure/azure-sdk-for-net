@@ -14,9 +14,9 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.ServiceNetworking
 {
     /// <summary> SecurityPolicy Subresource of Traffic Controller. </summary>
-    public partial class ApplicationGatewayForContainersSecurityPolicy : ProvisionableResource
+    public partial class SecurityPolicy : ProvisionableResource
     {
-        private BicepValue<ResourceIdentifier> _id;
+        private BicepValue<string> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
         private BicepDictionary<string> _tags;
@@ -24,15 +24,15 @@ namespace Azure.Provisioning.ServiceNetworking
         private SecurityPolicyProperties _properties;
         private ProvisioningResourceReference<TrafficController> _parent;
 
-        /// <summary> Creates a new ApplicationGatewayForContainersSecurityPolicy. </summary>
+        /// <summary> Creates a new SecurityPolicy. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ApplicationGatewayForContainersSecurityPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceNetworking/trafficControllers/securityPolicies", resourceVersion ?? "2025-01-01")
+        public SecurityPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceNetworking/trafficControllers/securityPolicies", resourceVersion ?? "2025-01-01")
         {
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<ResourceIdentifier> Id
+        public BicepValue<string> Id
         {
             get
             {
@@ -97,7 +97,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal SecurityPolicyProperties Properties
+        public SecurityPolicyProperties Properties
         {
             get
             {
@@ -126,54 +126,11 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
-        /// <summary> Gets the PolicyType. </summary>
-        public BicepValue<ApplicationGatewayForContainersSecurityPolicyType> PolicyType
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new SecurityPolicyProperties();
-                }
-                return Properties.PolicyType;
-            }
-        }
-
-        /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<ServiceNetworkingProvisioningState> ProvisioningState
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new SecurityPolicyProperties();
-                }
-                return Properties.ProvisioningState;
-            }
-        }
-
-        /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> WafPolicyId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.WafPolicyId;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new SecurityPolicyProperties();
-                }
-                Properties.WafPolicyId = value;
-            }
-        }
-
-        /// <summary> Define all the provisionable properties for ApplicationGatewayForContainersSecurityPolicy. </summary>
+        /// <summary> Define all the provisionable properties for SecurityPolicy. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
+            _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
@@ -183,17 +140,17 @@ namespace Azure.Provisioning.ServiceNetworking
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing ApplicationGatewayForContainersSecurityPolicy. </summary>
+        /// <summary> Creates a reference to an existing SecurityPolicy. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static ApplicationGatewayForContainersSecurityPolicy FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static SecurityPolicy FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            ApplicationGatewayForContainersSecurityPolicy result = new ApplicationGatewayForContainersSecurityPolicy(bicepIdentifier, resourceVersion);
+            SecurityPolicy result = new SecurityPolicy(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for ApplicationGatewayForContainersSecurityPolicy that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for SecurityPolicy that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary> Get the requirements for naming this resource. </summary>

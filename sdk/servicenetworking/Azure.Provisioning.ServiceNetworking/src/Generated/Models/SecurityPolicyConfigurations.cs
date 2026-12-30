@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -37,7 +36,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> WafSecurityPolicyId
+        public BicepValue<string> WafSecurityPolicyId
         {
             get
             {

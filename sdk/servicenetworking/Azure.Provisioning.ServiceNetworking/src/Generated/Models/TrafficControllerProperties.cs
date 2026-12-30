@@ -5,22 +5,20 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
-using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.ServiceNetworking
 {
     /// <summary> Traffic Controller Properties. </summary>
-    internal partial class TrafficControllerProperties : ProvisionableConstruct
+    public partial class TrafficControllerProperties : ProvisionableConstruct
     {
         private BicepList<string> _configurationEndpoints;
-        private BicepList<SubResource> _frontends;
-        private BicepList<SubResource> _associations;
-        private BicepList<SubResource> _securityPolicies;
+        private BicepList<ResourceId> _frontends;
+        private BicepList<ResourceId> _associations;
+        private BicepList<ResourceId> _securityPolicies;
         private SecurityPolicyConfigurations _securityPolicyConfigurations;
-        private BicepValue<ServiceNetworkingProvisioningState> _trafficControllerProvisioningState;
+        private BicepValue<ProvisioningState> _provisioningState;
 
         /// <summary> Creates a new TrafficControllerProperties. </summary>
         public TrafficControllerProperties()
@@ -38,7 +36,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the Frontends. </summary>
-        public BicepList<SubResource> Frontends
+        public BicepList<ResourceId> Frontends
         {
             get
             {
@@ -48,7 +46,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the Associations. </summary>
-        public BicepList<SubResource> Associations
+        public BicepList<ResourceId> Associations
         {
             get
             {
@@ -58,7 +56,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the SecurityPolicies. </summary>
-        public BicepList<SubResource> SecurityPolicies
+        public BicepList<ResourceId> SecurityPolicies
         {
             get
             {
@@ -82,18 +80,18 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
-        /// <summary> Gets the TrafficControllerProvisioningState. </summary>
-        public BicepValue<ServiceNetworkingProvisioningState> TrafficControllerProvisioningState
+        /// <summary> Gets the ProvisioningState. </summary>
+        public BicepValue<ProvisioningState> ProvisioningState
         {
             get
             {
                 Initialize();
-                return _trafficControllerProvisioningState;
+                return _provisioningState;
             }
         }
 
         /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> WafSecurityPolicyId
+        public BicepValue<string> WafSecurityPolicyId
         {
             get
             {
@@ -114,11 +112,11 @@ namespace Azure.Provisioning.ServiceNetworking
         {
             base.DefineProvisionableProperties();
             _configurationEndpoints = DefineListProperty<string>(nameof(ConfigurationEndpoints), new string[] { "configurationEndpoints" }, isOutput: true);
-            _frontends = DefineListProperty<SubResource>(nameof(Frontends), new string[] { "frontends" }, isOutput: true);
-            _associations = DefineListProperty<SubResource>(nameof(Associations), new string[] { "associations" }, isOutput: true);
-            _securityPolicies = DefineListProperty<SubResource>(nameof(SecurityPolicies), new string[] { "securityPolicies" }, isOutput: true);
+            _frontends = DefineListProperty<ResourceId>(nameof(Frontends), new string[] { "frontends" }, isOutput: true);
+            _associations = DefineListProperty<ResourceId>(nameof(Associations), new string[] { "associations" }, isOutput: true);
+            _securityPolicies = DefineListProperty<ResourceId>(nameof(SecurityPolicies), new string[] { "securityPolicies" }, isOutput: true);
             _securityPolicyConfigurations = DefineModelProperty<SecurityPolicyConfigurations>(nameof(SecurityPolicyConfigurations), new string[] { "securityPolicyConfigurations" });
-            _trafficControllerProvisioningState = DefineProperty<ServiceNetworkingProvisioningState>(nameof(TrafficControllerProvisioningState), new string[] { "provisioningState" }, isOutput: true);
+            _provisioningState = DefineProperty<ProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

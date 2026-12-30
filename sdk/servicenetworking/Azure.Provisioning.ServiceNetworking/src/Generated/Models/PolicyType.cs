@@ -10,7 +10,7 @@ using System.Runtime.Serialization;
 namespace Azure.Provisioning.ServiceNetworking
 {
     /// <summary> Policy Type of the Security Policy. </summary>
-    public enum ApplicationGatewayForContainersSecurityPolicyType
+    public enum PolicyType
     {
         /// <summary> Policy of Type WAF. </summary>
         [DataMember(Name = "waf")]

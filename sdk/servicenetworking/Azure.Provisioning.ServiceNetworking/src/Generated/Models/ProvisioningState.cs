@@ -8,7 +8,7 @@
 namespace Azure.Provisioning.ServiceNetworking
 {
     /// <summary> Resource Provisioning State Enum. </summary>
-    public enum ServiceNetworkingProvisioningState
+    public enum ProvisioningState
     {
         /// <summary> Resource in Provisioning State. </summary>
         Provisioning = 0,

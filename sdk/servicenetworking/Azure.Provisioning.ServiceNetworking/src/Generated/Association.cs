@@ -13,26 +13,26 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.ServiceNetworking
 {
-    /// <summary> Frontend Sub Resource of Traffic Controller. </summary>
-    public partial class TrafficControllerFrontend : ProvisionableResource
+    /// <summary> Association Subresource of Traffic Controller. </summary>
+    public partial class Association : ProvisionableResource
     {
-        private BicepValue<ResourceIdentifier> _id;
+        private BicepValue<string> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
         private BicepDictionary<string> _tags;
         private BicepValue<AzureLocation> _location;
-        private FrontendProperties _properties;
+        private AssociationProperties _properties;
         private ProvisioningResourceReference<TrafficController> _parent;
 
-        /// <summary> Creates a new TrafficControllerFrontend. </summary>
+        /// <summary> Creates a new Association. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public TrafficControllerFrontend(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceNetworking/trafficControllers/frontends", resourceVersion ?? "2025-01-01")
+        public Association(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceNetworking/trafficControllers/associations", resourceVersion ?? "2025-01-01")
         {
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<ResourceIdentifier> Id
+        public BicepValue<string> Id
         {
             get
             {
@@ -97,7 +97,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal FrontendProperties Properties
+        public AssociationProperties Properties
         {
             get
             {
@@ -126,57 +126,31 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
-        /// <summary> Gets the Fqdn. </summary>
-        public BicepValue<string> Fqdn
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new FrontendProperties();
-                }
-                return Properties.Fqdn;
-            }
-        }
-
-        /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<ServiceNetworkingProvisioningState> ProvisioningState
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new FrontendProperties();
-                }
-                return Properties.ProvisioningState;
-            }
-        }
-
-        /// <summary> Define all the provisionable properties for TrafficControllerFrontend. </summary>
+        /// <summary> Define all the provisionable properties for Association. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
+            _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
             _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isRequired: true);
-            _properties = DefineModelProperty<FrontendProperties>(nameof(Properties), new string[] { "properties" });
+            _properties = DefineModelProperty<AssociationProperties>(nameof(Properties), new string[] { "properties" });
             _parent = new ProvisioningResourceReference<TrafficController>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing TrafficControllerFrontend. </summary>
+        /// <summary> Creates a reference to an existing Association. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static TrafficControllerFrontend FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static Association FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            TrafficControllerFrontend result = new TrafficControllerFrontend(bicepIdentifier, resourceVersion);
+            Association result = new Association(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for TrafficControllerFrontend that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for Association that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary> Get the requirements for naming this resource. </summary>

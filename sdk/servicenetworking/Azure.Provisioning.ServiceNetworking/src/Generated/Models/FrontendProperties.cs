@@ -11,10 +11,10 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.ServiceNetworking
 {
     /// <summary> Frontend Properties. </summary>
-    internal partial class FrontendProperties : ProvisionableConstruct
+    public partial class FrontendProperties : ProvisionableConstruct
     {
         private BicepValue<string> _fqdn;
-        private BicepValue<ServiceNetworkingProvisioningState> _provisioningState;
+        private BicepValue<ProvisioningState> _provisioningState;
 
         /// <summary> Creates a new FrontendProperties. </summary>
         public FrontendProperties()
@@ -32,7 +32,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<ServiceNetworkingProvisioningState> ProvisioningState
+        public BicepValue<ProvisioningState> ProvisioningState
         {
             get
             {
@@ -46,7 +46,7 @@ namespace Azure.Provisioning.ServiceNetworking
         {
             base.DefineProvisionableProperties();
             _fqdn = DefineProperty<string>(nameof(Fqdn), new string[] { "fqdn" }, isOutput: true);
-            _provisioningState = DefineProperty<ServiceNetworkingProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
+            _provisioningState = DefineProperty<ProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

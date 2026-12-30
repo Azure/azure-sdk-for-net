@@ -10,7 +10,7 @@ using System.Runtime.Serialization;
 namespace Azure.Provisioning.ServiceNetworking
 {
     /// <summary> Association Type Enum. </summary>
-    public enum TrafficControllerAssociationType
+    public enum AssociationType
     {
         /// <summary> Association of Type Subnet. </summary>
         [DataMember(Name = "subnets")]
