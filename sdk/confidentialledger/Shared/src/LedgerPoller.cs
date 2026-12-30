@@ -88,12 +88,13 @@ namespace Azure.Security.Ledger
                         await budget.DelayAsync(nextPoll - now, async).ConfigureAwait(false);
                     }
                     using var attempt = budget.StartAttempt(out LedgerRequest request);
-                    LedgerEventSource.Log.Routing(ledger.Name, "Poll", ++polls);
+                    polls++;
+                    _write.Options.Log?.Routing(ledger.Name, "Poll", polls, _write.CorrelationId);
                     Exception cause = null;
                     try
                     {
                         using HttpMessage message = _createPoll();
-                        message.Request.ClientRequestId = _write.DefaultRequestId;
+                        message.Request.ClientRequestId = _write.CorrelationId;
                         await request.SendAsync(ledger, message, async, attempt.Token).ConfigureAwait(false);
                     }
                     catch (LedgerConnection.LedgerThrottledException)
@@ -122,8 +123,8 @@ namespace Azure.Security.Ledger
                     bool retry = (identity || request.Dispatched) &&
                         (LedgerRequest.IsTransientStatus(status) || LedgerWrite.IsTransportFailure(cause) && (status == 0 || status / 100 == 2));
                     unavailable = identity ? status == 404 : retry;
-                    LedgerEventSource.Log.Result(ledger.Name, request.Phase, unavailable ? "Unavailable" : "Poll", status,
-                        (long)(_write.Options.Clock() - now).TotalMilliseconds, _write.RequestId);
+                    _write.Options.Log?.Result(ledger.Name, request.Phase, unavailable ? "Unavailable" : "Poll", status,
+                        (long)(_write.Options.Clock() - now).TotalMilliseconds, _write.RequestId, _write.CorrelationId);
                     if (retry)
                     {
                         pending = 0;
@@ -143,7 +144,7 @@ namespace Azure.Security.Ledger
                         _value = _readResult(response);
                         if (HasValue || !wait)
                         {
-                            LedgerEventSource.Log.Routing(ledger.Name, HasValue ? "Completed" : "Pending", polls);
+                            _write.Options.Log?.Routing(ledger.Name, HasValue ? "Completed" : "Pending", polls, _write.CorrelationId);
                             return response;
                         }
                         pending++;
@@ -166,7 +167,7 @@ namespace Azure.Security.Ledger
                         delay = backoff > delay ? backoff : delay;
                     }
                     delay = delay < retryAfter ? retryAfter : delay;
-                    LedgerEventSource.Log.Delay("Poll", (long)delay.TotalMilliseconds, _write.RequestId);
+                    _write.Options.Log?.Delay("Poll", (long)delay.TotalMilliseconds, _write.RequestId, _write.CorrelationId);
                     await budget.DelayAsync(delay, async).ConfigureAwait(false);
                 }
                 return RawResponse;
@@ -177,9 +178,9 @@ namespace Azure.Security.Ledger
                     (unavailable || pending >= 2 && (e is TimeoutException || budget.Token.IsCancellationRequested)))
                 {
                     ledger.MarkUnavailable(_write.Options.Clock());
-                    LedgerEventSource.Log.Routing(ledger.Name, "Completion outage", polls);
+                    _write.Options.Log?.Routing(ledger.Name, "Completion outage", polls, _write.CorrelationId);
                 }
-                LedgerEventSource.Log.Routing(ledger.Name, cancellationToken.IsCancellationRequested ? "Canceled" : _write.Outcome.ToString(), polls);
+                _write.Options.Log?.Routing(ledger.Name, cancellationToken.IsCancellationRequested ? "Canceled" : _write.Outcome.ToString(), polls, _write.CorrelationId);
                 scope.Failed(e.GetType().Name);
                 if (e is RequestFailedException || e is OperationCanceledException { InnerException: RequestFailedException })
                 {

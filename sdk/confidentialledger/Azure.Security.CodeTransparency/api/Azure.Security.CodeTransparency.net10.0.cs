@@ -144,7 +144,7 @@ namespace Azure.Security.CodeTransparency
     }
     public sealed partial class CodeTransparencyRegistrationException : Azure.RequestFailedException
     {
-        internal CodeTransparencyRegistrationException() : base (default(string)) { }
+        public CodeTransparencyRegistrationException(Azure.RequestFailedException failure, Azure.Security.CodeTransparency.CodeTransparencyRegistrationOutcome outcome, string phase, Azure.Security.CodeTransparency.CodeTransparencyEntryReference reference = null, string ledgerName = null, string entryId = null, System.Collections.Generic.IEnumerable<string> uncertainAttempts = null) : base (default(string)) { }
         public string EntryId { get { throw null; } }
         public string LedgerName { get { throw null; } }
         public Azure.Security.CodeTransparency.CodeTransparencyRegistrationOutcome Outcome { get { throw null; } }
@@ -213,6 +213,7 @@ namespace Azure.Security.CodeTransparency
     {
         public CodeTransparencySetClientOptions(Azure.Security.CodeTransparency.CodeTransparencySetClientOptions.ServiceVersion version = Azure.Security.CodeTransparency.CodeTransparencySetClientOptions.ServiceVersion.V2026_03_26) { }
         public System.TimeSpan AttemptTimeout { get { throw null; } set { } }
+        public Azure.Core.DiagnosticsOptions Diagnostics { get { throw null; } }
         public System.TimeSpan FailedLedgerSkipDuration { get { throw null; } set { } }
         public bool IsAmbiguousWriteRetryEnabled { get { throw null; } set { } }
         public int MaxAdditionalPasses { get { throw null; } set { } }

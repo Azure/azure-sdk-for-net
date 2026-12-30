@@ -11,6 +11,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.TestFramework;
+using Moq;
 using NUnit.Framework;
 
 namespace Azure.Security.CodeTransparency.Tests
@@ -116,6 +117,27 @@ namespace Azure.Security.CodeTransparency.Tests
                 Assert.IsTrue(request.Headers.TryGetValue("Authorization", out string authorization));
                 Assert.AreEqual("Bearer " + (post ? firstToken : jwt.Key), authorization);
             }
+        }
+
+        [Test]
+        public void MockedUncertainFailurePreservesEveryAttemptForReconciliation()
+        {
+            var attempts = new[] { "one", "two", "one" };
+            var error = new CodeTransparencyRegistrationException(new RequestFailedException(503, "Unavailable"),
+                CodeTransparencyRegistrationOutcome.Uncertain, "Submit", ledgerName: "one", uncertainAttempts: attempts);
+            attempts[0] = "changed";
+            var client = new Mock<CodeTransparencySetClient>();
+            client.Setup(c => c.CreateEntryAsync(WaitUntil.Started, Statement, default)).ThrowsAsync(error);
+
+            CodeTransparencyRegistrationException recorded = null;
+            Assert.ThrowsAsync<CodeTransparencyRegistrationException>(() => Samples.LedgerSetSamples.RegisterAndVerifyAsync(
+                client.Object, Statement, (_, _) => throw new InvalidOperationException(), ex => recorded = ex, default));
+            Assert.AreEqual(CodeTransparencyRegistrationOutcome.Uncertain, recorded.Outcome);
+            Assert.AreEqual("Submit", recorded.Phase);
+            Assert.AreEqual(503, recorded.Status);
+            Assert.AreEqual("one", recorded.LedgerName);
+            Assert.IsNull(recorded.Reference);
+            Assert.AreEqual(new[] { "one", "two", "one" }, recorded.UncertainAttempts);
         }
 
         [Test]

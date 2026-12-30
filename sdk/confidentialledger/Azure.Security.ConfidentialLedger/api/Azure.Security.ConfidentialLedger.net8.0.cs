@@ -240,6 +240,7 @@ namespace Azure.Security.ConfidentialLedger
     {
         public ConfidentialLedgerSetClientOptions(Azure.Security.ConfidentialLedger.ConfidentialLedgerSetClientOptions.ServiceVersion version = Azure.Security.ConfidentialLedger.ConfidentialLedgerSetClientOptions.ServiceVersion.V2026_02_23) { }
         public System.TimeSpan AttemptTimeout { get { throw null; } set { } }
+        public Azure.Core.DiagnosticsOptions Diagnostics { get { throw null; } }
         public System.TimeSpan FailedLedgerSkipDuration { get { throw null; } set { } }
         public bool IsAmbiguousWriteRetryEnabled { get { throw null; } set { } }
         public int MaxAdditionalPasses { get { throw null; } set { } }
@@ -255,7 +256,7 @@ namespace Azure.Security.ConfidentialLedger
     }
     public sealed partial class ConfidentialLedgerWriteException : Azure.RequestFailedException
     {
-        internal ConfidentialLedgerWriteException() : base (default(string)) { }
+        public ConfidentialLedgerWriteException(Azure.RequestFailedException failure, Azure.Security.ConfidentialLedger.ConfidentialLedgerWriteOutcome outcome, string phase, Azure.Security.ConfidentialLedger.ConfidentialLedgerEntryReference reference = null, string ledgerName = null, string transactionId = null, System.Collections.Generic.IEnumerable<string> uncertainAttempts = null) : base (default(string)) { }
         public string LedgerName { get { throw null; } }
         public Azure.Security.ConfidentialLedger.ConfidentialLedgerWriteOutcome Outcome { get { throw null; } }
         public string Phase { get { throw null; } }

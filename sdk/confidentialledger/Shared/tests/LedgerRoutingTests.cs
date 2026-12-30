@@ -54,7 +54,7 @@ namespace Azure.Security.Ledger.Tests
         private LedgerSet<LedgerConnection> Create(MockTransport transport, params (Uri, bool)[] destinations)
         {
             _options.TestTransport = _ => transport;
-            return new LedgerSet<LedgerConnection>(destinations, _options,
+            return new LedgerSet<LedgerConnection>(destinations, _options.Snapshot(),
                 (uri, settings) => new LedgerConnection(uri, settings, uri == A ? _firstIdentity : null, null), member => member,
                 (write, e) => new RequestFailedException(write.Status, write.Message, e), LedgerWrite.ReadJsonError);
         }
@@ -125,6 +125,57 @@ namespace Azure.Security.Ledger.Tests
             Assert.IsTrue(events.Any(e => e.Contains("one Submit: Uncertain") && e.Contains(requestId)));
             Assert.IsTrue(events.Any(e => e.Contains("two Submit: Accepted") && e.Contains(requestId)));
             Assert.IsFalse(events.Any(e => e.Contains("statement") || e.Contains("response-body") || e.Contains("3.42")));
+        }
+
+        [Test]
+        [NonParallelizable]
+        public async Task DiagnosticsSnapshotKeepsUserAgentAndLoggingSettingsLocalToTheSet()
+        {
+            var defaults = ClientOptions.Default.Diagnostics;
+            bool previous = defaults.IsLoggingContentEnabled;
+            try
+            {
+                defaults.IsLoggingContentEnabled = true;
+                defaults.LoggedHeaderNames.Add("x-test-global");
+                defaults.LoggedQueryParameters.Add("global-test");
+                _options = new LedgerSetOptions();
+                var diagnostics = _options.Diagnostics;
+                diagnostics.ApplicationId = "ledger-test";
+                diagnostics.IsTelemetryEnabled = true;
+                diagnostics.IsLoggingEnabled = false;
+                diagnostics.LoggedHeaderNames.Add("x-test-local");
+                diagnostics.LoggedQueryParameters.Add("local-test");
+
+                var transport = new MockTransport(Accepted());
+                using var set = Create(transport, (A, true));
+                diagnostics.ApplicationId = "changed";
+                diagnostics.IsLoggingEnabled = true;
+                diagnostics.LoggedHeaderNames.Clear();
+                diagnostics.LoggedQueryParameters.Clear();
+
+                var events = new ConcurrentQueue<string>();
+                using var listener = new AzureEventSourceListener((data, message) =>
+                {
+                    if (data.EventSource == LedgerEventSource.Log)
+                    {
+                        events.Enqueue(message);
+                    }
+                }, EventLevel.Informational);
+                await SubmitAsync(set);
+                Assert.IsEmpty(events);
+                Assert.IsTrue(transport.SingleRequest.Headers.TryGetValue("User-Agent", out string userAgent));
+                StringAssert.StartsWith("ledger-test ", userAgent);
+                var applied = set.Get("one").Connection.Options.Diagnostics;
+                Assert.IsFalse(applied.IsLoggingContentEnabled);
+                Assert.That(applied.LoggedHeaderNames, Does.Contain("x-test-local").And.Not.Contain("x-test-global"));
+                Assert.That(applied.LoggedQueryParameters, Does.Contain("local-test").And.Not.Contain("global-test"));
+            }
+            finally
+            {
+                defaults.IsLoggingContentEnabled = previous;
+                defaults.LoggedHeaderNames.Remove("x-test-global");
+                defaults.LoggedQueryParameters.Remove("global-test");
+            }
         }
 
         [Test]

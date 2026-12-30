@@ -39,8 +39,10 @@ namespace Azure.Security.Ledger
         }
 
         internal LedgerSetOptions Options { get; }
-        internal string DefaultRequestId { get; } = Guid.NewGuid().ToString();
-        internal string RequestId => Request.ClientRequestId ?? DefaultRequestId;
+        // Selection precedes Azure.Core's request ID scope. Keep a stable correlation ID
+        // across those decisions and all sends, even when the wire ID changes.
+        internal string CorrelationId { get; } = Guid.NewGuid().ToString();
+        internal string RequestId => Request.ClientRequestId ?? CorrelationId;
         internal LedgerConnection Ledger { get; set; }
         internal string TransactionId { get; set; }
         internal string CollectionId { get; set; }
@@ -73,7 +75,7 @@ namespace Azure.Security.Ledger
                 {
                     Ledger.ForgetPrimary(Request.CachedPrimary);
                     Ledger.MarkUnavailable(Options.Clock());
-                    LedgerEventSource.Log.Routing(Ledger.Name, "Frontend not open", 0);
+                    Options.Log?.Routing(Ledger.Name, "Frontend not open", 0, CorrelationId);
                 }
             }
         }

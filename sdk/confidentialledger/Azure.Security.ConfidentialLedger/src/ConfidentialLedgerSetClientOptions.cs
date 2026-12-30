@@ -30,6 +30,10 @@ namespace Azure.Security.ConfidentialLedger
             }
         }
 
+        /// <summary> Gets diagnostics settings for the set, its ledger clients and identity lookups. </summary>
+        /// <remarks> Content logging and custom logging allowlists aren't inherited from global settings. Enabling them can expose ledger data. </remarks>
+        public DiagnosticsOptions Diagnostics => Settings.Diagnostics;
+
         /// <summary> Gets or sets how to choose a writer. Defaults to round-robin. </summary>
         public ConfidentialLedgerWriteStrategy WriteStrategy
         {

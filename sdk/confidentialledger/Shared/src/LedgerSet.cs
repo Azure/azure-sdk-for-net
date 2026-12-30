@@ -20,7 +20,7 @@ namespace Azure.Security.Ledger
         private int _cursor = -1;
         private bool _disposed;
 
-        internal LedgerSet(IEnumerable<(Uri Endpoint, bool IsWriter)> destinations, LedgerSetOptions options,
+        internal LedgerSet(IEnumerable<(Uri Endpoint, bool IsWriter)> destinations, LedgerSetOptions snapshot,
             Func<Uri, LedgerSetOptions, LedgerConnection> connect, Func<LedgerConnection, TClient> createClient,
             Func<LedgerWrite, Exception, RequestFailedException> failure, Func<Response, string> readError)
         {
@@ -28,7 +28,7 @@ namespace Azure.Security.Ledger
             {
                 throw new PlatformNotSupportedException("Ledger sets require a transport that supports certificate pinning.");
             }
-            Options = options.Snapshot();
+            Options = snapshot;
             _failure = failure;
             _readError = readError;
             try
@@ -57,7 +57,7 @@ namespace Azure.Security.Ledger
                 Dispose();
                 throw;
             }
-            Diagnostics = new LedgerPipelineOptions().CreateDiagnostics<TClient>();
+            Diagnostics = new LedgerPipelineOptions(Options.Diagnostics).CreateDiagnostics<TClient>();
         }
 
         internal LedgerSetOptions Options { get; }
@@ -105,14 +105,14 @@ namespace Azure.Security.Ledger
                     if (pass > 0)
                     {
                         TimeSpan backoff = Options.Backoff.GetNextDelay(null, pass);
-                        LedgerEventSource.Log.Delay("Backoff", (long)backoff.TotalMilliseconds, write.RequestId);
+                        Options.Log?.Delay("Backoff", (long)backoff.TotalMilliseconds, write.RequestId, write.CorrelationId);
                         await budget.DelayAsync(backoff, async).ConfigureAwait(false);
                     }
 
                     TimeSpan wait;
-                    while ((wait = Select(candidates, named, pass > 0)) > TimeSpan.Zero)
+                    while ((wait = Select(candidates, named, pass > 0, write.CorrelationId)) > TimeSpan.Zero)
                     {
-                        LedgerEventSource.Log.Delay("Retry-After", (long)wait.TotalMilliseconds, write.RequestId);
+                        Options.Log?.Delay("Retry-After", (long)wait.TotalMilliseconds, write.RequestId, write.CorrelationId);
                         await budget.DelayAsync(wait, async).ConfigureAwait(false);
                     }
                     int offset = (int)(start % (uint)candidates.Count);
@@ -124,7 +124,7 @@ namespace Azure.Security.Ledger
                         TimeSpan? recoveringFrom = null;
                         if (named == null && !ledger.TryBeginAutomaticWrite(before, i + 1 < candidates.Count, out recoveringFrom))
                         {
-                            LedgerEventSource.Log.Routing(ledger.Name, "Cooling", 0);
+                            Options.Log?.Routing(ledger.Name, "Cooling", 0, write.CorrelationId);
                             continue;
                         }
 
@@ -134,12 +134,13 @@ namespace Azure.Security.Ledger
                             write.Response?.Dispose();
                             write.Ledger = ledger;
                             write.Request = request;
-                            LedgerEventSource.Log.Routing(ledger.Name, named == null ? "Automatic" : "Named", ++number);
+                            number++;
+                            Options.Log?.Routing(ledger.Name, named == null ? "Automatic" : "Named", number, write.CorrelationId);
                             cause = null;
                             try
                             {
                                 using HttpMessage message = createRequest(_members[ledger.Name].Client);
-                                message.Request.ClientRequestId = write.DefaultRequestId;
+                                message.Request.ClientRequestId = write.CorrelationId;
                                 await request.SendAsync(ledger, message, async, attempt.Token).ConfigureAwait(false);
                             }
                             catch (Exception error)
@@ -157,8 +158,8 @@ namespace Azure.Security.Ledger
                                 ledger.EndRecovery(recoveringFrom.Value, cause == null && request.Response != null && !budget.Caller.IsCancellationRequested);
                             }
                         }
-                        LedgerEventSource.Log.Result(ledger.Name, request.Phase, write.Outcome.ToString(), write.Status,
-                            (long)(Options.Clock() - before).TotalMilliseconds, write.RequestId);
+                        Options.Log?.Result(ledger.Name, request.Phase, write.Outcome.ToString(), write.Status,
+                            (long)(Options.Clock() - before).TotalMilliseconds, write.RequestId, write.CorrelationId);
                         if (request.Accepted && (write.Response.Status / 100 == 2 || write.Response.Status == 303))
                         {
                             // Reconcile the product's acceptance evidence before reporting cancellation or a body failure.
@@ -179,7 +180,7 @@ namespace Azure.Security.Ledger
         }
 
         // Named writes bypass soft cooldowns, not server delays or identity lookup throttles.
-        private TimeSpan Select(List<LedgerConnection> candidates, LedgerConnection named, bool retry)
+        private TimeSpan Select(List<LedgerConnection> candidates, LedgerConnection named, bool retry, string correlationId)
         {
             // Don't spend a retry pass rethrowing a cached bootstrap failure.
             TimeSpan NotBefore(LedgerConnection ledger)
@@ -205,7 +206,7 @@ namespace Azure.Security.Ledger
                 if (notBefore > now)
                 {
                     earliest = notBefore < earliest ? notBefore : earliest;
-                    LedgerEventSource.Log.Routing(ledger.Name, "Retry-After", 0);
+                    Options.Log?.Routing(ledger.Name, "Retry-After", 0, correlationId);
                 }
                 else if (ledger.IsRecovering || (ledger.LastFailure >= TimeSpan.Zero && now - ledger.LastFailure < Options.FailedLedgerSkipDuration))
                 {
@@ -213,7 +214,7 @@ namespace Azure.Security.Ledger
                     {
                         oldest = ledger;
                     }
-                    LedgerEventSource.Log.Routing(ledger.Name, "Cooling", 0);
+                    Options.Log?.Routing(ledger.Name, "Cooling", 0, correlationId);
                 }
                 else
                 {

@@ -56,6 +56,14 @@ namespace Azure.Security.ConfidentialLedger
             {
             }
 
+            // Coordinated sends cannot replay a claims challenge. The child shares this token cache,
+            // which does not distinguish CAE modes, so both start without advertising CAE support.
+            protected override void AuthorizeRequest(HttpMessage message) =>
+                AuthenticateAndAuthorizeRequest(message, new TokenRequestContext(AuthorizationScopes, message.Request.ClientRequestId, isCaeEnabled: false));
+
+            protected override ValueTask AuthorizeRequestAsync(HttpMessage message) =>
+                AuthenticateAndAuthorizeRequestAsync(message, new TokenRequestContext(AuthorizationScopes, message.Request.ClientRequestId, isCaeEnabled: false));
+
             protected override bool AuthorizeRequestOnChallenge(HttpMessage message) =>
                 !(message.ResponseClassifier is LedgerRequest) && base.AuthorizeRequestOnChallenge(message);
 

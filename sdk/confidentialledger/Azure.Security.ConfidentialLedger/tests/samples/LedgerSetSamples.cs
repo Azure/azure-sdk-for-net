@@ -91,9 +91,10 @@ namespace Azure.Security.ConfidentialLedger.Tests.samples
             }
 
             // Check the claim against the application record. This does not verify the proof.
+            string expectedCollection = reference.CollectionId ?? "subledger:0";
             if (!receipt.ApplicationClaims.Any(claim =>
                 claim.Kind == ApplicationClaimKind.LedgerEntry && claim.LedgerEntry != null &&
-                claim.LedgerEntry.CollectionId == reference.CollectionId &&
+                claim.LedgerEntry.CollectionId == expectedCollection &&
                 claim.LedgerEntry.Contents == expectedContents))
             {
                 throw new InvalidOperationException("The expected ledger entry claim is missing.");

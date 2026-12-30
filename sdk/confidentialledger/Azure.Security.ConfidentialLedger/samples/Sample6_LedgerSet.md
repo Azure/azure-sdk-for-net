@@ -23,6 +23,10 @@ public static ConfidentialLedgerSetClient CreateClient(TokenCredential credentia
 
 Use one credential with the required permissions on every destination, for example a managed identity in Azure. The client also accepts a caller-owned `X509Certificate2` with its private key for mutual TLS. Keep it alive while the set is in use. TLS verification is mandatory, and members never use the standalone client's read failover or Ledger Gateway.
 
+The set and its child clients share a token cache per ledger and request initial tokens without Continuous Access Evaluation (CAE). The set doesn't replay a submission or poll in response to an authentication challenge. Direct calls on a child retain native challenge handling.
+
+Use `ConfidentialLedgerSetClientOptions.Diagnostics` to set an application ID or configure logging and tracing before constructing the client. Content logging and custom logging allowlists are opt-in on the set. Leave them off to avoid exposing ledger data.
+
 ## Save acceptance before waiting for commitment
 
 Include a stable business event ID in `eventJson`. In `saveAcceptedAsync`, copy the operation ID and uncertain attempts into the caller's event record before saving it. `recordFailure` only copies the recovery fields described below into that record and must not throw. Persist them in the caller's error handler. If storage also fails, retain both errors and retry saving the record, not appending again. Don't serialize the whole exception or log its service response.
@@ -77,7 +81,9 @@ public static async Task<LedgerQueryResult> ResumeAndReadAsync(
 }
 ```
 
-If commitment is already known, use `ConfidentialLedgerEntryReference.Parse(savedId)` and `GetLedgerEntryAsync` directly. A historical read can still be `Loading`. Check for `ConfidentialLedgerQueryState.Ready` before using `Entry`; retry the read at the same origin if necessary. For a legacy transaction ID, use `new ConfidentialLedgerEntryReference(ledgerName, transactionId, collectionId)` with the **known** original ledger and collection. Never search for the first ledger that returns that ID.
+If commitment is already known, use `ConfidentialLedgerEntryReference.Parse(savedId)` and `GetLedgerEntryAsync` directly. For a legacy transaction ID, use `new ConfidentialLedgerEntryReference(ledgerName, transactionId, collectionId)` with the **known** original ledger and collection. Never search for the first ledger that returns that ID.
+
+Even after commitment, a replica can lag. If the read returns `Loading` or throws `RequestFailedException` with `406 UncommittedLedgerEntry` or `404 UnknownLedgerEntry`, retry only the read on the original ledger with a delay and a deadline. Don't retry `404 InvalidTransactionId` as replica lag. Check for `ConfidentialLedgerQueryState.Ready` before using `Entry`.
 
 ## Keep related events together
 
@@ -98,7 +104,7 @@ public static ConfidentialLedgerWriteOperation AppendToAssignedLedger(
 
 ## Retrieve a receipt and check its claim
 
-For a committed write with a known collection, this example requires a receipt with a matching ledger entry claim. A receipt can still be loading, and not all transactions have this kind of claim.
+For a committed write, this example requires a receipt with a matching ledger entry claim. An omitted collection ID means the default collection (`subledger:0`), not any collection. A receipt can still be loading, and not all transactions have this kind of claim.
 
 ```C# Snippet:ConfidentialLedgerSet_Receipt
 public static TransactionReceipt GetReceiptWithExpectedClaim(
@@ -114,9 +120,10 @@ public static TransactionReceipt GetReceiptWithExpectedClaim(
     }
 
     // Check the claim against the application record. This does not verify the proof.
+    string expectedCollection = reference.CollectionId ?? "subledger:0";
     if (!receipt.ApplicationClaims.Any(claim =>
         claim.Kind == ApplicationClaimKind.LedgerEntry && claim.LedgerEntry != null &&
-        claim.LedgerEntry.CollectionId == reference.CollectionId &&
+        claim.LedgerEntry.CollectionId == expectedCollection &&
         claim.LedgerEntry.Contents == expectedContents))
     {
         throw new InvalidOperationException("The expected ledger entry claim is missing.");

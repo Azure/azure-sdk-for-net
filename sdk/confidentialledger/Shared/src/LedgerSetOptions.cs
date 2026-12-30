@@ -10,6 +10,8 @@ namespace Azure.Security.Ledger
 {
     internal sealed class LedgerSetOptions
     {
+        internal DiagnosticsOptions Diagnostics { get; private set; } = LedgerPipelineOptions.SnapshotDiagnostics();
+        internal LedgerEventSource Log => Diagnostics.IsLoggingEnabled ? LedgerEventSource.Log : null;
         internal bool Ordered { get; set; }
         internal bool RetryAmbiguousWrites { get; set; }
         internal int MaxAdditionalPasses { get; set; } = 1;
@@ -39,6 +41,7 @@ namespace Azure.Security.Ledger
             Argument.AssertInRange(RetryDelay, TimeSpan.Zero, maximum, nameof(RetryDelay));
             Argument.AssertInRange(MaxRetryDelay, RetryDelay, maximum, nameof(MaxRetryDelay));
             var copy = (LedgerSetOptions)MemberwiseClone();
+            copy.Diagnostics = LedgerPipelineOptions.SnapshotDiagnostics(Diagnostics);
             var timer = Stopwatch.StartNew();
             copy.Clock ??= () => timer.Elapsed;
             copy.Backoff = new PassDelay(copy);

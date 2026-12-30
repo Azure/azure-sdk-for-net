@@ -17,6 +17,7 @@ namespace Azure.Security.Ledger
         internal const string IdHeader = "x-ms-ccf-transaction-id";
 
         internal string Phase { get; set; } = "Identity";
+        internal string CorrelationId { get; private set; }
         internal string ClientRequestId { get; set; }
         internal bool Dispatched { get; private set; }
         internal Response Response { get; private set; }
@@ -69,6 +70,7 @@ namespace Azure.Security.Ledger
 
         internal async ValueTask SendAsync(LedgerConnection ledger, HttpMessage message, bool async, CancellationToken cancellationToken)
         {
+            CorrelationId = message.Request.ClientRequestId;
             message.ResponseClassifier = this;
             if (async)
             {

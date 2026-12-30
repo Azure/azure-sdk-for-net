@@ -61,16 +61,17 @@ namespace Azure.Security.CodeTransparency
             CodeTransparencySetClientOptions options)
         {
             Argument.AssertNotNull(destinations, nameof(destinations));
-            var identityClient = new CodeTransparencyCertificateClient(new LedgerPipelineOptions { Retry = { MaxRetries = 0 } });
+            var snapshot = (options ?? new CodeTransparencySetClientOptions()).Settings.Snapshot();
+            var identityClient = new CodeTransparencyCertificateClient(new LedgerPipelineOptions(snapshot.Diagnostics) { Retry = { MaxRetries = 0 } });
             return new LedgerSet<CodeTransparencyClient>(
                 destinations.Select(d => d == null ? throw new ArgumentException("A ledger cannot be null.", nameof(destinations)) : (d.Endpoint, d.IsWriter)),
-                (options ?? new CodeTransparencySetClientOptions()).Settings, Connect,
+                snapshot, Connect,
                 connection => new CodeTransparencyClient(connection),
                 (write, cause) => new CodeTransparencyRegistrationException(write, cause), ReadError);
 
             LedgerConnection Connect(Uri endpoint, LedgerSetOptions settings)
             {
-                var native = new LedgerPipelineOptions();
+                var native = new LedgerPipelineOptions(settings.Diagnostics);
                 CodeTransparencyClient.ApplyRetryDefaults(native);
                 var identity = settings.TestTransport == null
                     ? new LedgerIdentity(LedgerEndpoint.GetName(endpoint), settings, LookupAsync,

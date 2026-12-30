@@ -23,6 +23,8 @@ public static CodeTransparencySetClient CreateClient(AzureKeyCredential credenti
 
 Supply an `AzureKeyCredential` containing a [valid JWT](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample3_UseYourCredentials.md), without the `Bearer` prefix. Renew it with `credential.Update(newToken)` before expiry. Where every ledger explicitly permits registration without a token, use the constructor without a credential. The client never switches to anonymous access on an authentication failure. You still need a signed COSE statement.
 
+Use `CodeTransparencySetClientOptions.Diagnostics` to set an application ID or configure logging and tracing before constructing the client. Content logging and custom logging allowlists are opt-in on the set. Leave them off to avoid exposing signed statements and receipts.
+
 ## Checkpoint, wait and verify
 
 Use the **original** signed COSE_Sign1 bytes and retain them for verification. In `saveAcceptedAsync`, copy the operation ID and uncertain attempts into the caller's registration record before saving it with a separate storage cancellation budget. `recordFailure` only copies the recovery fields into that record and must not throw. Persist them in the caller's error handler. If storage also fails, retain both errors and retry saving the record, not registering again.
@@ -59,7 +61,9 @@ public static async Task<CodeTransparencyRegistrationResult> RegisterAndVerifyAs
 }
 ```
 
-`WaitUntil.Started` can return after local acceptance (HTTP 303), before a receipt is ready. `WaitUntil.Completed` waits for the receipt in the original call. The operation checks the entry ID against the receipt but **does not verify** the proof. The example verifies the receipt against the original statement using the selected ledger's client. That synchronous verification can contact the ledger for keys and is separate from the operation timeout.
+`WaitUntil.Started` can return after local acceptance (HTTP 303), before a receipt is ready. `WaitUntil.Completed` waits for the receipt in the original call. It doesn't request `waitForCommit=true` on the POST. After a 303, the client polls the accepting ledger for the receipt. If the service returns an inline receipt (HTTP 201), no poll is needed.
+
+The operation checks the entry ID against the receipt but **does not verify** the proof. The example verifies the receipt against the original statement using the selected ledger's client. That synchronous verification can contact the ledger for keys and is separate from the operation timeout.
 
 On a `CodeTransparencyRegistrationException`, keep `LedgerName`, `Outcome`, `EntryId`, the available `Reference` and all `UncertainAttempts`. Cancellation can carry the same exception in `InnerException`. If evidence retrieval or verification fails, withhold success and reconcile; don't restart the entire registration.
 

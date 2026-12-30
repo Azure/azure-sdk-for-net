@@ -21,6 +21,8 @@ namespace Azure.Security.ConfidentialLedger
     /// Use a separate client for each set of permitted destinations. Keep the client alive until its operations
     /// and child calls finish. Cancellation stops waiting, not a submitted transaction. When available,
     /// the <see cref="OperationCanceledException"/>'s <see cref="Exception.InnerException"/> contains a <see cref="ConfidentialLedgerWriteException"/>.
+    /// The set and its child clients request initial Microsoft Entra tokens without Continuous Access Evaluation (CAE).
+    /// Coordinated submissions and polls do not replay authentication challenges.
     /// </remarks>
     public class ConfidentialLedgerSetClient : IDisposable
     {
@@ -65,10 +67,11 @@ namespace Azure.Security.ConfidentialLedger
             {
                 throw new ArgumentException("The client certificate must have a private key.", nameof(clientCertificate));
             }
-            var identityClient = new ConfidentialLedgerCertificateClient(new LedgerPipelineOptions { Retry = { MaxRetries = 0 } });
+            var snapshot = (options ?? new ConfidentialLedgerSetClientOptions()).Settings.Snapshot();
+            var identityClient = new ConfidentialLedgerCertificateClient(new LedgerPipelineOptions(snapshot.Diagnostics) { Retry = { MaxRetries = 0 } });
             _set = new LedgerSet<ConfidentialLedgerClient>(
                 destinations.Select(d => d == null ? throw new ArgumentException("A ledger cannot be null.", nameof(destinations)) : (d.Endpoint, d.IsWriter)),
-                (options ?? new ConfidentialLedgerSetClientOptions()).Settings, Connect,
+                snapshot, Connect,
                 connection => new ConfidentialLedgerClient(connection),
                 (write, cause) => new ConfidentialLedgerWriteException(write, cause), LedgerWrite.ReadJsonError);
 

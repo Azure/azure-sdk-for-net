@@ -92,7 +92,7 @@ namespace Azure.Security.Ledger
             catch (Exception e) when (e is RequestFailedException || e is OperationCanceledException ||
                                       e is InvalidDataException || e is CryptographicException || e is JsonException)
             {
-                LedgerEventSource.Log.Routing(_name, "Identity refresh failed", 0);
+                _options.Log?.Identity(_name, "Identity refresh failed");
                 return false;
             }
             lock (_pinLock)
@@ -131,7 +131,8 @@ namespace Azure.Security.Ledger
                 }
 
                 started = true;
-                LedgerEventSource.Log.Routing(_name, "Resolving identity", 0);
+                // A connection-level lookup can serve multiple requests, including TLS handshakes.
+                _options.Log?.Identity(_name, "Resolving identity");
                 using Response response = await _lookup(_name, async, cancellationToken).ConfigureAwait(false).EnsureCompleted(async);
                 if (response.Status != 200)
                 {

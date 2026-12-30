@@ -6,6 +6,7 @@
 
 - Added `ConfidentialLedgerSetClient` for independent appends to customer-managed ledgers, with round-robin, ordered and explicit placement. Retries of potentially executed writes are opt-in.
 - Added `ConfidentialLedgerWriteOperation` and `ConfidentialLedgerEntryReference` to checkpoint acceptance, resume commitment checks and read from the original ledger and collection. `ConfidentialLedgerWriteException` exposes the outcome and any uncertain attempts for reconciliation.
+- Configure per-set logging, tracing and application IDs through `ConfidentialLedgerSetClientOptions.Diagnostics`. Use the public `ConfidentialLedgerWriteException` constructor to test recovery without contacting a ledger.
 
 ## 2.0.0 (2026-12-03)
 

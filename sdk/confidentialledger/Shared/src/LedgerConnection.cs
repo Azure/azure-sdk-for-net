@@ -39,7 +39,7 @@ namespace Azure.Security.Ledger
         {
             Name = endpoint.Host.Split('.')[0];
             Endpoint = endpoint;
-            Options = options ?? new LedgerPipelineOptions();
+            Options = options ?? new LedgerPipelineOptions(settings.Diagnostics);
             _settings = settings;
             _identity = identity;
             _nativeRedirects = nativeRedirects;
@@ -222,10 +222,11 @@ namespace Azure.Security.Ledger
                     // Authorize a fresh message on the validated authority. Never copy Authorization or
                     // follow a Location's query in place of the original collection, tags or API version.
                     primary = target.Host;
-                    LedgerEventSource.Log.Routing(Name, "Primary redirect", count);
+                    string correlationId = managed?.CorrelationId ?? message.Request.ClientRequestId;
+                    _settings.Log?.Routing(Name, "Primary redirect", count, correlationId);
                     if (managed != null && managed.RetryAfter > TimeSpan.Zero)
                     {
-                        LedgerEventSource.Log.Delay("Primary redirect", (long)managed.RetryAfter.TotalMilliseconds, message.Request.ClientRequestId);
+                        _settings.Log?.Delay("Primary redirect", (long)managed.RetryAfter.TotalMilliseconds, message.Request.ClientRequestId, correlationId);
                         await LedgerBudget.DelayAsync(_settings, managed.RetryAfter, managed.Deadline, async, message.CancellationToken).ConfigureAwait(false);
                     }
                     message.Response.Dispose();
