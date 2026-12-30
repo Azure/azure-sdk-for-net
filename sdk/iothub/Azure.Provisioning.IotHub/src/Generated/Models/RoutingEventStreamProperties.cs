@@ -15,9 +15,7 @@ namespace Azure.Provisioning.IotHub
     /// <summary> The properties related to an event stream endpoint. </summary>
     public partial class RoutingEventStreamProperties : ProvisionableConstruct
     {
-        private BicepValue<string> _name;
         private BicepValue<string> _id;
-        private BicepValue<Uri> _endpointUri;
         private BicepValue<string> _entityPath;
         private BicepValue<EventStreamAuthenticationType> _authenticationType;
         private ManagedIdentity _identity;
@@ -30,21 +28,6 @@ namespace Azure.Provisioning.IotHub
         {
         }
 
-        /// <summary> Gets or sets the Name. </summary>
-        public BicepValue<string> Name
-        {
-            get
-            {
-                Initialize();
-                return _name;
-            }
-            set
-            {
-                Initialize();
-                _name.Assign(value);
-            }
-        }
-
         /// <summary> Gets the Id. </summary>
         public BicepValue<string> Id
         {
@@ -52,21 +35,6 @@ namespace Azure.Provisioning.IotHub
             {
                 Initialize();
                 return _id;
-            }
-        }
-
-        /// <summary> Gets or sets the EndpointUri. </summary>
-        public BicepValue<Uri> EndpointUri
-        {
-            get
-            {
-                Initialize();
-                return _endpointUri;
-            }
-            set
-            {
-                Initialize();
-                _endpointUri.Assign(value);
             }
         }
 
@@ -181,9 +149,7 @@ namespace Azure.Provisioning.IotHub
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isOutput: true);
-            _endpointUri = DefineProperty<Uri>(nameof(EndpointUri), new string[] { "endpointUri" }, isRequired: true);
             _entityPath = DefineProperty<string>(nameof(EntityPath), new string[] { "entityPath" }, isRequired: true);
             _authenticationType = DefineProperty<EventStreamAuthenticationType>(nameof(AuthenticationType), new string[] { "authenticationType" });
             _identity = DefineModelProperty<ManagedIdentity>(nameof(Identity), new string[] { "identity" });
