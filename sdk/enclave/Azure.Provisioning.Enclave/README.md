@@ -44,7 +44,7 @@ VirtualEnclave enclave =
             {
                 new AddressSpaceEntry
                 {
-                    AddressSpace = "10.0.0.0",
+                    AddressSpace = "10.0.0.0/16",
                     PrefixLength = 16,
                 },
             },

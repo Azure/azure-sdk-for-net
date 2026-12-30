@@ -118,6 +118,16 @@ namespace Azure.Provisioning.Enclave
         Esp = 4,
         AH = 5,
     }
+    public partial class EnclaveVirtualNetwork : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public EnclaveVirtualNetwork() { }
+        public Azure.Provisioning.BicepValue<bool> AllowSubnetCommunication { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> CustomCidrRange { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> NetworkName { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> NetworkSize { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveSubnetConfiguration> SubnetConfigurations { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public enum SubnetJoinPolicyMode
     {
         Deny = 0,
@@ -608,6 +618,7 @@ namespace Azure.Provisioning.Enclave
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> DedicatedHubResourceId { get { throw null; } set { } }
         public Azure.Provisioning.Enclave.EnclaveDefaultSettings EnclaveDefaultSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveRoleAssignmentItem> EnclaveRoleAssignments { get { throw null; } set { } }
+        public Azure.Provisioning.Enclave.EnclaveVirtualNetwork EnclaveVirtualNetwork { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveGovernedService> GovernedServiceList { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsBastionEnabled { get { throw null; } set { } }
         public Azure.Provisioning.Enclave.VirtualEnclaveMaintenanceModeConfiguration MaintenanceModeConfiguration { get { throw null; } set { } }
