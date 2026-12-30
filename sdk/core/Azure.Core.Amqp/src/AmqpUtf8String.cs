@@ -128,10 +128,9 @@ namespace Azure.Core.Amqp
                 }
                 else
                 {
-                    foreach (byte value in Bytes.Span)
-                    {
-                        AmqpBitConverter.WriteUByte(buffer, value);
-                    }
+                    buffer.Validate(true, Bytes.Length);
+                    Bytes.Span.CopyTo(buffer.Buffer.AsSpan(buffer.WritePos, Bytes.Length));
+                    buffer.Append(Bytes.Length);
                 }
             }
 

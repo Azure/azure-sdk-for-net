@@ -5,6 +5,7 @@ using System;
 using System.Buffers;
 using System.Text;
 using Microsoft.Azure.Amqp;
+using Microsoft.Azure.Amqp.Encoding;
 using Microsoft.Azure.Amqp.Framing;
 using NUnit.Framework;
 
@@ -122,6 +123,30 @@ namespace Azure.Core.Amqp.Tests
             var value = AmqpUtf8String.FromBytes(memory.Memory);
             Assert.AreEqual("caf\u00e9-\u6771\u4eac", ReadValue(Serialize(value)));
             Assert.AreEqual("caf\u00e9-\u6771\u4eac", value.ToString());
+        }
+
+        [TestCase(255)]
+        [TestCase(256)]
+        [TestCase(1024)]
+        public void EncodesNonArrayBackedSliceIntoGrowingBuffer(int length)
+        {
+            string text = new string('a', length);
+            using var memory = new TestMemoryManager(Encoding.UTF8.GetBytes("[" + text + "]"));
+            var value = (IAmqpSerializable)AmqpUtf8String.FromBytes(memory.Memory.Slice(1, length));
+            using var actual = new ByteBuffer(new byte[8], true);
+            using var expected = new ByteBuffer(new byte[value.EncodeSize + 2]);
+
+            AmqpBitConverter.WriteUByte(actual, 0x42);
+            value.Encode(actual);
+            AmqpBitConverter.WriteUByte(actual, 0x43);
+
+            AmqpBitConverter.WriteUByte(expected, 0x42);
+            AmqpCodec.EncodeObject(text, expected);
+            AmqpBitConverter.WriteUByte(expected, 0x43);
+
+            Assert.AreEqual(value.EncodeSize + 2, actual.Length);
+            Assert.True(actual.Buffer.AsSpan(actual.Offset, actual.Length)
+                .SequenceEqual(expected.Buffer.AsSpan(expected.Offset, expected.Length)));
         }
 
         private static void AssertStringEncoding(string text)
