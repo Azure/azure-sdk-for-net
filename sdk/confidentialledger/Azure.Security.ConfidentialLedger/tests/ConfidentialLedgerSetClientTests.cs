@@ -354,10 +354,12 @@ namespace Azure.Security.ConfidentialLedger.Tests
         {
             var transport = new MockTransport(Accepted(), new MockResponse(404), new MockResponse(404), new MockResponse(404), new MockResponse(404));
             using var client = CreateClient(transport);
+            TimeSpan start = _elapsed;
             var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, WaitUntil.Completed));
             Assert.AreEqual(ConfidentialLedgerWriteOutcome.Accepted, error.Outcome);
             Assert.AreEqual(404, error.Status);
             Assert.AreEqual(5, transport.Requests.Count);
+            Assert.AreEqual(TimeSpan.FromSeconds(3), _elapsed - start);
         }
 
         [TestCase("FrontendNotOpen", "second")]
@@ -408,6 +410,25 @@ namespace Azure.Security.ConfidentialLedger.Tests
             Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, name: "first"));
             await WriteAsync(client, name: "first");
             Assert.AreEqual(new[] { First, "node-1." + First, Second, "node-1." + First, nextHost }, transport.Requests.Select(r => r.Uri.Host));
+        }
+
+        [Test]
+        public async Task ClosedFrontendAfterRedirectClearsThePreviouslyCachedPrimary()
+        {
+            const string previous = "node-1." + First;
+            const string current = "node-2." + First;
+            var transport = new MockTransport(
+                new MockResponse(307).AddHeader("Location", "https://" + previous + "/app/transactions"),
+                Accepted(),
+                new MockResponse(307).AddHeader("Location", "https://" + current + "/app/transactions"),
+                new MockResponse(404).SetContent("{\"error\":{\"code\":\"FrontendNotOpen\"}}"),
+                Accepted());
+            using var client = CreateClient(transport);
+            await WriteAsync(client, name: "first");
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, name: "first"));
+            Assert.AreEqual("FrontendNotOpen", error.ErrorCode);
+            await WriteAsync(client, name: "first");
+            Assert.AreEqual(new[] { First, previous, previous, current, First }, transport.Requests.Select(r => r.Uri.Host));
         }
 
         [TestCase(200, null, "{}")]

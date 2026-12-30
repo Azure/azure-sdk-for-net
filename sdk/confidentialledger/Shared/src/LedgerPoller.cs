@@ -152,7 +152,9 @@ namespace Azure.Security.Ledger
                     TimeSpan delay;
                     try
                     {
-                        delay = interval ?? strategy?.GetNextDelay(response, polls) ?? DefaultDelay.GetNextDelay(null, polls);
+                        // Give replicas the same time to catch up as the single-ledger ACL client on a tolerated 404.
+                        delay = interval ?? strategy?.GetNextDelay(response, polls) ??
+                            (status == 404 ? TimeSpan.FromSeconds(1) : DefaultDelay.GetNextDelay(null, polls));
                     }
                     catch (RequestFailedException e)
                     {

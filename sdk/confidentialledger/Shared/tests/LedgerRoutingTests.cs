@@ -286,6 +286,64 @@ namespace Azure.Security.Ledger.Tests
             Assert.IsFalse(counts.ContainsKey(B.Host));
         }
 
+        [TestCase(true, false)]
+        [TestCase(false, false)]
+        [TestCase(true, true)]
+        public async Task OnlyOneAutomaticWriteChecksRecoveryWhileAnotherWriterIsAvailable(bool ordered, bool newerFailure)
+        {
+            _options.Ordered = ordered;
+            using var started = new ManualResetEventSlim();
+            using var release = new ManualResetEventSlim();
+            int attempts = 0;
+            var transport = new MockTransport(request =>
+            {
+                if (request.Uri.Host == A.Host)
+                {
+                    switch (Interlocked.Increment(ref attempts))
+                    {
+                        case 1:
+                        case 3 when newerFailure:
+                            return new MockResponse(503);
+                        case 2:
+                            started.Set();
+                            if (!release.Wait(TimeSpan.FromSeconds(5)))
+                            {
+                                throw new TimeoutException("The recovery attempt was not released.");
+                            }
+                            break;
+                    }
+                }
+                return Accepted();
+            });
+            using var set = Create(transport, (A, true), (B, true));
+            Assert.ThrowsAsync<RequestFailedException>(() => SubmitAsync(set, "one"));
+            _now += _options.FailedLedgerSkipDuration;
+
+            Task<string> recovery = Task.Run(() => SubmitAsync(set));
+            try
+            {
+                Assert.IsTrue(started.Wait(TimeSpan.FromSeconds(5)));
+                if (newerFailure)
+                {
+                    Assert.ThrowsAsync<RequestFailedException>(() => SubmitAsync(set, "one"));
+                }
+                else
+                {
+                    Assert.AreEqual("one", await SubmitAsync(set, "one"));
+                }
+                for (int i = 0; i < 3; i++)
+                {
+                    Assert.AreEqual("two", await SubmitAsync(set));
+                }
+            }
+            finally
+            {
+                release.Set();
+            }
+            Assert.AreEqual("one", await recovery);
+            Assert.AreEqual(newerFailure ? "two" : "one", await SubmitAsync(set));
+        }
+
         [TestCase(0, 2)]
         [TestCase(1, 3)]
         public void ExtraPassTriesOnlyOldestFailureWhenAllCooling(int passes, int count)

@@ -120,25 +120,43 @@ namespace Azure.Security.Ledger
                     {
                         LedgerConnection ledger = candidates[(offset + i) % candidates.Count];
                         using var attempt = budget.StartAttempt(out LedgerRequest request);
-                        write.Response?.Dispose();
-                        write.Ledger = ledger;
-                        write.Request = request;
                         TimeSpan before = Options.Clock();
-                        LedgerEventSource.Log.Routing(ledger.Name, named == null ? "Automatic" : "Named", ++number);
-                        cause = null;
+                        TimeSpan? recoveringFrom = null;
+                        if (named == null && !ledger.TryBeginAutomaticWrite(before, i + 1 < candidates.Count, out recoveringFrom))
+                        {
+                            LedgerEventSource.Log.Routing(ledger.Name, "Cooling", 0);
+                            continue;
+                        }
+
+                        bool retry;
                         try
                         {
-                            using HttpMessage message = createRequest(_members[ledger.Name].Client);
-                            message.Request.ClientRequestId = write.DefaultRequestId;
-                            await write.Request.SendAsync(ledger, message, async, attempt.Token).ConfigureAwait(false);
+                            write.Response?.Dispose();
+                            write.Ledger = ledger;
+                            write.Request = request;
+                            LedgerEventSource.Log.Routing(ledger.Name, named == null ? "Automatic" : "Named", ++number);
+                            cause = null;
+                            try
+                            {
+                                using HttpMessage message = createRequest(_members[ledger.Name].Client);
+                                message.Request.ClientRequestId = write.DefaultRequestId;
+                                await request.SendAsync(ledger, message, async, attempt.Token).ConfigureAwait(false);
+                            }
+                            catch (Exception error)
+                            {
+                                // Preserve any headers observed before a buffering, authentication or transport failure.
+                                cause = error;
+                            }
+                            retry = write.ClassifySubmission(cause, budget.Caller);
+                            write.RecordResponse(cause, budget.Caller);
                         }
-                        catch (Exception error)
+                        finally
                         {
-                            // Preserve any headers observed before a buffering, authentication or transport failure.
-                            cause = error;
+                            if (recoveringFrom.HasValue)
+                            {
+                                ledger.EndRecovery(recoveringFrom.Value, cause == null && request.Response != null && !budget.Caller.IsCancellationRequested);
+                            }
                         }
-                        bool retry = write.ClassifySubmission(cause, budget.Caller);
-                        write.RecordResponse(cause, budget.Caller);
                         LedgerEventSource.Log.Result(ledger.Name, request.Phase, write.Outcome.ToString(), write.Status,
                             (long)(Options.Clock() - before).TotalMilliseconds, write.RequestId);
                         if (request.Accepted && (write.Response.Status / 100 == 2 || write.Response.Status == 303))
@@ -189,7 +207,7 @@ namespace Azure.Security.Ledger
                     earliest = notBefore < earliest ? notBefore : earliest;
                     LedgerEventSource.Log.Routing(ledger.Name, "Retry-After", 0);
                 }
-                else if (ledger.LastFailure >= TimeSpan.Zero && now - ledger.LastFailure < Options.FailedLedgerSkipDuration)
+                else if (ledger.IsRecovering || (ledger.LastFailure >= TimeSpan.Zero && now - ledger.LastFailure < Options.FailedLedgerSkipDuration))
                 {
                     if (oldest == null || ledger.LastFailure < oldest.LastFailure)
                     {

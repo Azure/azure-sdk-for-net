@@ -20,6 +20,7 @@ namespace Azure.Security.Ledger
         private readonly HttpPipelinePolicy _nativeRedirects;
         private string _primary;
         private long _lastFailure = -1;
+        private int _recovering;
         private long _retryAt;
         private bool _disposed;
 
@@ -28,6 +29,7 @@ namespace Azure.Security.Ledger
         internal DisposableHttpPipeline Pipeline { get; }
         internal LedgerPipelineOptions Options { get; }
         internal TimeSpan LastFailure => TimeSpan.FromTicks(Interlocked.Read(ref _lastFailure));
+        internal bool IsRecovering => Volatile.Read(ref _recovering) != 0;
         internal TimeSpan RetryAt => TimeSpan.FromTicks(Interlocked.Read(ref _retryAt));
         internal TimeSpan NextIdentityLookup => _identity?.NextBootstrap ?? TimeSpan.Zero;
 
@@ -60,6 +62,40 @@ namespace Azure.Security.Ledger
         }
 
         internal void MarkUnavailable(TimeSpan now) => Extend(ref _lastFailure, now.Ticks);
+
+        // Reserve only the write actually being attempted, not every candidate in the pass.
+        internal bool TryBeginAutomaticWrite(TimeSpan now, bool hasAlternative, out TimeSpan? recoveringFrom)
+        {
+            recoveringFrom = null;
+            if (_settings.FailedLedgerSkipDuration == TimeSpan.Zero || LastFailure < TimeSpan.Zero)
+            {
+                return true;
+            }
+            if (Interlocked.CompareExchange(ref _recovering, 1, 0) != 0)
+            {
+                return !hasAlternative;
+            }
+
+            // A previous attempt could have succeeded or restarted the cooldown since selection.
+            TimeSpan failure = LastFailure;
+            if (failure >= TimeSpan.Zero && now - failure >= _settings.FailedLedgerSkipDuration)
+            {
+                recoveringFrom = failure;
+                return true;
+            }
+            Volatile.Write(ref _recovering, 0);
+            return failure < TimeSpan.Zero || !hasAlternative;
+        }
+
+        internal void EndRecovery(TimeSpan failure, bool responded)
+        {
+            if (responded)
+            {
+                // Never clear a newer failure, including one recorded by this response.
+                Interlocked.CompareExchange(ref _lastFailure, -1, failure.Ticks);
+            }
+            Volatile.Write(ref _recovering, 0);
+        }
 
         private static void Extend(ref long value, long candidate)
         {
@@ -139,7 +175,7 @@ namespace Azure.Security.Ledger
 
             bool write = message.Request.Method != RequestMethod.Get;
             string cached = write && !hop ? Volatile.Read(ref _primary) : null;
-            if (managed != null)
+            if (!hop && managed != null)
             {
                 managed.CachedPrimary = cached;
             }
