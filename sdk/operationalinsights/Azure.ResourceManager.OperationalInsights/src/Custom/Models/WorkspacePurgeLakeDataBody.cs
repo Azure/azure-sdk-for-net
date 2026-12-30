@@ -7,8 +7,9 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.OperationalInsights.Models
 {
-    // Backward-compat justification: client.tsp uses the Content transport suffix for future clients,
-    // but Azure.ResourceManager.OperationalInsights shipped WorkspacePurgeLakeDataBody in GA 1.4.0.
+    // API review intentionally uses the Content suffix for provisioning and future clients.
+    // The management library shipped WorkspacePurgeLakeDataBody in GA 1.4.0 in its public
+    // PurgeLakeData operation and model-factory signatures, so [CodeGenType] preserves that CLR name.
     [CodeGenType("OperationalInsightsWorkspacePurgeLakeDataContent")]
     public partial class WorkspacePurgeLakeDataBody
     {

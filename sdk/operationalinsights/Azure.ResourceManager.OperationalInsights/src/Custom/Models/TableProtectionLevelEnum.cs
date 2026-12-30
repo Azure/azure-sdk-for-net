@@ -7,11 +7,10 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.OperationalInsights.Models
 {
-    // Backward-compat justification: client.tsp renames TableProtectionLevelEnum to
-    // OperationalInsightsTableProtectionLevel for provisioning and future clients, but
-    // Azure.ResourceManager.OperationalInsights already shipped TableProtectionLevelEnum
-    // in GA 1.4.0. Using [CodeGenType] here instead of keeping the old name in client.tsp
-    // preserves the GA management type name without introducing a breaking change.
+    // API review intentionally renames this C# type for provisioning and future clients.
+    // The management library shipped TableProtectionLevelEnum in GA 1.4.0, including its
+    // OperationalInsightsTableData property and model-factory signatures, so [CodeGenType]
+    // preserves the existing management CLR name.
     [CodeGenType("OperationalInsightsTableProtectionLevel")]
     public readonly partial struct TableProtectionLevelEnum
     {
