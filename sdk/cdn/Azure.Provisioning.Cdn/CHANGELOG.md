@@ -17,10 +17,10 @@
 - Restored the beta.2 resource name requirements lost during the TypeSpec
   migration for `FrontDoorEndpoint`, `FrontDoorOriginGroup`, `FrontDoorOrigin`,
   and `FrontDoorRoute`. Generated names again allow uppercase letters, numbers,
-  and hyphens, with maximum lengths of 46 for endpoints and 90 for origin
-  groups, origins, and routes instead of the beta.3 inherited 24-character
-  lowercase defaults. Generated resource names may therefore differ when
-  upgrading from beta.3.
+  and hyphens. The maximum length is 46 characters for endpoints and 90 for
+  origin groups, origins, and routes. Beta.3 inherited lowercase defaults
+  with a 24-character limit, so generated names may differ when upgrading
+  from beta.3.
 
 ## 1.0.0-beta.3 (2026-06-25)
 

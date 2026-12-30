@@ -2,7 +2,7 @@
 
 Microsoft Azure Content Delivery Network (Cdn) offers a global solution for rapidly delivering content. Save bandwidth and improve responsiveness when encoding or distributing gaming software, firmware updates, and IoT endpoints. Reduce load times for websites, mobile apps, and streaming media to increase user satisfaction globally.
 
-This library supports managing Microsoft Azure Cdn resources.
+Use this library to manage Azure CDN resources.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 
