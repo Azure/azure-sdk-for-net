@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Compute.Batch.Tests.Infrastructure;
+using Azure.Core.Pipeline;
 using Azure.Core.TestFramework;
 using NUnit.Framework;
 
@@ -99,6 +100,73 @@ namespace Azure.Compute.Batch.Tests.Integration
                     }
                 }
             }
+        }
+
+        [RecordedTest]
+        public async Task SharedKeyEmptyDeleteDeletesJobAndPool([Values(false, true)] bool useHttpClientTransport)
+        {
+            // HttpClientTransport is exercised explicitly because HttpClient on .NET Framework sends
+            // "Content-Length: 0" for bodyless DELETE requests while the default HttpWebRequestTransport omits it.
+            BatchClient client = CreateSharedKeyClient(useHttpClientTransport);
+            string poolId = Recording.GenerateId("shared-key-delete-pool-", 64);
+            string jobId = Recording.GenerateId("shared-key-delete-job-", 64);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(10));
+            bool poolCreated = false;
+            bool jobCreated = false;
+            try
+            {
+                await client.CreatePoolAsync(PoolOptions(poolId), cancellationToken: timeout.Token);
+                poolCreated = true;
+                await client.CreateJobAsync(
+                    new BatchJobCreateOptions(jobId, new BatchPoolInfo { PoolId = poolId }),
+                    cancellationToken: timeout.Token);
+                jobCreated = true;
+
+                DeleteJobOperation deleteJob = await client.DeleteJobAsync(WaitUntil.Started, jobId, cancellationToken: timeout.Token);
+                Assert.AreEqual(202, deleteJob.GetRawResponse().Status);
+                Assert.IsTrue((await deleteJob.WaitForCompletionAsync(timeout.Token)).Value);
+                jobCreated = false;
+
+                DeletePoolOperation deletePool = await client.DeletePoolAsync(WaitUntil.Started, poolId, cancellationToken: timeout.Token);
+                Assert.AreEqual(202, deletePool.GetRawResponse().Status);
+                Assert.IsTrue((await deletePool.WaitForCompletionAsync(timeout.Token)).Value);
+                poolCreated = false;
+            }
+            finally
+            {
+                if (jobCreated || poolCreated)
+                {
+                    // Use Microsoft Entra ID so cleanup still succeeds if shared-key DELETE signing regresses.
+                    BatchClient cleanupClient = CreateBatchClient();
+                    using var cleanupTimeout = new CancellationTokenSource(TimeSpan.FromMinutes(10));
+                    try
+                    {
+                        if (jobCreated)
+                        {
+                            await cleanupClient.DeleteJobAsync(WaitUntil.Completed, jobId, force: true, cancellationToken: cleanupTimeout.Token);
+                        }
+                    }
+                    finally
+                    {
+                        if (poolCreated)
+                        {
+                            await cleanupClient.DeletePoolAsync(WaitUntil.Completed, poolId, cancellationToken: cleanupTimeout.Token);
+                        }
+                    }
+                }
+            }
+        }
+
+        private BatchClient CreateSharedKeyClient(bool useHttpClientTransport)
+        {
+            var options = new BatchClientOptions();
+            if (useHttpClientTransport)
+            {
+                options.Transport = new HttpClientTransport();
+            }
+
+            var credential = new AzureNamedKeyCredential(TestEnvironment.BatchAccountName, TestEnvironment.BatchAccountKey);
+            return InstrumentClient(new BatchClient(new Uri("https://" + TestEnvironment.BatchAccountURI), credential, InstrumentClientOptions(options)));
         }
 
         private static BatchPoolCreateOptions PoolOptions(string id) => new BatchPoolCreateOptions(id, "Standard_D2_v2")

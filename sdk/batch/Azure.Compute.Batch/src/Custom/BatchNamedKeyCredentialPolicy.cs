@@ -86,14 +86,20 @@ namespace Azure.Compute.Batch.Custom
 
             string contentLengthString = null;
 
-            if (message.Request.Content != null && message.Request.Content.TryComputeLength(out long contentLength))
+            if (message.Request.Content == null)
+            {
+                if (message.Request.Method != RequestMethod.Get && message.Request.Method != RequestMethod.Head)
+                {
+                    // Transports disagree on whether a bodyless DELETE/POST/PUT/PATCH sends "Content-Length: 0"
+                    // (e.g. HttpClient on .NET Framework sends it for DELETE, while .NET and HttpWebRequest omit it).
+                    // Attach an explicit empty body so every transport sends "Content-Length: 0" and the signature matches.
+                    message.Request.Content = RequestContent.Create(Array.Empty<byte>());
+                    contentLengthString = "0";
+                }
+            }
+            else if (message.Request.Content.TryComputeLength(out long contentLength))
             {
                 contentLengthString = contentLength.ToString(CultureInfo.InvariantCulture);
-            }
-            if (message.Request.Method == RequestMethod.Post)
-            {
-                // For POST requests, the content length must be included in the signature, even if it is empty body.
-                contentLengthString ??= "0";
             }
             var uri = message.Request.Uri.ToUri();
 

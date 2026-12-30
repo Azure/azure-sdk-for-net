@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Fixed shared-key authentication failures for DELETE, PUT, and PATCH requests without a body. These requests now always send and sign `Content-Length: 0`, so the signature matches the request on every HTTP transport, including `HttpClient` on .NET Framework.
+
 ### Other Changes
 
 ## 1.1.0 (2026-12-02)
