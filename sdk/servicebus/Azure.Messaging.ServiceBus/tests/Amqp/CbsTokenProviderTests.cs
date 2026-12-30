@@ -260,6 +260,40 @@ namespace Azure.Messaging.ServiceBus.Tests
         }
 
         /// <summary>
+        ///   Verifies that disposing the provider while a token acquisition is in flight does not throw
+        ///   <see cref="ObjectDisposedException"/> when the acquisition completes and releases the semaphore.
+        /// </summary>
+        ///
+        [Test]
+        public async Task DisposeDuringInFlightGetTokenAsyncDoesNotThrowObjectDisposedException()
+        {
+            var tokenEntered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var releaseToken = new TaskCompletionSource<AccessToken>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            var mockCredential = new Mock<TokenCredential>();
+            mockCredential
+                .Setup(credential => credential.GetTokenAsync(It.IsAny<TokenRequestContext>(), It.IsAny<CancellationToken>()))
+                .Returns(() =>
+                {
+                    tokenEntered.TrySetResult(true);
+                    return new ValueTask<AccessToken>(releaseToken.Task);
+                });
+
+            var provider = new CbsTokenProvider(new ServiceBusTokenCredential(mockCredential.Object), TimeSpan.Zero, CancellationToken.None);
+            var tokenTask = provider.GetTokenAsync(new Uri("http://www.here.com"), "nobody", Array.Empty<string>());
+
+            await tokenEntered.Task;
+
+            // Dispose while AcquireJwtTokenAsync holds TokenAcquireSemaphore across the await.
+            provider.Dispose();
+            releaseToken.TrySetResult(new AccessToken("token-value", DateTimeOffset.UtcNow.AddHours(1)));
+
+            var cbsToken = await tokenTask;
+            Assert.That(cbsToken, Is.Not.Null);
+            Assert.That(cbsToken.TokenValue, Is.EqualTo("token-value"));
+        }
+
+        /// <summary>
         ///   Gets the token type used for SAS-based credentials, using the
         ///   private field of the provider.
         /// </summary>

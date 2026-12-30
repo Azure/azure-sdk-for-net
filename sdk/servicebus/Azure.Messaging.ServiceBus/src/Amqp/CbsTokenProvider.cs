@@ -99,7 +99,13 @@ namespace Azure.Messaging.ServiceBus.Amqp
         ///   Performs the task needed to clean up resources used by the <see cref="CbsTokenProvider" />.
         /// </summary>
         ///
-        public void Dispose() => TokenAcquireSemaphore?.Dispose();
+        public void Dispose()
+        {
+            // Intentionally do not dispose TokenAcquireSemaphore: AvailableWaitHandle is never accessed
+            // (so no unmanaged wait handle is allocated), and disposing it while AcquireJwtTokenAsync is
+            // awaiting Credential.GetTokenUsingDefaultScopeAsync causes Release() in finally to throw
+            // ObjectDisposedException.
+        }
 
         /// <summary>
         ///   Acquires a token for a JWT-type credential.
@@ -141,7 +147,7 @@ namespace Azure.Messaging.ServiceBus.Amqp
                         var accessToken = await Credential.GetTokenUsingDefaultScopeAsync(CancellationToken).ConfigureAwait(false);
                         token = new CbsToken(accessToken.Token, TokenType, accessToken.ExpiresOn.UtcDateTime);
 
-                        _cachedJwtToken = token;
+                        Volatile.Write(ref _cachedJwtToken, token);
                     }
                 }
                 finally
