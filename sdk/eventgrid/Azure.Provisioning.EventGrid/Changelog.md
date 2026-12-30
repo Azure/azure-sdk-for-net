@@ -5,7 +5,7 @@
 ### Features Added
 
 - Updated the default Event Grid API version to `2026-06-15-preview`.
-- Added namespace auto-scale configuration and IP address type support.
+- Added namespace IP address type and TLS 1.3 support.
 
 ### Breaking Changes
 
