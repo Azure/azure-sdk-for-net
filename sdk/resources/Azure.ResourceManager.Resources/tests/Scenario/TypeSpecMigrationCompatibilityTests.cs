@@ -53,20 +53,28 @@ namespace Azure.ResourceManager.Resources.Tests
         }
 
         [Test]
-        public void DeploymentScriptFactoriesPreserveOptionalTrackedProperties()
+        public void DeploymentScriptFactoriesPreserveNamedArguments()
         {
+            var id = new ResourceIdentifier(ScriptId);
             var tags = new Dictionary<string, string> { ["environment"] = "test" };
-            ArmDeploymentScriptData[] scripts =
+            var container = new ScriptContainerConfiguration { ContainerGroupName = "test-container" };
+            var scriptData = ArmResourcesModelFactory.ArmDeploymentScriptData(id: id, name: "testScript", resourceType: default, systemData: null,
+                identity: null, location: AzureLocation.WestUS2, tags: tags, kind: "Other");
+            var cli = ArmResourcesModelFactory.AzureCliScript(id: id, name: "testScript", resourceType: default, systemData: null,
+                identity: null, location: AzureLocation.WestUS2, tags: tags, containerSettings: container, azCliVersion: "2.0");
+            var powerShell = ArmResourcesModelFactory.AzurePowerShellScript(id: id, name: "testScript", resourceType: default, systemData: null,
+                identity: null, location: AzureLocation.WestUS2, tags: tags, containerSettings: container, azPowerShellVersion: "7.0");
+            foreach (var script in new ArmDeploymentScriptData[] { scriptData, cli, powerShell })
             {
-                ArmResourcesModelFactory.ArmDeploymentScriptData(location: AzureLocation.WestUS2, tags: tags),
-                ArmResourcesModelFactory.AzureCliScript(location: AzureLocation.WestUS2, tags: tags, containerSettings: null),
-                ArmResourcesModelFactory.AzurePowerShellScript(location: AzureLocation.WestUS2, tags: tags, containerSettings: null)
-            };
-            foreach (var script in scripts)
-            {
+                Assert.AreEqual(id, script.Id);
+                Assert.AreEqual("testScript", script.Name);
                 Assert.AreEqual(AzureLocation.WestUS2, script.Location);
                 Assert.AreEqual("test", script.Tags["environment"]);
             }
+            Assert.AreSame(container, cli.ContainerSettings);
+            Assert.AreSame(container, powerShell.ContainerSettings);
+            Assert.AreEqual("2.0", cli.AzCliVersion);
+            Assert.AreEqual("7.0", powerShell.AzPowerShellVersion);
         }
 
         [TestCase("AzureCLI")]

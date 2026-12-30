@@ -4,13 +4,13 @@
 
 ### Features Added
 
+- Added `Get` and `GetAsync` overloads on `DataBoundaryResource` that use the boundary name from the resource ID.
+
 ### Breaking Changes
 
 ### Bugs Fixed
 
 ### Other Changes
-
-- Migrated code generation from Swagger/AutoRest to TypeSpec.
 
 ## 1.12.0 (2026-08-27)
 

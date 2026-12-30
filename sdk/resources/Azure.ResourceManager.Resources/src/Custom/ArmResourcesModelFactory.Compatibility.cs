@@ -3,11 +3,26 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.Resources.Models
 {
+    // Reordered overloads share the published parameter names and make existing named calls ambiguous.
+    [CodeGenSuppress(nameof(ArmDeploymentScriptData), typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData),
+        typeof(string), typeof(ArmDeploymentScriptManagedIdentity), typeof(IDictionary<string, string>), typeof(AzureLocation))]
+    [CodeGenSuppress(nameof(AzureCliScript), typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData),
+        typeof(ArmDeploymentScriptManagedIdentity), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(Uri), typeof(IEnumerable<Uri>),
+        typeof(string), typeof(string), typeof(IEnumerable<ScriptEnvironmentVariable>), typeof(string), typeof(TimeSpan), typeof(TimeSpan?),
+        typeof(ScriptContainerConfiguration), typeof(ScriptStorageConfiguration), typeof(ScriptCleanupOptions?), typeof(ScriptProvisioningState?),
+        typeof(ScriptStatus), typeof(BinaryData), typeof(string))]
+    [CodeGenSuppress(nameof(AzurePowerShellScript), typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData),
+        typeof(ArmDeploymentScriptManagedIdentity), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(Uri), typeof(IEnumerable<Uri>),
+        typeof(string), typeof(string), typeof(IEnumerable<ScriptEnvironmentVariable>), typeof(string), typeof(TimeSpan), typeof(TimeSpan?),
+        typeof(ScriptContainerConfiguration), typeof(ScriptStorageConfiguration), typeof(ScriptCleanupOptions?), typeof(ScriptProvisioningState?),
+        typeof(ScriptStatus), typeof(BinaryData), typeof(string))]
     public static partial class ArmResourcesModelFactory
     {
         // Preserve the published factory argument order and optional defaults.
@@ -53,7 +68,13 @@ namespace Azure.ResourceManager.Resources.Models
         /// <returns> An Azure CLI script model. </returns>
         public static AzureCliScript AzureCliScript(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentScriptManagedIdentity identity = default, AzureLocation location = default, IDictionary<string, string> tags = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, Uri primaryScriptUri = default, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, string azCliVersion = default)
         {
-            return AzureCliScript(id, name, resourceType, systemData, identity, tags, location, primaryScriptUri, supportingScriptUris, scriptContent, arguments, environmentVariables, forceUpdateTag, retentionInterval, timeout, containerSettings, storageAccountSettings, cleanupPreference, provisioningState, status, outputs, azCliVersion);
+            var properties = new AzureCliScriptProperties(
+                primaryScriptUri, supportingScriptUris?.ToList() ?? new List<Uri>(), scriptContent, arguments,
+                environmentVariables?.ToList() ?? new List<ScriptEnvironmentVariable>(), forceUpdateTag, retentionInterval,
+                timeout, containerSettings, storageAccountSettings, cleanupPreference, provisioningState, status, outputs,
+                additionalBinaryDataProperties: default, azCliVersion: azCliVersion);
+            return new AzureCliScript(id, name, resourceType, systemData, ScriptType.AzureCLI, identity,
+                tags ?? new ChangeTrackingDictionary<string, string>(), location, additionalBinaryDataProperties: default, properties: properties);
         }
 
         // Preserve the published factory argument order and optional defaults.
@@ -83,7 +104,13 @@ namespace Azure.ResourceManager.Resources.Models
         /// <returns> An Azure PowerShell script model. </returns>
         public static AzurePowerShellScript AzurePowerShellScript(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentScriptManagedIdentity identity = default, AzureLocation location = default, IDictionary<string, string> tags = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, Uri primaryScriptUri = default, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, string azPowerShellVersion = default)
         {
-            return AzurePowerShellScript(id, name, resourceType, systemData, identity, tags, location, primaryScriptUri, supportingScriptUris, scriptContent, arguments, environmentVariables, forceUpdateTag, retentionInterval, timeout, containerSettings, storageAccountSettings, cleanupPreference, provisioningState, status, outputs, azPowerShellVersion);
+            var properties = new AzurePowerShellScriptProperties(
+                primaryScriptUri, supportingScriptUris?.ToList() ?? new List<Uri>(), scriptContent, arguments,
+                environmentVariables?.ToList() ?? new List<ScriptEnvironmentVariable>(), forceUpdateTag, retentionInterval,
+                timeout, containerSettings, storageAccountSettings, cleanupPreference, provisioningState, status, outputs,
+                additionalBinaryDataProperties: default, azPowerShellVersion: azPowerShellVersion);
+            return new AzurePowerShellScript(id, name, resourceType, systemData, ScriptType.AzurePowerShell, identity,
+                tags ?? new ChangeTrackingDictionary<string, string>(), location, additionalBinaryDataProperties: default, properties: properties);
         }
     }
 }
