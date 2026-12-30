@@ -8,6 +8,8 @@
 
 ### Breaking Changes
 
+- `LoadTestingResource` and `LoadTestingQuota` now use API version `2024-12-01-preview` by default instead of `2022-12-01`. To continue using the previous API version, pass `LoadTestingResource.ResourceVersions.V2022_12_01` or `LoadTestingQuota.ResourceVersions.V2022_12_01` when constructing the resource.
+
 ### Bugs Fixed
 
 ### Other Changes
