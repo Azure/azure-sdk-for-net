@@ -18,10 +18,10 @@ namespace Azure.Provisioning.ContainerInstance
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private BicepDictionary<string> _tags;
         private BicepValue<AzureLocation> _location;
+        private BicepDictionary<string> _tags;
         private BicepList<string> _zones;
-        private ManagedServiceIdentity _identity;
+        private ContainerGroupIdentity _identity;
         private ContainerGroupPropertiesProperties _properties;
 
         /// <summary> Creates a new ContainerGroup. </summary>
@@ -66,21 +66,6 @@ namespace Azure.Provisioning.ContainerInstance
             }
         }
 
-        /// <summary> Gets or sets the Tags. </summary>
-        public BicepDictionary<string> Tags
-        {
-            get
-            {
-                Initialize();
-                return _tags;
-            }
-            set
-            {
-                Initialize();
-                _tags.Assign(value);
-            }
-        }
-
         /// <summary> Gets or sets the Location. </summary>
         public BicepValue<AzureLocation> Location
         {
@@ -93,6 +78,21 @@ namespace Azure.Provisioning.ContainerInstance
             {
                 Initialize();
                 _location.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the Tags. </summary>
+        public BicepDictionary<string> Tags
+        {
+            get
+            {
+                Initialize();
+                return _tags;
+            }
+            set
+            {
+                Initialize();
+                _tags.Assign(value);
             }
         }
 
@@ -112,7 +112,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Identity. </summary>
-        public ManagedServiceIdentity Identity
+        public ContainerGroupIdentity Identity
         {
             get
             {
@@ -155,7 +155,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the SecretReferences. </summary>
-        public BicepList<ContainerGroupSecretReference> SecretReferences
+        public BicepList<SecretReference> SecretReferences
         {
             get
             {
@@ -172,7 +172,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Containers. </summary>
-        public BicepList<ContainerInstanceContainer> Containers
+        public BicepList<Container> Containers
         {
             get
             {
@@ -189,7 +189,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the ImageRegistryCredentials. </summary>
-        public BicepList<ContainerGroupImageRegistryCredential> ImageRegistryCredentials
+        public BicepList<ImageRegistryCredential> ImageRegistryCredentials
         {
             get
             {
@@ -223,7 +223,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the IPAddress. </summary>
-        public ContainerGroupIPAddress IPAddress
+        public IPAddress IPAddress
         {
             get
             {
@@ -239,12 +239,12 @@ namespace Azure.Provisioning.ContainerInstance
             }
         }
 
-        /// <summary> Gets or sets the ContainerGroupOSType. </summary>
-        public BicepValue<ContainerInstanceOperatingSystemType> ContainerGroupOSType
+        /// <summary> Gets or sets the OSType. </summary>
+        public BicepValue<OperatingSystemTypes> OSType
         {
             get
             {
-                return Properties is null ? default : Properties.ContainerGroupOSType;
+                return Properties is null ? default : Properties.OSType;
             }
             set
             {
@@ -252,12 +252,12 @@ namespace Azure.Provisioning.ContainerInstance
                 {
                     Properties = new ContainerGroupPropertiesProperties();
                 }
-                Properties.ContainerGroupOSType = value;
+                Properties.OSType = value;
             }
         }
 
         /// <summary> Gets or sets the Volumes. </summary>
-        public BicepList<ContainerVolume> Volumes
+        public BicepList<Volume> Volumes
         {
             get
             {
@@ -274,7 +274,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets the InstanceView. </summary>
-        public ContainerGroupInstanceView InstanceView
+        public ContainerGroupPropertiesPropertiesInstanceView InstanceView
         {
             get
             {
@@ -300,7 +300,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the DnsConfig. </summary>
-        public ContainerGroupDnsConfiguration DnsConfig
+        public DnsConfiguration DnsConfig
         {
             get
             {
@@ -334,7 +334,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the EncryptionProperties. </summary>
-        public ContainerGroupEncryptionProperties EncryptionProperties
+        public EncryptionProperties EncryptionProperties
         {
             get
             {
@@ -351,7 +351,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the InitContainers. </summary>
-        public BicepList<InitContainerDefinitionContent> InitContainers
+        public BicepList<InitContainerDefinition> InitContainers
         {
             get
             {
@@ -402,7 +402,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the IdentityAcls. </summary>
-        public ContainerGroupIdentityAccessControlLevels IdentityAcls
+        public IdentityAcls IdentityAcls
         {
             get
             {
@@ -466,7 +466,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the LogAnalytics. </summary>
-        public ContainerGroupLogAnalytics DiagnosticsLogAnalytics
+        public LogAnalytics DiagnosticsLogAnalytics
         {
             get
             {
@@ -506,10 +506,10 @@ namespace Azure.Provisioning.ContainerInstance
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
+            _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" });
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
-            _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isRequired: true);
             _zones = DefineListProperty<string>(nameof(Zones), new string[] { "zones" });
-            _identity = DefineModelProperty<ManagedServiceIdentity>(nameof(Identity), new string[] { "identity" });
+            _identity = DefineModelProperty<ContainerGroupIdentity>(nameof(Identity), new string[] { "identity" });
             _properties = DefineModelProperty<ContainerGroupPropertiesProperties>(nameof(Properties), new string[] { "properties" }, isRequired: true);
             DefineAdditionalProperties();
         }

@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -16,7 +15,7 @@ namespace Azure.Provisioning.ContainerInstance
     {
         private ApiEntityReference _resource;
         private BicepValue<int> _revision;
-        private ContainerGroupNetworkProfile _networkProfile;
+        private NetworkProfile _networkProfile;
         private StorageProfile _storageProfile;
         private NGroupContainerGroupProperties _containerGroupProperties;
 
@@ -56,7 +55,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the NetworkProfile. </summary>
-        public ContainerGroupNetworkProfile NetworkProfile
+        public NetworkProfile NetworkProfile
         {
             get
             {
@@ -100,12 +99,12 @@ namespace Azure.Provisioning.ContainerInstance
             }
         }
 
-        /// <summary> Gets or sets the ResourceId. </summary>
-        public BicepValue<ResourceIdentifier> ResourceId
+        /// <summary> Gets or sets the Id. </summary>
+        public BicepValue<string> ResourceId
         {
             get
             {
-                return Resource is null ? default : Resource.ResourceId;
+                return Resource is null ? default : Resource.Id;
             }
             set
             {
@@ -113,12 +112,12 @@ namespace Azure.Provisioning.ContainerInstance
                 {
                     Resource = new ApiEntityReference();
                 }
-                Resource.ResourceId = value;
+                Resource.Id = value;
             }
         }
 
         /// <summary> Gets or sets the FileShares. </summary>
-        public BicepList<ContainerGroupFileShare> StorageFileShares
+        public BicepList<FileShare> StorageFileShares
         {
             get
             {
@@ -140,7 +139,7 @@ namespace Azure.Provisioning.ContainerInstance
             base.DefineProvisionableProperties();
             _resource = DefineModelProperty<ApiEntityReference>(nameof(Resource), new string[] { "resource" });
             _revision = DefineProperty<int>(nameof(Revision), new string[] { "revision" });
-            _networkProfile = DefineModelProperty<ContainerGroupNetworkProfile>(nameof(NetworkProfile), new string[] { "networkProfile" });
+            _networkProfile = DefineModelProperty<NetworkProfile>(nameof(NetworkProfile), new string[] { "networkProfile" });
             _storageProfile = DefineModelProperty<StorageProfile>(nameof(StorageProfile), new string[] { "storageProfile" });
             _containerGroupProperties = DefineModelProperty<NGroupContainerGroupProperties>(nameof(ContainerGroupProperties), new string[] { "containerGroupProperties" });
             DefineAdditionalProperties();

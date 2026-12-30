@@ -15,11 +15,11 @@ namespace Azure.Provisioning.ContainerInstance
     {
         private ContainerExec _exec;
         private ContainerHttpGet _httpGet;
-        private BicepValue<int> _initialDelayInSeconds;
-        private BicepValue<int> _periodInSeconds;
+        private BicepValue<int> _initialDelaySeconds;
+        private BicepValue<int> _periodSeconds;
         private BicepValue<int> _failureThreshold;
         private BicepValue<int> _successThreshold;
-        private BicepValue<int> _timeoutInSeconds;
+        private BicepValue<int> _timeoutSeconds;
 
         /// <summary> Creates a new ContainerProbe. </summary>
         public ContainerProbe()
@@ -56,33 +56,33 @@ namespace Azure.Provisioning.ContainerInstance
             }
         }
 
-        /// <summary> Gets or sets the InitialDelayInSeconds. </summary>
-        public BicepValue<int> InitialDelayInSeconds
+        /// <summary> Gets or sets the InitialDelaySeconds. </summary>
+        public BicepValue<int> InitialDelaySeconds
         {
             get
             {
                 Initialize();
-                return _initialDelayInSeconds;
+                return _initialDelaySeconds;
             }
             set
             {
                 Initialize();
-                _initialDelayInSeconds.Assign(value);
+                _initialDelaySeconds.Assign(value);
             }
         }
 
-        /// <summary> Gets or sets the PeriodInSeconds. </summary>
-        public BicepValue<int> PeriodInSeconds
+        /// <summary> Gets or sets the PeriodSeconds. </summary>
+        public BicepValue<int> PeriodSeconds
         {
             get
             {
                 Initialize();
-                return _periodInSeconds;
+                return _periodSeconds;
             }
             set
             {
                 Initialize();
-                _periodInSeconds.Assign(value);
+                _periodSeconds.Assign(value);
             }
         }
 
@@ -116,18 +116,18 @@ namespace Azure.Provisioning.ContainerInstance
             }
         }
 
-        /// <summary> Gets or sets the TimeoutInSeconds. </summary>
-        public BicepValue<int> TimeoutInSeconds
+        /// <summary> Gets or sets the TimeoutSeconds. </summary>
+        public BicepValue<int> TimeoutSeconds
         {
             get
             {
                 Initialize();
-                return _timeoutInSeconds;
+                return _timeoutSeconds;
             }
             set
             {
                 Initialize();
-                _timeoutInSeconds.Assign(value);
+                _timeoutSeconds.Assign(value);
             }
         }
 
@@ -154,11 +154,11 @@ namespace Azure.Provisioning.ContainerInstance
             base.DefineProvisionableProperties();
             _exec = DefineModelProperty<ContainerExec>(nameof(Exec), new string[] { "exec" });
             _httpGet = DefineModelProperty<ContainerHttpGet>(nameof(HttpGet), new string[] { "httpGet" });
-            _initialDelayInSeconds = DefineProperty<int>(nameof(InitialDelayInSeconds), new string[] { "initialDelaySeconds" });
-            _periodInSeconds = DefineProperty<int>(nameof(PeriodInSeconds), new string[] { "periodSeconds" });
+            _initialDelaySeconds = DefineProperty<int>(nameof(InitialDelaySeconds), new string[] { "initialDelaySeconds" });
+            _periodSeconds = DefineProperty<int>(nameof(PeriodSeconds), new string[] { "periodSeconds" });
             _failureThreshold = DefineProperty<int>(nameof(FailureThreshold), new string[] { "failureThreshold" });
             _successThreshold = DefineProperty<int>(nameof(SuccessThreshold), new string[] { "successThreshold" });
-            _timeoutInSeconds = DefineProperty<int>(nameof(TimeoutInSeconds), new string[] { "timeoutSeconds" });
+            _timeoutSeconds = DefineProperty<int>(nameof(TimeoutSeconds), new string[] { "timeoutSeconds" });
             DefineAdditionalProperties();
         }
 

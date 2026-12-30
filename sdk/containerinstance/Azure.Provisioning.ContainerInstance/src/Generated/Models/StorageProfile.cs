@@ -13,7 +13,7 @@ namespace Azure.Provisioning.ContainerInstance
     /// <summary> Storage profile for storage related settings of a container group profile. </summary>
     internal partial class StorageProfile : ProvisionableConstruct
     {
-        private BicepList<ContainerGroupFileShare> _fileShares;
+        private BicepList<FileShare> _fileShares;
 
         /// <summary> Creates a new StorageProfile. </summary>
         public StorageProfile()
@@ -21,7 +21,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the FileShares. </summary>
-        public BicepList<ContainerGroupFileShare> FileShares
+        public BicepList<FileShare> FileShares
         {
             get
             {
@@ -39,7 +39,7 @@ namespace Azure.Provisioning.ContainerInstance
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _fileShares = DefineListProperty<ContainerGroupFileShare>(nameof(FileShares), new string[] { "fileShares" });
+            _fileShares = DefineListProperty<FileShare>(nameof(FileShares), new string[] { "fileShares" });
             DefineAdditionalProperties();
         }
 

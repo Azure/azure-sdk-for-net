@@ -15,10 +15,10 @@ namespace Azure.Provisioning.ContainerInstance
     {
         private BicepValue<string> _image;
         private BicepList<string> _command;
-        private BicepList<ContainerEnvironmentVariable> _environmentVariables;
+        private BicepList<EnvironmentVariable> _environmentVariables;
         private InitContainerPropertiesDefinitionInstanceView _instanceView;
-        private BicepList<ContainerVolumeMount> _volumeMounts;
-        private ContainerSecurityContextDefinition _securityContext;
+        private BicepList<VolumeMount> _volumeMounts;
+        private SecurityContextDefinition _securityContext;
 
         /// <summary> Creates a new InitContainerPropertiesDefinition. </summary>
         public InitContainerPropertiesDefinition()
@@ -56,7 +56,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the EnvironmentVariables. </summary>
-        public BicepList<ContainerEnvironmentVariable> EnvironmentVariables
+        public BicepList<EnvironmentVariable> EnvironmentVariables
         {
             get
             {
@@ -81,7 +81,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the VolumeMounts. </summary>
-        public BicepList<ContainerVolumeMount> VolumeMounts
+        public BicepList<VolumeMount> VolumeMounts
         {
             get
             {
@@ -96,7 +96,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the SecurityContext. </summary>
-        public ContainerSecurityContextDefinition SecurityContext
+        public SecurityContextDefinition SecurityContext
         {
             get
             {
@@ -116,10 +116,10 @@ namespace Azure.Provisioning.ContainerInstance
             base.DefineProvisionableProperties();
             _image = DefineProperty<string>(nameof(Image), new string[] { "image" });
             _command = DefineListProperty<string>(nameof(Command), new string[] { "command" });
-            _environmentVariables = DefineListProperty<ContainerEnvironmentVariable>(nameof(EnvironmentVariables), new string[] { "environmentVariables" });
+            _environmentVariables = DefineListProperty<EnvironmentVariable>(nameof(EnvironmentVariables), new string[] { "environmentVariables" });
             _instanceView = DefineModelProperty<InitContainerPropertiesDefinitionInstanceView>(nameof(InstanceView), new string[] { "instanceView" }, isOutput: true);
-            _volumeMounts = DefineListProperty<ContainerVolumeMount>(nameof(VolumeMounts), new string[] { "volumeMounts" });
-            _securityContext = DefineModelProperty<ContainerSecurityContextDefinition>(nameof(SecurityContext), new string[] { "securityContext" });
+            _volumeMounts = DefineListProperty<VolumeMount>(nameof(VolumeMounts), new string[] { "volumeMounts" });
+            _securityContext = DefineModelProperty<SecurityContextDefinition>(nameof(SecurityContext), new string[] { "securityContext" });
             DefineAdditionalProperties();
         }
 
