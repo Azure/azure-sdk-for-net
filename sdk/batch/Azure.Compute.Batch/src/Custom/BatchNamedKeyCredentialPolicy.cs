@@ -88,11 +88,10 @@ namespace Azure.Compute.Batch.Custom
 
             if (message.Request.Content == null)
             {
-                if (message.Request.Method != RequestMethod.Get && message.Request.Method != RequestMethod.Head)
+                if (message.Request.Method == RequestMethod.Post || message.Request.Method == RequestMethod.Delete)
                 {
-                    // Transports disagree on whether a bodyless DELETE/POST/PUT/PATCH sends "Content-Length: 0"
-                    // (e.g. HttpClient on .NET Framework sends it for DELETE, while .NET and HttpWebRequest omit it).
-                    // Attach an explicit empty body so every transport sends "Content-Length: 0" and the signature matches.
+                    // Transports disagree on whether a bodyless POST or DELETE sends "Content-Length: 0".
+                    // Attach an explicit empty body so every transport sends the length included in the signature.
                     message.Request.Content = RequestContent.Create(Array.Empty<byte>());
                     contentLengthString = "0";
                 }
