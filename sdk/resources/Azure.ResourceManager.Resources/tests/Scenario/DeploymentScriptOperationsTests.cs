@@ -14,6 +14,8 @@ namespace Azure.ResourceManager.Resources.Tests
         public DeploymentScriptOperationsTests(bool isAsync)
             : base(isAsync)//, RecordedTestMode.Record)
         {
+            // Legacy recordings include Accept on the bodyless DELETE; TypeSpec generation omits it.
+            LegacyExcludedHeaders.Add("Accept");
         }
 
         [TestCase]
