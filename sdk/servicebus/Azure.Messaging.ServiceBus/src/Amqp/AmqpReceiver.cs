@@ -1729,8 +1729,8 @@ namespace Azure.Messaging.ServiceBus.Amqp
             if (receivingAmqpLink != null)
             {
                 Exception exception = receivingAmqpLink.GetInnerException();
-                if (_isSessionReceiver && ((exception is ServiceBusException sbException) && sbException.Reason != ServiceBusFailureReason.SessionLockLost) ||
-                    !(exception is ServiceBusException))
+                if (_isSessionReceiver && (((exception is ServiceBusException sbException) && sbException.Reason != ServiceBusFailureReason.SessionLockLost) ||
+                    !(exception is ServiceBusException)))
                 {
                     exception = new ServiceBusException(
                         Resources.SessionLockExpiredOnMessageSession,
