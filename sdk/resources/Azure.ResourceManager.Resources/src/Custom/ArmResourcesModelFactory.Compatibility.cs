@@ -10,7 +10,7 @@ namespace Azure.ResourceManager.Resources.Models
 {
     public static partial class ArmResourcesModelFactory
     {
-        // Restore the published optional parameters and tracked properties after rebasing to ResourceData.
+        // Preserve the published factory argument order and optional defaults.
         /// <summary> Creates deployment script data for mocking. </summary>
         /// <param name="id"> The resource identifier. </param>
         /// <param name="name"> The resource name. </param>
@@ -23,11 +23,7 @@ namespace Azure.ResourceManager.Resources.Models
         /// <returns> A deployment script model. </returns>
         public static ArmDeploymentScriptData ArmDeploymentScriptData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentScriptManagedIdentity identity = default, AzureLocation location = default, IDictionary<string, string> tags = default, string kind = default)
         {
-            var result = new ArmDeploymentScriptData(id, name, resourceType, systemData, kind is null ? default : new ScriptType(kind), identity, default) { Location = location };
-            if (tags != null)
-                foreach (var tag in tags)
-                    result.Tags.Add(tag);
-            return result;
+            return new ArmDeploymentScriptData(id, name, resourceType, systemData, kind is null ? default : new ScriptType(kind), identity, tags ?? new ChangeTrackingDictionary<string, string>(), location, default);
         }
 
         // Preserve the published factory argument order and optional defaults.
@@ -57,8 +53,7 @@ namespace Azure.ResourceManager.Resources.Models
         /// <returns> An Azure CLI script model. </returns>
         public static AzureCliScript AzureCliScript(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentScriptManagedIdentity identity = default, AzureLocation location = default, IDictionary<string, string> tags = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, Uri primaryScriptUri = default, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, string azCliVersion = default)
         {
-            var result = AzureCliScript(id, name, resourceType, systemData, identity, primaryScriptUri, supportingScriptUris, scriptContent, arguments, environmentVariables, forceUpdateTag, retentionInterval, timeout, containerSettings, storageAccountSettings, cleanupPreference, provisioningState, status, outputs, azCliVersion);
-            return SetTrackedProperties(result, location, tags);
+            return AzureCliScript(id, name, resourceType, systemData, identity, tags, location, primaryScriptUri, supportingScriptUris, scriptContent, arguments, environmentVariables, forceUpdateTag, retentionInterval, timeout, containerSettings, storageAccountSettings, cleanupPreference, provisioningState, status, outputs, azCliVersion);
         }
 
         // Preserve the published factory argument order and optional defaults.
@@ -88,17 +83,7 @@ namespace Azure.ResourceManager.Resources.Models
         /// <returns> An Azure PowerShell script model. </returns>
         public static AzurePowerShellScript AzurePowerShellScript(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentScriptManagedIdentity identity = default, AzureLocation location = default, IDictionary<string, string> tags = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, Uri primaryScriptUri = default, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, string azPowerShellVersion = default)
         {
-            var result = AzurePowerShellScript(id, name, resourceType, systemData, identity, primaryScriptUri, supportingScriptUris, scriptContent, arguments, environmentVariables, forceUpdateTag, retentionInterval, timeout, containerSettings, storageAccountSettings, cleanupPreference, provisioningState, status, outputs, azPowerShellVersion);
-            return SetTrackedProperties(result, location, tags);
-        }
-
-        private static T SetTrackedProperties<T>(T model, AzureLocation location, IDictionary<string, string> tags) where T : ArmDeploymentScriptData
-        {
-            model.Location = location;
-            if (tags != null)
-                foreach (var tag in tags)
-                    model.Tags.Add(tag);
-            return model;
+            return AzurePowerShellScript(id, name, resourceType, systemData, identity, tags, location, primaryScriptUri, supportingScriptUris, scriptContent, arguments, environmentVariables, forceUpdateTag, retentionInterval, timeout, containerSettings, storageAccountSettings, cleanupPreference, provisioningState, status, outputs, azPowerShellVersion);
         }
     }
 }

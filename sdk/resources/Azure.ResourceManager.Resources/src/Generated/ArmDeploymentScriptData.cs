@@ -29,11 +29,15 @@ namespace Azure.ResourceManager.Resources
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Type of the script. </param>
         /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArmDeploymentScriptData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScriptType kind, ArmDeploymentScriptManagedIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ArmDeploymentScriptData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScriptType kind, ArmDeploymentScriptManagedIdentity identity, IDictionary<string, string> tags, AzureLocation location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Kind = kind;
             Identity = identity;
+            Tags = tags;
+            Location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -44,5 +48,13 @@ namespace Azure.ResourceManager.Resources
         /// <summary> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </summary>
         [WirePath("identity")]
         public ArmDeploymentScriptManagedIdentity Identity { get; set; }
+
+        /// <summary> Resource tags. </summary>
+        [WirePath("tags")]
+        public IDictionary<string, string> Tags { get; }
+
+        /// <summary> The geo-location where the resource lives. </summary>
+        [WirePath("location")]
+        public AzureLocation Location { get; set; }
     }
 }

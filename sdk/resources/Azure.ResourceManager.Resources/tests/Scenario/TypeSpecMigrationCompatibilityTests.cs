@@ -37,14 +37,17 @@ namespace Azure.ResourceManager.Resources.Tests
             }
         }
 
-        [TestCase("AzureCLI")]
-        [TestCase("AzurePowerShell")]
-        public void ConcreteDeploymentScriptReadPreservesTrackedProperties(string kind)
+        [TestCase("AzureCLI", "J")]
+        [TestCase("AzureCLI", "W")]
+        [TestCase("AzurePowerShell", "J")]
+        [TestCase("AzurePowerShell", "W")]
+        public void ConcreteDeploymentScriptReadPreservesTrackedProperties(string kind, string format)
         {
             var data = BinaryData.FromString($"{{\"kind\":\"{kind}\",\"location\":\"westus2\",\"tags\":{{\"environment\":\"test\"}},\"properties\":{{}}}}");
+            var options = new ModelReaderWriterOptions(format);
             ArmDeploymentScriptData script = kind == "AzureCLI"
-                ? ModelReaderWriter.Read<AzureCliScript>(data, ModelReaderWriterOptions.Json, AzureResourceManagerResourcesContext.Default)
-                : ModelReaderWriter.Read<AzurePowerShellScript>(data, ModelReaderWriterOptions.Json, AzureResourceManagerResourcesContext.Default);
+                ? ModelReaderWriter.Read<AzureCliScript>(data, options, AzureResourceManagerResourcesContext.Default)
+                : ModelReaderWriter.Read<AzurePowerShellScript>(data, options, AzureResourceManagerResourcesContext.Default);
             Assert.AreEqual(AzureLocation.WestUS2, script.Location);
             Assert.AreEqual("test", script.Tags["environment"]);
         }

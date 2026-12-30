@@ -28,9 +28,13 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Type of the script. </param>
         /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Resources.ArmDeploymentScriptData"/> instance for mocking. </returns>
-        public static ArmDeploymentScriptData ArmDeploymentScriptData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ArmDeploymentScriptManagedIdentity identity)
+        public static ArmDeploymentScriptData ArmDeploymentScriptData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ArmDeploymentScriptManagedIdentity identity, IDictionary<string, string> tags = default, AzureLocation location = default)
         {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
             return new ArmDeploymentScriptData(
                 id,
                 name,
@@ -38,6 +42,8 @@ namespace Azure.ResourceManager.Resources.Models
                 systemData,
                 kind is null ? default : new ScriptType(kind),
                 identity,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
@@ -58,6 +64,8 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="primaryScriptUri"> Uri for the script. This is the entry point for the external script. </param>
         /// <param name="supportingScriptUris"> Supporting files for the external script. </param>
         /// <param name="scriptContent"> Script body. </param>
@@ -74,8 +82,10 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="outputs"> List of script outputs. </param>
         /// <param name="azPowerShellVersion"> Azure PowerShell module version to be used. </param>
         /// <returns> A new <see cref="Models.AzurePowerShellScript"/> instance for mocking. </returns>
-        public static AzurePowerShellScript AzurePowerShellScript(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ArmDeploymentScriptManagedIdentity identity, Uri primaryScriptUri, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, string azPowerShellVersion = default)
+        public static AzurePowerShellScript AzurePowerShellScript(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ArmDeploymentScriptManagedIdentity identity, IDictionary<string, string> tags, AzureLocation location = default, Uri primaryScriptUri = default, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, string azPowerShellVersion = default)
         {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
             return new AzurePowerShellScript(
                 id,
                 name,
@@ -83,6 +93,8 @@ namespace Azure.ResourceManager.Resources.Models
                 systemData,
                 ScriptType.AzurePowerShell,
                 identity,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default,
                 new AzurePowerShellScriptProperties(
                     primaryScriptUri,
@@ -176,6 +188,8 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="primaryScriptUri"> Uri for the script. This is the entry point for the external script. </param>
         /// <param name="supportingScriptUris"> Supporting files for the external script. </param>
         /// <param name="scriptContent"> Script body. </param>
@@ -192,8 +206,10 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="outputs"> List of script outputs. </param>
         /// <param name="azCliVersion"> Azure CLI module version to be used. </param>
         /// <returns> A new <see cref="Models.AzureCliScript"/> instance for mocking. </returns>
-        public static AzureCliScript AzureCliScript(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ArmDeploymentScriptManagedIdentity identity, Uri primaryScriptUri, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, string azCliVersion = default)
+        public static AzureCliScript AzureCliScript(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ArmDeploymentScriptManagedIdentity identity, IDictionary<string, string> tags, AzureLocation location = default, Uri primaryScriptUri = default, IEnumerable<Uri> supportingScriptUris = default, string scriptContent = default, string arguments = default, IEnumerable<ScriptEnvironmentVariable> environmentVariables = default, string forceUpdateTag = default, TimeSpan retentionInterval = default, TimeSpan? timeout = default, ScriptContainerConfiguration containerSettings = default, ScriptStorageConfiguration storageAccountSettings = default, ScriptCleanupOptions? cleanupPreference = default, ScriptProvisioningState? provisioningState = default, ScriptStatus status = default, BinaryData outputs = default, string azCliVersion = default)
         {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
             return new AzureCliScript(
                 id,
                 name,
@@ -201,6 +217,8 @@ namespace Azure.ResourceManager.Resources.Models
                 systemData,
                 ScriptType.AzureCLI,
                 identity,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default,
                 new AzureCliScriptProperties(
                     primaryScriptUri,

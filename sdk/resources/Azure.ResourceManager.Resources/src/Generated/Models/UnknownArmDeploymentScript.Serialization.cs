@@ -121,6 +121,8 @@ namespace Azure.ResourceManager.Resources.Models
             SystemData systemData = default;
             ScriptType kind = default;
             ArmDeploymentScriptManagedIdentity identity = default;
+            IDictionary<string, string> tags = default;
+            AzureLocation location = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -170,6 +172,32 @@ namespace Azure.ResourceManager.Resources.Models
                     identity = ArmDeploymentScriptManagedIdentity.DeserializeArmDeploymentScriptManagedIdentity(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("tags"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    Dictionary<string, string> dictionary = new Dictionary<string, string>();
+                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    {
+                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        {
+                            dictionary.Add(prop0.Name, null);
+                        }
+                        else
+                        {
+                            dictionary.Add(prop0.Name, prop0.Value.GetString());
+                        }
+                    }
+                    tags = dictionary;
+                    continue;
+                }
+                if (prop.NameEquals("location"u8))
+                {
+                    location = new AzureLocation(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -182,6 +210,8 @@ namespace Azure.ResourceManager.Resources.Models
                 systemData,
                 kind,
                 identity,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 additionalBinaryDataProperties);
         }
     }

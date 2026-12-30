@@ -17,10 +17,11 @@ namespace Azure.ResourceManager.Resources.Models
     public partial class AzureCliScript : ArmDeploymentScriptData
     {
         /// <summary> Initializes a new instance of <see cref="AzureCliScript"/>. </summary>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="retentionInterval"> Interval for which the service retains the script resource after it reaches a terminal state. Resource will be deleted when this duration expires. Duration is based on ISO 8601 pattern (for example P1D means one day). </param>
         /// <param name="azCliVersion"> Azure CLI module version to be used. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="azCliVersion"/> is null. </exception>
-        public AzureCliScript(TimeSpan retentionInterval, string azCliVersion) : base(ScriptType.AzureCLI)
+        public AzureCliScript(AzureLocation location, TimeSpan retentionInterval, string azCliVersion) : base(ScriptType.AzureCLI, location)
         {
             Argument.AssertNotNull(azCliVersion, nameof(azCliVersion));
 
@@ -34,9 +35,11 @@ namespace Azure.ResourceManager.Resources.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Type of the script. </param>
         /// <param name="identity"> Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Properties of the Azure CLI script object. </param>
-        internal AzureCliScript(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScriptType kind, ArmDeploymentScriptManagedIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties, AzureCliScriptProperties properties) : base(id, name, resourceType, systemData, kind, identity, additionalBinaryDataProperties)
+        internal AzureCliScript(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScriptType kind, ArmDeploymentScriptManagedIdentity identity, IDictionary<string, string> tags, AzureLocation location, IDictionary<string, BinaryData> additionalBinaryDataProperties, AzureCliScriptProperties properties) : base(id, name, resourceType, systemData, kind, identity, tags, location, additionalBinaryDataProperties)
         {
             Properties = properties;
         }

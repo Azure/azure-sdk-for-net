@@ -11,7 +11,7 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.Resources
 {
-    internal partial class DeploymentScriptsClient
+    internal partial class ResourceManagementClient
     {
         private readonly string _apiVersion;
         private readonly Uri _endpoint;
@@ -22,17 +22,17 @@ namespace Azure.ResourceManager.Resources
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"> The API version to use for this client. </param>
-        public DeploymentScriptsClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        public ResourceManagementClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(DeploymentScriptsClient).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(ResourceManagementClient).Assembly, applicationId);
         }
 
-        /// <summary> Initializes a new instance of DeploymentScriptsClient for mocking. </summary>
-        protected DeploymentScriptsClient()
+        /// <summary> Initializes a new instance of ResourceManagementClient for mocking. </summary>
+        protected ResourceManagementClient()
         {
         }
 
