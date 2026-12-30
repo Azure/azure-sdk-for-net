@@ -38,8 +38,8 @@
     "dist/**"
   ],
   "dependencies": {
-    "@azure-typespec/http-client-csharp": "1.0.0-alpha.20261228.2",
-    "@typespec/http-client-csharp": "1.0.0-alpha.20261227.1"
+    "@azure-typespec/http-client-csharp": "1.0.0-alpha.20261229.2",
+    "@typespec/http-client-csharp": "1.0.0-alpha.20261229.2"
   },
   "peerDependencies": {
     "@azure-tools/typespec-azure-core": ">=0.75.0 <0.76.0",
