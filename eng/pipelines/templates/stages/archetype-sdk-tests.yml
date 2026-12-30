@@ -104,11 +104,19 @@ parameters:
   - name: PersistOidcToken
     type: boolean
     default: false
+  # Set to false for recording runs, which need to publish the recording artifact.
+  - name: UseValidationJobs
+    type: boolean
+    default: true
+  - name: UsePermissiveNetworkIsolation
+    type: boolean
+    default: false
 
 extends:
   template: /eng/pipelines/templates/stages/1es-redirect.yml
   parameters:
     oneESTemplateTag: ${{ parameters.oneESTemplateTag }}
+    UsePermissiveNetworkIsolation: ${{ parameters.UsePermissiveNetworkIsolation }}
     stages:
       - ${{ each cloud in parameters.CloudConfig }}:
         - ${{ if or(contains(parameters.Clouds, cloud.key), and(contains(variables['Build.DefinitionName'], 'tests-weekly'), contains(parameters.SupportedClouds, cloud.key))) }}:
@@ -126,11 +134,14 @@ extends:
                       - '!sdk/**/SessionRecords/*'
                     JobTemplatePath: /eng/pipelines/templates/jobs/live.tests.yml
                     AdditionalParameters:
+                      UseValidationJobs: ${{ and(parameters.UseValidationJobs, eq(variables['System.TeamProject'], 'internal')) }}
                       PreSteps:
                         - ${{ parameters.PlatformPreSteps }}
                         - ${{ parameters.PreSteps }}
                       PostSteps:
-                        - ${{ parameters.PlatformPostSteps }}
+                        # 1ES validation jobs cannot publish pipeline artifacts.
+                        - ${{ if or(not(parameters.UseValidationJobs), ne(variables['System.TeamProject'], 'internal')) }}:
+                          - ${{ parameters.PlatformPostSteps }}
                         - ${{ parameters.PostSteps }}
                       EnvVars: ${{ parameters.EnvVars }}
                       MaxParallel: ${{ parameters.MaxParallel }}

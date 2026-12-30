@@ -60,9 +60,15 @@ parameters:
   - name: PersistOidcToken
     type: boolean
     default: false
+  - name: UseValidationJobs
+    type: boolean
+    default: false
 
 jobs:
   - job:
+    ${{ if parameters.UseValidationJobs }}:
+      templateContext:
+        type: validationJob
     dependsOn: ${{ parameters.DependsOn }}
     condition: ne(${{ parameters.Matrix }}, '{}')
     strategy:
@@ -89,6 +95,9 @@ jobs:
         vmImage: $(OSVmImage)
       ${{ else }}:
         image: $(OSVmImage)
+        # 1ES does not convert image to an ImageOverride demand for validation jobs.
+        ${{ if parameters.UseValidationJobs }}:
+          demands: ImageOverride -equals $(OSVmImage)
       name: $(Pool)
       os: ${{ parameters.OSName }}
 
@@ -124,6 +133,16 @@ jobs:
             Pool: $(Pool)
             ${{ insert }}: ${{ parameters.EnvVars }}
 
+      - pwsh: |
+          if ($env:SupportsRecording -and $env:Record) {
+            if ('${{ parameters.UseValidationJobs }}' -eq 'true') {
+              throw "Recording requires UseValidationJobs: false because validation jobs cannot publish the recording artifact."
+            }
+            Write-Host "Enabling Record mode"
+            Write-Host "##vso[task.setvariable variable=TestMode]Record"
+          }
+        displayName: Set Test Mode
+
       # Install dotnet before resource deployment so the pre/post scripts can run dotnet commands.
       - template: /eng/pipelines/templates/steps/install-dotnet.yml
         parameters:
@@ -145,13 +164,6 @@ jobs:
               EnvVars:
                 Pool: $(Pool)
                 ${{ insert }}: ${{ parameters.EnvVars }}
-
-      - pwsh: |
-          if ($env:SupportsRecording -and $env:Record) {
-            Write-Host "Enabling Record mode"
-            Write-Host "##vso[task.setvariable variable=TestMode]Record"
-          }
-        displayName: Set Test Mode
 
       - ${{ if eq('true', parameters.UseFederatedAuth) }}:
         - task: AzurePowerShell@5
