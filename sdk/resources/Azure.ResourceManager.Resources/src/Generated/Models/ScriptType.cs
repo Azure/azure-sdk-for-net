@@ -7,9 +7,11 @@
 
 using System;
 using System.ComponentModel;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Models
 {
+    /// <summary> Type of the script. </summary>
     internal readonly partial struct ScriptType : IEquatable<ScriptType>
     {
         private readonly string _value;
@@ -20,8 +22,11 @@ namespace Azure.ResourceManager.Resources.Models
 
         /// <summary> Initializes a new instance of <see cref="ScriptType"/>. </summary>
         /// <param name="value"> The value. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public ScriptType(string value)
         {
+            Argument.AssertNotNull(value, nameof(value));
+
             _value = value;
         }
 
