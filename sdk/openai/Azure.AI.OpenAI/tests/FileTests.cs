@@ -78,6 +78,47 @@ public class FileTests : AoaiTestBase<OpenAIFileClient>
         Assert.That(file.GetAzureOpenAIFileStatus(), Is.EqualTo(AzureOpenAIFileStatus.Processed));
     }
 
+    [Test]
+    public async Task ExpirationOptionsSerializeAsMultipartFormFields()
+    {
+        string? capturedBody = null;
+        using System.Net.Http.HttpClient httpClient = new(new CaptureRequestHandler(body => capturedBody = body));
+        AzureOpenAIClientOptions options = new()
+        {
+            Transport = new System.ClientModel.Primitives.HttpClientPipelineTransport(httpClient),
+        };
+        AzureOpenAIClient client = new(new Uri("https://example.openai.azure.com"), new System.ClientModel.ApiKeyCredential("test-key"), options);
+        OpenAIFileClient fileClient = client.GetOpenAIFileClient();
+
+        AzureFileExpirationOptions expirationOptions = new(1209600, AzureFileExpirationAnchor.CreatedAt);
+        await fileClient.UploadFileAsync(
+            BinaryData.FromString("{}").ToStream(),
+            "test.jsonl",
+            FileUploadPurpose.Batch,
+            expirationOptions);
+
+        Assert.That(capturedBody, Is.Not.Null);
+        Assert.That(capturedBody, Does.Contain("name=expires_after.seconds"));
+        Assert.That(capturedBody, Does.Contain("1209600"));
+        Assert.That(capturedBody, Does.Contain("name=expires_after.anchor"));
+        Assert.That(capturedBody, Does.Contain("created_at"));
+    }
+
+    private sealed class CaptureRequestHandler(Action<string> onBody) : System.Net.Http.HttpMessageHandler
+    {
+        protected override async Task<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage request, System.Threading.CancellationToken cancellationToken)
+        {
+            if (request.Content is not null)
+            {
+                onBody(await request.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false));
+            }
+            return new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new System.Net.Http.StringContent("{\"id\":\"file-123\",\"bytes\":2,\"created_at\":1744607747,\"filename\":\"test.jsonl\",\"object\":\"file\",\"purpose\":\"batch\",\"status\":\"processed\"}", System.Text.Encoding.UTF8, "application/json")
+            };
+        }
+    }
+
     private static TestClientOptions GetTestClientOptions(AzureOpenAIClientOptions.ServiceVersion? version)
     {
         return version is null ? new TestClientOptions() : new TestClientOptions(version.Value);
