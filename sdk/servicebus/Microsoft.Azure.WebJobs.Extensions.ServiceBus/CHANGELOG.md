@@ -17,6 +17,8 @@
 - Fixed Functions drain mode to release accepted Service Bus sessions after
   in-flight handlers complete, allowing other instances to process those
   sessions without waiting for host shutdown. (#58170)
+- Fixed a batch trigger issue where a dispatch or settlement failure could stop
+  later partial batches from dispatching when `MaxBatchWaitTime` elapsed. (#64997)
 
 ### Other Changes
 

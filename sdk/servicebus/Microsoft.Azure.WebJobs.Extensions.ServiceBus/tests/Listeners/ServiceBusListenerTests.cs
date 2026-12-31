@@ -422,6 +422,92 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.UnitTests.Listeners
         }
 
         [Test]
+        public async Task SparseBatchDispatchContinuesAfterSettlementFailure()
+        {
+            var first = ServiceBusModelFactory.ServiceBusReceivedMessage(lockTokenGuid: Guid.NewGuid());
+            var second = ServiceBusModelFactory.ServiceBusReceivedMessage(lockTokenGuid: Guid.NewGuid());
+            var failure = new ServiceBusException("Settlement failed", ServiceBusFailureReason.MessageLockLost);
+            var firstSettlement = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var secondSettlement = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var receiver = new Mock<ServiceBusReceiver>();
+            receiver.SetupGet(r => r.FullyQualifiedNamespace).Returns("test.servicebus.windows.net");
+            receiver.SetupGet(r => r.EntityPath).Returns(_entityPath);
+            receiver.Setup(r => r.CompleteMessageAsync(first, It.IsAny<CancellationToken>()))
+                .Returns(() =>
+                {
+                    firstSettlement.TrySetResult(true);
+                    return Task.FromException(failure);
+                });
+            receiver.Setup(r => r.CompleteMessageAsync(second, It.IsAny<CancellationToken>()))
+                .Returns(() =>
+                {
+                    secondSettlement.TrySetResult(true);
+                    return Task.CompletedTask;
+                });
+
+            int receives = 0;
+            receiver.Setup(r => r.ReceiveMessagesAsync(It.IsAny<int>(), null, It.IsAny<CancellationToken>()))
+                .Returns(async (int _, TimeSpan? wait, CancellationToken token) =>
+                {
+                    switch (Interlocked.Increment(ref receives))
+                    {
+                        case 1:
+                            return new[] { first };
+                        case 2:
+                            using (token.Register(() => firstSettlement.TrySetCanceled()))
+                            {
+                                await firstSettlement.Task.ConfigureAwait(false);
+                            }
+                            return new[] { second };
+                        default:
+                            await Task.Delay(Timeout.Infinite, token);
+                            return Array.Empty<ServiceBusReceivedMessage>();
+                    }
+                });
+            var executor = new Mock<ITriggeredFunctionExecutor>(MockBehavior.Strict);
+            executor.Setup(e => e.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new FunctionResult(true));
+            _mockMessagingProvider.Setup(p => p.CreateBatchMessageReceiver(
+                It.IsAny<ServiceBusClient>(), _entityPath, It.IsAny<ServiceBusReceiverOptions>())).Returns(receiver.Object);
+            var options = new ServiceBusOptions
+            {
+                MaxMessageBatchSize = 2,
+                MinMessageBatchSize = 2,
+                MaxBatchWaitTime = TimeSpan.FromMilliseconds(250),
+                MaxAutoLockRenewalDuration = TimeSpan.Zero
+            };
+            using var listener = new ServiceBusListener(
+                _functionId, ServiceBusEntityType.Queue, _entityPath, false, true, options.MaxMessageBatchSize,
+                executor.Object, options, _connection, _mockMessagingProvider.Object, _loggerFactory, false,
+                _mockClientFactory.Object, _concurrencyManager, _mockDrainModeManager.Object);
+
+            await listener.StartAsync(CancellationToken.None);
+            try
+            {
+                await firstSettlement.Task.TimeoutAfterDefault();
+                var completed = await Task.WhenAny(
+                    secondSettlement.Task, Task.Delay(options.MaxBatchWaitTime + TimeSpan.FromSeconds(2)));
+
+                Assert.AreSame(secondSettlement.Task, completed, "The second sparse batch did not dispatch on its own timer.");
+            }
+            finally
+            {
+                try
+                {
+                    await listener.StopAsync(CancellationToken.None).TimeoutAfterDefault();
+                }
+                catch (ServiceBusException ex) when (ReferenceEquals(ex, failure) && !secondSettlement.Task.IsCompleted)
+                {
+                    // Do not mask the dispatch assertion with the original monitor fault during cleanup.
+                }
+            }
+
+            executor.Verify(e => e.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
+            Assert.IsTrue(_loggerProvider.GetAllLogMessages().Any(entry => entry.Level == LogLevel.Error &&
+                entry.FormattedMessage.Contains("message batch cache monitor")));
+        }
+
+        [Test]
         public void StopAsync_LogListenerDetails()
         {
             Assert.DoesNotThrow(() => _listener.StopAsync(CancellationToken.None));
