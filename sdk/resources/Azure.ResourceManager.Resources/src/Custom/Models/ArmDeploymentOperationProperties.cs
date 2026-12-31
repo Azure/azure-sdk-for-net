@@ -3,13 +3,11 @@
 
 using System.Runtime.CompilerServices;
 using System.Text.Json;
-using Azure.Core;
 
 namespace Azure.ResourceManager.Resources.Models
 {
     // Custom deserialization hook for handling mixed-type status codes.
     // Addresses issue where the status code can be either a string or an integer in the JSON response.
-    [CodeGenSerialization(nameof(StatusCode), DeserializationValueHook = nameof(DeserializeStatusCode))]
     public partial class ArmDeploymentOperationProperties
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

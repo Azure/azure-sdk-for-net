@@ -11,19 +11,29 @@ using System.Text.Json;
 
 namespace Azure.ResourceManager.Resources
 {
+    /// <summary></summary>
     public partial class ScriptLogResource : IJsonModel<ScriptLogData>
     {
-        private static ScriptLogData s_dataDeserializationInstance;
-        private static ScriptLogData DataDeserializationInstance => s_dataDeserializationInstance ??= new();
+        private static IJsonModel<ScriptLogData> s_dataDeserializationInstance;
 
+        private static IJsonModel<ScriptLogData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ScriptLogData();
+
+        /// <param name="writer"> The writer to serialize the model to. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ScriptLogData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ScriptLogData>)Data).Write(writer, options);
 
-        ScriptLogData IJsonModel<ScriptLogData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((IJsonModel<ScriptLogData>)DataDeserializationInstance).Create(ref reader, options);
+        /// <param name="reader"> The reader for deserializing the model. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        ScriptLogData IJsonModel<ScriptLogData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
+        /// <param name="options"> The client options for reading and writing models. </param>
         BinaryData IPersistableModel<ScriptLogData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ScriptLogData>(Data, options, AzureResourceManagerResourcesContext.Default);
 
+        /// <param name="data"> The binary data to be processed. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
         ScriptLogData IPersistableModel<ScriptLogData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ScriptLogData>(data, options, AzureResourceManagerResourcesContext.Default);
 
-        string IPersistableModel<ScriptLogData>.GetFormatFromOptions(ModelReaderWriterOptions options) => ((IPersistableModel<ScriptLogData>)DataDeserializationInstance).GetFormatFromOptions(options);
+        /// <param name="options"> The client options for reading and writing models. </param>
+        string IPersistableModel<ScriptLogData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

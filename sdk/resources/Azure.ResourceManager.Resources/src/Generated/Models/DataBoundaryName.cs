@@ -7,42 +7,60 @@
 
 using System;
 using System.ComponentModel;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Models
 {
-    /// <summary> The DataBoundaryName. </summary>
+    /// <summary> The fixed name of the data boundary resource. </summary>
     public readonly partial struct DataBoundaryName : IEquatable<DataBoundaryName>
     {
         private readonly string _value;
+        /// <summary> The name used in requests for the data boundary resource. </summary>
+        private const string DefaultValue = "default";
 
         /// <summary> Initializes a new instance of <see cref="DataBoundaryName"/>. </summary>
+        /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public DataBoundaryName(string value)
         {
-            _value = value ?? throw new ArgumentNullException(nameof(value));
+            Argument.AssertNotNull(value, nameof(value));
+
+            _value = value;
         }
 
-        private const string DefaultValue = "default";
-
-        /// <summary> default. </summary>
+        /// <summary> The name used in requests for the data boundary resource. </summary>
         public static DataBoundaryName Default { get; } = new DataBoundaryName(DefaultValue);
+
         /// <summary> Determines if two <see cref="DataBoundaryName"/> values are the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(DataBoundaryName left, DataBoundaryName right) => left.Equals(right);
+
         /// <summary> Determines if two <see cref="DataBoundaryName"/> values are not the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(DataBoundaryName left, DataBoundaryName right) => !left.Equals(right);
-        /// <summary> Converts a <see cref="string"/> to a <see cref="DataBoundaryName"/>. </summary>
+
+        /// <summary> Converts a string to a <see cref="DataBoundaryName"/>. </summary>
+        /// <param name="value"> The value. </param>
         public static implicit operator DataBoundaryName(string value) => new DataBoundaryName(value);
 
-        /// <inheritdoc />
+        /// <summary> Converts a string to a <see cref="DataBoundaryName"/>. </summary>
+        /// <param name="value"> The value. </param>
+        public static implicit operator DataBoundaryName?(string value) => value == null ? (DataBoundaryName?)null : new DataBoundaryName(value);
+
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object obj) => obj is DataBoundaryName other && Equals(other);
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public bool Equals(DataBoundaryName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
-        /// <inheritdoc />
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public override string ToString() => _value;
     }
 }

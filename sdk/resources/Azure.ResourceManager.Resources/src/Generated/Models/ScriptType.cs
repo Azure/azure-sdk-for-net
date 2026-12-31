@@ -7,6 +7,7 @@
 
 using System;
 using System.ComponentModel;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Models
 {
@@ -14,38 +15,57 @@ namespace Azure.ResourceManager.Resources.Models
     internal readonly partial struct ScriptType : IEquatable<ScriptType>
     {
         private readonly string _value;
+        /// <summary> Azure PowerShell script. </summary>
+        private const string AzurePowerShellValue = "AzurePowerShell";
+        /// <summary> Azure CLI script. </summary>
+        private const string AzureCLIValue = "AzureCLI";
 
         /// <summary> Initializes a new instance of <see cref="ScriptType"/>. </summary>
+        /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public ScriptType(string value)
         {
-            _value = value ?? throw new ArgumentNullException(nameof(value));
+            Argument.AssertNotNull(value, nameof(value));
+
+            _value = value;
         }
 
-        private const string AzurePowerShellValue = "AzurePowerShell";
-        private const string AzureCLIValue = "AzureCLI";
-
-        /// <summary> AzurePowerShell. </summary>
+        /// <summary> Azure PowerShell script. </summary>
         public static ScriptType AzurePowerShell { get; } = new ScriptType(AzurePowerShellValue);
-        /// <summary> AzureCLI. </summary>
+
+        /// <summary> Azure CLI script. </summary>
         public static ScriptType AzureCLI { get; } = new ScriptType(AzureCLIValue);
+
         /// <summary> Determines if two <see cref="ScriptType"/> values are the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(ScriptType left, ScriptType right) => left.Equals(right);
+
         /// <summary> Determines if two <see cref="ScriptType"/> values are not the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(ScriptType left, ScriptType right) => !left.Equals(right);
-        /// <summary> Converts a <see cref="string"/> to a <see cref="ScriptType"/>. </summary>
+
+        /// <summary> Converts a string to a <see cref="ScriptType"/>. </summary>
+        /// <param name="value"> The value. </param>
         public static implicit operator ScriptType(string value) => new ScriptType(value);
 
-        /// <inheritdoc />
+        /// <summary> Converts a string to a <see cref="ScriptType"/>. </summary>
+        /// <param name="value"> The value. </param>
+        public static implicit operator ScriptType?(string value) => value == null ? (ScriptType?)null : new ScriptType(value);
+
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object obj) => obj is ScriptType other && Equals(other);
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public bool Equals(ScriptType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
-        /// <inheritdoc />
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public override string ToString() => _value;
     }
 }

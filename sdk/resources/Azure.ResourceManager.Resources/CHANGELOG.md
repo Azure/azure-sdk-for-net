@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added `Get` and `GetAsync` overloads on `DataBoundaryResource` that use the boundary name from the resource ID.
+
 ### Breaking Changes
 
 ### Bugs Fixed

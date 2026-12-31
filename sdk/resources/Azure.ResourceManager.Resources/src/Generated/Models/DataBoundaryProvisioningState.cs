@@ -7,6 +7,7 @@
 
 using System;
 using System.ComponentModel;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Models
 {
@@ -14,53 +15,82 @@ namespace Azure.ResourceManager.Resources.Models
     public readonly partial struct DataBoundaryProvisioningState : IEquatable<DataBoundaryProvisioningState>
     {
         private readonly string _value;
+        /// <summary> The service accepted the provisioning request. </summary>
+        private const string AcceptedValue = "Accepted";
+        /// <summary> The provisioning operation is in progress. </summary>
+        private const string RunningValue = "Running";
+        /// <summary> The service is creating the resource. </summary>
+        private const string CreatingValue = "Creating";
+        /// <summary> The provisioning operation was canceled. </summary>
+        private const string CanceledValue = "Canceled";
+        /// <summary> The provisioning operation failed. </summary>
+        private const string FailedValue = "Failed";
+        /// <summary> The provisioning operation completed successfully. </summary>
+        private const string SucceededValue = "Succeeded";
+        /// <summary> The service is updating the resource. </summary>
+        private const string UpdatingValue = "Updating";
 
         /// <summary> Initializes a new instance of <see cref="DataBoundaryProvisioningState"/>. </summary>
+        /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public DataBoundaryProvisioningState(string value)
         {
-            _value = value ?? throw new ArgumentNullException(nameof(value));
+            Argument.AssertNotNull(value, nameof(value));
+
+            _value = value;
         }
 
-        private const string AcceptedValue = "Accepted";
-        private const string RunningValue = "Running";
-        private const string CreatingValue = "Creating";
-        private const string CanceledValue = "Canceled";
-        private const string FailedValue = "Failed";
-        private const string SucceededValue = "Succeeded";
-        private const string UpdatingValue = "Updating";
-
-        /// <summary> Accepted. </summary>
+        /// <summary> The service accepted the provisioning request. </summary>
         public static DataBoundaryProvisioningState Accepted { get; } = new DataBoundaryProvisioningState(AcceptedValue);
-        /// <summary> Running. </summary>
+
+        /// <summary> The provisioning operation is in progress. </summary>
         public static DataBoundaryProvisioningState Running { get; } = new DataBoundaryProvisioningState(RunningValue);
-        /// <summary> Creating. </summary>
+
+        /// <summary> The service is creating the resource. </summary>
         public static DataBoundaryProvisioningState Creating { get; } = new DataBoundaryProvisioningState(CreatingValue);
-        /// <summary> Canceled. </summary>
+
+        /// <summary> The provisioning operation was canceled. </summary>
         public static DataBoundaryProvisioningState Canceled { get; } = new DataBoundaryProvisioningState(CanceledValue);
-        /// <summary> Failed. </summary>
+
+        /// <summary> The provisioning operation failed. </summary>
         public static DataBoundaryProvisioningState Failed { get; } = new DataBoundaryProvisioningState(FailedValue);
-        /// <summary> Succeeded. </summary>
+
+        /// <summary> The provisioning operation completed successfully. </summary>
         public static DataBoundaryProvisioningState Succeeded { get; } = new DataBoundaryProvisioningState(SucceededValue);
-        /// <summary> Updating. </summary>
+
+        /// <summary> The service is updating the resource. </summary>
         public static DataBoundaryProvisioningState Updating { get; } = new DataBoundaryProvisioningState(UpdatingValue);
+
         /// <summary> Determines if two <see cref="DataBoundaryProvisioningState"/> values are the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(DataBoundaryProvisioningState left, DataBoundaryProvisioningState right) => left.Equals(right);
+
         /// <summary> Determines if two <see cref="DataBoundaryProvisioningState"/> values are not the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(DataBoundaryProvisioningState left, DataBoundaryProvisioningState right) => !left.Equals(right);
-        /// <summary> Converts a <see cref="string"/> to a <see cref="DataBoundaryProvisioningState"/>. </summary>
+
+        /// <summary> Converts a string to a <see cref="DataBoundaryProvisioningState"/>. </summary>
+        /// <param name="value"> The value. </param>
         public static implicit operator DataBoundaryProvisioningState(string value) => new DataBoundaryProvisioningState(value);
 
-        /// <inheritdoc />
+        /// <summary> Converts a string to a <see cref="DataBoundaryProvisioningState"/>. </summary>
+        /// <param name="value"> The value. </param>
+        public static implicit operator DataBoundaryProvisioningState?(string value) => value == null ? (DataBoundaryProvisioningState?)null : new DataBoundaryProvisioningState(value);
+
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object obj) => obj is DataBoundaryProvisioningState other && Equals(other);
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public bool Equals(DataBoundaryProvisioningState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
-        /// <inheritdoc />
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public override string ToString() => _value;
     }
 }

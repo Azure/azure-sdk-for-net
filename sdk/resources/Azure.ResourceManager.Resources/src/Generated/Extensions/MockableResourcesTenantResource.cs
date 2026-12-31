@@ -7,34 +7,31 @@
 
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
+using Azure.ResourceManager;
+using Azure.ResourceManager.Resources;
 using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.Resources.Mocking
 {
-    /// <summary> A class to add extension methods to TenantResource. </summary>
+    /// <summary> A class to add extension methods to <see cref="TenantResource"/>. </summary>
     public partial class MockableResourcesTenantResource : ArmResource
     {
-        /// <summary> Initializes a new instance of the <see cref="MockableResourcesTenantResource"/> class for mocking. </summary>
+        /// <summary> Initializes a new instance of MockableResourcesTenantResource for mocking. </summary>
         protected MockableResourcesTenantResource()
         {
         }
 
-        /// <summary> Initializes a new instance of the <see cref="MockableResourcesTenantResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="MockableResourcesTenantResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal MockableResourcesTenantResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
 
-        private string GetApiVersionOrNull(ResourceType resourceType)
-        {
-            TryGetApiVersion(resourceType, out string apiVersion);
-            return apiVersion;
-        }
-
-        /// <summary> Gets a collection of TenantDataBoundaryResources in the TenantResource. </summary>
-        /// <returns> An object representing collection of TenantDataBoundaryResources and their operations over a TenantDataBoundaryResource. </returns>
+        /// <summary> Gets a collection of TenantDataBoundaries in the <see cref="TenantResource"/>. </summary>
+        /// <returns> An object representing collection of TenantDataBoundaries and their operations over a TenantDataBoundaryResource. </returns>
         public virtual TenantDataBoundaryCollection GetTenantDataBoundaries()
         {
             return GetCachedClient(client => new TenantDataBoundaryCollection(client, Id));
@@ -44,20 +41,16 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// Get data boundary of tenant.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/providers/Microsoft.Resources/dataBoundaries/{default}</description>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Resources/dataBoundaries/{default}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DataBoundaries_GetTenant</description>
+        /// <term> Operation Id. </term>
+        /// <description> DataBoundaryDefinitions_GetTenant. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2024-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="TenantDataBoundaryResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -73,20 +66,16 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// Get data boundary of tenant.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/providers/Microsoft.Resources/dataBoundaries/{default}</description>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Resources/dataBoundaries/{default}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>DataBoundaries_GetTenant</description>
+        /// <term> Operation Id. </term>
+        /// <description> DataBoundaryDefinitions_GetTenant. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2024-08-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="TenantDataBoundaryResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01. </description>
         /// </item>
         /// </list>
         /// </summary>

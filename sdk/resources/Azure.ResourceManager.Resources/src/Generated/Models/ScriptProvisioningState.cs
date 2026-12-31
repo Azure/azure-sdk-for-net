@@ -7,6 +7,7 @@
 
 using System;
 using System.ComponentModel;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Resources.Models
 {
@@ -14,50 +15,77 @@ namespace Azure.ResourceManager.Resources.Models
     public readonly partial struct ScriptProvisioningState : IEquatable<ScriptProvisioningState>
     {
         private readonly string _value;
+        /// <summary> The script is being created. </summary>
+        private const string CreatingValue = "Creating";
+        /// <summary> The script is provisioning resources. </summary>
+        private const string ProvisioningResourcesValue = "ProvisioningResources";
+        /// <summary> The script is running. </summary>
+        private const string RunningValue = "Running";
+        /// <summary> The script execution is succeeded. </summary>
+        private const string SucceededValue = "Succeeded";
+        /// <summary> The script execution has failed. </summary>
+        private const string FailedValue = "Failed";
+        /// <summary> The script was canceled. </summary>
+        private const string CanceledValue = "Canceled";
 
         /// <summary> Initializes a new instance of <see cref="ScriptProvisioningState"/>. </summary>
+        /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public ScriptProvisioningState(string value)
         {
-            _value = value ?? throw new ArgumentNullException(nameof(value));
+            Argument.AssertNotNull(value, nameof(value));
+
+            _value = value;
         }
 
-        private const string CreatingValue = "Creating";
-        private const string ProvisioningResourcesValue = "ProvisioningResources";
-        private const string RunningValue = "Running";
-        private const string SucceededValue = "Succeeded";
-        private const string FailedValue = "Failed";
-        private const string CanceledValue = "Canceled";
-
-        /// <summary> Creating. </summary>
+        /// <summary> The script is being created. </summary>
         public static ScriptProvisioningState Creating { get; } = new ScriptProvisioningState(CreatingValue);
-        /// <summary> ProvisioningResources. </summary>
+
+        /// <summary> The script is provisioning resources. </summary>
         public static ScriptProvisioningState ProvisioningResources { get; } = new ScriptProvisioningState(ProvisioningResourcesValue);
-        /// <summary> Running. </summary>
+
+        /// <summary> The script is running. </summary>
         public static ScriptProvisioningState Running { get; } = new ScriptProvisioningState(RunningValue);
-        /// <summary> Succeeded. </summary>
+
+        /// <summary> The script execution is succeeded. </summary>
         public static ScriptProvisioningState Succeeded { get; } = new ScriptProvisioningState(SucceededValue);
-        /// <summary> Failed. </summary>
+
+        /// <summary> The script execution has failed. </summary>
         public static ScriptProvisioningState Failed { get; } = new ScriptProvisioningState(FailedValue);
-        /// <summary> Canceled. </summary>
+
+        /// <summary> The script was canceled. </summary>
         public static ScriptProvisioningState Canceled { get; } = new ScriptProvisioningState(CanceledValue);
+
         /// <summary> Determines if two <see cref="ScriptProvisioningState"/> values are the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(ScriptProvisioningState left, ScriptProvisioningState right) => left.Equals(right);
+
         /// <summary> Determines if two <see cref="ScriptProvisioningState"/> values are not the same. </summary>
+        /// <param name="left"> The left value to compare. </param>
+        /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(ScriptProvisioningState left, ScriptProvisioningState right) => !left.Equals(right);
-        /// <summary> Converts a <see cref="string"/> to a <see cref="ScriptProvisioningState"/>. </summary>
+
+        /// <summary> Converts a string to a <see cref="ScriptProvisioningState"/>. </summary>
+        /// <param name="value"> The value. </param>
         public static implicit operator ScriptProvisioningState(string value) => new ScriptProvisioningState(value);
 
-        /// <inheritdoc />
+        /// <summary> Converts a string to a <see cref="ScriptProvisioningState"/>. </summary>
+        /// <param name="value"> The value. </param>
+        public static implicit operator ScriptProvisioningState?(string value) => value == null ? (ScriptProvisioningState?)null : new ScriptProvisioningState(value);
+
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object obj) => obj is ScriptProvisioningState other && Equals(other);
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public bool Equals(ScriptProvisioningState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
-        /// <inheritdoc />
+        /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
-        /// <inheritdoc />
+
+        /// <inheritdoc/>
         public override string ToString() => _value;
     }
 }

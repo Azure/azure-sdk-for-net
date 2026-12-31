@@ -11,19 +11,29 @@ using System.Text.Json;
 
 namespace Azure.ResourceManager.Resources
 {
+    /// <summary></summary>
     public partial class DataBoundaryResource : IJsonModel<DataBoundaryData>
     {
-        private static DataBoundaryData s_dataDeserializationInstance;
-        private static DataBoundaryData DataDeserializationInstance => s_dataDeserializationInstance ??= new();
+        private static IJsonModel<DataBoundaryData> s_dataDeserializationInstance;
 
+        private static IJsonModel<DataBoundaryData> DataDeserializationInstance => s_dataDeserializationInstance ??= new DataBoundaryData();
+
+        /// <param name="writer"> The writer to serialize the model to. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DataBoundaryData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<DataBoundaryData>)Data).Write(writer, options);
 
-        DataBoundaryData IJsonModel<DataBoundaryData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((IJsonModel<DataBoundaryData>)DataDeserializationInstance).Create(ref reader, options);
+        /// <param name="reader"> The reader for deserializing the model. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        DataBoundaryData IJsonModel<DataBoundaryData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
+        /// <param name="options"> The client options for reading and writing models. </param>
         BinaryData IPersistableModel<DataBoundaryData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<DataBoundaryData>(Data, options, AzureResourceManagerResourcesContext.Default);
 
+        /// <param name="data"> The binary data to be processed. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
         DataBoundaryData IPersistableModel<DataBoundaryData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<DataBoundaryData>(data, options, AzureResourceManagerResourcesContext.Default);
 
-        string IPersistableModel<DataBoundaryData>.GetFormatFromOptions(ModelReaderWriterOptions options) => ((IPersistableModel<DataBoundaryData>)DataDeserializationInstance).GetFormatFromOptions(options);
+        /// <param name="options"> The client options for reading and writing models. </param>
+        string IPersistableModel<DataBoundaryData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }
