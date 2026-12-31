@@ -73,7 +73,8 @@ internal static partial class PipelinePolicyHelpers
     internal static partial class OpenAI
     {
         /// <summary>
-        /// Adds a policy to <paramref name="options"/> that removes "id" and "status" properties from each item in an array of ResponseResult items, as needed for full compatibility in specific operations.
+        /// Adds a policy to <paramref name="options"/> that removes server-generated properties from Responses input items
+        /// while preserving metadata required to replay hosted tool calls or encrypted reasoning items.
         /// </summary>
         /// <remarks>
         /// This is a workaround for an issue in the OpenAI library: https://github.com/openai/openai-dotnet/issues/779
@@ -100,8 +101,16 @@ internal static partial class PipelinePolicyHelpers
                                 // decrypt the encrypted content of the reasoning item.
                                 if (inputItemNode?.AsObject() is JsonObject inputItemObject && !inputItemObject.ContainsKey("encrypted_content"))
                                 {
-                                    inputItemObject.Remove("id");
-                                    inputItemObject.Remove("status");
+                                    bool requiresReplayMetadata = inputItemObject["type"] is JsonValue typeNode
+                                        && typeNode.TryGetValue(out string itemType)
+                                        && itemType is "code_interpreter_call" or "web_search_call";
+
+                                    if (!requiresReplayMetadata)
+                                    {
+                                        inputItemObject.Remove("id");
+                                        inputItemObject.Remove("status");
+                                    }
+
                                     inputItemObject.Remove("response_id");
                                 }
                             }
