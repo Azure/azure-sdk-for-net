@@ -1,5 +1,11 @@
 # Release History
 
+## 2.9.0-beta.2 (Unreleased)
+
+### Bugs Fixed
+
+- Fixed `Retry-After` HTTP dates being read from the header's name instead of its value when computing the retry delay. A date that has already passed now means no wait, and `retry-after-ms` and `Retry-After` values are parsed independently of the current culture. ([#54333](https://github.com/Azure/azure-sdk-for-net/issues/54333))
+
 ## 2.9.0-beta.1 (2026-03-13)
 
 This update restores compatibility with the latest `2.9.*` release of `OpenAI` and enables access to the latest features. For details, please see the full [OpenAI 2.9.0](https://github.com/openai/openai-dotnet/blob/main/CHANGELOG.md#290-2026-02-27) and [OpenAI 2.9.1](https://github.com/openai/openai-dotnet/blob/main/CHANGELOG.md#291-2026-03-02) release notes.
