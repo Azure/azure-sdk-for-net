@@ -15,22 +15,23 @@ namespace Azure.Core.Pipeline
     {
         private readonly Stream _stream;
         private TimeSpan _readTimeout;
-        private CancellationTokenSource _cancellationTokenSource = null!;
+        private readonly CancellationTokenSource _cancellationTokenSource = new();
 
         public ReadTimeoutStream(Stream stream, TimeSpan readTimeout)
         {
             _stream = stream;
             _readTimeout = readTimeout;
             UpdateReadTimeout();
-            InitializeTokenSource();
+            _cancellationTokenSource.Token.Register(static state => ((ReadTimeoutStream)state!).DisposeStream(), this);
         }
 
         public override int Read(byte[] buffer, int offset, int count)
         {
             var source = StartTimeout(default, out bool dispose);
+            int read;
             try
             {
-                return _stream.Read(buffer, offset, count);
+                read = _stream.Read(buffer, offset, count);
             }
             // We dispose stream on timeout so catch and check if cancellation token was cancelled
             catch (IOException ex)
@@ -53,15 +54,23 @@ namespace Azure.Core.Pipeline
             {
                 StopTimeout(source, dispose);
             }
+
+            if (_cancellationTokenSource.IsCancellationRequested)
+            {
+                ResponseBodyPolicy.ThrowIfCancellationRequestedOrTimeout(default, _cancellationTokenSource.Token, null, _readTimeout);
+            }
+
+            return read;
         }
 
         public override async Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
         {
             var source = StartTimeout(cancellationToken, out bool dispose);
+            int read;
             try
             {
 #pragma warning disable CA1835 // ReadAsync(Memory<>) overload is not available in all targets
-                return await _stream.ReadAsync(buffer, offset, count, source.Token).ConfigureAwait(false);
+                read = await _stream.ReadAsync(buffer, offset, count, source.Token).ConfigureAwait(false);
 #pragma warning restore // ReadAsync(Memory<>) overload is not available in all targets
             }
             // We dispose stream on timeout so catch and check if cancellation token was cancelled
@@ -85,13 +94,22 @@ namespace Azure.Core.Pipeline
             {
                 StopTimeout(source, dispose);
             }
+
+            if (_cancellationTokenSource.IsCancellationRequested)
+            {
+                ResponseBodyPolicy.ThrowIfCancellationRequestedOrTimeout(cancellationToken, _cancellationTokenSource.Token, null, _readTimeout);
+            }
+
+            return read;
         }
 
         private CancellationTokenSource StartTimeout(CancellationToken additionalToken, out bool dispose)
         {
             if (_cancellationTokenSource.IsCancellationRequested)
             {
-                InitializeTokenSource();
+                // Only the read timeout cancels this source, and it always disposes _stream.
+                ResponseBodyPolicy.ThrowIfCancellationRequestedOrTimeout(
+                    additionalToken, _cancellationTokenSource.Token, null, _readTimeout);
             }
 
             CancellationTokenSource source;
@@ -109,12 +127,6 @@ namespace Azure.Core.Pipeline
             _cancellationTokenSource.CancelAfter(_readTimeout);
 
             return source;
-        }
-
-        private void InitializeTokenSource()
-        {
-            _cancellationTokenSource = new CancellationTokenSource();
-            _cancellationTokenSource.Token.Register(static state => ((ReadTimeoutStream)state!).DisposeStream(), this);
         }
 
         private void DisposeStream()

@@ -206,6 +206,10 @@ public abstract class PipelineTransport : PipelinePolicy
             {
                 message.Response.BufferContent(timeoutTokenSource.Token);
             }
+
+            // A stream disposed by the timeout may report EOF rather than throwing.
+            timeoutTokenSource.CancelAfter(Timeout.InfiniteTimeSpan);
+            timeoutTokenSource.Token.ThrowIfCancellationRequested();
         }
         // We dispose stream on timeout or user cancellation so catch and check if
         // cancellation token was cancelled

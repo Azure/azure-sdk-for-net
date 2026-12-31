@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Fixed response-body timeouts that could silently truncate streamed or buffered responses.
+
 ### Other Changes
 
 ## 1.18.0 (2026-12-16)

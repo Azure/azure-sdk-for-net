@@ -212,6 +212,34 @@ namespace Azure.Core.Tests
             Assert.AreEqual(30, hangingStream.ReadTimeout);
         }
 
+        // Runs under both fixtures: IsAsync == false exercises the sync CopyTo path, true exercises CopyToAsync.
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BufferedReadDoesNotTreatTimeoutAsEof(bool returnDataFirst)
+        {
+            using var stream = new ReadApiTrackingStream(new ReadTimeoutStreamTests.EofOnDisposeStream(returnDataFirst));
+            var transport = new MockTransport(new MockResponse(200) { ContentStream = stream });
+
+            var exception = Assert.ThrowsAsync<TaskCanceledException>(async () =>
+                await SendRequestAsync(transport, message =>
+                {
+                    message.NetworkTimeout = TimeSpan.FromMilliseconds(100);
+                }, NoTimeoutPolicy));
+
+            StringAssert.Contains("configured timeout of 0:00:00.1.", exception.Message);
+            Assert.IsTrue(stream.IsDisposed);
+            if (IsAsync)
+            {
+                Assert.Greater(stream.AsyncReads, 0);
+                Assert.AreEqual(0, stream.SyncReads);
+            }
+            else
+            {
+                Assert.Greater(stream.SyncReads, 0);
+                Assert.AreEqual(0, stream.AsyncReads);
+            }
+        }
+
         private static IEnumerable<object[]> GetExceptionCases()
         {
             yield return new object[] { new IOException(), TimeoutPolicy };
@@ -270,6 +298,41 @@ namespace Azure.Core.Tests
                 StartedReader.TrySetResult(null);
                 Thread.Sleep(20);
                 return 10;
+            }
+        }
+
+        private class ReadApiTrackingStream : TestReadStream
+        {
+            private readonly Stream _inner;
+
+            public ReadApiTrackingStream(Stream inner)
+            {
+                _inner = inner;
+            }
+
+            public int SyncReads { get; private set; }
+
+            public int AsyncReads { get; private set; }
+
+            public bool IsDisposed { get; private set; }
+
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                SyncReads++;
+                return _inner.Read(buffer, offset, count);
+            }
+
+            public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+            {
+                AsyncReads++;
+                return _inner.ReadAsync(buffer, offset, count, cancellationToken);
+            }
+
+            protected override void Dispose(bool disposing)
+            {
+                IsDisposed = true;
+                _inner.Dispose();
+                base.Dispose(disposing);
             }
         }
 
