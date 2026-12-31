@@ -1,6 +1,6 @@
 {
   "apiVersions": {
     "DeploymentScriptsClient": "2023-08-01",
-    "DataBoundariesClient": "2024-08-01"
+    "Microsoft.Resources": "2024-08-01"
   }
 }
