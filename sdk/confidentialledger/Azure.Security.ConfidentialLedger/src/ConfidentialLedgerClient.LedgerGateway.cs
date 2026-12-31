@@ -119,12 +119,13 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="cancellationToken"> Reserved for future use; this call performs no I/O. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation RehydratePostLedgerEntryOperation(string operationId, System.Threading.CancellationToken cancellationToken = default)
+        public virtual PostLedgerEntryOperation RehydratePostLedgerEntryOperation(string operationId, System.Threading.CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
             _ = cancellationToken; // Reserved; no network I/O is performed here.
 
-            return new PostLedgerEntryOperation(this, operationId, PostLedgerEntryOperation.PollingMode.LedgerGateway);
+            var operation = new LedgerEntryPollingOperation(this, operationId, LedgerEntryPollingOperation.PollingMode.LedgerGateway);
+            return new PostLedgerEntryOperation(operation, requestedCollectionId: null);
         }
 
         internal HttpMessage CreateGetOperationStatusRequest(string operationId, RequestContext context)

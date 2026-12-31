@@ -2,302 +2,143 @@
 // Licensed under the MIT License.
 
 using System;
-using System.Collections.Generic;
-using System.Net;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Azure.Core;
 using Azure.Security.ConfidentialLedger.Models;
 
 namespace Azure.Security.ConfidentialLedger
 {
     /// <summary>
-    /// Tracks the status of a call to <see cref="ConfidentialLedgerClient.PostLedgerEntry(WaitUntil, RequestContent, string, string, RequestContext)"/>
-    /// until completion. Two polling modes are supported:
-    /// <list type="bullet">
-    ///   <item><description><see cref="PollingMode.Direct"/>: polls <c>GET /app/transactions/{transactionId}/status</c> on CCF.</description></item>
-    ///   <item><description><see cref="PollingMode.LedgerGateway"/>: polls <c>GET /app/operations/{operationId}</c> on the Ledger Gateway, then flips <see cref="Id"/> to the CCF transaction id once the operation reaches the <c>committed</c> state.</description></item>
-    /// </list>
+    /// Tracks a ledger entry posted with
+    /// <see cref="ConfidentialLedgerClient.PostLedgerEntry(WaitUntil, LedgerEntry, string, string, CancellationToken)"/>
+    /// until it is committed. When the operation completes successfully, <see cref="Value"/> is the
+    /// <see cref="LedgerWriteResult"/> of the posted ledger entry.
     /// </summary>
-    internal class PostLedgerEntryOperation : Operation, IOperation
+    public class PostLedgerEntryOperation : Operation<LedgerWriteResult>
     {
-        private const int MaxNotFoundRetries = 3;
+        private readonly LedgerEntryPollingOperation _operation;
+        private readonly string _requestedCollectionId;
 
-        /// <summary>
-        /// Identifies the wire endpoint to poll for completion.
-        /// </summary>
-        internal enum PollingMode
+        internal PostLedgerEntryOperation(LedgerEntryPollingOperation operation, string requestedCollectionId)
         {
-            /// <summary>
-            /// Poll <c>/app/transactions/{transactionId}/status</c>. <see cref="Id"/> is the CCF
-            /// transaction id for the entire lifetime of the operation. This is the legacy mode used
-            /// when <see cref="ConfidentialLedgerClientOptions.UseLedgerGateway"/> is <c>false</c>.
-            /// </summary>
-            Direct,
-
-            /// <summary>
-            /// Poll <c>/app/operations/{operationId}</c> on the Ledger Gateway. <see cref="Id"/>
-            /// starts as the Ledger Gateway operation id and is replaced with the CCF transaction id
-            /// once the gateway reports the operation as <c>committed</c>.
-            /// </summary>
-            LedgerGateway,
-        }
-
-        private readonly ConfidentialLedgerClient _client;
-        private readonly PollingMode _mode;
-        private OperationInternal _operationInternal;
-        private string _id;
-        private int _consecutiveNotFoundCount;
-
-        internal string exceptionMessage => _mode switch
-        {
-            PollingMode.LedgerGateway => $"Ledger Gateway operation '{Id}' did not complete successfully.",
-            _ => $"Operation failed. OperationId '{Id}' is the transactionId related to the Ledger entry posted as part of this operation.",
-        };
-
-        /// <summary>
-        /// Initializes a previously run operation. In <see cref="PollingMode.Direct"/>, <paramref name="id"/>
-        /// is the CCF transaction id. In <see cref="PollingMode.LedgerGateway"/>, <paramref name="id"/> is the
-        /// gateway operation id (which is later swapped for the transaction id once available).
-        /// </summary>
-        /// <param name="client"> The <see cref="ConfidentialLedgerClient"/>. </param>
-        /// <param name="id"> The transaction id (Direct) or operation id (LedgerGateway) returned by the service. </param>
-        /// <param name="mode"> Identifies which endpoint to poll. </param>
-        /// <param name="initialResponse"> The raw response that produced <paramref name="id"/>, exposed through <see cref="GetRawResponse"/> until the first poll completes. <c>null</c> for rehydration scenarios where no I/O has occurred yet. </param>
-        public PostLedgerEntryOperation(ConfidentialLedgerClient client, string id, PollingMode mode = PollingMode.Direct, Response initialResponse = null)
-        {
-            _client = client;
-            _mode = mode;
-            _id = id;
-            InitialResult = LedgerWriteResult.TryFromResponse(initialResponse);
-            _operationInternal = new(this, _client.ClientDiagnostics, rawResponse: initialResponse, nameof(PostLedgerEntryOperation));
+            _operation = operation;
+            _requestedCollectionId = requestedCollectionId;
         }
 
         /// <summary>
-        /// The final transaction state once the operation has completed successfully; <see langword="null"/>
-        /// while the operation is pending or if it failed.
+        /// Resumes tracking a previously started ledger write from its saved <see cref="Operation.Id"/>.
         /// </summary>
-        internal TransactionState? CompletedState { get; private set; }
+        /// <remarks>
+        /// A Confidential Ledger transaction id (<c>{view}.{seqno}</c>, for example <c>2.15</c>) is polled through
+        /// <c>GET /app/transactions/{transactionId}/status</c>. Any other value is treated as a Ledger Gateway
+        /// operation id returned on a <c>202 Accepted</c> response, and is polled through
+        /// <c>GET /app/operations/{operationId}</c>. This constructor performs no network I/O.
+        /// </remarks>
+        /// <param name="client"> The client used to poll the operation. </param>
+        /// <param name="id"> The transaction id or Ledger Gateway operation id of the write to resume. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> or <paramref name="id"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="id"/> is an empty string. </exception>
+        public PostLedgerEntryOperation(ConfidentialLedgerClient client, string id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+            Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-        /// <summary>
-        /// The write result parsed from the initial create-ledger-entry response, captured before polling
-        /// replaces <see cref="GetRawResponse"/>; <see langword="null"/> when that response carried no body
-        /// (for example, an HTTP 202 from the Ledger Gateway).
-        /// </summary>
-        internal LedgerWriteResult InitialResult { get; }
+            LedgerEntryPollingOperation.PollingMode mode = IsTransactionId(id)
+                ? LedgerEntryPollingOperation.PollingMode.Direct
+                : LedgerEntryPollingOperation.PollingMode.LedgerGateway;
+            _operation = new LedgerEntryPollingOperation(client, id, mode);
+        }
 
-        /// <summary>
-        /// The collection the entry was written to, taken from the initial write response or, for queued
-        /// Ledger Gateway writes, from the committed operation status.
-        /// </summary>
-        internal string CollectionId => InitialResult?.CollectionId ?? _committedCollectionId;
-
-        private string _committedCollectionId;
-
-        /// <summary>
-        /// A constructor for mocking.
-        /// </summary>
+        /// <summary> A constructor for mocking. </summary>
         protected PostLedgerEntryOperation()
         { }
 
-        /// <inheritdoc />
-        public override Response GetRawResponse() =>
-            _operationInternal.RawResponse
-            ?? throw new InvalidOperationException(
-                "No response is available yet. This operation was rehydrated via RehydratePostLedgerEntryOperation and has not polled the service. " +
-                "Call UpdateStatus/UpdateStatusAsync (or WaitForCompletionResponse) before accessing GetRawResponse().");
+        private static bool IsTransactionId(string id)
+        {
+            int separator = id.IndexOf('.');
+            return separator > 0
+                && separator < id.Length - 1
+                && IsDigits(id, 0, separator)
+                && IsDigits(id, separator + 1, id.Length);
+        }
+
+        private static bool IsDigits(string value, int start, int end)
+        {
+            for (int i = start; i < end; i++)
+            {
+                if (value[i] < '0' || value[i] > '9')
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
 
         /// <inheritdoc />
-        public override ValueTask<Response> UpdateStatusAsync(CancellationToken cancellationToken = default) =>
-            _operationInternal.UpdateStatusAsync(cancellationToken);
+        public override string Id => _operation.Id;
+
+        /// <inheritdoc />
+        public override bool HasCompleted => _operation.HasCompleted;
+
+        /// <inheritdoc />
+        public override bool HasValue => _operation.CompletedState.HasValue;
+
+        /// <inheritdoc />
+        public override LedgerWriteResult Value
+        {
+            get
+            {
+                if (!_operation.CompletedState.HasValue)
+                {
+                    throw new InvalidOperationException(_operation.HasCompleted
+                        ? $"The ledger write operation '{Id}' did not complete successfully."
+                        : $"The ledger write operation '{Id}' has not completed. Call WaitForCompletion or UpdateStatus until HasCompleted is true.");
+                }
+
+                string collectionId = _operation.CollectionId ?? _requestedCollectionId;
+                LedgerWriteResult initialResult = _operation.InitialResult;
+                if (initialResult != null)
+                {
+                    return initialResult.With(Id, collectionId);
+                }
+
+                return ConfidentialLedgerModelFactory.LedgerWriteResult(transactionId: Id, collectionId: collectionId);
+            }
+        }
+
+        /// <inheritdoc />
+        public override Response GetRawResponse() => _operation.GetRawResponse();
 
         /// <inheritdoc />
         public override Response UpdateStatus(CancellationToken cancellationToken = default) =>
-            _operationInternal.UpdateStatus(cancellationToken);
-
-        async ValueTask<OperationState> IOperation.UpdateStateAsync(bool async, CancellationToken cancellationToken)
-        {
-            return _mode switch
-            {
-                PollingMode.LedgerGateway => await UpdateLedgerGatewayStateAsync(async, cancellationToken).ConfigureAwait(false),
-                _ => await UpdateDirectStateAsync(async, cancellationToken).ConfigureAwait(false),
-            };
-        }
-
-        private async ValueTask<OperationState> UpdateDirectStateAsync(bool async, CancellationToken cancellationToken)
-        {
-            var context = new RequestContext { CancellationToken = cancellationToken, ErrorOptions = ErrorOptions.NoThrow };
-            // A 404 is deliberately counted by this operation, not by the pipeline retry policy. Mark it
-            // non-error for this request so one UpdateStatus call means exactly one HTTP request.
-            context.AddClassifier((int)HttpStatusCode.NotFound, isError: false);
-            var statusResponse = async
-                ? await _client.GetTransactionStatusAsync(
-                        Id,
-                        context)
-                    .ConfigureAwait(false)
-                : _client.GetTransactionStatus(Id, context);
-
-            if (statusResponse.Status == (int)HttpStatusCode.NotAcceptable)
-            {
-                _consecutiveNotFoundCount = 0;
-                return OperationState.Pending(statusResponse);
-            }
-
-            if (statusResponse.Status == (int)HttpStatusCode.NotFound
-                && ++_consecutiveNotFoundCount <= MaxNotFoundRetries)
-            {
-                return OperationState.Pending(statusResponse);
-            }
-
-            if (statusResponse.Status != (int)HttpStatusCode.OK)
-            {
-                var ex = new RequestFailedException(statusResponse, null, new PostLedgerEntryRequestFailedDetailsParser(exceptionMessage));
-                return OperationState.Failure(statusResponse, new RequestFailedException(exceptionMessage, ex));
-            }
-
-            _consecutiveNotFoundCount = 0;
-            string status = JsonDocument.Parse(statusResponse.Content)
-                .RootElement
-                .GetProperty("state")
-                .GetString();
-            if (status != "Pending")
-            {
-                CompletedState = new TransactionState(status);
-                return OperationState.Success(statusResponse);
-            }
-            return OperationState.Pending(statusResponse);
-        }
-
-        private async ValueTask<OperationState> UpdateLedgerGatewayStateAsync(bool async, CancellationToken cancellationToken)
-        {
-            var statusResponse = async
-                ? await _client.GetOperationStatusAsync(
-                        Id,
-                        new RequestContext { CancellationToken = cancellationToken, ErrorOptions = ErrorOptions.NoThrow })
-                    .ConfigureAwait(false)
-                : _client.GetOperationStatus(Id, new RequestContext { CancellationToken = cancellationToken, ErrorOptions = ErrorOptions.NoThrow });
-
-            // 404 from /app/operations/{id} means the operation status was evicted from the gateway's
-            // record store after its retention period. The underlying write may or may not have committed;
-            // the operation is terminally unresolvable here and the caller must reconcile out of band.
-            if (statusResponse.Status == (int)HttpStatusCode.NotFound)
-            {
-                var message = $"Ledger Gateway operation '{Id}' was not found (HTTP 404). The operation status has been evicted from the gateway after its retention period and the outcome of the underlying ledger write must be reconciled out of band.";
-                return OperationState.Failure(statusResponse, new RequestFailedException(statusResponse.Status, message));
-            }
-
-            if (statusResponse.Status != (int)HttpStatusCode.OK)
-            {
-                var ex = new RequestFailedException(statusResponse, null, new PostLedgerEntryRequestFailedDetailsParser(exceptionMessage));
-                return OperationState.Failure(statusResponse, new RequestFailedException(exceptionMessage, ex));
-            }
-
-            string status;
-            string transactionId = null;
-            string collectionId = null;
-            string code = null;
-            string detail = null;
-            using (JsonDocument doc = JsonDocument.Parse(statusResponse.Content))
-            {
-                JsonElement root = doc.RootElement;
-                status = root.TryGetProperty("status", out JsonElement statusProp) ? statusProp.GetString() : null;
-
-                if (root.TryGetProperty("transactionId", out JsonElement txIdProp))
-                {
-                    transactionId = txIdProp.GetString();
-                }
-
-                if (root.TryGetProperty("collectionId", out JsonElement collectionIdProp) && collectionIdProp.ValueKind == JsonValueKind.String)
-                {
-                    collectionId = collectionIdProp.GetString();
-                }
-
-                if (root.TryGetProperty("error", out JsonElement errProp) && errProp.ValueKind == JsonValueKind.Object)
-                {
-                    if (errProp.TryGetProperty("code", out JsonElement codeProp))
-                    {
-                        code = codeProp.GetString();
-                    }
-                    if (errProp.TryGetProperty("message", out JsonElement msgProp))
-                    {
-                        detail = msgProp.GetString();
-                    }
-                }
-            }
-
-            switch (status)
-            {
-                case "committed":
-                    if (string.IsNullOrEmpty(transactionId))
-                    {
-                        // A committed operation must carry the CCF transaction id; without it the caller
-                        // has no usable id for GetReceipt / GetLedgerEntry, so surface a terminal failure
-                        // rather than reporting success with the (now meaningless) gateway operation id.
-                        return OperationState.Failure(
-                            statusResponse,
-                            new RequestFailedException(
-                                statusResponse.Status,
-                                $"Ledger Gateway operation '{Id}' reported status 'committed' without a transactionId; the CCF transaction cannot be resolved and the write must be reconciled out of band."));
-                    }
-
-                    // Swap the public Id from the gateway operation id to the CCF transaction id
-                    // so downstream code can use it with GetReceipt / GetLedgerEntry / etc.
-                    _id = transactionId;
-                    _committedCollectionId = collectionId;
-                    CompletedState = TransactionState.Committed;
-                    return OperationState.Success(statusResponse);
-
-                case "failed":
-                    var failureMessage = $"Ledger Gateway operation '{Id}' failed."
-                        + (code != null ? $" Code: {code}." : string.Empty)
-                        + (detail != null ? $" Detail: {detail}" : string.Empty);
-                    return OperationState.Failure(statusResponse, new RequestFailedException(statusResponse.Status, failureMessage, code, innerException: null));
-
-                case "queued":
-                    return OperationState.Pending(statusResponse);
-
-                default:
-                    // Any other (or missing / mis-cased) status is unexpected. Fail terminally rather than
-                    // polling forever - with WaitUntil.Completed and no cancellation token the caller would
-                    // otherwise hang indefinitely.
-                    return OperationState.Failure(
-                        statusResponse,
-                        new RequestFailedException(
-                            statusResponse.Status,
-                            $"Ledger Gateway operation '{Id}' returned an unrecognized status '{status ?? "<null>"}'. Expected 'queued', 'committed', or 'failed'."));
-            }
-        }
-
-        // This method is never invoked since we don't override Operation<T>.GetRehydrationToken.
-        RehydrationToken IOperation.GetRehydrationToken() =>
-            throw new NotSupportedException($"{nameof(GetRehydrationToken)} is not supported.");
-
-        /// <summary>
-        /// In <see cref="PollingMode.Direct"/>, the CCF transaction id of the posted ledger entry.
-        /// In <see cref="PollingMode.LedgerGateway"/>, initially the Ledger Gateway operation id;
-        /// once the gateway reports the operation as <c>committed</c>, this is replaced by the CCF
-        /// transaction id returned by the gateway.
-        /// </summary>
-        public override string Id => _id;
+            _operation is null ? GetRawResponse() : _operation.UpdateStatus(cancellationToken);
 
         /// <inheritdoc />
-        public override bool HasCompleted => _operationInternal.HasCompleted;
+        public override ValueTask<Response> UpdateStatusAsync(CancellationToken cancellationToken = default) =>
+            _operation is null ? new ValueTask<Response>(GetRawResponse()) : _operation.UpdateStatusAsync(cancellationToken);
 
-        private class PostLedgerEntryRequestFailedDetailsParser : RequestFailedDetailsParser
+        /// <inheritdoc />
+        public override Response<LedgerWriteResult> WaitForCompletion(CancellationToken cancellationToken = default)
         {
-            private readonly string _message;
+            if (_operation is null)
+            {
+                return base.WaitForCompletion(cancellationToken);
+            }
 
-            public PostLedgerEntryRequestFailedDetailsParser(string message)
+            Response response = _operation.WaitForCompletionResponse(cancellationToken);
+            return Response.FromValue(Value, response);
+        }
+
+        /// <inheritdoc />
+        public override async ValueTask<Response<LedgerWriteResult>> WaitForCompletionAsync(CancellationToken cancellationToken = default)
+        {
+            if (_operation is null)
             {
-                _message = message;
+                return await base.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
             }
-            public override bool TryParse(Response response, out ResponseError error, out IDictionary<string, string> data)
-            {
-                error = new ResponseError(null, _message);
-                data = null;
-                return true;
-            }
+
+            Response response = await _operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
+            return Response.FromValue(Value, response);
         }
     }
 }
