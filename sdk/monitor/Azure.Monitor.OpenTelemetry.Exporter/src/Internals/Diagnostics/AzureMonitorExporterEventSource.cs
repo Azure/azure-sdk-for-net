@@ -781,5 +781,17 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.Diagnostics
                 RoutedAuthenticationFailed(route, statusCode, hint);
             }
         }
+
+        [NonEvent]
+        public void OneSettingsCallbackFailed(Exception ex)
+        {
+            if (IsEnabled(EventLevel.Warning))
+            {
+                OneSettingsCallbackFailed(ex.FlattenException().ToInvariantString());
+            }
+        }
+
+        [Event(86, Message = "A OneSettings configuration callback failed. Its configuration update may not have been applied. Other callbacks will still be notified. {0}", Level = EventLevel.Warning)]
+        public void OneSettingsCallbackFailed(string exceptionMessage) => WriteEvent(86, exceptionMessage);
     }
 }
