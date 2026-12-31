@@ -82,7 +82,7 @@ namespace Azure.AI.Agents.Persistent
             writer.WritePropertyName("server_label"u8);
             writer.WriteStringValue(ServerLabel);
             writer.WritePropertyName("server_url"u8);
-            writer.WriteStringValue(ServerUrl);
+            writer.WriteStringValue(ServerUri);
             if (Optional.IsCollectionDefined(AllowedTools))
             {
                 writer.WritePropertyName("allowed_tools"u8);
@@ -128,7 +128,7 @@ namespace Azure.AI.Agents.Persistent
             string @type = "mcp";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string serverLabel = default;
-            string serverUrl = default;
+            string serverUri = default;
             IList<string> allowedTools = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,7 +144,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("server_url"u8))
                 {
-                    serverUrl = prop.Value.GetString();
+                    serverUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("allowed_tools"u8))
@@ -173,7 +173,7 @@ namespace Azure.AI.Agents.Persistent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MCPToolDefinition(@type, additionalBinaryDataProperties, serverLabel, serverUrl, allowedTools ?? new ChangeTrackingList<string>());
+            return new MCPToolDefinition(@type, additionalBinaryDataProperties, serverLabel, serverUri, allowedTools ?? new ChangeTrackingList<string>());
         }
     }
 }

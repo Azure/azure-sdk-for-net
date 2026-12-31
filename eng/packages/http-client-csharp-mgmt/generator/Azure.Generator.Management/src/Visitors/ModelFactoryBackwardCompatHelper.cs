@@ -346,10 +346,15 @@ namespace Azure.Generator.Management.Visitors
         private static FactoryConstructorMapping BuildFactoryConstructorMapping(MethodProvider method, ModelProvider model)
         {
             var constructorParameters = model.FullConstructor.Signature.Parameters;
-            var directParameterNames = constructorParameters
-                .Where(parameter => TryGetMethodParameter(method, parameter.Name, parameter.Type, parameter.Property, out _))
-                .Select(parameter => parameter.Name)
-                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var directParameterNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var parameter in constructorParameters)
+            {
+                if (TryGetMethodParameter(method, parameter.Name, parameter.Type, parameter.Property, out var matchedParameter))
+                {
+                    directParameterNames.Add(parameter.Name);
+                    directParameterNames.Add(matchedParameter.Name);
+                }
+            }
             var arguments = new List<ValueExpression>(constructorParameters.Count);
             var matchedParameters = new HashSet<ParameterProvider>();
             var parameterDescriptions = new Dictionary<string, FormattableString>(StringComparer.Ordinal);
@@ -658,6 +663,17 @@ namespace Azure.Generator.Management.Visitors
                         {
                             contextualParameters.Add(parameter);
                         }
+
+                        foreach (var historicalCombined in ManagementClientGenerator.Instance.DateTimePropertyMatcher.GetHistoricalCombinedPropertyNames(nestedParameter.Property, constructorParameter.Property))
+                        {
+                            var historicalCombinedVariableName = historicalCombined.ToVariableName();
+                            foreach (var parameter in method.Signature.Parameters.Where(parameter =>
+                                string.Equals(parameter.Name, historicalCombinedVariableName, StringComparison.OrdinalIgnoreCase)
+                                && AreCompatibleParameterTypes(parameter.Type, nestedParameter.Type)))
+                            {
+                                contextualParameters.Add(parameter);
+                            }
+                        }
                     }
 
                     foreach (var parameter in method.Signature.Parameters.Where(parameter =>
@@ -704,9 +720,10 @@ namespace Azure.Generator.Management.Visitors
             var result = GetParameterNamesUsedByOriginalArguments(method.Signature.Parameters, argumentsToInspect);
             foreach (var constructorParameter in constructorParameters)
             {
-                if (TryGetMethodParameter(method, constructorParameter.Name, constructorParameter.Type, constructorParameter.Property, out _))
+                if (TryGetMethodParameter(method, constructorParameter.Name, constructorParameter.Type, constructorParameter.Property, out var matchedParameter))
                 {
                     result.Add(constructorParameter.Name);
+                    result.Add(matchedParameter.Name);
                 }
             }
 
@@ -870,12 +887,21 @@ namespace Azure.Generator.Management.Visitors
             if (parentProperty is not null && nestedParameter.Property is not null)
             {
                 var combinedName = PropertyHelpers.GetCombinedPropertyName(nestedParameter.Property, parentProperty).ToVariableName();
-                if (TryGetMethodParameter(method, combinedName, nestedParameter.Type, nestedParameter.Property, out var combinedParameter))
+                if (TryGetMethodParameter(method, combinedName, nestedParameter.Type, nestedParameter.Property, out var combinedParameter, allowHistoricalPropertyNames: false))
                 {
                     argument = new CompatibilityArgument(
                         BuildParameterArgument(combinedParameter, nestedParameter.Type),
                         [combinedParameter],
                         [new ParameterDocumentation(combinedParameter, nestedParameter.Description)]);
+                    return true;
+                }
+
+                if (TryGetHistoricalCombinedMethodParameter(method, parentProperty, nestedParameter, unavailableDirectParameterNames, out var historicalCombinedParameter))
+                {
+                    argument = new CompatibilityArgument(
+                        BuildParameterArgument(historicalCombinedParameter, nestedParameter.Type),
+                        [historicalCombinedParameter],
+                        [new ParameterDocumentation(historicalCombinedParameter, nestedParameter.Description)]);
                     return true;
                 }
             }
@@ -913,7 +939,7 @@ namespace Azure.Generator.Management.Visitors
             // across the returned model, not merely within this particular nested model.
             var wireName = nestedParameter.Property?.WireInfo?.SerializedName;
             if (wireName is not null && !string.Equals(wireName, nestedParameter.Name, StringComparison.OrdinalIgnoreCase)
-                && TryGetMethodParameter(method, wireName, nestedParameter.Type, nestedParameter.Property, out var wireParameter)
+                && TryGetMethodParameter(method, wireName, nestedParameter.Type, nestedParameter.Property, out var wireParameter, allowHistoricalPropertyNames: false)
                 && !unavailableDirectParameterNames.Contains(wireParameter.Name)
                 && method.Signature.ReturnType is { } returnType
                 && TryGetModelProvider(returnType, out var returnModel)
@@ -935,6 +961,57 @@ namespace Azure.Generator.Management.Visitors
                 out argument);
         }
 
+        private static bool TryGetHistoricalCombinedMethodParameter(
+            MethodProvider method,
+            PropertyProvider parentProperty,
+            ParameterProvider nestedParameter,
+            IReadOnlySet<string> unavailableDirectParameterNames,
+            [NotNullWhen(true)] out ParameterProvider? parameter)
+        {
+            parameter = null;
+            if (nestedParameter.Property is null)
+            {
+                return false;
+            }
+
+            var matcher = ManagementClientGenerator.Instance.DateTimePropertyMatcher;
+            var historicalCombinedNames = matcher.GetHistoricalCombinedPropertyNames(nestedParameter.Property, parentProperty);
+            if (historicalCombinedNames.Count == 0)
+            {
+                return false;
+            }
+
+            var innerNameSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { nestedParameter.Name };
+            foreach (var historicalInner in matcher.GetHistoricalPropertyNames(nestedParameter.Property))
+            {
+                innerNameSet.Add(historicalInner.ToVariableName());
+            }
+
+            var matched = new HashSet<ParameterProvider>();
+            foreach (var combinedCandidate in historicalCombinedNames)
+            {
+                var candidateVariableName = combinedCandidate.ToVariableName();
+                var collapsedToBareInnerName = innerNameSet.Contains(candidateVariableName);
+                foreach (var candidateParameter in method.Signature.Parameters)
+                {
+                    if (string.Equals(candidateParameter.Name, candidateVariableName, StringComparison.OrdinalIgnoreCase)
+                        && AreCompatibleParameterTypes(candidateParameter.Type, nestedParameter.Type)
+                        && (!collapsedToBareInnerName || !unavailableDirectParameterNames.Contains(candidateParameter.Name)))
+                    {
+                        matched.Add(candidateParameter);
+                    }
+                }
+            }
+
+            if (matched.Count == 1)
+            {
+                parameter = matched.Single();
+                return true;
+            }
+
+            return false;
+        }
+
         /// <summary>
         /// Finds an old overload parameter by name and compatible type.
         /// Inputs are the old method, expected parameter name, and expected type; output is the matching parameter.
@@ -945,7 +1022,8 @@ namespace Azure.Generator.Management.Visitors
             string name,
             CSharpType expectedType,
             PropertyProvider? expectedProperty,
-            [NotNullWhen(true)] out ParameterProvider? parameter)
+            [NotNullWhen(true)] out ParameterProvider? parameter,
+            bool allowHistoricalPropertyNames = true)
         {
             var matches = method.Signature.Parameters.Where(p =>
                 string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase)
@@ -956,11 +1034,29 @@ namespace Azure.Generator.Management.Visitors
                 // the writer disambiguates them. Prefer the parameter from the same source property when available.
                 matches = matches.Where(p => ReferenceEquals(p.Property, expectedProperty)).ToArray();
             }
-            else if (matches.Length == 0 && expectedProperty is not null && ManagementClientGenerator.Instance.DateTimePropertyMatcher.IsMtgRenamedDateTimeProperty(expectedProperty))
+            else if (matches.Length == 0 && expectedProperty is not null)
             {
-                matches = method.Signature.Parameters.Where(p =>
-                    ManagementClientGenerator.Instance.DateTimePropertyMatcher.HasSameSourceProperty(expectedProperty, p.Property)
-                    && AreCompatibleParameterTypes(p.Type, expectedType)).ToArray();
+                var matcher = ManagementClientGenerator.Instance.DateTimePropertyMatcher;
+                if (matcher.IsMtgRenamedDateTimeProperty(expectedProperty))
+                {
+                    matches = method.Signature.Parameters.Where(p =>
+                        matcher.HasSameSourceProperty(expectedProperty, p.Property)
+                        && AreCompatibleParameterTypes(p.Type, expectedType)).ToArray();
+                }
+
+                if (matches.Length == 0 && allowHistoricalPropertyNames)
+                {
+                    var historicalNames = matcher.GetHistoricalPropertyNames(expectedProperty);
+                    if (historicalNames.Count > 0)
+                    {
+                        var historicalVariableNames = historicalNames
+                            .Select(h => h.ToVariableName())
+                            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                        matches = method.Signature.Parameters.Where(p =>
+                            historicalVariableNames.Contains(p.Name)
+                            && AreCompatibleParameterTypes(p.Type, expectedType)).ToArray();
+                    }
+                }
             }
 
             parameter = matches.Length == 1 ? matches[0] : null;

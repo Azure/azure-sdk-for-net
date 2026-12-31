@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <summary> Initializes a new instance of <see cref="UriRewriteAction"/>. </summary>
         /// <param name="properties"> Defines the parameters for the action. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public UriRewriteAction(UriRewriteActionProperties properties) : base(DeliveryRuleActionName.UrlRewrite)
+        public UriRewriteAction(UriRewriteActionProperties properties) : base(DeliveryRuleActionName.UriRewrite)
         {
             Argument.AssertNotNull(properties, nameof(properties));
 

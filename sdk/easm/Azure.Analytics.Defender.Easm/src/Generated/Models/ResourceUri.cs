@@ -23,16 +23,16 @@ namespace Azure.Analytics.Defender.Easm
         }
 
         /// <summary> Initializes a new instance of <see cref="ResourceUri"/>. </summary>
-        /// <param name="url"></param>
+        /// <param name="uri"></param>
         /// <param name="resources"></param>
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
         /// <param name="recent"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResourceUri(Uri url, IList<DependentResource> resources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, bool? recent, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceUri(Uri uri, IList<DependentResource> resources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, bool? recent, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Url = url;
+            Uri = uri;
             Resources = resources;
             FirstSeen = firstSeen;
             LastSeen = lastSeen;
@@ -41,8 +41,8 @@ namespace Azure.Analytics.Defender.Easm
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets the Url. </summary>
-        public Uri Url { get; }
+        /// <summary> Gets the Uri. </summary>
+        public Uri Uri { get; }
 
         /// <summary> Gets the Resources. </summary>
         public IList<DependentResource> Resources { get; }

@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 throw new FormatException($"The model {nameof(AppServiceBlobStorageTokenStore)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(SasUrlSettingName))
+            if (Optional.IsDefined(SasUriSettingName))
             {
                 writer.WritePropertyName("sasUrlSettingName"u8);
-                writer.WriteStringValue(SasUrlSettingName);
+                writer.WriteStringValue(SasUriSettingName);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,13 +121,13 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 return null;
             }
-            string sasUrlSettingName = default;
+            string sasUriSettingName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("sasUrlSettingName"u8))
                 {
-                    sasUrlSettingName = prop.Value.GetString();
+                    sasUriSettingName = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.AppService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AppServiceBlobStorageTokenStore(sasUrlSettingName, additionalBinaryDataProperties);
+            return new AppServiceBlobStorageTokenStore(sasUriSettingName, additionalBinaryDataProperties);
         }
     }
 }

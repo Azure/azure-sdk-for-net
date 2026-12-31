@@ -23,7 +23,7 @@ namespace Azure.Developer.LoadTesting
         /// <summary> If the file is a compressed archive containing a collection of various artifacts or resources. </summary>
         private const string ZippedArtifactsValue = "ZIPPED_ARTIFACTS";
         /// <summary> If the file is a JSON config file to define the requests for a URL test. </summary>
-        private const string UrlTestConfigValue = "URL_TEST_CONFIG";
+        private const string UriTestConfigValue = "URL_TEST_CONFIG";
         /// <summary> If the file is a test script. </summary>
         private const string TestScriptValue = "TEST_SCRIPT";
         /// <summary> If the file is a browser recording of interactions with web applications. </summary>
@@ -54,7 +54,7 @@ namespace Azure.Developer.LoadTesting
         public static LoadTestingFileType ZippedArtifacts { get; } = new LoadTestingFileType(ZippedArtifactsValue);
 
         /// <summary> If the file is a JSON config file to define the requests for a URL test. </summary>
-        public static LoadTestingFileType UrlTestConfig { get; } = new LoadTestingFileType(UrlTestConfigValue);
+        public static LoadTestingFileType UriTestConfig { get; } = new LoadTestingFileType(UriTestConfigValue);
 
         /// <summary> If the file is a test script. </summary>
         public static LoadTestingFileType TestScript { get; } = new LoadTestingFileType(TestScriptValue);

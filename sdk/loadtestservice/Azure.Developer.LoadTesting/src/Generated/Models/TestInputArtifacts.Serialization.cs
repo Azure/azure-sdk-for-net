@@ -93,10 +93,10 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("inputArtifactsZipFileInfo"u8);
                 writer.WriteObjectValue(InputArtifactsZipFileInfo, options);
             }
-            if (Optional.IsDefined(UrlTestConfigFileInfo))
+            if (Optional.IsDefined(UriTestConfigFileInfo))
             {
                 writer.WritePropertyName("urlTestConfigFileInfo"u8);
-                writer.WriteObjectValue(UrlTestConfigFileInfo, options);
+                writer.WriteObjectValue(UriTestConfigFileInfo, options);
             }
             if (options.Format != "W" && Optional.IsCollectionDefined(AdditionalFileInfo))
             {
@@ -154,7 +154,7 @@ namespace Azure.Developer.LoadTesting
             TestFileInfo testScriptFileInfo = default;
             TestFileInfo userPropertyFileInfo = default;
             TestFileInfo inputArtifactsZipFileInfo = default;
-            TestFileInfo urlTestConfigFileInfo = default;
+            TestFileInfo uriTestConfigFileInfo = default;
             IReadOnlyList<TestFileInfo> additionalFileInfo = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -201,7 +201,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    urlTestConfigFileInfo = TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
+                    uriTestConfigFileInfo = TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("additionalFileInfo"u8))
@@ -228,7 +228,7 @@ namespace Azure.Developer.LoadTesting
                 testScriptFileInfo,
                 userPropertyFileInfo,
                 inputArtifactsZipFileInfo,
-                urlTestConfigFileInfo,
+                uriTestConfigFileInfo,
                 additionalFileInfo ?? new ChangeTrackingList<TestFileInfo>(),
                 additionalBinaryDataProperties);
         }

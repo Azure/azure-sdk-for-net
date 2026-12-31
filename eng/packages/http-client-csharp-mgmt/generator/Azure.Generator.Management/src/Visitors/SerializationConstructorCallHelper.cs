@@ -151,8 +151,7 @@ internal static class SerializationConstructorCallHelper
             return true;
         }
 
-        if (constructorParameter.Property is not { } property ||
-            !ManagementClientGenerator.Instance.DateTimePropertyMatcher.IsMtgRenamedDateTimeProperty(property))
+        if (constructorParameter.Property is not { } property)
         {
             return false;
         }

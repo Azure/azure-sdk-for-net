@@ -1631,6 +1631,232 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(body, Does.Contain("ToList()"));
         }
 
+        [Test]
+        public void FlattenedPropertyPreservesHistoricalUrlNamesAndBindsCorrectConstructorParameter()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var properties = InputFactory.Model("FunctionEnvelopeProperties", usage: usage, properties:
+            [
+                InputFactory.Property("name", InputPrimitiveType.String, isRequired: true),
+                InputFactory.Property("invokeUrlTemplate", InputPrimitiveType.String, isRequired: true),
+                InputFactory.Property("href", InputPrimitiveType.String, isRequired: true),
+                InputFactory.Property("allowedExternalRedirectUrls", InputFactory.Array(InputPrimitiveType.String), isRequired: true),
+            ]);
+            var wrapper = InputFactory.Property("properties", properties, isRequired: true);
+            Flatten(wrapper);
+            var input = InputFactory.Model("FunctionEnvelopeData", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [input, properties],
+                lastContractCompilation: () => Helpers.BuildCompilation(
+                [
+                    ("LastContract.cs", """
+                    using System.Collections.Generic;
+                    namespace Samples.Models
+                    {
+                        public partial class FunctionEnvelopeData
+                        {
+                            public string FunctionName { get; set; }
+                            public string InvokeUrlTemplate { get; set; }
+                            public string Href { get; set; }
+                            public IList<string> AllowedExternalRedirectUrls { get; }
+                        }
+                    }
+                    """)
+                ]));
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(model.Properties.Select(p => p.Name), Does.Contain("InvokeUrlTemplate"));
+                Assert.That(model.Properties.Select(p => p.Name), Does.Not.Contain("InvokeUriTemplate"));
+                Assert.That(model.Properties.Select(p => p.Name), Does.Contain("AllowedExternalRedirectUrls"));
+                Assert.That(model.Properties.Select(p => p.Name), Does.Not.Contain("AllowedExternalRedirectUris"));
+            });
+
+            var assembly = Compile(plugin.Object);
+            var dataType = assembly.GetType("Samples.Models.FunctionEnvelopeData")!;
+            var ctor = dataType.GetConstructor([typeof(string), typeof(string), typeof(string), typeof(IEnumerable<string>)])!;
+            Assert.That(ctor, Is.Not.Null, "Public flattened constructor must accept IEnumerable<string> input type for the renamed collection.");
+            var instance = ctor.Invoke(["fn-name", "https://example.com/invoke", "https://example.com/href", new[] { "https://example.com/redirect" }])!;
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(dataType.GetProperty("Name")!.GetValue(instance), Is.EqualTo("fn-name"));
+                Assert.That(dataType.GetProperty("InvokeUrlTemplate")!.GetValue(instance), Is.EqualTo("https://example.com/invoke"));
+                Assert.That(dataType.GetProperty("Href")!.GetValue(instance), Is.EqualTo("https://example.com/href"));
+                Assert.That(dataType.GetProperty("AllowedExternalRedirectUrls")!.GetValue(instance), Is.EquivalentTo(new[] { "https://example.com/redirect" }));
+            });
+
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("J")));
+            var props = json.RootElement.GetProperty("properties");
+            Assert.That(props.GetProperty("invokeUrlTemplate").GetString(), Is.EqualTo("https://example.com/invoke"));
+            Assert.That(props.GetProperty("href").GetString(), Is.EqualTo("https://example.com/href"));
+            Assert.That(props.GetProperty("allowedExternalRedirectUrls")[0].GetString(), Is.EqualTo("https://example.com/redirect"));
+        }
+
+        [Test]
+        public void TwoLevelFlattenedUrlPathMapIdPreservesHistoricalName()
+        {
+            var armId = InputFactory.Primitive.String("armResourceIdentifier", "Azure.Core.armResourceIdentifier");
+            var subResource = InputFactory.Model("SubResource", properties:
+            [
+                InputFactory.Property("id", armId),
+            ]);
+            var properties = InputFactory.Model("RoutingRuleProperties", properties:
+            [
+                InputFactory.Property("urlPathMap", subResource),
+                InputFactory.Property("redirectConfiguration", subResource),
+            ]);
+            var wrapper = InputFactory.Property("properties", properties);
+            Flatten(wrapper);
+            var input = InputFactory.Model("RoutingRule", properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [input, properties, subResource],
+                lastContractCompilation: () => Helpers.BuildCompilation(
+                [
+                    ("LastContract.cs", """
+                    using Azure.Core;
+                    namespace Samples.Models
+                    {
+                        public partial class RoutingRule
+                        {
+                            public ResourceIdentifier UrlPathMapId { get; set; }
+                            public ResourceIdentifier RedirectConfigurationId { get; set; }
+                        }
+                    }
+                    """)
+                ]));
+            var subModel = plugin.Object.TypeFactory.CreateModel(subResource)!;
+            var propsModel = plugin.Object.TypeFactory.CreateModel(properties)!;
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(subModel);
+            Visit(propsModel);
+            Visit(model);
+
+            Assert.That(model.Properties.Select(p => p.Name), Does.Contain("UrlPathMapId"));
+            Assert.That(model.Properties.Select(p => p.Name), Does.Not.Contain("UriPathMapId"));
+            Assert.That(model.Properties.Select(p => p.Name), Does.Contain("RedirectConfigurationId"));
+            _ = Compile(plugin.Object);
+        }
+
+        [Test]
+        public void BackwardCompatFactoryForwardsRenamedUrlParametersAndPreservesDocs()
+        {
+            var armId = InputFactory.Primitive.String("armResourceIdentifier", "Azure.Core.armResourceIdentifier");
+            var subResource = InputFactory.Model("SubResource", properties:
+            [
+                InputFactory.Property("id", armId, doc: "Resource identifier."),
+            ]);
+            var blobStorage = InputFactory.Model("AzureBlobStorageConfig", properties:
+            [
+                InputFactory.Property("sasUrlSettingName", InputPrimitiveType.String, doc: "SAS URL setting name."),
+            ]);
+            var properties = InputFactory.Model("GatewayRuleProperties", properties:
+            [
+                InputFactory.Property("invokeUrlTemplate", InputPrimitiveType.String, doc: "Invoke URL template."),
+                InputFactory.Property("href", InputPrimitiveType.String, doc: "Hyperlink reference."),
+                InputFactory.Property("urlPathMap", subResource, doc: "URL path map subresource."),
+                InputFactory.Property("redirectConfiguration", subResource, doc: "Redirect configuration subresource."),
+                InputFactory.Property("azureBlobStorage", blobStorage, doc: "Azure Blob storage configuration."),
+            ]);
+            var wrapper = InputFactory.Property("properties", properties);
+            Flatten(wrapper);
+            var input = InputFactory.Model("GatewayRule", properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [input, properties, subResource, blobStorage],
+                configurationJson: """{"package-name":"Samples"}""",
+                lastContractCompilation: () => Helpers.BuildCompilation(
+                [
+                    ("LastContract.cs", """
+                    using Azure.Core;
+                    namespace Samples.Models
+                    {
+                        public partial class GatewayRule
+                        {
+                            public string InvokeUrlTemplate { get; set; }
+                            public string Href { get; set; }
+                            public ResourceIdentifier UrlPathMapId { get; set; }
+                            public ResourceIdentifier RedirectConfigurationId { get; set; }
+                            public string AzureBlobStorageSasUrlSettingName { get; set; }
+                        }
+                    }
+                    namespace Samples
+                    {
+                        public static partial class SamplesModelFactory
+                        {
+                            public static Samples.Models.GatewayRule GatewayRule(
+                                string invokeUrlTemplate = default,
+                                string href = default,
+                                ResourceIdentifier urlPathMapId = default,
+                                ResourceIdentifier redirectConfigurationId = default,
+                                string azureBlobStorageSasUrlSettingName = default,
+                                int legacyRemoved = default) => default;
+                        }
+                    }
+                    """)
+                ]));
+            var subModel = plugin.Object.TypeFactory.CreateModel(subResource)!;
+            var blobModel = plugin.Object.TypeFactory.CreateModel(blobStorage)!;
+            var propsModel = plugin.Object.TypeFactory.CreateModel(properties)!;
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(subModel);
+            Visit(blobModel);
+            Visit(propsModel);
+            Visit(model);
+
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var visitType = typeof(LibraryVisitor).GetMethod("VisitTypeCore", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            foreach (var visitor in plugin.Object.Visitors)
+            {
+                visitType.Invoke(visitor, [factory]);
+            }
+            ManagementMockHelpers.ProcessTypeForBackCompatibility(factory);
+
+            using var diagnostics = CaptureDiagnostics(plugin);
+            var factoryCode = plugin.Object.GetWriter(factory).Write().Content;
+            var compatibility = factory.Methods.Single(ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod);
+            var body = compatibility.BodyStatements!.ToDisplayString();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(body, Does.Contain("invokeUrlTemplate"));
+                Assert.That(body, Does.Contain("href"));
+                Assert.That(body, Does.Contain("urlPathMapId"));
+                Assert.That(body, Does.Contain("redirectConfigurationId"));
+                Assert.That(body, Does.Contain("azureBlobStorageSasUrlSettingName"));
+                Assert.That(factoryCode, Does.Contain("<param name=\"invokeUrlTemplate\"> Invoke URL template. </param>"));
+                Assert.That(factoryCode, Does.Contain("<param name=\"urlPathMapId\">"));
+                Assert.That(factoryCode, Does.Not.Contain("<param name=\"urlPathMapId\"></param>"));
+                Assert.That(factoryCode, Does.Contain("<param name=\"azureBlobStorageSasUrlSettingName\">"));
+                Assert.That(factoryCode, Does.Not.Contain("<param name=\"azureBlobStorageSasUrlSettingName\"></param>"));
+            });
+
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var method = assembly.GetType(factory.Type.FullyQualifiedName)!.GetMethod(
+                "GatewayRule",
+                [typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(string), typeof(int)])!;
+            var pathMapId = new ResourceIdentifier("/subscriptions/sub/resourceGroups/rg/providers/Test/pathMaps/p1");
+            var redirectId = new ResourceIdentifier("/subscriptions/sub/resourceGroups/rg/providers/Test/redirects/r1");
+            var result = method.Invoke(null, ["https://example.com/invoke", "https://example.com/href", pathMapId, redirectId, "SAS_KEY", 0])!;
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(result.GetType().GetProperty("InvokeUrlTemplate")!.GetValue(result), Is.EqualTo("https://example.com/invoke"));
+                Assert.That(result.GetType().GetProperty("Href")!.GetValue(result), Is.EqualTo("https://example.com/href"));
+                Assert.That(result.GetType().GetProperty("UrlPathMapId")!.GetValue(result), Is.EqualTo(pathMapId));
+                Assert.That(result.GetType().GetProperty("RedirectConfigurationId")!.GetValue(result), Is.EqualTo(redirectId));
+                Assert.That(result.GetType().GetProperty("AzureBlobStorageSasUrlSettingName")!.GetValue(result), Is.EqualTo("SAS_KEY"));
+            });
+
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(result, new ModelReaderWriterOptions("J")));
+            var props = json.RootElement.GetProperty("properties");
+            Assert.That(props.GetProperty("invokeUrlTemplate").GetString(), Is.EqualTo("https://example.com/invoke"));
+            Assert.That(props.GetProperty("urlPathMap").GetProperty("id").GetString(), Is.EqualTo(pathMapId.ToString()));
+            Assert.That(props.GetProperty("redirectConfiguration").GetProperty("id").GetString(), Is.EqualTo(redirectId.ToString()));
+            Assert.That(props.GetProperty("azureBlobStorage").GetProperty("sasUrlSettingName").GetString(), Is.EqualTo("SAS_KEY"));
+        }
+
         private static (Moq.Mock<ManagementClientGenerator> Plugin, ModelProvider Model) CreateCollectionWrapperModel(
             bool safeFlatten, bool dictionary, bool wrapperRequired)
         {

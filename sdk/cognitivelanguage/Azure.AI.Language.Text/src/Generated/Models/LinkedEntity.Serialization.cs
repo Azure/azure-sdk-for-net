@@ -95,7 +95,7 @@ namespace Azure.AI.Language.Text
                 writer.WriteStringValue(Id);
             }
             writer.WritePropertyName("url"u8);
-            writer.WriteStringValue(Url);
+            writer.WriteStringValue(Uri);
             writer.WritePropertyName("dataSource"u8);
             writer.WriteStringValue(DataSource);
             if (Optional.IsDefined(BingId))
@@ -149,7 +149,7 @@ namespace Azure.AI.Language.Text
             IList<EntityLinkingMatch> matches = default;
             string language = default;
             string id = default;
-            string url = default;
+            string uri = default;
             string dataSource = default;
             string bingId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -182,7 +182,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("url"u8))
                 {
-                    url = prop.Value.GetString();
+                    uri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("dataSource"u8))
@@ -205,7 +205,7 @@ namespace Azure.AI.Language.Text
                 matches ?? new ChangeTrackingList<EntityLinkingMatch>(),
                 language,
                 id,
-                url,
+                uri,
                 dataSource,
                 bingId,
                 additionalBinaryDataProperties);

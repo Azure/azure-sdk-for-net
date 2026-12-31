@@ -601,11 +601,11 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <summary> ResourceLink. </summary>
         /// <param name="displayName"> Display name for url. </param>
-        /// <param name="url"> web url. http or https. </param>
+        /// <param name="uri"> web url. http or https. </param>
         /// <returns> A new <see cref="DataMap.ResourceLink"/> instance for mocking. </returns>
-        public static ResourceLink ResourceLink(string displayName = default, string url = default)
+        public static ResourceLink ResourceLink(string displayName = default, string uri = default)
         {
-            return new ResourceLink(displayName, url, additionalBinaryDataProperties: null);
+            return new ResourceLink(displayName, uri, additionalBinaryDataProperties: null);
         }
 
         /// <summary>

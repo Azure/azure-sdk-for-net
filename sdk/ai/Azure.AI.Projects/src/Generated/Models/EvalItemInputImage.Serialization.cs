@@ -77,7 +77,7 @@ namespace Azure.AI.Projects
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("image_url"u8);
-            writer.WriteStringValue(ImageUrl.AbsoluteUri);
+            writer.WriteStringValue(ImageUri.AbsoluteUri);
             if (Optional.IsDefined(Detail))
             {
                 writer.WritePropertyName("detail"u8);
@@ -112,7 +112,7 @@ namespace Azure.AI.Projects
             }
             EvalItemContentItemObjectType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            Uri imageUrl = default;
+            Uri imageUri = default;
             string detail = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -123,7 +123,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("image_url"u8))
                 {
-                    imageUrl = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    imageUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("detail"u8))
@@ -136,7 +136,7 @@ namespace Azure.AI.Projects
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EvalItemInputImage(@type, additionalBinaryDataProperties, imageUrl, detail);
+            return new EvalItemInputImage(@type, additionalBinaryDataProperties, imageUri, detail);
         }
     }
 }

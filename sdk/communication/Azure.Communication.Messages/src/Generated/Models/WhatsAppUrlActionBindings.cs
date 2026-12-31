@@ -17,7 +17,7 @@ namespace Azure.Communication.Messages.Models.Channels
         /// <summary> Initializes a new instance of <see cref="WhatsAppUrlActionBindings"/>. </summary>
         /// <param name="content"> Action content of Interactive message. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public WhatsAppUrlActionBindings(LinkContent content) : base(MessageActionBindingKind.WhatsAppUrlAction)
+        public WhatsAppUrlActionBindings(LinkContent content) : base(MessageActionBindingKind.WhatsAppUriAction)
         {
             Argument.AssertNotNull(content, nameof(content));
 

@@ -97,10 +97,10 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                 writer.WritePropertyName("source"u8);
                 writer.WriteStringValue(Source);
             }
-            if (Optional.IsDefined(Url))
+            if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Url);
+                writer.WriteStringValue(Uri);
             }
             if (Optional.IsCollectionDefined(Properties))
             {
@@ -165,7 +165,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
             bool success = default;
             string responseCode = default;
             string source = default;
-            string url = default;
+            string uri = default;
             IDictionary<string, string> properties = default;
             IDictionary<string, double> measurements = default;
             foreach (var prop in element.EnumerateObject())
@@ -212,7 +212,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                 }
                 if (prop.NameEquals("url"u8))
                 {
-                    url = prop.Value.GetString();
+                    uri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
@@ -262,7 +262,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                 success,
                 responseCode,
                 source,
-                url,
+                uri,
                 properties ?? new ChangeTrackingDictionary<string, string>(),
                 measurements ?? new ChangeTrackingDictionary<string, double>());
         }

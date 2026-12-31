@@ -74,10 +74,10 @@ namespace Azure.Analytics.Defender.Easm
                 throw new FormatException($"The model {nameof(PageAsset)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsDefined(Url))
+            if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Url.AbsoluteUri);
+                writer.WriteStringValue(Uri.AbsoluteUri);
             }
             if (Optional.IsDefined(HttpMethod))
             {
@@ -374,11 +374,11 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WritePropertyName("referrer"u8);
                 writer.WriteStringValue(Referrer);
             }
-            if (Optional.IsCollectionDefined(RedirectUrls))
+            if (Optional.IsCollectionDefined(RedirectUris))
             {
                 writer.WritePropertyName("redirectUrls"u8);
                 writer.WriteStartArray();
-                foreach (ObservedString item in RedirectUrls)
+                foreach (ObservedString item in RedirectUris)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -389,11 +389,11 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WritePropertyName("redirectType"u8);
                 writer.WriteStringValue(RedirectType.Value.ToString());
             }
-            if (Optional.IsCollectionDefined(FinalUrls))
+            if (Optional.IsCollectionDefined(FinalUris))
             {
                 writer.WritePropertyName("finalUrls"u8);
                 writer.WriteStartArray();
-                foreach (ObservedString item in FinalUrls)
+                foreach (ObservedString item in FinalUris)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -419,11 +419,11 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(ResourceUrls))
+            if (Optional.IsCollectionDefined(ResourceUris))
             {
                 writer.WritePropertyName("resourceUrls"u8);
                 writer.WriteStartArray();
-                foreach (ResourceUri item in ResourceUrls)
+                foreach (ResourceUri item in ResourceUris)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -504,15 +504,15 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WritePropertyName("domainAsset"u8);
                 writer.WriteObjectValue(DomainAsset, options);
             }
-            if (Optional.IsDefined(RootUrl))
+            if (Optional.IsDefined(RootUri))
             {
                 writer.WritePropertyName("rootUrl"u8);
-                writer.WriteObjectValue(RootUrl, options);
+                writer.WriteObjectValue(RootUri, options);
             }
-            if (Optional.IsDefined(IsRootUrl))
+            if (Optional.IsDefined(IsRootUri))
             {
                 writer.WritePropertyName("isRootUrl"u8);
-                writer.WriteBooleanValue(IsRootUrl.Value);
+                writer.WriteBooleanValue(IsRootUri.Value);
             }
             if (Optional.IsCollectionDefined(Location))
             {
@@ -637,7 +637,7 @@ namespace Azure.Analytics.Defender.Easm
                 return null;
             }
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            Uri url = default;
+            Uri uri = default;
             string httpMethod = default;
             string service = default;
             IList<ObservedString> ipAddresses = default;
@@ -671,12 +671,12 @@ namespace Azure.Analytics.Defender.Easm
             long? count = default;
             PageCause cause = default;
             string referrer = default;
-            IList<ObservedString> redirectUrls = default;
+            IList<ObservedString> redirectUris = default;
             PageAssetRedirectType? redirectType = default;
-            IList<ObservedString> finalUrls = default;
+            IList<ObservedString> finalUris = default;
             IList<ObservedInteger> finalResponseCodes = default;
             IList<ObservedBoolean> parkedPage = default;
-            IList<ResourceUri> resourceUrls = default;
+            IList<ResourceUri> resourceUris = default;
             IList<GuidPair> guids = default;
             IList<ObservedString> finalIPAddresses = default;
             IList<ObservedLong> asns = default;
@@ -685,8 +685,8 @@ namespace Azure.Analytics.Defender.Easm
             IList<IPBlock> finalIPBlocks = default;
             IList<ObservedString> responseBodies = default;
             DomainAsset domainAsset = default;
-            ObservedBoolean rootUrl = default;
-            bool? isRootUrl = default;
+            ObservedBoolean rootUri = default;
+            bool? isRootUri = default;
             IList<ObservedLocation> location = default;
             IList<AssetService> services = default;
             string siteStatus = default;
@@ -706,7 +706,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    url = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("httpMethod"u8))
@@ -1135,7 +1135,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         array.Add(ObservedString.DeserializeObservedString(item, options));
                     }
-                    redirectUrls = array;
+                    redirectUris = array;
                     continue;
                 }
                 if (prop.NameEquals("redirectType"u8))
@@ -1158,7 +1158,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         array.Add(ObservedString.DeserializeObservedString(item, options));
                     }
-                    finalUrls = array;
+                    finalUris = array;
                     continue;
                 }
                 if (prop.NameEquals("finalResponseCodes"u8))
@@ -1200,7 +1200,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         array.Add(ResourceUri.DeserializeResourceUri(item, options));
                     }
-                    resourceUrls = array;
+                    resourceUris = array;
                     continue;
                 }
                 if (prop.NameEquals("guids"u8))
@@ -1316,7 +1316,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    rootUrl = ObservedBoolean.DeserializeObservedBoolean(prop.Value, options);
+                    rootUri = ObservedBoolean.DeserializeObservedBoolean(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("isRootUrl"u8))
@@ -1325,7 +1325,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    isRootUrl = prop.Value.GetBoolean();
+                    isRootUri = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("location"u8))
@@ -1462,7 +1462,7 @@ namespace Azure.Analytics.Defender.Easm
             }
             return new PageAsset(
                 additionalBinaryDataProperties,
-                url,
+                uri,
                 httpMethod,
                 service,
                 ipAddresses ?? new ChangeTrackingList<ObservedString>(),
@@ -1496,12 +1496,12 @@ namespace Azure.Analytics.Defender.Easm
                 count,
                 cause,
                 referrer,
-                redirectUrls ?? new ChangeTrackingList<ObservedString>(),
+                redirectUris ?? new ChangeTrackingList<ObservedString>(),
                 redirectType,
-                finalUrls ?? new ChangeTrackingList<ObservedString>(),
+                finalUris ?? new ChangeTrackingList<ObservedString>(),
                 finalResponseCodes ?? new ChangeTrackingList<ObservedInteger>(),
                 parkedPage ?? new ChangeTrackingList<ObservedBoolean>(),
-                resourceUrls ?? new ChangeTrackingList<ResourceUri>(),
+                resourceUris ?? new ChangeTrackingList<ResourceUri>(),
                 guids ?? new ChangeTrackingList<GuidPair>(),
                 finalIPAddresses ?? new ChangeTrackingList<ObservedString>(),
                 asns ?? new ChangeTrackingList<ObservedLong>(),
@@ -1510,8 +1510,8 @@ namespace Azure.Analytics.Defender.Easm
                 finalIPBlocks ?? new ChangeTrackingList<IPBlock>(),
                 responseBodies ?? new ChangeTrackingList<ObservedString>(),
                 domainAsset,
-                rootUrl,
-                isRootUrl,
+                rootUri,
+                isRootUri,
                 location ?? new ChangeTrackingList<ObservedLocation>(),
                 services ?? new ChangeTrackingList<AssetService>(),
                 siteStatus,

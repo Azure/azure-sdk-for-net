@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.Cdn.Models
     {
         /// <summary> Initializes a new instance of <see cref="UriPathMatchCondition"/>. </summary>
         /// <param name="uriPathOperator"> Describes operator to be matched. </param>
-        public UriPathMatchCondition(UriPathOperator uriPathOperator) : base(DeliveryRuleConditionParametersType.DeliveryRuleUrlPathMatchConditionParameters)
+        public UriPathMatchCondition(UriPathOperator uriPathOperator) : base(DeliveryRuleConditionParametersType.DeliveryRuleUriPathMatchConditionParameters)
         {
             UriPathOperator = uriPathOperator;
             MatchValues = new ChangeTrackingList<string>();

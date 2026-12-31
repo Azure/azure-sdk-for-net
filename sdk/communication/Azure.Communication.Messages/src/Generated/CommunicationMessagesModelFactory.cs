@@ -205,7 +205,7 @@ namespace Azure.Communication.Messages
         /// <returns> A new <see cref="Models.Channels.WhatsAppUrlActionBindings"/> instance for mocking. </returns>
         public static WhatsAppUrlActionBindings WhatsAppUrlActionBindings(LinkContent content = default)
         {
-            return new WhatsAppUrlActionBindings(MessageActionBindingKind.WhatsAppUrlAction, additionalBinaryDataProperties: null, content);
+            return new WhatsAppUrlActionBindings(MessageActionBindingKind.WhatsAppUriAction, additionalBinaryDataProperties: null, content);
         }
 
         /// <summary>

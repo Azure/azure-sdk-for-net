@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.AppContainers.Models
             {
                 throw new FormatException($"The model {nameof(ContainerAppsFunctionProperties)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(InvokeUrlTemplate))
+            if (options.Format != "W" && Optional.IsDefined(InvokeUriTemplate))
             {
                 writer.WritePropertyName("invokeUrlTemplate"u8);
-                writer.WriteStringValue(InvokeUrlTemplate.AbsoluteUri);
+                writer.WriteStringValue(InvokeUriTemplate.AbsoluteUri);
             }
             if (options.Format != "W" && Optional.IsDefined(TriggerType))
             {
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.AppContainers.Models
             {
                 return null;
             }
-            Uri invokeUrlTemplate = default;
+            Uri invokeUriTemplate = default;
             string triggerType = default;
             string language = default;
             bool? isDisabled = default;
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.AppContainers.Models
                     {
                         continue;
                     }
-                    invokeUrlTemplate = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    invokeUriTemplate = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("triggerType"u8))
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.AppContainers.Models
                 }
             }
             return new ContainerAppsFunctionProperties(
-                invokeUrlTemplate,
+                invokeUriTemplate,
                 triggerType,
                 language,
                 isDisabled,

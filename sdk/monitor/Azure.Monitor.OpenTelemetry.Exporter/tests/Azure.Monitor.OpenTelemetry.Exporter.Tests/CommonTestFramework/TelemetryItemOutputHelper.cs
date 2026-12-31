@@ -151,7 +151,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests.CommonTestFramework
         {
             output.WriteLine($"Name: {requestData.Name}");
             output.WriteLine($"Id: {requestData.Id}");
-            output.WriteLine($"Url: {requestData.Url}");
+            output.WriteLine($"Url: {requestData.Uri}");
             output.WriteLine($"ResponseCode: {requestData.ResponseCode}");
 
             output.WriteLine($"Properties: {requestData.Properties.Count}");

@@ -37,7 +37,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         /// other telemetry items.
         /// </param>
         /// <param name="name"> Event name. Keep it low cardinality to allow proper grouping and useful metrics. </param>
-        /// <param name="url"> Request URL with all query string parameters. </param>
+        /// <param name="uri"> Request URL with all query string parameters. </param>
         /// <param name="duration">
         /// Request duration in format: DD.HH:MM:SS.MMMMMM. For a page view (PageViewData),
         /// this is the duration. For a page view with performance information
@@ -46,11 +46,11 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         /// <param name="referredUri"> Fully qualified page URI or URL of the referring page; if unknown, leave blank. </param>
         /// <param name="properties"> Collection of custom properties. </param>
         /// <param name="measurements"> Collection of custom measurements. </param>
-        internal PageViewData(int version, MonitorDomainKind kind, IDictionary<string, BinaryData> additionalProperties, string id, string name, string url, string duration, string referredUri, IDictionary<string, string> properties, IDictionary<string, double> measurements) : base(version, kind, additionalProperties)
+        internal PageViewData(int version, MonitorDomainKind kind, IDictionary<string, BinaryData> additionalProperties, string id, string name, string uri, string duration, string referredUri, IDictionary<string, string> properties, IDictionary<string, double> measurements) : base(version, kind, additionalProperties)
         {
             Id = id;
             Name = name;
-            Url = url;
+            Uri = uri;
             Duration = duration;
             ReferredUri = referredUri;
             Properties = properties;
@@ -67,7 +67,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         public string Name { get; set; }
 
         /// <summary> Request URL with all query string parameters. </summary>
-        public string Url { get; set; }
+        public string Uri { get; set; }
 
         /// <summary>
         /// Request duration in format: DD.HH:MM:SS.MMMMMM. For a page view (PageViewData),

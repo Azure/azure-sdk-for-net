@@ -94,10 +94,10 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("consoleUrl"u8);
                 writer.WriteStringValue(ConsoleUri.AbsoluteUri);
             }
-            if (Optional.IsDefined(HealthCheckUrlString))
+            if (Optional.IsDefined(HealthCheckUriString))
             {
                 writer.WritePropertyName("healthCheckUrl"u8);
-                writer.WriteStringValue(HealthCheckUrlString);
+                writer.WriteStringValue(HealthCheckUriString);
             }
             if (Optional.IsCollectionDefined(Containers))
             {
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.AppService.Models
             Uri statusUri = default;
             Uri detectorUri = default;
             Uri consoleUri = default;
-            string healthCheckUrlString = default;
+            string healthCheckUriString = default;
             IDictionary<string, ContainerInfo> containers = default;
             string physicalZone = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.AppService.Models
                 }
                 if (prop.NameEquals("healthCheckUrl"u8))
                 {
-                    healthCheckUrlString = prop.Value.GetString();
+                    healthCheckUriString = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("containers"u8))
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.AppService.Models
                 statusUri,
                 detectorUri,
                 consoleUri,
-                healthCheckUrlString,
+                healthCheckUriString,
                 containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
                 physicalZone,
                 additionalBinaryDataProperties);

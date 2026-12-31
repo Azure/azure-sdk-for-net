@@ -118,7 +118,6 @@ internal class NameVisitor : ScmLibraryVisitor
         }
 
         DoPreVisitArmResourceProperty(property, propertyProvider);
-        DoPreVisitPropertyForUrlPropertyName(property, propertyProvider);
         DoPreVisitPropertyNameRenaming(property, propertyProvider);
         return base.PreVisitProperty(property, propertyProvider);
     }
@@ -137,14 +136,6 @@ internal class NameVisitor : ScmLibraryVisitor
     }
 
     private static readonly CSharpType _nullableResourceType = new(typeof(ResourceType), isNullable: true);
-
-    private void DoPreVisitPropertyForUrlPropertyName(InputProperty property, PropertyProvider? propertyProvider)
-    {
-        if (propertyProvider != null && TryTransformUrlToUri(propertyProvider.Name, out var newPropertyName))
-        {
-            propertyProvider.Update(name: newPropertyName);
-        }
-    }
 
     // Dictionary to hold property name renaming mappings
     private static readonly Dictionary<string, string> _propertyNameRenamingMap = new()

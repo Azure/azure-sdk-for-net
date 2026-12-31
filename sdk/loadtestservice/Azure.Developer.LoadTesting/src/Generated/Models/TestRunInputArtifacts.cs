@@ -27,16 +27,16 @@ namespace Azure.Developer.LoadTesting
         /// <param name="testScriptFileInfo"> The test script file for the test run. </param>
         /// <param name="userPropertyFileInfo"> The user properties file. </param>
         /// <param name="inputArtifactsZipFileInfo"> The zip file for all input artifacts. </param>
-        /// <param name="urlTestConfigFileInfo"> The config json file for url based test. </param>
+        /// <param name="uriTestConfigFileInfo"> The config json file for url based test. </param>
         /// <param name="additionalFileInfo"> Additional supported files for the test run. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TestRunInputArtifacts(TestRunFileInfo configFileInfo, TestRunFileInfo testScriptFileInfo, TestRunFileInfo userPropertyFileInfo, TestRunFileInfo inputArtifactsZipFileInfo, TestRunFileInfo urlTestConfigFileInfo, IReadOnlyList<TestRunFileInfo> additionalFileInfo, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TestRunInputArtifacts(TestRunFileInfo configFileInfo, TestRunFileInfo testScriptFileInfo, TestRunFileInfo userPropertyFileInfo, TestRunFileInfo inputArtifactsZipFileInfo, TestRunFileInfo uriTestConfigFileInfo, IReadOnlyList<TestRunFileInfo> additionalFileInfo, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConfigFileInfo = configFileInfo;
             TestScriptFileInfo = testScriptFileInfo;
             UserPropertyFileInfo = userPropertyFileInfo;
             InputArtifactsZipFileInfo = inputArtifactsZipFileInfo;
-            UrlTestConfigFileInfo = urlTestConfigFileInfo;
+            UriTestConfigFileInfo = uriTestConfigFileInfo;
             AdditionalFileInfo = additionalFileInfo;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -54,7 +54,7 @@ namespace Azure.Developer.LoadTesting
         public TestRunFileInfo InputArtifactsZipFileInfo { get; }
 
         /// <summary> The config json file for url based test. </summary>
-        public TestRunFileInfo UrlTestConfigFileInfo { get; }
+        public TestRunFileInfo UriTestConfigFileInfo { get; }
 
         /// <summary> Additional supported files for the test run. </summary>
         public IReadOnlyList<TestRunFileInfo> AdditionalFileInfo { get; }

@@ -38,12 +38,12 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         /// <param name="authorizations"> The  read-only authorizations property that is retrieved from the application package. </param>
         /// <param name="managementMode"> The managed application management mode. </param>
         /// <param name="customerSupport"> The read-only customer support property that is retrieved from the application package. </param>
-        /// <param name="supportUrls"> The read-only support URLs property that is retrieved from the application package. </param>
+        /// <param name="supportUris"> The read-only support URLs property that is retrieved from the application package. </param>
         /// <param name="artifacts"> The collection of managed application artifacts. </param>
         /// <param name="createdBy"> The client entity that created the JIT request. </param>
         /// <param name="updatedBy"> The client entity that last updated the JIT request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationProperties(ResourceIdentifier managedResourceGroupId, ResourceIdentifier applicationDefinitionId, BinaryData parameters, BinaryData outputs, ProvisioningState? provisioningState, ApplicationBillingDetailsDefinition billingDetails, ApplicationJitAccessPolicy jitAccessPolicy, string publisherTenantId, IReadOnlyList<ApplicationAuthorization> authorizations, ApplicationManagementMode? managementMode, ApplicationPackageContact customerSupport, ApplicationPackageSupportUrls supportUrls, IReadOnlyList<ApplicationArtifact> artifacts, ApplicationClientDetails createdBy, ApplicationClientDetails updatedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationProperties(ResourceIdentifier managedResourceGroupId, ResourceIdentifier applicationDefinitionId, BinaryData parameters, BinaryData outputs, ProvisioningState? provisioningState, ApplicationBillingDetailsDefinition billingDetails, ApplicationJitAccessPolicy jitAccessPolicy, string publisherTenantId, IReadOnlyList<ApplicationAuthorization> authorizations, ApplicationManagementMode? managementMode, ApplicationPackageContact customerSupport, ApplicationPackageSupportUrls supportUris, IReadOnlyList<ApplicationArtifact> artifacts, ApplicationClientDetails createdBy, ApplicationClientDetails updatedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ManagedResourceGroupId = managedResourceGroupId;
             ApplicationDefinitionId = applicationDefinitionId;
@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
             Authorizations = authorizations;
             ManagementMode = managementMode;
             CustomerSupport = customerSupport;
-            SupportUrls = supportUrls;
+            SupportUris = supportUris;
             Artifacts = artifacts;
             CreatedBy = createdBy;
             UpdatedBy = updatedBy;
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         public ApplicationPackageContact CustomerSupport { get; }
 
         /// <summary> The read-only support URLs property that is retrieved from the application package. </summary>
-        public ApplicationPackageSupportUrls SupportUrls { get; }
+        public ApplicationPackageSupportUrls SupportUris { get; }
 
         /// <summary> The collection of managed application artifacts. </summary>
         public IReadOnlyList<ApplicationArtifact> Artifacts { get; } = new ChangeTrackingList<ApplicationArtifact>();

@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.AppContainers.Models
         {
             get
             {
-                return AzureBlobStorage is null ? default : AzureBlobStorage.AzureBlobStorageSasUrlSettingName;
+                return AzureBlobStorage is null ? default : AzureBlobStorage.AzureBlobStorageSasUriSettingName;
             }
             set
             {
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.AppContainers.Models
                 {
                     AzureBlobStorage = new BlobStorageTokenStore();
                 }
-                AzureBlobStorage.AzureBlobStorageSasUrlSettingName = value;
+                AzureBlobStorage.AzureBlobStorageSasUriSettingName = value;
             }
         }
 

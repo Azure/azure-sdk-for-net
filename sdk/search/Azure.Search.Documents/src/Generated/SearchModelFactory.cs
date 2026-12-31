@@ -6359,10 +6359,10 @@ namespace Azure.Search.Documents.Models
         /// <param name="activitySource"> The source activity ID for the reference. </param>
         /// <param name="sourceData"> The source data for the reference. </param>
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
-        /// <param name="webUrl"> The url the reference data originated from. </param>
+        /// <param name="webUri"> The url the reference data originated from. </param>
         /// <param name="searchSensitivityLabelInfo"> The sensitivity label information for the reference. </param>
         /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRemoteSharePointReference"/> instance for mocking. </returns>
-        public static KnowledgeBaseRemoteSharePointReference KnowledgeBaseRemoteSharePointReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, Uri webUrl = default, PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default)
+        public static KnowledgeBaseRemoteSharePointReference KnowledgeBaseRemoteSharePointReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, Uri webUri = default, PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -6373,7 +6373,7 @@ namespace Azure.Search.Documents.Models
                 sourceData,
                 rerankerScore,
                 additionalBinaryDataProperties: null,
-                webUrl,
+                webUri,
                 searchSensitivityLabelInfo);
         }
 

@@ -24,13 +24,13 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Initializes a new instance of <see cref="ComputerScreenshot"/>. </summary>
         /// <param name="type"> Specifies the event type. For a computer screenshot, this property is always set to computer_screenshot. </param>
         /// <param name="fileId"> The identifier of an uploaded file that contains the screenshot. </param>
-        /// <param name="imageUrl"> The URL of the screenshot image. </param>
+        /// <param name="imageUri"> The URL of the screenshot image. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputerScreenshot(string @type, string fileId, string imageUrl, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputerScreenshot(string @type, string fileId, string imageUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             FileId = fileId;
-            ImageUrl = imageUrl;
+            ImageUri = imageUri;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -41,6 +41,6 @@ namespace Azure.AI.Agents.Persistent
         public string FileId { get; set; }
 
         /// <summary> The URL of the screenshot image. </summary>
-        public string ImageUrl { get; set; }
+        public string ImageUri { get; set; }
     }
 }

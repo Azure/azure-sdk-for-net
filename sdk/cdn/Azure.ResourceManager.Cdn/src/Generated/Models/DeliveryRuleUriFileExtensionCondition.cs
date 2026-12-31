@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <summary> Initializes a new instance of <see cref="DeliveryRuleUriFileExtensionCondition"/>. </summary>
         /// <param name="properties"> Defines the parameters for the condition. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public DeliveryRuleUriFileExtensionCondition(UriFileExtensionMatchCondition properties) : base(DeliveryRuleMatchVariable.UrlFileExtension)
+        public DeliveryRuleUriFileExtensionCondition(UriFileExtensionMatchCondition properties) : base(DeliveryRuleMatchVariable.UriFileExtension)
         {
             Argument.AssertNotNull(properties, nameof(properties));
 

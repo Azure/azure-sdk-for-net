@@ -40,7 +40,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="sha256"></param>
         /// <param name="sha384"></param>
         /// <param name="sha512"></param>
-        /// <param name="url"></param>
+        /// <param name="uri"></param>
         /// <param name="cached"></param>
         /// <param name="sriChecks"></param>
         /// <param name="host"></param>
@@ -49,7 +49,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="lastObservedActualSriHash"></param>
         /// <param name="lastObservedExpectedSriHash"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DependentResource(string md5, long? responseBodySize, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, string firstSeenCrawlGuid, string firstSeenPageGuid, string firstSeenResourceGuid, string lastSeenCrawlGuid, string lastSeenPageGuid, string lastSeenResourceGuid, IList<int> responseBodyMinhash, string contentType, string sha256, string sha384, string sha512, Uri url, bool? cached, IList<SubResourceIntegrityCheck> sriChecks, string host, DateTimeOffset? lastObservedViolation, DateTimeOffset? lastObservedValidation, string lastObservedActualSriHash, string lastObservedExpectedSriHash, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DependentResource(string md5, long? responseBodySize, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, string firstSeenCrawlGuid, string firstSeenPageGuid, string firstSeenResourceGuid, string lastSeenCrawlGuid, string lastSeenPageGuid, string lastSeenResourceGuid, IList<int> responseBodyMinhash, string contentType, string sha256, string sha384, string sha512, Uri uri, bool? cached, IList<SubResourceIntegrityCheck> sriChecks, string host, DateTimeOffset? lastObservedViolation, DateTimeOffset? lastObservedValidation, string lastObservedActualSriHash, string lastObservedExpectedSriHash, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Md5 = md5;
             ResponseBodySize = responseBodySize;
@@ -67,7 +67,7 @@ namespace Azure.Analytics.Defender.Easm
             Sha256 = sha256;
             Sha384 = sha384;
             Sha512 = sha512;
-            Url = url;
+            Uri = uri;
             Cached = cached;
             SriChecks = sriChecks;
             Host = host;
@@ -126,8 +126,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Gets the Sha512. </summary>
         public string Sha512 { get; }
 
-        /// <summary> Gets the Url. </summary>
-        public Uri Url { get; }
+        /// <summary> Gets the Uri. </summary>
+        public Uri Uri { get; }
 
         /// <summary> Gets the Cached. </summary>
         public bool? Cached { get; }

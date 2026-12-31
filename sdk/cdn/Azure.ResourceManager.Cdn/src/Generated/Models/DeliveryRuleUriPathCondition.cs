@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <summary> Initializes a new instance of <see cref="DeliveryRuleUriPathCondition"/>. </summary>
         /// <param name="properties"> Defines the parameters for the condition. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public DeliveryRuleUriPathCondition(UriPathMatchCondition properties) : base(DeliveryRuleMatchVariable.UrlPath)
+        public DeliveryRuleUriPathCondition(UriPathMatchCondition properties) : base(DeliveryRuleMatchVariable.UriPath)
         {
             Argument.AssertNotNull(properties, nameof(properties));
 

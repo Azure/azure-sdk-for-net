@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// hosts are not decided by this policy.
         /// </param>
         /// <exception cref="ArgumentNullException"> <paramref name="source"/> or <paramref name="rules"/> is null. </exception>
-        public UrlFilteringPolicy(NetworkSecurityPolicyAction defaultAction, UrlFilteringSource source, IEnumerable<UrlFilteringRule> rules) : base(NetworkSecurityPolicyType.UrlFiltering)
+        public UrlFilteringPolicy(NetworkSecurityPolicyAction defaultAction, UrlFilteringSource source, IEnumerable<UrlFilteringRule> rules) : base(NetworkSecurityPolicyType.UriFiltering)
         {
             Argument.AssertNotNull(source, nameof(source));
             Argument.AssertNotNull(rules, nameof(rules));

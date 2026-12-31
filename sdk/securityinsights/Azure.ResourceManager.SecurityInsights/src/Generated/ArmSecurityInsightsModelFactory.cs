@@ -2765,11 +2765,11 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="destinationTable"> The logs destination table name in LogAnalytics. </param>
-        /// <param name="sqsUrls"> The AWS sqs urls for the connector. </param>
+        /// <param name="sqsUris"> The AWS sqs urls for the connector. </param>
         /// <param name="roleArn"> The Aws Role Arn that is used to access the Aws account. </param>
         /// <param name="dataTypesLogsState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.AwsS3DataConnector"/> instance for mocking. </returns>
-        public static AwsS3DataConnector AwsS3DataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string destinationTable = default, IEnumerable<string> sqsUrls = default, string roleArn = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
+        public static AwsS3DataConnector AwsS3DataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string destinationTable = default, IEnumerable<string> sqsUris = default, string roleArn = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
         {
             return new AwsS3DataConnector(
                 id,
@@ -2779,7 +2779,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 DataConnectorKind.AmazonWebServicesS3,
                 eTag,
                 default,
-                destinationTable is null && sqsUrls is null && roleArn is null && dataTypesLogsState is null ? default : new AwsS3DataConnectorProperties(destinationTable, (sqsUrls ?? new ChangeTrackingList<string>()).ToList(), roleArn, new AwsS3DataConnectorDataTypes(new AwsS3DataConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default), default));
+                destinationTable is null && sqsUris is null && roleArn is null && dataTypesLogsState is null ? default : new AwsS3DataConnectorProperties(destinationTable, (sqsUris ?? new ChangeTrackingList<string>()).ToList(), roleArn, new AwsS3DataConnectorDataTypes(new AwsS3DataConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default), default));
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -7039,8 +7039,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="updatedOn"> The last time the bookmark was updated. </param>
         /// <param name="updatedBy"> Describes a user that updated the bookmark. </param>
         /// <param name="eventOn"> The bookmark event time. </param>
-        /// <param name="queryStartOn"></param>
-        /// <param name="queryEndOn"></param>
+        /// <param name="queryStartOn"> The start time for the query. </param>
+        /// <param name="queryEndOn"> The end time for the query. </param>
         /// <param name="incidentInfo"> Describes an incident that relates to bookmark. </param>
         /// <param name="etag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsBookmarkData"/> instance for mocking. </returns>
@@ -7052,7 +7052,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 name,
                 resourceType,
                 systemData,
-                createdOn is null && createdBy is null && displayName is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && eventOn is null && incidentInfo is null ? default : new BookmarkProperties(
+                createdOn is null && createdBy is null && displayName is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && eventOn is null && queryStartOn is null && queryEndOn is null && incidentInfo is null ? default : new BookmarkProperties(
                     createdOn,
                     createdBy,
                     displayName,
@@ -7063,8 +7063,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                     updatedOn,
                     updatedBy,
                     eventOn,
-                    default,
-                    default,
+                    queryStartOn,
+                    queryEndOn,
                     incidentInfo,
                     default,
                     default,

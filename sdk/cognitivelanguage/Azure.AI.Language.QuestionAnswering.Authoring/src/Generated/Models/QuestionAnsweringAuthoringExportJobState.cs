@@ -21,14 +21,14 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="createdOn"> The creation date time of the job. </param>
         /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
         /// <param name="status"> Job Status. </param>
-        /// <param name="resultUrl"> URL to download the result of the Export Job. </param>
-        internal QuestionAnsweringAuthoringExportJobState(DateTimeOffset createdOn, DateTimeOffset lastUpdatedOn, JobStatus status, string resultUrl)
+        /// <param name="resultUri"> URL to download the result of the Export Job. </param>
+        internal QuestionAnsweringAuthoringExportJobState(DateTimeOffset createdOn, DateTimeOffset lastUpdatedOn, JobStatus status, string resultUri)
         {
             CreatedOn = createdOn;
             LastUpdatedOn = lastUpdatedOn;
             Status = status;
             Errors = new ChangeTrackingList<ResponseError>();
-            ResultUrl = resultUrl;
+            ResultUri = resultUri;
         }
 
         /// <summary> Initializes a new instance of <see cref="QuestionAnsweringAuthoringExportJobState"/>. </summary>
@@ -38,9 +38,9 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
         /// <param name="status"> Job Status. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <param name="resultUrl"> URL to download the result of the Export Job. </param>
+        /// <param name="resultUri"> URL to download the result of the Export Job. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QuestionAnsweringAuthoringExportJobState(DateTimeOffset createdOn, DateTimeOffset? expiresOn, string jobId, DateTimeOffset lastUpdatedOn, JobStatus status, IList<ResponseError> errors, string resultUrl, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QuestionAnsweringAuthoringExportJobState(DateTimeOffset createdOn, DateTimeOffset? expiresOn, string jobId, DateTimeOffset lastUpdatedOn, JobStatus status, IList<ResponseError> errors, string resultUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CreatedOn = createdOn;
             ExpiresOn = expiresOn;
@@ -48,7 +48,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             LastUpdatedOn = lastUpdatedOn;
             Status = status;
             Errors = errors;
-            ResultUrl = resultUrl;
+            ResultUri = resultUri;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -71,6 +71,6 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         public IList<ResponseError> Errors { get; }
 
         /// <summary> URL to download the result of the Export Job. </summary>
-        public string ResultUrl { get; }
+        public string ResultUri { get; }
     }
 }

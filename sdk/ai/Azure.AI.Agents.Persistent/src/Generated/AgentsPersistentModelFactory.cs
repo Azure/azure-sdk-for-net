@@ -332,14 +332,14 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> The input definition information for a MCP tool which defines a MCP server endpoint. </summary>
         /// <param name="serverLabel"> The label for the MCP server. </param>
-        /// <param name="serverUrl"> The endpoint for the MCP server. </param>
+        /// <param name="serverUri"> The endpoint for the MCP server. </param>
         /// <param name="allowedTools"> List of allowed tools for MCP server. </param>
         /// <returns> A new <see cref="Persistent.MCPToolDefinition"/> instance for mocking. </returns>
-        public static MCPToolDefinition MCPToolDefinition(string serverLabel = default, string serverUrl = default, IEnumerable<string> allowedTools = default)
+        public static MCPToolDefinition MCPToolDefinition(string serverLabel = default, string serverUri = default, IEnumerable<string> allowedTools = default)
         {
             allowedTools ??= new ChangeTrackingList<string>();
 
-            return new MCPToolDefinition("mcp", additionalBinaryDataProperties: null, serverLabel, serverUrl, allowedTools.ToList());
+            return new MCPToolDefinition("mcp", additionalBinaryDataProperties: null, serverLabel, serverUri, allowedTools.ToList());
         }
 
         /// <summary> The input definition information for a Computer Use tool as used to configure an agent. </summary>
@@ -1198,11 +1198,11 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> The output from a computer use tool representing a screenshot. </summary>
         /// <param name="fileId"> The identifier of an uploaded file that contains the screenshot. </param>
-        /// <param name="imageUrl"> The URL of the screenshot image. </param>
+        /// <param name="imageUri"> The URL of the screenshot image. </param>
         /// <returns> A new <see cref="Persistent.ComputerScreenshot"/> instance for mocking. </returns>
-        public static ComputerScreenshot ComputerScreenshot(string fileId = default, string imageUrl = default)
+        public static ComputerScreenshot ComputerScreenshot(string fileId = default, string imageUri = default)
         {
-            return new ComputerScreenshot("computer_screenshot", fileId, imageUrl, additionalBinaryDataProperties: null);
+            return new ComputerScreenshot("computer_screenshot", fileId, imageUri, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The data provided during a tool outputs submission to resolve pending tool calls and allow the model to continue. </summary>

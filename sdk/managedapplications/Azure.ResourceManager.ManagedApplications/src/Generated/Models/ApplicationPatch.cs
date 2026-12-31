@@ -181,11 +181,11 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         }
 
         /// <summary> The read-only support URLs property that is retrieved from the application package. </summary>
-        public ApplicationPackageSupportUrls SupportUrls
+        public ApplicationPackageSupportUrls SupportUris
         {
             get
             {
-                return Properties is null ? default : Properties.SupportUrls;
+                return Properties is null ? default : Properties.SupportUris;
             }
         }
 

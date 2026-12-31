@@ -20,32 +20,32 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Initializes a new instance of <see cref="AwsS3DataConnectorProperties"/>. </summary>
         /// <param name="destinationTable"> The logs destination table name in LogAnalytics. </param>
-        /// <param name="sqsUrls"> The AWS sqs urls for the connector. </param>
+        /// <param name="sqsUris"> The AWS sqs urls for the connector. </param>
         /// <param name="roleArn"> The Aws Role Arn that is used to access the Aws account. </param>
         /// <param name="dataTypesLogsState"> Describe whether this data type connection is enabled or not. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="destinationTable"/>, <paramref name="sqsUrls"/> or <paramref name="roleArn"/> is null. </exception>
-        public AwsS3DataConnectorProperties(string destinationTable, IEnumerable<string> sqsUrls, string roleArn, SecurityInsightsDataTypeConnectionState dataTypesLogsState)
+        /// <exception cref="ArgumentNullException"> <paramref name="destinationTable"/>, <paramref name="sqsUris"/> or <paramref name="roleArn"/> is null. </exception>
+        public AwsS3DataConnectorProperties(string destinationTable, IEnumerable<string> sqsUris, string roleArn, SecurityInsightsDataTypeConnectionState dataTypesLogsState)
         {
             Argument.AssertNotNull(destinationTable, nameof(destinationTable));
-            Argument.AssertNotNull(sqsUrls, nameof(sqsUrls));
+            Argument.AssertNotNull(sqsUris, nameof(sqsUris));
             Argument.AssertNotNull(roleArn, nameof(roleArn));
 
             DestinationTable = destinationTable;
-            SqsUrls = sqsUrls.ToList();
+            SqsUris = sqsUris.ToList();
             RoleArn = roleArn;
             DataTypes = new AwsS3DataConnectorDataTypes(dataTypesLogsState);
         }
 
         /// <summary> Initializes a new instance of <see cref="AwsS3DataConnectorProperties"/>. </summary>
         /// <param name="destinationTable"> The logs destination table name in LogAnalytics. </param>
-        /// <param name="sqsUrls"> The AWS sqs urls for the connector. </param>
+        /// <param name="sqsUris"> The AWS sqs urls for the connector. </param>
         /// <param name="roleArn"> The Aws Role Arn that is used to access the Aws account. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AwsS3DataConnectorProperties(string destinationTable, IList<string> sqsUrls, string roleArn, AwsS3DataConnectorDataTypes dataTypes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AwsS3DataConnectorProperties(string destinationTable, IList<string> sqsUris, string roleArn, AwsS3DataConnectorDataTypes dataTypes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DestinationTable = destinationTable;
-            SqsUrls = sqsUrls;
+            SqsUris = sqsUris;
             RoleArn = roleArn;
             DataTypes = dataTypes;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The AWS sqs urls for the connector. </summary>
         [WirePath("sqsUrls")]
-        public IList<string> SqsUrls { get; } = new ChangeTrackingList<string>();
+        public IList<string> SqsUris { get; } = new ChangeTrackingList<string>();
 
         /// <summary> The Aws Role Arn that is used to access the Aws account. </summary>
         [WirePath("roleArn")]

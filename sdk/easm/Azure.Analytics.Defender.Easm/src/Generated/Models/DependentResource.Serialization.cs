@@ -158,10 +158,10 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WritePropertyName("sha512"u8);
                 writer.WriteStringValue(Sha512);
             }
-            if (Optional.IsDefined(Url))
+            if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Url.AbsoluteUri);
+                writer.WriteStringValue(Uri.AbsoluteUri);
             }
             if (Optional.IsDefined(Cached))
             {
@@ -261,7 +261,7 @@ namespace Azure.Analytics.Defender.Easm
             string sha256 = default;
             string sha384 = default;
             string sha512 = default;
-            Uri url = default;
+            Uri uri = default;
             bool? cached = default;
             IList<SubResourceIntegrityCheck> sriChecks = default;
             string host = default;
@@ -383,7 +383,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    url = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("cached"u8))
@@ -464,7 +464,7 @@ namespace Azure.Analytics.Defender.Easm
                 sha256,
                 sha384,
                 sha512,
-                url,
+                uri,
                 cached,
                 sriChecks ?? new ChangeTrackingList<SubResourceIntegrityCheck>(),
                 host,

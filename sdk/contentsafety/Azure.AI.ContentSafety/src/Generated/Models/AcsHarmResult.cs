@@ -31,16 +31,16 @@ namespace Azure.AI.ContentSafety
         /// <param name="detected"> Whether this harm was detected, regardless of whether it caused the overall verdict to block. </param>
         /// <param name="severity"> An optional harm-specific severity value. The value is defined by the moderation model or policy that produced the result. </param>
         /// <param name="details"> Optional blocklist results. Each item identifies one evaluated blocklist and whether it was detected. </param>
-        /// <param name="url"> An optional internet location associated with detected protected material. </param>
+        /// <param name="uri"> An optional internet location associated with detected protected material. </param>
         /// <param name="license"> An optional license description associated with detected protected material. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AcsHarmResult(bool blocked, bool detected, string severity, IList<AcsHarmDetail> details, Uri url, string license, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AcsHarmResult(bool blocked, bool detected, string severity, IList<AcsHarmDetail> details, Uri uri, string license, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Blocked = blocked;
             Detected = detected;
             Severity = severity;
             Details = details;
-            Url = url;
+            Uri = uri;
             License = license;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -58,7 +58,7 @@ namespace Azure.AI.ContentSafety
         public IList<AcsHarmDetail> Details { get; }
 
         /// <summary> An optional internet location associated with detected protected material. </summary>
-        public Uri Url { get; }
+        public Uri Uri { get; }
 
         /// <summary> An optional license description associated with detected protected material. </summary>
         public string License { get; }

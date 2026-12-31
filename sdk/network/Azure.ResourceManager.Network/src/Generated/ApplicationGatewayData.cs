@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Network
                 {
                     Properties = new ApplicationGatewayPropertiesFormat();
                 }
-                return Properties.UrlPathMaps;
+                return Properties.UriPathMaps;
             }
         }
 

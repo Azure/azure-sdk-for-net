@@ -21,14 +21,14 @@ namespace Azure.AI.Language.Text
         /// <param name="name"> Entity Linking formal name. </param>
         /// <param name="matches"> List of instances this entity appears in the text. </param>
         /// <param name="language"> Language used in the data source. </param>
-        /// <param name="url"> URL for the entity's page from the data source. </param>
+        /// <param name="uri"> URL for the entity's page from the data source. </param>
         /// <param name="dataSource"> Data source used to extract entity linking, such as Wiki/Bing etc. </param>
-        internal LinkedEntity(string name, IEnumerable<EntityLinkingMatch> matches, string language, string url, string dataSource)
+        internal LinkedEntity(string name, IEnumerable<EntityLinkingMatch> matches, string language, string uri, string dataSource)
         {
             Name = name;
             Matches = matches.ToList();
             Language = language;
-            Url = url;
+            Uri = uri;
             DataSource = dataSource;
         }
 
@@ -37,17 +37,17 @@ namespace Azure.AI.Language.Text
         /// <param name="matches"> List of instances this entity appears in the text. </param>
         /// <param name="language"> Language used in the data source. </param>
         /// <param name="id"> Unique identifier of the recognized entity from the data source. </param>
-        /// <param name="url"> URL for the entity's page from the data source. </param>
+        /// <param name="uri"> URL for the entity's page from the data source. </param>
         /// <param name="dataSource"> Data source used to extract entity linking, such as Wiki/Bing etc. </param>
         /// <param name="bingId"> Bing Entity Search API unique identifier of the recognized entity. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LinkedEntity(string name, IList<EntityLinkingMatch> matches, string language, string id, string url, string dataSource, string bingId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LinkedEntity(string name, IList<EntityLinkingMatch> matches, string language, string id, string uri, string dataSource, string bingId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Matches = matches;
             Language = language;
             Id = id;
-            Url = url;
+            Uri = uri;
             DataSource = dataSource;
             BingId = bingId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -66,7 +66,7 @@ namespace Azure.AI.Language.Text
         public string Id { get; }
 
         /// <summary> URL for the entity's page from the data source. </summary>
-        public string Url { get; }
+        public string Uri { get; }
 
         /// <summary> Data source used to extract entity linking, such as Wiki/Bing etc. </summary>
         public string DataSource { get; }

@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Network.Models
                 {
                     Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();
                 }
-                return Properties.UrlPathMaps;
+                return Properties.UriPathMaps;
             }
         }
 

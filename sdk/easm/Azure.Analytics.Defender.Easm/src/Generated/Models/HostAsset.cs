@@ -27,7 +27,7 @@ namespace Azure.Analytics.Defender.Easm
             Services = new ChangeTrackingList<AssetService>();
             Cnames = new ChangeTrackingList<ObservedString>();
             Sources = new ChangeTrackingList<SourceDetails>();
-            ResourceUrls = new ChangeTrackingList<ResourceUri>();
+            ResourceUris = new ChangeTrackingList<ResourceUri>();
             ScanMetadata = new ChangeTrackingList<ScanMetadata>();
             Asns = new ChangeTrackingList<ObservedLong>();
             IPBlocks = new ChangeTrackingList<IPBlock>();
@@ -63,7 +63,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
-        /// <param name="resourceUrls"></param>
+        /// <param name="resourceUris"></param>
         /// <param name="scanMetadata"></param>
         /// <param name="asns"></param>
         /// <param name="ipBlocks"></param>
@@ -79,7 +79,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="banners"></param>
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
-        internal HostAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, string host, string domain, IList<ObservedString> ipAddresses, IList<WebComponent> webComponents, IList<ObservedHeader> headers, IList<AttributeDetails> attributes, IList<CookieDetails> cookies, IList<SslCertAsset> sslCerts, IList<ObservedString> parentHosts, IList<ObservedString> childHosts, HostCore hostCore, IList<AssetService> services, IList<ObservedString> cnames, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<ResourceUri> resourceUrls, IList<ScanMetadata> scanMetadata, IList<ObservedLong> asns, IList<IPBlock> ipBlocks, IList<ObservedString> responseBodies, DomainAsset domainAsset, IList<ObservedBoolean> nsRecord, IList<ObservedBoolean> mxRecord, IList<ObservedBoolean> webserver, IList<ObservedLocation> location, IList<ObservedBoolean> nxdomain, IList<SslServerConfig> sslServerConfig, IList<ObservedBoolean> isWildcard, IList<BannerDetails> banners, IList<ObservedBoolean> ipv4, IList<ObservedBoolean> ipv6) : base(additionalBinaryDataProperties)
+        internal HostAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, string host, string domain, IList<ObservedString> ipAddresses, IList<WebComponent> webComponents, IList<ObservedHeader> headers, IList<AttributeDetails> attributes, IList<CookieDetails> cookies, IList<SslCertAsset> sslCerts, IList<ObservedString> parentHosts, IList<ObservedString> childHosts, HostCore hostCore, IList<AssetService> services, IList<ObservedString> cnames, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<ResourceUri> resourceUris, IList<ScanMetadata> scanMetadata, IList<ObservedLong> asns, IList<IPBlock> ipBlocks, IList<ObservedString> responseBodies, DomainAsset domainAsset, IList<ObservedBoolean> nsRecord, IList<ObservedBoolean> mxRecord, IList<ObservedBoolean> webserver, IList<ObservedLocation> location, IList<ObservedBoolean> nxdomain, IList<SslServerConfig> sslServerConfig, IList<ObservedBoolean> isWildcard, IList<BannerDetails> banners, IList<ObservedBoolean> ipv4, IList<ObservedBoolean> ipv6) : base(additionalBinaryDataProperties)
         {
             Host = host;
             Domain = domain;
@@ -98,7 +98,7 @@ namespace Azure.Analytics.Defender.Easm
             FirstSeen = firstSeen;
             LastSeen = lastSeen;
             Count = count;
-            ResourceUrls = resourceUrls;
+            ResourceUris = resourceUris;
             ScanMetadata = scanMetadata;
             Asns = asns;
             IPBlocks = ipBlocks;
@@ -167,8 +167,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Gets the Count. </summary>
         public long? Count { get; }
 
-        /// <summary> Gets the ResourceUrls. </summary>
-        public IList<ResourceUri> ResourceUrls { get; }
+        /// <summary> Gets the ResourceUris. </summary>
+        public IList<ResourceUri> ResourceUris { get; }
 
         /// <summary> Gets the ScanMetadata. </summary>
         public IList<ScanMetadata> ScanMetadata { get; }

@@ -93,10 +93,10 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WritePropertyName("count"u8);
                 writer.WriteNumberValue(Count.Value);
             }
-            if (Optional.IsDefined(CausePageUrl))
+            if (Optional.IsDefined(CausePageUri))
             {
                 writer.WritePropertyName("causePageUrl"u8);
-                writer.WriteStringValue(CausePageUrl);
+                writer.WriteStringValue(CausePageUri);
             }
             if (Optional.IsDefined(CrawlGuid))
             {
@@ -164,7 +164,7 @@ namespace Azure.Analytics.Defender.Easm
             DateTimeOffset? firstSeen = default;
             DateTimeOffset? lastSeen = default;
             long? count = default;
-            string causePageUrl = default;
+            string causePageUri = default;
             string crawlGuid = default;
             string pageGuid = default;
             string resourceGuid = default;
@@ -210,7 +210,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("causePageUrl"u8))
                 {
-                    causePageUrl = prop.Value.GetString();
+                    causePageUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("crawlGuid"u8))
@@ -243,7 +243,7 @@ namespace Azure.Analytics.Defender.Easm
                 firstSeen,
                 lastSeen,
                 count,
-                causePageUrl,
+                causePageUri,
                 crawlGuid,
                 pageGuid,
                 resourceGuid,

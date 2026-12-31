@@ -23,9 +23,9 @@ namespace Azure.ResourceManager.Cdn.Models
         private const string DeliveryRuleRequestHeaderConditionParametersValue = "DeliveryRuleRequestHeaderConditionParameters";
         private const string DeliveryRuleRequestBodyConditionParametersValue = "DeliveryRuleRequestBodyConditionParameters";
         private const string DeliveryRuleRequestSchemeConditionParametersValue = "DeliveryRuleRequestSchemeConditionParameters";
-        private const string DeliveryRuleUrlPathMatchConditionParametersValue = "DeliveryRuleUrlPathMatchConditionParameters";
-        private const string DeliveryRuleUrlFileExtensionMatchConditionParametersValue = "DeliveryRuleUrlFileExtensionMatchConditionParameters";
-        private const string DeliveryRuleUrlFilenameConditionParametersValue = "DeliveryRuleUrlFilenameConditionParameters";
+        private const string DeliveryRuleUriPathMatchConditionParametersValue = "DeliveryRuleUrlPathMatchConditionParameters";
+        private const string DeliveryRuleUriFileExtensionMatchConditionParametersValue = "DeliveryRuleUrlFileExtensionMatchConditionParameters";
+        private const string DeliveryRuleUriFilenameConditionParametersValue = "DeliveryRuleUrlFilenameConditionParameters";
         private const string DeliveryRuleHttpVersionConditionParametersValue = "DeliveryRuleHttpVersionConditionParameters";
         private const string DeliveryRuleCookiesConditionParametersValue = "DeliveryRuleCookiesConditionParameters";
         private const string DeliveryRuleIsDeviceConditionParametersValue = "DeliveryRuleIsDeviceConditionParameters";
@@ -69,14 +69,14 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <summary> Gets the DeliveryRuleRequestSchemeConditionParameters. </summary>
         public static DeliveryRuleConditionParametersType DeliveryRuleRequestSchemeConditionParameters { get; } = new DeliveryRuleConditionParametersType(DeliveryRuleRequestSchemeConditionParametersValue);
 
-        /// <summary> Gets the DeliveryRuleUrlPathMatchConditionParameters. </summary>
-        public static DeliveryRuleConditionParametersType DeliveryRuleUrlPathMatchConditionParameters { get; } = new DeliveryRuleConditionParametersType(DeliveryRuleUrlPathMatchConditionParametersValue);
+        /// <summary> Gets the DeliveryRuleUriPathMatchConditionParameters. </summary>
+        public static DeliveryRuleConditionParametersType DeliveryRuleUriPathMatchConditionParameters { get; } = new DeliveryRuleConditionParametersType(DeliveryRuleUriPathMatchConditionParametersValue);
 
-        /// <summary> Gets the DeliveryRuleUrlFileExtensionMatchConditionParameters. </summary>
-        public static DeliveryRuleConditionParametersType DeliveryRuleUrlFileExtensionMatchConditionParameters { get; } = new DeliveryRuleConditionParametersType(DeliveryRuleUrlFileExtensionMatchConditionParametersValue);
+        /// <summary> Gets the DeliveryRuleUriFileExtensionMatchConditionParameters. </summary>
+        public static DeliveryRuleConditionParametersType DeliveryRuleUriFileExtensionMatchConditionParameters { get; } = new DeliveryRuleConditionParametersType(DeliveryRuleUriFileExtensionMatchConditionParametersValue);
 
-        /// <summary> Gets the DeliveryRuleUrlFilenameConditionParameters. </summary>
-        public static DeliveryRuleConditionParametersType DeliveryRuleUrlFilenameConditionParameters { get; } = new DeliveryRuleConditionParametersType(DeliveryRuleUrlFilenameConditionParametersValue);
+        /// <summary> Gets the DeliveryRuleUriFilenameConditionParameters. </summary>
+        public static DeliveryRuleConditionParametersType DeliveryRuleUriFilenameConditionParameters { get; } = new DeliveryRuleConditionParametersType(DeliveryRuleUriFilenameConditionParametersValue);
 
         /// <summary> Gets the DeliveryRuleHttpVersionConditionParameters. </summary>
         public static DeliveryRuleConditionParametersType DeliveryRuleHttpVersionConditionParameters { get; } = new DeliveryRuleConditionParametersType(DeliveryRuleHttpVersionConditionParametersValue);

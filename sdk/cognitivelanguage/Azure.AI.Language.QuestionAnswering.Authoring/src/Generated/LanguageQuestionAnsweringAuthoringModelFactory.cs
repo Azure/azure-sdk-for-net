@@ -85,9 +85,9 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
         /// <param name="status"> Job Status. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <param name="resultUrl"> URL to download the result of the Export Job. </param>
+        /// <param name="resultUri"> URL to download the result of the Export Job. </param>
         /// <returns> A new <see cref="Authoring.QuestionAnsweringAuthoringExportJobState"/> instance for mocking. </returns>
-        public static QuestionAnsweringAuthoringExportJobState QuestionAnsweringAuthoringExportJobState(DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, string jobId = default, DateTimeOffset lastUpdatedOn = default, JobStatus status = default, IEnumerable<ResponseError> errors = default, string resultUrl = default)
+        public static QuestionAnsweringAuthoringExportJobState QuestionAnsweringAuthoringExportJobState(DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, string jobId = default, DateTimeOffset lastUpdatedOn = default, JobStatus status = default, IEnumerable<ResponseError> errors = default, string resultUri = default)
         {
             errors ??= new ChangeTrackingList<ResponseError>();
 
@@ -98,7 +98,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 lastUpdatedOn,
                 status,
                 errors.ToList(),
-                resultUrl,
+                resultUri,
                 additionalBinaryDataProperties: null);
         }
 

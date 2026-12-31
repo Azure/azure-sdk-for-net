@@ -60,7 +60,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             // Name is set later via operation name on TelemetryItem
             Assert.Null(requestData.Name);
             Assert.Equal(activity.Context.SpanId.ToHexString(), requestData.Id);
-            Assert.Equal(httpUrl, requestData.Url);
+            Assert.Equal(httpUrl, requestData.Uri);
             Assert.Equal("200", requestData.ResponseCode);
             Assert.Equal(activity.Duration.ToString("c", CultureInfo.InvariantCulture), requestData.Duration);
             Assert.True(requestData.Success);
@@ -270,7 +270,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
                     Assert.Equal(expectedValue, requestData.Name);
                     break;
                 case SemanticConventions.AttributeMicrosoftRequestUrl:
-                    Assert.Equal(expectedValue, requestData.Url);
+                    Assert.Equal(expectedValue, requestData.Uri);
                     break;
                 case SemanticConventions.AttributeMicrosoftRequestSource:
                     Assert.Equal(expectedValue, requestData.Source);
@@ -301,7 +301,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             if (activityKind == ActivityKind.Server)
             {
                 // HTTP request
-                Assert.NotNull(requestData1.Url);
+                Assert.NotNull(requestData1.Uri);
             }
 
             // Add override attributes
@@ -312,7 +312,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             // With override - verify overrides take precedence
             var activityTagsProcessor2 = TraceHelper.EnumerateActivityTags(activity);
             var requestData2 = new RequestData(2, activity, ref activityTagsProcessor2);
-            Assert.Equal("https://overridden.url", requestData2.Url);
+            Assert.Equal("https://overridden.url", requestData2.Uri);
             Assert.Equal("OverriddenSource", requestData2.Source);
             Assert.Equal("999", requestData2.ResponseCode);
         }
@@ -357,7 +357,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
 
             // Verify all overrides applied
             Assert.Equal("CustomName", requestData.Name);
-            Assert.Equal("https://custom.url", requestData.Url);
+            Assert.Equal("https://custom.url", requestData.Uri);
             Assert.Equal("CustomSource", requestData.Source);
             Assert.Equal("CustomResult", requestData.ResponseCode);
         }
@@ -385,7 +385,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             Assert.Equal("CustomName", requestData.Name);
             Assert.Equal("CustomSource", requestData.Source);
             // Url comes from semantic conventions
-            Assert.Equal(httpUrl, requestData.Url);
+            Assert.Equal(httpUrl, requestData.Uri);
             // ResponseCode comes from semantic conventions
             Assert.Equal("200", requestData.ResponseCode);
         }

@@ -149,10 +149,10 @@ namespace Azure.ResourceManager.ManagedApplications.Models
                 writer.WritePropertyName("customerSupport"u8);
                 writer.WriteObjectValue(CustomerSupport, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(SupportUrls))
+            if (options.Format != "W" && Optional.IsDefined(SupportUris))
             {
                 writer.WritePropertyName("supportUrls"u8);
-                writer.WriteObjectValue(SupportUrls, options);
+                writer.WriteObjectValue(SupportUris, options);
             }
             if (options.Format != "W" && Optional.IsCollectionDefined(Artifacts))
             {
@@ -227,7 +227,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
             IReadOnlyList<ApplicationAuthorization> authorizations = default;
             ApplicationManagementMode? managementMode = default;
             ApplicationPackageContact customerSupport = default;
-            ApplicationPackageSupportUrls supportUrls = default;
+            ApplicationPackageSupportUrls supportUris = default;
             IReadOnlyList<ApplicationArtifact> artifacts = default;
             ApplicationClientDetails createdBy = default;
             ApplicationClientDetails updatedBy = default;
@@ -340,7 +340,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
                     {
                         continue;
                     }
-                    supportUrls = ApplicationPackageSupportUrls.DeserializeApplicationPackageSupportUrls(prop.Value, options);
+                    supportUris = ApplicationPackageSupportUrls.DeserializeApplicationPackageSupportUrls(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("artifacts"u8))
@@ -392,7 +392,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
                 authorizations ?? new ChangeTrackingList<ApplicationAuthorization>(),
                 managementMode,
                 customerSupport,
-                supportUrls,
+                supportUris,
                 artifacts ?? new ChangeTrackingList<ApplicationArtifact>(),
                 createdBy,
                 updatedBy,

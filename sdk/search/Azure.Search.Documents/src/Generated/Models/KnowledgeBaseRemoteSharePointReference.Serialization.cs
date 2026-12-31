@@ -80,10 +80,10 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 throw new FormatException($"The model {nameof(KnowledgeBaseRemoteSharePointReference)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsDefined(WebUrl))
+            if (Optional.IsDefined(WebUri))
             {
                 writer.WritePropertyName("webUrl"u8);
-                writer.WriteStringValue(WebUrl.AbsoluteUri);
+                writer.WriteStringValue(WebUri.AbsoluteUri);
             }
             if (Optional.IsDefined(SearchSensitivityLabelInfo))
             {
@@ -123,7 +123,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             IDictionary<string, BinaryData> sourceData = default;
             float? rerankerScore = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            Uri webUrl = default;
+            Uri webUri = default;
             PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -178,7 +178,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    webUrl = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    webUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("searchSensitivityLabelInfo"u8))
@@ -202,7 +202,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 sourceData ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 rerankerScore,
                 additionalBinaryDataProperties,
-                webUrl,
+                webUri,
                 searchSensitivityLabelInfo);
         }
     }

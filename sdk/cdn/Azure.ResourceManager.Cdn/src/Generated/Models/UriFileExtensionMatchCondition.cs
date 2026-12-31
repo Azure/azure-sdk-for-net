@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.Cdn.Models
     {
         /// <summary> Initializes a new instance of <see cref="UriFileExtensionMatchCondition"/>. </summary>
         /// <param name="uriFileExtensionOperator"> Describes operator to be matched. </param>
-        public UriFileExtensionMatchCondition(UriFileExtensionOperator uriFileExtensionOperator) : base(DeliveryRuleConditionParametersType.DeliveryRuleUrlFileExtensionMatchConditionParameters)
+        public UriFileExtensionMatchCondition(UriFileExtensionOperator uriFileExtensionOperator) : base(DeliveryRuleConditionParametersType.DeliveryRuleUriFileExtensionMatchConditionParameters)
         {
             UriFileExtensionOperator = uriFileExtensionOperator;
             MatchValues = new ChangeTrackingList<string>();

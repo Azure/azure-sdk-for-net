@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                return Properties is null ? default : Properties.HealthCheckUrlString;
+                return Properties is null ? default : Properties.HealthCheckUriString;
             }
             set
             {
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.AppService
                 {
                     Properties = new WebSiteInstanceStatusProperties();
                 }
-                Properties.HealthCheckUrlString = value;
+                Properties.HealthCheckUriString = value;
             }
         }
 

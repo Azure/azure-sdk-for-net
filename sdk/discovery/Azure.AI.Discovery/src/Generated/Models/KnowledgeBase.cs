@@ -29,7 +29,7 @@ namespace Azure.AI.Discovery
         /// <param name="id"> The ID for the resource. </param>
         /// <param name="bookshelfName"> The name of the associated Bookshelf tracked resource. </param>
         /// <param name="storageAssetReferences"> Storage asset references to index. </param>
-        /// <param name="knowledgeBaseUrl"> URL to access the knowledge base. </param>
+        /// <param name="knowledgeBaseUri"> URL to access the knowledge base. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="error"> Error details if provisioning failed. </param>
         /// <param name="status"> The status. </param>
@@ -45,13 +45,13 @@ namespace Azure.AI.Discovery
         /// <param name="description"> The description. </param>
         /// <param name="copilotInstruction"> The copilot instruction. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KnowledgeBase(string name, string id, string bookshelfName, IList<StorageAssetReference> storageAssetReferences, string knowledgeBaseUrl, DiscoveryProvisioningState? provisioningState, ResponseError error, IndexingStatus? status, string createdByApiVersion, LastIndexingRun lastIndexingRun, DateTimeOffset? createdOn, string createdBy, DiscoveryActorType? createdByType, DateTimeOffset? lastModifiedOn, string lastModifiedBy, DiscoveryActorType? lastModifiedByType, IList<DiscoveryTag> tags, string description, string copilotInstruction, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal KnowledgeBase(string name, string id, string bookshelfName, IList<StorageAssetReference> storageAssetReferences, string knowledgeBaseUri, DiscoveryProvisioningState? provisioningState, ResponseError error, IndexingStatus? status, string createdByApiVersion, LastIndexingRun lastIndexingRun, DateTimeOffset? createdOn, string createdBy, DiscoveryActorType? createdByType, DateTimeOffset? lastModifiedOn, string lastModifiedBy, DiscoveryActorType? lastModifiedByType, IList<DiscoveryTag> tags, string description, string copilotInstruction, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Id = id;
             BookshelfName = bookshelfName;
             StorageAssetReferences = storageAssetReferences;
-            KnowledgeBaseUrl = knowledgeBaseUrl;
+            KnowledgeBaseUri = knowledgeBaseUri;
             ProvisioningState = provisioningState;
             Error = error;
             Status = status;
@@ -82,7 +82,7 @@ namespace Azure.AI.Discovery
         public IList<StorageAssetReference> StorageAssetReferences { get; }
 
         /// <summary> URL to access the knowledge base. </summary>
-        public string KnowledgeBaseUrl { get; }
+        public string KnowledgeBaseUri { get; }
 
         /// <summary> Provisioning state. </summary>
         public DiscoveryProvisioningState? ProvisioningState { get; }

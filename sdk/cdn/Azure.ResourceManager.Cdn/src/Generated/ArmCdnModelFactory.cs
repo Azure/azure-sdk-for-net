@@ -934,7 +934,7 @@ namespace Azure.ResourceManager.Cdn.Models
             transforms ??= new ChangeTrackingList<PreTransformCategory>();
 
             return new UriPathMatchCondition(
-                DeliveryRuleConditionParametersType.DeliveryRuleUrlPathMatchConditionParameters,
+                DeliveryRuleConditionParametersType.DeliveryRuleUriPathMatchConditionParameters,
                 default,
                 uriPathOperator,
                 negateCondition,
@@ -954,7 +954,7 @@ namespace Azure.ResourceManager.Cdn.Models
             transforms ??= new ChangeTrackingList<PreTransformCategory>();
 
             return new UriFileExtensionMatchCondition(
-                DeliveryRuleConditionParametersType.DeliveryRuleUrlFileExtensionMatchConditionParameters,
+                DeliveryRuleConditionParametersType.DeliveryRuleUriFileExtensionMatchConditionParameters,
                 default,
                 uriFileExtensionOperator,
                 negateCondition,
@@ -974,7 +974,7 @@ namespace Azure.ResourceManager.Cdn.Models
             transforms ??= new ChangeTrackingList<PreTransformCategory>();
 
             return new UriFileNameMatchCondition(
-                DeliveryRuleConditionParametersType.DeliveryRuleUrlFilenameConditionParameters,
+                DeliveryRuleConditionParametersType.DeliveryRuleUriFilenameConditionParameters,
                 default,
                 uriFileNameOperator,
                 negateCondition,
@@ -1205,7 +1205,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <returns> A new <see cref="Models.DeliveryRuleUriPathCondition"/> instance for mocking. </returns>
         public static DeliveryRuleUriPathCondition DeliveryRuleUriPathCondition(UriPathMatchCondition properties = default)
         {
-            return new DeliveryRuleUriPathCondition(DeliveryRuleMatchVariable.UrlPath, default, properties);
+            return new DeliveryRuleUriPathCondition(DeliveryRuleMatchVariable.UriPath, default, properties);
         }
 
         /// <summary> Defines the UrlFileExtension condition for the delivery rule. </summary>
@@ -1213,7 +1213,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <returns> A new <see cref="Models.DeliveryRuleUriFileExtensionCondition"/> instance for mocking. </returns>
         public static DeliveryRuleUriFileExtensionCondition DeliveryRuleUriFileExtensionCondition(UriFileExtensionMatchCondition properties = default)
         {
-            return new DeliveryRuleUriFileExtensionCondition(DeliveryRuleMatchVariable.UrlFileExtension, default, properties);
+            return new DeliveryRuleUriFileExtensionCondition(DeliveryRuleMatchVariable.UriFileExtension, default, properties);
         }
 
         /// <summary> Defines the UrlFileName condition for the delivery rule. </summary>
@@ -1221,7 +1221,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <returns> A new <see cref="Models.DeliveryRuleUriFileNameCondition"/> instance for mocking. </returns>
         public static DeliveryRuleUriFileNameCondition DeliveryRuleUriFileNameCondition(UriFileNameMatchCondition properties = default)
         {
-            return new DeliveryRuleUriFileNameCondition(DeliveryRuleMatchVariable.UrlFileName, default, properties);
+            return new DeliveryRuleUriFileNameCondition(DeliveryRuleMatchVariable.UriFileName, default, properties);
         }
 
         /// <summary> Defines the HttpVersion condition for the delivery rule. </summary>
@@ -1304,7 +1304,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <returns> A new <see cref="Models.UriRedirectAction"/> instance for mocking. </returns>
         public static UriRedirectAction UriRedirectAction(UriRedirectActionProperties properties = default)
         {
-            return new UriRedirectAction(DeliveryRuleActionName.UrlRedirect, default, properties);
+            return new UriRedirectAction(DeliveryRuleActionName.UriRedirect, default, properties);
         }
 
         /// <summary> Defines the parameters for the url redirect action. </summary>
@@ -1318,7 +1318,7 @@ namespace Azure.ResourceManager.Cdn.Models
         public static UriRedirectActionProperties UriRedirectActionProperties(RedirectType redirectType = default, DestinationProtocol? destinationProtocol = default, string customPath = default, string customHostname = default, string customQueryString = default, string customFragment = default)
         {
             return new UriRedirectActionProperties(
-                DeliveryRuleActionParametersType.DeliveryRuleUrlRedirectActionParameters,
+                DeliveryRuleActionParametersType.DeliveryRuleUriRedirectActionParameters,
                 default,
                 redirectType,
                 destinationProtocol,
@@ -1347,7 +1347,7 @@ namespace Azure.ResourceManager.Cdn.Models
         {
             parameterNameOverride ??= new ChangeTrackingList<UriSigningParamIdentifier>();
 
-            return new UriSigningActionProperties(DeliveryRuleActionParametersType.DeliveryRuleUrlSigningActionParameters, default, algorithm, (parameterNameOverride ?? new ChangeTrackingList<UriSigningParamIdentifier>()).ToList());
+            return new UriSigningActionProperties(DeliveryRuleActionParametersType.DeliveryRuleUriSigningActionParameters, default, algorithm, (parameterNameOverride ?? new ChangeTrackingList<UriSigningParamIdentifier>()).ToList());
         }
 
         /// <summary> Defines how to identify a parameter for a specific purpose e.g. expires. </summary>
@@ -1381,7 +1381,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <returns> A new <see cref="Models.UriRewriteActionProperties"/> instance for mocking. </returns>
         public static UriRewriteActionProperties UriRewriteActionProperties(string sourcePattern = default, string destination = default, bool? preserveUnmatchedPath = default)
         {
-            return new UriRewriteActionProperties(DeliveryRuleActionParametersType.DeliveryRuleUrlRewriteActionParameters, default, sourcePattern, destination, preserveUnmatchedPath);
+            return new UriRewriteActionProperties(DeliveryRuleActionParametersType.DeliveryRuleUriRewriteActionParameters, default, sourcePattern, destination, preserveUnmatchedPath);
         }
 
         /// <summary> Defines the parameters for the request header action. </summary>
@@ -1453,7 +1453,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <returns> A new <see cref="Models.UriSigningAction"/> instance for mocking. </returns>
         public static UriSigningAction UriSigningAction(UriSigningActionProperties properties = default)
         {
-            return new UriSigningAction(DeliveryRuleActionName.UrlSigning, default, properties);
+            return new UriSigningAction(DeliveryRuleActionName.UriSigning, default, properties);
         }
 
         /// <summary> Defines the origin group override action for the delivery rule. </summary>
@@ -1477,7 +1477,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <returns> A new <see cref="Models.UriRewriteAction"/> instance for mocking. </returns>
         public static UriRewriteAction UriRewriteAction(UriRewriteActionProperties properties = default)
         {
-            return new UriRewriteAction(DeliveryRuleActionName.UrlRewrite, default, properties);
+            return new UriRewriteAction(DeliveryRuleActionName.UriRewrite, default, properties);
         }
 
         /// <summary> Defines the request header action for the delivery rule. </summary>

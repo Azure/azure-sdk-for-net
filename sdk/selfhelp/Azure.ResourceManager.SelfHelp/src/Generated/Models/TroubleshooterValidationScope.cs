@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
     {
         private readonly string _value;
         private const string NoneValue = "None";
-        private const string UrlFormatValue = "URLFormat";
+        private const string UriFormatValue = "URLFormat";
         private const string GuidFormatValue = "GuidFormat";
         private const string IPAddressFormatValue = "IpAddressFormat";
         private const string NumberOnlyFormatValue = "NumberOnlyFormat";
@@ -34,8 +34,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <summary> Gets the None. </summary>
         public static TroubleshooterValidationScope None { get; } = new TroubleshooterValidationScope(NoneValue);
 
-        /// <summary> Gets the UrlFormat. </summary>
-        public static TroubleshooterValidationScope UrlFormat { get; } = new TroubleshooterValidationScope(UrlFormatValue);
+        /// <summary> Gets the UriFormat. </summary>
+        public static TroubleshooterValidationScope UriFormat { get; } = new TroubleshooterValidationScope(UriFormatValue);
 
         /// <summary> Gets the GuidFormat. </summary>
         public static TroubleshooterValidationScope GuidFormat { get; } = new TroubleshooterValidationScope(GuidFormatValue);

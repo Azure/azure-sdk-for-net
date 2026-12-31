@@ -37,7 +37,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         /// other telemetry items.
         /// </param>
         /// <param name="name"> Event name. Keep it low cardinality to allow proper grouping and useful metrics. </param>
-        /// <param name="url"> Request URL with all query string parameters. </param>
+        /// <param name="uri"> Request URL with all query string parameters. </param>
         /// <param name="duration">
         /// Request duration in format: DD.HH:MM:SS.MMMMMM. For a page view (PageViewData),
         /// this is the duration. For a page view with performance information
@@ -53,11 +53,11 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         /// <param name="domProcessing"> DOM processing time in TimeSpan 'G' (general long) format: d:hh:mm:ss.fffffff. </param>
         /// <param name="properties"> Collection of custom properties. </param>
         /// <param name="measurements"> Collection of custom measurements. </param>
-        internal PageViewPerfData(int version, MonitorDomainKind kind, IDictionary<string, BinaryData> additionalProperties, string id, string name, string url, string duration, string perfTotal, string networkConnect, string sentRequest, string receivedResponse, string domProcessing, IDictionary<string, string> properties, IDictionary<string, double> measurements) : base(version, kind, additionalProperties)
+        internal PageViewPerfData(int version, MonitorDomainKind kind, IDictionary<string, BinaryData> additionalProperties, string id, string name, string uri, string duration, string perfTotal, string networkConnect, string sentRequest, string receivedResponse, string domProcessing, IDictionary<string, string> properties, IDictionary<string, double> measurements) : base(version, kind, additionalProperties)
         {
             Id = id;
             Name = name;
-            Url = url;
+            Uri = uri;
             Duration = duration;
             PerfTotal = perfTotal;
             NetworkConnect = networkConnect;
@@ -78,7 +78,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         public string Name { get; set; }
 
         /// <summary> Request URL with all query string parameters. </summary>
-        public string Url { get; set; }
+        public string Uri { get; set; }
 
         /// <summary>
         /// Request duration in format: DD.HH:MM:SS.MMMMMM. For a page view (PageViewData),

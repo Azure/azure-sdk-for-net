@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.AppService.Models
                 {
                     Properties = new SiteAuthSettingsProperties();
                 }
-                return Properties.AllowedExternalRedirectUrls;
+                return Properties.AllowedExternalRedirectUris;
             }
         }
 

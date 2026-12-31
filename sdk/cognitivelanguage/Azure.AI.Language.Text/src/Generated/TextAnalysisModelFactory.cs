@@ -523,11 +523,11 @@ namespace Azure.AI.Language.Text
         /// <param name="matches"> List of instances this entity appears in the text. </param>
         /// <param name="language"> Language used in the data source. </param>
         /// <param name="id"> Unique identifier of the recognized entity from the data source. </param>
-        /// <param name="url"> URL for the entity's page from the data source. </param>
+        /// <param name="uri"> URL for the entity's page from the data source. </param>
         /// <param name="dataSource"> Data source used to extract entity linking, such as Wiki/Bing etc. </param>
         /// <param name="bingId"> Bing Entity Search API unique identifier of the recognized entity. </param>
         /// <returns> A new <see cref="Text.LinkedEntity"/> instance for mocking. </returns>
-        public static LinkedEntity LinkedEntity(string name = default, IEnumerable<EntityLinkingMatch> matches = default, string language = default, string id = default, string url = default, string dataSource = default, string bingId = default)
+        public static LinkedEntity LinkedEntity(string name = default, IEnumerable<EntityLinkingMatch> matches = default, string language = default, string id = default, string uri = default, string dataSource = default, string bingId = default)
         {
             matches ??= new ChangeTrackingList<EntityLinkingMatch>();
 
@@ -536,7 +536,7 @@ namespace Azure.AI.Language.Text
                 matches.ToList(),
                 language,
                 id,
-                url,
+                uri,
                 dataSource,
                 bingId,
                 additionalBinaryDataProperties: null);

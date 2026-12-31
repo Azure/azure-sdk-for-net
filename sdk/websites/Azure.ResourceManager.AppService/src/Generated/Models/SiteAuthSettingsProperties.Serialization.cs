@@ -94,11 +94,11 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("tokenStoreEnabled"u8);
                 writer.WriteBooleanValue(IsTokenStoreEnabled.Value);
             }
-            if (Optional.IsCollectionDefined(AllowedExternalRedirectUrls))
+            if (Optional.IsCollectionDefined(AllowedExternalRedirectUris))
             {
                 writer.WritePropertyName("allowedExternalRedirectUrls"u8);
                 writer.WriteStartArray();
-                foreach (string item in AllowedExternalRedirectUrls)
+                foreach (string item in AllowedExternalRedirectUris)
                 {
                     if (item == null)
                     {
@@ -380,7 +380,7 @@ namespace Azure.ResourceManager.AppService.Models
             string runtimeVersion = default;
             UnauthenticatedClientAction? unauthenticatedClientAction = default;
             bool? isTokenStoreEnabled = default;
-            IList<string> allowedExternalRedirectUrls = default;
+            IList<string> allowedExternalRedirectUris = default;
             BuiltInAuthenticationProvider? defaultProvider = default;
             double? tokenRefreshExtensionHours = default;
             string clientId = default;
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.AppService.Models
                             array.Add(item.GetString());
                         }
                     }
-                    allowedExternalRedirectUrls = array;
+                    allowedExternalRedirectUris = array;
                     continue;
                 }
                 if (prop.NameEquals("defaultProvider"u8))
@@ -753,7 +753,7 @@ namespace Azure.ResourceManager.AppService.Models
                 runtimeVersion,
                 unauthenticatedClientAction,
                 isTokenStoreEnabled,
-                allowedExternalRedirectUrls ?? new ChangeTrackingList<string>(),
+                allowedExternalRedirectUris ?? new ChangeTrackingList<string>(),
                 defaultProvider,
                 tokenRefreshExtensionHours,
                 clientId,

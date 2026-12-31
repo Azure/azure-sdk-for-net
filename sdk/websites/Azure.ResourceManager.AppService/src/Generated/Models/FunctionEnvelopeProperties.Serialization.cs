@@ -142,10 +142,10 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("test_data"u8);
                 writer.WriteStringValue(TestData);
             }
-            if (Optional.IsDefined(InvokeUrlTemplate))
+            if (Optional.IsDefined(InvokeUriTemplate))
             {
                 writer.WritePropertyName("invoke_url_template"u8);
-                writer.WriteStringValue(InvokeUrlTemplate);
+                writer.WriteStringValue(InvokeUriTemplate);
             }
             if (Optional.IsDefined(Language))
             {
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.AppService.Models
             BinaryData config = default;
             IDictionary<string, string> files = default;
             string testData = default;
-            string invokeUrlTemplate = default;
+            string invokeUriTemplate = default;
             string language = default;
             bool? isDisabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.AppService.Models
                 }
                 if (prop.NameEquals("invoke_url_template"u8))
                 {
-                    invokeUrlTemplate = prop.Value.GetString();
+                    invokeUriTemplate = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("language"u8))
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.AppService.Models
                 config,
                 files ?? new ChangeTrackingDictionary<string, string>(),
                 testData,
-                invokeUrlTemplate,
+                invokeUriTemplate,
                 language,
                 isDisabled,
                 additionalBinaryDataProperties);

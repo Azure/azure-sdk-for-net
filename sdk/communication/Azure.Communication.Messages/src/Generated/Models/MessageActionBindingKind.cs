@@ -19,7 +19,7 @@ namespace Azure.Communication.Messages
         /// <summary> The WhatsApp Button action binding kind. </summary>
         private const string WhatsAppButtonActionValue = "whatsAppButtonAction";
         /// <summary> The WhatsApp Url action binding kind. </summary>
-        private const string WhatsAppUrlActionValue = "whatsAppUrlAction";
+        private const string WhatsAppUriActionValue = "whatsAppUrlAction";
 
         /// <summary> Initializes a new instance of <see cref="MessageActionBindingKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -38,7 +38,7 @@ namespace Azure.Communication.Messages
         public static MessageActionBindingKind WhatsAppButtonAction { get; } = new MessageActionBindingKind(WhatsAppButtonActionValue);
 
         /// <summary> The WhatsApp Url action binding kind. </summary>
-        public static MessageActionBindingKind WhatsAppUrlAction { get; } = new MessageActionBindingKind(WhatsAppUrlActionValue);
+        public static MessageActionBindingKind WhatsAppUriAction { get; } = new MessageActionBindingKind(WhatsAppUriActionValue);
 
         /// <summary> Determines if two <see cref="MessageActionBindingKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

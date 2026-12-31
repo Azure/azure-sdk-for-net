@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             writer.WriteStringValue(DestinationTable);
             writer.WritePropertyName("sqsUrls"u8);
             writer.WriteStartArray();
-            foreach (string item in SqsUrls)
+            foreach (string item in SqsUris)
             {
                 if (item == null)
                 {
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 return null;
             }
             string destinationTable = default;
-            IList<string> sqsUrls = default;
+            IList<string> sqsUris = default;
             string roleArn = default;
             AwsS3DataConnectorDataTypes dataTypes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                             array.Add(item.GetString());
                         }
                     }
-                    sqsUrls = array;
+                    sqsUris = array;
                     continue;
                 }
                 if (prop.NameEquals("roleArn"u8))
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AwsS3DataConnectorProperties(destinationTable, sqsUrls ?? new ChangeTrackingList<string>(), roleArn, dataTypes, additionalBinaryDataProperties);
+            return new AwsS3DataConnectorProperties(destinationTable, sqsUris ?? new ChangeTrackingList<string>(), roleArn, dataTypes, additionalBinaryDataProperties);
         }
     }
 }

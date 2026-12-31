@@ -291,10 +291,10 @@ namespace Azure.AI.ContentSafety
         /// <param name="detected"> Whether this harm was detected, regardless of whether it caused the overall verdict to block. </param>
         /// <param name="severity"> An optional harm-specific severity value. The value is defined by the moderation model or policy that produced the result. </param>
         /// <param name="details"> Optional blocklist results. Each item identifies one evaluated blocklist and whether it was detected. </param>
-        /// <param name="url"> An optional internet location associated with detected protected material. </param>
+        /// <param name="uri"> An optional internet location associated with detected protected material. </param>
         /// <param name="license"> An optional license description associated with detected protected material. </param>
         /// <returns> A new <see cref="ContentSafety.AcsHarmResult"/> instance for mocking. </returns>
-        public static AcsHarmResult AcsHarmResult(bool blocked = default, bool detected = default, string severity = default, IEnumerable<AcsHarmDetail> details = default, Uri url = default, string license = default)
+        public static AcsHarmResult AcsHarmResult(bool blocked = default, bool detected = default, string severity = default, IEnumerable<AcsHarmDetail> details = default, Uri uri = default, string license = default)
         {
             details ??= new ChangeTrackingList<AcsHarmDetail>();
 
@@ -303,7 +303,7 @@ namespace Azure.AI.ContentSafety
                 detected,
                 severity,
                 details.ToList(),
-                url,
+                uri,
                 license,
                 additionalBinaryDataProperties: null);
         }

@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="backendAddressPool"> Backend address pool resource of the application gateway. </param>
         /// <param name="backendHttpSettings"> Backend http settings resource of the application gateway. </param>
         /// <param name="httpListener"> Http listener resource of the application gateway. </param>
-        /// <param name="urlPathMap"> URL path map resource of the application gateway. </param>
+        /// <param name="uriPathMap"> URL path map resource of the application gateway. </param>
         /// <param name="advancedRoutingMap"> Advanced routing map resource of the application gateway. </param>
         /// <param name="rewriteRuleSet"> Rewrite Rule Set resource in Basic rule of the application gateway. </param>
         /// <param name="redirectConfiguration"> Redirect configuration resource of the application gateway. </param>
@@ -39,14 +39,14 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="authConfigs"> Authentication configuration bindings of the request routing rule. Only one authentication configuration is supported. Authentication configuration names must be unique across the Application Gateway, and an Application Gateway can reference at most 100 distinct authentication policies. Authentication policies can only be bound to Application Gateways using the Standard_v2 or WAF_v2 SKU. </param>
         /// <param name="provisioningState"> The provisioning state of the request routing rule resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationGatewayRequestRoutingRulePropertiesFormat(ApplicationGatewayRequestRoutingRuleType? ruleType, int? priority, NetworkSubResource backendAddressPool, NetworkSubResource backendHttpSettings, NetworkSubResource httpListener, NetworkSubResource urlPathMap, NetworkSubResource advancedRoutingMap, NetworkSubResource rewriteRuleSet, NetworkSubResource redirectConfiguration, NetworkSubResource loadDistributionPolicy, NetworkSubResource entraJwtValidationConfig, IList<ApplicationGatewayAuthConfig> authConfigs, NetworkProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationGatewayRequestRoutingRulePropertiesFormat(ApplicationGatewayRequestRoutingRuleType? ruleType, int? priority, NetworkSubResource backendAddressPool, NetworkSubResource backendHttpSettings, NetworkSubResource httpListener, NetworkSubResource uriPathMap, NetworkSubResource advancedRoutingMap, NetworkSubResource rewriteRuleSet, NetworkSubResource redirectConfiguration, NetworkSubResource loadDistributionPolicy, NetworkSubResource entraJwtValidationConfig, IList<ApplicationGatewayAuthConfig> authConfigs, NetworkProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RuleType = ruleType;
             Priority = priority;
             BackendAddressPool = backendAddressPool;
             BackendHttpSettings = backendHttpSettings;
             HttpListener = httpListener;
-            UrlPathMap = urlPathMap;
+            UriPathMap = uriPathMap;
             AdvancedRoutingMap = advancedRoutingMap;
             RewriteRuleSet = rewriteRuleSet;
             RedirectConfiguration = redirectConfiguration;
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> URL path map resource of the application gateway. </summary>
         [WirePath("urlPathMap")]
-        internal NetworkSubResource UrlPathMap { get; set; }
+        internal NetworkSubResource UriPathMap { get; set; }
 
         /// <summary> Advanced routing map resource of the application gateway. </summary>
         [WirePath("advancedRoutingMap")]
@@ -165,19 +165,19 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Resource ID. </summary>
         [WirePath("urlPathMap.id")]
-        public ResourceIdentifier UrlPathMapId
+        public ResourceIdentifier UriPathMapId
         {
             get
             {
-                return UrlPathMap is null ? default : UrlPathMap.Id;
+                return UriPathMap is null ? default : UriPathMap.Id;
             }
             set
             {
-                if (UrlPathMap is null)
+                if (UriPathMap is null)
                 {
-                    UrlPathMap = new NetworkSubResource();
+                    UriPathMap = new NetworkSubResource();
                 }
-                UrlPathMap.Id = value;
+                UriPathMap.Id = value;
             }
         }
 

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                return AzureBlobStorage is null ? default : AzureBlobStorage.SasUrlSettingName;
+                return AzureBlobStorage is null ? default : AzureBlobStorage.SasUriSettingName;
             }
             set
             {
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.AppService.Models
                 {
                     AzureBlobStorage = new AppServiceBlobStorageTokenStore();
                 }
-                AzureBlobStorage.SasUrlSettingName = value;
+                AzureBlobStorage.SasUriSettingName = value;
             }
         }
     }

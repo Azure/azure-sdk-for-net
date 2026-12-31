@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <summary> Initializes a new instance of <see cref="UriRedirectAction"/>. </summary>
         /// <param name="properties"> Defines the parameters for the action. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public UriRedirectAction(UriRedirectActionProperties properties) : base(DeliveryRuleActionName.UrlRedirect)
+        public UriRedirectAction(UriRedirectActionProperties properties) : base(DeliveryRuleActionName.UriRedirect)
         {
             Argument.AssertNotNull(properties, nameof(properties));
 
