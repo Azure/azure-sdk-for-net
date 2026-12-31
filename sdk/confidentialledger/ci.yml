@@ -20,5 +20,9 @@ extends:
     Artifacts:
     - name: Azure.Security.ConfidentialLedger
       safeName: AzureConfidentialLedger
+      triggeringPaths:
+      - Shared
     - name: Azure.Security.CodeTransparency
       safeName: AzureCodeTransparency
+      triggeringPaths:
+      - Shared

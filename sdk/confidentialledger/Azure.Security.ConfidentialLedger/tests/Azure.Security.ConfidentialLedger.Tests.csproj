@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="$(AzureCoreTestFramework)" />
+    <Compile Include="..\..\Shared\tests\*.cs" LinkBase="Shared" />
     <ProjectReference Include="..\src\Azure.Security.ConfidentialLedger.csproj" />
   </ItemGroup>
 

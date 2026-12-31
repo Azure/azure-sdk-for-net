@@ -55,6 +55,12 @@ var ledgerClient = new ConfidentialLedgerClient(new Uri("https://my-ledger-url.c
 
 ## Key concepts
 
+### Multi-ledger write routing (preview)
+
+Use `ConfidentialLedgerSetClient` to distribute independent appends or prefer one writer and use another when it is safe to retry. The ledgers do not replicate each other. After acceptance, a write stays on its original ledger even if that ledger becomes unavailable. Save the ledger-qualified operation ID before waiting for commitment. Retrying a write that might have run is off by default.
+
+Install the package with `--prerelease` and see [Route writes across multiple ledgers](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample6_LedgerSet.md). This client doesn't use the single-ledger client's read failover or gateway options.
+
 ### Ledger entries
 
 Every write to Azure confidential ledger generates an immutable ledger entry in the service. Writes are uniquely identified by transaction ids that increment with each write.
@@ -382,6 +388,7 @@ The [samples directory][samples] includes end-to-end usage patterns:
 - [Tags — Create and query entries with tags](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample3_Tags.md)
 - [Users and Consortium — Manage users and view consortium info](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample4_UsersAndConsortium.md)
 - [Advanced — Custom TLS certificate validation](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample5_Advanced.md)
+- [Multi-ledger write routing (preview) — Resume a transaction and read its receipt](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample6_LedgerSet.md)
 
 ## Troubleshooting
 

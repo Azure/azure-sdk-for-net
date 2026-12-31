@@ -11,6 +11,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.Pipeline;
+using Azure.Security.Ledger;
 using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.Security.CodeTransparency
@@ -37,6 +38,17 @@ namespace Azure.Security.CodeTransparency
         /// </summary>
         private bool _trustStoreAllowNetworkFallback = true;
 
+        internal CodeTransparencyClient(LedgerConnection connection)
+        {
+            _endpoint = connection.Endpoint;
+            _apiVersion = new CodeTransparencyClientOptions(CodeTransparencyClientOptions.ServiceVersion.V2026_03_26).Version;
+            ClientDiagnostics = connection.Options.CreateDiagnostics<CodeTransparencyClient>();
+            Pipeline = connection.Pipeline;
+        }
+
+        internal static HttpPipelinePolicy CreateJwtPolicy(AzureKeyCredential credential) =>
+            new AzureKeyCredentialPolicy(credential, AuthorizationHeader, AuthorizationApiKeyPrefix);
+
         /// <summary>
         /// Initializes a new instance of CodeTransparencyClient. The client will download its own
         /// TLS CA cert to perform server cert authentication.
@@ -61,7 +73,7 @@ namespace Azure.Security.CodeTransparency
                 new HttpPipelinePolicy[] { new CodeTransparencyRedirectPolicy(endpoint) },
                 credential == null ?
                     Array.Empty<HttpPipelinePolicy>() :
-                    new HttpPipelinePolicy[] { new AzureKeyCredentialPolicy(credential, AuthorizationHeader, AuthorizationApiKeyPrefix) },
+                    new HttpPipelinePolicy[] { CreateJwtPolicy(credential) },
                 transportOptions,
                 new ResponseClassifier());
             _endpoint = endpoint;
@@ -105,7 +117,7 @@ namespace Azure.Security.CodeTransparency
         /// Raises the retry defaults for pending-registration handling, without overriding values the
         /// caller has explicitly configured on <c>CodeTransparencyClientOptions.Retry</c>.
         /// </summary>
-        private static void ApplyRetryDefaults(CodeTransparencyClientOptions options)
+        internal static void ApplyRetryDefaults(ClientOptions options)
         {
             if (options.Retry.MaxRetries == FrameworkDefaultMaxRetries)
             {
@@ -257,7 +269,11 @@ namespace Azure.Security.CodeTransparency
             // GetCertificate() parses and returns a fresh X509Certificate2 (native resource) on every handshake;
             // dispose it once validation is done so handles do not accumulate on long-lived clients.
             using X509Certificate2 identityServiceCert = identity.GetCertificate();
+            return IsChainRootedIn(cert, identityServiceCert, verificationTimeProvider);
+        }
 
+        internal static bool IsChainRootedIn(X509Certificate2 cert, X509Certificate2 identityServiceCert, Func<DateTime> verificationTimeProvider)
+        {
             // Build a fresh chain per validation so VerificationTime is current and the chain is not shared
             // across concurrent handshakes.
             using X509Chain certificateChain = new();

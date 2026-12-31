@@ -6,6 +6,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
 using Azure.Core;
 using Azure.Core.Pipeline;
+using Azure.Security.Ledger;
 using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.Security.ConfidentialLedger.Certificate
@@ -15,6 +16,14 @@ namespace Azure.Security.ConfidentialLedger.Certificate
     [CodeGenType("ConfidentialLedgerCertificateClient")]
     public partial class ConfidentialLedgerCertificateClient
     {
+        internal ConfidentialLedgerCertificateClient(LedgerPipelineOptions options)
+        {
+            ClientDiagnostics = options.CreateDiagnostics<ConfidentialLedgerCertificateClient>();
+            _pipeline = HttpPipelineBuilder.Build(options);
+            _endpoint = new Uri(LedgerEndpoint.IdentityService);
+            _apiVersion = new ConfidentialLedgerCertificateClientOptions().Version;
+        }
+
         /// <summary> Initializes a new instance of ConfidentialLedgerCertificateClient. </summary>
         /// <param name="certificateEndpoint"> The Identity Service URL, for example https://identity.accledger.azure.com. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="certificateEndpoint"/> </exception>

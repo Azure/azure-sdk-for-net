@@ -1,5 +1,13 @@
 # Release History
 
+## 2.1.0-beta.1 (Unreleased)
+
+### Features Added
+
+- Added `ConfidentialLedgerSetClient` for independent appends to customer-managed ledgers. Use `PostLedgerEntry` for round-robin or ordered routing and `PostEntryToLedger` to require a specific ledger. Retries of potentially executed writes are opt-in.
+- Added `ConfidentialLedgerWriteOperation` and `ConfidentialLedgerEntryReference` to checkpoint acceptance, resume commitment checks and read from the original ledger and collection. `ConfidentialLedgerWriteException` exposes the failure phase (`ConfidentialLedgerWritePhase`), the outcome and any uncertain attempts for reconciliation.
+- Configure per-set logging, tracing and application IDs through `ConfidentialLedgerSetClientOptions.Diagnostics`. Use the public `ConfidentialLedgerWriteException` constructor to test recovery without contacting a ledger.
+
 ## 2.0.0 (2026-12-03)
 
 This is the first stable release since `1.3.0`. It targets the `2026-02-23` service API version by default and includes the features and fixes from the `1.4.1-beta.*` and `2.0.0-beta.*` releases, except for the preview-only functionality listed under "Breaking Changes".

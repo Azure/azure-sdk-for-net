@@ -4,11 +4,9 @@
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Added `CodeTransparencySetClient` for registering signed statements on independent customer-managed ledgers. Use `CreateEntry` for round-robin or ordered routing and `CreateEntryOnLedger` to require a specific ledger. Retries of potentially executed registrations are opt-in.
+- Added `CodeTransparencyRegistrationOperation` and `CodeTransparencyEntryReference` to checkpoint acceptance, resume receipt retrieval and read transparent statements from the original ledger. `CodeTransparencyRegistrationException` exposes the failure phase (`CodeTransparencyRegistrationPhase`), the outcome and any uncertain attempts for reconciliation.
+- Configure per-set logging, tracing and application IDs through `CodeTransparencySetClientOptions.Diagnostics`. Use the public `CodeTransparencyRegistrationException` constructor to test recovery without contacting a ledger.
 
 ## 1.1.0-beta.1 (2026-10-07)
 

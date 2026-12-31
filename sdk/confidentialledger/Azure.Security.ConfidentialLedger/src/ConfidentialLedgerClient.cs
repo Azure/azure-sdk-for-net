@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Security.ConfidentialLedger.Certificate;
+using Azure.Security.Ledger;
 using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.Security.ConfidentialLedger
@@ -35,6 +36,40 @@ namespace Azure.Security.ConfidentialLedger
         private readonly bool _enableArchivedCollectionFallback;
         private readonly int _maxLoadingRetries;
         private readonly TimeSpan _loadingPollDelay;
+
+        internal ConfidentialLedgerClient(LedgerConnection connection)
+        {
+            _ledgerEndpoint = _endpoint = connection.Endpoint;
+            _apiVersion = new ConfidentialLedgerClientOptions(ConfidentialLedgerClientOptions.ServiceVersion.V2026_02_23).Version;
+            _maxLoadingRetries = connection.Options.Retry.MaxRetries;
+            _loadingPollDelay = connection.Options.Retry.Delay;
+            ClientDiagnostics = connection.Options.CreateDiagnostics<ConfidentialLedgerClient>();
+            Pipeline = connection.Pipeline;
+        }
+
+        internal sealed class SetAuthenticationPolicy : BearerTokenAuthenticationPolicy
+        {
+            internal SetAuthenticationPolicy(TokenCredential credential, HttpPipelineTransportOptions transport)
+#pragma warning disable AZID0004 // Preserve the ledger pin if the credential negotiates a binding certificate.
+                : base(credential, AuthorizationScopes, transport)
+#pragma warning restore AZID0004
+            {
+            }
+
+            // Coordinated sends cannot replay a claims challenge. The child shares this token cache,
+            // which does not distinguish CAE modes, so both start without advertising CAE support.
+            protected override void AuthorizeRequest(HttpMessage message) =>
+                AuthenticateAndAuthorizeRequest(message, new TokenRequestContext(AuthorizationScopes, message.Request.ClientRequestId, isCaeEnabled: false));
+
+            protected override ValueTask AuthorizeRequestAsync(HttpMessage message) =>
+                AuthenticateAndAuthorizeRequestAsync(message, new TokenRequestContext(AuthorizationScopes, message.Request.ClientRequestId, isCaeEnabled: false));
+
+            protected override bool AuthorizeRequestOnChallenge(HttpMessage message) =>
+                !(message.ResponseClassifier is LedgerRequest) && base.AuthorizeRequestOnChallenge(message);
+
+            protected override ValueTask<bool> AuthorizeRequestOnChallengeAsync(HttpMessage message) =>
+                message.ResponseClassifier is LedgerRequest ? default : base.AuthorizeRequestOnChallengeAsync(message);
+        }
 
         /// <summary> Initializes a new instance of ConfidentialLedgerClient. </summary>
         /// <param name="ledgerEndpoint"> The Confidential Ledger URL, for example https://contoso.confidentialledger.azure.com. </param>

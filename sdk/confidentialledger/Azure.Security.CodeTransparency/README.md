@@ -26,7 +26,7 @@ dotnet add package Azure.Security.CodeTransparency --prerelease
 
 ### Prerequisites
 
-- A running, accessible Signing Transparency service
+- A running, accessible Signing Transparency service. Registration requires permission to submit to that service. Access to public audit data doesn't grant this permission.
 - Ability to create `COSE_Sign1` envelopes (see [example script][CTS_claim_generator_script])
 - Your signer details (CA certificate) must be configured in the running service (see [configuration options][CTS_configuration_doc])
 - Obtain a valid bearer token if service authentication requires one (see [example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample3_UseYourCredentials.md))
@@ -88,6 +88,12 @@ If verification completes without exception, you can trust the signature and the
 To learn more about other APIs, see the [samples](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples).
 
 ### Key concepts
+
+#### Multi-ledger write routing (preview)
+
+Use `CodeTransparencySetClient` to distribute independent registrations or prefer one writer and use another when it is safe to retry. You need direct registration access to each writer. The ledgers do not replicate each other. After acceptance, an outage can still delay that registration: only the original ledger can return its receipt.
+
+Save the qualified operation ID and verify the receipt against the original signed statement and expected issuer. See [Route registrations across multiple ledgers](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample5_LedgerSet.md) for recovery and offline verification examples.
 
 <!-- CLIENT COMMON BAR -->
 [Client options](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |

@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.Pipeline;
+using Azure.Security.Ledger;
 
 namespace Azure.Security.CodeTransparency
 {
@@ -24,6 +25,14 @@ namespace Azure.Security.CodeTransparency
         private readonly TimeSpan _cacheTTL;
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
+
+        internal CodeTransparencyCertificateClient(LedgerPipelineOptions options)
+        {
+            ClientDiagnostics = options.CreateDiagnostics<CodeTransparencyCertificateClient>();
+            _pipeline = HttpPipelineBuilder.Build(options);
+            _certificateEndpoint = new Uri(LedgerEndpoint.IdentityService);
+            _results = new ConcurrentDictionary<string, ServiceIdentityResult>();
+        }
 
         /// <summary>
         /// Constructor to facilitate mocking.

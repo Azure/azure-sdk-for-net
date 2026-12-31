@@ -175,7 +175,7 @@ namespace Azure.Security.ConfidentialLedger
             }
         }
 
-        private static bool IsChainRootedIn(X509Certificate2 presented, X509Certificate2 trusted)
+        internal static bool IsChainRootedIn(X509Certificate2 presented, X509Certificate2 trusted)
         {
             if (presented.RawData.SequenceEqual(trusted.RawData))
             {

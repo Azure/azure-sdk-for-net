@@ -887,6 +887,31 @@ namespace Azure.Security.CodeTransparency.Tests
         }
 
         [Test]
+        public void LedgerSetSampleBindsOfflineEvidenceToIssuerEntryAndOriginalStatement()
+        {
+            var statement = CoseMessage.DecodeSign1(readFileBytes("transparent_statement.cose"));
+            var receipts = new CborReader(statement.UnprotectedHeaders[new CoseHeaderLabel(CcfReceipt.CoseHeaderEmbeddedReceipts)].EncodedValue);
+            receipts.ReadStartArray();
+            byte[] receipt = receipts.ReadByteString();
+            receipts.ReadEndArray();
+            string id = CcfReceipt.GetRegistrationTransactionId(receipt);
+            Assert.IsNotEmpty(id);
+
+            var store = new CodeTransparencyTrustStore();
+            BinaryData emptyStore = store.ToBinaryData();
+            const string issuer = "foo.bar.com";
+            store.SetKeys(issuer, CodeTransparencyKeyParser.ParseJwksJson(System.Text.Encoding.UTF8.GetBytes(ValidSignedStatementJWKS)));
+            BinaryData keys = store.ToBinaryData();
+            byte[] original = statement.Encode();
+            Samples.LedgerSetSamples.VerifyOffline(issuer, id, original, receipt, keys);
+            Assert.Throws<InvalidOperationException>(() => Samples.LedgerSetSamples.VerifyOffline("other.example", id, original, receipt, keys));
+            Assert.Throws<InvalidOperationException>(() => Samples.LedgerSetSamples.VerifyOffline(issuer, id + "0", original, receipt, keys));
+            Assert.Throws<AggregateException>(() => Samples.LedgerSetSamples.VerifyOffline(issuer, id, original, receipt, emptyStore));
+            original[original.Length - 1] ^= 1;
+            Assert.Throws<AggregateException>(() => Samples.LedgerSetSamples.VerifyOffline(issuer, id, original, receipt, keys));
+        }
+
+        [Test]
         public void VerifyTransparentStatement_offline_success()
         {
 #if NET462
