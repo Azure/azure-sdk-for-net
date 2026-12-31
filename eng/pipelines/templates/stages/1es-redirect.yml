@@ -23,6 +23,9 @@ parameters:
 - name: UseOfficial
   type: boolean
   default: true
+- name: UsePermissiveNetworkIsolation
+  type: boolean
+  default: false
 
 extends:
   ${{ if and(parameters.UseOfficial, eq(parameters.oneESTemplateTag, 'canary')) }}:
@@ -40,8 +43,10 @@ extends:
         - 1ES.PT.Tag-refs/tags/canary
     settings:
       skipBuildTagsForGitHubPullRequests: true
-      # Release jobs now publish NuGet packages through ESRP, so CFSClean can be enabled.
-      networkIsolationPolicy: Permissive, CFSClean, CFSClean2, CFSClean3
+      ${{ if parameters.UsePermissiveNetworkIsolation }}:
+        networkIsolationPolicy: Permissive, CFSClean, CFSClean2, CFSClean3
+      ${{ else }}:
+        networkIsolationPolicy: DefaultDeny, CFSClean, CFSClean2, CFSClean3
     sdl:
       ${{ if and(eq(variables['Build.DefinitionName'], 'net - core'), eq(variables['Build.SourceBranchName'], 'main'), eq(variables['System.TeamProject'], 'internal')) }}:
         autobaseline:
