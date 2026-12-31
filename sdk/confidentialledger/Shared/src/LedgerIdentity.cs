@@ -21,8 +21,11 @@ namespace Azure.Security.Ledger
         private readonly Func<string, bool, CancellationToken, ValueTask<Response>> _lookup;
         private readonly Func<X509Certificate2, X509Certificate2, bool> _validate;
         private readonly TimeSpan? _lifetime;
+        // A TLS callback can outlive a canceled send. Leave the gate usable for its release;
+        // we never access AvailableWaitHandle, so it owns no native handle.
         private readonly SemaphoreSlim _lookupGate = new(1, 1);
         private readonly object _pinLock = new();
+        private bool _disposed;
         private X509Certificate2 _pin;
         private TimeSpan _expires;
         private long _nextRefreshTicks;
@@ -119,7 +122,7 @@ namespace Azure.Security.Ledger
             {
                 lock (_pinLock)
                 {
-                    if (_pin != observed && _pin != null && _options.Clock() < _expires)
+                    if (_disposed || (_pin != observed && _pin != null && _options.Clock() < _expires))
                     {
                         return;
                     }
@@ -151,6 +154,11 @@ namespace Azure.Security.Ledger
                 X509Certificate2 pin = PemReader.LoadCertificate(pem.GetString().AsSpan(), null, PemReader.KeyType.Auto, true);
                 lock (_pinLock)
                 {
+                    if (_disposed)
+                    {
+                        pin.Dispose();
+                        return;
+                    }
                     _pin?.Dispose();
                     _pin = pin;
                     _expires = _lifetime.HasValue ? _options.Clock() + _lifetime.Value : TimeSpan.MaxValue;
@@ -163,7 +171,7 @@ namespace Azure.Security.Ledger
                 // A handshake refresh has its own timeout. Never cache a caller's canceled bootstrap.
                 _lookupFailure = ExceptionDispatchInfo.Capture(e);
                 TimeSpan cooldown = TimeSpan.FromSeconds(observed == null ? 1 : 30);
-                TimeSpan retryAfter = LedgerRequest.GetRetryAfter((e as RequestFailedException)?.GetRawResponse());
+                TimeSpan retryAfter = LedgerRequest.GetRetryAfter((e as RequestFailedException)?.GetRawResponse(), out _);
                 NextRefresh = _options.Clock() + (retryAfter > cooldown ? retryAfter : cooldown);
                 throw;
             }
@@ -177,10 +185,10 @@ namespace Azure.Security.Ledger
         {
             lock (_pinLock)
             {
+                _disposed = true;
                 _pin?.Dispose();
                 _pin = null;
             }
-            _lookupGate.Dispose();
         }
     }
 }

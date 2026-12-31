@@ -32,7 +32,7 @@ namespace Azure.Security.Ledger.Tests
     {
         private enum Reply { Success, Redirect, Truncated, Lost }
 
-        private static X509Certificate2 CreateRoot()
+        internal static X509Certificate2 CreateRoot()
         {
             using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
             var request = new CertificateRequest("CN=Test Ledger", key, HashAlgorithmName.SHA256);
@@ -63,7 +63,7 @@ namespace Azure.Security.Ledger.Tests
 #endif
         }
 
-        private static Response IdentityResponse(X509Certificate2 pin) =>
+        internal static Response IdentityResponse(X509Certificate2 pin) =>
             new MockResponse(200).SetContent(JsonSerializer.Serialize(new { ledgerId = "one", ledgerTlsCertificate = pin.ExportCertificatePem() }));
 
         internal static async Task RefreshUnderLoadAsync(Func<X509Certificate2, X509Certificate2, bool> validate)

@@ -35,7 +35,7 @@ namespace Azure.Security.Ledger
             _scopeName = scopeName;
             _value = initialResult;
             _response = write.Response;
-            _nextPoll = write.Options.Clock() + write.Request.RetryAfter;
+            _nextPoll = write.Request.GetRetryAt(write.Options.Clock());
             write.Request.Phase = LedgerWrite.Phase.Poll;
         }
 
@@ -128,9 +128,7 @@ namespace Azure.Security.Ledger
                     int status = _write.Status;
                     bool identity = request.Phase == LedgerWrite.Phase.Identity;
                     // A cached identity failure still carries the original relative Retry-After.
-                    TimeSpan received = _write.Options.Clock();
-                    _nextPoll = identity ? ledger.NextIdentityLookup : received + request.RetryAfter;
-                    TimeSpan retryAfter = _nextPoll - received;
+                    _nextPoll = identity ? ledger.NextIdentityLookup : request.GetRetryAt(_write.Options.Clock());
                     bool retry = (identity || request.Dispatched) &&
                         (LedgerRequest.IsTransientStatus(status) || LedgerWrite.IsTransportFailure(cause) && (status == 0 || status / 100 == 2));
                     unavailable = identity ? status == 404 : retry;
@@ -138,7 +136,6 @@ namespace Azure.Security.Ledger
                         (long)(_write.Options.Clock() - now).TotalMilliseconds, _write.RequestId, _write.CorrelationId);
                     if (retry)
                     {
-                        pending = 0;
                         failures++;
                         if (!wait || cancellationToken.IsCancellationRequested)
                         {
@@ -177,6 +174,7 @@ namespace Azure.Security.Ledger
                         TimeSpan backoff = _write.Options.Backoff.GetNextDelay(null, failures);
                         delay = backoff > delay ? backoff : delay;
                     }
+                    TimeSpan retryAfter = _nextPoll - _write.Options.Clock();
                     delay = delay < retryAfter ? retryAfter : delay;
                     _write.Options.Log?.Delay("Poll", (long)delay.TotalMilliseconds, _write.RequestId, _write.CorrelationId);
                     await budget.DelayAsync(delay, async).ConfigureAwait(false);

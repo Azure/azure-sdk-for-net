@@ -191,7 +191,8 @@ namespace Azure.Security.Ledger
             if (error is HttpRequestException http)
             {
 #if NET8_0_OR_GREATER
-                if (http.HttpRequestError == HttpRequestError.NameResolutionError || http.HttpRequestError == HttpRequestError.SecureConnectionError)
+                if (http.HttpRequestError is HttpRequestError.NameResolutionError or
+                    HttpRequestError.ConnectionError or HttpRequestError.SecureConnectionError)
                 {
                     return true;
                 }

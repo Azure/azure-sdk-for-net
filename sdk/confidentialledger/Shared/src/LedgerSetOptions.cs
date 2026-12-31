@@ -29,23 +29,36 @@ namespace Azure.Security.Ledger
 
         internal LedgerSetOptions Snapshot()
         {
-            Argument.AssertInRange(MaxAdditionalPasses, 0, int.MaxValue - 1, nameof(MaxAdditionalPasses));
-            if (RetryMode != RetryMode.Fixed && RetryMode != RetryMode.Exponential)
-            {
-                throw new ArgumentOutOfRangeException(nameof(RetryMode));
-            }
-            TimeSpan maximum = TimeSpan.FromMilliseconds(int.MaxValue);
-            Argument.AssertInRange(AttemptTimeout, TimeSpan.FromMilliseconds(1), maximum, nameof(AttemptTimeout));
-            Argument.AssertInRange(OperationTimeout, TimeSpan.FromMilliseconds(1), maximum, nameof(OperationTimeout));
-            Argument.AssertInRange(FailedLedgerSkipDuration, TimeSpan.Zero, maximum, nameof(FailedLedgerSkipDuration));
-            Argument.AssertInRange(RetryDelay, TimeSpan.Zero, maximum, nameof(RetryDelay));
-            Argument.AssertInRange(MaxRetryDelay, RetryDelay, maximum, nameof(MaxRetryDelay));
             var copy = (LedgerSetOptions)MemberwiseClone();
-            copy.Diagnostics = LedgerPipelineOptions.SnapshotDiagnostics(Diagnostics);
+            Validate(copy);
+            copy.Diagnostics = LedgerPipelineOptions.SnapshotDiagnostics(copy.Diagnostics);
             var timer = Stopwatch.StartNew();
             copy.Clock ??= () => timer.Elapsed;
             copy.Backoff = new PassDelay(copy);
             return copy;
+        }
+
+        private static void Validate(LedgerSetOptions options)
+        {
+            CheckRange(options.MaxAdditionalPasses, 0, int.MaxValue - 1, nameof(MaxAdditionalPasses));
+            if (options.RetryMode != RetryMode.Fixed && options.RetryMode != RetryMode.Exponential)
+            {
+                throw new ArgumentOutOfRangeException(nameof(options), options.RetryMode, $"{nameof(RetryMode)} must be Fixed or Exponential.");
+            }
+            TimeSpan maximum = TimeSpan.FromMilliseconds(int.MaxValue);
+            CheckRange(options.AttemptTimeout, TimeSpan.FromMilliseconds(1), maximum, nameof(AttemptTimeout));
+            CheckRange(options.OperationTimeout, TimeSpan.FromMilliseconds(1), maximum, nameof(OperationTimeout));
+            CheckRange(options.FailedLedgerSkipDuration, TimeSpan.Zero, maximum, nameof(FailedLedgerSkipDuration));
+            CheckRange(options.RetryDelay, TimeSpan.Zero, maximum, nameof(RetryDelay));
+            CheckRange(options.MaxRetryDelay, options.RetryDelay, maximum, nameof(MaxRetryDelay));
+
+            static void CheckRange<T>(T value, T minimum, T maximum, string property) where T : IComparable<T>
+            {
+                if (value.CompareTo(minimum) < 0 || value.CompareTo(maximum) > 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(options), value, $"{property} must be between {minimum} and {maximum}.");
+                }
+            }
         }
 
         private sealed class PassDelay : DelayStrategy

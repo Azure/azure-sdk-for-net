@@ -206,6 +206,7 @@ namespace Azure.Security.Ledger
                 }
 
                 string primary = null;
+                Uri current = original;
                 int count = 0;
                 while ((message.Response.Status == 307 || message.Response.Status == 308) && managed?.Accepted != true)
                 {
@@ -213,7 +214,7 @@ namespace Azure.Security.Ledger
                     {
                         throw new InvalidDataException("Too many primary redirects.");
                     }
-                    Uri target = LedgerEndpoint.ResolveLocation(Endpoint, original, message.Response);
+                    Uri target = LedgerEndpoint.ResolveLocation(Endpoint, current, message.Response);
                     if (target.AbsolutePath != original.AbsolutePath || (target.Query.Length != 0 && target.Query != original.Query))
                     {
                         throw new InvalidDataException("A primary redirect changed the requested ledger operation.");
@@ -224,10 +225,13 @@ namespace Azure.Security.Ledger
                     primary = target.Host;
                     string correlationId = managed?.CorrelationId ?? message.Request.ClientRequestId;
                     _settings.Log?.Routing(Name, "Primary redirect", count, correlationId);
-                    if (managed != null && managed.RetryAfter > TimeSpan.Zero)
+                    TimeSpan now = _settings.Clock();
+                    TimeSpan retryAt = managed?.GetRetryAt(now) ?? now;
+                    if (retryAt > now)
                     {
-                        _settings.Log?.Delay("Primary redirect", (long)managed.RetryAfter.TotalMilliseconds, message.Request.ClientRequestId, correlationId);
-                        await LedgerBudget.DelayAsync(_settings, managed.RetryAfter, managed.Deadline, async, message.CancellationToken).ConfigureAwait(false);
+                        TimeSpan delay = retryAt - now;
+                        _settings.Log?.Delay("Primary redirect", (long)delay.TotalMilliseconds, message.Request.ClientRequestId, correlationId);
+                        await LedgerBudget.DelayAsync(_settings, delay, managed.Deadline, async, message.CancellationToken).ConfigureAwait(false);
                     }
                     message.Response.Dispose();
                     managed?.Redirect();
@@ -240,6 +244,7 @@ namespace Azure.Security.Ledger
                     next.Request.ClientRequestId = message.Request.ClientRequestId;
                     next.Request.Uri.Reset(original);
                     next.Request.Uri.Host = primary;
+                    current = next.Request.Uri.ToUri();
                     foreach (string header in new[] { "Accept", "Content-Type" })
                     {
                         if (message.Request.Headers.TryGetValue(header, out string value))
@@ -322,11 +327,15 @@ namespace Azure.Security.Ledger
                 // Publish acceptance and server delays before buffering can fail or be canceled.
                 if (message.ResponseClassifier is LedgerRequest managed)
                 {
-                    managed.Received(message);
-                    int status = message.Response.Status;
-                    if (managed.RetryAfter > TimeSpan.Zero && LedgerRequest.IsTransientStatus(status))
+                    managed.Received(message, _connection._settings.Clock);
+                    if (LedgerRequest.IsTransientStatus(message.Response.Status))
                     {
-                        Extend(ref _connection._retryAt, (_connection._settings.Clock() + managed.RetryAfter).Ticks);
+                        TimeSpan now = _connection._settings.Clock();
+                        TimeSpan retryAt = managed.GetRetryAt(now);
+                        if (retryAt > now)
+                        {
+                            Extend(ref _connection._retryAt, retryAt.Ticks);
+                        }
                     }
                 }
             }

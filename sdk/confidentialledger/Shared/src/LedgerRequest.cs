@@ -16,6 +16,9 @@ namespace Azure.Security.Ledger
     {
         internal const string IdHeader = "x-ms-ccf-transaction-id";
 
+        private TimeSpan _retryAfter;
+        private TimeSpan? _absoluteRetryAt;
+
         internal LedgerWrite.Phase Phase { get; set; } = LedgerWrite.Phase.Identity;
         internal string CorrelationId { get; private set; }
         internal string ClientRequestId { get; set; }
@@ -25,13 +28,16 @@ namespace Azure.Security.Ledger
         internal string TransactionId { get; private set; }
         internal string CachedPrimary { get; set; }
         internal string RedirectedPrimary { get; set; }
-        internal TimeSpan RetryAfter { get; private set; }
         internal TimeSpan Deadline { get; set; }
 
         internal static bool IsTransientStatus(int status) => status == 408 || status == 429 || status >= 500;
 
-        internal static TimeSpan GetRetryAfter(Response response)
+        // An HTTP date is fixed at headers. Numeric delays still apply after the response is read.
+        internal TimeSpan GetRetryAt(TimeSpan now) => _absoluteRetryAt ?? now + _retryAfter;
+
+        internal static TimeSpan GetRetryAfter(Response response, out bool isDate)
         {
+            isDate = false;
             if (response == null)
             {
                 return TimeSpan.Zero;
@@ -54,6 +60,7 @@ namespace Azure.Security.Ledger
             }
             if (RetryConditionHeaderValue.TryParse(value, out var hint) && hint.Date is DateTimeOffset date)
             {
+                isDate = true;
                 TimeSpan delay = date - DateTimeOffset.UtcNow;
                 return delay > TimeSpan.Zero ? delay : TimeSpan.Zero;
             }
@@ -94,7 +101,7 @@ namespace Azure.Security.Ledger
             Phase = method == RequestMethod.Post ? LedgerWrite.Phase.Submit : LedgerWrite.Phase.Poll;
         }
 
-        internal void Received(HttpMessage message)
+        internal void Received(HttpMessage message, Func<TimeSpan> clock)
         {
             Response = message.Response;
             if (message.Request.Method == RequestMethod.Post)
@@ -106,14 +113,16 @@ namespace Azure.Security.Ledger
                     TransactionId = id;
                 }
             }
-            RetryAfter = GetRetryAfter(Response);
+            _retryAfter = GetRetryAfter(Response, out bool isDate);
+            _absoluteRetryAt = isDate ? clock() + _retryAfter : null;
         }
 
         internal void Redirect()
         {
             Dispatched = false;
             Response = null;
-            RetryAfter = TimeSpan.Zero;
+            _retryAfter = TimeSpan.Zero;
+            _absoluteRetryAt = null;
             Phase = LedgerWrite.Phase.Authenticate;
         }
     }

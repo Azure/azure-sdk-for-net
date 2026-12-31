@@ -6,11 +6,19 @@ using Azure.Core.Diagnostics;
 
 namespace Azure.Security.Ledger
 {
+    [EventSource(Name = EventSourceName)]
     internal sealed class LedgerEventSource : AzureEventSource
     {
+        // Manifest generation reads the attribute without constructing the source.
+#if ConfidentialLedgerSDK
+        private const string EventSourceName = "Azure-Security-ConfidentialLedger";
+#elif CodeTransparencySDK
+        private const string EventSourceName = "Azure-Security-CodeTransparency";
+#endif
+
         internal static readonly LedgerEventSource Log = new();
 
-        private LedgerEventSource() : base(typeof(LedgerEventSource).Assembly.GetName().Name.Replace('.', '-') + "-Set") { }
+        private LedgerEventSource() : base(EventSourceName) { }
 
         [Event(1, Level = EventLevel.Informational, Message = "{0}: {1}, attempt {2}, correlation {3}")]
         public void Routing(string ledger, string action, int attempt, string correlationId)

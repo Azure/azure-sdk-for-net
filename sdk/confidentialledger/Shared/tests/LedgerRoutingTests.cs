@@ -8,6 +8,7 @@ using System.Diagnostics.Tracing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
@@ -104,8 +105,20 @@ namespace Azure.Security.Ledger.Tests
             Assert.IsEmpty(transport.Requests);
         }
 
+        [Test]
+        public void EventSourceManifestMatchesTheEmittingPackage()
+        {
+            Type type = typeof(LedgerEventSource);
+            string packageName = type.Assembly.GetName().Name.Replace('.', '-');
+            Assert.AreEqual(packageName, EventSource.GetName(type));
+            Assert.AreEqual(packageName, LedgerEventSource.Log.Name);
+            Assert.AreEqual(EventSource.GetGuid(type), LedgerEventSource.Log.Guid);
+            Assert.IsNotEmpty(EventSource.GenerateManifest(type, type.Assembly.Location));
+        }
+
         [TestCase(false)]
         [TestCase(true)]
+        [NonParallelizable]
         public async Task DiagnosticsCorrelateUncertainAndAcceptedAttemptsWithoutPayloadOrId(bool scoped)
         {
             using var scope = scoped ? HttpPipeline.CreateClientRequestIdScope(Guid.NewGuid().ToString()) : null;
@@ -302,6 +315,51 @@ namespace Azure.Security.Ledger.Tests
             Assert.IsEmpty(transport.Requests);
         }
 
+#if NET8_0_OR_GREATER
+        [Test]
+        public async Task DisposedIdentityRejectsLateTlsRefresh()
+        {
+            using var root = LedgerTlsScenarios.CreateRoot();
+            int lookups = 0;
+            _firstIdentity = new LedgerIdentity("one", _options, (_, _, _) =>
+            {
+                if (++lookups == 2)
+                {
+                    // A canceled send can return and its owner dispose the client before the TLS lookup returns.
+                    _firstIdentity.Dispose();
+                }
+                return new ValueTask<Response>(LedgerTlsScenarios.IdentityResponse(root));
+            }, (presented, pin) => presented.Equals(pin), TimeSpan.FromMinutes(5));
+
+            using var identity = _firstIdentity;
+            await identity.EnsureAsync(IsAsync, default);
+            Assert.IsTrue(identity.Validate(root));
+            _now += TimeSpan.FromMinutes(6);
+            Assert.IsFalse(identity.Validate(root));
+            Assert.IsFalse(identity.Validate(root));
+            Assert.AreEqual(2, lookups);
+        }
+
+        [Test]
+        public void NetworkUnreachableOnlyFailsOverWithConnectionEvidence()
+        {
+            _options.MaxAdditionalPasses = 0;
+            var transport = new MockTransport(request =>
+            {
+                if (request.Uri.Host == C.Host)
+                {
+                    return Accepted();
+                }
+                var kind = request.Uri.Host == A.Host ? HttpRequestError.ConnectionError : HttpRequestError.Unknown;
+                var error = new HttpRequestException(kind, "Network unreachable.", new SocketException((int)SocketError.NetworkUnreachable));
+                throw new RequestFailedException(error.Message, error);
+            });
+            using var set = Create(transport, (A, true), (B, true), (C, true));
+            Assert.ThrowsAsync<RequestFailedException>(() => SubmitAsync(set));
+            Assert.AreEqual(new[] { A.Host, B.Host }, transport.Requests.Select(r => r.Uri.Host));
+        }
+#endif
+
         [Test]
         public async Task RoundRobinRotatesOnlyOverEligibleWriters()
         {
@@ -489,6 +547,18 @@ namespace Azure.Security.Ledger.Tests
                 Assert.IsEmpty(_delays);
                 Assert.AreEqual(A.Host, transport.SingleRequest.Uri.Host);
             }
+        }
+
+        [Test]
+        public async Task RelativeRedirectUsesTheNodeThatReturnedIt()
+        {
+            var transport = new MockTransport(
+                new MockResponse(307).AddHeader("Location", "https://node.one.confidential-ledger.azure.com/entries"),
+                new MockResponse(308).AddHeader("Location", "/entries"), Accepted());
+            using var set = Create(transport, (A, true), (B, true));
+
+            Assert.AreEqual("one", await SubmitAsync(set));
+            Assert.AreEqual(new[] { A.Host, "node." + A.Host, "node." + A.Host }, transport.Requests.Select(r => r.Uri.Host));
         }
 
         [TestCase("https://two.confidential-ledger.azure.com/entries")]
