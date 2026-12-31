@@ -46,7 +46,6 @@ Libraries that provide client APIs for Azure services and have been migrated to 
 | ai | Azure.AI.Extensions.OpenAI | ✅ | ✅ |
 | ai | Azure.AI.Projects | ✅ | ✅ |
 | ai | Azure.AI.Projects.Agents | ✅ | ✅ |
-| anomalydetector | Azure.AI.AnomalyDetector | ✅ |  |
 | appconfiguration | Azure.Data.AppConfiguration | ✅ |  |
 | attestation | Azure.Security.Attestation | ✅ |  |
 | batch | Azure.Compute.Batch | ✅ |  |
