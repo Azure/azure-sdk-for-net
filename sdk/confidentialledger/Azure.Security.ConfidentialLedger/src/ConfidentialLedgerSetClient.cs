@@ -93,7 +93,10 @@ namespace Azure.Security.ConfidentialLedger
         }
 
         /// <summary> Gets the existing client for a listed ledger, with TLS verification enabled and read failover disabled. </summary>
-        /// <remarks> Direct writes use native retries. Use a named set write for controlled submission. </remarks>
+        /// <remarks>
+        /// Direct writes can be retried even when <c>ClientOptions.Default.Retry.MaxRetries</c> is zero.
+        /// Use <see cref="PostEntryToLedger"/> for the set's retry safeguards.
+        /// </remarks>
         /// <param name="ledgerName"> The ledger name, including a historical ledger if listed. </param>
         public virtual ConfidentialLedgerClient GetLedgerClient(string ledgerName) => _set.Get(ledgerName).Client;
 
@@ -116,6 +119,7 @@ namespace Azure.Security.ConfidentialLedger
         }
 
         /// <summary> Appends one independent entry to an eligible writer. </summary>
+        /// <remarks> To require a specific ledger, use <see cref="PostEntryToLedger"/>. </remarks>
         /// <param name="waitUntil"> Return on local acceptance or wait for global commitment. </param>
         /// <param name="entry"> The entry, without user-defined function hooks. </param>
         /// <param name="collectionId"> The collection, or null for the default. </param>
@@ -139,12 +143,12 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="tags"> Comma-separated tags. </param>
         /// <param name="cancellationToken"> The cancellation token. </param>
         /// <exception cref="ConfidentialLedgerWriteException"> Submission or completion failed. Inspect the outcome before retrying. </exception>
-        public virtual ConfidentialLedgerWriteOperation PostLedgerEntry(WaitUntil waitUntil, string ledgerName, LedgerEntry entry,
+        public virtual ConfidentialLedgerWriteOperation PostEntryToLedger(WaitUntil waitUntil, string ledgerName, LedgerEntry entry,
             string collectionId = null, string tags = null, CancellationToken cancellationToken = default) =>
             PostAsync(false, waitUntil, ledgerName ?? throw new ArgumentNullException(nameof(ledgerName)), entry, collectionId, tags, cancellationToken).EnsureCompleted();
 
-        /// <inheritdoc cref="PostLedgerEntry(WaitUntil, string, LedgerEntry, string, string, CancellationToken)"/>
-        public virtual Task<ConfidentialLedgerWriteOperation> PostLedgerEntryAsync(WaitUntil waitUntil, string ledgerName, LedgerEntry entry,
+        /// <inheritdoc cref="PostEntryToLedger"/>
+        public virtual Task<ConfidentialLedgerWriteOperation> PostEntryToLedgerAsync(WaitUntil waitUntil, string ledgerName, LedgerEntry entry,
             string collectionId = null, string tags = null, CancellationToken cancellationToken = default) =>
             PostAsync(true, waitUntil, ledgerName ?? throw new ArgumentNullException(nameof(ledgerName)), entry, collectionId, tags, cancellationToken);
 
@@ -161,7 +165,9 @@ namespace Azure.Security.ConfidentialLedger
             {
                 throw new ArgumentOutOfRangeException(nameof(waitUntil));
             }
-            using var scope = _set.Diagnostics.CreateScope("ConfidentialLedgerSetClient.PostLedgerEntry");
+            using var scope = _set.Diagnostics.CreateScope(ledgerName == null
+                ? "ConfidentialLedgerSetClient.PostLedgerEntry"
+                : "ConfidentialLedgerSetClient.PostEntryToLedger");
             scope.Start();
             try
             {

@@ -90,17 +90,17 @@ The final GET is optional. It downloads a transparent statement, not the bytes v
 
 ## Use strict placement
 
-Round-robin is the default. When related statements must use the same ledger, name it explicitly on every call. Checkpoint and verify as above. A named registration never switches to another ledger.
+Round-robin is the default. When related statements must use the same ledger, use `CreateEntryOnLedger` or `CreateEntryOnLedgerAsync` for every registration. Checkpoint and verify as above. A named registration never switches to another ledger.
 
 ```C# Snippet:CodeTransparencySet_Named
 public static CodeTransparencyRegistrationOperation RegisterOnAssignedLedger(
     CodeTransparencySetClient client, string assignedLedger, BinaryData signedStatement)
 {
-    return client.CreateEntry(WaitUntil.Started, assignedLedger, signedStatement);
+    return client.CreateEntryOnLedger(WaitUntil.Started, assignedLedger, signedStatement);
 }
 ```
 
-Use `GetLedgerClient(name)` for other single-ledger operations. Registrations made directly on that client use native retries, not the set's submission safeguards.
+Use `GetLedgerClient(name)` for other single-ledger operations. Direct registrations use the child's built-in retry defaults, not the set's safeguards. They can create duplicates even when `ClientOptions.Default.Retry.MaxRetries` is zero.
 
 ## Verify offline
 

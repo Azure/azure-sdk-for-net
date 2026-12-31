@@ -87,7 +87,7 @@ Even after commitment, a replica can lag. If the read returns `Loading` or throw
 
 ## Keep related events together
 
-The default is round-robin, not collection affinity. Use the named overload for every writer to a stream that requires one origin. It never switches ledgers, even on failure. Checkpoint and wait on the returned operation as above.
+The default is round-robin, not collection affinity. If a stream requires one origin, use `PostEntryToLedger` or `PostEntryToLedgerAsync` for every write to that stream. The client never switches ledgers for that write, even on failure. Checkpoint and wait on the returned operation as above.
 
 Tags require public ledgers. Omit `tags` for private ledgers. The set client rejects pre- and post-hooks; use the single-ledger client for hooks.
 
@@ -95,12 +95,12 @@ Tags require public ledgers. Omit `tags` for private ledgers. The set client rej
 public static ConfidentialLedgerWriteOperation AppendToAssignedLedger(
     ConfidentialLedgerSetClient client, string assignedLedger, string eventJson)
 {
-    return client.PostLedgerEntry(WaitUntil.Started, assignedLedger,
+    return client.PostEntryToLedger(WaitUntil.Started, assignedLedger,
         new LedgerEntry(eventJson), collectionId: "orders");
 }
 ```
 
-`GetLedgerClient(name)` returns a single-ledger client for current values, ranges, tags, receipts and administration. Direct writes on it use **native retries**, not the set's submission safeguards.
+`GetLedgerClient(name)` returns a single-ledger client for current values, ranges, tags, receipts and administration. Direct writes use the child's built-in retry defaults, not the set's safeguards. They can create duplicates even when `ClientOptions.Default.Retry.MaxRetries` is zero.
 
 ## Retrieve a receipt and check its claim
 

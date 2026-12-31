@@ -77,7 +77,7 @@ namespace Azure.Security.CodeTransparency.Tests.Samples
         public static CodeTransparencyRegistrationOperation RegisterOnAssignedLedger(
             CodeTransparencySetClient client, string assignedLedger, BinaryData signedStatement)
         {
-            return client.CreateEntry(WaitUntil.Started, assignedLedger, signedStatement);
+            return client.CreateEntryOnLedger(WaitUntil.Started, assignedLedger, signedStatement);
         }
         #endregion
 

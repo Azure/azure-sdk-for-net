@@ -4,7 +4,7 @@
 
 ### Features Added
 
-- Added `ConfidentialLedgerSetClient` for independent appends to customer-managed ledgers, with round-robin, ordered and explicit placement. Retries of potentially executed writes are opt-in.
+- Added `ConfidentialLedgerSetClient` for independent appends to customer-managed ledgers. Use `PostLedgerEntry` for round-robin or ordered routing and `PostEntryToLedger` to require a specific ledger. Retries of potentially executed writes are opt-in.
 - Added `ConfidentialLedgerWriteOperation` and `ConfidentialLedgerEntryReference` to checkpoint acceptance, resume commitment checks and read from the original ledger and collection. `ConfidentialLedgerWriteException` exposes the failure phase (`ConfidentialLedgerWritePhase`), the outcome and any uncertain attempts for reconciliation.
 - Configure per-set logging, tracing and application IDs through `ConfidentialLedgerSetClientOptions.Diagnostics`. Use the public `ConfidentialLedgerWriteException` constructor to test recovery without contacting a ledger.
 

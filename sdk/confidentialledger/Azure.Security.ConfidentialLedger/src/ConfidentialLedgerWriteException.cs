@@ -20,12 +20,13 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="transactionId"> The observed transaction ID if no reference was recovered. </param>
         /// <param name="uncertainAttempts"> One ledger name per potentially executed submission, in order. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="failure"/> is null. </exception>
-        /// <exception cref="ArgumentException"> The phase is undefined or both a reference and separate identifiers were supplied. </exception>
+        /// <exception cref="ArgumentException"> The outcome or phase is undefined, or both a reference and separate identifiers were supplied. </exception>
         public ConfidentialLedgerWriteException(RequestFailedException failure, ConfidentialLedgerWriteOutcome outcome, ConfidentialLedgerWritePhase phase,
             ConfidentialLedgerEntryReference reference = null, string ledgerName = null, string transactionId = null,
             IEnumerable<string> uncertainAttempts = null)
             : base(failure?.Status ?? throw new ArgumentNullException(nameof(failure)), failure.Message, failure.ErrorCode, failure.InnerException)
         {
+            Azure.Core.Argument.AssertEnumDefined(typeof(ConfidentialLedgerWriteOutcome), outcome, nameof(outcome));
             Azure.Core.Argument.AssertEnumDefined(typeof(ConfidentialLedgerWritePhase), phase, nameof(phase));
             if (reference != null && (ledgerName != null || transactionId != null))
             {

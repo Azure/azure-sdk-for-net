@@ -65,11 +65,20 @@ namespace Azure.Security.ConfidentialLedger.Tests
             var entry = new LedgerEntry("record");
             if (name != null)
             {
-                return IsAsync ? await client.PostLedgerEntryAsync(wait, name, entry, cancellationToken: cancellationToken)
-                    : client.PostLedgerEntry(wait, name, entry, cancellationToken: cancellationToken);
+                return IsAsync ? await client.PostEntryToLedgerAsync(wait, name, entry, cancellationToken: cancellationToken)
+                    : client.PostEntryToLedger(wait, name, entry, cancellationToken: cancellationToken);
             }
             return IsAsync ? await client.PostLedgerEntryAsync(wait, entry, cancellationToken: cancellationToken)
                 : client.PostLedgerEntry(wait, entry, cancellationToken: cancellationToken);
+        }
+
+        [Test]
+        public void RetryCapBelowInitialDelayIdentifiesInvalidOptions()
+        {
+            var options = new ConfidentialLedgerSetClientOptions { MaxRetryDelay = TimeSpan.Zero };
+            var error = Assert.Throws<ArgumentOutOfRangeException>(() => CreateClient(new MockTransport(), options));
+            Assert.AreEqual("options", error.ParamName);
+            StringAssert.Contains(nameof(options.MaxRetryDelay), error.Message);
         }
 
         [Test]
@@ -110,6 +119,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
         }
 
         [Test]
+        [NonParallelizable]
         public async Task RoutingAndCompletionStayCorrelatedAcrossRequestIdScopes()
         {
             var transport = new MockTransport(new MockResponse(503),
@@ -361,6 +371,15 @@ namespace Azure.Security.ConfidentialLedger.Tests
         }
 
         [Test]
+        public void MockedFailureRejectsUndefinedOutcome()
+        {
+            var failure = new RequestFailedException(503, "Unavailable");
+            var error = Assert.Throws<ArgumentException>(() => new ConfidentialLedgerWriteException(
+                failure, (ConfidentialLedgerWriteOutcome)(-1), ConfidentialLedgerWritePhase.Submit));
+            Assert.AreEqual("outcome", error.ParamName);
+        }
+
+        [Test]
         public void MockedAcceptedFailureCanBeCheckpointedByTheApplication()
         {
             var reference = new ConfidentialLedgerEntryReference("first", "7.42", "orders");
@@ -587,6 +606,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
 
         [TestCase(200, null, "{}")]
         [TestCase(200, "not-an-id", "{}")]
+        [TestCase(200, "7.42", "{\"collectionId\":\"other\"}")]
         [TestCase(200, "7.42", "{\"collectionId\":\"orders\",\"collectionId\":\"other\"}")]
         [TestCase(500, "7.42", "{}")]
         public void AcceptancePreventsReplayEvenWithMalformedOrFailedResponse(int status, string id, string body)
@@ -603,6 +623,32 @@ namespace Azure.Security.ConfidentialLedger.Tests
             Assert.AreEqual(id == "7.42" ? id : null, error.TransactionId);
             Assert.AreEqual(status == 500 ? id : null, error.Reference?.TransactionId);
             Assert.AreEqual(1, transport.Requests.Count);
+        }
+
+        [Test]
+        public async Task TransientPollFailureDoesNotErasePendingResponsesForCooldown()
+        {
+            var transport = new MockTransport(Accepted(), Status("Pending"), new MockResponse(503), Status("Pending"),
+                Accepted(), Status("Committed"));
+            using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions
+            {
+                WriteStrategy = ConfidentialLedgerWriteStrategy.Ordered,
+                OperationTimeout = TimeSpan.FromSeconds(3)
+            });
+            var operation = await WriteAsync(client, name: "first");
+            TimeSpan interval = TimeSpan.FromSeconds(1);
+            var error = IsAsync
+                ? Assert.ThrowsAsync<ConfidentialLedgerWriteException>(async () => await operation.WaitForCompletionAsync(interval))
+                : Assert.Throws<ConfidentialLedgerWriteException>(() => operation.WaitForCompletion(interval));
+            Assert.IsInstanceOf<TimeoutException>(error.InnerException);
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.Accepted, error.Outcome);
+            Assert.AreEqual("second", (await WriteAsync(client)).Reference.LedgerName);
+
+            var resumed = new ConfidentialLedgerWriteOperation(client, error.Reference.ToString());
+            var result = IsAsync ? await resumed.WaitForCompletionAsync() : resumed.WaitForCompletion();
+            Assert.AreEqual(operation.Id, result.Value.Reference.ToString());
+            Assert.AreEqual(new[] { First, Second }, transport.Requests.Where(r => r.Method == RequestMethod.Post).Select(r => r.Uri.Host));
+            Assert.That(transport.Requests.Where(r => r.Method == RequestMethod.Get).Select(r => r.Uri.Host), Is.All.EqualTo(First));
         }
 
         [Test]
@@ -643,8 +689,8 @@ namespace Azure.Security.ConfidentialLedger.Tests
         {
             var transport = new MockTransport(Accepted());
             using var client = CreateClient(transport);
-            Assert.Throws<ArgumentNullException>(() => client.PostLedgerEntry(WaitUntil.Started, null, new LedgerEntry("x")));
-            Assert.Throws<ArgumentException>(() => client.PostLedgerEntry(WaitUntil.Started, "missing", new LedgerEntry("x")));
+            Assert.Throws<ArgumentNullException>(() => client.PostEntryToLedger(WaitUntil.Started, null, new LedgerEntry("x")));
+            Assert.Throws<ArgumentException>(() => client.PostEntryToLedger(WaitUntil.Started, "missing", new LedgerEntry("x")));
             var reference = new ConfidentialLedgerEntryReference("missing", "7.42");
             var error = IsAsync ? Assert.ThrowsAsync<ArgumentException>(() => client.GetLedgerEntryAsync(reference))
                 : Assert.Throws<ArgumentException>(() => client.GetLedgerEntry(reference));

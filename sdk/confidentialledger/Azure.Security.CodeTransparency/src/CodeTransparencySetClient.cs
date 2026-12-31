@@ -131,7 +131,10 @@ namespace Azure.Security.CodeTransparency
         }
 
         /// <summary> Gets the existing client for a listed ledger with mandatory TLS verification. </summary>
-        /// <remarks> Direct registrations use native retries. Use a named set registration for controlled submission. </remarks>
+        /// <remarks>
+        /// Direct registrations can be retried even when <c>ClientOptions.Default.Retry.MaxRetries</c> is zero.
+        /// Use <see cref="CreateEntryOnLedger"/> for the set's retry safeguards.
+        /// </remarks>
         /// <param name="ledgerName"> The ledger name, including a historical ledger if listed. </param>
         public virtual CodeTransparencyClient GetLedgerClient(string ledgerName) => _set.Get(ledgerName).Client;
 
@@ -152,6 +155,7 @@ namespace Azure.Security.CodeTransparency
         }
 
         /// <summary> Registers one signed statement with an eligible writer. </summary>
+        /// <remarks> To require a specific ledger, use <see cref="CreateEntryOnLedger"/>. </remarks>
         /// <param name="waitUntil"> Return on local acceptance or wait for the receipt. </param>
         /// <param name="signedStatement"> The COSE_Sign1 envelope, submitted unchanged. </param>
         /// <param name="cancellationToken"> The cancellation token. </param>
@@ -169,12 +173,12 @@ namespace Azure.Security.CodeTransparency
         /// <param name="signedStatement"> The COSE_Sign1 envelope, submitted unchanged. </param>
         /// <param name="cancellationToken"> The cancellation token. </param>
         /// <exception cref="CodeTransparencyRegistrationException"> Submission or completion failed. Inspect the outcome before retrying. </exception>
-        public virtual CodeTransparencyRegistrationOperation CreateEntry(WaitUntil waitUntil, string ledgerName, BinaryData signedStatement,
+        public virtual CodeTransparencyRegistrationOperation CreateEntryOnLedger(WaitUntil waitUntil, string ledgerName, BinaryData signedStatement,
             CancellationToken cancellationToken = default) =>
             RegisterAsync(false, waitUntil, ledgerName ?? throw new ArgumentNullException(nameof(ledgerName)), signedStatement, cancellationToken).EnsureCompleted();
 
-        /// <inheritdoc cref="CreateEntry(WaitUntil, string, BinaryData, CancellationToken)"/>
-        public virtual Task<CodeTransparencyRegistrationOperation> CreateEntryAsync(WaitUntil waitUntil, string ledgerName, BinaryData signedStatement,
+        /// <inheritdoc cref="CreateEntryOnLedger"/>
+        public virtual Task<CodeTransparencyRegistrationOperation> CreateEntryOnLedgerAsync(WaitUntil waitUntil, string ledgerName, BinaryData signedStatement,
             CancellationToken cancellationToken = default) =>
             RegisterAsync(true, waitUntil, ledgerName ?? throw new ArgumentNullException(nameof(ledgerName)), signedStatement, cancellationToken);
 
@@ -190,7 +194,9 @@ namespace Azure.Security.CodeTransparency
             {
                 throw new ArgumentOutOfRangeException(nameof(waitUntil));
             }
-            using var scope = _set.Diagnostics.CreateScope("CodeTransparencySetClient.CreateEntry");
+            using var scope = _set.Diagnostics.CreateScope(ledgerName == null
+                ? "CodeTransparencySetClient.CreateEntry"
+                : "CodeTransparencySetClient.CreateEntryOnLedger");
             scope.Start();
             try
             {

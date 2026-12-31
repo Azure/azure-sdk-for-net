@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Formats.Cbor;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.Sockets;
@@ -66,10 +67,19 @@ namespace Azure.Security.CodeTransparency.Tests
         {
             if (ledger != null)
             {
-                return IsAsync ? await client.CreateEntryAsync(wait, ledger, Statement, cancellationToken)
-                    : client.CreateEntry(wait, ledger, Statement, cancellationToken);
+                return IsAsync ? await client.CreateEntryOnLedgerAsync(wait, ledger, Statement, cancellationToken)
+                    : client.CreateEntryOnLedger(wait, ledger, Statement, cancellationToken);
             }
             return IsAsync ? await client.CreateEntryAsync(wait, Statement, cancellationToken) : client.CreateEntry(wait, Statement, cancellationToken);
+        }
+
+        [Test]
+        public void UnsupportedRetryModeIdentifiesInvalidOptions()
+        {
+            var options = new CodeTransparencySetClientOptions { RetryMode = (RetryMode)(-1) };
+            var error = Assert.Throws<ArgumentOutOfRangeException>(() => CreateClient(new MockTransport(), options));
+            Assert.AreEqual("options", error.ParamName);
+            StringAssert.Contains(nameof(options.RetryMode), error.Message);
         }
 
         [TestCase(307)]
@@ -117,6 +127,15 @@ namespace Azure.Security.CodeTransparency.Tests
                 Assert.IsTrue(request.Headers.TryGetValue("Authorization", out string authorization));
                 Assert.AreEqual("Bearer " + (post ? firstToken : jwt.Key), authorization);
             }
+        }
+
+        [Test]
+        public void MockedFailureRejectsUndefinedOutcome()
+        {
+            var failure = new RequestFailedException(503, "Unavailable");
+            var error = Assert.Throws<ArgumentException>(() => new CodeTransparencyRegistrationException(
+                failure, (CodeTransparencyRegistrationOutcome)(-1), CodeTransparencyRegistrationPhase.Submit));
+            Assert.AreEqual("outcome", error.ParamName);
         }
 
         [Test]
@@ -504,6 +523,38 @@ namespace Azure.Security.CodeTransparency.Tests
             Assert.AreEqual("one", (await RegisterAsync(client, ledger: "one")).Reference.LedgerName);
             _now += TimeSpan.FromSeconds(30);
             Assert.AreEqual("one", (await RegisterAsync(client)).Reference.LedgerName);
+        }
+
+        [TestCase(307)]
+        [TestCase(303)]
+        [TestCase(302)]
+        [TestCase(503)]
+        public async Task RetryAfterDateDoesNotRestartAfterBuffering(int status)
+        {
+            var body = new Mock<Stream>();
+            Action buffer = () => _now += TimeSpan.FromSeconds(90);
+            body.Setup(s => s.Read(It.IsAny<byte[]>(), 0, It.IsAny<int>())).Callback(buffer).Returns(0);
+            body.Setup(s => s.ReadAsync(It.IsAny<byte[]>(), 0, It.IsAny<int>(), It.IsAny<CancellationToken>())).Callback(buffer).ReturnsAsync(0);
+            var delayed = status == 303 ? Accepted() : new MockResponse(status);
+            delayed.ContentStream = body.Object;
+            delayed.AddHeader("Retry-After", DateTimeOffset.UtcNow.AddMinutes(2).ToString("R", CultureInfo.InvariantCulture));
+            var completed = new MockResponse(200);
+            completed.SetContent(ReadReceipt());
+            var transport = status switch
+            {
+                307 => new MockTransport(delayed.AddHeader("Location", "https://primary." + A + "/entries"), Accepted(), completed),
+                303 => new MockTransport(delayed, completed),
+                _ => new MockTransport(Accepted(), delayed, completed)
+            };
+            using var client = CreateClient(transport, new CodeTransparencySetClientOptions
+            {
+                AttemptTimeout = TimeSpan.FromSeconds(150),
+                OperationTimeout = TimeSpan.FromSeconds(150)
+            });
+
+            TimeSpan start = _now;
+            Assert.IsTrue((await RegisterAsync(client, WaitUntil.Completed)).HasValue);
+            Assert.That((_now - start).TotalSeconds, Is.InRange(115, 120));
         }
 
         [Test]

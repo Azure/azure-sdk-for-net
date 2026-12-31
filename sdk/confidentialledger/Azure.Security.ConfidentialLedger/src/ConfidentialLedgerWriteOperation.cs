@@ -45,7 +45,8 @@ namespace Azure.Security.ConfidentialLedger
                     }
                     using var body = LedgerRequest.ReadJson(write.Response);
                     var result = LedgerWriteResult.DeserializeLedgerWriteResult(body.RootElement, ModelSerializationExtensions.WireOptions);
-                    if (result?.CollectionId == null || (write.CollectionId != null && result.CollectionId != write.CollectionId))
+                    string expectedCollection = write.CollectionId ?? "subledger:0";
+                    if (result?.CollectionId != expectedCollection)
                     {
                         write.ConflictingIds = result?.CollectionId != null;
                         throw new InvalidDataException("The ledger returned an invalid or conflicting collection.");

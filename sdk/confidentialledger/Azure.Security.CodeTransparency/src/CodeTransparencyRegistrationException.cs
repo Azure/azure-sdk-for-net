@@ -20,12 +20,13 @@ namespace Azure.Security.CodeTransparency
         /// <param name="entryId"> The observed entry ID if no reference was recovered. </param>
         /// <param name="uncertainAttempts"> One ledger name per potentially executed submission, in order. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="failure"/> is null. </exception>
-        /// <exception cref="ArgumentException"> The phase is undefined or both a reference and separate identifiers were supplied. </exception>
+        /// <exception cref="ArgumentException"> The outcome or phase is undefined, or both a reference and separate identifiers were supplied. </exception>
         public CodeTransparencyRegistrationException(RequestFailedException failure, CodeTransparencyRegistrationOutcome outcome, CodeTransparencyRegistrationPhase phase,
             CodeTransparencyEntryReference reference = null, string ledgerName = null, string entryId = null,
             IEnumerable<string> uncertainAttempts = null)
             : base(failure?.Status ?? throw new ArgumentNullException(nameof(failure)), failure.Message, failure.ErrorCode, failure.InnerException)
         {
+            Azure.Core.Argument.AssertEnumDefined(typeof(CodeTransparencyRegistrationOutcome), outcome, nameof(outcome));
             Azure.Core.Argument.AssertEnumDefined(typeof(CodeTransparencyRegistrationPhase), phase, nameof(phase));
             if (reference != null && (ledgerName != null || entryId != null))
             {

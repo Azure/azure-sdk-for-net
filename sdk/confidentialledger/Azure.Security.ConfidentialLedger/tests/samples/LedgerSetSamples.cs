@@ -72,7 +72,7 @@ namespace Azure.Security.ConfidentialLedger.Tests.samples
         public static ConfidentialLedgerWriteOperation AppendToAssignedLedger(
             ConfidentialLedgerSetClient client, string assignedLedger, string eventJson)
         {
-            return client.PostLedgerEntry(WaitUntil.Started, assignedLedger,
+            return client.PostEntryToLedger(WaitUntil.Started, assignedLedger,
                 new LedgerEntry(eventJson), collectionId: "orders");
         }
         #endregion
