@@ -23,6 +23,12 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
         public string? UserAccountId;
 
         /// <summary>
+        /// <c>microsoft.exception.problem_id</c> set by the caller, which replaces the computed problem id of
+        /// exception telemetry. Not a context tag, so it is excluded from <see cref="HasValues"/>.
+        /// </summary>
+        public string? ExceptionProblemId;
+
+        /// <summary>
         /// Validated <c>microsoft.sample_rate</c> for the envelope sampleRate. Not a context tag, so it
         /// is excluded from <see cref="HasValues"/>.
         /// </summary>
