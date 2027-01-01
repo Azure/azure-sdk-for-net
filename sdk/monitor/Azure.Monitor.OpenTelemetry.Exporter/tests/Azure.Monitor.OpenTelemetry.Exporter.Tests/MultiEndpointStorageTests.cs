@@ -48,6 +48,35 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
         }
 
         [Fact]
+        public void RedirectedRootCannotCreatePartitions()
+        {
+            var target = Path.Combine(_rootDirectory, "target");
+            var root = Path.Combine(_rootDirectory, "routes");
+            using var link = new DirectoryLink(root, target);
+            using var storage = CreateStorage(root: root);
+
+            Assert.Null(storage.TryGet(EastUs));
+            Assert.Empty(Directory.GetFileSystemEntries(target));
+        }
+
+        [Fact]
+        public void RedirectedPartitionIsExcludedFromBudgetAndEviction()
+        {
+            var target = Path.Combine(_rootDirectory, "other", "nested");
+            var file = WriteBlobFile(target, DateTime.UtcNow.AddHours(-1), 4096);
+            using var link = new DirectoryLink(Path.Combine(_rootDirectory, HashHelper.GetSHA256Hash(EastUs)), target);
+            using var storage = CreateStorage(4096);
+
+            Assert.Equal(0, GetCurrentSize(storage));
+            Assert.Null(storage.TryGet(EastUs));
+            var west = storage.TryGet(WestUs)!;
+            Assert.Equal(ExportResult.Success, storage.SaveTelemetry(west, new byte[4096]));
+            Assert.Equal(ExportResult.Success, storage.SaveTelemetry(west, new byte[4096]));
+            Assert.True(File.Exists(file));
+            Assert.Single(Directory.GetFiles(west.Directory, "*.blob"));
+        }
+
+        [Fact]
         public void EachEndpointGetsItsOwnPartition()
         {
             using var storage = CreateStorage();
@@ -917,14 +946,14 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             GC.SuppressFinalize(this);
         }
 
-        private MultiEndpointStorage CreateStorage(long maxSizeBytes = 1024 * 1024, bool withAadClient = true)
+        private MultiEndpointStorage CreateStorage(long maxSizeBytes = 1024 * 1024, bool withAadClient = true, string? root = null)
         {
             var options = new AzureMonitorExporterOptions();
             var restClient = new ApplicationInsightsRestClient(new ClientDiagnostics(options), HttpPipelineBuilder.Build(options), EastUs);
             var aadRestClient = withAadClient ? new ApplicationInsightsRestClient(new ClientDiagnostics(options), HttpPipelineBuilder.Build(options), EastUs) : null;
             var connectionVars = new ConnectionVars("ikey", EastUs, EastUs, aadAudience: null);
 
-            return new MultiEndpointStorage(restClient, aadRestClient, connectionVars, _rootDirectory, maxSizeBytes, networkSdkStatsManager: null);
+            return new MultiEndpointStorage(restClient, aadRestClient, connectionVars, root ?? _rootDirectory, maxSizeBytes, networkSdkStatsManager: null);
         }
 
         private static void Recount(MultiEndpointStorage storage) =>

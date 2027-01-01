@@ -3,8 +3,8 @@
 
 using System.Collections.Generic;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.Diagnostics;
+using Azure.Monitor.OpenTelemetry.Exporter.Internals.PersistentStorage;
 using OpenTelemetry.PersistentStorage.Abstractions;
-using OpenTelemetry.PersistentStorage.FileSystem;
 
 namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
 {
@@ -15,17 +15,17 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
     /// <remarks>
     /// Callers such as <c>HttpPipelineHelper.ProcessTransmissionResult</c> take a
     /// <see cref="PersistentBlobProvider"/> and persist through it directly. Giving them the
-    /// underlying <see cref="FileBlobProvider"/> left each partition enforcing only its own cap, so
+    /// underlying <see cref="RetryBlobProvider"/> left each partition enforcing only its own cap, so
     /// the process-wide budget was really that budget multiplied by the partition count. Wrapping
     /// makes the bypass impossible to reintroduce without changing a type.
     /// </remarks>
     internal sealed class BudgetedBlobProvider : PersistentBlobProvider
     {
         private readonly MultiEndpointStorage _owner;
-        private readonly FileBlobProvider _inner;
+        private readonly RetryBlobProvider _inner;
         private readonly string _ingestionEndpoint;
 
-        internal BudgetedBlobProvider(MultiEndpointStorage owner, FileBlobProvider inner, string ingestionEndpoint)
+        internal BudgetedBlobProvider(MultiEndpointStorage owner, RetryBlobProvider inner, string ingestionEndpoint)
         {
             _owner = owner;
             _inner = inner;
@@ -50,7 +50,8 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
 
         private bool TryCreate(byte[] buffer, int leasePeriodMilliseconds, out PersistentBlob blob)
         {
-            var created = _owner.TryCreateBlobWithinBudget(_inner, buffer, leasePeriodMilliseconds, _ingestionEndpoint, out var inner);
+            PersistentBlob? inner = null;
+            var created = _inner.IsUsable && _owner.TryCreateBlobWithinBudget(_inner, buffer, leasePeriodMilliseconds, _ingestionEndpoint, out inner);
             blob = inner!;
 
             if (!created)

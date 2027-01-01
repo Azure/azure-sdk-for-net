@@ -29,10 +29,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
         /// <summary>Prefixed to an AAD route's endpoint before hashing it into a directory name.</summary>
         internal const string AadPartitionKeyPrefix = "aad|";
         /// <summary>
-        /// Appended to the host's storage directory to form a sibling root. Partitions must not be
-        /// nested inside it: <c>DirectorySizeTracker</c> sums subdirectories recursively, so a routed
-        /// backlog would consume the host's own storage quota while its top-level capacity probe
-        /// still reported the directory as empty.
+        /// Appended to the host's storage directory to form a sibling root with a separate quota.
         /// </summary>
         internal const string RootDirectorySuffix = ".endpoints";
 
@@ -99,7 +96,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
             _restClient = restClient;
             _aadRestClient = aadRestClient;
             _connectionVars = connectionVars;
-            _rootDirectory = rootDirectory;
+            _rootDirectory = Path.GetFullPath(rootDirectory);
             _maxSizeBytes = maxSizeBytes;
             _networkSdkStatsManager = networkSdkStatsManager;
 
@@ -299,17 +296,12 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
 
             try
             {
-                if (!Directory.Exists(_rootDirectory))
-                {
-                    return true;
-                }
-
                 // Only blobs: a leased or half-written file is named .lock or .tmp, which eviction
                 // cannot select. Counting bytes that cannot be reclaimed is what let a restart pin
                 // the budget at zero headroom.
-                foreach (var file in Directory.EnumerateFiles(_rootDirectory, "*.blob", SearchOption.AllDirectories))
+                foreach (var file in EnumeratePartitionBlobs())
                 {
-                    size += new FileInfo(file).Length;
+                    size += file.Length;
                 }
 
                 return true;
@@ -321,13 +313,47 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
             }
         }
 
+        private IEnumerable<FileInfo> EnumeratePartitionBlobs(HashSet<string>? excluded = null)
+        {
+            // The root is created lazily. Partitions are exactly one level deep.
+            try
+            {
+                StorageHelper.ValidateDirectory(_rootDirectory);
+            }
+            catch (IOException ex) when (ex is DirectoryNotFoundException || ex is FileNotFoundException)
+            {
+                yield break;
+            }
+
+            foreach (var directory in new DirectoryInfo(_rootDirectory).EnumerateDirectories())
+            {
+                if (excluded?.Contains(directory.Name) == true || !StorageHelper.IsUsableDirectory(directory.FullName))
+                {
+                    continue;
+                }
+
+                foreach (var file in directory.EnumerateFiles("*.blob"))
+                {
+                    if ((file.Attributes & FileAttributes.ReparsePoint) == 0 && RetryBlobProvider.TryGetCreationTime(file.Name, out _))
+                    {
+                        yield return file;
+                    }
+                }
+            }
+        }
+
         private static long FileLength(string path)
         {
+            if (!StorageHelper.IsUsableDirectory(Path.GetDirectoryName(path)!))
+            {
+                return 0;
+            }
+
             try
             {
                 var info = new FileInfo(path);
 
-                return info.Exists ? info.Length : 0;
+                return info.Exists && (info.Attributes & FileAttributes.ReparsePoint) == 0 ? info.Length : 0;
             }
             catch (Exception)
             {
@@ -378,20 +404,9 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
 
             try
             {
-                if (Directory.Exists(_rootDirectory))
+                foreach (var file in EnumeratePartitionBlobs(openDirectoryNames))
                 {
-                    foreach (var directory in Directory.EnumerateDirectories(_rootDirectory))
-                    {
-                        if (openDirectoryNames.Contains(Path.GetFileName(directory)))
-                        {
-                            continue;
-                        }
-
-                        foreach (var file in Directory.EnumerateFiles(directory, "*.blob", SearchOption.AllDirectories))
-                        {
-                            Offer(candidates, count, new EvictionCandidate(Path.GetFileName(file), blob: null, file));
-                        }
-                    }
+                    Offer(candidates, count, new EvictionCandidate(file.Name, blob: null, file.FullName));
                 }
             }
             catch (Exception)
@@ -431,6 +446,10 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
         {
             // Measured before deletion because the length is unreadable afterwards.
             var length = FileLength(candidate.Path);
+            if (length == 0)
+            {
+                return false;
+            }
 
             if (candidate.Blob != null)
             {
@@ -553,7 +572,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
 
                     // A backstop only. The shared budget is enforced by BudgetedBlobProvider, which is
                     // the only handle handed out, because this cap cannot see across partitions.
-                    var innerProvider = new FileBlobProvider(directory, maxSizeInBytes: _maxSizeBytes);
+                    var innerProvider = new RetryBlobProvider(directory, _maxSizeBytes);
                     var blobProvider = new BudgetedBlobProvider(this, innerProvider, route);
                     var trackUri = ApplicationInsightsRestClient.CreateTrackUri(ingestionEndpoint);
                     var transmissionStateManager = new TransmissionStateManager(route);
@@ -612,7 +631,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
         {
             internal EndpointStorage(
                 string directory,
-                FileBlobProvider inner,
+                RetryBlobProvider inner,
                 PersistentBlobProvider blobProvider,
                 TransmissionStateManager transmissionStateManager,
                 TransmitFromStorageHandler transmitFromStorageHandler)
@@ -627,7 +646,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
             internal string Directory { get; }
 
             /// <summary>Eviction only, so that deletes reach the provider's own size tracker.</summary>
-            internal FileBlobProvider Inner { get; }
+            internal RetryBlobProvider Inner { get; }
 
             internal PersistentBlobProvider BlobProvider { get; }
 
@@ -639,7 +658,6 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.MultiEndpoint
             {
                 TransmitFromStorageHandler.Dispose();
                 TransmissionStateManager.Dispose();
-                Inner.Dispose();
             }
         }
     }

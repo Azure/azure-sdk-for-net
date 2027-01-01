@@ -99,7 +99,14 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.Platform
         /// </summary>
         /// <exception>This method does not catch any exceptions thrown by <see cref="Directory.CreateDirectory(string)"/>.</exception>
         /// <param name="path">The directory to create</param>
-        public void CreateDirectory(string path) => Directory.CreateDirectory(path);
+        public void CreateDirectory(string path)
+        {
+#if AZURE_MONITOR_EXPORTER
+            PersistentStorage.StorageHelper.ValidateDirectory(path, static directory => Directory.CreateDirectory(directory));
+#else
+            Directory.CreateDirectory(path);
+#endif
+        }
 
         public string GetEnvironmentUserName() => Environment.UserName;
 

@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.Pipeline;
@@ -20,7 +21,6 @@ using Azure.Monitor.OpenTelemetry.Exporter.Models;
 
 using OpenTelemetry;
 using OpenTelemetry.PersistentStorage.Abstractions;
-using OpenTelemetry.PersistentStorage.FileSystem;
 
 namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
 {
@@ -105,9 +105,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                 _transmitFromStorageHandler = new TransmitFromStorageHandler(_applicationInsightsRestClient, _fileBlobProvider, _transmissionStateManager, _connectionVars, _isAadEnabled, _statsbeat?.NetworkSdkStatsManager, storageDirectory);
             }
 
-            // Partitions live in a sibling directory, never under storageDirectory: the blob
-            // provider's size tracker sums subdirectories recursively, so nesting them would let a
-            // routed backlog exhaust the host's own storage quota.
+            // Keep routed backlogs separate from the host's storage quota.
             if (multiEndpointEnabled && storageDirectory != null)
             {
                 _multiEndpointStorage = new MultiEndpointStorage(_routedRestClient, _routedAadRestClient, _connectionVars, storageDirectory + MultiEndpointStorage.RootDirectorySuffix, MultiEndpointStorage.TotalStorageMaxSizeBytes, _statsbeat?.NetworkSdkStatsManager);
@@ -187,12 +185,12 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
 
                     // Dropping a connection string moves this directory, stranding whatever the prior
                     // configuration persisted, exactly as changing an instrumentation key does today.
-                    storageDirectory = StorageHelper.GetStorageDirectory(
+                    storageDirectory = Path.GetFullPath(StorageHelper.GetStorageDirectory(
                         platform: platform,
                         configuredStorageDirectory: configuredStorageDirectory,
                         instrumentationKey: connectionVars.InstrumentationKey,
                         omitInstrumentationKey: connectionVars.IsUnconfigured,
-                        subDirectoryOverride: subDirectoryOverride);
+                        subDirectoryOverride: subDirectoryOverride));
 
                     if (subDirectoryOverride != null)
                     {
@@ -202,8 +200,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                     // The directory is still needed: it roots the per-destination storage that routed
                     // telemetry persists into. A provider here would not be, though. Nothing writes to
                     // it, because every send is routed, and nothing drains it, because there is no
-                    // component to drain it to. Building one would only create an empty directory and
-                    // a maintenance timer that outlive the process's usefulness.
+                    // component to drain it to. Building one would only create an empty directory.
                     //
                     // Returning before the event matters as much as returning at all: announcing
                     // persistent storage here is where an operator would start when asking why a
@@ -214,9 +211,9 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                         return null;
                     }
 
+                    var provider = new RetryBlobProvider(storageDirectory, StorageMaxSizeBytes);
                     AzureMonitorExporterEventSource.Log.InitializedPersistentStorage(connectionVars.InstrumentationKey, storageDirectory);
-
-                    return new FileBlobProvider(storageDirectory, maxSizeInBytes: StorageMaxSizeBytes);
+                    return provider;
                 }
                 catch (Exception ex)
                 {
@@ -471,6 +468,11 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
 
             var storage = _multiEndpointStorage?.TryGet(group.IngestionEndpoint, group.IsAad);
 
+            if (IsPersistOnly && storage != null && !storage.Inner.IsUsable)
+            {
+                storage = null;
+            }
+
             if (storage != null && (IsPersistOnly || storage.TransmissionStateManager.State != TransmissionState.Closed))
             {
                 var deferred = SaveGroupForLaterTransmission(group, storage);
@@ -625,7 +627,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
             }
 
             var blobProvider = _fileBlobProvider;
-            if (IsPersistOnly && blobProvider != null)
+            if (IsPersistOnly && blobProvider != null && (blobProvider is not RetryBlobProvider provider || provider.IsUsable))
             {
                 return SaveForLaterTransmission(telemetryItems, telemetrySchemaTypeCounter, blobProvider);
             }
@@ -759,11 +761,6 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                     _transmitFromStorageHandler?.Dispose();
                     _multiEndpointStorage?.Dispose();
                     _statsbeat?.Dispose();
-                    var fileBlobProvider = _fileBlobProvider as FileBlobProvider;
-                    if (fileBlobProvider != null)
-                    {
-                        fileBlobProvider.Dispose();
-                    }
                 }
 
                 _disposed = true;

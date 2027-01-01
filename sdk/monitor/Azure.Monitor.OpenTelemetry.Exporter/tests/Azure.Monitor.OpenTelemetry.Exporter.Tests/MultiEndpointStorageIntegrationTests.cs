@@ -52,6 +52,25 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
         }
 
         [Fact]
+        public void RedirectedCachedPartitionFallsBackToDirectExportOnShutdown()
+        {
+            var ingestion = new MockIngestion();
+            using var exporter = CreateExporter(ingestion, out var transmitter);
+            var partition = transmitter._multiEndpointStorage!.TryGet(EastUs)!;
+            var target = Path.Combine(_storageDirectory, "target");
+            Directory.Delete(partition.Directory);
+            using var link = new DirectoryLink(partition.Directory, target);
+
+            using (transmitter.BeginPersistOnlyScope())
+            {
+                exporter.Export(CreateBatch(CreateActivity("ikey-east", EastUs)));
+            }
+
+            Assert.Equal(EastUs + "v2.1/track", Assert.Single(ingestion.Requests).Uri);
+            Assert.Empty(Directory.GetFileSystemEntries(target));
+        }
+
+        [Fact]
         public void AFailedGroupIsPersistedToItsOwnEndpointPartition()
         {
             var ingestion = new MockIngestion();

@@ -16,6 +16,7 @@ using Azure.Monitor.OpenTelemetry.Exporter.Internals;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.CustomerSdkStats;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.Diagnostics;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.PersistentStorage;
+using Azure.Monitor.OpenTelemetry.Exporter.Internals.Platform;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.ShutdownPersistence;
 using Azure.Monitor.OpenTelemetry.Exporter.Internals.Statsbeat;
 using Azure.Monitor.OpenTelemetry.Exporter.Models;
@@ -70,6 +71,104 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             }
 
             GC.SuppressFinalize(this);
+        }
+
+        [Fact]
+        public void RedirectedDefaultDirectoryFallsBackBeforeCreatingChildren()
+        {
+            var target = Path.Combine(_storageRoot, "target");
+            var fallback = Path.Combine(_storageRoot, "fallback");
+            using var link = new DirectoryLink(Path.Combine(_storageRoot, "Microsoft"), target);
+            var platform = new MockPlatform
+            {
+                IsOsPlatformFunc = os => os == System.Runtime.InteropServices.OSPlatform.Windows,
+                CreateDirectoryFunc = DefaultPlatform.Instance.CreateDirectory
+            };
+            platform.SetEnvironmentVariable("LOCALAPPDATA", _storageRoot);
+            platform.SetEnvironmentVariable("TEMP", fallback);
+
+            Assert.Equal(Path.Combine(fallback, "Microsoft", "AzureMonitor"), StorageHelper.GetDefaultStorageDirectory(platform));
+            Assert.Empty(Directory.GetFileSystemEntries(target));
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void RedirectedStorageDoesNotPreventLiveExport(bool redirectLeaf)
+        {
+            var root = Path.Combine(_storageRoot, "configured", "missing");
+            var target = Path.Combine(_storageRoot, "target");
+            var path = redirectLeaf ? StorageHelper.GetStorageDirectory(new MockPlatform(), root, TestIkey) : Path.Combine(_storageRoot, "configured");
+            using var link = new DirectoryLink(path, target);
+            using var transmitter = CreateTransmitter(_ => new MockResponse(200).SetContent("Ok"), out var transport, storageRoot: root);
+
+            Assert.Null(transmitter._fileBlobProvider);
+            Assert.Null(transmitter._transmitFromStorageHandler);
+            Track(transmitter);
+            Assert.Single(transport.Requests);
+            Assert.Empty(Directory.GetFileSystemEntries(target));
+        }
+
+        [Fact]
+        public void StorageIsCheckedAgainAfterInitialization()
+        {
+            using var transmitter = CreateTransmitter(_ => new MockResponse(200).SetContent("Ok"), out var transport);
+            SeedBlobs(transmitter, count: 1);
+            var blob = Assert.IsAssignableFrom<FileBlob>(Assert.Single(transmitter._fileBlobProvider!.GetBlobs()));
+            var leaf = Path.GetDirectoryName(blob.FullPath)!;
+            var original = Path.Combine(_storageRoot, "original");
+            Directory.Move(leaf, original);
+            using var link = new DirectoryLink(leaf, original);
+
+            Assert.False(blob.TryLease(1000));
+            Assert.False(blob.TryRead(out _));
+            Assert.False(blob.TryDelete());
+            Assert.False(blob.TryWrite(new ReadOnlySpan<byte>(SerializedTelemetry())));
+            Assert.Equal(ExportResult.Failure, transmitter._fileBlobProvider.SaveTelemetry(SerializedTelemetry()));
+            transmitter._transmitFromStorageHandler!.Drain();
+            Assert.Empty(transport.Requests);
+            Assert.Single(Directory.GetFiles(original, "*.blob"));
+
+            using (transmitter.BeginPersistOnlyScope())
+            {
+                Track(transmitter);
+            }
+            Assert.Single(transport.Requests);
+        }
+
+        [Fact]
+        public void RetryStorageCanReadAndWriteExistingProviderFormat()
+        {
+            var data = SerializedTelemetry();
+            using var original = new FileBlobProvider(_storageRoot);
+            Assert.Equal(ExportResult.Success, original.SaveTelemetry(data));
+            var provider = new RetryBlobProvider(_storageRoot, data.Length);
+            var previous = Assert.Single(provider.GetBlobs());
+            Assert.True(previous.TryRead(out var content));
+            Assert.Equal(data, content);
+            Assert.Equal(ExportResult.Failure, provider.SaveTelemetry(data));
+            Assert.True(previous.TryDelete());
+            Assert.Equal(ExportResult.Success, provider.SaveTelemetry(data));
+            Assert.True(Assert.Single(original.GetBlobs()).TryRead(out content));
+            Assert.Equal(data, content);
+        }
+
+        [Fact]
+        public void DrainRemovesOnlyExpiredRetryFiles()
+        {
+            using var transmitter = CreateTransmitter(_ => new MockResponse(200).SetContent("Ok"), out var transport);
+            var leaf = Directory.GetDirectories(_storageRoot).Single();
+            var old = DateTime.UtcNow.AddDays(-3).ToString("yyyy-MM-ddTHHmmss.fffffffZ", System.Globalization.CultureInfo.InvariantCulture);
+            var expired = Path.Combine(leaf, $"{old}-{Guid.NewGuid():N}.blob");
+            var unrelated = Path.Combine(leaf, "unrelated.blob");
+            File.WriteAllBytes(expired, SerializedTelemetry());
+            File.WriteAllBytes(expired + ".tmp", SerializedTelemetry());
+            File.WriteAllBytes(unrelated, SerializedTelemetry());
+
+            transmitter._transmitFromStorageHandler!.Drain();
+
+            Assert.Empty(transport.Requests);
+            Assert.Equal(unrelated, Assert.Single(Directory.GetFiles(leaf)));
         }
 
         [Fact]
@@ -989,14 +1088,14 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             return new List<TelemetryItem> { new TelemetryItem(activity!, ref activityTagsProcessor, null, string.Empty, 1.0f) };
         }
 
-        private AzureMonitorTransmitter CreateTransmitter(Func<MockRequest, MockResponse> responseFactory, out MockTransport transport, bool disableOfflineStorage = false)
+        private AzureMonitorTransmitter CreateTransmitter(Func<MockRequest, MockResponse> responseFactory, out MockTransport transport, bool disableOfflineStorage = false, string? storageRoot = null)
         {
             transport = new MockTransport(responseFactory);
 
             var options = new AzureMonitorExporterOptions
             {
                 ConnectionString = $"InstrumentationKey={TestIkey};IngestionEndpoint={TestEndpoint}",
-                StorageDirectory = _storageRoot,
+                StorageDirectory = storageRoot ?? _storageRoot,
                 DisableOfflineStorage = disableOfflineStorage,
                 Transport = transport,
                 EnableStatsbeat = false,

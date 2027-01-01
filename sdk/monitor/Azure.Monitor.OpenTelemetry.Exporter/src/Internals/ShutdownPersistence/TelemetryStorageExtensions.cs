@@ -70,10 +70,16 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.ShutdownPersistence
 
             try
             {
+                StorageHelper.ValidateDirectory(storageDirectory);
                 long size = 0;
-                foreach (var file in Directory.EnumerateFiles(storageDirectory, "*", SearchOption.TopDirectoryOnly))
+                foreach (var file in new DirectoryInfo(storageDirectory).EnumerateFiles())
                 {
-                    size += new FileInfo(file).Length;
+                    if ((file.Attributes & FileAttributes.ReparsePoint) != 0)
+                    {
+                        continue;
+                    }
+
+                    size += file.Length;
                     if (size >= maxSizeInBytes)
                     {
                         return true;

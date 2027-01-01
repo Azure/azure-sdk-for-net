@@ -245,6 +245,10 @@ the remaining moments of this process or in a later run.
 Nothing needs to be configured for this. The defaults below apply as soon as offline storage is
 enabled, which it is unless you set `DisableOfflineStorage`.
 
+Use a private `StorageDirectory` whose path contains no symbolic links or Windows junctions.
+If the exporter cannot use a storage directory, it can still send telemetry directly, but it
+cannot save failed transmissions there for retry.
+
 ### What happens by default
 
 | Operation | Behavior | Time added to the operation |
