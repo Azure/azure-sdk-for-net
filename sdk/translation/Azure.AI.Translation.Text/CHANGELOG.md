@@ -7,6 +7,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+- Fixed `TextTranslationClient` sending requests to the wrong path when using Azure AI Foundry (`services.ai.azure.com`) endpoints.
 
 ### Other Changes
 
