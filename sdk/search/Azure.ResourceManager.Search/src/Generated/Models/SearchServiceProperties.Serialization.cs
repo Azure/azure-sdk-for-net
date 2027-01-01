@@ -169,12 +169,12 @@ namespace Azure.ResourceManager.Search.Models
                     writer.WriteNull("semanticSearch"u8);
                 }
             }
-            if (Optional.IsDefined(KnowledgeRetrieval, _knowledgeRetrievalIsDefined))
+            if (Optional.IsDefined(KnowledgeRetrievalBillingPlan, _knowledgeRetrievalBillingPlanIsDefined))
             {
-                if (KnowledgeRetrieval != null)
+                if (KnowledgeRetrievalBillingPlan != null)
                 {
                     writer.WritePropertyName("knowledgeRetrieval"u8);
-                    writer.WriteStringValue(KnowledgeRetrieval.Value.ToString());
+                    writer.WriteStringValue(KnowledgeRetrievalBillingPlan.Value.ToString());
                 }
                 else
                 {
@@ -275,8 +275,8 @@ namespace Azure.ResourceManager.Search.Models
             SearchAadAuthDataPlaneAuthOptions authOptions = default;
             bool semanticSearchIsDefined = false;
             SearchSemanticSearch? semanticSearch = default;
-            bool knowledgeRetrievalIsDefined = false;
-            SearchKnowledgeRetrieval? knowledgeRetrieval = default;
+            bool knowledgeRetrievalBillingPlanIsDefined = false;
+            SearchKnowledgeRetrieval? knowledgeRetrievalBillingPlan = default;
             IReadOnlyList<SearchPrivateEndpointConnectionData> privateEndpointConnections = default;
             IReadOnlyList<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources = default;
             ETag? eTag = default;
@@ -427,13 +427,13 @@ namespace Azure.ResourceManager.Search.Models
                 }
                 if (prop.NameEquals("knowledgeRetrieval"u8))
                 {
-                    knowledgeRetrievalIsDefined = true;
+                    knowledgeRetrievalBillingPlanIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        knowledgeRetrieval = null;
+                        knowledgeRetrievalBillingPlan = null;
                         continue;
                     }
-                    knowledgeRetrieval = new SearchKnowledgeRetrieval(prop.Value.GetString());
+                    knowledgeRetrievalBillingPlan = new SearchKnowledgeRetrieval(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("privateEndpointConnections"u8))
@@ -512,7 +512,7 @@ namespace Azure.ResourceManager.Search.Models
                 isLocalAuthDisabled,
                 authOptions,
                 semanticSearch,
-                knowledgeRetrieval,
+                knowledgeRetrievalBillingPlan,
                 privateEndpointConnections ?? new ChangeTrackingList<SearchPrivateEndpointConnectionData>(),
                 sharedPrivateLinkResources ?? new ChangeTrackingList<SharedSearchServicePrivateLinkResourceData>(),
                 eTag,
@@ -522,7 +522,7 @@ namespace Azure.ResourceManager.Search.Models
             {
                 _isLocalAuthDisabledIsDefined = isLocalAuthDisabledIsDefined,
                 _semanticSearchIsDefined = semanticSearchIsDefined,
-                _knowledgeRetrievalIsDefined = knowledgeRetrievalIsDefined
+                _knowledgeRetrievalBillingPlanIsDefined = knowledgeRetrievalBillingPlanIsDefined
             };
         }
     }

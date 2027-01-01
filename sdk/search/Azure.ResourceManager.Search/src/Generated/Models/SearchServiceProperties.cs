@@ -21,8 +21,8 @@ namespace Azure.ResourceManager.Search.Models
         private bool _isLocalAuthDisabledIsDefined;
         private SearchSemanticSearch? _semanticSearch;
         private bool _semanticSearchIsDefined;
-        private SearchKnowledgeRetrieval? _knowledgeRetrieval;
-        private bool _knowledgeRetrievalIsDefined;
+        private SearchKnowledgeRetrieval? _knowledgeRetrievalBillingPlan;
+        private bool _knowledgeRetrievalBillingPlanIsDefined;
 
         /// <summary> Initializes a new instance of <see cref="SearchServiceProperties"/>. </summary>
         public SearchServiceProperties()
@@ -48,14 +48,14 @@ namespace Azure.ResourceManager.Search.Models
         /// <param name="isLocalAuthDisabled"> When set to true, calls to the search service will not be permitted to utilize API keys for authentication. This cannot be set to true if 'dataPlaneAuthOptions' are defined. </param>
         /// <param name="authOptions"> Defines the options for how the data plane API of a search service authenticates requests. This cannot be set if 'disableLocalAuth' is set to true. </param>
         /// <param name="semanticSearch"> Specifies the availability and billing plan for semantic search on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions. </param>
-        /// <param name="knowledgeRetrieval"> Specifies the billing plan for agentic retrieval on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions. </param>
+        /// <param name="knowledgeRetrievalBillingPlan"> Specifies the billing plan for agentic retrieval on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions. </param>
         /// <param name="privateEndpointConnections"> The list of private endpoint connections to the Azure AI Search service. </param>
         /// <param name="sharedPrivateLinkResources"> The list of shared private link resources managed by the Azure AI Search service. </param>
         /// <param name="eTag"> A system generated property representing the service's etag that can be for optimistic concurrency control during updates. </param>
         /// <param name="isUpgradeAvailable"> Indicates if the search service has an upgrade available. </param>
         /// <param name="serviceUpgradedOn"> The date and time the search service was last upgraded. This field will be null until the service gets upgraded for the first time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SearchServiceProperties(int? replicaCount, int? partitionCount, Uri endpoint, SearchServiceHostingMode? hostingMode, SearchServiceComputeType? computeType, SearchServicePublicInternetAccess? publicInternetAccess, SearchServiceState? status, string statusDetails, SearchServiceProvisioningState? provisioningState, SearchServiceNetworkRuleSet networkRuleSet, IList<SearchDataExfiltrationProtection> dataExfiltrationProtections, SearchEncryptionWithCmk encryptionWithCmk, bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions, SearchSemanticSearch? semanticSearch, SearchKnowledgeRetrieval? knowledgeRetrieval, IReadOnlyList<SearchPrivateEndpointConnectionData> privateEndpointConnections, IReadOnlyList<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources, ETag? eTag, SearchServiceUpgradeAvailable? isUpgradeAvailable, DateTimeOffset? serviceUpgradedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SearchServiceProperties(int? replicaCount, int? partitionCount, Uri endpoint, SearchServiceHostingMode? hostingMode, SearchServiceComputeType? computeType, SearchServicePublicInternetAccess? publicInternetAccess, SearchServiceState? status, string statusDetails, SearchServiceProvisioningState? provisioningState, SearchServiceNetworkRuleSet networkRuleSet, IList<SearchDataExfiltrationProtection> dataExfiltrationProtections, SearchEncryptionWithCmk encryptionWithCmk, bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions, SearchSemanticSearch? semanticSearch, SearchKnowledgeRetrieval? knowledgeRetrievalBillingPlan, IReadOnlyList<SearchPrivateEndpointConnectionData> privateEndpointConnections, IReadOnlyList<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources, ETag? eTag, SearchServiceUpgradeAvailable? isUpgradeAvailable, DateTimeOffset? serviceUpgradedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ReplicaCount = replicaCount;
             PartitionCount = partitionCount;
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Search.Models
             _isLocalAuthDisabled = isLocalAuthDisabled;
             AuthOptions = authOptions;
             _semanticSearch = semanticSearch;
-            _knowledgeRetrieval = knowledgeRetrieval;
+            _knowledgeRetrievalBillingPlan = knowledgeRetrievalBillingPlan;
             PrivateEndpointConnections = privateEndpointConnections;
             SharedPrivateLinkResources = sharedPrivateLinkResources;
             ETag = eTag;
@@ -165,16 +165,16 @@ namespace Azure.ResourceManager.Search.Models
 
         /// <summary> Specifies the billing plan for agentic retrieval on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions. </summary>
         [WirePath("knowledgeRetrieval")]
-        public SearchKnowledgeRetrieval? KnowledgeRetrieval
+        public SearchKnowledgeRetrieval? KnowledgeRetrievalBillingPlan
         {
             get
             {
-                return _knowledgeRetrieval;
+                return _knowledgeRetrievalBillingPlan;
             }
             set
             {
-                _knowledgeRetrieval = value;
-                _knowledgeRetrievalIsDefined = true;
+                _knowledgeRetrievalBillingPlan = value;
+                _knowledgeRetrievalBillingPlanIsDefined = true;
             }
         }
 
