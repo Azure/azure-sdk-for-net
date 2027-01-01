@@ -62,11 +62,11 @@ namespace Azure.ResourceManager.Sql
             _managedInstancesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
             _managedInstancesRestClient = new ManagedInstances(_managedInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             _managedInstanceTdeCertificatesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _managedInstanceTdeCertificatesRestClient = new ManagedInstanceTdeCertificates(_managedInstanceTdeCertificatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, managedInstanceApiVersion ?? "2026-08-01-preview");
+            _managedInstanceTdeCertificatesRestClient = new ManagedInstanceTdeCertificates(_managedInstanceTdeCertificatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, managedInstanceApiVersion ?? "2026-11-01-preview");
             _serverTrustGroupsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _serverTrustGroupsRestClient = new ServerTrustGroups(_serverTrustGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, managedInstanceApiVersion ?? "2026-08-01-preview");
+            _serverTrustGroupsRestClient = new ServerTrustGroups(_serverTrustGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, managedInstanceApiVersion ?? "2026-11-01-preview");
             _managedDatabasesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _managedDatabasesRestClient = new ManagedDatabases(_managedDatabasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, managedInstanceApiVersion ?? "2026-08-01-preview");
+            _managedDatabasesRestClient = new ManagedDatabases(_managedDatabasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, managedInstanceApiVersion ?? "2026-11-01-preview");
             ValidateResourceId(id);
         }
 
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -384,7 +384,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -486,7 +486,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -539,7 +539,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -589,7 +589,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -639,7 +639,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -677,7 +677,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -715,7 +715,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -731,8 +731,8 @@ namespace Azure.ResourceManager.Sql
         /// <param name="aggregationFunction"> Aggregation function to be used, default value is 'sum'. </param>
         /// <param name="observationMetric"> Metric to be used for ranking top queries. Default is 'cpu'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="TopQueries"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<TopQueries> GetTopQueriesAsync(int? numberOfQueries = default, string databases = default, string startTime = default, string endTime = default, QueryTimeGrainType? interval = default, AggregationFunctionType? aggregationFunction = default, SqlMetricType? observationMetric = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Models.TopQueries"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<Models.TopQueries> GetTopQueriesAsync(int? numberOfQueries = default, string databases = default, string startTime = default, string endTime = default, QueryTimeGrainType? interval = default, AggregationFunctionType? aggregationFunction = default, SqlMetricType? observationMetric = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -767,7 +767,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -783,8 +783,8 @@ namespace Azure.ResourceManager.Sql
         /// <param name="aggregationFunction"> Aggregation function to be used, default value is 'sum'. </param>
         /// <param name="observationMetric"> Metric to be used for ranking top queries. Default is 'cpu'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="TopQueries"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<TopQueries> GetTopQueries(int? numberOfQueries = default, string databases = default, string startTime = default, string endTime = default, QueryTimeGrainType? interval = default, AggregationFunctionType? aggregationFunction = default, SqlMetricType? observationMetric = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Models.TopQueries"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<Models.TopQueries> GetTopQueries(int? numberOfQueries = default, string databases = default, string startTime = default, string endTime = default, QueryTimeGrainType? interval = default, AggregationFunctionType? aggregationFunction = default, SqlMetricType? observationMetric = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -819,7 +819,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -857,7 +857,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -895,7 +895,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -933,7 +933,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -971,7 +971,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1020,7 +1020,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1069,7 +1069,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1124,7 +1124,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1179,7 +1179,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1234,7 +1234,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1289,7 +1289,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1344,7 +1344,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1399,7 +1399,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1452,7 +1452,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1863,6 +1863,39 @@ namespace Azure.ResourceManager.Sql
             return GetEndpointCertificates().Get(endpointType, cancellationToken);
         }
 
+        /// <summary> Gets a collection of RestorableDroppedManagedDatabases in the <see cref="ManagedInstanceResource"/>. </summary>
+        /// <returns> An object representing collection of RestorableDroppedManagedDatabases and their operations over a RestorableDroppedManagedDatabaseResource. </returns>
+        public virtual RestorableDroppedManagedDatabaseCollection GetRestorableDroppedManagedDatabases()
+        {
+            return GetCachedClient(client => new RestorableDroppedManagedDatabaseCollection(client, Id));
+        }
+
+        /// <summary> Gets a restorable dropped managed database. </summary>
+        /// <param name="restorableDroppedDatabaseId"></param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedDatabaseId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="restorableDroppedDatabaseId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<RestorableDroppedManagedDatabaseResource>> GetRestorableDroppedManagedDatabaseAsync(string restorableDroppedDatabaseId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(restorableDroppedDatabaseId, nameof(restorableDroppedDatabaseId));
+
+            return await GetRestorableDroppedManagedDatabases().GetAsync(restorableDroppedDatabaseId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets a restorable dropped managed database. </summary>
+        /// <param name="restorableDroppedDatabaseId"></param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedDatabaseId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="restorableDroppedDatabaseId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<RestorableDroppedManagedDatabaseResource> GetRestorableDroppedManagedDatabase(string restorableDroppedDatabaseId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(restorableDroppedDatabaseId, nameof(restorableDroppedDatabaseId));
+
+            return GetRestorableDroppedManagedDatabases().Get(restorableDroppedDatabaseId, cancellationToken);
+        }
+
         /// <summary> Gets a collection of ManagedInstanceAdministrators in the <see cref="ManagedInstanceResource"/>. </summary>
         /// <returns> An object representing collection of ManagedInstanceAdministrators and their operations over a ManagedInstanceAdministratorResource. </returns>
         public virtual ManagedInstanceAdministratorCollection GetManagedInstanceAdministrators()
@@ -2054,6 +2087,31 @@ namespace Azure.ResourceManager.Sql
             return GetManagedInstancePrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
         }
 
+        /// <summary> Gets a collection of ManagedInstanceServerProtectionSettings in the <see cref="ManagedInstanceResource"/>. </summary>
+        /// <returns> An object representing collection of ManagedInstanceServerProtectionSettings and their operations over a ManagedInstanceServerProtectionSettingsResource. </returns>
+        public virtual ManagedInstanceServerProtectionSettingsCollection GetAllManagedInstanceServerProtectionSettings()
+        {
+            return GetCachedClient(client => new ManagedInstanceServerProtectionSettingsCollection(client, Id));
+        }
+
+        /// <summary> Gets a managed instance's server protection settings. </summary>
+        /// <param name="serverProtectionSettingsName"> The protection settings name. Only default is supported. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ManagedInstanceServerProtectionSettingsResource>> GetManagedInstanceServerProtectionSettingsAsync(ServerProtectionSettingsName serverProtectionSettingsName, CancellationToken cancellationToken = default)
+        {
+            return await GetAllManagedInstanceServerProtectionSettings().GetAsync(serverProtectionSettingsName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets a managed instance's server protection settings. </summary>
+        /// <param name="serverProtectionSettingsName"> The protection settings name. Only default is supported. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual Response<ManagedInstanceServerProtectionSettingsResource> GetManagedInstanceServerProtectionSettings(ServerProtectionSettingsName serverProtectionSettingsName, CancellationToken cancellationToken = default)
+        {
+            return GetAllManagedInstanceServerProtectionSettings().Get(serverProtectionSettingsName, cancellationToken);
+        }
+
         /// <summary> Gets a collection of ManagedInstanceVulnerabilityAssessments in the <see cref="ManagedInstanceResource"/>. </summary>
         /// <returns> An object representing collection of ManagedInstanceVulnerabilityAssessments and their operations over a ManagedInstanceVulnerabilityAssessmentResource. </returns>
         public virtual ManagedInstanceVulnerabilityAssessmentCollection GetManagedInstanceVulnerabilityAssessments()
@@ -2168,39 +2226,6 @@ namespace Azure.ResourceManager.Sql
             Argument.AssertNotNullOrEmpty(recoverableDatabaseName, nameof(recoverableDatabaseName));
 
             return GetRecoverableManagedDatabases().Get(recoverableDatabaseName, cancellationToken);
-        }
-
-        /// <summary> Gets a collection of RestorableDroppedManagedDatabases in the <see cref="ManagedInstanceResource"/>. </summary>
-        /// <returns> An object representing collection of RestorableDroppedManagedDatabases and their operations over a RestorableDroppedManagedDatabaseResource. </returns>
-        public virtual RestorableDroppedManagedDatabaseCollection GetRestorableDroppedManagedDatabases()
-        {
-            return GetCachedClient(client => new RestorableDroppedManagedDatabaseCollection(client, Id));
-        }
-
-        /// <summary> Gets a restorable dropped managed database. </summary>
-        /// <param name="restorableDroppedDatabaseId"></param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedDatabaseId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="restorableDroppedDatabaseId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<RestorableDroppedManagedDatabaseResource>> GetRestorableDroppedManagedDatabaseAsync(string restorableDroppedDatabaseId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(restorableDroppedDatabaseId, nameof(restorableDroppedDatabaseId));
-
-            return await GetRestorableDroppedManagedDatabases().GetAsync(restorableDroppedDatabaseId, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary> Gets a restorable dropped managed database. </summary>
-        /// <param name="restorableDroppedDatabaseId"></param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedDatabaseId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="restorableDroppedDatabaseId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<RestorableDroppedManagedDatabaseResource> GetRestorableDroppedManagedDatabase(string restorableDroppedDatabaseId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(restorableDroppedDatabaseId, nameof(restorableDroppedDatabaseId));
-
-            return GetRestorableDroppedManagedDatabases().Get(restorableDroppedDatabaseId, cancellationToken);
         }
 
         /// <summary> Gets a collection of ManagedInstanceServerConfigurationOptions in the <see cref="ManagedInstanceResource"/>. </summary>

@@ -15,19 +15,21 @@ namespace Azure.ResourceManager.Sql
     public partial class ManagedInstanceResource
     {
 #pragma warning disable CS0618 // obsolete types used for back-compat overloads
+        // Qualify Models.TopQueries because the generated internal TopQueries REST client shadows the model type in this namespace.
         /// <summary> Gets top resource consuming queries. </summary>
         [Obsolete("This overload is obsolete and will be removed in a future release. Use the explicit parameter overload instead.", false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual Pageable<TopQueries> GetTopQueries(ManagedInstanceResourceGetTopQueriesOptions options, CancellationToken cancellationToken = default)
+        public virtual Pageable<Models.TopQueries> GetTopQueries(ManagedInstanceResourceGetTopQueriesOptions options, CancellationToken cancellationToken = default)
         {
             options ??= new ManagedInstanceResourceGetTopQueriesOptions();
             return GetTopQueries(options.NumberOfQueries, options.Databases, options.StartTime, options.EndTime, options.Interval, options.AggregationFunction, options.ObservationMetric, cancellationToken);
         }
 
+        // Qualify Models.TopQueries because the generated internal TopQueries REST client shadows the model type in this namespace.
         /// <summary> Gets top resource consuming queries. </summary>
         [Obsolete("This overload is obsolete and will be removed in a future release. Use the explicit parameter overload instead.", false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual AsyncPageable<TopQueries> GetTopQueriesAsync(ManagedInstanceResourceGetTopQueriesOptions options, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<Models.TopQueries> GetTopQueriesAsync(ManagedInstanceResourceGetTopQueriesOptions options, CancellationToken cancellationToken = default)
         {
             options ??= new ManagedInstanceResourceGetTopQueriesOptions();
             return GetTopQueriesAsync(options.NumberOfQueries, options.Databases, options.StartTime, options.EndTime, options.Interval, options.AggregationFunction, options.ObservationMetric, cancellationToken);
