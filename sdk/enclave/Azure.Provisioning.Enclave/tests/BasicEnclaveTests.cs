@@ -19,6 +19,39 @@ public class BasicEnclaveTests
                 Infrastructure infra = new();
 
                 VirtualEnclave enclave =
+                    new(nameof(enclave), VirtualEnclave.ResourceVersions.V2026_10_01_PREVIEW)
+                    {
+                        Properties = new VirtualEnclaveProperties
+                        {
+                            CommunityResourceId = new ResourceIdentifier(
+                                "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.Mission/communities/example"),
+                            AddressSpaces =
+                            {
+                                new AddressSpaceEntry
+                                {
+                                    AddressSpace = "10.0.0.0/16",
+                                    PrefixLength = 16,
+                                },
+                            },
+                            AllowSubnetCommunication = true,
+                            IsBastionEnabled = false,
+                        },
+                    };
+                infra.Add(enclave);
+                #endregion
+
+                return infra;
+            });
+    }
+
+    internal static Trycep CreateLegacyVirtualEnclaveTest()
+    {
+        return new Trycep().Define(
+            ctx =>
+            {
+                Infrastructure infra = new();
+
+                VirtualEnclave enclave =
                     new(nameof(enclave), VirtualEnclave.ResourceVersions.V2026_03_01_PREVIEW)
                     {
                         Properties = new VirtualEnclaveProperties
@@ -36,7 +69,6 @@ public class BasicEnclaveTests
                         },
                     };
                 infra.Add(enclave);
-                #endregion
 
                 return infra;
             });
@@ -46,6 +78,33 @@ public class BasicEnclaveTests
     public async Task CreateVirtualEnclave()
     {
         await using Trycep test = CreateVirtualEnclaveTest();
+        test.Compare(
+            """
+            @description('The location for the resource(s) to be deployed.')
+            param location string = resourceGroup().location
+
+            resource enclave 'Microsoft.Mission/virtualEnclaves@2026-10-01-preview' = {
+              name: take('enclave-${uniqueString(resourceGroup().id)}', 24)
+              location: location
+              properties: {
+                addressSpaces: [
+                  {
+                    addressSpace: '10.0.0.0/16'
+                    prefixLength: 16
+                  }
+                ]
+                allowSubnetCommunication: true
+                bastionEnabled: false
+                communityResourceId: '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.Mission/communities/example'
+              }
+            }
+            """);
+    }
+
+    [Test]
+    public async Task CreateLegacyVirtualEnclave()
+    {
+        await using Trycep test = CreateLegacyVirtualEnclaveTest();
         test.Compare(
             """
             @description('The location for the resource(s) to be deployed.')

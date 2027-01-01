@@ -18,6 +18,11 @@ namespace Azure.Provisioning.Enclave
         private BicepList<ResourceIdentifier> _resourceCollection;
         private BicepValue<VirtualEnclaveProvisioningState> _provisioningState;
         private BicepValue<VirtualEnclaveUpdateMode> _updateMode;
+        private BicepList<ResourceIdentifier> _syncDestinationCommunityIds;
+        private BicepValue<ResourceIdentifier> _syncSourceEndpointId;
+        private BicepValue<CommunityEndpointSyncStatus> _syncStatus;
+        private BicepList<CommunityEndpointSyncDestinationStatus> _syncDestinationStatuses;
+        private CommunityEndpointSyncPrincipal _syncPerformedBy;
 
         /// <summary> Creates a new VirtualEnclaveCommunityEndpointProperties. </summary>
         public VirtualEnclaveCommunityEndpointProperties()
@@ -74,6 +79,61 @@ namespace Azure.Provisioning.Enclave
             }
         }
 
+        /// <summary> Gets or sets the SyncDestinationCommunityIds. </summary>
+        public BicepList<ResourceIdentifier> SyncDestinationCommunityIds
+        {
+            get
+            {
+                Initialize();
+                return _syncDestinationCommunityIds;
+            }
+            set
+            {
+                Initialize();
+                _syncDestinationCommunityIds.Assign(value);
+            }
+        }
+
+        /// <summary> Gets the SyncSourceEndpointId. </summary>
+        public BicepValue<ResourceIdentifier> SyncSourceEndpointId
+        {
+            get
+            {
+                Initialize();
+                return _syncSourceEndpointId;
+            }
+        }
+
+        /// <summary> Gets the SyncStatus. </summary>
+        public BicepValue<CommunityEndpointSyncStatus> SyncStatus
+        {
+            get
+            {
+                Initialize();
+                return _syncStatus;
+            }
+        }
+
+        /// <summary> Gets the SyncDestinationStatuses. </summary>
+        public BicepList<CommunityEndpointSyncDestinationStatus> SyncDestinationStatuses
+        {
+            get
+            {
+                Initialize();
+                return _syncDestinationStatuses;
+            }
+        }
+
+        /// <summary> Gets the SyncPerformedBy. </summary>
+        public CommunityEndpointSyncPrincipal SyncPerformedBy
+        {
+            get
+            {
+                Initialize();
+                return _syncPerformedBy;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for VirtualEnclaveCommunityEndpointProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -82,6 +142,11 @@ namespace Azure.Provisioning.Enclave
             _resourceCollection = DefineListProperty<ResourceIdentifier>(nameof(ResourceCollection), new string[] { "resourceCollection" }, isOutput: true);
             _provisioningState = DefineProperty<VirtualEnclaveProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _updateMode = DefineProperty<VirtualEnclaveUpdateMode>(nameof(UpdateMode), new string[] { "updateMode" });
+            _syncDestinationCommunityIds = DefineListProperty<ResourceIdentifier>(nameof(SyncDestinationCommunityIds), new string[] { "syncTo" });
+            _syncSourceEndpointId = DefineProperty<ResourceIdentifier>(nameof(SyncSourceEndpointId), new string[] { "syncFrom" }, isOutput: true);
+            _syncStatus = DefineProperty<CommunityEndpointSyncStatus>(nameof(SyncStatus), new string[] { "syncStatus" }, isOutput: true);
+            _syncDestinationStatuses = DefineListProperty<CommunityEndpointSyncDestinationStatus>(nameof(SyncDestinationStatuses), new string[] { "syncDestinationStatuses" }, isOutput: true);
+            _syncPerformedBy = DefineModelProperty<CommunityEndpointSyncPrincipal>(nameof(SyncPerformedBy), new string[] { "syncPerformedBy" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

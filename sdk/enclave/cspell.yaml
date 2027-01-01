@@ -4,5 +4,6 @@ overrides:
   - filename: '**/sdk/enclave/**/*.cs'
     words:
       - AZPROVISION
+      - Trycep
       - mobo
       - rbac

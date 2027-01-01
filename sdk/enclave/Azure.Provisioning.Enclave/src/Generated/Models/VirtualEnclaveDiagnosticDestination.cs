@@ -15,6 +15,8 @@ namespace Azure.Provisioning.Enclave
         /// <summary> DiagnosticDestination Type EnclaveOnly. </summary>
         EnclaveOnly = 1,
         /// <summary> DiagnosticDestination Type Both. </summary>
-        Both = 2
+        Both = 2,
+        /// <summary> DiagnosticDestination Type Unspecified. </summary>
+        Unspecified = 3
     }
 }

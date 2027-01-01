@@ -28,7 +28,7 @@ namespace Azure.Provisioning.Enclave
         /// <summary> Creates a new VirtualEnclaveWorkload. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public VirtualEnclaveWorkload(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Mission/virtualEnclaves/workloads", resourceVersion ?? "2026-03-01-preview")
+        public VirtualEnclaveWorkload(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Mission/virtualEnclaves/workloads", resourceVersion ?? "2026-10-01-preview")
         {
         }
 
@@ -162,6 +162,11 @@ namespace Azure.Provisioning.Enclave
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-10-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW = "2026-10-01-preview";
+            /// <summary> API version "2026-04-01". </summary>
+            public static readonly string V2026_04_01 = "2026-04-01";
             /// <summary> API version "2026-03-01-preview". </summary>
             [Experimental("AZPROVISION001")]
             public static readonly string V2026_03_01_PREVIEW = "2026-03-01-preview";
