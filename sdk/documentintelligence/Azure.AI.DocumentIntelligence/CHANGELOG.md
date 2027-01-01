@@ -12,6 +12,8 @@
 
 ### Bugs Fixed
 
+- Fixed long-running operations to return a rehydration token from the operation's `GetRehydrationToken` method. Rehydrating nested results, such as `AnalyzeResult`, also requires the corresponding Azure.Core fix in 1.66.0-beta.1.
+
 ### Other Changes
 
 ## 1.0.0 (2024-12-16)

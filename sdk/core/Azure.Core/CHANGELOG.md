@@ -15,6 +15,8 @@
 
 ### Bugs Fixed
 
+- Fixed `Operation.Rehydrate` and `Operation.RehydrateAsync` to use the model's `FromLroResponse` conversion when the result of a long-running operation is nested inside the polling response.
+
 - Fixed `RequestHeaders.Add` and `RequestHeaders.SetValue` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
 
 ### Other Changes

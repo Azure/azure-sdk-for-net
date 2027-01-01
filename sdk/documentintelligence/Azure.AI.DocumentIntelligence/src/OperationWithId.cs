@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.Core;
 
 namespace Azure.AI.DocumentIntelligence
 {
@@ -34,6 +35,8 @@ namespace Azure.AI.DocumentIntelligence
         public override string Id => _operationId ?? throw new InvalidOperationException(OperationIdNotFoundErrorMessage);
 
         public override bool HasCompleted => _internalOperation.HasCompleted;
+
+        public override RehydrationToken? GetRehydrationToken() => _internalOperation.GetRehydrationToken();
 
         public override Response GetRawResponse()
         {
