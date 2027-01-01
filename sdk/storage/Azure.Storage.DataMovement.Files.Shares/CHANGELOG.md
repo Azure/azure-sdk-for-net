@@ -8,6 +8,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+- `TransferQueued` and `ResumeTransfer` diagnostics now retain only the `snapshot`, `versionid`, and `sharesnapshot` URI query parameters and omit fragments so they do not log embedded SAS tokens.
 - Fixed an issue where corrupted or truncated checkpoint files could cause unexpected errors during transfer resume.
 - Fixed known issue where passing a `AzureSasCredential` to authenticate the source resource will not properly pass the credential for share file copy operations.
 - Deferred setting file properties (attributes and timestamps) on non-empty files until after upload completion. (#58117)
