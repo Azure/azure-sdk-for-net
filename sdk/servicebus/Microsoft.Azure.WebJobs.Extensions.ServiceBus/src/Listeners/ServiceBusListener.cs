@@ -278,7 +278,7 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.Listeners
 
                     // Wait for the background loop to complete, since the cancellation token was canceled above, this will allow
                     // any already started function invocations to finish.
-                    if (_backgroundCacheMonitoringCts != null)
+                    if (_backgroundCacheMonitoringTask != null)
                     {
                         await _backgroundCacheMonitoringTask.ConfigureAwait(false);
                     }
@@ -579,15 +579,15 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.Listeners
 
                         if (_supportMinBatchSize && _cachedMessagesManager.HasCachedMessages)
                         {
-                            if (_backgroundCacheMonitoringCts == null)
-                            {
-                                var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                                _backgroundCacheMonitoringCts = linkedCts;
-                                _backgroundCacheMonitoringTask = MonitorCache(linkedCts.Token);
-                            }
                             _monitoringCycleReceiver = receiver;
                             _monitoringCycleMessageActions = messageActions;
                             _monitoringCycleReceiveActions = receiveActions;
+                            if (Volatile.Read(ref _backgroundCacheMonitoringCts) == null)
+                            {
+                                var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                                Volatile.Write(ref _backgroundCacheMonitoringCts, linkedCts);
+                                _backgroundCacheMonitoringTask = MonitorCache(linkedCts);
+                            }
                         }
                     }
                     else
@@ -655,12 +655,17 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.Listeners
 
         private void CancelExistingMonitoringTasks()
         {
-            if (_backgroundCacheMonitoringCts != null)
+            var monitoringCts = Interlocked.Exchange(ref _backgroundCacheMonitoringCts, null);
+            if (monitoringCts != null)
             {
-                // Cancel any background monitoring cycles that are in progress
-                _backgroundCacheMonitoringCts.Cancel();
-                _backgroundCacheMonitoringCts.Dispose();
-                _backgroundCacheMonitoringCts = null;
+                try
+                {
+                    monitoringCts.Cancel();
+                }
+                finally
+                {
+                    monitoringCts.Dispose();
+                }
             }
         }
 
@@ -810,8 +815,9 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.Listeners
             }
         }
 
-        private async Task MonitorCache(CancellationToken backgroundCancellationToken)
+        private async Task MonitorCache(CancellationTokenSource monitoringCts)
         {
+            var backgroundCancellationToken = monitoringCts.Token;
             var acquiredSemaphore = false;
             try
             {
@@ -842,23 +848,30 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.Listeners
                             _monitoringCycleReceiveActions,
                             _client.Value);
 
-        await TriggerWithMessagesInternal(triggerMessages, input, _monitoringCycleReceiver, _monitoringCycleReceiveActions, _monitoringCycleMessageActions, backgroundCancellationToken).ConfigureAwait(false);
+                    await TriggerWithMessagesInternal(triggerMessages, input, _monitoringCycleReceiver, _monitoringCycleReceiveActions, _monitoringCycleMessageActions, backgroundCancellationToken).ConfigureAwait(false);
                 }
                 else
                 {
                     _logger.LogDebug($"Service Bus Listener has waited MaxWaitTime since last invocation but there are no messages still being held.");
                 }
-
-                // After one wait cycle, cancel the background task cancellation token source. It can be assumed that there will never be more than the
-                // minimum batch size number of messages in the cache. The monitoring cycle will be restarted by the receive batch loop if needed.
-                CancelExistingMonitoringTasks();
             }
             catch (OperationCanceledException)
+                when (backgroundCancellationToken.IsCancellationRequested)
             {
-                // Do nothing.
+                // The receive loop or listener shutdown canceled this cycle.
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"An unhandled exception occurred in the message batch cache monitor ({_details.Value}).");
             }
             finally
             {
+                // A canceled cycle must not clear the source of a replacement cycle.
+                if (Interlocked.CompareExchange(ref _backgroundCacheMonitoringCts, null, monitoringCts) == monitoringCts)
+                {
+                    monitoringCts.Dispose();
+                }
+
                 if (acquiredSemaphore)
                 {
                     _cachedMessagesGuard.Release();

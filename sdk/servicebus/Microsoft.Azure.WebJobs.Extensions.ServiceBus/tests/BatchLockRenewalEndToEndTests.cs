@@ -14,6 +14,7 @@ using Microsoft.Azure.WebJobs.Host.TestCommon;
 using Microsoft.Azure.WebJobs.ServiceBus;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using NUnit.Framework;
 
 namespace Microsoft.Azure.WebJobs.Host.EndToEndTests
@@ -24,6 +25,8 @@ namespace Microsoft.Azure.WebJobs.Host.EndToEndTests
     {
         private static TimeSpan s_processingTime;
         private static TaskCompletionSource<bool> s_completed;
+        private static TaskCompletionSource<bool> s_firstLockExpired;
+        private static TaskCompletionSource<bool> s_nextBatchSettled;
 
         [TestCase(false, 15, 25, 0)]
         [TestCase(true, 15, 25, 0)]
@@ -71,6 +74,70 @@ namespace Microsoft.Azure.WebJobs.Host.EndToEndTests
             }
         }
 
+        [Test]
+        public async Task SparseBatchRecoversAfterBrokerRejectsExpiredSettlement()
+        {
+            string connection = ServiceBusTestEnvironment.Instance.ServiceBusConnectionString;
+            var administration = new ServiceBusAdministrationClient(connection);
+            string queueName = $"batch-recovery-{Guid.NewGuid():N}";
+            await administration.CreateQueueAsync(new CreateQueueOptions(queueName)
+            {
+                LockDuration = TimeSpan.FromSeconds(10),
+                MaxDeliveryCount = 1
+            });
+            try
+            {
+                s_firstLockExpired = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                s_nextBatchSettled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                var logger = new TestLoggerProvider();
+                var batchWait = TimeSpan.FromSeconds(1);
+                using var host = BuildRecoveryHost(connection, queueName, batchWait, logger);
+                await using var client = new ServiceBusClient(connection);
+                await using var sender = client.CreateSender(queueName);
+                await host.StartAsync();
+                try
+                {
+                    await sender.SendMessageAsync(new ServiceBusMessage("first"));
+                    await s_firstLockExpired.Task.TimeoutAfter(TimeSpan.FromSeconds(45));
+                    await sender.SendMessageAsync(new ServiceBusMessage("next"));
+                    await s_nextBatchSettled.Task.TimeoutAfter(batchWait + TimeSpan.FromSeconds(10));
+                    Assert.IsTrue(logger.GetAllLogMessages().Any(entry =>
+                        entry.Exception is ServiceBusException { Reason: ServiceBusFailureReason.MessageLockLost } &&
+                        entry.FormattedMessage?.Contains("message batch cache monitor") == true));
+                }
+                finally
+                {
+                    await host.StopAsync();
+                }
+            }
+            finally
+            {
+                await administration.DeleteQueueAsync(queueName);
+            }
+        }
+
+        internal static IHost BuildRecoveryHost(string connection, string queueName, TimeSpan batchWait,
+            TestLoggerProvider logger, bool disableTrigger = false)
+            => new HostBuilder()
+                .ConfigureAppConfiguration(configuration => configuration.AddInMemoryCollection(
+                    new Dictionary<string, string>
+                    {
+                        ["AzureWebJobsServiceBus"] = connection,
+                        ["batch-recovery-queue"] = queueName,
+                        ["AzureWebJobs.RunAsync.Disabled"] = disableTrigger.ToString()
+                    }))
+                .ConfigureLogging(logging => logging.AddProvider(logger))
+                .ConfigureDefaultTestHost<BatchRecoveryJob>(webJobs => webJobs.AddServiceBus(options =>
+                {
+                    options.AutoCompleteMessages = true;
+                    options.MaxMessageBatchSize = 2;
+                    options.MinMessageBatchSize = 2;
+                    options.MaxBatchWaitTime = batchWait;
+                    options.MaxAutoLockRenewalDuration = TimeSpan.Zero;
+                    options.PrefetchCount = 0;
+                }))
+                .Build();
+
         internal static IHost BuildHost(bool sessions, string connection, string queueName, int batchWaitSeconds, bool disableTrigger = false)
         {
             var builder = new HostBuilder().ConfigureAppConfiguration(configuration => configuration.AddInMemoryCollection(
@@ -116,6 +183,31 @@ namespace Microsoft.Azure.WebJobs.Host.EndToEndTests
                 ServiceBusSessionMessageActions sessionActions,
                 CancellationToken cancellationToken)
                 => ProcessAsync(messages, sessionActions, cancellationToken);
+        }
+
+        public class BatchRecoveryJob
+        {
+            public static async Task RunAsync(
+                [ServiceBusTrigger("%batch-recovery-queue%")] ServiceBusReceivedMessage[] messages,
+                ServiceBusMessageActions messageActions,
+                CancellationToken cancellationToken)
+            {
+                var message = messages.Single();
+                if (message.Body.ToString() == "first")
+                {
+                    var remaining = message.LockedUntil - DateTimeOffset.UtcNow + TimeSpan.FromSeconds(1);
+                    if (remaining > TimeSpan.Zero)
+                    {
+                        await Task.Delay(remaining, cancellationToken);
+                    }
+                    s_firstLockExpired.TrySetResult(true);
+                }
+                else
+                {
+                    await messageActions.CompleteMessageAsync(message, cancellationToken);
+                    s_nextBatchSettled.TrySetResult(true);
+                }
+            }
         }
 
         private static async Task ProcessAsync(ServiceBusReceivedMessage[] messages, ServiceBusMessageActions actions, CancellationToken cancellationToken)

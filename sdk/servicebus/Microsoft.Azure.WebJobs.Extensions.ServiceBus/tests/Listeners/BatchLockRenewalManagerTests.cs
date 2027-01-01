@@ -280,6 +280,24 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.UnitTests.Listeners
             }
         }
 
+        [Test]
+        public async Task SparseBatchRecoveryHostStartsWithExternalWritesDisabled()
+        {
+            const string connection = "Endpoint=sb://test.servicebus.windows.net/;SharedAccessKeyName=test;SharedAccessKey=dGVzdA==";
+            var logger = new TestLoggerProvider();
+            using var host = BatchLockRenewalEndToEndTests.BuildRecoveryHost(
+                connection, "batch-recovery-qualification", TimeSpan.FromSeconds(1), logger, disableTrigger: true);
+            await host.StartAsync();
+            try
+            {
+                Assert.IsTrue(logger.GetAllLogMessages().Any(message => message.FormattedMessage.Contains("disabled")));
+            }
+            finally
+            {
+                await host.StopAsync();
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public async Task RenewalErrorsAreLoggedAndOnlyTransientErrorsRetry(bool transient)
