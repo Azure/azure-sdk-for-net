@@ -9,11 +9,11 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.ContainerService;
 
 namespace Azure.ResourceManager.ContainerService.Models
 {
-    /// <summary> Properties used to configure planned maintenance for a Managed Cluster. </summary>
     internal partial class MaintenanceConfigurationProperties : IJsonModel<MaintenanceConfigurationProperties>
     {
         /// <param name="data"> The data to parse. </param>
@@ -65,57 +65,6 @@ namespace Azure.ResourceManager.ContainerService.Models
             writer.WriteEndObject();
         }
 
-        /// <param name="writer"> The JSON writer. </param>
-        /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-            string format = options.Format == "W" ? ((IPersistableModel<MaintenanceConfigurationProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
-            {
-                throw new FormatException($"The model {nameof(MaintenanceConfigurationProperties)} does not support writing '{format}' format.");
-            }
-            if (Optional.IsCollectionDefined(TimesInWeek))
-            {
-                writer.WritePropertyName("timeInWeek"u8);
-                writer.WriteStartArray();
-                foreach (ContainerServiceTimeInWeek item in TimesInWeek)
-                {
-                    writer.WriteObjectValue(item, options);
-                }
-                writer.WriteEndArray();
-            }
-            if (Optional.IsCollectionDefined(NotAllowedTimes))
-            {
-                writer.WritePropertyName("notAllowedTime"u8);
-                writer.WriteStartArray();
-                foreach (ContainerServiceTimeSpan item in NotAllowedTimes)
-                {
-                    writer.WriteObjectValue(item, options);
-                }
-                writer.WriteEndArray();
-            }
-            if (Optional.IsDefined(MaintenanceWindow))
-            {
-                writer.WritePropertyName("maintenanceWindow"u8);
-                writer.WriteObjectValue(MaintenanceWindow, options);
-            }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
-            {
-                foreach (var item in _additionalBinaryDataProperties)
-                {
-                    writer.WritePropertyName(item.Key);
-#if NET6_0_OR_GREATER
-                    writer.WriteRawValue(item.Value);
-#else
-                    using (JsonDocument document = JsonDocument.Parse(item.Value))
-                    {
-                        JsonSerializer.Serialize(writer, document.RootElement);
-                    }
-#endif
-                }
-            }
-        }
-
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         MaintenanceConfigurationProperties IJsonModel<MaintenanceConfigurationProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
@@ -143,6 +92,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             }
             IList<ContainerServiceTimeInWeek> timesInWeek = default;
             IList<ContainerServiceTimeSpan> notAllowedTimes = default;
+            ResourceIdentifier maintenanceWindowId = default;
             ContainerServiceMaintenanceWindow maintenanceWindow = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -175,6 +125,15 @@ namespace Azure.ResourceManager.ContainerService.Models
                     notAllowedTimes = array;
                     continue;
                 }
+                if (prop.NameEquals("maintenanceWindowId"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    maintenanceWindowId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
                 if (prop.NameEquals("maintenanceWindow"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -189,7 +148,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MaintenanceConfigurationProperties(timesInWeek ?? new ChangeTrackingList<ContainerServiceTimeInWeek>(), notAllowedTimes ?? new ChangeTrackingList<ContainerServiceTimeSpan>(), maintenanceWindow, additionalBinaryDataProperties);
+            return new MaintenanceConfigurationProperties(timesInWeek ?? new ChangeTrackingList<ContainerServiceTimeInWeek>(), notAllowedTimes ?? new ChangeTrackingList<ContainerServiceTimeSpan>(), maintenanceWindowId, maintenanceWindow, additionalBinaryDataProperties);
         }
     }
 }
