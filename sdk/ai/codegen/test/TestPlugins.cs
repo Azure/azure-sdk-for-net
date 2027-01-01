@@ -11,10 +11,12 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
+using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.SourceInput;
+using Microsoft.TypeSpec.Generator.Statements;
 using NUnit.Framework;
 
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
@@ -130,6 +132,58 @@ public class TestPlugins
                 usesEnum ? Does.EndWith(".Live") : Is.EqualTo("\"live\""));
         }
 
+        [TestCase("VoiceAgentBaseDefinition", false)]
+        [TestCase("VoiceAgentLiveDefinition", false)]
+        [TestCase("VoiceAgentDefinition", false)]
+        [TestCase("VoiceAgentDefinition", true)]
+        public void VoiceFactoriesOmitTelephonyAndForwardArgumentsInConstructorOrder(string name, bool preview)
+        {
+            string[] published = name switch
+            {
+                "VoiceAgentBaseDefinition" => ["contentFilterConfiguration", "instructions", "structuredInputs", "store"],
+                "VoiceAgentLiveDefinition" => ["contentFilterConfiguration", "instructions", "structuredInputs", "store",
+                    "model", "greeting", "audio", "delegation"],
+                _ => ["contentFilterConfiguration", "modelType", "model", "conversationEngine", "instructions",
+                    "greeting", "audio", "outputModalities", "internalMaxOutputTokens", "include", "interimResponse",
+                    "avatar", "tools", "internalToolChoice", "parallelToolCalls", "structuredInputs",
+                    "subagentConfiguration", "store", "soundscape"]
+            };
+            bool realtime = name == "VoiceAgentDefinition";
+            string[] fields = realtime
+                ? ["kind", "store", "telephony", .. published.Where(p => p != "store"), "postCall"]
+                : [.. published.Take(3), "telephony", .. published.Skip(3)];
+            var input = InputFactory.Model(name, "Azure.AI.Projects.Agents",
+                fields.Select(p => InputFactory.Property(p, InputPrimitiveType.String, false, p)).ToArray());
+            var generator = new TestGenerator(new SourceInputModel(null, null));
+
+            WithGenerator(generator, () =>
+            {
+                var model = generator.TypeFactory.CreateModel(input)!;
+                var factory = generator.TypeFactory.CreateModelFactory([input])!;
+                new TestVisitor().ConfigureFactory(input, model, factory);
+                var method = factory.Methods.Single(m => m.Signature.Parameters.Any(p => p.Name == "postCall") == preview);
+                string[] expected = preview ? [.. published, "postCall"] : published;
+                Assert.That(method.Signature.Parameters.Select(p => p.Name), Is.EqualTo(expected));
+
+                var result = (ExpressionStatement)method.BodyStatements!.Last();
+                var instance = (NewInstanceExpression)((KeywordExpression)result.Expression).Expression!;
+                var overload = model.Constructors.Single(c => c.Signature.Initializer is { IsBase: false }
+                    && c.Signature.Parameters.Count == instance.Parameters.Count);
+                var full = model.FullConstructor.Signature.Parameters.Select(p => p.Name).ToArray();
+                var retained = full.Where(p => p != "telephony" && (preview || p != "postCall")).ToArray();
+                Assert.That(overload.Signature.Parameters.Select(p => p.Name), Is.EqualTo(retained));
+                Assert.That(instance.Parameters.Select(p => p.ToDisplayString()), Is.EqualTo(retained.Select(p => p switch
+                {
+                    "kind" => "\"voice\"",
+                    "additionalBinaryDataProperties" => realtime ? "null" : "additionalBinaryDataProperties: null",
+                    _ => p
+                })));
+                Assert.That(overload.Signature.Initializer!.Arguments.Select(a => a.ToDisplayString()),
+                    Is.EqualTo(full.Select(p => retained.Contains(p) ? p : "null")));
+                return true;
+            });
+        }
+
         private enum TestSubProtocol
         {
             Realtime,
@@ -170,6 +224,15 @@ public class TestPlugins
             public static void ConfigureInput(InputNamespace input) => Configure(input);
             public static bool IsEvent(InputModelType model) => IsNativeEvent(model);
             public PropertyProvider ConfigureProperty(PropertyProvider property) => PreVisitProperty(null!, property);
+            public void ConfigureFactory(InputModelType input, ModelProvider model, ModelFactoryProvider factory)
+            {
+                PreVisitModel(input, model);
+                VisitType(factory);
+                foreach (var method in factory.Methods)
+                {
+                    VisitMethod(method);
+                }
+            }
         }
     }
 

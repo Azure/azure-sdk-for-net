@@ -212,6 +212,26 @@ public class VoiceAgentContractCompatibilityTests
     }
 
     [Test]
+    public void VoiceFactoriesKeepPublishedSignaturesWhenPreviewPropertiesAreAdded()
+    {
+        MethodInfo[] factories = typeof(ProjectsAgentsModelFactory).GetMethods();
+        var realtime = factories.Where(method => method.Name == nameof(ProjectsAgentsModelFactory.VoiceAgentDefinition))
+            .Select(method => method.GetParameters()).ToArray();
+        var baseFactory = factories.Single(method => method.Name == nameof(ProjectsAgentsModelFactory.VoiceAgentBaseDefinition));
+        var live = factories.Single(method => method.Name == nameof(ProjectsAgentsModelFactory.VoiceAgentLiveDefinition));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(baseFactory.GetParameters().Select(p => p.Name),
+                Is.EqualTo(new[] { "contentFilterConfiguration", "instructions", "structuredInputs", "store" }));
+            Assert.That(live.GetParameters().Select(p => p.Name),
+                Is.EqualTo(new[] { "contentFilterConfiguration", "instructions", "structuredInputs", "store", "model", "greeting", "audio", "delegation" }));
+            Assert.That(realtime.Select(parameters => parameters.Length), Is.EquivalentTo(new[] { 19, 20 }));
+            Assert.That(realtime.Single(parameters => parameters.Length == 20)[^1].Name, Is.EqualTo("postCall"));
+        });
+    }
+
+    [Test]
     [Ignore("Reolve the issue with the experimental types.")]
     public void RealtimeModelFactorySeparatesGaAndPreviewSignatures()
     {
