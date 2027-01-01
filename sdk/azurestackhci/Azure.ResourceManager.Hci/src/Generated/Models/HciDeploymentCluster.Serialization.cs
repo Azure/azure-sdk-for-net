@@ -109,6 +109,16 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("clusterPattern"u8);
                 writer.WriteStringValue(ClusterPattern.Value.ToString());
             }
+            if (Optional.IsDefined(WitnessLunId))
+            {
+                writer.WritePropertyName("witnessLunId"u8);
+                writer.WriteStringValue(WitnessLunId);
+            }
+            if (Optional.IsDefined(UseManagedIdentityForWitness))
+            {
+                writer.WritePropertyName("useManagedIdentityForWitness"u8);
+                writer.WriteBooleanValue(UseManagedIdentityForWitness.Value);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -158,6 +168,8 @@ namespace Azure.ResourceManager.Hci.Models
             string azureServiceEndpoint = default;
             HardwareClass? hardwareClass = default;
             ClusterPattern? clusterPattern = default;
+            string witnessLunId = default;
+            bool? useManagedIdentityForWitness = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -204,6 +216,20 @@ namespace Azure.ResourceManager.Hci.Models
                     clusterPattern = new ClusterPattern(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("witnessLunId"u8))
+                {
+                    witnessLunId = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("useManagedIdentityForWitness"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    useManagedIdentityForWitness = prop.Value.GetBoolean();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -217,6 +243,8 @@ namespace Azure.ResourceManager.Hci.Models
                 azureServiceEndpoint,
                 hardwareClass,
                 clusterPattern,
+                witnessLunId,
+                useManagedIdentityForWitness,
                 additionalBinaryDataProperties);
         }
     }

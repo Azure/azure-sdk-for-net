@@ -382,6 +382,16 @@ namespace Azure.ResourceManager.Hci
             }
         }
 
+        /// <summary> Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource. </summary>
+        [WirePath("properties.confidentialVmProperties")]
+        public ConfidentialVmProperties ConfidentialVmProperties
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ConfidentialVmProperties;
+            }
+        }
+
         /// <summary> Software Defined Networking Properties of the cluster. </summary>
         [WirePath("properties.sdnProperties")]
         public ClusterSdnProperties SdnProperties
@@ -423,6 +433,16 @@ namespace Azure.ResourceManager.Hci
             get
             {
                 return Properties is null ? default : Properties.StorageType;
+            }
+        }
+
+        /// <summary> Indicates this cluster uses a managed identity (MSI / passwordless) cloud witness rather than a storage account access key. </summary>
+        [WirePath("properties.useManagedIdentityForWitness")]
+        public bool? UseManagedIdentityForWitness
+        {
+            get
+            {
+                return Properties is null ? default : Properties.UseManagedIdentityForWitness;
             }
         }
 

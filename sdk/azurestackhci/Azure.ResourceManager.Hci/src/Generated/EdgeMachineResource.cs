@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Hci
         internal EdgeMachineResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _edgeMachinesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Hci", ResourceType.Namespace, Diagnostics);
-            _edgeMachinesRestClient = new EdgeMachines(_edgeMachinesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/edgeMachines", out string edgeMachinesApiVersionOverride) ? edgeMachinesApiVersionOverride : "2026-10-01");
+            _edgeMachinesRestClient = new EdgeMachines(_edgeMachinesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/edgeMachines", out string edgeMachinesApiVersionOverride) ? edgeMachinesApiVersionOverride : "2027-01-01");
             ValidateResourceId(id);
         }
 
@@ -106,7 +106,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -419,7 +419,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -519,7 +519,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -569,7 +569,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -618,7 +618,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -677,7 +677,7 @@ namespace Azure.ResourceManager.Hci
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1026,6 +1026,39 @@ namespace Azure.ResourceManager.Hci
             Argument.AssertNotNullOrEmpty(jobsName, nameof(jobsName));
 
             return GetEdgeMachineJobs().Get(jobsName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of EdgeMachineGpus in the <see cref="EdgeMachineResource"/>. </summary>
+        /// <returns> An object representing collection of EdgeMachineGpus and their operations over a EdgeMachineGpuResource. </returns>
+        public virtual EdgeMachineGpuCollection GetEdgeMachineGpus()
+        {
+            return GetCachedClient(client => new EdgeMachineGpuCollection(client, Id));
+        }
+
+        /// <summary> Get a specific GPU on an Edge Machine. </summary>
+        /// <param name="gpuName"> The name of the EdgeMachineGpu. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="gpuName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="gpuName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<EdgeMachineGpuResource>> GetEdgeMachineGpuAsync(string gpuName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(gpuName, nameof(gpuName));
+
+            return await GetEdgeMachineGpus().GetAsync(gpuName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Get a specific GPU on an Edge Machine. </summary>
+        /// <param name="gpuName"> The name of the EdgeMachineGpu. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="gpuName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="gpuName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<EdgeMachineGpuResource> GetEdgeMachineGpu(string gpuName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(gpuName, nameof(gpuName));
+
+            return GetEdgeMachineGpus().Get(gpuName, cancellationToken);
         }
 
         /// <summary> Gets a collection of EdgeMachineNetworkAdapters in the <see cref="EdgeMachineResource"/>. </summary>

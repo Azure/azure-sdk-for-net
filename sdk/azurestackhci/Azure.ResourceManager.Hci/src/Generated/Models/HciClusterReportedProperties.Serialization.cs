@@ -154,6 +154,11 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("hardwareClass"u8);
                 writer.WriteStringValue(HardwareClass.Value.ToString());
             }
+            if (options.Format != "W" && Optional.IsDefined(LocalAvailabilityZoneCount))
+            {
+                writer.WritePropertyName("localAvailabilityZoneCount"u8);
+                writer.WriteNumberValue(LocalAvailabilityZoneCount.Value);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -209,6 +214,7 @@ namespace Azure.ResourceManager.Hci.Models
             string manufacturer = default;
             OemActivation? oemActivation = default;
             HardwareClass? hardwareClass = default;
+            int? localAvailabilityZoneCount = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -334,6 +340,15 @@ namespace Azure.ResourceManager.Hci.Models
                     hardwareClass = new HardwareClass(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("localAvailabilityZoneCount"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    localAvailabilityZoneCount = prop.Value.GetInt32();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -353,6 +368,7 @@ namespace Azure.ResourceManager.Hci.Models
                 manufacturer,
                 oemActivation,
                 hardwareClass,
+                localAvailabilityZoneCount,
                 additionalBinaryDataProperties);
         }
     }

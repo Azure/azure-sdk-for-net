@@ -23,6 +23,8 @@ namespace Azure.ResourceManager.Hci.Models
         private const string RevokeInProgressValue = "RevokeInProgress";
         /// <summary> The last operation completed successfully. </summary>
         private const string SucceededValue = "Succeeded";
+        /// <summary> The last operation succeeded on some nodes but failed on others. </summary>
+        private const string PartiallySucceededValue = "PartiallySucceeded";
         /// <summary> The last operation failed. </summary>
         private const string FailedValue = "Failed";
 
@@ -47,6 +49,9 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> The last operation completed successfully. </summary>
         public static RemoteSupportProvisioningState Succeeded { get; } = new RemoteSupportProvisioningState(SucceededValue);
+
+        /// <summary> The last operation succeeded on some nodes but failed on others. </summary>
+        public static RemoteSupportProvisioningState PartiallySucceeded { get; } = new RemoteSupportProvisioningState(PartiallySucceededValue);
 
         /// <summary> The last operation failed. </summary>
         public static RemoteSupportProvisioningState Failed { get; } = new RemoteSupportProvisioningState(FailedValue);

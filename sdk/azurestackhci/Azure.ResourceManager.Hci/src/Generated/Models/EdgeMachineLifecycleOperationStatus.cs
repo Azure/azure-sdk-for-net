@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.Hci.Models
         private const string InProgressValue = "InProgress";
         /// <summary> Operation has completed successfully. </summary>
         private const string CompletedValue = "Completed";
+        /// <summary> Operation was skipped. </summary>
+        private const string SkippedValue = "Skipped";
         /// <summary> Operation has failed. </summary>
         private const string FailedValue = "Failed";
 
@@ -42,6 +44,9 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Operation has completed successfully. </summary>
         public static EdgeMachineLifecycleOperationStatus Completed { get; } = new EdgeMachineLifecycleOperationStatus(CompletedValue);
+
+        /// <summary> Operation was skipped. </summary>
+        public static EdgeMachineLifecycleOperationStatus Skipped { get; } = new EdgeMachineLifecycleOperationStatus(SkippedValue);
 
         /// <summary> Operation has failed. </summary>
         public static EdgeMachineLifecycleOperationStatus Failed { get; } = new EdgeMachineLifecycleOperationStatus(FailedValue);

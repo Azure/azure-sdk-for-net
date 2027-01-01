@@ -230,6 +230,30 @@ namespace Azure.ResourceManager.Hci.Mocking
             return new ClusterJobResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="HciClusterCapacitySettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HciClusterCapacitySettingResource"/> object. </returns>
+        public virtual HciClusterCapacitySettingResource GetHciClusterCapacitySettingResource(ResourceIdentifier id)
+        {
+            return new HciClusterCapacitySettingResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineGpuResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineGpuResource"/> object. </returns>
+        public virtual EdgeMachineGpuResource GetEdgeMachineGpuResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineGpuResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineGpuJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineGpuJobResource"/> object. </returns>
+        public virtual EdgeMachineGpuJobResource GetEdgeMachineGpuJobResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineGpuJobResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="EdgeMachineNetworkAdapterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="EdgeMachineNetworkAdapterResource"/> object. </returns>

@@ -114,6 +114,11 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("architecture"u8);
                 writer.WriteStringValue(Architecture.Value.ToString());
             }
+            if (options.Format != "W" && Optional.IsDefined(LogicalCoreCount))
+            {
+                writer.WritePropertyName("logicalCoreCount"u8);
+                writer.WriteNumberValue(LogicalCoreCount.Value);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -164,6 +169,7 @@ namespace Azure.ResourceManager.Hci.Models
             string serialNumber = default;
             string processorType = default;
             HciCpuArchitecture? architecture = default;
+            long? logicalCoreCount = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -223,6 +229,15 @@ namespace Azure.ResourceManager.Hci.Models
                     architecture = new HciCpuArchitecture(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("logicalCoreCount"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    logicalCoreCount = prop.Value.GetInt64();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -237,6 +252,7 @@ namespace Azure.ResourceManager.Hci.Models
                 serialNumber,
                 processorType,
                 architecture,
+                logicalCoreCount,
                 additionalBinaryDataProperties);
         }
     }

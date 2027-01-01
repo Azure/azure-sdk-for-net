@@ -32,11 +32,12 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="storageProfile"> Storage related information for edge machine. </param>
         /// <param name="sbeDeploymentPackageInfo"> Solution builder extension (SBE) deployment package information. </param>
         /// <param name="extensionProfile"> Extension details for edge machine. </param>
+        /// <param name="confidentialVmProfile"> CVM (Confidential VM) support details for the edge machine. </param>
         /// <param name="workloadInventory"> Read-only Hyper-V VM inventory reported by the device management extension for VMs visible on this node. </param>
         /// <param name="workloadInventoryLastUpdatedOn"> Last time the device management extension refreshed the local Hyper-V workload inventory. </param>
         /// <param name="storageInitiators"> Storage fabric initiator ports (iSCSI or Fibre Channel) discovered on the edge machine. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn, EdgeMachineNetworkProfile networkProfile, HciDeploymentOSProfile osProfile, HciDeploymentHardwareProfile hardwareProfile, StorageProfile storageProfile, SbeDeploymentPackageInfo sbeDeploymentPackageInfo, ExtensionProfile extensionProfile, IReadOnlyList<EdgeMachineWorkloadInventoryItem> workloadInventory, DateTimeOffset? workloadInventoryLastUpdatedOn, IReadOnlyList<StorageInitiator> storageInitiators, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn, EdgeMachineNetworkProfile networkProfile, HciDeploymentOSProfile osProfile, HciDeploymentHardwareProfile hardwareProfile, EdgeMachineStorageProfile storageProfile, SbeDeploymentPackageInfo sbeDeploymentPackageInfo, ExtensionProfile extensionProfile, ConfidentialVmProfile confidentialVmProfile, IReadOnlyList<EdgeMachineWorkloadInventoryItem> workloadInventory, DateTimeOffset? workloadInventoryLastUpdatedOn, IReadOnlyList<StorageInitiator> storageInitiators, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LastUpdatedOn = lastUpdatedOn;
             NetworkProfile = networkProfile;
@@ -45,6 +46,7 @@ namespace Azure.ResourceManager.Hci.Models
             StorageProfile = storageProfile;
             SbeDeploymentPackageInfo = sbeDeploymentPackageInfo;
             ExtensionProfile = extensionProfile;
+            ConfidentialVmProfile = confidentialVmProfile;
             WorkloadInventory = workloadInventory;
             WorkloadInventoryLastUpdatedOn = workloadInventoryLastUpdatedOn;
             StorageInitiators = storageInitiators;
@@ -69,7 +71,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Storage related information for edge machine. </summary>
         [WirePath("storageProfile")]
-        internal StorageProfile StorageProfile { get; }
+        public EdgeMachineStorageProfile StorageProfile { get; }
 
         /// <summary> Solution builder extension (SBE) deployment package information. </summary>
         [WirePath("sbeDeploymentPackageInfo")]
@@ -78,6 +80,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> Extension details for edge machine. </summary>
         [WirePath("extensionProfile")]
         internal ExtensionProfile ExtensionProfile { get; }
+
+        /// <summary> CVM (Confidential VM) support details for the edge machine. </summary>
+        [WirePath("confidentialVmProfile")]
+        public ConfidentialVmProfile ConfidentialVmProfile { get; }
 
         /// <summary> Read-only Hyper-V VM inventory reported by the device management extension for VMs visible on this node. </summary>
         [WirePath("workloadInventory")]
@@ -90,16 +96,6 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> Storage fabric initiator ports (iSCSI or Fibre Channel) discovered on the edge machine. </summary>
         [WirePath("storageInitiators")]
         public IReadOnlyList<StorageInitiator> StorageInitiators { get; }
-
-        /// <summary> Number of storage disks in the device with $CanPool as true. </summary>
-        [WirePath("storageProfile.poolableDisksCount")]
-        public long? StoragePoolableDisksCount
-        {
-            get
-            {
-                return StorageProfile is null ? default : StorageProfile.PoolableDisksCount;
-            }
-        }
 
         /// <summary> List of Arc extensions installed on edge device. </summary>
         [WirePath("extensionProfile.extensions")]
