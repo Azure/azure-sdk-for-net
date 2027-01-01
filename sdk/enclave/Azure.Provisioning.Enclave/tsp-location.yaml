@@ -1,6 +1,6 @@
 directory: specification/mission/resource-manager/Microsoft.Mission/Mission
-commit: f2889c1a911e711213fc32e7672315cbdd1013f7
+commit: 262a4df171c9c85a3906cf822f95775b53cbb335
 repo: Azure/azure-rest-api-specs
-additionalDirectories:
+additionalDirectories: 
 
-emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json

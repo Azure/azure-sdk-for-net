@@ -24,6 +24,7 @@ namespace Azure.Provisioning.Enclave
         private BicepValue<CommunityPropertiesPolicyOverride> _policyOverride;
         private BicepList<VirtualEnclaveRoleAssignmentItem> _communityRoleAssignments;
         private BicepValue<VirtualEnclaveFirewallSku> _firewallSku;
+        private BicepValue<SubnetJoinPolicyMode> _subnetJoinPolicyMode;
         private VirtualEnclaveBaseApprovalSettings _granularApprovalSettings;
         private VirtualEnclaveMaintenanceModeConfiguration _maintenanceModeConfiguration;
         private BicepList<VirtualEnclaveDedicatedHub> _dedicatedHubList;
@@ -165,6 +166,21 @@ namespace Azure.Provisioning.Enclave
             }
         }
 
+        /// <summary> Gets or sets the SubnetJoinPolicyMode. </summary>
+        public BicepValue<SubnetJoinPolicyMode> SubnetJoinPolicyMode
+        {
+            get
+            {
+                Initialize();
+                return _subnetJoinPolicyMode;
+            }
+            set
+            {
+                Initialize();
+                _subnetJoinPolicyMode.Assign(value);
+            }
+        }
+
         /// <summary> Gets or sets the GranularApprovalSettings. </summary>
         public VirtualEnclaveBaseApprovalSettings GranularApprovalSettings
         {
@@ -258,6 +274,7 @@ namespace Azure.Provisioning.Enclave
             _policyOverride = DefineProperty<CommunityPropertiesPolicyOverride>(nameof(PolicyOverride), new string[] { "policyOverride" });
             _communityRoleAssignments = DefineListProperty<VirtualEnclaveRoleAssignmentItem>(nameof(CommunityRoleAssignments), new string[] { "communityRoleAssignments" });
             _firewallSku = DefineProperty<VirtualEnclaveFirewallSku>(nameof(FirewallSku), new string[] { "firewallSku" });
+            _subnetJoinPolicyMode = DefineProperty<SubnetJoinPolicyMode>(nameof(SubnetJoinPolicyMode), new string[] { "subnetJoinPolicyMode" });
             _granularApprovalSettings = DefineModelProperty<VirtualEnclaveBaseApprovalSettings>(nameof(GranularApprovalSettings), new string[] { "approvalSettings" });
             _maintenanceModeConfiguration = DefineModelProperty<VirtualEnclaveMaintenanceModeConfiguration>(nameof(MaintenanceModeConfiguration), new string[] { "maintenanceModeConfiguration" });
             _dedicatedHubList = DefineListProperty<VirtualEnclaveDedicatedHub>(nameof(DedicatedHubList), new string[] { "dedicatedHubList" }, isOutput: true);
