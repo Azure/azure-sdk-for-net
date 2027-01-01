@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -26,7 +25,7 @@ namespace Azure.Provisioning.Maps
         /// <summary> Creates a new MapsPrivateLinkResource. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal MapsPrivateLinkResource(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Maps/accounts/privateLinkResources", resourceVersion ?? "2025-10-01-preview")
+        internal MapsPrivateLinkResource(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Maps/accounts/privateLinkResources", resourceVersion ?? "2026-12-01")
         {
         }
 
@@ -150,9 +149,8 @@ namespace Azure.Provisioning.Maps
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-10-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_10_01_PREVIEW = "2025-10-01-preview";
+            /// <summary> API version "2026-12-01". </summary>
+            public static readonly string V2026_12_01 = "2026-12-01";
         }
     }
 }

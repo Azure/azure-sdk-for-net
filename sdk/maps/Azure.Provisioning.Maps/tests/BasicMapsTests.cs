@@ -18,7 +18,7 @@ public class BasicMapsTests
                 Infrastructure infra = new();
 
                 MapsAccount account =
-                    new(nameof(account), MapsAccount.ResourceVersions.V2025_10_01_PREVIEW)
+                    new(nameof(account), MapsAccount.ResourceVersions.V2026_12_01)
                     {
                         Tags = { ["environment"] = "test" },
                         Properties = new MapsAccountProperties { DisableLocalAuth = true },
@@ -33,7 +33,7 @@ public class BasicMapsTests
     }
 
     [Test]
-    [Description("https://learn.microsoft.com/azure/templates/microsoft.maps/2025-10-01-preview/accounts")]
+    [Description("https://learn.microsoft.com/azure/templates/microsoft.maps/accounts")]
     public async Task CreateMapsAccount()
     {
         await using Trycep test = CreateMapsAccountTest();
@@ -42,7 +42,7 @@ public class BasicMapsTests
             @description('The location for the resource(s) to be deployed.')
             param location string = resourceGroup().location
 
-            resource account 'Microsoft.Maps/accounts@2025-10-01-preview' = {
+            resource account 'Microsoft.Maps/accounts@2026-12-01' = {
               name: take('account-${uniqueString(resourceGroup().id)}', 24)
               location: location
               kind: 'Gen2'

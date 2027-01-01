@@ -12,7 +12,7 @@ public class BasicLiveMapsTests(bool async)
     : ProvisioningTestBase(async /*, skipTools: true, skipLiveCalls: true */)
 {
     [Test]
-    [Description("https://learn.microsoft.com/azure/templates/microsoft.maps/2025-10-01-preview/accounts")]
+    [Description("https://learn.microsoft.com/azure/templates/microsoft.maps/accounts")]
     [LiveOnly]
     public async Task CreateMapsAccount()
     {
