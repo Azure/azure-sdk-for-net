@@ -12,8 +12,8 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
-    // The regenerated model factory follows the latest TypeSpec model graph, but the GA package exposed overloads using older flattened parameters and enum types; keep those overloads here so callers can recompile without ApiCompat breaks.
-    // Suppress the corresponding generated overloads only where the generated all-optional signatures would be source-ambiguous with the preserved GA overloads that differ by nested collection interface types.
+    // The regenerated model factory follows the latest TypeSpec model graph, but earlier packages exposed overloads using older flattened parameters and enum types; keep those overloads here so callers can recompile.
+    // Suppress the corresponding generated overloads only where the generated all-optional signatures would be source-ambiguous with the preserved overloads that differ by nested collection interface types.
     [CodeGenSuppress(
         "SecurityAlertsSuppressionRuleData",
         typeof(ResourceIdentifier),
@@ -38,14 +38,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static DefenderCspmGcpOffering DefenderCspmGcpOffering(string description = default)
         {
             return new DefenderCspmGcpOffering(
-                OfferingType.DefenderCspmGcp,
-                description,
-                new ChangeTrackingDictionary<string, BinaryData>(),
-                default,
-                default,
-                default,
-                default,
-                default);
+                offeringType: OfferingType.DefenderCspmGcp,
+                description: description,
+                additionalBinaryDataProperties: new ChangeTrackingDictionary<string, BinaryData>(),
+                ciemDiscovery: default,
+                ciem: default,
+                vmScanners: default,
+                dataSensitivityDiscovery: default,
+                mdcContainersImageAssessment: default,
+                mdcContainersAgentlessDiscoveryK8S: default);
         }
 
         /// <summary> Initializes a new instance of <see cref="SecurityCenter.IngestionSettingData"/>. </summary>
@@ -70,21 +71,24 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static DefenderForContainersAwsOffering DefenderForContainersAwsOffering(string description = default, string kubernetesServiceCloudRoleArn = default, string kubernetesDataCollectionCloudRoleArn = default, string cloudRoleArn = default, string kinesisToS3CloudRoleArn = default, string containerVulnerabilityAssessmentCloudRoleArn = default, string containerVulnerabilityAssessmentTaskCloudRoleArn = default, bool? enableAuditLogsAutoProvisioning = default, bool? enableDefenderAgentAutoProvisioning = default, long? kubeAuditRetentionTime = default, string dataCollectionExternalId = default)
         {
             return new DefenderForContainersAwsOffering(
-                OfferingType.DefenderForContainersAws,
-                description,
-                new ChangeTrackingDictionary<string, BinaryData>(),
-                kubernetesServiceCloudRoleArn is null ? default : new DefenderForContainersAwsOfferingKubernetesService { CloudRoleArn = kubernetesServiceCloudRoleArn },
-                kubernetesDataCollectionCloudRoleArn is null ? default : new DefenderForContainersAwsOfferingKubernetesDataCollection { CloudRoleArn = kubernetesDataCollectionCloudRoleArn },
-                cloudRoleArn is null ? default : new DefenderForContainersAwsOfferingCloudWatchToKinesis { CloudRoleArn = cloudRoleArn },
-                kinesisToS3CloudRoleArn is null ? default : new DefenderForContainersAwsOfferingKinesisToS3 { CloudRoleArn = kinesisToS3CloudRoleArn },
-                enableAuditLogsAutoProvisioning,
-                enableDefenderAgentAutoProvisioning,
-                default,
-                kubeAuditRetentionTime,
-                dataCollectionExternalId,
-                default,
-                default,
-                default);
+                offeringType: OfferingType.DefenderForContainersAws,
+                description: description,
+                additionalBinaryDataProperties: new ChangeTrackingDictionary<string, BinaryData>(),
+                kubernetesService: kubernetesServiceCloudRoleArn is null ? default : new DefenderForContainersAwsOfferingKubernetesService { CloudRoleArn = kubernetesServiceCloudRoleArn },
+                kubernetesDataCollection: kubernetesDataCollectionCloudRoleArn is null ? default : new DefenderForContainersAwsOfferingKubernetesDataCollection { CloudRoleArn = kubernetesDataCollectionCloudRoleArn },
+                cloudWatchToKinesis: cloudRoleArn is null ? default : new DefenderForContainersAwsOfferingCloudWatchToKinesis { CloudRoleArn = cloudRoleArn },
+                kinesisToS3: kinesisToS3CloudRoleArn is null ? default : new DefenderForContainersAwsOfferingKinesisToS3 { CloudRoleArn = kinesisToS3CloudRoleArn },
+                installationMethod: default,
+                isSecurityGatingEnabled: default,
+                isContainerAntiMalwareEnabled: default,
+                enableAuditLogsAutoProvisioning: enableAuditLogsAutoProvisioning,
+                enableDefenderAgentAutoProvisioning: enableDefenderAgentAutoProvisioning,
+                enablePolicyAgentAutoProvisioning: default,
+                kubeAuditRetentionTime: kubeAuditRetentionTime,
+                dataCollectionExternalId: dataCollectionExternalId,
+                mdcContainersImageAssessment: default,
+                mdcContainersAgentlessDiscoveryK8S: default,
+                vmScanners: default);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.GcpProjectDetails"/>. </summary>
