@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
@@ -19,6 +18,7 @@ namespace Azure.Provisioning.ServiceNetworking
         private BicepList<SubResource> _frontends;
         private BicepList<SubResource> _associations;
         private BicepList<SubResource> _securityPolicies;
+        private BicepList<SubResource> _privateEndpointConnections;
         private SecurityPolicyConfigurations _securityPolicyConfigurations;
         private BicepValue<ServiceNetworkingProvisioningState> _trafficControllerProvisioningState;
 
@@ -67,8 +67,18 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
+        /// <summary> Gets the PrivateEndpointConnections. </summary>
+        public BicepList<SubResource> PrivateEndpointConnections
+        {
+            get
+            {
+                Initialize();
+                return _privateEndpointConnections;
+            }
+        }
+
         /// <summary> Gets or sets the SecurityPolicyConfigurations. </summary>
-        internal SecurityPolicyConfigurations SecurityPolicyConfigurations
+        public SecurityPolicyConfigurations SecurityPolicyConfigurations
         {
             get
             {
@@ -92,23 +102,6 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
-        /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> WafSecurityPolicyId
-        {
-            get
-            {
-                return SecurityPolicyConfigurations is null ? default : SecurityPolicyConfigurations.WafSecurityPolicyId;
-            }
-            set
-            {
-                if (SecurityPolicyConfigurations is null)
-                {
-                    SecurityPolicyConfigurations = new SecurityPolicyConfigurations();
-                }
-                SecurityPolicyConfigurations.WafSecurityPolicyId = value;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for TrafficControllerProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -117,6 +110,7 @@ namespace Azure.Provisioning.ServiceNetworking
             _frontends = DefineListProperty<SubResource>(nameof(Frontends), new string[] { "frontends" }, isOutput: true);
             _associations = DefineListProperty<SubResource>(nameof(Associations), new string[] { "associations" }, isOutput: true);
             _securityPolicies = DefineListProperty<SubResource>(nameof(SecurityPolicies), new string[] { "securityPolicies" }, isOutput: true);
+            _privateEndpointConnections = DefineListProperty<SubResource>(nameof(PrivateEndpointConnections), new string[] { "privateEndpointConnections" }, isOutput: true);
             _securityPolicyConfigurations = DefineModelProperty<SecurityPolicyConfigurations>(nameof(SecurityPolicyConfigurations), new string[] { "securityPolicyConfigurations" });
             _trafficControllerProvisioningState = DefineProperty<ServiceNetworkingProvisioningState>(nameof(TrafficControllerProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();

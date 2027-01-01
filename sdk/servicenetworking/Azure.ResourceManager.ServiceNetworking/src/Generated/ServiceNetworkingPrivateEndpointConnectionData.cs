@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.ServiceNetworking.Models;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ServiceNetworking
 {
@@ -67,6 +68,7 @@ namespace Azure.ResourceManager.ServiceNetworking
         }
 
         /// <summary> Resource ID of the private endpoint. </summary>
+        [CodeGenMember("Id")]
         public string PrivateEndpointId
         {
             get

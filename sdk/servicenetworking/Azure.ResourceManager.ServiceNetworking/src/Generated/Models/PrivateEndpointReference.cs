@@ -10,7 +10,6 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.ServiceNetworking.Models
 {
-    /// <summary> Reference to a private endpoint resource. </summary>
     internal partial class PrivateEndpointReference
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -29,8 +28,5 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
             Id = id;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> Resource ID of the private endpoint. </summary>
-        public string Id { get; }
     }
 }

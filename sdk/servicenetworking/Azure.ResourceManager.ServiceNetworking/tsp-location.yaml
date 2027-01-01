@@ -1,5 +1,5 @@
 directory: specification/servicenetworking/resource-manager/Microsoft.ServiceNetworking/ServiceNetworking
-commit: 88e90ae653598778320aa0a37da27f5ce85979e0
+commit: cdae35694a966fae10424b3d3c50b42714c0535c
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

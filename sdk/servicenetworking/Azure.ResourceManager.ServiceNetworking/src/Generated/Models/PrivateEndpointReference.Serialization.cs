@@ -13,7 +13,6 @@ using Azure.ResourceManager.ServiceNetworking;
 
 namespace Azure.ResourceManager.ServiceNetworking.Models
 {
-    /// <summary> Reference to a private endpoint resource. </summary>
     internal partial class PrivateEndpointReference : IJsonModel<PrivateEndpointReference>
     {
         /// <param name="data"> The data to parse. </param>

@@ -26,7 +26,7 @@ namespace Azure.Provisioning.ServiceNetworking
         /// <summary> Creates a new TrafficController. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public TrafficController(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceNetworking/trafficControllers", resourceVersion ?? "2025-01-01")
+        public TrafficController(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceNetworking/trafficControllers", resourceVersion ?? "2026-03-01")
         {
         }
 
@@ -162,6 +162,36 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
+        /// <summary> Gets the PrivateEndpointConnections. </summary>
+        public BicepList<SubResource> PrivateEndpointConnections
+        {
+            get
+            {
+                if (Properties is null)
+                {
+                    Properties = new TrafficControllerProperties();
+                }
+                return Properties.PrivateEndpointConnections;
+            }
+        }
+
+        /// <summary> Gets or sets the SecurityPolicyConfigurations. </summary>
+        public SecurityPolicyConfigurations SecurityPolicyConfigurations
+        {
+            get
+            {
+                return Properties is null ? default : Properties.SecurityPolicyConfigurations;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new TrafficControllerProperties();
+                }
+                Properties.SecurityPolicyConfigurations = value;
+            }
+        }
+
         /// <summary> Gets the TrafficControllerProvisioningState. </summary>
         public BicepValue<ServiceNetworkingProvisioningState> TrafficControllerProvisioningState
         {
@@ -172,23 +202,6 @@ namespace Azure.Provisioning.ServiceNetworking
                     Properties = new TrafficControllerProperties();
                 }
                 return Properties.TrafficControllerProvisioningState;
-            }
-        }
-
-        /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> WafSecurityPolicyId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.WafSecurityPolicyId;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                Properties.WafSecurityPolicyId = value;
             }
         }
 
@@ -226,6 +239,8 @@ namespace Azure.Provisioning.ServiceNetworking
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-03-01". </summary>
+            public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2025-01-01". </summary>
             public static readonly string V2025_01_01 = "2025-01-01";
             /// <summary> API version "2023-11-01". </summary>
