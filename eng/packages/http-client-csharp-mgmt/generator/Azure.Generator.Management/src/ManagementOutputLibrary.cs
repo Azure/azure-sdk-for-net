@@ -34,7 +34,7 @@ namespace Azure.Generator.Management
         internal ProviderConstantsProvider ProviderConstants => _providerConstants ??= new ProviderConstantsProvider();
 
         private WirePathAttributeDefinition? _wirePathAttributeProvider;
-        internal TypeProvider WirePathAttributeDefinition => _wirePathAttributeProvider ??= new WirePathAttributeDefinition();
+        internal CustomCodeAttributeDefinition WirePathAttributeDefinition => _wirePathAttributeProvider ??= new WirePathAttributeDefinition();
 
         private CodeGenResourceDataAttributeDefinition? _codeGenResourceDataAttributeProvider;
         internal CustomCodeAttributeDefinition CodeGenResourceDataAttributeDefinition => _codeGenResourceDataAttributeProvider ??= new CodeGenResourceDataAttributeDefinition();
@@ -42,15 +42,8 @@ namespace Azure.Generator.Management
         private CodeGenTagPatchHookAttributeDefinition? _codeGenTagPatchHookAttributeProvider;
         internal CustomCodeAttributeDefinition CodeGenTagPatchHookAttributeDefinition => _codeGenTagPatchHookAttributeProvider ??= new CodeGenTagPatchHookAttributeDefinition();
 
-        private ManagementModelReaderWriterContextDefinition? _modelReaderWriterContext;
-        internal ManagementModelReaderWriterContextDefinition ModelReaderWriterContext => _modelReaderWriterContext ??= new ManagementModelReaderWriterContextDefinition();
-
         private CSharpType? _modelReaderWriterContextType;
-        internal CSharpType ModelReaderWriterContextType => _modelReaderWriterContextType ??= ModelReaderWriterContext.Type;
-
-        private readonly HashSet<ModelProvider> _flattenedModels = new();
-        internal IReadOnlyCollection<ModelProvider> FlattenedModels => _flattenedModels;
-        internal void RegisterFlattenedModel(ModelProvider model) => _flattenedModels.Add(model);
+        internal CSharpType ModelReaderWriterContextType => _modelReaderWriterContextType ??= new ModelReaderWriterContextDefinition().Type;
 
         private IReadOnlyDictionary<RequestPathPattern, ResourceClientProvider>? _resourcesByIdDict;
         private IReadOnlyList<ResourceClientProvider>? _resources;
@@ -112,25 +105,9 @@ namespace Azure.Generator.Management
         // our initialization process should guarantee that here we never get a KeyNotFoundException
         internal MockableResourceProvider GetMockableResourceByScope(ResourceScope scope) => GetValue(ref _mockableResourcesByScopeDict)[scope];
 
-        private IReadOnlyDictionary<ModelProvider, HashSet<PropertyProvider>>? _outputFlattenPropertyMap;
-        internal IReadOnlyDictionary<ModelProvider, HashSet<PropertyProvider>> OutputFlattenPropertyMap => _outputFlattenPropertyMap ??= BuildOutputFlattenPropertyMap();
-        private IReadOnlyDictionary<ModelProvider, HashSet<PropertyProvider>> BuildOutputFlattenPropertyMap()
-        {
-            Dictionary<ModelProvider, HashSet<PropertyProvider>> result = [];
-            foreach (var (inputModel, flattenedProperties) in ManagementClientGenerator.Instance.InputLibrary.FlattenPropertyMap)
-            {
-                foreach (var model in ResolveFlattenTargetModels(inputModel))
-                {
-                    result[model] = flattenedProperties
-                        .Select(p => ManagementClientGenerator.Instance.TypeFactory.CreateProperty(p, model)!)
-                        .ToHashSet();
-                }
-            }
-            return result;
-        }
-
         /// <summary>
         /// Resolves output model providers that should receive flattenProperty customizations for an input model.
+        /// Retained as a protected extension point for derived generators (such as Azure.Generator.Provisioning).
         /// </summary>
         /// <param name="inputModel">The input model that owns the decorated flattened properties.</param>
         /// <returns>The output model providers that represent the input model.</returns>
@@ -138,27 +115,6 @@ namespace Azure.Generator.Management
         {
             var model = ManagementClientGenerator.Instance.TypeFactory.CreateModel(inputModel);
             return model is null ? [] : [model];
-        }
-
-        private HashSet<ModelProvider>? _safeFlattenDisabledModels;
-        /// <summary>
-        /// Set of model providers for which safe-flatten should be disabled, derived from the
-        /// <c>@@clientOption(Model, "disable-safe-flatten", true, "csharp")</c> decorator on the input model.
-        /// </summary>
-        internal HashSet<ModelProvider> SafeFlattenDisabledModels => _safeFlattenDisabledModels ??= BuildSafeFlattenDisabledModels();
-
-        private HashSet<ModelProvider> BuildSafeFlattenDisabledModels()
-        {
-            var result = new HashSet<ModelProvider>();
-            foreach (var inputModel in ManagementClientGenerator.Instance.InputLibrary.SafeFlattenDisabledModels)
-            {
-                var model = ManagementClientGenerator.Instance.TypeFactory.CreateModel(inputModel);
-                if (model != null)
-                {
-                    result.Add(model);
-                }
-            }
-            return result;
         }
 
         private T GetValue<T>(ref T? field) where T : class
@@ -364,7 +320,10 @@ namespace Azure.Generator.Management
 
             // Extract array response collection results from all methods
             var arrayResponseCollectionResults = ExtractArrayResponseCollectionResults();
-            var baseTypes = base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider and not ModelReaderWriterContextDefinition).ToList();
+            var wirePathAttribute = WirePathAttributeDefinition;
+            var emitWirePathAttribute = ((WirePathAttributeDefinition)wirePathAttribute).IsRequiredForOutput();
+            var baseTypes = base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider &&
+                (t != wirePathAttribute || emitWirePathAttribute)).ToList();
             var baseTypeSet = new HashSet<TypeProvider>(baseTypes);
             var additionalCollectionProviders = new List<TypeProvider>();
 
@@ -380,8 +339,6 @@ namespace Azure.Generator.Management
 
             return [
                 .. baseTypes,
-                ModelReaderWriterContext,
-                WirePathAttributeDefinition,
                 ArmOperation,
                 ArmOperationOfT,
                 .. OperationSourceDict.Values,

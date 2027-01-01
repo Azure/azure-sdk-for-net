@@ -2,6 +2,7 @@
   "package-name": "Azure.Generator.MgmtTypeSpec.MultiService.Tests",
   "namespace": "Azure.Generator.MgmtTypeSpec.MultiService.Tests",
   "model-namespace": true,
+  "use-client-name-for-friendly-name-source": false,
   "license": {
     "name": "MIT License",
     "company": "Microsoft Corporation",

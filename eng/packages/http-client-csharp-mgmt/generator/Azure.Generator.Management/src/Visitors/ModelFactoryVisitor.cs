@@ -51,70 +51,10 @@ namespace Azure.Generator.Management.Visitors
                         updatedMethods.Add(method);
                     }
                 }
-                AddMissingLastContractModelMethods(modelFactory, updatedMethods);
                 modelFactory.Update(methods: updatedMethods);
-                ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(modelFactory.Methods);
                 return modelFactory;
             }
             return base.VisitType(type);
-        }
-
-        private void AddMissingLastContractModelMethods(ModelFactoryProvider modelFactory, List<MethodProvider> updatedMethods)
-        {
-            var previousMethods = modelFactory.LastContractView?.Methods;
-            if (previousMethods is null || previousMethods.Count == 0)
-            {
-                return;
-            }
-
-            var customMethods = modelFactory.CustomCodeView?.Methods ?? [];
-            foreach (var previousMethod in previousMethods)
-            {
-                var returnType = previousMethod.Signature.ReturnType;
-                if (returnType is null
-                    || KnownManagementTypes.IsKnownManagementType(returnType)
-                    || IsRemovalAcceptedInBaseline(modelFactory, previousMethod.Signature)
-                    || updatedMethods.Any(method => HasSameCSharpSignature(method.Signature, previousMethod.Signature))
-                    || customMethods.Any(method => HasSameCSharpSignature(method.Signature, previousMethod.Signature))
-                    || !ModelFactoryBackwardCompatHelper.TryCreateBackwardCompatMethod(previousMethod, modelFactory, out var restoredMethod))
-                {
-                    continue;
-                }
-
-                // If the only change to the factory signature is a lifted value-type leaf,
-                // retain the historical signature as the primary method. Adding both
-                // optional overloads would make calls that omit the leaf ambiguous.
-                var replacementIndex = updatedMethods.FindIndex(current =>
-                    HasOnlyLiftedValueTypeDifferences(current.Signature, previousMethod.Signature));
-                if (replacementIndex >= 0 && !previousMethods.Any(previous =>
-                    HasSameCSharpSignature(previous.Signature, updatedMethods[replacementIndex].Signature)))
-                {
-                    // This is the primary factory, not a hidden compatibility overload.
-                    // Preserve the historical method's visibility attributes.
-                    restoredMethod.Signature.Update(attributes: previousMethod.Signature.Attributes);
-                    updatedMethods[replacementIndex] = restoredMethod;
-                }
-                else
-                {
-                    // Hidden compatibility overloads require every argument (TypeSpec #11832).
-                    // Preserve defaults only for the visible-primary replacement above.
-                    foreach (var parameter in restoredMethod.Signature.Parameters)
-                    {
-                        parameter.DefaultValue = null;
-                    }
-                    updatedMethods.Add(restoredMethod);
-                }
-            }
-        }
-
-        private static bool HasOnlyLiftedValueTypeDifferences(MethodSignature current, MethodSignature previous)
-        {
-            return current.Name == previous.Name
-                && current.Parameters.Count == previous.Parameters.Count
-                && current.Parameters.Zip(previous.Parameters).All(pair =>
-                    pair.First.Type.HasSamePublicType(pair.Second.Type, ignoreNullable: true))
-                && current.Parameters.Zip(previous.Parameters).Any(pair =>
-                    pair.First.Type.IsValueType && pair.First.Type.IsNullable && !pair.Second.Type.IsNullable);
         }
 
         /// <summary>

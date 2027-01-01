@@ -1,6 +1,7 @@
 {
   "package-name": "Azure.ResourceManager.ManagementGroup",
   "model-namespace": true,
+  "use-client-name-for-friendly-name-source": false,
   "license": {
     "name": "MIT License",
     "company": "Microsoft Corporation",

@@ -1,15 +1,13 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-using Azure.Generator.Management.Primitives;
-using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.ClientModel;
+using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Statements;
 using System.Collections.Generic;
 using System.Linq;
-using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Management.Visitors
 {
@@ -20,21 +18,51 @@ namespace Azure.Generator.Management.Visitors
     {
         private CSharpType WirePathAttributeType => ManagementClientGenerator.Instance.OutputLibrary.WirePathAttributeDefinition.Type;
 
+        // A projection's source attributes describe the leaf, not its complete path.
+        // Keep unrelated attributes and let this visitor attach the composed WirePath.
+        internal static IReadOnlyList<AttributeStatement> FilterAttributesForFlatten(IReadOnlyList<AttributeStatement> attributes)
+        {
+            if (attributes is null || attributes.Count == 0)
+            {
+                return attributes ?? [];
+            }
+            var wirePathType = ManagementClientGenerator.Instance.OutputLibrary.WirePathAttributeDefinition.Type;
+            return [.. attributes.Where(a => !IsWirePathAttribute(a, wirePathType))];
+        }
+
+        internal static bool IsWirePathAttribute(AttributeStatement attribute, CSharpType wirePathType)
+        {
+            // Unresolved source attributes can throw while binding their type.
+            CSharpType? type;
+            try
+            {
+                type = attribute.Type;
+            }
+            catch
+            {
+                return false;
+            }
+            return type is not null && (type.Equals(wirePathType)
+                || type.Name == wirePathType.Name || type.Name == "WirePath");
+        }
+
         protected override PropertyProvider? VisitProperty(PropertyProvider property)
         {
             if (property.EnclosingType is not ModelProvider || // we only add wire path in models
-                property.WireInfo is null) // we skip those properties without a wire info
+                property.WireInfo is null && property is not Microsoft.TypeSpec.Generator.Providers.FlattenedPropertyProvider) // upstream projections carry wire identity in Path
             {
                 return base.VisitProperty(property);
             }
 
             // add WirePathAttribute
             // first get out its previous attributes
-            var attributes = property.Attributes;
+            var attributes = property is Microsoft.TypeSpec.Generator.Providers.FlattenedPropertyProvider
+                ? FilterAttributesForFlatten(property.Attributes)
+                : property.Attributes;
             // skip if a WirePathAttribute has already been added (the same PropertyProvider
             // instance may be visited more than once when shared across models, e.g. via hierarchyBuilding)
             var wirePathType = WirePathAttributeType;
-            if (attributes.Any(a => FlattenPropertyVisitor.IsWirePathAttribute(a, wirePathType)))
+            if (attributes.Any(a => IsWirePathAttribute(a, wirePathType)))
             {
                 return base.VisitProperty(property);
             }
@@ -43,7 +71,7 @@ namespace Azure.Generator.Management.Visitors
             // add WirePathAttribute to the list
             var wirePathAttribute = new AttributeStatement(wirePathType,
                 [
-                    Literal(wirePath),
+                    new LiteralExpression(wirePath),
                 ]);
             property.Update(attributes: [.. attributes, wirePathAttribute]);
 
@@ -52,23 +80,11 @@ namespace Azure.Generator.Management.Visitors
 
         private static string GetWirePath(PropertyProvider property)
         {
-            // if the property is not flattened, return its serialized name
-            if (property is not FlattenedPropertyProvider)
+            if (property is Microsoft.TypeSpec.Generator.Providers.FlattenedPropertyProvider upstream)
             {
-                return property.WireInfo!.SerializedName;
+                return string.Join('.', upstream.Path.Select(p => p.WireInfo!.SerializedName));
             }
-
-            // if the property is flattened, we need to recursively get the wire path from its flattened from property until we get a normal property
-            var propertyHierarchy = new List<PropertyProvider>();
-            var current = property;
-            while (current is FlattenedPropertyProvider flattenedProperty)
-            {
-                propertyHierarchy.Add(flattenedProperty.FlattenedProperty);
-                current = flattenedProperty.OriginalProperty;
-            }
-            propertyHierarchy.Add(current); // add the last normal property
-
-            return string.Join('.', propertyHierarchy.Select(p => p.WireInfo!.SerializedName));
+            return property.WireInfo!.SerializedName;
         }
     }
 }

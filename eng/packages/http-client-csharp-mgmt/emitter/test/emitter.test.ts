@@ -7,7 +7,7 @@ import {
   emitManagementCodeModel,
   removeConstructorRequirednessOverrides
 } from "../src/emitter.js";
-import type { InputClient } from "../src/code-model-types.js";
+import type { CodeModel, InputClient } from "../src/code-model-types.js";
 import { traverseClient } from "../src/sdk-client-utils.js";
 import {
   createCSharpSdkContext,
@@ -34,6 +34,51 @@ vi.mock("@azure-typespec/http-client-csharp", async (importOriginal) => {
 });
 
 describe("Management code model", () => {
+  it.each([false, true])(
+    "preserves ARM template names without overriding explicit names: %s",
+    async (explicitListName) => {
+      const host = await createEmitterTestHost();
+      const program = await typeSpecCompile(
+        `
+        model Widget is TrackedResource<WidgetProperties> {
+          ...ResourceNameParameter<Widget>;
+        }
+        model WidgetProperties { value?: string; }
+        @@clientName(Widget, "RenamedWidget", "csharp");
+        ${explicitListName ? '@clientName("ExplicitList", "csharp") model NamedList is ResourceListResult<Widget>;' : ""}
+        @armResourceOperations
+        interface Widgets {
+          get is ArmResourceRead<Widget>;
+          createOrUpdate is ArmResourceCreateOrReplaceSync<Widget>;
+          update is ArmCustomPatchSync<
+            Widget,
+            Azure.ResourceManager.Foundations.ResourceUpdateModel<Widget, WidgetProperties>
+          >;
+          ${explicitListName ? '@get @route("/explicit") listByResourceGroup(): NamedList' : "listByResourceGroup is ArmResourceListByParent<Widget>"};
+        }
+        `,
+        host
+      );
+      expect(program.diagnostics.filter((d) => d.severity === "error")).toEqual(
+        []
+      );
+      let emitted: CodeModel | undefined;
+      await emitManagementCodeModel(createEmitterContext(program), (model) => {
+        emitted = model;
+        return model;
+      });
+      expect(emitted).toBeDefined();
+      const names = emitted!.models.map((model) => model.name);
+      expect(names).toContain("RenamedWidget");
+      expect(names).toContain("WidgetUpdateProperties");
+      expect(names).toContain(
+        explicitListName ? "ExplicitList" : "WidgetListResult"
+      );
+      expect(names).not.toContain("RenamedWidgetUpdateProperties");
+      expect(names).not.toContain("RenamedWidgetListResult");
+    }
+  );
+
   it("preserves model, property, and child-client operation deprecation", async () => {
     const host = await createEmitterTestHost();
     const program = await typeSpecCompile(

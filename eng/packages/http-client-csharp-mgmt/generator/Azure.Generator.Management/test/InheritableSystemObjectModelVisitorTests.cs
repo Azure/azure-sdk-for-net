@@ -41,6 +41,12 @@ namespace Azure.Generator.Mgmt.Tests
 
             visitor.InvokePreVisitModel(model, provider);
 
+            // PreVisitModel resets inherited providers before projection is built.
+            // Assert the visitor preserves the finalized body, not a pre-reset cache.
+            property = provider.Properties.Single(property => property.Name == "Type");
+            originalBody = property.Body;
+            visitor.InvokePreVisitModel(model, provider);
+
             Assert.That(property.Type.WithNullable(false), Is.EqualTo(new CSharpType(typeof(string))));
             Assert.That(provider.Properties.Single(property => property.Name == "Type").Body, Is.SameAs(originalBody));
         }

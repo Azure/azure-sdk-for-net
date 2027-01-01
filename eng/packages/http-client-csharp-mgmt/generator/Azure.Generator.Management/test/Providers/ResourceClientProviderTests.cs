@@ -6,10 +6,14 @@ using Azure.Generator.Management.Providers;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
 using Azure.ResourceManager;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.TypeSpec.Generator;
+using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
+using Microsoft.TypeSpec.Generator.SourceInput;
 using NUnit.Framework;
 using System.Reflection;
 
@@ -96,6 +100,87 @@ namespace Azure.Generator.Management.Tests.Providers
 
             Assert.That(resourceProvider!.ResourceName, Is.EqualTo("DeploymentStackWhatIfResult"));
             Assert.That(resourceProvider.Name, Is.EqualTo("DeploymentStackWhatIfResultResource"));
+        }
+
+        [NonParallelizable]
+        [TestCase]
+        public async Task Verify_WirePathMetadataIsAvailableToCustomCompilation()
+        {
+            var (_, models) = InputResourceData.ClientWithResource();
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models);
+            var attributes = (IReadOnlyList<TypeProvider>)typeof(CodeModelGenerator).GetProperty(
+                "CustomCodeAttributeProviders", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(plugin.Object)!;
+            Assert.That(attributes.Count(provider => provider.Name == "WirePathAttribute"), Is.EqualTo(1),
+                "WirePath must be compiled before customization attributes are read, not only emitted afterward.");
+            Assert.That(plugin.Object.Visitors.Any(visitor => visitor.GetType().Name == "WirePathVisitor"), Is.False,
+                "Making WirePath available to customizations must not enable blanket WirePath emission.");
+
+            // LoadMockPlugin compiles customization callbacks before Configure registers the attributes.
+            // Instead, mirror CSharpGen's custom-code workspace lifecycle after configuration completes.
+            plugin.Object.AddSharedSourceDirectory(Path.Combine(AppContext.BaseDirectory, "Providers", "TestData",
+                nameof(ResourceClientProviderTests), nameof(Verify_WirePathMetadataIsAvailableToCustomCompilation)));
+            var workspaceType = typeof(CodeModelGenerator).Assembly.GetType(
+                "Microsoft.TypeSpec.Generator.GeneratedCodeWorkspace", throwOnError: true)!;
+            const BindingFlags staticFlags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+            const BindingFlags instanceFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            workspaceType.GetMethod("Initialize", staticFlags, null, Type.EmptyTypes, null)!.Invoke(null, null);
+            var createTask = (Task)workspaceType.GetMethod("Create", staticFlags, null, [typeof(bool)], null)!
+                .Invoke(null, [true])!;
+            await createTask;
+            var workspace = createTask.GetType().GetProperty("Result")!.GetValue(createTask)!;
+            var addInMemoryFile = workspaceType.GetMethod("AddInMemoryFile", instanceFlags, null, [typeof(TypeProvider)], null)!;
+            foreach (var attributeProvider in attributes)
+            {
+                await (Task)addInMemoryFile.Invoke(workspace, [attributeProvider])!;
+            }
+            var compilation = await (Task<CSharpCompilation>)workspaceType.GetMethod(
+                "GetCompilationAsync", instanceFlags, null, Type.EmptyTypes, null)!.Invoke(workspace, null)!;
+
+            var customType = compilation.GetTypeByMetadataName("Samples.Models.WirePathCustomization");
+            Assert.That(customType, Is.Not.Null);
+            var property = customType!.GetMembers("Value").OfType<IPropertySymbol>().Single();
+            var attribute = property.GetAttributes().Single();
+            Assert.That(attribute.AttributeClass?.ToDisplayString(), Is.EqualTo("Samples.WirePathAttribute"));
+            var constructor = attribute.AttributeConstructor!;
+            Assert.That(constructor, Is.Not.Null,
+                "The fixture must bind the registered attribute's constructor, not just retain unresolved attribute syntax.");
+            Assert.That(SymbolEqualityComparer.Default.Equals(constructor.ContainingAssembly, compilation.Assembly), Is.True,
+                "WirePath must resolve to the definition added to the custom-code workspace.");
+            Assert.That(constructor.Parameters, Has.Length.EqualTo(1));
+            Assert.That(constructor.Parameters[0].Type.SpecialType, Is.EqualTo(SpecialType.System_String));
+            Assert.That(attribute.ConstructorArguments, Has.Length.EqualTo(1));
+            var argument = attribute.ConstructorArguments[0];
+            Assert.That(argument.Kind, Is.EqualTo(TypedConstantKind.Primitive));
+            Assert.That(argument.Type?.SpecialType, Is.EqualTo(SpecialType.System_String));
+            Assert.That(argument.Value, Is.EqualTo("settings.value"));
+
+            var sourceInputModel = new SourceInputModel(compilation, lastContract: null);
+            var customProvider = sourceInputModel.FindForTypeInCurrentCompilation("Samples.Models", "WirePathCustomization");
+            Assert.That(customProvider, Is.Not.Null);
+            var propertyProvider = customProvider!.Properties.Single(candidate => candidate.Name == "Value");
+            var parsedAttribute = propertyProvider.Attributes.Single();
+            Assert.That(parsedAttribute.Type.Name, Is.EqualTo("WirePathAttribute"));
+            Assert.That(parsedAttribute.Arguments, Has.Count.EqualTo(1));
+            Assert.That(parsedAttribute.Arguments[0], Is.InstanceOf<LiteralExpression>());
+            Assert.That(((LiteralExpression)parsedAttribute.Arguments[0]).Literal, Is.EqualTo("settings.value"));
+            plugin.Setup(p => p.SourceInputModel).Returns(sourceInputModel);
+            Assert.That(plugin.Object.OutputLibrary.TypeProviders.Count(provider => provider.Name == "WirePathAttribute"), Is.EqualTo(1),
+                "An attribute used by handwritten code must still be emitted when blanket wire-path emission is disabled.");
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void Verify_UnusedWirePathDoesNotAddSdkOutput(bool enabled)
+        {
+            var (_, models) = InputResourceData.ClientWithResource();
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models,
+                configurationJson: enabled ? """{"enable-wire-path-attribute":true}""" : """{}""");
+            var attributes = (IReadOnlyList<TypeProvider>)typeof(CodeModelGenerator).GetProperty(
+                "CustomCodeAttributeProviders", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(plugin.Object)!;
+            Assert.That(attributes.Count(provider => provider.Name == "WirePathAttribute"), Is.EqualTo(1),
+                "Compilation availability must not depend on whether the output helper is needed.");
+            Assert.That(plugin.Object.OutputLibrary.TypeProviders.Count(provider => provider.Name == "WirePathAttribute"),
+                Is.EqualTo(enabled ? 1 : 0));
         }
 
         [TestCase]
