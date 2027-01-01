@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.DeviceRegistry;
@@ -57,29 +56,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Mocking
         public virtual DeviceRegistryNamespaceResource GetDeviceRegistryNamespaceResource(ResourceIdentifier id)
         {
             return new DeviceRegistryNamespaceResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="CredentialResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
-        /// <returns> Returns a <see cref="CredentialResource"/> object. </returns>
-        public virtual CredentialResource GetCredentialResource(ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(id, nameof(id));
-
-            if (id.ResourceType == CredentialResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
-            {
-                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
-            }
-            return new CredentialResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="PolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PolicyResource"/> object. </returns>
-        public virtual PolicyResource GetPolicyResource(ResourceIdentifier id)
-        {
-            return new PolicyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DeviceRegistryNamespaceAssetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -136,6 +112,30 @@ namespace Azure.ResourceManager.DeviceRegistry.Mocking
         public virtual DeviceRegistrySchemaVersionResource GetDeviceRegistrySchemaVersionResource(ResourceIdentifier id)
         {
             return new DeviceRegistrySchemaVersionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="CertificateAuthorityResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="CertificateAuthorityResource"/> object. </returns>
+        public virtual CertificateAuthorityResource GetCertificateAuthorityResource(ResourceIdentifier id)
+        {
+            return new CertificateAuthorityResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="CertificatePolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="CertificatePolicyResource"/> object. </returns>
+        public virtual CertificatePolicyResource GetCertificatePolicyResource(ResourceIdentifier id)
+        {
+            return new CertificatePolicyResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="RegistryDeviceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="RegistryDeviceResource"/> object. </returns>
+        public virtual RegistryDeviceResource GetRegistryDeviceResource(ResourceIdentifier id)
+        {
+            return new RegistryDeviceResource(Client, id);
         }
     }
 }

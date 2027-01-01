@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DeviceRegistry
 {
     internal partial class NamespaceDiscoveredAssets
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<DeviceRegistryNamespaceDiscoveredAssetData>
+        internal partial class GetByNamespaceCollectionResultOfT : Pageable<DeviceRegistryNamespaceDiscoveredAssetData>
         {
             private readonly NamespaceDiscoveredAssets _client;
             private readonly Guid _subscriptionId;
@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.DeviceRegistry
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetByResourceGroupCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByNamespaceCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The NamespaceDiscoveredAssets client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="namespaceName"> The name of the namespace. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByResourceGroupCollectionResultOfT(NamespaceDiscoveredAssets client, Guid subscriptionId, string resourceGroupName, string namespaceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByNamespaceCollectionResultOfT(NamespaceDiscoveredAssets client, Guid subscriptionId, string resourceGroupName, string namespaceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -45,10 +45,10 @@ namespace Azure.ResourceManager.DeviceRegistry
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByNamespaceCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByNamespaceCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DeviceRegistryNamespaceDiscoveredAssetData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByResourceGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _namespaceName, _context) : _client.CreateGetByResourceGroupRequest(_subscriptionId, _resourceGroupName, _namespaceName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByNamespaceRequest(nextLink, _subscriptionId, _resourceGroupName, _namespaceName, _context) : _client.CreateGetByNamespaceRequest(_subscriptionId, _resourceGroupName, _namespaceName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<DeviceRegistryNamespaceDiscoveredAssetData>
+        internal partial class GetByNamespaceAsyncCollectionResultOfT : AsyncPageable<DeviceRegistryNamespaceDiscoveredAssetData>
         {
             private readonly NamespaceDiscoveredAssets _client;
             private readonly Guid _subscriptionId;
@@ -98,14 +98,14 @@ namespace Azure.ResourceManager.DeviceRegistry
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetByResourceGroupAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByNamespaceAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The NamespaceDiscoveredAssets client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="namespaceName"> The name of the namespace. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByResourceGroupAsyncCollectionResultOfT(NamespaceDiscoveredAssets client, Guid subscriptionId, string resourceGroupName, string namespaceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByNamespaceAsyncCollectionResultOfT(NamespaceDiscoveredAssets client, Guid subscriptionId, string resourceGroupName, string namespaceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -115,10 +115,10 @@ namespace Azure.ResourceManager.DeviceRegistry
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByNamespaceAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByNamespaceAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DeviceRegistryNamespaceDiscoveredAssetData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByResourceGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _namespaceName, _context) : _client.CreateGetByResourceGroupRequest(_subscriptionId, _resourceGroupName, _namespaceName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByNamespaceRequest(nextLink, _subscriptionId, _resourceGroupName, _namespaceName, _context) : _client.CreateGetByNamespaceRequest(_subscriptionId, _resourceGroupName, _namespaceName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

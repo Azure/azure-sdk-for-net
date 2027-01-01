@@ -44,10 +44,11 @@ namespace Azure.ResourceManager.DeviceRegistry.Tests.Scenario
                 {
                     MessagingEndpoints =
                     {
-                        ["endpoint1"] = new MessagingEndpoint("https://myendpoint1.westeurope-1.iothub.azure.net")
+                        ["endpoint1"] = new MessagingEndpoint
                         {
+                            Address = "https://myendpoint1.westeurope-1.iothub.azure.net",
                             EndpointType = "Microsoft.Devices/IoTHubs",
-                            ResourceId = "/subscriptions/8c64812d-6e59-4e65-96b3-14a7cdb1a4e4/resourceGroups/adr-sdk-test-rg/providers/Microsoft.IotHub/namespaces/contoso-hub-namespace1"
+                            ResourceId = new ResourceIdentifier("/subscriptions/8c64812d-6e59-4e65-96b3-14a7cdb1a4e4/resourceGroups/adr-sdk-test-rg/providers/Microsoft.IotHub/namespaces/contoso-hub-namespace1")
                         }
                     }
                 }
@@ -83,10 +84,11 @@ namespace Azure.ResourceManager.DeviceRegistry.Tests.Scenario
                 Properties = new()
                 {
                     MessagingEndpoints = {
-                        ["endpoint2"] = new MessagingEndpoint("https://myendpoint2.westeurope-1.iothub.azure.net")
+                        ["endpoint2"] = new MessagingEndpoint
                         {
+                            Address = "https://myendpoint2.westeurope-1.iothub.azure.net",
                             EndpointType = "Microsoft.Devices/IoTHubs",
-                            ResourceId = "/subscriptions/8c64812d-6e59-4e65-96b3-14a7cdb1a4e4/resourceGroups/adr-sdk-test-rg/providers/Microsoft.IotHub/namespaces/contoso-hub-namespace2"
+                            ResourceId = new ResourceIdentifier("/subscriptions/8c64812d-6e59-4e65-96b3-14a7cdb1a4e4/resourceGroups/adr-sdk-test-rg/providers/Microsoft.IotHub/namespaces/contoso-hub-namespace2")
                         }
                     }
                 }
