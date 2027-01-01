@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Azure.ResourceManager.FoundryLocal.csproj" />
+  <Project Path="tests/Azure.ResourceManager.FoundryLocal.Tests.csproj" />
+</Solution>
