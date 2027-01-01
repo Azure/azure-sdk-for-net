@@ -112,6 +112,11 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
                 writer.WritePropertyName("availabilityZones"u8);
                 writer.WriteBooleanValue(AvailabilityZones.Value);
             }
+            if (Optional.IsDefined(Priority))
+            {
+                writer.WritePropertyName("priority"u8);
+                writer.WriteStringValue(Priority.Value.ToString());
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -158,6 +163,7 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
             IList<ComputeRecommenderResourceSize> desiredSizes = default;
             int? desiredCount = default;
             bool? availabilityZones = default;
+            SpotPlacementPriority? priority = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -203,12 +209,27 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
                     availabilityZones = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("priority"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    priority = new SpotPlacementPriority(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputeRecommenderGenerateContent(desiredLocations ?? new ChangeTrackingList<AzureLocation>(), desiredSizes ?? new ChangeTrackingList<ComputeRecommenderResourceSize>(), desiredCount, availabilityZones, additionalBinaryDataProperties);
+            return new ComputeRecommenderGenerateContent(
+                desiredLocations ?? new ChangeTrackingList<AzureLocation>(),
+                desiredSizes ?? new ChangeTrackingList<ComputeRecommenderResourceSize>(),
+                desiredCount,
+                availabilityZones,
+                priority,
+                additionalBinaryDataProperties);
         }
     }
 }

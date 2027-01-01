@@ -29,6 +29,62 @@ namespace Azure.ResourceManager.Compute.Recommender.Tests
             Assert.Throws<ArgumentNullException>(() => new ComputeRecommenderGenerateContent(null));
         }
 
+        [TestCase("J", "Spot")]
+        [TestCase("J", "SpotPlus")]
+        [TestCase("J", null)]
+        [TestCase("W", "Spot")]
+        [TestCase("W", "SpotPlus")]
+        [TestCase("W", null)]
+        public void SpotRequestPreservesPriorityAndOmitsSubscriptionDefault(string format, string priority)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            SpotPlacementPriority? expected = priority == null ? (SpotPlacementPriority?)null : new SpotPlacementPriority(priority);
+            var content = new ComputeRecommenderGenerateContent
+            {
+                DesiredSizes = { new ComputeRecommenderResourceSize { Sku = "Standard_D2s_v5" } },
+                Priority = expected
+            };
+
+            BinaryData serialized = ModelReaderWriter.Write(content, options);
+            using JsonDocument json = JsonDocument.Parse(serialized);
+            Assert.AreEqual(priority != null, json.RootElement.TryGetProperty("priority", out JsonElement value));
+            if (priority != null)
+            {
+                Assert.AreEqual(priority, value.GetString());
+            }
+
+            var persisted = ModelReaderWriter.Read<ComputeRecommenderGenerateContent>(serialized, options);
+            Assert.AreEqual(expected, persisted.Priority);
+        }
+
+        [TestCase("J", "Spot")]
+        [TestCase("J", "SpotPlus")]
+        [TestCase("J", null)]
+        [TestCase("W", "Spot")]
+        [TestCase("W", "SpotPlus")]
+        [TestCase("W", null)]
+        public void SpotResponseRoundTripsWithAndWithoutPriority(string format, string priority)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            SpotPlacementPriority? expected = priority == null ? (SpotPlacementPriority?)null : new SpotPlacementPriority(priority);
+            string priorityProperty = priority == null ? "" : "\"priority\":\"" + priority + "\",";
+            var response = ModelReaderWriter.Read<ComputeRecommenderGenerateResult>(
+                BinaryData.FromString("{" + priorityProperty + "\"placementScores\":[{\"sku\":\"Standard_D2s_v5\",\"score\":\"High\"}]}"), options);
+            Assert.AreEqual(expected, response.Priority);
+
+            BinaryData serialized = ModelReaderWriter.Write(response, options);
+            using JsonDocument json = JsonDocument.Parse(serialized);
+            Assert.AreEqual(priority != null, json.RootElement.TryGetProperty("priority", out JsonElement value));
+            if (priority != null)
+            {
+                Assert.AreEqual(priority, value.GetString());
+            }
+
+            var persisted = ModelReaderWriter.Read<ComputeRecommenderGenerateResult>(serialized, options);
+            Assert.AreEqual(expected, persisted.Priority);
+            Assert.AreEqual("High", persisted.PlacementScores[0].Score);
+        }
+
         [TestCase(true)]
         [TestCase(false)]
         [TestCase(null)]

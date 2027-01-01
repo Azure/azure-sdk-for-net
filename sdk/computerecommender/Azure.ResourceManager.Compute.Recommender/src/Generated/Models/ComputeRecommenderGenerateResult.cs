@@ -32,14 +32,16 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
         /// <param name="desiredCount"> Desired instance count per region/zone based on the scope. </param>
         /// <param name="availabilityZones"> Defines if the scope is zonal or regional. </param>
         /// <param name="placementScores"> A placement score indicating the likelihood of successfully allocating the specified Spot VM(s), as well as the expected lifetimes of the Spot VM(s) after allocation. </param>
+        /// <param name="priority"> The virtual machine priority the placement scores were generated for, either `Spot` or `SpotPlus`. Always returned, including when the request omitted `priority`. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeRecommenderGenerateResult(IList<AzureLocation> desiredLocations, IList<ComputeRecommenderResourceSize> desiredSizes, int? desiredCount, bool? availabilityZones, IList<ComputeRecommenderPlacementScore> placementScores, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeRecommenderGenerateResult(IList<AzureLocation> desiredLocations, IList<ComputeRecommenderResourceSize> desiredSizes, int? desiredCount, bool? availabilityZones, IList<ComputeRecommenderPlacementScore> placementScores, SpotPlacementPriority? priority, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DesiredLocations = desiredLocations;
             DesiredSizes = desiredSizes;
             DesiredCount = desiredCount;
             AvailabilityZones = availabilityZones;
             PlacementScores = placementScores;
+            Priority = priority;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -57,5 +59,8 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
 
         /// <summary> A placement score indicating the likelihood of successfully allocating the specified Spot VM(s), as well as the expected lifetimes of the Spot VM(s) after allocation. </summary>
         public IList<ComputeRecommenderPlacementScore> PlacementScores { get; }
+
+        /// <summary> The virtual machine priority the placement scores were generated for, either `Spot` or `SpotPlus`. Always returned, including when the request omitted `priority`. </summary>
+        public SpotPlacementPriority? Priority { get; }
     }
 }

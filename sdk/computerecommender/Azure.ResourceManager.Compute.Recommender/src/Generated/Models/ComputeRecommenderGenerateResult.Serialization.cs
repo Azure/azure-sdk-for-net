@@ -123,6 +123,11 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
                 }
                 writer.WriteEndArray();
             }
+            if (Optional.IsDefined(Priority))
+            {
+                writer.WritePropertyName("priority"u8);
+                writer.WriteStringValue(Priority.Value.ToString());
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -170,6 +175,7 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
             int? desiredCount = default;
             bool? availabilityZones = default;
             IList<ComputeRecommenderPlacementScore> placementScores = default;
+            SpotPlacementPriority? priority = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -233,6 +239,15 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
                     placementScores = array;
                     continue;
                 }
+                if (prop.NameEquals("priority"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    priority = new SpotPlacementPriority(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -244,6 +259,7 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
                 desiredCount,
                 availabilityZones,
                 placementScores ?? new ChangeTrackingList<ComputeRecommenderPlacementScore>(),
+                priority,
                 additionalBinaryDataProperties);
         }
     }

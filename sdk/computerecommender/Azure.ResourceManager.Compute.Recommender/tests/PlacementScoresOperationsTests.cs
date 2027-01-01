@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.Compute.Recommender.Tests
         [TestCase("2025-06-05", true)]
         [TestCase("2026-10-05-preview", false)]
         [TestCase("2026-10-05-preview", true)]
+        [TestCase("2026-12-05", false)]
+        [TestCase("2026-12-05", true)]
         public async Task DiagnosticOperationsPreserveGaWireContract(string apiVersion, bool async)
         {
             ResourceIdentifier id = ComputeRecommenderDiagnosticResource.CreateResourceIdentifier(SubscriptionId, AzureLocation.EastUS);
@@ -52,6 +54,44 @@ namespace Azure.ResourceManager.Compute.Recommender.Tests
             AssertRequests(transport, id, apiVersion);
         }
 
+        [TestCase("Spot", false)]
+        [TestCase("Spot", true)]
+        [TestCase("SpotPlus", false)]
+        [TestCase("SpotPlus", true)]
+        [TestCase(null, false)]
+        [TestCase(null, true)]
+        public async Task DiagnosticGenerateHonorsPriorityAndReturnsServiceDefault(string priority, bool async)
+        {
+            ResourceIdentifier id = ComputeRecommenderDiagnosticResource.CreateResourceIdentifier(SubscriptionId, AzureLocation.EastUS);
+            string responsePriority = priority ?? "SpotPlus";
+            var response = new MockResponse(200);
+            response.SetContent("{\"priority\":\"" + responsePriority + "\",\"placementScores\":[{\"sku\":\"Standard_D2s_v5\",\"score\":\"High\"}]}");
+            var transport = new MockTransport(response);
+            var client = new ArmClient(new MockCredential(), SubscriptionId, new ArmClientOptions { Transport = transport });
+            ComputeRecommenderDiagnosticResource resource = client.GetComputeRecommenderDiagnosticResource(id);
+            var content = new ComputeRecommenderGenerateContent
+            {
+                DesiredSizes = { new ComputeRecommenderResourceSize { Sku = "Standard_D2s_v5" } },
+                Priority = priority == null ? (SpotPlacementPriority?)null : new SpotPlacementPriority(priority)
+            };
+
+            var result = async ? await resource.GenerateAsync(content) : resource.Generate(content);
+            Assert.AreEqual(new SpotPlacementPriority(responsePriority), result.Value.Priority);
+            Assert.AreEqual("High", result.Value.PlacementScores[0].Score);
+            Assert.AreEqual(1, transport.Requests.Count);
+            Assert.AreEqual(RequestMethod.Post, transport.Requests[0].Method);
+            Assert.AreEqual(id + "/generate", transport.Requests[0].Uri.ToUri().AbsolutePath);
+            Assert.AreEqual("?api-version=2026-12-05", transport.Requests[0].Uri.ToUri().Query);
+            using var stream = new MemoryStream();
+            transport.Requests[0].Content.WriteTo(stream, default);
+            using JsonDocument body = JsonDocument.Parse(stream.ToArray());
+            Assert.AreEqual(priority != null, body.RootElement.TryGetProperty("priority", out JsonElement value));
+            if (priority != null)
+            {
+                Assert.AreEqual(priority, value.GetString());
+            }
+        }
+
         [TestCase("eastus", false)]
         [TestCase("eastus", true)]
         [TestCase("westeurope", false)]
@@ -78,7 +118,7 @@ namespace Azure.ResourceManager.Compute.Recommender.Tests
             Assert.IsTrue(result.Value.IsZonal);
             Assert.AreEqual("High", result.Value.PlacementScores[0].Score);
             Assert.AreEqual(8, result.Value.PlacementScores[0].PlacementPreference);
-            AssertRequests(transport, id, "2026-10-05-preview");
+            AssertRequests(transport, id, "2026-12-05");
         }
 
         [Test]
