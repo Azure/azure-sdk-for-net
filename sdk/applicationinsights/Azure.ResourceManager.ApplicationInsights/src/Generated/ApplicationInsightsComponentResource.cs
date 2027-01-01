@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         private readonly ClientDiagnostics _annotationsClientDiagnostics;
         private readonly Annotations _annotationsRestClient;
         private readonly ClientDiagnostics _apiKeysClientDiagnostics;
-        private readonly APIKeys _apiKeysRestClient;
+        private readonly ApiKeys _apiKeysRestClient;
         private readonly ClientDiagnostics _componentAvailableFeaturesClientDiagnostics;
         private readonly ComponentAvailableFeatures _componentAvailableFeaturesRestClient;
         private readonly ClientDiagnostics _componentCurrentBillingFeaturesClientDiagnostics;
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             _annotationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ApplicationInsights", ResourceType.Namespace, Diagnostics);
             _annotationsRestClient = new Annotations(_annotationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, applicationInsightsComponentApiVersion ?? "2015-05-01");
             _apiKeysClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ApplicationInsights", ResourceType.Namespace, Diagnostics);
-            _apiKeysRestClient = new APIKeys(_apiKeysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, applicationInsightsComponentApiVersion ?? "2015-05-01");
+            _apiKeysRestClient = new ApiKeys(_apiKeysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, applicationInsightsComponentApiVersion ?? "2015-05-01");
             _componentAvailableFeaturesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ApplicationInsights", ResourceType.Namespace, Diagnostics);
             _componentAvailableFeaturesRestClient = new ComponentAvailableFeatures(_componentAvailableFeaturesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, applicationInsightsComponentApiVersion ?? "2015-05-01");
             _componentCurrentBillingFeaturesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ApplicationInsights", ResourceType.Namespace, Diagnostics);
@@ -1551,7 +1551,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new APIKeys.GetApiKeysAsyncCollectionResultOfT(
+            return new ApiKeys.GetApiKeysAsyncCollectionResultOfT(
                 _apiKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1589,7 +1589,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new APIKeys.GetApiKeysCollectionResultOfT(
+            return new ApiKeys.GetApiKeysCollectionResultOfT(
                 _apiKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

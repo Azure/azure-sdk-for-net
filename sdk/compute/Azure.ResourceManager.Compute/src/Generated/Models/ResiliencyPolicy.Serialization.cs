@@ -141,8 +141,8 @@ namespace Azure.ResourceManager.Compute.Models
             {
                 return null;
             }
-            ResilientVMCreationPolicy resilientVmCreationPolicy = default;
-            ResilientVMDeletionPolicy resilientVmDeletionPolicy = default;
+            ResilientVmCreationPolicy resilientVmCreationPolicy = default;
+            ResilientVmDeletionPolicy resilientVmDeletionPolicy = default;
             AutomaticZoneRebalancingPolicy automaticZoneRebalancingPolicy = default;
             ZoneAllocationPolicy zoneAllocationPolicy = default;
             OperationRecoverySettings operationRecoverySettings = default;
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Compute.Models
                     {
                         continue;
                     }
-                    resilientVmCreationPolicy = ResilientVMCreationPolicy.DeserializeResilientVMCreationPolicy(prop.Value, options);
+                    resilientVmCreationPolicy = ResilientVmCreationPolicy.DeserializeResilientVmCreationPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resilientVMDeletionPolicy"u8))
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Compute.Models
                     {
                         continue;
                     }
-                    resilientVmDeletionPolicy = ResilientVMDeletionPolicy.DeserializeResilientVMDeletionPolicy(prop.Value, options);
+                    resilientVmDeletionPolicy = ResilientVmDeletionPolicy.DeserializeResilientVmDeletionPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("automaticZoneRebalancingPolicy"u8))

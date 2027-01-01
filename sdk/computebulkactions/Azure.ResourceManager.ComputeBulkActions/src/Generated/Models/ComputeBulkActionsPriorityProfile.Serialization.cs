@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 writer.WritePropertyName("type"u8);
                 writer.WriteStringValue(Type.Value.ToString());
             }
-            if (Optional.IsDefined(MaxPricePerVM))
+            if (Optional.IsDefined(MaxPricePerVm))
             {
                 writer.WritePropertyName("maxPricePerVM"u8);
-                writer.WriteNumberValue(MaxPricePerVM.Value);
+                writer.WriteNumberValue(MaxPricePerVm.Value);
             }
             if (Optional.IsDefined(EvictionPolicy))
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 return null;
             }
             ComputeBulkActionsVirtualMachineType? @type = default;
-            float? maxPricePerVM = default;
+            float? maxPricePerVm = default;
             ComputeBulkActionsEvictionPolicy? evictionPolicy = default;
             ComputeBulkActionsAllocationStrategy? allocationStrategy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    maxPricePerVM = prop.Value.GetSingle();
+                    maxPricePerVm = prop.Value.GetSingle();
                     continue;
                 }
                 if (prop.NameEquals("evictionPolicy"u8))
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputeBulkActionsPriorityProfile(@type, maxPricePerVM, evictionPolicy, allocationStrategy, additionalBinaryDataProperties);
+            return new ComputeBulkActionsPriorityProfile(@type, maxPricePerVm, evictionPolicy, allocationStrategy, additionalBinaryDataProperties);
         }
     }
 }

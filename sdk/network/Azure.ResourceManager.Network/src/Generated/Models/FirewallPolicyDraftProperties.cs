@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="explicitProxy"> Explicit Proxy Settings definition. </param>
         /// <param name="intrusionDetection"> The configuration for Intrusion detection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FirewallPolicyDraftProperties(NetworkSubResource basePolicy, AzureFirewallThreatIntelMode? threatIntelMode, FirewallPolicyThreatIntelWhitelist threatIntelWhitelist, FirewallPolicyInsights insights, FirewallPolicySnat snat, FirewallPolicySQL sql, DnsSettings dnsSettings, FirewallPolicyExplicitProxy explicitProxy, FirewallPolicyIntrusionDetection intrusionDetection, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FirewallPolicyDraftProperties(NetworkSubResource basePolicy, AzureFirewallThreatIntelMode? threatIntelMode, FirewallPolicyThreatIntelWhitelist threatIntelWhitelist, FirewallPolicyInsights insights, FirewallPolicySnat snat, FirewallPolicySql sql, DnsSettings dnsSettings, FirewallPolicyExplicitProxy explicitProxy, FirewallPolicyIntrusionDetection intrusionDetection, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             BasePolicy = basePolicy;
             ThreatIntelMode = threatIntelMode;
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> SQL Settings definition. </summary>
         [WirePath("sql")]
-        internal FirewallPolicySQL Sql { get; set; }
+        internal FirewallPolicySql Sql { get; set; }
 
         /// <summary> DNS Proxy Settings definition. </summary>
         [WirePath("dnsSettings")]
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.Network.Models
             {
                 if (Sql is null)
                 {
-                    Sql = new FirewallPolicySQL();
+                    Sql = new FirewallPolicySql();
                 }
                 Sql.AllowSqlRedirect = value;
             }

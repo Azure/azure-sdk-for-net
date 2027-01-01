@@ -12,11 +12,11 @@ using Azure.ResourceManager.MongoCluster;
 namespace Azure.ResourceManager.MongoCluster.Models
 {
     /// <summary> Identity provider types that a a user identity can belong to. </summary>
-    internal readonly partial struct IdentityProviderType : IEquatable<IdentityProviderType>
+    public readonly partial struct IdentityProviderType : IEquatable<IdentityProviderType>
     {
         private readonly string _value;
         /// <summary> Microsoft Entra ID provider. </summary>
-        private const string MicrosoftEntraIDValue = "MicrosoftEntraID";
+        private const string MicrosoftEntraIdValue = "MicrosoftEntraID";
 
         /// <summary> Initializes a new instance of <see cref="IdentityProviderType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
         }
 
         /// <summary> Microsoft Entra ID provider. </summary>
-        public static IdentityProviderType MicrosoftEntraID { get; } = new IdentityProviderType(MicrosoftEntraIDValue);
+        public static IdentityProviderType MicrosoftEntraId { get; } = new IdentityProviderType(MicrosoftEntraIdValue);
 
         /// <summary> Determines if two <see cref="IdentityProviderType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -16,9 +16,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
     {
         private readonly string _value;
         /// <summary> VMGuestStateOnly encryption. </summary>
-        private const string VMGuestStateOnlyValue = "VMGuestStateOnly";
+        private const string VmGuestStateOnlyValue = "VMGuestStateOnly";
         /// <summary> DiskWithVMGuestState encryption. </summary>
-        private const string DiskWithVMGuestStateValue = "DiskWithVMGuestState";
+        private const string DiskWithVmGuestStateValue = "DiskWithVMGuestState";
         /// <summary> NonPersistedTPM encryption. </summary>
         private const string NonPersistedTPMValue = "NonPersistedTPM";
 
@@ -33,10 +33,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> VMGuestStateOnly encryption. </summary>
-        public static ComputeBulkActionsSecurityEncryptionType VMGuestStateOnly { get; } = new ComputeBulkActionsSecurityEncryptionType(VMGuestStateOnlyValue);
+        public static ComputeBulkActionsSecurityEncryptionType VmGuestStateOnly { get; } = new ComputeBulkActionsSecurityEncryptionType(VmGuestStateOnlyValue);
 
         /// <summary> DiskWithVMGuestState encryption. </summary>
-        public static ComputeBulkActionsSecurityEncryptionType DiskWithVMGuestState { get; } = new ComputeBulkActionsSecurityEncryptionType(DiskWithVMGuestStateValue);
+        public static ComputeBulkActionsSecurityEncryptionType DiskWithVmGuestState { get; } = new ComputeBulkActionsSecurityEncryptionType(DiskWithVmGuestStateValue);
 
         /// <summary> NonPersistedTPM encryption. </summary>
         public static ComputeBulkActionsSecurityEncryptionType NonPersistedTPM { get; } = new ComputeBulkActionsSecurityEncryptionType(NonPersistedTPMValue);

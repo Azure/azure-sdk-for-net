@@ -84,11 +84,11 @@ namespace Azure.ResourceManager.ImageBuilder.Models
                 writer.WritePropertyName("sourceValidationOnly"u8);
                 writer.WriteBooleanValue(IsSourceValidationOnly.Value);
             }
-            if (Optional.IsCollectionDefined(InVMValidations))
+            if (Optional.IsCollectionDefined(InVmValidations))
             {
                 writer.WritePropertyName("inVMValidations"u8);
                 writer.WriteStartArray();
-                foreach (ImageTemplateInVMValidator item in InVMValidations)
+                foreach (ImageTemplateInVmValidator item in InVmValidations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ImageBuilder.Models
             }
             bool? shouldContinueDistributeOnFailure = default;
             bool? isSourceValidationOnly = default;
-            IList<ImageTemplateInVMValidator> inVMValidations = default;
+            IList<ImageTemplateInVmValidator> inVmValidations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -166,12 +166,12 @@ namespace Azure.ResourceManager.ImageBuilder.Models
                     {
                         continue;
                     }
-                    List<ImageTemplateInVMValidator> array = new List<ImageTemplateInVMValidator>();
+                    List<ImageTemplateInVmValidator> array = new List<ImageTemplateInVmValidator>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ImageTemplateInVMValidator.DeserializeImageTemplateInVMValidator(item, options));
+                        array.Add(ImageTemplateInVmValidator.DeserializeImageTemplateInVmValidator(item, options));
                     }
-                    inVMValidations = array;
+                    inVmValidations = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.ImageBuilder.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ImageTemplateValidationConfig(shouldContinueDistributeOnFailure, isSourceValidationOnly, inVMValidations ?? new ChangeTrackingList<ImageTemplateInVMValidator>(), additionalBinaryDataProperties);
+            return new ImageTemplateValidationConfig(shouldContinueDistributeOnFailure, isSourceValidationOnly, inVmValidations ?? new ChangeTrackingList<ImageTemplateInVmValidator>(), additionalBinaryDataProperties);
         }
     }
 }

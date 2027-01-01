@@ -2840,7 +2840,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         public static SecurityInsightsApiKeyAuthModel SecurityInsightsApiKeyAuthModel(string apiKey = default, string apiKeyName = default, string apiKeyIdentifier = default, bool? isApiKeyInPostPayload = default)
         {
             return new SecurityInsightsApiKeyAuthModel(
-                CcpAuthType.APIKey,
+                CcpAuthType.ApiKey,
                 default,
                 apiKey,
                 apiKeyName,
@@ -3749,7 +3749,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 name,
                 resourceType,
                 systemData,
-                DataConnectorKind.APIPolling,
+                DataConnectorKind.ApiPolling,
                 eTag,
                 default,
                 connectorUiConfig is null && pollingConfig is null ? default : new ApiPollingParameters(connectorUiConfig, pollingConfig, default));

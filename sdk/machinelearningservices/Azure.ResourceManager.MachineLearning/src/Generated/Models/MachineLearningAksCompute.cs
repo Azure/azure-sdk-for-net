@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
     public partial class MachineLearningAksCompute : MachineLearningComputeProperties
     {
         /// <summary> Initializes a new instance of <see cref="MachineLearningAksCompute"/>. </summary>
-        public MachineLearningAksCompute() : base(ComputeType.AKS)
+        public MachineLearningAksCompute() : base(ComputeType.Aks)
         {
         }
 

@@ -444,7 +444,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
         /// <returns> A new <see cref="Models.MongoClusterEntraIdentityProvider"/> instance for mocking. </returns>
         public static MongoClusterEntraIdentityProvider MongoClusterEntraIdentityProvider(MongoClusterEntraPrincipalType mongoClusterEntraIdentityProviderPrincipalType = default)
         {
-            return new MongoClusterEntraIdentityProvider(IdentityProviderType.MicrosoftEntraID, default, new MongoClusterEntraIdentityProviderProperties(mongoClusterEntraIdentityProviderPrincipalType, default));
+            return new MongoClusterEntraIdentityProvider(IdentityProviderType.MicrosoftEntraId, default, new MongoClusterEntraIdentityProviderProperties(mongoClusterEntraIdentityProviderPrincipalType, default));
         }
 
         /// <summary> Microsoft Entra ID provider properties. </summary>

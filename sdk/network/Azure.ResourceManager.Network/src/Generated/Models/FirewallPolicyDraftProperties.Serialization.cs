@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Network.Models
             FirewallPolicyThreatIntelWhitelist threatIntelWhitelist = default;
             FirewallPolicyInsights insights = default;
             FirewallPolicySnat snat = default;
-            FirewallPolicySQL sql = default;
+            FirewallPolicySql sql = default;
             DnsSettings dnsSettings = default;
             FirewallPolicyExplicitProxy explicitProxy = default;
             FirewallPolicyIntrusionDetection intrusionDetection = default;
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.Network.Models
                     {
                         continue;
                     }
-                    sql = FirewallPolicySQL.DeserializeFirewallPolicySQL(prop.Value, options);
+                    sql = FirewallPolicySql.DeserializeFirewallPolicySql(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dnsSettings"u8))

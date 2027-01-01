@@ -14,56 +14,56 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> VMAttributes that will be used to filter VMSizes which will be used to launch instances. </summary>
-    public partial class ComputeBulkActionsVMAttributes : IJsonModel<ComputeBulkActionsVMAttributes>
+    public partial class ComputeBulkActionsVmAttributes : IJsonModel<ComputeBulkActionsVmAttributes>
     {
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMAttributes"/> for deserialization. </summary>
-        internal ComputeBulkActionsVMAttributes()
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmAttributes"/> for deserialization. </summary>
+        internal ComputeBulkActionsVmAttributes()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ComputeBulkActionsVMAttributes PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ComputeBulkActionsVmAttributes PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVMAttributes>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVmAttributes>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeComputeBulkActionsVMAttributes(document.RootElement, options);
+                        return DeserializeComputeBulkActionsVmAttributes(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ComputeBulkActionsVMAttributes)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ComputeBulkActionsVmAttributes)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVMAttributes>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVmAttributes>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerComputeBulkActionsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ComputeBulkActionsVMAttributes)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ComputeBulkActionsVmAttributes)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ComputeBulkActionsVMAttributes>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ComputeBulkActionsVmAttributes>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ComputeBulkActionsVMAttributes IPersistableModel<ComputeBulkActionsVMAttributes>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ComputeBulkActionsVmAttributes IPersistableModel<ComputeBulkActionsVmAttributes>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ComputeBulkActionsVMAttributes>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ComputeBulkActionsVmAttributes>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ComputeBulkActionsVMAttributes>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ComputeBulkActionsVmAttributes>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVMAttributes>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVmAttributes>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ComputeBulkActionsVMAttributes)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ComputeBulkActionsVmAttributes)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("vCpuCount"u8);
             writer.WriteObjectValue(VCpuCount, options);
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 writer.WritePropertyName("vmCategories"u8);
                 writer.WriteStartArray();
-                foreach (ComputeBulkActionsVMCategory item in VmCategories)
+                foreach (ComputeBulkActionsVmCategory item in VmCategories)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -205,11 +205,11 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 writer.WritePropertyName("burstableSupport"u8);
                 writer.WriteStringValue(BurstableSupport.Value.ToString());
             }
-            if (Optional.IsCollectionDefined(AllowedVMSizes))
+            if (Optional.IsCollectionDefined(AllowedVmSizes))
             {
                 writer.WritePropertyName("allowedVMSizes"u8);
                 writer.WriteStartArray();
-                foreach (string item in AllowedVMSizes)
+                foreach (string item in AllowedVmSizes)
                 {
                     if (item == null)
                     {
@@ -220,11 +220,11 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(ExcludedVMSizes))
+            if (Optional.IsCollectionDefined(ExcludedVmSizes))
             {
                 writer.WritePropertyName("excludedVMSizes"u8);
                 writer.WriteStartArray();
-                foreach (string item in ExcludedVMSizes)
+                foreach (string item in ExcludedVmSizes)
                 {
                     if (item == null)
                     {
@@ -254,62 +254,62 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ComputeBulkActionsVMAttributes IJsonModel<ComputeBulkActionsVMAttributes>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ComputeBulkActionsVmAttributes IJsonModel<ComputeBulkActionsVmAttributes>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ComputeBulkActionsVMAttributes JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ComputeBulkActionsVmAttributes JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVMAttributes>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVmAttributes>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ComputeBulkActionsVMAttributes)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ComputeBulkActionsVmAttributes)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeComputeBulkActionsVMAttributes(document.RootElement, options);
+            return DeserializeComputeBulkActionsVmAttributes(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ComputeBulkActionsVMAttributes DeserializeComputeBulkActionsVMAttributes(JsonElement element, ModelReaderWriterOptions options)
+        internal static ComputeBulkActionsVmAttributes DeserializeComputeBulkActionsVmAttributes(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            ComputeBulkActionsVMAttributeMinMaxInteger vCpuCount = default;
-            ComputeBulkActionsVMAttributeMinMaxDouble memoryInGiB = default;
+            ComputeBulkActionsVmAttributeMinMaxInteger vCpuCount = default;
+            ComputeBulkActionsVmAttributeMinMaxDouble memoryInGiB = default;
             IList<ComputeBulkActionsArchitectureType> architectureTypes = default;
-            ComputeBulkActionsVMAttributeMinMaxDouble memoryInGiBPerVCpu = default;
-            ComputeBulkActionsVMAttributeSupport? localStorageSupport = default;
-            ComputeBulkActionsVMAttributeMinMaxDouble localStorageInGiB = default;
+            ComputeBulkActionsVmAttributeMinMaxDouble memoryInGiBPerVCpu = default;
+            ComputeBulkActionsVmAttributeSupport? localStorageSupport = default;
+            ComputeBulkActionsVmAttributeMinMaxDouble localStorageInGiB = default;
             IList<ComputeBulkActionsLocalStorageDiskType> localStorageDiskTypes = default;
-            ComputeBulkActionsVMAttributeMinMaxInteger dataDiskCount = default;
-            ComputeBulkActionsVMAttributeMinMaxInteger networkInterfaceCount = default;
-            ComputeBulkActionsVMAttributeMinMaxDouble networkBandwidthInMbps = default;
-            ComputeBulkActionsVMAttributeSupport? rdmaSupport = default;
-            ComputeBulkActionsVMAttributeMinMaxInteger rdmaNetworkInterfaceCount = default;
-            ComputeBulkActionsVMAttributeSupport? acceleratorSupport = default;
+            ComputeBulkActionsVmAttributeMinMaxInteger dataDiskCount = default;
+            ComputeBulkActionsVmAttributeMinMaxInteger networkInterfaceCount = default;
+            ComputeBulkActionsVmAttributeMinMaxDouble networkBandwidthInMbps = default;
+            ComputeBulkActionsVmAttributeSupport? rdmaSupport = default;
+            ComputeBulkActionsVmAttributeMinMaxInteger rdmaNetworkInterfaceCount = default;
+            ComputeBulkActionsVmAttributeSupport? acceleratorSupport = default;
             IList<ComputeBulkActionsAcceleratorManufacturer> acceleratorManufacturers = default;
             IList<ComputeBulkActionsAcceleratorType> acceleratorTypes = default;
-            ComputeBulkActionsVMAttributeMinMaxInteger acceleratorCount = default;
-            IList<ComputeBulkActionsVMCategory> vmCategories = default;
+            ComputeBulkActionsVmAttributeMinMaxInteger acceleratorCount = default;
+            IList<ComputeBulkActionsVmCategory> vmCategories = default;
             IList<ComputeBulkActionsCpuManufacturer> cpuManufacturers = default;
             IList<ComputeBulkActionsHyperVGeneration> hyperVGenerations = default;
-            ComputeBulkActionsVMAttributeSupport? burstableSupport = default;
-            IList<string> allowedVMSizes = default;
-            IList<string> excludedVMSizes = default;
+            ComputeBulkActionsVmAttributeSupport? burstableSupport = default;
+            IList<string> allowedVmSizes = default;
+            IList<string> excludedVmSizes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("vCpuCount"u8))
                 {
-                    vCpuCount = ComputeBulkActionsVMAttributeMinMaxInteger.DeserializeComputeBulkActionsVMAttributeMinMaxInteger(prop.Value, options);
+                    vCpuCount = ComputeBulkActionsVmAttributeMinMaxInteger.DeserializeComputeBulkActionsVmAttributeMinMaxInteger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("memoryInGiB"u8))
                 {
-                    memoryInGiB = ComputeBulkActionsVMAttributeMinMaxDouble.DeserializeComputeBulkActionsVMAttributeMinMaxDouble(prop.Value, options);
+                    memoryInGiB = ComputeBulkActionsVmAttributeMinMaxDouble.DeserializeComputeBulkActionsVmAttributeMinMaxDouble(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("architectureTypes"u8))
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    memoryInGiBPerVCpu = ComputeBulkActionsVMAttributeMinMaxDouble.DeserializeComputeBulkActionsVMAttributeMinMaxDouble(prop.Value, options);
+                    memoryInGiBPerVCpu = ComputeBulkActionsVmAttributeMinMaxDouble.DeserializeComputeBulkActionsVmAttributeMinMaxDouble(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("localStorageSupport"u8))
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    localStorageSupport = new ComputeBulkActionsVMAttributeSupport(prop.Value.GetString());
+                    localStorageSupport = new ComputeBulkActionsVmAttributeSupport(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("localStorageInGiB"u8))
@@ -346,7 +346,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    localStorageInGiB = ComputeBulkActionsVMAttributeMinMaxDouble.DeserializeComputeBulkActionsVMAttributeMinMaxDouble(prop.Value, options);
+                    localStorageInGiB = ComputeBulkActionsVmAttributeMinMaxDouble.DeserializeComputeBulkActionsVmAttributeMinMaxDouble(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("localStorageDiskTypes"u8))
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    dataDiskCount = ComputeBulkActionsVMAttributeMinMaxInteger.DeserializeComputeBulkActionsVMAttributeMinMaxInteger(prop.Value, options);
+                    dataDiskCount = ComputeBulkActionsVmAttributeMinMaxInteger.DeserializeComputeBulkActionsVmAttributeMinMaxInteger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("networkInterfaceCount"u8))
@@ -378,7 +378,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    networkInterfaceCount = ComputeBulkActionsVMAttributeMinMaxInteger.DeserializeComputeBulkActionsVMAttributeMinMaxInteger(prop.Value, options);
+                    networkInterfaceCount = ComputeBulkActionsVmAttributeMinMaxInteger.DeserializeComputeBulkActionsVmAttributeMinMaxInteger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("networkBandwidthInMbps"u8))
@@ -387,7 +387,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    networkBandwidthInMbps = ComputeBulkActionsVMAttributeMinMaxDouble.DeserializeComputeBulkActionsVMAttributeMinMaxDouble(prop.Value, options);
+                    networkBandwidthInMbps = ComputeBulkActionsVmAttributeMinMaxDouble.DeserializeComputeBulkActionsVmAttributeMinMaxDouble(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rdmaSupport"u8))
@@ -396,7 +396,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    rdmaSupport = new ComputeBulkActionsVMAttributeSupport(prop.Value.GetString());
+                    rdmaSupport = new ComputeBulkActionsVmAttributeSupport(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("rdmaNetworkInterfaceCount"u8))
@@ -405,7 +405,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    rdmaNetworkInterfaceCount = ComputeBulkActionsVMAttributeMinMaxInteger.DeserializeComputeBulkActionsVMAttributeMinMaxInteger(prop.Value, options);
+                    rdmaNetworkInterfaceCount = ComputeBulkActionsVmAttributeMinMaxInteger.DeserializeComputeBulkActionsVmAttributeMinMaxInteger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("acceleratorSupport"u8))
@@ -414,7 +414,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    acceleratorSupport = new ComputeBulkActionsVMAttributeSupport(prop.Value.GetString());
+                    acceleratorSupport = new ComputeBulkActionsVmAttributeSupport(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("acceleratorManufacturers"u8))
@@ -451,7 +451,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    acceleratorCount = ComputeBulkActionsVMAttributeMinMaxInteger.DeserializeComputeBulkActionsVMAttributeMinMaxInteger(prop.Value, options);
+                    acceleratorCount = ComputeBulkActionsVmAttributeMinMaxInteger.DeserializeComputeBulkActionsVmAttributeMinMaxInteger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vmCategories"u8))
@@ -460,10 +460,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    List<ComputeBulkActionsVMCategory> array = new List<ComputeBulkActionsVMCategory>();
+                    List<ComputeBulkActionsVmCategory> array = new List<ComputeBulkActionsVmCategory>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new ComputeBulkActionsVMCategory(item.GetString()));
+                        array.Add(new ComputeBulkActionsVmCategory(item.GetString()));
                     }
                     vmCategories = array;
                     continue;
@@ -502,7 +502,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    burstableSupport = new ComputeBulkActionsVMAttributeSupport(prop.Value.GetString());
+                    burstableSupport = new ComputeBulkActionsVmAttributeSupport(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("allowedVMSizes"u8))
@@ -523,7 +523,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                             array.Add(item.GetString());
                         }
                     }
-                    allowedVMSizes = array;
+                    allowedVmSizes = array;
                     continue;
                 }
                 if (prop.NameEquals("excludedVMSizes"u8))
@@ -544,7 +544,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                             array.Add(item.GetString());
                         }
                     }
-                    excludedVMSizes = array;
+                    excludedVmSizes = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -552,7 +552,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputeBulkActionsVMAttributes(
+            return new ComputeBulkActionsVmAttributes(
                 vCpuCount,
                 memoryInGiB,
                 architectureTypes ?? new ChangeTrackingList<ComputeBulkActionsArchitectureType>(),
@@ -569,12 +569,12 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 acceleratorManufacturers ?? new ChangeTrackingList<ComputeBulkActionsAcceleratorManufacturer>(),
                 acceleratorTypes ?? new ChangeTrackingList<ComputeBulkActionsAcceleratorType>(),
                 acceleratorCount,
-                vmCategories ?? new ChangeTrackingList<ComputeBulkActionsVMCategory>(),
+                vmCategories ?? new ChangeTrackingList<ComputeBulkActionsVmCategory>(),
                 cpuManufacturers ?? new ChangeTrackingList<ComputeBulkActionsCpuManufacturer>(),
                 hyperVGenerations ?? new ChangeTrackingList<ComputeBulkActionsHyperVGeneration>(),
                 burstableSupport,
-                allowedVMSizes ?? new ChangeTrackingList<string>(),
-                excludedVMSizes ?? new ChangeTrackingList<string>(),
+                allowedVmSizes ?? new ChangeTrackingList<string>(),
+                excludedVmSizes ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);
         }
     }

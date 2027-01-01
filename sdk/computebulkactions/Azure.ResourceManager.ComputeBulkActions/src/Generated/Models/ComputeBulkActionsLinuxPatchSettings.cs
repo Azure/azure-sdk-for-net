@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="assessmentMode"> Specifies the mode of VM Guest Patch Assessment for the IaaS virtual machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - You control the timing of patch assessments on a virtual machine. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The platform will trigger periodic patch assessments. The property provisionVMAgent must be true. </param>
         /// <param name="automaticByPlatformSettings"> Specifies additional settings for patch mode AutomaticByPlatform in VM Guest Patching on Linux. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsLinuxPatchSettings(ComputeBulkActionsLinuxVMGuestPatchMode? patchMode, ComputeBulkActionsLinuxPatchAssessmentMode? assessmentMode, ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsLinuxPatchSettings(ComputeBulkActionsLinuxVmGuestPatchMode? patchMode, ComputeBulkActionsLinuxPatchAssessmentMode? assessmentMode, ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PatchMode = patchMode;
             AssessmentMode = assessmentMode;
@@ -35,12 +35,12 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Specifies the mode of VM Guest Patching to IaaS virtual machine or virtual machines associated to virtual machine scale set with OrchestrationMode as Flexible.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - The virtual machine's default patching configuration is used. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The virtual machine will be automatically updated by the platform. The property provisionVMAgent must be true. </summary>
-        public ComputeBulkActionsLinuxVMGuestPatchMode? PatchMode { get; set; }
+        public ComputeBulkActionsLinuxVmGuestPatchMode? PatchMode { get; set; }
 
         /// <summary> Specifies the mode of VM Guest Patch Assessment for the IaaS virtual machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - You control the timing of patch assessments on a virtual machine. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The platform will trigger periodic patch assessments. The property provisionVMAgent must be true. </summary>
         public ComputeBulkActionsLinuxPatchAssessmentMode? AssessmentMode { get; set; }
 
         /// <summary> Specifies additional settings for patch mode AutomaticByPlatform in VM Guest Patching on Linux. </summary>
-        public ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings AutomaticByPlatformSettings { get; set; }
+        public ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings AutomaticByPlatformSettings { get; set; }
     }
 }

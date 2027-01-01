@@ -505,7 +505,7 @@ namespace Azure.ResourceManager.Network
     [ModelReaderWriterBuildable(typeof(FirewallPolicyRuleCollectionInfo))]
     [ModelReaderWriterBuildable(typeof(FirewallPolicySku))]
     [ModelReaderWriterBuildable(typeof(FirewallPolicySnat))]
-    [ModelReaderWriterBuildable(typeof(FirewallPolicySQL))]
+    [ModelReaderWriterBuildable(typeof(FirewallPolicySql))]
     [ModelReaderWriterBuildable(typeof(FirewallPolicyThreatIntelWhitelist))]
     [ModelReaderWriterBuildable(typeof(FirewallPolicyTransportSecurity))]
     [ModelReaderWriterBuildable(typeof(FirstPartyServiceTagData))]

@@ -11,20 +11,20 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.HybridContainerService.Models
 {
     /// <summary> The SSH restricted access profile for the VMs in the provisioned cluster. </summary>
-    internal partial class ClusterVMAccessProfile
+    internal partial class ClusterVmAccessProfile
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ClusterVMAccessProfile"/>. </summary>
-        public ClusterVMAccessProfile()
+        /// <summary> Initializes a new instance of <see cref="ClusterVmAccessProfile"/>. </summary>
+        public ClusterVmAccessProfile()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ClusterVMAccessProfile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ClusterVmAccessProfile"/>. </summary>
         /// <param name="clusterVmAccessAuthorizedIPRanges"> IP Address or CIDR for SSH access to VMs in the provisioned cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ClusterVMAccessProfile(string clusterVmAccessAuthorizedIPRanges, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ClusterVmAccessProfile(string clusterVmAccessAuthorizedIPRanges, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ClusterVmAccessAuthorizedIPRanges = clusterVmAccessAuthorizedIPRanges;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

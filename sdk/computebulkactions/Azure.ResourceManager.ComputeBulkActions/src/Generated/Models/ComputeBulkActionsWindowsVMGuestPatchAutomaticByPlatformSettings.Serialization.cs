@@ -14,51 +14,51 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Windows patch settings. </summary>
-    public partial class ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings : IJsonModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>
+    public partial class ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings : IJsonModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings(document.RootElement, options);
+                        return DeserializeComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerComputeBulkActionsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings IPersistableModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings IPersistableModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(RebootSetting))
             {
@@ -103,30 +103,30 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings IJsonModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings IJsonModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings(document.RootElement, options);
+            return DeserializeComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings DeserializeComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings(JsonElement element, ModelReaderWriterOptions options)
+        internal static ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings DeserializeComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default;
+            ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default;
             bool? isBypassPlatformSafetyChecksOnUserSchedule = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    rebootSetting = new ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformRebootSetting(prop.Value.GetString());
+                    rebootSetting = new ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformRebootSetting(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("bypassPlatformSafetyChecksOnUserSchedule"u8))
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings(rebootSetting, isBypassPlatformSafetyChecksOnUserSchedule, additionalBinaryDataProperties);
+            return new ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings(rebootSetting, isBypassPlatformSafetyChecksOnUserSchedule, additionalBinaryDataProperties);
         }
     }
 }

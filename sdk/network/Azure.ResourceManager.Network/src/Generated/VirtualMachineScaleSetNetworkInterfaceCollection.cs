@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkInterfaceData, VirtualMachineScaleSetNetworkInterfaceResource>(new VirtualMachineScaleSetNetworkInterfaces.GetVirtualMachineScaleSetVMNetworkInterfacesAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkInterfaceData, VirtualMachineScaleSetNetworkInterfaceResource>(new VirtualMachineScaleSetNetworkInterfaces.GetVirtualMachineScaleSetVmNetworkInterfacesAsyncCollectionResultOfT(
                 _virtualMachineScaleSetNetworkInterfacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkInterfaceData, VirtualMachineScaleSetNetworkInterfaceResource>(new VirtualMachineScaleSetNetworkInterfaces.GetVirtualMachineScaleSetVMNetworkInterfacesCollectionResultOfT(
+            return new PageableWrapper<NetworkInterfaceData, VirtualMachineScaleSetNetworkInterfaceResource>(new VirtualMachineScaleSetNetworkInterfaces.GetVirtualMachineScaleSetVmNetworkInterfacesCollectionResultOfT(
                 _virtualMachineScaleSetNetworkInterfacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

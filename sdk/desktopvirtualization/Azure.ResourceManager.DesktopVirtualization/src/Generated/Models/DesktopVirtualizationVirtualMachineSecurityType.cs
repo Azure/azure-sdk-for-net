@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         /// <summary> TrustedLaunch allows for secure boot and vTpm. </summary>
         private const string TrustedLaunchValue = "TrustedLaunch";
         /// <summary> Confidential Virtual Machine security protocol. </summary>
-        private const string ConfidentialVMValue = "ConfidentialVM";
+        private const string ConfidentialVmValue = "ConfidentialVM";
 
         /// <summary> Initializes a new instance of <see cref="DesktopVirtualizationVirtualMachineSecurityType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         public static DesktopVirtualizationVirtualMachineSecurityType TrustedLaunch { get; } = new DesktopVirtualizationVirtualMachineSecurityType(TrustedLaunchValue);
 
         /// <summary> Confidential Virtual Machine security protocol. </summary>
-        public static DesktopVirtualizationVirtualMachineSecurityType ConfidentialVM { get; } = new DesktopVirtualizationVirtualMachineSecurityType(ConfidentialVMValue);
+        public static DesktopVirtualizationVirtualMachineSecurityType ConfidentialVm { get; } = new DesktopVirtualizationVirtualMachineSecurityType(ConfidentialVmValue);
 
         /// <summary> Determines if two <see cref="DesktopVirtualizationVirtualMachineSecurityType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

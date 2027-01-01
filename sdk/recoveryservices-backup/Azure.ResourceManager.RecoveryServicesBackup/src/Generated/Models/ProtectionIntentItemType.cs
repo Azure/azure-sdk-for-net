@@ -12,7 +12,7 @@ using Azure.ResourceManager.RecoveryServicesBackup;
 namespace Azure.ResourceManager.RecoveryServicesBackup.Models
 {
     /// <summary> backup protectionIntent type. </summary>
-    internal readonly partial struct ProtectionIntentItemType : IEquatable<ProtectionIntentItemType>
+    public readonly partial struct ProtectionIntentItemType : IEquatable<ProtectionIntentItemType>
     {
         private readonly string _value;
         private const string InvalidValue = "Invalid";
@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         private const string RecoveryServiceVaultItemValue = "RecoveryServiceVaultItem";
         private const string AzureWorkloadContainerAutoProtectionIntentValue = "AzureWorkloadContainerAutoProtectionIntent";
         private const string AzureWorkloadAutoProtectionIntentValue = "AzureWorkloadAutoProtectionIntent";
-        private const string AzureWorkloadSQLAutoProtectionIntentValue = "AzureWorkloadSQLAutoProtectionIntent";
+        private const string AzureWorkloadSqlAutoProtectionIntentValue = "AzureWorkloadSQLAutoProtectionIntent";
 
         /// <summary> Initializes a new instance of <see cref="ProtectionIntentItemType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -47,8 +47,8 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         /// <summary> Gets the AzureWorkloadAutoProtectionIntent. </summary>
         public static ProtectionIntentItemType AzureWorkloadAutoProtectionIntent { get; } = new ProtectionIntentItemType(AzureWorkloadAutoProtectionIntentValue);
 
-        /// <summary> Gets the AzureWorkloadSQLAutoProtectionIntent. </summary>
-        public static ProtectionIntentItemType AzureWorkloadSQLAutoProtectionIntent { get; } = new ProtectionIntentItemType(AzureWorkloadSQLAutoProtectionIntentValue);
+        /// <summary> Gets the AzureWorkloadSqlAutoProtectionIntent. </summary>
+        public static ProtectionIntentItemType AzureWorkloadSqlAutoProtectionIntent { get; } = new ProtectionIntentItemType(AzureWorkloadSqlAutoProtectionIntentValue);
 
         /// <summary> Determines if two <see cref="ProtectionIntentItemType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

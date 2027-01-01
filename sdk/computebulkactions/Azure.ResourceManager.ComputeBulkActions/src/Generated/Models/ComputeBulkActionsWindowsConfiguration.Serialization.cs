@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 throw new FormatException($"The model {nameof(ComputeBulkActionsWindowsConfiguration)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsVMAgentProvisioned))
+            if (Optional.IsDefined(IsVmAgentProvisioned))
             {
                 writer.WritePropertyName("provisionVMAgent"u8);
-                writer.WriteBooleanValue(IsVMAgentProvisioned.Value);
+                writer.WriteBooleanValue(IsVmAgentProvisioned.Value);
             }
             if (Optional.IsDefined(EnableAutomaticUpdates))
             {
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 return null;
             }
-            bool? isVMAgentProvisioned = default;
+            bool? isVmAgentProvisioned = default;
             bool? enableAutomaticUpdates = default;
             string timeZone = default;
             IList<ComputeBulkActionsAdditionalUnattendContent> additionalUnattendContent = default;
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    isVMAgentProvisioned = prop.Value.GetBoolean();
+                    isVmAgentProvisioned = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("enableAutomaticUpdates"u8))
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 }
             }
             return new ComputeBulkActionsWindowsConfiguration(
-                isVMAgentProvisioned,
+                isVmAgentProvisioned,
                 enableAutomaticUpdates,
                 timeZone,
                 additionalUnattendContent ?? new ChangeTrackingList<ComputeBulkActionsAdditionalUnattendContent>(),

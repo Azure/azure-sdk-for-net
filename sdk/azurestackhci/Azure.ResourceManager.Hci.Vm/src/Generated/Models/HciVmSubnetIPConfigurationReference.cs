@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal HciVmSubnetIPConfigurationReference(ResourceIdentifier id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ID = id;
+            Id = id;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The Azure Resource ID for a Network Interface. </summary>
-        public ResourceIdentifier ID { get; set; }
+        public ResourceIdentifier Id { get; set; }
     }
 }

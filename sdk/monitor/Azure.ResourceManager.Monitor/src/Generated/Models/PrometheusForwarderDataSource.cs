@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             Streams = new ChangeTrackingList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream>();
             LabelIncludeFilter = new ChangeTrackingDictionary<string, string>();
-            CustomVMScrapeConfig = new ChangeTrackingList<BinaryData>();
+            CustomVmScrapeConfig = new ChangeTrackingList<BinaryData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PrometheusForwarderDataSource"/>. </summary>
@@ -33,17 +33,17 @@ namespace Azure.ResourceManager.Monitor.Models
         /// Currently only one label is supported: 'microsoft_metrics_include_label'.
         /// Label values are matched case-insensitively.
         /// </param>
-        /// <param name="customVMScrapeConfig"> Custom VM Scrape Config that defines scrape jobs. </param>
+        /// <param name="customVmScrapeConfig"> Custom VM Scrape Config that defines scrape jobs. </param>
         /// <param name="name">
         /// A friendly name for the data source.
         /// This name should be unique across all data sources (regardless of type) within the data collection rule.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrometheusForwarderDataSource(IList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream> streams, IDictionary<string, string> labelIncludeFilter, IList<BinaryData> customVMScrapeConfig, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PrometheusForwarderDataSource(IList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream> streams, IDictionary<string, string> labelIncludeFilter, IList<BinaryData> customVmScrapeConfig, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Streams = streams;
             LabelIncludeFilter = labelIncludeFilter;
-            CustomVMScrapeConfig = customVMScrapeConfig;
+            CustomVmScrapeConfig = customVmScrapeConfig;
             Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Monitor.Models
         /// </list>
         /// </para>
         /// </summary>
-        public IList<BinaryData> CustomVMScrapeConfig { get; }
+        public IList<BinaryData> CustomVmScrapeConfig { get; }
 
         /// <summary>
         /// A friendly name for the data source.

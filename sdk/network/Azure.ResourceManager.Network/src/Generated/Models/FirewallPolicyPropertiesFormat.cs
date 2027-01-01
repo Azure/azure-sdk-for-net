@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="sku"> The Firewall Policy SKU. </param>
         /// <param name="isAfcManaged"> Indicates that the Firewall Policy is managed by AFC (Azure Firewall for Containers). When set, the policy is treated as read-only for callers that do not supply the AFC-managed sync marker on write operations. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FirewallPolicyPropertiesFormat(string size, IReadOnlyList<WritableSubResource> ruleCollectionGroups, IReadOnlyList<NetworkSubResource> kubeSelectorGroups, NetworkProvisioningState? provisioningState, NetworkSubResource basePolicy, IReadOnlyList<WritableSubResource> firewalls, IReadOnlyList<WritableSubResource> childPolicies, AzureFirewallThreatIntelMode? threatIntelMode, FirewallPolicyThreatIntelWhitelist threatIntelWhitelist, FirewallPolicyInsights insights, FirewallPolicySnat snat, FirewallPolicySQL sql, DnsSettings dnsSettings, FirewallPolicyExplicitProxy explicitProxy, FirewallPolicyIntrusionDetection intrusionDetection, FirewallPolicyTransportSecurity transportSecurity, FirewallPolicySku sku, bool? isAfcManaged, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FirewallPolicyPropertiesFormat(string size, IReadOnlyList<WritableSubResource> ruleCollectionGroups, IReadOnlyList<NetworkSubResource> kubeSelectorGroups, NetworkProvisioningState? provisioningState, NetworkSubResource basePolicy, IReadOnlyList<WritableSubResource> firewalls, IReadOnlyList<WritableSubResource> childPolicies, AzureFirewallThreatIntelMode? threatIntelMode, FirewallPolicyThreatIntelWhitelist threatIntelWhitelist, FirewallPolicyInsights insights, FirewallPolicySnat snat, FirewallPolicySql sql, DnsSettings dnsSettings, FirewallPolicyExplicitProxy explicitProxy, FirewallPolicyIntrusionDetection intrusionDetection, FirewallPolicyTransportSecurity transportSecurity, FirewallPolicySku sku, bool? isAfcManaged, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Size = size;
             RuleCollectionGroups = ruleCollectionGroups;
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> SQL Settings definition. </summary>
         [WirePath("sql")]
-        internal FirewallPolicySQL Sql { get; set; }
+        internal FirewallPolicySql Sql { get; set; }
 
         /// <summary> DNS Proxy Settings definition. </summary>
         [WirePath("dnsSettings")]
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Network.Models
             {
                 if (Sql is null)
                 {
-                    Sql = new FirewallPolicySQL();
+                    Sql = new FirewallPolicySql();
                 }
                 Sql.AllowSqlRedirect = value;
             }

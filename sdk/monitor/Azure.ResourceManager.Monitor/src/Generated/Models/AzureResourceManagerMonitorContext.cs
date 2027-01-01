@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.Monitor
     [ModelReaderWriterBuildable(typeof(TestNotificationDetailsResult))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     [ModelReaderWriterBuildable(typeof(VmInsightsOnboardingStatusData))]
-    [ModelReaderWriterBuildable(typeof(VMInsightsOnboardingStatusProperties))]
+    [ModelReaderWriterBuildable(typeof(VmInsightsOnboardingStatusProperties))]
     [ModelReaderWriterBuildable(typeof(VmInsightsOnboardingStatusResource))]
     [ModelReaderWriterBuildable(typeof(WebhookNotification))]
     [ModelReaderWriterBuildable(typeof(WebtestLocationAvailabilityCriteria))]

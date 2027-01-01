@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             ComputeBulkActionsCapacityType? capacityType = default;
             ComputeBulkActionsPriorityProfile priorityProfile = default;
             IList<ComputeBulkActionsVmSizeProfile> vmSizesProfile = default;
-            ComputeBulkActionsVMAttributes vmAttributes = default;
+            ComputeBulkActionsVmAttributes vmAttributes = default;
             BulkActionComputeProfile computeProfile = default;
             ComputeBulkActionsZoneAllocationPolicy zoneAllocationPolicy = default;
             BulkActionRetryPolicy retryPolicy = default;
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    vmAttributes = ComputeBulkActionsVMAttributes.DeserializeComputeBulkActionsVMAttributes(prop.Value, options);
+                    vmAttributes = ComputeBulkActionsVmAttributes.DeserializeComputeBulkActionsVmAttributes(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("computeProfile"u8))

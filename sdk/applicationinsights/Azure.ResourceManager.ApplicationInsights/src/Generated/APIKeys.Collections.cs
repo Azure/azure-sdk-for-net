@@ -17,11 +17,11 @@ using Azure.ResourceManager.ApplicationInsights.Models;
 
 namespace Azure.ResourceManager.ApplicationInsights
 {
-    internal partial class APIKeys
+    internal partial class ApiKeys
     {
         internal partial class GetApiKeysCollectionResultOfT : Pageable<ApplicationInsightsComponentApiKey>
         {
-            private readonly APIKeys _client;
+            private readonly ApiKeys _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _resourceName;
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.ApplicationInsights
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetApiKeysCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The APIKeys client used to send requests. </param>
+            /// <param name="client"> The ApiKeys client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="resourceName"> The name of the Application Insights component resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApiKeysCollectionResultOfT(APIKeys client, Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetApiKeysCollectionResultOfT(ApiKeys client, Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ApplicationInsights
                     {
                         yield break;
                     }
-                    ApplicationInsightsComponentAPIKeyListResult result = ApplicationInsightsComponentAPIKeyListResult.FromResponse(response);
+                    ApplicationInsightsComponentApiKeyListResult result = ApplicationInsightsComponentApiKeyListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<ApplicationInsightsComponentApiKey>.FromValues((IReadOnlyList<ApplicationInsightsComponentApiKey>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.ApplicationInsights
 
         internal partial class GetApiKeysAsyncCollectionResultOfT : AsyncPageable<ApplicationInsightsComponentApiKey>
         {
-            private readonly APIKeys _client;
+            private readonly ApiKeys _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _resourceName;
@@ -100,13 +100,13 @@ namespace Azure.ResourceManager.ApplicationInsights
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetApiKeysAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The APIKeys client used to send requests. </param>
+            /// <param name="client"> The ApiKeys client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="resourceName"> The name of the Application Insights component resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApiKeysAsyncCollectionResultOfT(APIKeys client, Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetApiKeysAsyncCollectionResultOfT(ApiKeys client, Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ApplicationInsights
                     {
                         yield break;
                     }
-                    ApplicationInsightsComponentAPIKeyListResult result = ApplicationInsightsComponentAPIKeyListResult.FromResponse(response);
+                    ApplicationInsightsComponentApiKeyListResult result = ApplicationInsightsComponentApiKeyListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<ApplicationInsightsComponentApiKey>.FromValues((IReadOnlyList<ApplicationInsightsComponentApiKey>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);

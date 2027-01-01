@@ -12,13 +12,13 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> Type of paging. </summary>
-    internal readonly partial struct CcpAuthType : IEquatable<CcpAuthType>
+    public readonly partial struct CcpAuthType : IEquatable<CcpAuthType>
     {
         private readonly string _value;
         /// <summary> Basic. </summary>
         private const string BasicValue = "Basic";
         /// <summary> APIKey. </summary>
-        private const string APIKeyValue = "APIKey";
+        private const string ApiKeyValue = "APIKey";
         /// <summary> OAuth2. </summary>
         private const string OAuth2Value = "OAuth2";
         /// <summary> AWS. </summary>
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         public static CcpAuthType Basic { get; } = new CcpAuthType(BasicValue);
 
         /// <summary> APIKey. </summary>
-        public static CcpAuthType APIKey { get; } = new CcpAuthType(APIKeyValue);
+        public static CcpAuthType ApiKey { get; } = new CcpAuthType(ApiKeyValue);
 
         /// <summary> OAuth2. </summary>
         public static CcpAuthType OAuth2 { get; } = new CcpAuthType(OAuth2Value);

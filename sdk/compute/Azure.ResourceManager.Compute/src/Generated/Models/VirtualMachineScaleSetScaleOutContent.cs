@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="capacity"> Specifies the number of virtual machines in the scale set. </param>
         /// <param name="properties"> The input properties for ScaleOut. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualMachineScaleSetScaleOutContent(long capacity, VMScaleSetScaleOutInputProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualMachineScaleSetScaleOutContent(long capacity, VmScaleSetScaleOutInputProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Capacity = capacity;
             Properties = properties;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Compute.Models
         public long Capacity { get; }
 
         /// <summary> The input properties for ScaleOut. </summary>
-        internal VMScaleSetScaleOutInputProperties Properties { get; set; }
+        internal VmScaleSetScaleOutInputProperties Properties { get; set; }
 
         /// <summary> The zone in which the scale out is requested for the virtual machine scale set. </summary>
         public string VmScaleSetScaleOutInputZone
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Compute.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new VMScaleSetScaleOutInputProperties();
+                    Properties = new VmScaleSetScaleOutInputProperties();
                 }
                 Properties.VmScaleSetScaleOutInputZone = value;
             }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> Specifies the mode of VM Guest Patching to IaaS virtual machine or virtual machines associated to virtual machine scale set with OrchestrationMode as Flexible.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>Manual</b> - You  control the application of patches to a virtual machine. You do this by applying patches manually inside the VM. In this mode, automatic updates are disabled; the property WindowsConfiguration.enableAutomaticUpdates must be false&lt;br /&gt;&lt;br /&gt; <b>AutomaticByOS</b> - The virtual machine will automatically be updated by the OS. The property WindowsConfiguration.enableAutomaticUpdates must be true. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - the virtual machine will automatically updated by the platform. The properties provisionVMAgent and WindowsConfiguration.enableAutomaticUpdates must be true. </summary>
-    public readonly partial struct ComputeBulkActionsWindowsVMGuestPatchMode : IEquatable<ComputeBulkActionsWindowsVMGuestPatchMode>
+    public readonly partial struct ComputeBulkActionsWindowsVmGuestPatchMode : IEquatable<ComputeBulkActionsWindowsVmGuestPatchMode>
     {
         private readonly string _value;
         /// <summary> Manual VM guest patch mode. </summary>
@@ -22,10 +22,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> AutomaticByPlatform VM guest patch mode. </summary>
         private const string AutomaticByPlatformValue = "AutomaticByPlatform";
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsWindowsVMGuestPatchMode"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsWindowsVmGuestPatchMode"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ComputeBulkActionsWindowsVMGuestPatchMode(string value)
+        public ComputeBulkActionsWindowsVmGuestPatchMode(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -33,38 +33,38 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Manual VM guest patch mode. </summary>
-        public static ComputeBulkActionsWindowsVMGuestPatchMode Manual { get; } = new ComputeBulkActionsWindowsVMGuestPatchMode(ManualValue);
+        public static ComputeBulkActionsWindowsVmGuestPatchMode Manual { get; } = new ComputeBulkActionsWindowsVmGuestPatchMode(ManualValue);
 
         /// <summary> AutomaticByOS VM guest patch mode. </summary>
-        public static ComputeBulkActionsWindowsVMGuestPatchMode AutomaticByOS { get; } = new ComputeBulkActionsWindowsVMGuestPatchMode(AutomaticByOSValue);
+        public static ComputeBulkActionsWindowsVmGuestPatchMode AutomaticByOS { get; } = new ComputeBulkActionsWindowsVmGuestPatchMode(AutomaticByOSValue);
 
         /// <summary> AutomaticByPlatform VM guest patch mode. </summary>
-        public static ComputeBulkActionsWindowsVMGuestPatchMode AutomaticByPlatform { get; } = new ComputeBulkActionsWindowsVMGuestPatchMode(AutomaticByPlatformValue);
+        public static ComputeBulkActionsWindowsVmGuestPatchMode AutomaticByPlatform { get; } = new ComputeBulkActionsWindowsVmGuestPatchMode(AutomaticByPlatformValue);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsWindowsVMGuestPatchMode"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsWindowsVmGuestPatchMode"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ComputeBulkActionsWindowsVMGuestPatchMode left, ComputeBulkActionsWindowsVMGuestPatchMode right) => left.Equals(right);
+        public static bool operator ==(ComputeBulkActionsWindowsVmGuestPatchMode left, ComputeBulkActionsWindowsVmGuestPatchMode right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsWindowsVMGuestPatchMode"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsWindowsVmGuestPatchMode"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ComputeBulkActionsWindowsVMGuestPatchMode left, ComputeBulkActionsWindowsVMGuestPatchMode right) => !left.Equals(right);
+        public static bool operator !=(ComputeBulkActionsWindowsVmGuestPatchMode left, ComputeBulkActionsWindowsVmGuestPatchMode right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsWindowsVMGuestPatchMode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsWindowsVmGuestPatchMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsWindowsVMGuestPatchMode(string value) => new ComputeBulkActionsWindowsVMGuestPatchMode(value);
+        public static implicit operator ComputeBulkActionsWindowsVmGuestPatchMode(string value) => new ComputeBulkActionsWindowsVmGuestPatchMode(value);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsWindowsVMGuestPatchMode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsWindowsVmGuestPatchMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsWindowsVMGuestPatchMode?(string value) => value == null ? (ComputeBulkActionsWindowsVMGuestPatchMode?)null : new ComputeBulkActionsWindowsVMGuestPatchMode(value);
+        public static implicit operator ComputeBulkActionsWindowsVmGuestPatchMode?(string value) => value == null ? (ComputeBulkActionsWindowsVmGuestPatchMode?)null : new ComputeBulkActionsWindowsVmGuestPatchMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ComputeBulkActionsWindowsVMGuestPatchMode other && Equals(other);
+        public override bool Equals(object obj) => obj is ComputeBulkActionsWindowsVmGuestPatchMode other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ComputeBulkActionsWindowsVMGuestPatchMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ComputeBulkActionsWindowsVmGuestPatchMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

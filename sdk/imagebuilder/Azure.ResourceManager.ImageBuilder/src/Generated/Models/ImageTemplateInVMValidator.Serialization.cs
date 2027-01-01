@@ -16,57 +16,57 @@ namespace Azure.ResourceManager.ImageBuilder.Models
     /// Describes a unit of in-VM validation of image
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ImageTemplateFileValidator"/>, <see cref="ImageTemplatePowerShellValidator"/>, and <see cref="ImageTemplateShellValidator"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownImageTemplateInVMValidator))]
-    public abstract partial class ImageTemplateInVMValidator : IJsonModel<ImageTemplateInVMValidator>
+    [PersistableModelProxy(typeof(UnknownImageTemplateInVmValidator))]
+    public abstract partial class ImageTemplateInVmValidator : IJsonModel<ImageTemplateInVmValidator>
     {
-        /// <summary> Initializes a new instance of <see cref="ImageTemplateInVMValidator"/> for deserialization. </summary>
-        internal ImageTemplateInVMValidator()
+        /// <summary> Initializes a new instance of <see cref="ImageTemplateInVmValidator"/> for deserialization. </summary>
+        internal ImageTemplateInVmValidator()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ImageTemplateInVMValidator PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ImageTemplateInVmValidator PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ImageTemplateInVMValidator>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ImageTemplateInVmValidator>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeImageTemplateInVMValidator(document.RootElement, options);
+                        return DeserializeImageTemplateInVmValidator(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ImageTemplateInVMValidator)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ImageTemplateInVmValidator)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ImageTemplateInVMValidator>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ImageTemplateInVmValidator>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerImageBuilderContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ImageTemplateInVMValidator)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ImageTemplateInVmValidator)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ImageTemplateInVMValidator>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ImageTemplateInVmValidator>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ImageTemplateInVMValidator IPersistableModel<ImageTemplateInVMValidator>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ImageTemplateInVmValidator IPersistableModel<ImageTemplateInVmValidator>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ImageTemplateInVMValidator>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ImageTemplateInVmValidator>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ImageTemplateInVMValidator>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ImageTemplateInVmValidator>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -77,10 +77,10 @@ namespace Azure.ResourceManager.ImageBuilder.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ImageTemplateInVMValidator>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ImageTemplateInVmValidator>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ImageTemplateInVMValidator)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ImageTemplateInVmValidator)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("type"u8);
             writer.WriteStringValue(Type);
@@ -108,24 +108,24 @@ namespace Azure.ResourceManager.ImageBuilder.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ImageTemplateInVMValidator IJsonModel<ImageTemplateInVMValidator>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ImageTemplateInVmValidator IJsonModel<ImageTemplateInVmValidator>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ImageTemplateInVMValidator JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ImageTemplateInVmValidator JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ImageTemplateInVMValidator>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ImageTemplateInVmValidator>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ImageTemplateInVMValidator)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ImageTemplateInVmValidator)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeImageTemplateInVMValidator(document.RootElement, options);
+            return DeserializeImageTemplateInVmValidator(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ImageTemplateInVMValidator DeserializeImageTemplateInVMValidator(JsonElement element, ModelReaderWriterOptions options)
+        internal static ImageTemplateInVmValidator DeserializeImageTemplateInVmValidator(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ImageBuilder.Models
                         return ImageTemplateShellValidator.DeserializeImageTemplateShellValidator(element, options);
                 }
             }
-            return UnknownImageTemplateInVMValidator.DeserializeUnknownImageTemplateInVMValidator(element, options);
+            return UnknownImageTemplateInVmValidator.DeserializeUnknownImageTemplateInVmValidator(element, options);
         }
     }
 }

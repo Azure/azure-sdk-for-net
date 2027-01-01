@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.ServiceFabric
     [ModelReaderWriterBuildable(typeof(UpgradableVersionPathResult))]
     [ModelReaderWriterBuildable(typeof(UpgradableVersionsDescription))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
-    [ModelReaderWriterBuildable(typeof(VMSize))]
+    [ModelReaderWriterBuildable(typeof(VmSize))]
     public partial class AzureResourceManagerServiceFabricContext : ModelReaderWriterContext
     {
     }

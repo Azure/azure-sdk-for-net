@@ -13,51 +13,51 @@ using System.Text.Json;
 namespace Azure.AI.Agents.Persistent
 {
     /// <summary> Represents an invocation of openapi as part of a streaming run step. </summary>
-    public partial class RunStepDeltaOpenAPIObject : RunStepDeltaDetail, IJsonModel<RunStepDeltaOpenAPIObject>
+    public partial class RunStepDeltaOpenApiObject : RunStepDeltaDetail, IJsonModel<RunStepDeltaOpenApiObject>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override RunStepDeltaDetail PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaOpenAPIObject>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaOpenApiObject>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRunStepDeltaOpenAPIObject(document.RootElement, options);
+                        return DeserializeRunStepDeltaOpenApiObject(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(RunStepDeltaOpenAPIObject)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RunStepDeltaOpenApiObject)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaOpenAPIObject>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaOpenApiObject>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIAgentsPersistentContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(RunStepDeltaOpenAPIObject)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RunStepDeltaOpenApiObject)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RunStepDeltaOpenAPIObject>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RunStepDeltaOpenApiObject>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RunStepDeltaOpenAPIObject IPersistableModel<RunStepDeltaOpenAPIObject>.Create(BinaryData data, ModelReaderWriterOptions options) => (RunStepDeltaOpenAPIObject)PersistableModelCreateCore(data, options);
+        RunStepDeltaOpenApiObject IPersistableModel<RunStepDeltaOpenApiObject>.Create(BinaryData data, ModelReaderWriterOptions options) => (RunStepDeltaOpenApiObject)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<RunStepDeltaOpenAPIObject>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<RunStepDeltaOpenApiObject>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<RunStepDeltaOpenAPIObject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<RunStepDeltaOpenApiObject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -68,17 +68,17 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaOpenAPIObject>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaOpenApiObject>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(RunStepDeltaOpenAPIObject)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(RunStepDeltaOpenApiObject)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsCollectionDefined(ToolCalls))
             {
                 writer.WritePropertyName("tool_calls"u8);
                 writer.WriteStartArray();
-                foreach (RunStepDeltaOpenAPIToolCall item in ToolCalls)
+                foreach (RunStepDeltaOpenApiToolCall item in ToolCalls)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -88,24 +88,24 @@ namespace Azure.AI.Agents.Persistent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RunStepDeltaOpenAPIObject IJsonModel<RunStepDeltaOpenAPIObject>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (RunStepDeltaOpenAPIObject)JsonModelCreateCore(ref reader, options);
+        RunStepDeltaOpenApiObject IJsonModel<RunStepDeltaOpenApiObject>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (RunStepDeltaOpenApiObject)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override RunStepDeltaDetail JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaOpenAPIObject>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaOpenApiObject>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(RunStepDeltaOpenAPIObject)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(RunStepDeltaOpenApiObject)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRunStepDeltaOpenAPIObject(document.RootElement, options);
+            return DeserializeRunStepDeltaOpenApiObject(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static RunStepDeltaOpenAPIObject DeserializeRunStepDeltaOpenAPIObject(JsonElement element, ModelReaderWriterOptions options)
+        internal static RunStepDeltaOpenApiObject DeserializeRunStepDeltaOpenApiObject(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -113,7 +113,7 @@ namespace Azure.AI.Agents.Persistent
             }
             string @type = "openapi";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            IList<RunStepDeltaOpenAPIToolCall> toolCalls = default;
+            IList<RunStepDeltaOpenApiToolCall> toolCalls = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -127,10 +127,10 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    List<RunStepDeltaOpenAPIToolCall> array = new List<RunStepDeltaOpenAPIToolCall>();
+                    List<RunStepDeltaOpenApiToolCall> array = new List<RunStepDeltaOpenApiToolCall>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RunStepDeltaOpenAPIToolCall.DeserializeRunStepDeltaOpenAPIToolCall(item, options));
+                        array.Add(RunStepDeltaOpenApiToolCall.DeserializeRunStepDeltaOpenApiToolCall(item, options));
                     }
                     toolCalls = array;
                     continue;
@@ -140,7 +140,7 @@ namespace Azure.AI.Agents.Persistent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RunStepDeltaOpenAPIObject(@type, additionalBinaryDataProperties, toolCalls ?? new ChangeTrackingList<RunStepDeltaOpenAPIToolCall>());
+            return new RunStepDeltaOpenApiObject(@type, additionalBinaryDataProperties, toolCalls ?? new ChangeTrackingList<RunStepDeltaOpenApiToolCall>());
         }
     }
 }

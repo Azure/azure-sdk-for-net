@@ -8,7 +8,7 @@
 namespace Azure.ResourceManager.ImageBuilder.Models
 {
     /// <summary> Enabling this field will improve VM boot time by optimizing the final customized image output. </summary>
-    public enum ImageTemplateVMBootOptimizationState
+    public enum ImageTemplateVmBootOptimizationState
     {
         /// <summary> Enabled. </summary>
         Enabled,

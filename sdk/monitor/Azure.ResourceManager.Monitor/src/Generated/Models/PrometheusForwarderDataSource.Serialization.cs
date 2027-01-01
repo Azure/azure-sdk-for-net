@@ -100,11 +100,11 @@ namespace Azure.ResourceManager.Monitor.Models
                 }
                 writer.WriteEndObject();
             }
-            if (Optional.IsCollectionDefined(CustomVMScrapeConfig))
+            if (Optional.IsCollectionDefined(CustomVmScrapeConfig))
             {
                 writer.WritePropertyName("customVMScrapeConfig"u8);
                 writer.WriteStartArray();
-                foreach (BinaryData item in CustomVMScrapeConfig)
+                foreach (BinaryData item in CustomVmScrapeConfig)
                 {
                     if (item == null)
                     {
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             IList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream> streams = default;
             IDictionary<string, string> labelIncludeFilter = default;
-            IList<BinaryData> customVMScrapeConfig = default;
+            IList<BinaryData> customVmScrapeConfig = default;
             string name = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.Monitor.Models
                             array.Add(item.GetUtf8Bytes());
                         }
                     }
-                    customVMScrapeConfig = array;
+                    customVmScrapeConfig = array;
                     continue;
                 }
                 if (prop.NameEquals("name"u8))
@@ -242,7 +242,7 @@ namespace Azure.ResourceManager.Monitor.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PrometheusForwarderDataSource(streams ?? new ChangeTrackingList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream>(), labelIncludeFilter ?? new ChangeTrackingDictionary<string, string>(), customVMScrapeConfig ?? new ChangeTrackingList<BinaryData>(), name, additionalBinaryDataProperties);
+            return new PrometheusForwarderDataSource(streams ?? new ChangeTrackingList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream>(), labelIncludeFilter ?? new ChangeTrackingDictionary<string, string>(), customVmScrapeConfig ?? new ChangeTrackingList<BinaryData>(), name, additionalBinaryDataProperties);
         }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> Specifies the mode of VM Guest Patching to IaaS virtual machine or virtual machines associated to virtual machine scale set with OrchestrationMode as Flexible.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - The virtual machine's default patching configuration is used. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The virtual machine will be automatically updated by the platform. The property provisionVMAgent must be true. </summary>
-    public readonly partial struct ComputeBulkActionsLinuxVMGuestPatchMode : IEquatable<ComputeBulkActionsLinuxVMGuestPatchMode>
+    public readonly partial struct ComputeBulkActionsLinuxVmGuestPatchMode : IEquatable<ComputeBulkActionsLinuxVmGuestPatchMode>
     {
         private readonly string _value;
         /// <summary> ImageDefault linux VM guest patch mode. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> AutomaticByPlatform linux VM guest patch mode. </summary>
         private const string AutomaticByPlatformValue = "AutomaticByPlatform";
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsLinuxVMGuestPatchMode"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsLinuxVmGuestPatchMode"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ComputeBulkActionsLinuxVMGuestPatchMode(string value)
+        public ComputeBulkActionsLinuxVmGuestPatchMode(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> ImageDefault linux VM guest patch mode. </summary>
-        public static ComputeBulkActionsLinuxVMGuestPatchMode ImageDefault { get; } = new ComputeBulkActionsLinuxVMGuestPatchMode(ImageDefaultValue);
+        public static ComputeBulkActionsLinuxVmGuestPatchMode ImageDefault { get; } = new ComputeBulkActionsLinuxVmGuestPatchMode(ImageDefaultValue);
 
         /// <summary> AutomaticByPlatform linux VM guest patch mode. </summary>
-        public static ComputeBulkActionsLinuxVMGuestPatchMode AutomaticByPlatform { get; } = new ComputeBulkActionsLinuxVMGuestPatchMode(AutomaticByPlatformValue);
+        public static ComputeBulkActionsLinuxVmGuestPatchMode AutomaticByPlatform { get; } = new ComputeBulkActionsLinuxVmGuestPatchMode(AutomaticByPlatformValue);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsLinuxVMGuestPatchMode"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsLinuxVmGuestPatchMode"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ComputeBulkActionsLinuxVMGuestPatchMode left, ComputeBulkActionsLinuxVMGuestPatchMode right) => left.Equals(right);
+        public static bool operator ==(ComputeBulkActionsLinuxVmGuestPatchMode left, ComputeBulkActionsLinuxVmGuestPatchMode right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsLinuxVMGuestPatchMode"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsLinuxVmGuestPatchMode"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ComputeBulkActionsLinuxVMGuestPatchMode left, ComputeBulkActionsLinuxVMGuestPatchMode right) => !left.Equals(right);
+        public static bool operator !=(ComputeBulkActionsLinuxVmGuestPatchMode left, ComputeBulkActionsLinuxVmGuestPatchMode right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsLinuxVMGuestPatchMode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsLinuxVmGuestPatchMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsLinuxVMGuestPatchMode(string value) => new ComputeBulkActionsLinuxVMGuestPatchMode(value);
+        public static implicit operator ComputeBulkActionsLinuxVmGuestPatchMode(string value) => new ComputeBulkActionsLinuxVmGuestPatchMode(value);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsLinuxVMGuestPatchMode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsLinuxVmGuestPatchMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsLinuxVMGuestPatchMode?(string value) => value == null ? (ComputeBulkActionsLinuxVMGuestPatchMode?)null : new ComputeBulkActionsLinuxVMGuestPatchMode(value);
+        public static implicit operator ComputeBulkActionsLinuxVmGuestPatchMode?(string value) => value == null ? (ComputeBulkActionsLinuxVmGuestPatchMode?)null : new ComputeBulkActionsLinuxVmGuestPatchMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ComputeBulkActionsLinuxVMGuestPatchMode other && Equals(other);
+        public override bool Equals(object obj) => obj is ComputeBulkActionsLinuxVmGuestPatchMode other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ComputeBulkActionsLinuxVMGuestPatchMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ComputeBulkActionsLinuxVmGuestPatchMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

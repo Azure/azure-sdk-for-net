@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <summary> A CSV file. </summary>
         private const string CsvValue = "CSV";
         /// <summary> A JSON file. </summary>
-        private const string JSONValue = "JSON";
+        private const string JsonValue = "JSON";
         /// <summary> A file of other format. </summary>
         private const string UnspecifiedValue = "Unspecified";
 
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         public static SecurityInsightsFileFormat Csv { get; } = new SecurityInsightsFileFormat(CsvValue);
 
         /// <summary> A JSON file. </summary>
-        public static SecurityInsightsFileFormat JSON { get; } = new SecurityInsightsFileFormat(JSONValue);
+        public static SecurityInsightsFileFormat Json { get; } = new SecurityInsightsFileFormat(JsonValue);
 
         /// <summary> A file of other format. </summary>
         public static SecurityInsightsFileFormat Unspecified { get; } = new SecurityInsightsFileFormat(UnspecifiedValue);

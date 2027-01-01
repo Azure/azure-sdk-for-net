@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.CognitiveServices.Models
     public partial class SASAuthTypeConnectionProperties : CognitiveServicesConnectionProperties
     {
         /// <summary> Initializes a new instance of <see cref="SASAuthTypeConnectionProperties"/>. </summary>
-        public SASAuthTypeConnectionProperties() : base(ConnectionAuthType.SAS)
+        public SASAuthTypeConnectionProperties() : base(ConnectionAuthType.Sas)
         {
         }
 

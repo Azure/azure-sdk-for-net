@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
         private ClientDiagnostics _tasksClientDiagnostics;
         private Tasks _tasksRestClient;
         private ClientDiagnostics _apiCollectionsClientDiagnostics;
-        private APICollections _apiCollectionsRestClient;
+        private ApiCollections _apiCollectionsRestClient;
         private ClientDiagnostics _secureScoreControlsClientDiagnostics;
         private SecureScoreControls _secureScoreControlsRestClient;
         private ClientDiagnostics _secureScoreControlDefinitionsClientDiagnostics;
@@ -150,9 +150,9 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
 
         private Tasks TasksRestClient => _tasksRestClient ??= new Tasks(TasksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2015-06-01-preview");
 
-        private ClientDiagnostics APICollectionsClientDiagnostics => _apiCollectionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.SecurityCenter.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics ApiCollectionsClientDiagnostics => _apiCollectionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.SecurityCenter.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private APICollections APICollectionsRestClient => _apiCollectionsRestClient ??= new APICollections(APICollectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2023-11-15");
+        private ApiCollections ApiCollectionsRestClient => _apiCollectionsRestClient ??= new ApiCollections(ApiCollectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2023-11-15");
 
         private ClientDiagnostics SecureScoreControlsClientDiagnostics => _secureScoreControlsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.SecurityCenter.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -2005,7 +2005,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiCollectionData, ApiCollectionResource>(new APICollections.GetSecurityCenterApiCollectionsAsyncCollectionResultOfT(APICollectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterApiCollections"), data => new ApiCollectionResource(Client, data));
+            return new AsyncPageableWrapper<ApiCollectionData, ApiCollectionResource>(new ApiCollections.GetSecurityCenterApiCollectionsAsyncCollectionResultOfT(ApiCollectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterApiCollections"), data => new ApiCollectionResource(Client, data));
         }
 
         /// <summary>
@@ -2033,7 +2033,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiCollectionData, ApiCollectionResource>(new APICollections.GetSecurityCenterApiCollectionsCollectionResultOfT(APICollectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterApiCollections"), data => new ApiCollectionResource(Client, data));
+            return new PageableWrapper<ApiCollectionData, ApiCollectionResource>(new ApiCollections.GetSecurityCenterApiCollectionsCollectionResultOfT(ApiCollectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterApiCollections"), data => new ApiCollectionResource(Client, data));
         }
 
         /// <summary>

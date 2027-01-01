@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="apiKey"> API Key for the user secret key credential. </param>
         /// <param name="apiKeyName"> API Key name. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="apiKey"/> or <paramref name="apiKeyName"/> is null. </exception>
-        public SecurityInsightsApiKeyAuthModel(string apiKey, string apiKeyName) : base(CcpAuthType.APIKey)
+        public SecurityInsightsApiKeyAuthModel(string apiKey, string apiKeyName) : base(CcpAuthType.ApiKey)
         {
             Argument.AssertNotNull(apiKey, nameof(apiKey));
             Argument.AssertNotNull(apiKeyName, nameof(apiKeyName));

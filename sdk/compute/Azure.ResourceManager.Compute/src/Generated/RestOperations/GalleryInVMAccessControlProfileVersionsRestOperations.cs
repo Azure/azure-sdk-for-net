@@ -12,30 +12,30 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.Compute
 {
-    internal partial class GalleryInVMAccessControlProfileVersions
+    internal partial class GalleryInVmAccessControlProfileVersions
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
         private readonly TelemetryDetails _userAgent;
 
-        /// <summary> Initializes a new instance of GalleryInVMAccessControlProfileVersions for mocking. </summary>
-        protected GalleryInVMAccessControlProfileVersions()
+        /// <summary> Initializes a new instance of GalleryInVmAccessControlProfileVersions for mocking. </summary>
+        protected GalleryInVmAccessControlProfileVersions()
         {
         }
 
-        /// <summary> Initializes a new instance of GalleryInVMAccessControlProfileVersions. </summary>
+        /// <summary> Initializes a new instance of GalleryInVmAccessControlProfileVersions. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal GalleryInVMAccessControlProfileVersions(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        internal GalleryInVmAccessControlProfileVersions(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(GalleryInVMAccessControlProfileVersions).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(GalleryInVmAccessControlProfileVersions).Assembly, applicationId);
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Compute
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVMAccessControlProfileName, string inVMAccessControlProfileVersionName, RequestContext context)
+        internal HttpMessage CreateGetRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVmAccessControlProfileName, string inVmAccessControlProfileVersionName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -55,9 +55,9 @@ namespace Azure.ResourceManager.Compute
             uri.AppendPath("/providers/Microsoft.Compute/galleries/", false);
             uri.AppendPath(galleryName, true);
             uri.AppendPath("/inVMAccessControlProfiles/", false);
-            uri.AppendPath(inVMAccessControlProfileName, true);
+            uri.AppendPath(inVmAccessControlProfileName, true);
             uri.AppendPath("/versions/", false);
-            uri.AppendPath(inVMAccessControlProfileVersionName, true);
+            uri.AppendPath(inVmAccessControlProfileVersionName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Compute
             return message;
         }
 
-        internal HttpMessage CreateCreateOrUpdateRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVMAccessControlProfileName, string inVMAccessControlProfileVersionName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCreateOrUpdateRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVmAccessControlProfileName, string inVmAccessControlProfileVersionName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -82,9 +82,9 @@ namespace Azure.ResourceManager.Compute
             uri.AppendPath("/providers/Microsoft.Compute/galleries/", false);
             uri.AppendPath(galleryName, true);
             uri.AppendPath("/inVMAccessControlProfiles/", false);
-            uri.AppendPath(inVMAccessControlProfileName, true);
+            uri.AppendPath(inVmAccessControlProfileName, true);
             uri.AppendPath("/versions/", false);
-            uri.AppendPath(inVMAccessControlProfileVersionName, true);
+            uri.AppendPath(inVmAccessControlProfileVersionName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.Compute
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVMAccessControlProfileName, string inVMAccessControlProfileVersionName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdateRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVmAccessControlProfileName, string inVmAccessControlProfileVersionName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -111,9 +111,9 @@ namespace Azure.ResourceManager.Compute
             uri.AppendPath("/providers/Microsoft.Compute/galleries/", false);
             uri.AppendPath(galleryName, true);
             uri.AppendPath("/inVMAccessControlProfiles/", false);
-            uri.AppendPath(inVMAccessControlProfileName, true);
+            uri.AppendPath(inVmAccessControlProfileName, true);
             uri.AppendPath("/versions/", false);
-            uri.AppendPath(inVMAccessControlProfileVersionName, true);
+            uri.AppendPath(inVmAccessControlProfileVersionName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.Compute
             return message;
         }
 
-        internal HttpMessage CreateDeleteRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVMAccessControlProfileName, string inVMAccessControlProfileVersionName, RequestContext context)
+        internal HttpMessage CreateDeleteRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVmAccessControlProfileName, string inVmAccessControlProfileVersionName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -140,9 +140,9 @@ namespace Azure.ResourceManager.Compute
             uri.AppendPath("/providers/Microsoft.Compute/galleries/", false);
             uri.AppendPath(galleryName, true);
             uri.AppendPath("/inVMAccessControlProfiles/", false);
-            uri.AppendPath(inVMAccessControlProfileName, true);
+            uri.AppendPath(inVmAccessControlProfileName, true);
             uri.AppendPath("/versions/", false);
-            uri.AppendPath(inVMAccessControlProfileVersionName, true);
+            uri.AppendPath(inVmAccessControlProfileVersionName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Compute
             return message;
         }
 
-        internal HttpMessage CreateGetByGalleryInVMAccessControlProfileRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVMAccessControlProfileName, RequestContext context)
+        internal HttpMessage CreateGetByGalleryInVMAccessControlProfileRequest(string subscriptionId, string resourceGroupName, string galleryName, string inVmAccessControlProfileName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Compute
             uri.AppendPath("/providers/Microsoft.Compute/galleries/", false);
             uri.AppendPath(galleryName, true);
             uri.AppendPath("/inVMAccessControlProfiles/", false);
-            uri.AppendPath(inVMAccessControlProfileName, true);
+            uri.AppendPath(inVmAccessControlProfileName, true);
             uri.AppendPath("/versions", false);
             if (_apiVersion != null)
             {
@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.Compute
             return message;
         }
 
-        internal HttpMessage CreateNextGetByGalleryInVMAccessControlProfileRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string galleryName, string inVMAccessControlProfileName, RequestContext context)
+        internal HttpMessage CreateNextGetByGalleryInVMAccessControlProfileRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string galleryName, string inVmAccessControlProfileName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

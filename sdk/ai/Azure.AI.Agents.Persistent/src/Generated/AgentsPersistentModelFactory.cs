@@ -2129,7 +2129,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary>
         /// Represents a single run step detail item in a streaming run step's delta payload.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepDeltaMCPObject"/>, <see cref="Persistent.RunStepDeltaMessageCreation"/>, <see cref="Persistent.RunStepDeltaOpenAPIObject"/>, and <see cref="Persistent.RunStepDeltaToolCallObject"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepDeltaMCPObject"/>, <see cref="Persistent.RunStepDeltaMessageCreation"/>, <see cref="Persistent.RunStepDeltaOpenApiObject"/>, and <see cref="Persistent.RunStepDeltaToolCallObject"/>.
         /// </summary>
         /// <param name="type"> The object type for the run step detail object. </param>
         /// <returns> A new <see cref="Persistent.RunStepDeltaDetail"/> instance for mocking. </returns>
@@ -2158,7 +2158,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary>
         /// The abstract base representation of a single tool call within a streaming run step's delta tool call details.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepDeltaAzureAISearchToolCall"/>, <see cref="Persistent.RunStepDeltaAzureFunctionToolCall"/>, <see cref="Persistent.RunStepDeltaBingGroundingToolCall"/>, <see cref="Persistent.RunStepDeltaCodeInterpreterToolCall"/>, <see cref="Persistent.RunStepDeltaComputerUseToolCall"/>, <see cref="Persistent.RunStepDeltaConnectedAgentToolCall"/>, <see cref="Persistent.RunStepDeltaCustomBingGroundingToolCall"/>, <see cref="Persistent.RunStepDeltaDeepResearchToolCall"/>, <see cref="Persistent.RunStepDeltaFileSearchToolCall"/>, <see cref="Persistent.RunStepDeltaFunctionToolCall"/>, <see cref="Persistent.RunStepDeltaMcpToolCall"/>, <see cref="Persistent.RunStepDeltaMicrosoftFabricToolCall"/>, <see cref="Persistent.RunStepDeltaOpenAPIToolCall"/>, and <see cref="Persistent.RunStepDeltaSharepointToolCall"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepDeltaAzureAISearchToolCall"/>, <see cref="Persistent.RunStepDeltaAzureFunctionToolCall"/>, <see cref="Persistent.RunStepDeltaBingGroundingToolCall"/>, <see cref="Persistent.RunStepDeltaCodeInterpreterToolCall"/>, <see cref="Persistent.RunStepDeltaComputerUseToolCall"/>, <see cref="Persistent.RunStepDeltaConnectedAgentToolCall"/>, <see cref="Persistent.RunStepDeltaCustomBingGroundingToolCall"/>, <see cref="Persistent.RunStepDeltaDeepResearchToolCall"/>, <see cref="Persistent.RunStepDeltaFileSearchToolCall"/>, <see cref="Persistent.RunStepDeltaFunctionToolCall"/>, <see cref="Persistent.RunStepDeltaMcpToolCall"/>, <see cref="Persistent.RunStepDeltaMicrosoftFabricToolCall"/>, <see cref="Persistent.RunStepDeltaOpenApiToolCall"/>, and <see cref="Persistent.RunStepDeltaSharepointToolCall"/>.
         /// </summary>
         /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
         /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
@@ -2182,13 +2182,13 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Represents the openapi tool call in a streaming run step. </summary>
         /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
         /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="openAPI"> Reserved for future use. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaOpenAPIToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaOpenAPIToolCall RunStepDeltaOpenAPIToolCall(int index = default, string id = default, IDictionary<string, string> openAPI = default)
+        /// <param name="openApi"> Reserved for future use. </param>
+        /// <returns> A new <see cref="Persistent.RunStepDeltaOpenApiToolCall"/> instance for mocking. </returns>
+        public static RunStepDeltaOpenApiToolCall RunStepDeltaOpenApiToolCall(int index = default, string id = default, IDictionary<string, string> openApi = default)
         {
-            openAPI ??= new ChangeTrackingDictionary<string, string>();
+            openApi ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RunStepDeltaOpenAPIToolCall(index, id, "openapi", additionalBinaryDataProperties: null, openAPI);
+            return new RunStepDeltaOpenApiToolCall(index, id, "openapi", additionalBinaryDataProperties: null, openApi);
         }
 
         /// <summary> Represents the invocation of connected agent as a part of a streaming run step. </summary>
@@ -2362,12 +2362,12 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Represents an invocation of openapi as part of a streaming run step. </summary>
         /// <param name="toolCalls"> The collection of tool calls for the tool call detail item. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaOpenAPIObject"/> instance for mocking. </returns>
-        public static RunStepDeltaOpenAPIObject RunStepDeltaOpenAPIObject(IEnumerable<RunStepDeltaOpenAPIToolCall> toolCalls = default)
+        /// <returns> A new <see cref="Persistent.RunStepDeltaOpenApiObject"/> instance for mocking. </returns>
+        public static RunStepDeltaOpenApiObject RunStepDeltaOpenApiObject(IEnumerable<RunStepDeltaOpenApiToolCall> toolCalls = default)
         {
-            toolCalls ??= new ChangeTrackingList<RunStepDeltaOpenAPIToolCall>();
+            toolCalls ??= new ChangeTrackingList<RunStepDeltaOpenApiToolCall>();
 
-            return new RunStepDeltaOpenAPIObject("openapi", additionalBinaryDataProperties: null, toolCalls.ToList());
+            return new RunStepDeltaOpenApiObject("openapi", additionalBinaryDataProperties: null, toolCalls.ToList());
         }
     }
 }

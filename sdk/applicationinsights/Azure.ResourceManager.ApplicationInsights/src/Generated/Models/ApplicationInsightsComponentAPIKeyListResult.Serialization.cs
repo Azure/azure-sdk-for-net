@@ -15,63 +15,63 @@ using Azure.ResourceManager.ApplicationInsights;
 namespace Azure.ResourceManager.ApplicationInsights.Models
 {
     /// <summary> Describes the list of API Keys of an Application Insights Component. </summary>
-    internal partial class ApplicationInsightsComponentAPIKeyListResult : IJsonModel<ApplicationInsightsComponentAPIKeyListResult>
+    internal partial class ApplicationInsightsComponentApiKeyListResult : IJsonModel<ApplicationInsightsComponentApiKeyListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ApplicationInsightsComponentAPIKeyListResult"/> for deserialization. </summary>
-        internal ApplicationInsightsComponentAPIKeyListResult()
+        /// <summary> Initializes a new instance of <see cref="ApplicationInsightsComponentApiKeyListResult"/> for deserialization. </summary>
+        internal ApplicationInsightsComponentApiKeyListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ApplicationInsightsComponentAPIKeyListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ApplicationInsightsComponentApiKeyListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ApplicationInsightsComponentAPIKeyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApplicationInsightsComponentApiKeyListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeApplicationInsightsComponentAPIKeyListResult(document.RootElement, options);
+                        return DeserializeApplicationInsightsComponentApiKeyListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ApplicationInsightsComponentAPIKeyListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ApplicationInsightsComponentApiKeyListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ApplicationInsightsComponentAPIKeyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApplicationInsightsComponentApiKeyListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerApplicationInsightsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ApplicationInsightsComponentAPIKeyListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ApplicationInsightsComponentApiKeyListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ApplicationInsightsComponentAPIKeyListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ApplicationInsightsComponentApiKeyListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ApplicationInsightsComponentAPIKeyListResult IPersistableModel<ApplicationInsightsComponentAPIKeyListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ApplicationInsightsComponentApiKeyListResult IPersistableModel<ApplicationInsightsComponentApiKeyListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ApplicationInsightsComponentAPIKeyListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ApplicationInsightsComponentApiKeyListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ApplicationInsightsComponentAPIKeyListResult"/> from. </param>
-        internal static ApplicationInsightsComponentAPIKeyListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ApplicationInsightsComponentApiKeyListResult"/> from. </param>
+        internal static ApplicationInsightsComponentApiKeyListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeApplicationInsightsComponentAPIKeyListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeApplicationInsightsComponentApiKeyListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ApplicationInsightsComponentAPIKeyListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ApplicationInsightsComponentApiKeyListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ApplicationInsightsComponentAPIKeyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApplicationInsightsComponentApiKeyListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ApplicationInsightsComponentAPIKeyListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ApplicationInsightsComponentApiKeyListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ApplicationInsightsComponentAPIKeyListResult IJsonModel<ApplicationInsightsComponentAPIKeyListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ApplicationInsightsComponentApiKeyListResult IJsonModel<ApplicationInsightsComponentApiKeyListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ApplicationInsightsComponentAPIKeyListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ApplicationInsightsComponentApiKeyListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ApplicationInsightsComponentAPIKeyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApplicationInsightsComponentApiKeyListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ApplicationInsightsComponentAPIKeyListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ApplicationInsightsComponentApiKeyListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeApplicationInsightsComponentAPIKeyListResult(document.RootElement, options);
+            return DeserializeApplicationInsightsComponentApiKeyListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ApplicationInsightsComponentAPIKeyListResult DeserializeApplicationInsightsComponentAPIKeyListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static ApplicationInsightsComponentApiKeyListResult DeserializeApplicationInsightsComponentApiKeyListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ApplicationInsightsComponentAPIKeyListResult(value ?? new ChangeTrackingList<ApplicationInsightsComponentApiKey>(), nextLink, additionalBinaryDataProperties);
+            return new ApplicationInsightsComponentApiKeyListResult(value ?? new ChangeTrackingList<ApplicationInsightsComponentApiKey>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

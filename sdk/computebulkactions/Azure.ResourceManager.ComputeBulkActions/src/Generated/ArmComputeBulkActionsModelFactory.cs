@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="zoneAllocationPolicy"> Zone Allocation Policy for launching instances. </param>
         /// <param name="retryPolicy"> Retry policy the user can pass. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsLaunchBulkInstancesOperationProperties"/> instance for mocking. </returns>
-        public static ComputeBulkActionsLaunchBulkInstancesOperationProperties ComputeBulkActionsLaunchBulkInstancesOperationProperties(BulkActionProvisioningState? provisioningState = default, int capacity = default, ComputeBulkActionsCapacityType? capacityType = default, ComputeBulkActionsPriorityProfile priorityProfile = default, IEnumerable<ComputeBulkActionsVmSizeProfile> vmSizesProfile = default, ComputeBulkActionsVMAttributes vmAttributes = default, BulkActionComputeProfile computeProfile = default, ComputeBulkActionsZoneAllocationPolicy zoneAllocationPolicy = default, BulkActionRetryPolicy retryPolicy = default)
+        public static ComputeBulkActionsLaunchBulkInstancesOperationProperties ComputeBulkActionsLaunchBulkInstancesOperationProperties(BulkActionProvisioningState? provisioningState = default, int capacity = default, ComputeBulkActionsCapacityType? capacityType = default, ComputeBulkActionsPriorityProfile priorityProfile = default, IEnumerable<ComputeBulkActionsVmSizeProfile> vmSizesProfile = default, ComputeBulkActionsVmAttributes vmAttributes = default, BulkActionComputeProfile computeProfile = default, ComputeBulkActionsZoneAllocationPolicy zoneAllocationPolicy = default, BulkActionRetryPolicy retryPolicy = default)
         {
             vmSizesProfile ??= new ChangeTrackingList<ComputeBulkActionsVmSizeProfile>();
 
@@ -79,13 +79,13 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
 
         /// <summary> Contains properties that are applicable to both Spot and Regular. </summary>
         /// <param name="type"> Specifies the type of Virtual Machine. </param>
-        /// <param name="maxPricePerVM"> Price per hour of each Spot VM will never exceed this. </param>
+        /// <param name="maxPricePerVm"> Price per hour of each Spot VM will never exceed this. </param>
         /// <param name="evictionPolicy"> Eviction Policy to follow when evicting Spot VMs. </param>
         /// <param name="allocationStrategy"> Allocation strategy to follow when determining the VM sizes distribution. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsPriorityProfile"/> instance for mocking. </returns>
-        public static ComputeBulkActionsPriorityProfile ComputeBulkActionsPriorityProfile(ComputeBulkActionsVirtualMachineType? @type = default, float? maxPricePerVM = default, ComputeBulkActionsEvictionPolicy? evictionPolicy = default, ComputeBulkActionsAllocationStrategy? allocationStrategy = default)
+        public static ComputeBulkActionsPriorityProfile ComputeBulkActionsPriorityProfile(ComputeBulkActionsVirtualMachineType? @type = default, float? maxPricePerVm = default, ComputeBulkActionsEvictionPolicy? evictionPolicy = default, ComputeBulkActionsAllocationStrategy? allocationStrategy = default)
         {
-            return new ComputeBulkActionsPriorityProfile(@type, maxPricePerVM, evictionPolicy, allocationStrategy, default);
+            return new ComputeBulkActionsPriorityProfile(@type, maxPricePerVm, evictionPolicy, allocationStrategy, default);
         }
 
         /// <summary> Specifications about a VM Size. This will also contain the corresponding rank and weight in future. </summary>
@@ -149,22 +149,22 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="cpuManufacturers"> The VM CPU manufacturers specified as a list. Optional parameter. </param>
         /// <param name="hyperVGenerations"> The hyperV generations specified as a list. Optional parameter. </param>
         /// <param name="burstableSupport"> Specifies whether the VMSize supporting burstable capability should be used to launch instances or not. </param>
-        /// <param name="allowedVMSizes"> Specifies which VMSizes should be allowed while filtering on VMAttributes. Cannot be specified together with excludedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </param>
-        /// <param name="excludedVMSizes"> Specifies which VMSizes should be excluded while filtering on VMAttributes. Cannot be specified together with allowedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </param>
-        /// <returns> A new <see cref="Models.ComputeBulkActionsVMAttributes"/> instance for mocking. </returns>
-        public static ComputeBulkActionsVMAttributes ComputeBulkActionsVMAttributes(ComputeBulkActionsVMAttributeMinMaxInteger vCpuCount = default, ComputeBulkActionsVMAttributeMinMaxDouble memoryInGiB = default, IEnumerable<ComputeBulkActionsArchitectureType> architectureTypes = default, ComputeBulkActionsVMAttributeMinMaxDouble memoryInGiBPerVCpu = default, ComputeBulkActionsVMAttributeSupport? localStorageSupport = default, ComputeBulkActionsVMAttributeMinMaxDouble localStorageInGiB = default, IEnumerable<ComputeBulkActionsLocalStorageDiskType> localStorageDiskTypes = default, ComputeBulkActionsVMAttributeMinMaxInteger dataDiskCount = default, ComputeBulkActionsVMAttributeMinMaxInteger networkInterfaceCount = default, ComputeBulkActionsVMAttributeMinMaxDouble networkBandwidthInMbps = default, ComputeBulkActionsVMAttributeSupport? rdmaSupport = default, ComputeBulkActionsVMAttributeMinMaxInteger rdmaNetworkInterfaceCount = default, ComputeBulkActionsVMAttributeSupport? acceleratorSupport = default, IEnumerable<ComputeBulkActionsAcceleratorManufacturer> acceleratorManufacturers = default, IEnumerable<ComputeBulkActionsAcceleratorType> acceleratorTypes = default, ComputeBulkActionsVMAttributeMinMaxInteger acceleratorCount = default, IEnumerable<ComputeBulkActionsVMCategory> vmCategories = default, IEnumerable<ComputeBulkActionsCpuManufacturer> cpuManufacturers = default, IEnumerable<ComputeBulkActionsHyperVGeneration> hyperVGenerations = default, ComputeBulkActionsVMAttributeSupport? burstableSupport = default, IEnumerable<string> allowedVMSizes = default, IEnumerable<string> excludedVMSizes = default)
+        /// <param name="allowedVmSizes"> Specifies which VMSizes should be allowed while filtering on VMAttributes. Cannot be specified together with excludedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </param>
+        /// <param name="excludedVmSizes"> Specifies which VMSizes should be excluded while filtering on VMAttributes. Cannot be specified together with allowedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </param>
+        /// <returns> A new <see cref="Models.ComputeBulkActionsVmAttributes"/> instance for mocking. </returns>
+        public static ComputeBulkActionsVmAttributes ComputeBulkActionsVmAttributes(ComputeBulkActionsVmAttributeMinMaxInteger vCpuCount = default, ComputeBulkActionsVmAttributeMinMaxDouble memoryInGiB = default, IEnumerable<ComputeBulkActionsArchitectureType> architectureTypes = default, ComputeBulkActionsVmAttributeMinMaxDouble memoryInGiBPerVCpu = default, ComputeBulkActionsVmAttributeSupport? localStorageSupport = default, ComputeBulkActionsVmAttributeMinMaxDouble localStorageInGiB = default, IEnumerable<ComputeBulkActionsLocalStorageDiskType> localStorageDiskTypes = default, ComputeBulkActionsVmAttributeMinMaxInteger dataDiskCount = default, ComputeBulkActionsVmAttributeMinMaxInteger networkInterfaceCount = default, ComputeBulkActionsVmAttributeMinMaxDouble networkBandwidthInMbps = default, ComputeBulkActionsVmAttributeSupport? rdmaSupport = default, ComputeBulkActionsVmAttributeMinMaxInteger rdmaNetworkInterfaceCount = default, ComputeBulkActionsVmAttributeSupport? acceleratorSupport = default, IEnumerable<ComputeBulkActionsAcceleratorManufacturer> acceleratorManufacturers = default, IEnumerable<ComputeBulkActionsAcceleratorType> acceleratorTypes = default, ComputeBulkActionsVmAttributeMinMaxInteger acceleratorCount = default, IEnumerable<ComputeBulkActionsVmCategory> vmCategories = default, IEnumerable<ComputeBulkActionsCpuManufacturer> cpuManufacturers = default, IEnumerable<ComputeBulkActionsHyperVGeneration> hyperVGenerations = default, ComputeBulkActionsVmAttributeSupport? burstableSupport = default, IEnumerable<string> allowedVmSizes = default, IEnumerable<string> excludedVmSizes = default)
         {
             architectureTypes ??= new ChangeTrackingList<ComputeBulkActionsArchitectureType>();
             localStorageDiskTypes ??= new ChangeTrackingList<ComputeBulkActionsLocalStorageDiskType>();
             acceleratorManufacturers ??= new ChangeTrackingList<ComputeBulkActionsAcceleratorManufacturer>();
             acceleratorTypes ??= new ChangeTrackingList<ComputeBulkActionsAcceleratorType>();
-            vmCategories ??= new ChangeTrackingList<ComputeBulkActionsVMCategory>();
+            vmCategories ??= new ChangeTrackingList<ComputeBulkActionsVmCategory>();
             cpuManufacturers ??= new ChangeTrackingList<ComputeBulkActionsCpuManufacturer>();
             hyperVGenerations ??= new ChangeTrackingList<ComputeBulkActionsHyperVGeneration>();
-            allowedVMSizes ??= new ChangeTrackingList<string>();
-            excludedVMSizes ??= new ChangeTrackingList<string>();
+            allowedVmSizes ??= new ChangeTrackingList<string>();
+            excludedVmSizes ??= new ChangeTrackingList<string>();
 
-            return new ComputeBulkActionsVMAttributes(
+            return new ComputeBulkActionsVmAttributes(
                 vCpuCount,
                 memoryInGiB,
                 (architectureTypes ?? new ChangeTrackingList<ComputeBulkActionsArchitectureType>()).ToList(),
@@ -181,31 +181,31 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 (acceleratorManufacturers ?? new ChangeTrackingList<ComputeBulkActionsAcceleratorManufacturer>()).ToList(),
                 (acceleratorTypes ?? new ChangeTrackingList<ComputeBulkActionsAcceleratorType>()).ToList(),
                 acceleratorCount,
-                (vmCategories ?? new ChangeTrackingList<ComputeBulkActionsVMCategory>()).ToList(),
+                (vmCategories ?? new ChangeTrackingList<ComputeBulkActionsVmCategory>()).ToList(),
                 (cpuManufacturers ?? new ChangeTrackingList<ComputeBulkActionsCpuManufacturer>()).ToList(),
                 (hyperVGenerations ?? new ChangeTrackingList<ComputeBulkActionsHyperVGeneration>()).ToList(),
                 burstableSupport,
-                (allowedVMSizes ?? new ChangeTrackingList<string>()).ToList(),
-                (excludedVMSizes ?? new ChangeTrackingList<string>()).ToList(),
+                (allowedVmSizes ?? new ChangeTrackingList<string>()).ToList(),
+                (excludedVmSizes ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 
         /// <summary> While retrieving VMSizes from CRS, Min = 0 (uint.MinValue) if not specified, Max = 4294967295 (uint.MaxValue) if not specified. This allows to filter VMAttributes on all available VMSizes. </summary>
         /// <param name="min"> Min VMSize from CRS, Min = 0 (uint.MinValue) if not specified. </param>
         /// <param name="max"> Max VMSize from CRS, Max = 4294967295 (uint.MaxValue) if not specified. </param>
-        /// <returns> A new <see cref="Models.ComputeBulkActionsVMAttributeMinMaxInteger"/> instance for mocking. </returns>
-        public static ComputeBulkActionsVMAttributeMinMaxInteger ComputeBulkActionsVMAttributeMinMaxInteger(int? min = default, int? max = default)
+        /// <returns> A new <see cref="Models.ComputeBulkActionsVmAttributeMinMaxInteger"/> instance for mocking. </returns>
+        public static ComputeBulkActionsVmAttributeMinMaxInteger ComputeBulkActionsVmAttributeMinMaxInteger(int? min = default, int? max = default)
         {
-            return new ComputeBulkActionsVMAttributeMinMaxInteger(min, max, default);
+            return new ComputeBulkActionsVmAttributeMinMaxInteger(min, max, default);
         }
 
         /// <summary> VMAttributes using double values. </summary>
         /// <param name="min"> Minimum value. If not specified, no minimum filter is applied. </param>
         /// <param name="max"> Maximum value. Must be greater than zero. Double.MaxValue(1.7976931348623157E+308). </param>
-        /// <returns> A new <see cref="Models.ComputeBulkActionsVMAttributeMinMaxDouble"/> instance for mocking. </returns>
-        public static ComputeBulkActionsVMAttributeMinMaxDouble ComputeBulkActionsVMAttributeMinMaxDouble(double? min = default, double? max = default)
+        /// <returns> A new <see cref="Models.ComputeBulkActionsVmAttributeMinMaxDouble"/> instance for mocking. </returns>
+        public static ComputeBulkActionsVmAttributeMinMaxDouble ComputeBulkActionsVmAttributeMinMaxDouble(double? min = default, double? max = default)
         {
-            return new ComputeBulkActionsVMAttributeMinMaxDouble(min, max, default);
+            return new ComputeBulkActionsVmAttributeMinMaxDouble(min, max, default);
         }
 
         /// <summary> Compute Profile to configure the Virtual Machines. </summary>
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="capacityReservationGroupId"> The ID of the sub-resource. </param>
         /// <param name="galleryApplications"> Specifies the gallery applications that should be made available to the VM. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsVirtualMachineProfile"/> instance for mocking. </returns>
-        public static ComputeBulkActionsVirtualMachineProfile ComputeBulkActionsVirtualMachineProfile(ComputeBulkActionsScheduledEventsPolicy scheduledEventsPolicy = default, ComputeBulkActionsStorageProfile storageProfile = default, ComputeBulkActionsAdditionalCapabilities additionalCapabilities = default, ComputeBulkActionsOSProfile osProfile = default, ComputeBulkActionsNetworkProfile networkProfile = default, ComputeBulkActionsSecurityProfile securityProfile = default, ComputeBulkActionsBootDiagnostics bootDiagnostics = default, string licenseType = default, string extensionsTimeBudget = default, ComputeBulkActionsScheduledEventsProfile scheduledEventsProfile = default, string userData = default, ResourceIdentifier capacityReservationGroupId = default, IEnumerable<ComputeBulkActionsVMGalleryApplication> galleryApplications = default)
+        public static ComputeBulkActionsVirtualMachineProfile ComputeBulkActionsVirtualMachineProfile(ComputeBulkActionsScheduledEventsPolicy scheduledEventsPolicy = default, ComputeBulkActionsStorageProfile storageProfile = default, ComputeBulkActionsAdditionalCapabilities additionalCapabilities = default, ComputeBulkActionsOSProfile osProfile = default, ComputeBulkActionsNetworkProfile networkProfile = default, ComputeBulkActionsSecurityProfile securityProfile = default, ComputeBulkActionsBootDiagnostics bootDiagnostics = default, string licenseType = default, string extensionsTimeBudget = default, ComputeBulkActionsScheduledEventsProfile scheduledEventsProfile = default, string userData = default, ResourceIdentifier capacityReservationGroupId = default, IEnumerable<ComputeBulkActionsVmGalleryApplication> galleryApplications = default)
         {
             return new ComputeBulkActionsVirtualMachineProfile(
                 scheduledEventsPolicy,
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 scheduledEventsProfile,
                 userData,
                 capacityReservationGroupId is null ? default : new CapacityReservationProfile(capacityReservationGroupId is null ? default : new ComputeBulkActionsSubResource(capacityReservationGroupId, default), default),
-                galleryApplications is null ? default : new ApplicationProfile((galleryApplications ?? new ChangeTrackingList<ComputeBulkActionsVMGalleryApplication>()).ToList(), default),
+                galleryApplications is null ? default : new ApplicationProfile((galleryApplications ?? new ChangeTrackingList<ComputeBulkActionsVmGalleryApplication>()).ToList(), default),
                 default);
         }
 
@@ -389,17 +389,17 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="diskEncryptionSetId"> The ID of the sub-resource. </param>
         /// <param name="securityProfile"> Specifies the security profile for the managed disk. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsManagedDiskInfo"/> instance for mocking. </returns>
-        public static ComputeBulkActionsManagedDiskInfo ComputeBulkActionsManagedDiskInfo(ResourceIdentifier id = default, ComputeBulkActionsStorageAccountType? storageAccountType = default, ResourceIdentifier diskEncryptionSetId = default, ComputeBulkActionsVMDiskSecurityProfile securityProfile = default)
+        public static ComputeBulkActionsManagedDiskInfo ComputeBulkActionsManagedDiskInfo(ResourceIdentifier id = default, ComputeBulkActionsStorageAccountType? storageAccountType = default, ResourceIdentifier diskEncryptionSetId = default, ComputeBulkActionsVmDiskSecurityProfile securityProfile = default)
         {
             return new ComputeBulkActionsManagedDiskInfo(id, default, storageAccountType, diskEncryptionSetId is null ? default : new ComputeBulkActionsDiskEncryptionSetReference(diskEncryptionSetId, default), securityProfile);
         }
 
         /// <param name="securityEncryptionType"> Specifies the EncryptionType of the managed disk. It is set to DiskWithVMGuestState for encryption of the managed disk along with VMGuestState blob, VMGuestStateOnly for encryption of just the VMGuestState blob, and NonPersistedTPM for not persisting firmware state in the VMGuestState blob.. <b>Note:</b> It can be set for only Confidential VMs. </param>
         /// <param name="diskEncryptionSetId"> The ID of the sub-resource. </param>
-        /// <returns> A new <see cref="Models.ComputeBulkActionsVMDiskSecurityProfile"/> instance for mocking. </returns>
-        public static ComputeBulkActionsVMDiskSecurityProfile ComputeBulkActionsVMDiskSecurityProfile(ComputeBulkActionsSecurityEncryptionType? securityEncryptionType = default, ResourceIdentifier diskEncryptionSetId = default)
+        /// <returns> A new <see cref="Models.ComputeBulkActionsVmDiskSecurityProfile"/> instance for mocking. </returns>
+        public static ComputeBulkActionsVmDiskSecurityProfile ComputeBulkActionsVmDiskSecurityProfile(ComputeBulkActionsSecurityEncryptionType? securityEncryptionType = default, ResourceIdentifier diskEncryptionSetId = default)
         {
-            return new ComputeBulkActionsVMDiskSecurityProfile(securityEncryptionType, diskEncryptionSetId is null ? default : new ComputeBulkActionsDiskEncryptionSetReference(diskEncryptionSetId, default), default);
+            return new ComputeBulkActionsVmDiskSecurityProfile(securityEncryptionType, diskEncryptionSetId is null ? default : new ComputeBulkActionsDiskEncryptionSetReference(diskEncryptionSetId, default), default);
         }
 
         /// <param name="lun"> Specifies the logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM. </param>
@@ -472,19 +472,19 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 default);
         }
 
-        /// <param name="isVMAgentProvisioned"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, it is set to true by default. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
+        /// <param name="isVmAgentProvisioned"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, it is set to true by default. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
         /// <param name="enableAutomaticUpdates"> Indicates whether Automatic Updates is enabled for the Windows virtual machine. Default value is true. For virtual machine scale sets, this property can be updated and updates will take effect on OS reprovisioning. </param>
         /// <param name="timeZone"> Specifies the time zone of the virtual machine. e.g. "Pacific Standard Time". Possible values can be [TimeZoneInfo.Id](https://docs.microsoft.com/dotnet/api/system.timezoneinfo.id?#System_TimeZoneInfo_Id) value from time zones returned by [TimeZoneInfo.GetSystemTimeZones](https://docs.microsoft.com/dotnet/api/system.timezoneinfo.getsystemtimezones). </param>
         /// <param name="additionalUnattendContent"> Specifies additional base-64 encoded XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. </param>
         /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Windows. </param>
         /// <param name="winRMListeners"> The list of Windows Remote Management listeners. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsWindowsConfiguration"/> instance for mocking. </returns>
-        public static ComputeBulkActionsWindowsConfiguration ComputeBulkActionsWindowsConfiguration(bool? isVMAgentProvisioned = default, bool? enableAutomaticUpdates = default, string timeZone = default, IEnumerable<ComputeBulkActionsAdditionalUnattendContent> additionalUnattendContent = default, ComputeBulkActionsPatchSettings patchSettings = default, IEnumerable<ComputeBulkActionsWinRMListener> winRMListeners = default)
+        public static ComputeBulkActionsWindowsConfiguration ComputeBulkActionsWindowsConfiguration(bool? isVmAgentProvisioned = default, bool? enableAutomaticUpdates = default, string timeZone = default, IEnumerable<ComputeBulkActionsAdditionalUnattendContent> additionalUnattendContent = default, ComputeBulkActionsPatchSettings patchSettings = default, IEnumerable<ComputeBulkActionsWinRMListener> winRMListeners = default)
         {
             additionalUnattendContent ??= new ChangeTrackingList<ComputeBulkActionsAdditionalUnattendContent>();
 
             return new ComputeBulkActionsWindowsConfiguration(
-                isVMAgentProvisioned,
+                isVmAgentProvisioned,
                 enableAutomaticUpdates,
                 timeZone,
                 (additionalUnattendContent ?? new ChangeTrackingList<ComputeBulkActionsAdditionalUnattendContent>()).ToList(),
@@ -510,7 +510,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="assessmentMode"> Specifies the mode of VM Guest patch assessment for the IaaS virtual machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - You control the timing of patch assessments on a virtual machine.&lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The platform will trigger periodic patch assessments. The property provisionVMAgent must be true. </param>
         /// <param name="automaticByPlatformSettings"> Specifies additional settings for patch mode AutomaticByPlatform in VM Guest Patching on Windows. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsPatchSettings"/> instance for mocking. </returns>
-        public static ComputeBulkActionsPatchSettings ComputeBulkActionsPatchSettings(ComputeBulkActionsWindowsVMGuestPatchMode? patchMode = default, bool? isHotpatchingEnabled = default, ComputeBulkActionsWindowsPatchAssessmentMode? assessmentMode = default, ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
+        public static ComputeBulkActionsPatchSettings ComputeBulkActionsPatchSettings(ComputeBulkActionsWindowsVmGuestPatchMode? patchMode = default, bool? isHotpatchingEnabled = default, ComputeBulkActionsWindowsPatchAssessmentMode? assessmentMode = default, ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
         {
             return new ComputeBulkActionsPatchSettings(patchMode, isHotpatchingEnabled, assessmentMode, automaticByPlatformSettings, default);
         }
@@ -518,10 +518,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Windows patch settings. </summary>
         /// <param name="rebootSetting"> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </param>
         /// <param name="isBypassPlatformSafetyChecksOnUserSchedule"> Enables customer to schedule patching without accidental upgrades. </param>
-        /// <returns> A new <see cref="Models.ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
-        public static ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings(ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? isBypassPlatformSafetyChecksOnUserSchedule = default)
+        /// <returns> A new <see cref="Models.ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
+        public static ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings(ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? isBypassPlatformSafetyChecksOnUserSchedule = default)
         {
-            return new ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings(rebootSetting, isBypassPlatformSafetyChecksOnUserSchedule, default);
+            return new ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings(rebootSetting, isBypassPlatformSafetyChecksOnUserSchedule, default);
         }
 
         /// <summary> Describes Protocol and thumbprint of Windows Remote Management listener. </summary>
@@ -535,18 +535,18 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
 
         /// <param name="isPasswordAuthenticationDisabled"> Specifies whether password authentication should be disabled. </param>
         /// <param name="sshPublicKeys"> The list of SSH public keys used to authenticate with linux based VMs. </param>
-        /// <param name="isVMAgentProvisioned"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
+        /// <param name="isVmAgentProvisioned"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
         /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Linux. </param>
-        /// <param name="isVMAgentPlatformUpdatesEnabled"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
+        /// <param name="isVmAgentPlatformUpdatesEnabled"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsLinuxConfiguration"/> instance for mocking. </returns>
-        public static ComputeBulkActionsLinuxConfiguration ComputeBulkActionsLinuxConfiguration(bool? isPasswordAuthenticationDisabled = default, IEnumerable<ComputeBulkActionsSshPublicKey> sshPublicKeys = default, bool? isVMAgentProvisioned = default, ComputeBulkActionsLinuxPatchSettings patchSettings = default, bool? isVMAgentPlatformUpdatesEnabled = default)
+        public static ComputeBulkActionsLinuxConfiguration ComputeBulkActionsLinuxConfiguration(bool? isPasswordAuthenticationDisabled = default, IEnumerable<ComputeBulkActionsSshPublicKey> sshPublicKeys = default, bool? isVmAgentProvisioned = default, ComputeBulkActionsLinuxPatchSettings patchSettings = default, bool? isVmAgentPlatformUpdatesEnabled = default)
         {
             return new ComputeBulkActionsLinuxConfiguration(
                 isPasswordAuthenticationDisabled,
                 sshPublicKeys is null ? default : new SshConfiguration((sshPublicKeys ?? new ChangeTrackingList<ComputeBulkActionsSshPublicKey>()).ToList(), default),
-                isVMAgentProvisioned,
+                isVmAgentProvisioned,
                 patchSettings,
-                isVMAgentPlatformUpdatesEnabled,
+                isVmAgentPlatformUpdatesEnabled,
                 default);
         }
 
@@ -564,7 +564,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="assessmentMode"> Specifies the mode of VM Guest Patch Assessment for the IaaS virtual machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - You control the timing of patch assessments on a virtual machine. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The platform will trigger periodic patch assessments. The property provisionVMAgent must be true. </param>
         /// <param name="automaticByPlatformSettings"> Specifies additional settings for patch mode AutomaticByPlatform in VM Guest Patching on Linux. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsLinuxPatchSettings"/> instance for mocking. </returns>
-        public static ComputeBulkActionsLinuxPatchSettings ComputeBulkActionsLinuxPatchSettings(ComputeBulkActionsLinuxVMGuestPatchMode? patchMode = default, ComputeBulkActionsLinuxPatchAssessmentMode? assessmentMode = default, ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
+        public static ComputeBulkActionsLinuxPatchSettings ComputeBulkActionsLinuxPatchSettings(ComputeBulkActionsLinuxVmGuestPatchMode? patchMode = default, ComputeBulkActionsLinuxPatchAssessmentMode? assessmentMode = default, ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
         {
             return new ComputeBulkActionsLinuxPatchSettings(patchMode, assessmentMode, automaticByPlatformSettings, default);
         }
@@ -572,10 +572,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Linux patch settings. </summary>
         /// <param name="rebootSetting"> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </param>
         /// <param name="isBypassPlatformSafetyChecksOnUserSchedule"> Enables customer to schedule patching without accidental upgrades. </param>
-        /// <returns> A new <see cref="Models.ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
-        public static ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings(ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? isBypassPlatformSafetyChecksOnUserSchedule = default)
+        /// <returns> A new <see cref="Models.ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
+        public static ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings(ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? isBypassPlatformSafetyChecksOnUserSchedule = default)
         {
-            return new ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings(rebootSetting, isBypassPlatformSafetyChecksOnUserSchedule, default);
+            return new ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings(rebootSetting, isBypassPlatformSafetyChecksOnUserSchedule, default);
         }
 
         /// <param name="sourceVaultId"> The ID of the sub-resource. </param>
@@ -818,11 +818,11 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
 
         /// <summary> Specifies particular host endpoint settings. </summary>
         /// <param name="mode"> Specifies the execution mode. In Audit mode, the system acts as if it is enforcing the access control policy, including emitting access denial entries in the logs but it does not actually deny any requests to host endpoints. In Enforce mode, the system will enforce the access control and it is the recommended mode of operation. </param>
-        /// <param name="inVMAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
+        /// <param name="inVmAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsHostEndpointSettings"/> instance for mocking. </returns>
-        public static ComputeBulkActionsHostEndpointSettings ComputeBulkActionsHostEndpointSettings(ComputeBulkActionsHostEndpointMode? mode = default, ResourceIdentifier inVMAccessControlProfileReferenceId = default)
+        public static ComputeBulkActionsHostEndpointSettings ComputeBulkActionsHostEndpointSettings(ComputeBulkActionsHostEndpointMode? mode = default, ResourceIdentifier inVmAccessControlProfileReferenceId = default)
         {
-            return new ComputeBulkActionsHostEndpointSettings(mode, inVMAccessControlProfileReferenceId, default);
+            return new ComputeBulkActionsHostEndpointSettings(mode, inVmAccessControlProfileReferenceId, default);
         }
 
         /// <summary> Boot Diagnostics is a debugging feature which allows you to view Console Output and Screenshot to diagnose VM status. You can easily view the output of your console log. Azure also enables you to see a screenshot of the VM from the hypervisor. </summary>
@@ -868,10 +868,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="configurationReference"> Optional, Specifies the uri to an azure blob that will replace the default configuration for the package if provided. </param>
         /// <param name="shouldTreatFailureAsDeploymentFailure"> Optional, If true, any failure for any operation in the VmApplication will fail the deployment. </param>
         /// <param name="isAutomaticUpgradeEnabled"> If set to true, when a new Gallery Application version is available in PIR/SIG, it will be automatically updated for the VM/VMSS. </param>
-        /// <returns> A new <see cref="Models.ComputeBulkActionsVMGalleryApplication"/> instance for mocking. </returns>
-        public static ComputeBulkActionsVMGalleryApplication ComputeBulkActionsVMGalleryApplication(string tags = default, int? order = default, ResourceIdentifier packageReferenceId = default, string configurationReference = default, bool? shouldTreatFailureAsDeploymentFailure = default, bool? isAutomaticUpgradeEnabled = default)
+        /// <returns> A new <see cref="Models.ComputeBulkActionsVmGalleryApplication"/> instance for mocking. </returns>
+        public static ComputeBulkActionsVmGalleryApplication ComputeBulkActionsVmGalleryApplication(string tags = default, int? order = default, ResourceIdentifier packageReferenceId = default, string configurationReference = default, bool? shouldTreatFailureAsDeploymentFailure = default, bool? isAutomaticUpgradeEnabled = default)
         {
-            return new ComputeBulkActionsVMGalleryApplication(
+            return new ComputeBulkActionsVmGalleryApplication(
                 tags,
                 order,
                 packageReferenceId,
@@ -964,7 +964,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="operationStatus"> This represents the operationStatus of the virtual machine in response to the last operation that was performed on it by Azure Fleet resource. </param>
         /// <param name="error"> Error information when `operationStatus` is `Failed`. </param>
         /// <returns> A new <see cref="Models.BulkActionVirtualMachineResult"/> instance for mocking. </returns>
-        public static BulkActionVirtualMachineResult BulkActionVirtualMachineResult(string name = default, ResourceIdentifier id = default, string @type = default, BulkActionVMOperationStatus operationStatus = default, ComputeBulkActionsApiError error = default)
+        public static BulkActionVirtualMachineResult BulkActionVirtualMachineResult(string name = default, ResourceIdentifier id = default, string @type = default, BulkActionVmOperationStatus operationStatus = default, ComputeBulkActionsApiError error = default)
         {
             return new BulkActionVirtualMachineResult(
                 name,

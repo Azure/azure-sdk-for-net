@@ -16,9 +16,9 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
     {
         private readonly string _value;
         /// <summary> VMGuestStateOnly encryption. </summary>
-        private const string VMGuestStateOnlyValue = "VMGuestStateOnly";
+        private const string VmGuestStateOnlyValue = "VMGuestStateOnly";
         /// <summary> DiskWithVMGuestState encryption. </summary>
-        private const string DiskWithVMGuestStateValue = "DiskWithVMGuestState";
+        private const string DiskWithVmGuestStateValue = "DiskWithVMGuestState";
         /// <summary> NonPersistedTPM encryption. </summary>
         private const string NonPersistedTPMValue = "NonPersistedTPM";
 
@@ -33,10 +33,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> VMGuestStateOnly encryption. </summary>
-        public static SecurityEncryptionType VMGuestStateOnly { get; } = new SecurityEncryptionType(VMGuestStateOnlyValue);
+        public static SecurityEncryptionType VmGuestStateOnly { get; } = new SecurityEncryptionType(VmGuestStateOnlyValue);
 
         /// <summary> DiskWithVMGuestState encryption. </summary>
-        public static SecurityEncryptionType DiskWithVMGuestState { get; } = new SecurityEncryptionType(DiskWithVMGuestStateValue);
+        public static SecurityEncryptionType DiskWithVmGuestState { get; } = new SecurityEncryptionType(DiskWithVmGuestStateValue);
 
         /// <summary> NonPersistedTPM encryption. </summary>
         public static SecurityEncryptionType NonPersistedTPM { get; } = new SecurityEncryptionType(NonPersistedTPMValue);

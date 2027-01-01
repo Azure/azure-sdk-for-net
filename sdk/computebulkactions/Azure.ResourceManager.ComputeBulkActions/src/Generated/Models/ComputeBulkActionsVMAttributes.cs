@@ -13,17 +13,17 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> VMAttributes that will be used to filter VMSizes which will be used to launch instances. </summary>
-    public partial class ComputeBulkActionsVMAttributes
+    public partial class ComputeBulkActionsVmAttributes
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMAttributes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmAttributes"/>. </summary>
         /// <param name="vCpuCount"> The range of vCpuCount specified from Min to Max. Must be specified if VMAttributes are specified, either Min or Max is required if specified. </param>
         /// <param name="memoryInGiB"> The range of memory specified from Min to Max. Must be specified if VMAttributes are specified, either Min or Max is required if specified. </param>
         /// <param name="architectureTypes"> The VM architecture types specified as a list. Must be specified if VMAttributes are specified. Must be compatible with image used. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="vCpuCount"/>, <paramref name="memoryInGiB"/> or <paramref name="architectureTypes"/> is null. </exception>
-        public ComputeBulkActionsVMAttributes(ComputeBulkActionsVMAttributeMinMaxInteger vCpuCount, ComputeBulkActionsVMAttributeMinMaxDouble memoryInGiB, IEnumerable<ComputeBulkActionsArchitectureType> architectureTypes)
+        public ComputeBulkActionsVmAttributes(ComputeBulkActionsVmAttributeMinMaxInteger vCpuCount, ComputeBulkActionsVmAttributeMinMaxDouble memoryInGiB, IEnumerable<ComputeBulkActionsArchitectureType> architectureTypes)
         {
             Argument.AssertNotNull(vCpuCount, nameof(vCpuCount));
             Argument.AssertNotNull(memoryInGiB, nameof(memoryInGiB));
@@ -35,14 +35,14 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             LocalStorageDiskTypes = new ChangeTrackingList<ComputeBulkActionsLocalStorageDiskType>();
             AcceleratorManufacturers = new ChangeTrackingList<ComputeBulkActionsAcceleratorManufacturer>();
             AcceleratorTypes = new ChangeTrackingList<ComputeBulkActionsAcceleratorType>();
-            VmCategories = new ChangeTrackingList<ComputeBulkActionsVMCategory>();
+            VmCategories = new ChangeTrackingList<ComputeBulkActionsVmCategory>();
             CpuManufacturers = new ChangeTrackingList<ComputeBulkActionsCpuManufacturer>();
             HyperVGenerations = new ChangeTrackingList<ComputeBulkActionsHyperVGeneration>();
-            AllowedVMSizes = new ChangeTrackingList<string>();
-            ExcludedVMSizes = new ChangeTrackingList<string>();
+            AllowedVmSizes = new ChangeTrackingList<string>();
+            ExcludedVmSizes = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMAttributes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmAttributes"/>. </summary>
         /// <param name="vCpuCount"> The range of vCpuCount specified from Min to Max. Must be specified if VMAttributes are specified, either Min or Max is required if specified. </param>
         /// <param name="memoryInGiB"> The range of memory specified from Min to Max. Must be specified if VMAttributes are specified, either Min or Max is required if specified. </param>
         /// <param name="architectureTypes"> The VM architecture types specified as a list. Must be specified if VMAttributes are specified. Must be compatible with image used. </param>
@@ -91,10 +91,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="cpuManufacturers"> The VM CPU manufacturers specified as a list. Optional parameter. </param>
         /// <param name="hyperVGenerations"> The hyperV generations specified as a list. Optional parameter. </param>
         /// <param name="burstableSupport"> Specifies whether the VMSize supporting burstable capability should be used to launch instances or not. </param>
-        /// <param name="allowedVMSizes"> Specifies which VMSizes should be allowed while filtering on VMAttributes. Cannot be specified together with excludedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </param>
-        /// <param name="excludedVMSizes"> Specifies which VMSizes should be excluded while filtering on VMAttributes. Cannot be specified together with allowedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </param>
+        /// <param name="allowedVmSizes"> Specifies which VMSizes should be allowed while filtering on VMAttributes. Cannot be specified together with excludedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </param>
+        /// <param name="excludedVmSizes"> Specifies which VMSizes should be excluded while filtering on VMAttributes. Cannot be specified together with allowedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsVMAttributes(ComputeBulkActionsVMAttributeMinMaxInteger vCpuCount, ComputeBulkActionsVMAttributeMinMaxDouble memoryInGiB, IList<ComputeBulkActionsArchitectureType> architectureTypes, ComputeBulkActionsVMAttributeMinMaxDouble memoryInGiBPerVCpu, ComputeBulkActionsVMAttributeSupport? localStorageSupport, ComputeBulkActionsVMAttributeMinMaxDouble localStorageInGiB, IList<ComputeBulkActionsLocalStorageDiskType> localStorageDiskTypes, ComputeBulkActionsVMAttributeMinMaxInteger dataDiskCount, ComputeBulkActionsVMAttributeMinMaxInteger networkInterfaceCount, ComputeBulkActionsVMAttributeMinMaxDouble networkBandwidthInMbps, ComputeBulkActionsVMAttributeSupport? rdmaSupport, ComputeBulkActionsVMAttributeMinMaxInteger rdmaNetworkInterfaceCount, ComputeBulkActionsVMAttributeSupport? acceleratorSupport, IList<ComputeBulkActionsAcceleratorManufacturer> acceleratorManufacturers, IList<ComputeBulkActionsAcceleratorType> acceleratorTypes, ComputeBulkActionsVMAttributeMinMaxInteger acceleratorCount, IList<ComputeBulkActionsVMCategory> vmCategories, IList<ComputeBulkActionsCpuManufacturer> cpuManufacturers, IList<ComputeBulkActionsHyperVGeneration> hyperVGenerations, ComputeBulkActionsVMAttributeSupport? burstableSupport, IList<string> allowedVMSizes, IList<string> excludedVMSizes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsVmAttributes(ComputeBulkActionsVmAttributeMinMaxInteger vCpuCount, ComputeBulkActionsVmAttributeMinMaxDouble memoryInGiB, IList<ComputeBulkActionsArchitectureType> architectureTypes, ComputeBulkActionsVmAttributeMinMaxDouble memoryInGiBPerVCpu, ComputeBulkActionsVmAttributeSupport? localStorageSupport, ComputeBulkActionsVmAttributeMinMaxDouble localStorageInGiB, IList<ComputeBulkActionsLocalStorageDiskType> localStorageDiskTypes, ComputeBulkActionsVmAttributeMinMaxInteger dataDiskCount, ComputeBulkActionsVmAttributeMinMaxInteger networkInterfaceCount, ComputeBulkActionsVmAttributeMinMaxDouble networkBandwidthInMbps, ComputeBulkActionsVmAttributeSupport? rdmaSupport, ComputeBulkActionsVmAttributeMinMaxInteger rdmaNetworkInterfaceCount, ComputeBulkActionsVmAttributeSupport? acceleratorSupport, IList<ComputeBulkActionsAcceleratorManufacturer> acceleratorManufacturers, IList<ComputeBulkActionsAcceleratorType> acceleratorTypes, ComputeBulkActionsVmAttributeMinMaxInteger acceleratorCount, IList<ComputeBulkActionsVmCategory> vmCategories, IList<ComputeBulkActionsCpuManufacturer> cpuManufacturers, IList<ComputeBulkActionsHyperVGeneration> hyperVGenerations, ComputeBulkActionsVmAttributeSupport? burstableSupport, IList<string> allowedVmSizes, IList<string> excludedVmSizes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VCpuCount = vCpuCount;
             MemoryInGiB = memoryInGiB;
@@ -116,34 +116,34 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             CpuManufacturers = cpuManufacturers;
             HyperVGenerations = hyperVGenerations;
             BurstableSupport = burstableSupport;
-            AllowedVMSizes = allowedVMSizes;
-            ExcludedVMSizes = excludedVMSizes;
+            AllowedVmSizes = allowedVmSizes;
+            ExcludedVmSizes = excludedVmSizes;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The range of vCpuCount specified from Min to Max. Must be specified if VMAttributes are specified, either Min or Max is required if specified. </summary>
-        public ComputeBulkActionsVMAttributeMinMaxInteger VCpuCount { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxInteger VCpuCount { get; set; }
 
         /// <summary> The range of memory specified from Min to Max. Must be specified if VMAttributes are specified, either Min or Max is required if specified. </summary>
-        public ComputeBulkActionsVMAttributeMinMaxDouble MemoryInGiB { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxDouble MemoryInGiB { get; set; }
 
         /// <summary> The VM architecture types specified as a list. Must be specified if VMAttributes are specified. Must be compatible with image used. </summary>
         public IList<ComputeBulkActionsArchitectureType> ArchitectureTypes { get; }
 
         /// <summary> The range of memory in GiB per vCPU specified from min to max. Optional parameter. Either Min or Max is required if specified. </summary>
-        public ComputeBulkActionsVMAttributeMinMaxDouble MemoryInGiBPerVCpu { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxDouble MemoryInGiBPerVCpu { get; set; }
 
         /// <summary>
         /// Specifies whether the VMSize supporting local storage should be used to launch instances or not.
         /// Included - Default if not specified as most Azure VMs support local storage.
         /// </summary>
-        public ComputeBulkActionsVMAttributeSupport? LocalStorageSupport { get; set; }
+        public ComputeBulkActionsVmAttributeSupport? LocalStorageSupport { get; set; }
 
         /// <summary>
         /// LocalStorageSupport should be set to "Included" or "Required" to use this VMAttribute. 
         /// If localStorageSupport is "Excluded", this VMAttribute can not be used.
         /// </summary>
-        public ComputeBulkActionsVMAttributeMinMaxDouble LocalStorageInGiB { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxDouble LocalStorageInGiB { get; set; }
 
         /// <summary>
         /// The local storage disk types specified as a list. LocalStorageSupport should be set to "Included" or "Required" to use this VMAttribute. 
@@ -152,30 +152,30 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         public IList<ComputeBulkActionsLocalStorageDiskType> LocalStorageDiskTypes { get; }
 
         /// <summary> The range of data disk count specified from Min to Max. Optional parameter. Either Min or Max is required if specified. </summary>
-        public ComputeBulkActionsVMAttributeMinMaxInteger DataDiskCount { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxInteger DataDiskCount { get; set; }
 
         /// <summary> The range of network interface count specified from Min to Max. Optional parameter. Either Min or Max is required if specified. </summary>
-        public ComputeBulkActionsVMAttributeMinMaxInteger NetworkInterfaceCount { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxInteger NetworkInterfaceCount { get; set; }
 
         /// <summary> The range of network bandwidth in Mbps specified from Min to Max. Optional parameter. Either Min or Max is required if specified. </summary>
-        public ComputeBulkActionsVMAttributeMinMaxDouble NetworkBandwidthInMbps { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxDouble NetworkBandwidthInMbps { get; set; }
 
         /// <summary> Specifies whether the VMSize supporting RDMA (Remote Direct Memory Access) should be used to build launch instances or not. </summary>
-        public ComputeBulkActionsVMAttributeSupport? RdmaSupport { get; set; }
+        public ComputeBulkActionsVmAttributeSupport? RdmaSupport { get; set; }
 
         /// <summary>
         /// The range of RDMA (Remote Direct Memory Access) network interface count specified from Min to Max. Optional parameter. Either Min or Max is required if specified.
         /// rdmaSupport should be set to "Included" or "Required" to use this VMAttribute. 
         /// If rdmaSupport is "Excluded", this VMAttribute can not be used.
         /// </summary>
-        public ComputeBulkActionsVMAttributeMinMaxInteger RdmaNetworkInterfaceCount { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxInteger RdmaNetworkInterfaceCount { get; set; }
 
         /// <summary>
         /// Specifies whether the VMSize supporting accelerator should be used to launch instances or not.
         /// acceleratorSupport should be set to "Included" or "Required" to use this VMAttribute. 
         /// If acceleratorSupport is "Excluded", this VMAttribute can not be used.
         /// </summary>
-        public ComputeBulkActionsVMAttributeSupport? AcceleratorSupport { get; set; }
+        public ComputeBulkActionsVmAttributeSupport? AcceleratorSupport { get; set; }
 
         /// <summary>
         /// The accelerator manufacturers specified as a list. 
@@ -195,10 +195,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// acceleratorSupport should be set to "Included" or "Required" to use this VMAttribute. 
         /// If acceleratorSupport is "Excluded", this VMAttribute can not be used.
         /// </summary>
-        public ComputeBulkActionsVMAttributeMinMaxInteger AcceleratorCount { get; set; }
+        public ComputeBulkActionsVmAttributeMinMaxInteger AcceleratorCount { get; set; }
 
         /// <summary> The VM category specified as a list. Optional parameter. </summary>
-        public IList<ComputeBulkActionsVMCategory> VmCategories { get; }
+        public IList<ComputeBulkActionsVmCategory> VmCategories { get; }
 
         /// <summary> The VM CPU manufacturers specified as a list. Optional parameter. </summary>
         public IList<ComputeBulkActionsCpuManufacturer> CpuManufacturers { get; }
@@ -207,12 +207,12 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         public IList<ComputeBulkActionsHyperVGeneration> HyperVGenerations { get; }
 
         /// <summary> Specifies whether the VMSize supporting burstable capability should be used to launch instances or not. </summary>
-        public ComputeBulkActionsVMAttributeSupport? BurstableSupport { get; set; }
+        public ComputeBulkActionsVmAttributeSupport? BurstableSupport { get; set; }
 
         /// <summary> Specifies which VMSizes should be allowed while filtering on VMAttributes. Cannot be specified together with excludedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </summary>
-        public IList<string> AllowedVMSizes { get; }
+        public IList<string> AllowedVmSizes { get; }
 
         /// <summary> Specifies which VMSizes should be excluded while filtering on VMAttributes. Cannot be specified together with allowedVMSizes. Maximum of 10 VM sizes allowed. Optional parameter. </summary>
-        public IList<string> ExcludedVMSizes { get; }
+        public IList<string> ExcludedVmSizes { get; }
     }
 }

@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.ImageBuilder.Models
         /// <summary> Initializes a new instance of <see cref="ImageTemplateValidationConfig"/>. </summary>
         public ImageTemplateValidationConfig()
         {
-            InVMValidations = new ChangeTrackingList<ImageTemplateInVMValidator>();
+            InVmValidations = new ChangeTrackingList<ImageTemplateInVmValidator>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ImageTemplateValidationConfig"/>. </summary>
         /// <param name="shouldContinueDistributeOnFailure"> If validation fails and this field is set to false, output image(s) will not be distributed. This is the default behavior. If validation fails and this field is set to true, output image(s) will still be distributed. Please use this option with caution as it may result in bad images being distributed for use. In either case (true or false), the end to end image run will be reported as having failed in case of a validation failure. [Note: This field has no effect if validation succeeds.]. </param>
         /// <param name="isSourceValidationOnly"> If this field is set to true, the image specified in the 'source' section will directly be validated. No separate build will be run to generate and then validate a customized image. </param>
-        /// <param name="inVMValidations"> List of validations to be performed. </param>
+        /// <param name="inVmValidations"> List of validations to be performed. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImageTemplateValidationConfig(bool? shouldContinueDistributeOnFailure, bool? isSourceValidationOnly, IList<ImageTemplateInVMValidator> inVMValidations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImageTemplateValidationConfig(bool? shouldContinueDistributeOnFailure, bool? isSourceValidationOnly, IList<ImageTemplateInVmValidator> inVmValidations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ShouldContinueDistributeOnFailure = shouldContinueDistributeOnFailure;
             IsSourceValidationOnly = isSourceValidationOnly;
-            InVMValidations = inVMValidations;
+            InVmValidations = inVmValidations;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.ImageBuilder.Models
         public bool? IsSourceValidationOnly { get; set; }
 
         /// <summary> List of validations to be performed. </summary>
-        public IList<ImageTemplateInVMValidator> InVMValidations { get; }
+        public IList<ImageTemplateInVmValidator> InVmValidations { get; }
     }
 }

@@ -13,22 +13,22 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> Specifies the required information to reference a compute gallery application version. </summary>
-    public partial class ComputeBulkActionsVMGalleryApplication
+    public partial class ComputeBulkActionsVmGalleryApplication
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMGalleryApplication"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmGalleryApplication"/>. </summary>
         /// <param name="packageReferenceId"> Specifies the GalleryApplicationVersion resource id on the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{application}/versions/{version}. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="packageReferenceId"/> is null. </exception>
-        public ComputeBulkActionsVMGalleryApplication(ResourceIdentifier packageReferenceId)
+        public ComputeBulkActionsVmGalleryApplication(ResourceIdentifier packageReferenceId)
         {
             Argument.AssertNotNull(packageReferenceId, nameof(packageReferenceId));
 
             PackageReferenceId = packageReferenceId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMGalleryApplication"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmGalleryApplication"/>. </summary>
         /// <param name="tags"> Optional, Specifies a passthrough value for more generic context. </param>
         /// <param name="order"> Optional, Specifies the order in which the packages have to be installed. </param>
         /// <param name="packageReferenceId"> Specifies the GalleryApplicationVersion resource id on the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{application}/versions/{version}. </param>
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="shouldTreatFailureAsDeploymentFailure"> Optional, If true, any failure for any operation in the VmApplication will fail the deployment. </param>
         /// <param name="isAutomaticUpgradeEnabled"> If set to true, when a new Gallery Application version is available in PIR/SIG, it will be automatically updated for the VM/VMSS. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsVMGalleryApplication(string tags, int? order, ResourceIdentifier packageReferenceId, string configurationReference, bool? shouldTreatFailureAsDeploymentFailure, bool? isAutomaticUpgradeEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsVmGalleryApplication(string tags, int? order, ResourceIdentifier packageReferenceId, string configurationReference, bool? shouldTreatFailureAsDeploymentFailure, bool? isAutomaticUpgradeEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Order = order;

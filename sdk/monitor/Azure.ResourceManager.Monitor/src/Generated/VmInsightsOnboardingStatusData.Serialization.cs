@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Monitor
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            VMInsightsOnboardingStatusProperties properties = default;
+            VmInsightsOnboardingStatusProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         continue;
                     }
-                    properties = VMInsightsOnboardingStatusProperties.DeserializeVMInsightsOnboardingStatusProperties(prop.Value, options);
+                    properties = VmInsightsOnboardingStatusProperties.DeserializeVmInsightsOnboardingStatusProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

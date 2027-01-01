@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 return null;
             }
-            ComputeBulkActionsWindowsVMGuestPatchMode? patchMode = default;
+            ComputeBulkActionsWindowsVmGuestPatchMode? patchMode = default;
             bool? isHotpatchingEnabled = default;
             ComputeBulkActionsWindowsPatchAssessmentMode? assessmentMode = default;
-            ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default;
+            ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    patchMode = new ComputeBulkActionsWindowsVMGuestPatchMode(prop.Value.GetString());
+                    patchMode = new ComputeBulkActionsWindowsVmGuestPatchMode(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("enableHotpatching"u8))
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    automaticByPlatformSettings = ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings.DeserializeComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings(prop.Value, options);
+                    automaticByPlatformSettings = ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings.DeserializeComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

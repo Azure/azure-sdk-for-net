@@ -578,6 +578,7 @@ namespace Azure.ResourceManager.Sql
     [ModelReaderWriterBuildable(typeof(SqlVulnerabilityAssessmentRuleMetadata))]
     [ModelReaderWriterBuildable(typeof(SqlVulnerabilityAssessmentScanData))]
     [ModelReaderWriterBuildable(typeof(SqlVulnerabilityAssessmentScanError))]
+    [ModelReaderWriterBuildable(typeof(SqlVulnerabilityAssessmentScanListResult))]
     [ModelReaderWriterBuildable(typeof(SqlVulnerabilityAssessmentScanRecordListResult))]
     [ModelReaderWriterBuildable(typeof(SqlVulnerabilityAssessmentScanRecordProperties))]
     [ModelReaderWriterBuildable(typeof(SqlVulnerabilityAssessmentScanResultData))]

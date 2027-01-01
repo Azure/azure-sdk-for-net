@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <returns> A new <see cref="Models.ConfluentApiKeyRecord"/> instance for mocking. </returns>
         public static ConfluentApiKeyRecord ConfluentApiKeyRecord(string kind = default, string id = default, SCMetadataEntity metadata = default, ApiKeySpecEntity spec = default)
         {
-            return new ConfluentApiKeyRecord(kind, id, metadata is null && spec is null ? default : new APIKeyProperties(metadata, spec, default), default);
+            return new ConfluentApiKeyRecord(kind, id, metadata is null && spec is null ? default : new ApiKeyProperties(metadata, spec, default), default);
         }
 
         /// <summary> Metadata of the data record. </summary>

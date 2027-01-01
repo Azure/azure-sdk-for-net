@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The workload type of a member. </summary>
-    internal readonly partial struct WorkloadType : IEquatable<WorkloadType>
+    public readonly partial struct WorkloadType : IEquatable<WorkloadType>
     {
         private readonly string _value;
         /// <summary> ACI (Azure Container Instances) sandbox workload type. </summary>
@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// <summary> Agent Fabric sandbox workload type. </summary>
         private const string AgentFabricSandboxValue = "AgentFabricSandbox";
         /// <summary> AKS workload type. </summary>
-        private const string AKSValue = "AKS";
+        private const string AksValue = "AKS";
 
         /// <summary> Initializes a new instance of <see cref="WorkloadType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         public static WorkloadType AgentFabricSandbox { get; } = new WorkloadType(AgentFabricSandboxValue);
 
         /// <summary> AKS workload type. </summary>
-        public static WorkloadType AKS { get; } = new WorkloadType(AKSValue);
+        public static WorkloadType Aks { get; } = new WorkloadType(AksValue);
 
         /// <summary> Determines if two <see cref="WorkloadType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.Compute.Models
                 return null;
             }
             long capacity = default;
-            VMScaleSetScaleOutInputProperties properties = default;
+            VmScaleSetScaleOutInputProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Compute.Models
                     {
                         continue;
                     }
-                    properties = VMScaleSetScaleOutInputProperties.DeserializeVMScaleSetScaleOutInputProperties(prop.Value, options);
+                    properties = VmScaleSetScaleOutInputProperties.DeserializeVmScaleSetScaleOutInputProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

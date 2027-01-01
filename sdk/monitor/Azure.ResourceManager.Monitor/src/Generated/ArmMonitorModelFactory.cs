@@ -1035,19 +1035,19 @@ namespace Azure.ResourceManager.Monitor.Models
         /// Currently only one label is supported: 'microsoft_metrics_include_label'.
         /// Label values are matched case-insensitively.
         /// </param>
-        /// <param name="customVMScrapeConfig"> Custom VM Scrape Config that defines scrape jobs. </param>
+        /// <param name="customVmScrapeConfig"> Custom VM Scrape Config that defines scrape jobs. </param>
         /// <param name="name">
         /// A friendly name for the data source.
         /// This name should be unique across all data sources (regardless of type) within the data collection rule.
         /// </param>
         /// <returns> A new <see cref="Models.PrometheusForwarderDataSource"/> instance for mocking. </returns>
-        public static PrometheusForwarderDataSource PrometheusForwarderDataSource(IEnumerable<DataCollectionRuleKnownPrometheusForwarderDataSourceStream> streams = default, IDictionary<string, string> labelIncludeFilter = default, IEnumerable<BinaryData> customVMScrapeConfig = default, string name = default)
+        public static PrometheusForwarderDataSource PrometheusForwarderDataSource(IEnumerable<DataCollectionRuleKnownPrometheusForwarderDataSourceStream> streams = default, IDictionary<string, string> labelIncludeFilter = default, IEnumerable<BinaryData> customVmScrapeConfig = default, string name = default)
         {
             streams ??= new ChangeTrackingList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream>();
             labelIncludeFilter ??= new ChangeTrackingDictionary<string, string>();
-            customVMScrapeConfig ??= new ChangeTrackingList<BinaryData>();
+            customVmScrapeConfig ??= new ChangeTrackingList<BinaryData>();
 
-            return new PrometheusForwarderDataSource((streams ?? new ChangeTrackingList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream>()).ToList(), labelIncludeFilter ?? new ChangeTrackingDictionary<string, string>(), (customVMScrapeConfig ?? new ChangeTrackingList<BinaryData>()).ToList(), name, default);
+            return new PrometheusForwarderDataSource((streams ?? new ChangeTrackingList<DataCollectionRuleKnownPrometheusForwarderDataSourceStream>()).ToList(), labelIncludeFilter ?? new ChangeTrackingDictionary<string, string>(), (customVmScrapeConfig ?? new ChangeTrackingList<BinaryData>()).ToList(), name, default);
         }
 
         /// <summary> Definition of platform telemetry data source configuration. </summary>

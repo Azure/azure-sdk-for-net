@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> TrustedLaunch security type. </summary>
         private const string TrustedLaunchValue = "TrustedLaunch";
         /// <summary> ConfidentialVM security type. </summary>
-        private const string ConfidentialVMValue = "ConfidentialVM";
+        private const string ConfidentialVmValue = "ConfidentialVM";
 
         /// <summary> Initializes a new instance of <see cref="SecurityType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public static SecurityType TrustedLaunch { get; } = new SecurityType(TrustedLaunchValue);
 
         /// <summary> ConfidentialVM security type. </summary>
-        public static SecurityType ConfidentialVM { get; } = new SecurityType(ConfidentialVMValue);
+        public static SecurityType ConfidentialVm { get; } = new SecurityType(ConfidentialVmValue);
 
         /// <summary> Determines if two <see cref="SecurityType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

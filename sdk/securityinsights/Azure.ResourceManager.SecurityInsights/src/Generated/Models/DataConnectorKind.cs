@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The kind of the data connector. </summary>
-    internal readonly partial struct DataConnectorKind : IEquatable<DataConnectorKind>
+    public readonly partial struct DataConnectorKind : IEquatable<DataConnectorKind>
     {
         private readonly string _value;
         /// <summary> AzureActiveDirectory. </summary>
@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <summary> GenericUI. </summary>
         private const string GenericUIValue = "GenericUI";
         /// <summary> APIPolling. </summary>
-        private const string APIPollingValue = "APIPolling";
+        private const string ApiPollingValue = "APIPolling";
         /// <summary> IOT. </summary>
         private const string IOTValue = "IOT";
         /// <summary> GCP. </summary>
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         public static DataConnectorKind GenericUI { get; } = new DataConnectorKind(GenericUIValue);
 
         /// <summary> APIPolling. </summary>
-        public static DataConnectorKind APIPolling { get; } = new DataConnectorKind(APIPollingValue);
+        public static DataConnectorKind ApiPolling { get; } = new DataConnectorKind(ApiPollingValue);
 
         /// <summary> IOT. </summary>
         public static DataConnectorKind IOT { get; } = new DataConnectorKind(IOTValue);

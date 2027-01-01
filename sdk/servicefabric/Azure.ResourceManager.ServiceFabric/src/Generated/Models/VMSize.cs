@@ -11,26 +11,26 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ServiceFabric.Models
 {
     /// <summary> VM Sizes properties. </summary>
-    internal partial class VMSize
+    internal partial class VmSize
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VMSize"/>. </summary>
-        internal VMSize()
+        /// <summary> Initializes a new instance of <see cref="VmSize"/>. </summary>
+        internal VmSize()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="VMSize"/>. </summary>
-        /// <param name="vmSize"> VM Size name. </param>
+        /// <summary> Initializes a new instance of <see cref="VmSize"/>. </summary>
+        /// <param name="vmSizeProperty"> VM Size name. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VMSize(string vmSize, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VmSize(string vmSizeProperty, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            VmSize = vmSize;
+            VmSizeProperty = vmSizeProperty;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> VM Size name. </summary>
-        public string VmSize { get; }
+        public string VmSizeProperty { get; }
     }
 }

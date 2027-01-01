@@ -12,7 +12,7 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> Virtual Machine operation status values. </summary>
-    public readonly partial struct BulkActionVMOperationStatus : IEquatable<BulkActionVMOperationStatus>
+    public readonly partial struct BulkActionVmOperationStatus : IEquatable<BulkActionVmOperationStatus>
     {
         private readonly string _value;
         /// <summary> Indicates that the virtual machine is either in the process of being created or is scheduled to be created. </summary>
@@ -30,10 +30,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> Indicates that the virtual machine operation is being cancelled. </summary>
         private const string CancellingValue = "Cancelling";
 
-        /// <summary> Initializes a new instance of <see cref="BulkActionVMOperationStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="BulkActionVmOperationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public BulkActionVMOperationStatus(string value)
+        public BulkActionVmOperationStatus(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -41,50 +41,50 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Indicates that the virtual machine is either in the process of being created or is scheduled to be created. </summary>
-        public static BulkActionVMOperationStatus Creating { get; } = new BulkActionVMOperationStatus(CreatingValue);
+        public static BulkActionVmOperationStatus Creating { get; } = new BulkActionVmOperationStatus(CreatingValue);
 
         /// <summary> Indicates that the cancellation request was successful because the virtual machine had not been created yet. </summary>
-        public static BulkActionVMOperationStatus Canceled { get; } = new BulkActionVMOperationStatus(CanceledValue);
+        public static BulkActionVmOperationStatus Canceled { get; } = new BulkActionVmOperationStatus(CanceledValue);
 
         /// <summary> Indicates that the cancellation request could not be applied because the virtual machine had already been created. </summary>
-        public static BulkActionVMOperationStatus CancelFailedStatusUnknown { get; } = new BulkActionVMOperationStatus(CancelFailedStatusUnknownValue);
+        public static BulkActionVmOperationStatus CancelFailedStatusUnknown { get; } = new BulkActionVmOperationStatus(CancelFailedStatusUnknownValue);
 
         /// <summary> Indicates that the virtual machine operation failed. </summary>
-        public static BulkActionVMOperationStatus Failed { get; } = new BulkActionVMOperationStatus(FailedValue);
+        public static BulkActionVmOperationStatus Failed { get; } = new BulkActionVmOperationStatus(FailedValue);
 
         /// <summary> Indicates that the virtual machine operation completed successfully. </summary>
-        public static BulkActionVMOperationStatus Succeeded { get; } = new BulkActionVMOperationStatus(SucceededValue);
+        public static BulkActionVmOperationStatus Succeeded { get; } = new BulkActionVmOperationStatus(SucceededValue);
 
         /// <summary> Indicates that the virtual machine is being deleted. </summary>
-        public static BulkActionVMOperationStatus Deleting { get; } = new BulkActionVMOperationStatus(DeletingValue);
+        public static BulkActionVmOperationStatus Deleting { get; } = new BulkActionVmOperationStatus(DeletingValue);
 
         /// <summary> Indicates that the virtual machine operation is being cancelled. </summary>
-        public static BulkActionVMOperationStatus Cancelling { get; } = new BulkActionVMOperationStatus(CancellingValue);
+        public static BulkActionVmOperationStatus Cancelling { get; } = new BulkActionVmOperationStatus(CancellingValue);
 
-        /// <summary> Determines if two <see cref="BulkActionVMOperationStatus"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="BulkActionVmOperationStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(BulkActionVMOperationStatus left, BulkActionVMOperationStatus right) => left.Equals(right);
+        public static bool operator ==(BulkActionVmOperationStatus left, BulkActionVmOperationStatus right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="BulkActionVMOperationStatus"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="BulkActionVmOperationStatus"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(BulkActionVMOperationStatus left, BulkActionVMOperationStatus right) => !left.Equals(right);
+        public static bool operator !=(BulkActionVmOperationStatus left, BulkActionVmOperationStatus right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="BulkActionVMOperationStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="BulkActionVmOperationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BulkActionVMOperationStatus(string value) => new BulkActionVMOperationStatus(value);
+        public static implicit operator BulkActionVmOperationStatus(string value) => new BulkActionVmOperationStatus(value);
 
-        /// <summary> Converts a string to a <see cref="BulkActionVMOperationStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="BulkActionVmOperationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BulkActionVMOperationStatus?(string value) => value == null ? (BulkActionVMOperationStatus?)null : new BulkActionVMOperationStatus(value);
+        public static implicit operator BulkActionVmOperationStatus?(string value) => value == null ? (BulkActionVmOperationStatus?)null : new BulkActionVmOperationStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BulkActionVMOperationStatus other && Equals(other);
+        public override bool Equals(object obj) => obj is BulkActionVmOperationStatus other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(BulkActionVMOperationStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(BulkActionVmOperationStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

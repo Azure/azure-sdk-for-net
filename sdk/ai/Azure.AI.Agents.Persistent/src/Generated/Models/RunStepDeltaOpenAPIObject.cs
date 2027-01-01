@@ -11,24 +11,24 @@ using System.Collections.Generic;
 namespace Azure.AI.Agents.Persistent
 {
     /// <summary> Represents an invocation of openapi as part of a streaming run step. </summary>
-    public partial class RunStepDeltaOpenAPIObject : RunStepDeltaDetail
+    public partial class RunStepDeltaOpenApiObject : RunStepDeltaDetail
     {
-        /// <summary> Initializes a new instance of <see cref="RunStepDeltaOpenAPIObject"/>. </summary>
-        internal RunStepDeltaOpenAPIObject() : base("openapi")
+        /// <summary> Initializes a new instance of <see cref="RunStepDeltaOpenApiObject"/>. </summary>
+        internal RunStepDeltaOpenApiObject() : base("openapi")
         {
-            ToolCalls = new ChangeTrackingList<RunStepDeltaOpenAPIToolCall>();
+            ToolCalls = new ChangeTrackingList<RunStepDeltaOpenApiToolCall>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="RunStepDeltaOpenAPIObject"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="RunStepDeltaOpenApiObject"/>. </summary>
         /// <param name="type"> The object type for the run step detail object. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="toolCalls"> The collection of tool calls for the tool call detail item. </param>
-        internal RunStepDeltaOpenAPIObject(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<RunStepDeltaOpenAPIToolCall> toolCalls) : base(@type, additionalBinaryDataProperties)
+        internal RunStepDeltaOpenApiObject(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<RunStepDeltaOpenApiToolCall> toolCalls) : base(@type, additionalBinaryDataProperties)
         {
             ToolCalls = toolCalls;
         }
 
         /// <summary> The collection of tool calls for the tool call detail item. </summary>
-        public IList<RunStepDeltaOpenAPIToolCall> ToolCalls { get; }
+        public IList<RunStepDeltaOpenApiToolCall> ToolCalls { get; }
     }
 }

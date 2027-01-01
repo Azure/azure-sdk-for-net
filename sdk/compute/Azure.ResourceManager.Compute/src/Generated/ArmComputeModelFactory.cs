@@ -1009,8 +1009,8 @@ namespace Azure.ResourceManager.Compute.Models
         public static ResiliencyPolicy ResiliencyPolicy(bool? resilientVmCreationPolicyEnabled = default, bool? resilientVmDeletionPolicyEnabled = default, AutomaticZoneRebalancingPolicy automaticZoneRebalancingPolicy = default, ZoneAllocationPolicy zoneAllocationPolicy = default, OperationRecoverySettings operationRecoverySettings = default)
         {
             return new ResiliencyPolicy(
-                resilientVmCreationPolicyEnabled is null ? default : new ResilientVMCreationPolicy(resilientVmCreationPolicyEnabled, default),
-                resilientVmDeletionPolicyEnabled is null ? default : new ResilientVMDeletionPolicy(resilientVmDeletionPolicyEnabled, default),
+                resilientVmCreationPolicyEnabled is null ? default : new ResilientVmCreationPolicy(resilientVmCreationPolicyEnabled, default),
+                resilientVmDeletionPolicyEnabled is null ? default : new ResilientVmDeletionPolicy(resilientVmDeletionPolicyEnabled, default),
                 automaticZoneRebalancingPolicy,
                 zoneAllocationPolicy,
                 operationRecoverySettings,

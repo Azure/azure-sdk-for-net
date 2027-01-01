@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
     public partial class MachineLearningSasAuthTypeWorkspaceConnection : MachineLearningWorkspaceConnectionProperties
     {
         /// <summary> Initializes a new instance of <see cref="MachineLearningSasAuthTypeWorkspaceConnection"/>. </summary>
-        public MachineLearningSasAuthTypeWorkspaceConnection() : base(ConnectionAuthType.SAS)
+        public MachineLearningSasAuthTypeWorkspaceConnection() : base(ConnectionAuthType.Sas)
         {
         }
 

@@ -24,17 +24,17 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsLinuxConfiguration"/>. </summary>
         /// <param name="isPasswordAuthenticationDisabled"> Specifies whether password authentication should be disabled. </param>
         /// <param name="ssh"> Specifies the ssh key configuration for a Linux OS. </param>
-        /// <param name="isVMAgentProvisioned"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
+        /// <param name="isVmAgentProvisioned"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
         /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Linux. </param>
-        /// <param name="isVMAgentPlatformUpdatesEnabled"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
+        /// <param name="isVmAgentPlatformUpdatesEnabled"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsLinuxConfiguration(bool? isPasswordAuthenticationDisabled, SshConfiguration ssh, bool? isVMAgentProvisioned, ComputeBulkActionsLinuxPatchSettings patchSettings, bool? isVMAgentPlatformUpdatesEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsLinuxConfiguration(bool? isPasswordAuthenticationDisabled, SshConfiguration ssh, bool? isVmAgentProvisioned, ComputeBulkActionsLinuxPatchSettings patchSettings, bool? isVmAgentPlatformUpdatesEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsPasswordAuthenticationDisabled = isPasswordAuthenticationDisabled;
             Ssh = ssh;
-            IsVMAgentProvisioned = isVMAgentProvisioned;
+            IsVmAgentProvisioned = isVmAgentProvisioned;
             PatchSettings = patchSettings;
-            IsVMAgentPlatformUpdatesEnabled = isVMAgentPlatformUpdatesEnabled;
+            IsVmAgentPlatformUpdatesEnabled = isVmAgentPlatformUpdatesEnabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -45,13 +45,13 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         internal SshConfiguration Ssh { get; set; }
 
         /// <summary> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </summary>
-        public bool? IsVMAgentProvisioned { get; set; }
+        public bool? IsVmAgentProvisioned { get; set; }
 
         /// <summary> [Preview Feature] Specifies settings related to VM Guest Patching on Linux. </summary>
         public ComputeBulkActionsLinuxPatchSettings PatchSettings { get; set; }
 
         /// <summary> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </summary>
-        public bool? IsVMAgentPlatformUpdatesEnabled { get; set; }
+        public bool? IsVmAgentPlatformUpdatesEnabled { get; set; }
 
         /// <summary> The list of SSH public keys used to authenticate with linux based VMs. </summary>
         public IList<ComputeBulkActionsSshPublicKey> SshPublicKeys

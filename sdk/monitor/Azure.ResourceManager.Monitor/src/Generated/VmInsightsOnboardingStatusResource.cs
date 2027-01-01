@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.Monitor
     public partial class VmInsightsOnboardingStatusResource : ArmResource
     {
         private readonly ClientDiagnostics _vmInsightsClientDiagnostics;
-        private readonly VMInsights _vmInsightsRestClient;
+        private readonly VmInsights _vmInsightsRestClient;
         private readonly VmInsightsOnboardingStatusData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Insights/vmInsightsOnboardingStatuses";
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.Monitor
         {
             TryGetApiVersion(ResourceType, out string vmInsightsOnboardingStatusApiVersion);
             _vmInsightsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Monitor", ResourceType.Namespace, Diagnostics);
-            _vmInsightsRestClient = new VMInsights(_vmInsightsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, vmInsightsOnboardingStatusApiVersion ?? "2018-11-27-preview");
+            _vmInsightsRestClient = new VmInsights(_vmInsightsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, vmInsightsOnboardingStatusApiVersion ?? "2018-11-27-preview");
             ValidateResourceId(id);
         }
 

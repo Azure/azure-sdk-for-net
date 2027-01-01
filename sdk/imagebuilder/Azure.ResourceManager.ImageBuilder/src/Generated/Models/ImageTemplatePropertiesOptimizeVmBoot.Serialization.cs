@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ImageBuilder.Models
             {
                 return null;
             }
-            ImageTemplateVMBootOptimizationState? state = default;
+            ImageTemplateVmBootOptimizationState? state = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ImageBuilder.Models
                     {
                         continue;
                     }
-                    state = prop.Value.GetString().ToImageTemplateVMBootOptimizationState();
+                    state = prop.Value.GetString().ToImageTemplateVmBootOptimizationState();
                     continue;
                 }
                 if (options.Format != "W")

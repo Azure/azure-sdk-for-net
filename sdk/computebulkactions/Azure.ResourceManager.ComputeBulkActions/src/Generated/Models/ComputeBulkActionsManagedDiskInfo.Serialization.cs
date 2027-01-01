@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             ComputeBulkActionsStorageAccountType? storageAccountType = default;
             ComputeBulkActionsDiskEncryptionSetReference diskEncryptionSet = default;
-            ComputeBulkActionsVMDiskSecurityProfile securityProfile = default;
+            ComputeBulkActionsVmDiskSecurityProfile securityProfile = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("id"u8))
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    securityProfile = ComputeBulkActionsVMDiskSecurityProfile.DeserializeComputeBulkActionsVMDiskSecurityProfile(prop.Value, options);
+                    securityProfile = ComputeBulkActionsVmDiskSecurityProfile.DeserializeComputeBulkActionsVmDiskSecurityProfile(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

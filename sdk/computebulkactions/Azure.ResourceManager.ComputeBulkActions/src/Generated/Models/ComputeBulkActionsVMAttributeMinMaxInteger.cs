@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> While retrieving VMSizes from CRS, Min = 0 (uint.MinValue) if not specified, Max = 4294967295 (uint.MaxValue) if not specified. This allows to filter VMAttributes on all available VMSizes. </summary>
-    public partial class ComputeBulkActionsVMAttributeMinMaxInteger
+    public partial class ComputeBulkActionsVmAttributeMinMaxInteger
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMAttributeMinMaxInteger"/>. </summary>
-        public ComputeBulkActionsVMAttributeMinMaxInteger()
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmAttributeMinMaxInteger"/>. </summary>
+        public ComputeBulkActionsVmAttributeMinMaxInteger()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMAttributeMinMaxInteger"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmAttributeMinMaxInteger"/>. </summary>
         /// <param name="min"> Min VMSize from CRS, Min = 0 (uint.MinValue) if not specified. </param>
         /// <param name="max"> Max VMSize from CRS, Max = 4294967295 (uint.MaxValue) if not specified. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsVMAttributeMinMaxInteger(int? min, int? max, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsVmAttributeMinMaxInteger(int? min, int? max, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Min = min;
             Max = max;

@@ -13,16 +13,16 @@ using Azure.ResourceManager.Monitor;
 namespace Azure.ResourceManager.Monitor.Models
 {
     /// <summary> Resource properties. </summary>
-    internal partial class VMInsightsOnboardingStatusProperties
+    internal partial class VmInsightsOnboardingStatusProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VMInsightsOnboardingStatusProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="VmInsightsOnboardingStatusProperties"/>. </summary>
         /// <param name="resourceId"> Azure Resource Manager identifier of the resource whose onboarding status is being represented. </param>
         /// <param name="onboardingStatus"> The onboarding status for the resource. Note that, a higher level scope, e.g., resource group or subscription, is considered onboarded if at least one resource under it is onboarded. </param>
         /// <param name="dataStatus"> The status of VM Insights data from the resource. When reported as `present` the data array will contain information about the data containers to which data for the specified resource is being routed. </param>
-        internal VMInsightsOnboardingStatusProperties(ResourceIdentifier resourceId, OnboardingStatus onboardingStatus, DataStatus dataStatus)
+        internal VmInsightsOnboardingStatusProperties(ResourceIdentifier resourceId, OnboardingStatus onboardingStatus, DataStatus dataStatus)
         {
             ResourceId = resourceId;
             OnboardingStatus = onboardingStatus;
@@ -30,13 +30,13 @@ namespace Azure.ResourceManager.Monitor.Models
             Data = new ChangeTrackingList<DataContainer>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="VMInsightsOnboardingStatusProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="VmInsightsOnboardingStatusProperties"/>. </summary>
         /// <param name="resourceId"> Azure Resource Manager identifier of the resource whose onboarding status is being represented. </param>
         /// <param name="onboardingStatus"> The onboarding status for the resource. Note that, a higher level scope, e.g., resource group or subscription, is considered onboarded if at least one resource under it is onboarded. </param>
         /// <param name="dataStatus"> The status of VM Insights data from the resource. When reported as `present` the data array will contain information about the data containers to which data for the specified resource is being routed. </param>
         /// <param name="data"> Containers that currently store VM Insights data for the specified resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VMInsightsOnboardingStatusProperties(ResourceIdentifier resourceId, OnboardingStatus onboardingStatus, DataStatus dataStatus, IList<DataContainer> data, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VmInsightsOnboardingStatusProperties(ResourceIdentifier resourceId, OnboardingStatus onboardingStatus, DataStatus dataStatus, IList<DataContainer> data, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResourceId = resourceId;
             OnboardingStatus = onboardingStatus;

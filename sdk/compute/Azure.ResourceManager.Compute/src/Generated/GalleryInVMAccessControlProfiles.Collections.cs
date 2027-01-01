@@ -17,11 +17,11 @@ using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute
 {
-    internal partial class GalleryInVMAccessControlProfiles
+    internal partial class GalleryInVmAccessControlProfiles
     {
         internal partial class GetByGalleryCollectionResultOfT : Pageable<GalleryInVmAccessControlProfileData>
         {
-            private readonly GalleryInVMAccessControlProfiles _client;
+            private readonly GalleryInVmAccessControlProfiles _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _galleryName;
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.Compute
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetByGalleryCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The GalleryInVMAccessControlProfiles client used to send requests. </param>
+            /// <param name="client"> The GalleryInVmAccessControlProfiles client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="galleryName"> The name of the Shared Image Gallery. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByGalleryCollectionResultOfT(GalleryInVMAccessControlProfiles client, string subscriptionId, string resourceGroupName, string galleryName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByGalleryCollectionResultOfT(GalleryInVmAccessControlProfiles client, string subscriptionId, string resourceGroupName, string galleryName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.Compute
 
         internal partial class GetByGalleryAsyncCollectionResultOfT : AsyncPageable<GalleryInVmAccessControlProfileData>
         {
-            private readonly GalleryInVMAccessControlProfiles _client;
+            private readonly GalleryInVmAccessControlProfiles _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _galleryName;
@@ -99,13 +99,13 @@ namespace Azure.ResourceManager.Compute
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetByGalleryAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The GalleryInVMAccessControlProfiles client used to send requests. </param>
+            /// <param name="client"> The GalleryInVmAccessControlProfiles client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="galleryName"> The name of the Shared Image Gallery. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByGalleryAsyncCollectionResultOfT(GalleryInVMAccessControlProfiles client, string subscriptionId, string resourceGroupName, string galleryName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByGalleryAsyncCollectionResultOfT(GalleryInVmAccessControlProfiles client, string subscriptionId, string resourceGroupName, string galleryName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;

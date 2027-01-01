@@ -75,10 +75,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 throw new FormatException($"The model {nameof(HciVmSubnetIPConfigurationReference)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ID))
+            if (Optional.IsDefined(Id))
             {
                 writer.WritePropertyName("ID"u8);
-                writer.WriteStringValue(ID);
+                writer.WriteStringValue(Id);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {

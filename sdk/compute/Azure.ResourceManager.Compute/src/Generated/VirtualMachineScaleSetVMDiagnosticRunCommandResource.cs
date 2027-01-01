@@ -24,8 +24,8 @@ namespace Azure.ResourceManager.Compute
     /// </summary>
     public partial class VirtualMachineScaleSetVMDiagnosticRunCommandResource : ArmResource
     {
-        private readonly ClientDiagnostics _virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics;
-        private readonly VirtualMachineScaleSetVMDiagnosticRunCommands _virtualMachineScaleSetVMDiagnosticRunCommandsRestClient;
+        private readonly ClientDiagnostics _virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics;
+        private readonly VirtualMachineScaleSetVmDiagnosticRunCommands _virtualMachineScaleSetVmDiagnosticRunCommandsRestClient;
         private readonly VirtualMachineDiagnosticRunCommandData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands";
@@ -50,8 +50,8 @@ namespace Azure.ResourceManager.Compute
         internal VirtualMachineScaleSetVMDiagnosticRunCommandResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string virtualMachineScaleSetVMDiagnosticRunCommandApiVersion);
-            _virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Compute", ResourceType.Namespace, Diagnostics);
-            _virtualMachineScaleSetVMDiagnosticRunCommandsRestClient = new VirtualMachineScaleSetVMDiagnosticRunCommands(_virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, virtualMachineScaleSetVMDiagnosticRunCommandApiVersion ?? "2026-04-01");
+            _virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Compute", ResourceType.Namespace, Diagnostics);
+            _virtualMachineScaleSetVmDiagnosticRunCommandsRestClient = new VirtualMachineScaleSetVmDiagnosticRunCommands(_virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, virtualMachineScaleSetVMDiagnosticRunCommandApiVersion ?? "2026-04-01");
             ValidateResourceId(id);
         }
 
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.Compute
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<VirtualMachineScaleSetVMDiagnosticRunCommandResource>> GetAsync(string expand = default, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Get");
+            using DiagnosticScope scope = _virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Get");
             scope.Start();
             try
             {
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineScaleSetVMDiagnosticRunCommandsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, expand, context);
+                HttpMessage message = _virtualMachineScaleSetVmDiagnosticRunCommandsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, expand, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<VirtualMachineDiagnosticRunCommandData> response = Response.FromValue(VirtualMachineDiagnosticRunCommandData.FromResponse(result), result);
                 if (response.Value == null)
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Compute
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<VirtualMachineScaleSetVMDiagnosticRunCommandResource> Get(string expand = default, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Get");
+            using DiagnosticScope scope = _virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Get");
             scope.Start();
             try
             {
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineScaleSetVMDiagnosticRunCommandsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, expand, context);
+                HttpMessage message = _virtualMachineScaleSetVmDiagnosticRunCommandsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, expand, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<VirtualMachineDiagnosticRunCommandData> response = Response.FromValue(VirtualMachineDiagnosticRunCommandData.FromResponse(result), result);
                 if (response.Value == null)
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.Compute
         {
             Argument.AssertNotNull(runCommand, nameof(runCommand));
 
-            using DiagnosticScope scope = _virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Update");
+            using DiagnosticScope scope = _virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Update");
             scope.Start();
             try
             {
@@ -228,9 +228,9 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineScaleSetVMDiagnosticRunCommandsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, VirtualMachineRunCommandUpdate.ToRequestContent(runCommand), context);
+                HttpMessage message = _virtualMachineScaleSetVmDiagnosticRunCommandsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, VirtualMachineRunCommandUpdate.ToRequestContent(runCommand), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ComputeArmOperation operation = new ComputeArmOperation(_virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ComputeArmOperation operation = new ComputeArmOperation(_virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     await operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
@@ -273,7 +273,7 @@ namespace Azure.ResourceManager.Compute
         {
             Argument.AssertNotNull(runCommand, nameof(runCommand));
 
-            using DiagnosticScope scope = _virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Update");
+            using DiagnosticScope scope = _virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Update");
             scope.Start();
             try
             {
@@ -281,9 +281,9 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineScaleSetVMDiagnosticRunCommandsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, VirtualMachineRunCommandUpdate.ToRequestContent(runCommand), context);
+                HttpMessage message = _virtualMachineScaleSetVmDiagnosticRunCommandsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, VirtualMachineRunCommandUpdate.ToRequestContent(runCommand), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ComputeArmOperation operation = new ComputeArmOperation(_virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ComputeArmOperation operation = new ComputeArmOperation(_virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     operation.WaitForCompletionResponse(cancellationToken);
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.Compute
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Delete");
+            using DiagnosticScope scope = _virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Delete");
             scope.Start();
             try
             {
@@ -330,9 +330,9 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineScaleSetVMDiagnosticRunCommandsRestClient.CreateDeleteRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _virtualMachineScaleSetVmDiagnosticRunCommandsRestClient.CreateDeleteRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ComputeArmOperation operation = new ComputeArmOperation(_virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ComputeArmOperation operation = new ComputeArmOperation(_virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     await operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
@@ -371,7 +371,7 @@ namespace Azure.ResourceManager.Compute
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Delete");
+            using DiagnosticScope scope = _virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics.CreateScope("VirtualMachineScaleSetVMDiagnosticRunCommandResource.Delete");
             scope.Start();
             try
             {
@@ -379,9 +379,9 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineScaleSetVMDiagnosticRunCommandsRestClient.CreateDeleteRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _virtualMachineScaleSetVmDiagnosticRunCommandsRestClient.CreateDeleteRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ComputeArmOperation operation = new ComputeArmOperation(_virtualMachineScaleSetVMDiagnosticRunCommandsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ComputeArmOperation operation = new ComputeArmOperation(_virtualMachineScaleSetVmDiagnosticRunCommandsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     operation.WaitForCompletionResponse(cancellationToken);
