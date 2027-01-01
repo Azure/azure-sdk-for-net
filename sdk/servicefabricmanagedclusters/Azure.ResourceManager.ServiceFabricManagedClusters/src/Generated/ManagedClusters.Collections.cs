@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
         }
 
-        internal partial class ListFaultSimulationCollectionResultOfT : Pageable<FaultSimulation>
+        internal partial class GetFaultSimulationsCollectionResultOfT : Pageable<FaultSimulation>
         {
             private readonly ManagedClusters _client;
             private readonly string _subscriptionId;
@@ -324,14 +324,14 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of ListFaultSimulationCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetFaultSimulationsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ManagedClusters client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="clusterName"> The name of the cluster resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public ListFaultSimulationCollectionResultOfT(ManagedClusters client, string subscriptionId, string resourceGroupName, string clusterName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetFaultSimulationsCollectionResultOfT(ManagedClusters client, string subscriptionId, string resourceGroupName, string clusterName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -341,10 +341,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of ListFaultSimulationCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetFaultSimulationsCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of ListFaultSimulationCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetFaultSimulationsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<FaultSimulation>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextListFaultSimulationRequest(nextLink, _subscriptionId, _resourceGroupName, _clusterName, _context) : _client.CreateListFaultSimulationRequest(_subscriptionId, _resourceGroupName, _clusterName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetFaultSimulationsRequest(nextLink, _subscriptionId, _resourceGroupName, _clusterName, _context) : _client.CreateGetFaultSimulationsRequest(_subscriptionId, _resourceGroupName, _clusterName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -385,7 +385,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
         }
 
-        internal partial class ListFaultSimulationAsyncCollectionResultOfT : AsyncPageable<FaultSimulation>
+        internal partial class GetFaultSimulationsAsyncCollectionResultOfT : AsyncPageable<FaultSimulation>
         {
             private readonly ManagedClusters _client;
             private readonly string _subscriptionId;
@@ -394,14 +394,14 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of ListFaultSimulationAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetFaultSimulationsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ManagedClusters client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="clusterName"> The name of the cluster resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public ListFaultSimulationAsyncCollectionResultOfT(ManagedClusters client, string subscriptionId, string resourceGroupName, string clusterName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetFaultSimulationsAsyncCollectionResultOfT(ManagedClusters client, string subscriptionId, string resourceGroupName, string clusterName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -411,10 +411,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of ListFaultSimulationAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetFaultSimulationsAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of ListFaultSimulationAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetFaultSimulationsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<FaultSimulation>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -449,7 +449,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextListFaultSimulationRequest(nextLink, _subscriptionId, _resourceGroupName, _clusterName, _context) : _client.CreateListFaultSimulationRequest(_subscriptionId, _resourceGroupName, _clusterName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetFaultSimulationsRequest(nextLink, _subscriptionId, _resourceGroupName, _clusterName, _context) : _client.CreateGetFaultSimulationsRequest(_subscriptionId, _resourceGroupName, _clusterName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

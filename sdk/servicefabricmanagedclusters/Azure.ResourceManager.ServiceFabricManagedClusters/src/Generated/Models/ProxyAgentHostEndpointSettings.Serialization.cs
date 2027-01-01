@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.ServiceFabricManagedClusters;
 
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
@@ -79,10 +80,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                 writer.WritePropertyName("mode"u8);
                 writer.WriteStringValue(Mode);
             }
-            if (Optional.IsDefined(InVMAccessControlProfileReferenceId))
+            if (Optional.IsDefined(InVmAccessControlProfileReferenceId))
             {
                 writer.WritePropertyName("inVMAccessControlProfileReferenceId"u8);
-                writer.WriteStringValue(InVMAccessControlProfileReferenceId);
+                writer.WriteStringValue(InVmAccessControlProfileReferenceId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -127,7 +128,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                 return null;
             }
             string mode = default;
-            string inVMAccessControlProfileReferenceId = default;
+            ResourceIdentifier inVmAccessControlProfileReferenceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -138,7 +139,11 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                 }
                 if (prop.NameEquals("inVMAccessControlProfileReferenceId"u8))
                 {
-                    inVMAccessControlProfileReferenceId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    inVmAccessControlProfileReferenceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -146,7 +151,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProxyAgentHostEndpointSettings(mode, inVMAccessControlProfileReferenceId, additionalBinaryDataProperties);
+            return new ProxyAgentHostEndpointSettings(mode, inVmAccessControlProfileReferenceId, additionalBinaryDataProperties);
         }
     }
 }

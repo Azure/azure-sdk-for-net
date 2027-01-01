@@ -68,6 +68,13 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         private BicepValue<bool> _isZoneBalanceEnabled;
         private BicepValue<bool> _isOutboundOnly;
         private BicepValue<bool> _enableResilientEphemeralOSDisk;
+        private ScaleInPolicy _scaleInPolicy;
+        private ProxyAgentSettings _proxyAgentSettings;
+        private ServiceFabricManagedNodeTypeSkuProfile _skuProfile;
+        private BicepValue<ServiceFabricManagedDiskCachingType> _dataDiskCaching;
+        private BicepValue<bool> _isDataDiskWriteAcceleratorEnabled;
+        private BicepValue<int> _dataDiskIopsReadWrite;
+        private BicepValue<int> _dataDiskMBpsReadWrite;
 
         /// <summary> Creates a new ServiceFabricManagedNodeTypeProperties. </summary>
         public ServiceFabricManagedNodeTypeProperties()
@@ -879,6 +886,111 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
             }
         }
 
+        /// <summary> Gets or sets the ScaleInPolicy. </summary>
+        internal ScaleInPolicy ScaleInPolicy
+        {
+            get
+            {
+                Initialize();
+                return _scaleInPolicy;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _scaleInPolicy, value);
+            }
+        }
+
+        /// <summary> Gets or sets the ProxyAgentSettings. </summary>
+        public ProxyAgentSettings ProxyAgentSettings
+        {
+            get
+            {
+                Initialize();
+                return _proxyAgentSettings;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _proxyAgentSettings, value);
+            }
+        }
+
+        /// <summary> Gets or sets the SkuProfile. </summary>
+        public ServiceFabricManagedNodeTypeSkuProfile SkuProfile
+        {
+            get
+            {
+                Initialize();
+                return _skuProfile;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _skuProfile, value);
+            }
+        }
+
+        /// <summary> Gets or sets the DataDiskCaching. </summary>
+        public BicepValue<ServiceFabricManagedDiskCachingType> DataDiskCaching
+        {
+            get
+            {
+                Initialize();
+                return _dataDiskCaching;
+            }
+            set
+            {
+                Initialize();
+                _dataDiskCaching.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the IsDataDiskWriteAcceleratorEnabled. </summary>
+        public BicepValue<bool> IsDataDiskWriteAcceleratorEnabled
+        {
+            get
+            {
+                Initialize();
+                return _isDataDiskWriteAcceleratorEnabled;
+            }
+            set
+            {
+                Initialize();
+                _isDataDiskWriteAcceleratorEnabled.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the DataDiskIopsReadWrite. </summary>
+        public BicepValue<int> DataDiskIopsReadWrite
+        {
+            get
+            {
+                Initialize();
+                return _dataDiskIopsReadWrite;
+            }
+            set
+            {
+                Initialize();
+                _dataDiskIopsReadWrite.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the DataDiskMBpsReadWrite. </summary>
+        public BicepValue<int> DataDiskMBpsReadWrite
+        {
+            get
+            {
+                Initialize();
+                return _dataDiskMBpsReadWrite;
+            }
+            set
+            {
+                Initialize();
+                _dataDiskMBpsReadWrite.Assign(value);
+            }
+        }
+
         /// <summary> Gets or sets the UserAssignedIdentities. </summary>
         public BicepList<ResourceIdentifier> VmManagedIdentityUserAssignedIdentities
         {
@@ -893,6 +1005,23 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
                     VmManagedIdentity = new VmManagedIdentity();
                 }
                 VmManagedIdentity.UserAssignedIdentities = value;
+            }
+        }
+
+        /// <summary> Gets or sets the Mode. </summary>
+        public BicepValue<ScaleInPolicyMode> ScaleInMode
+        {
+            get
+            {
+                return ScaleInPolicy is null ? default : ScaleInPolicy.Mode;
+            }
+            set
+            {
+                if (ScaleInPolicy is null)
+                {
+                    ScaleInPolicy = new ScaleInPolicy();
+                }
+                ScaleInPolicy.Mode = value;
             }
         }
 
@@ -954,6 +1083,13 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
             _isZoneBalanceEnabled = DefineProperty<bool>(nameof(IsZoneBalanceEnabled), new string[] { "zoneBalance" });
             _isOutboundOnly = DefineProperty<bool>(nameof(IsOutboundOnly), new string[] { "isOutboundOnly" });
             _enableResilientEphemeralOSDisk = DefineProperty<bool>(nameof(EnableResilientEphemeralOSDisk), new string[] { "enableResilientEphemeralOsDisk" });
+            _scaleInPolicy = DefineModelProperty<ScaleInPolicy>(nameof(ScaleInPolicy), new string[] { "scaleInPolicy" });
+            _proxyAgentSettings = DefineModelProperty<ProxyAgentSettings>(nameof(ProxyAgentSettings), new string[] { "proxyAgentSettings" });
+            _skuProfile = DefineModelProperty<ServiceFabricManagedNodeTypeSkuProfile>(nameof(SkuProfile), new string[] { "skuProfile" });
+            _dataDiskCaching = DefineProperty<ServiceFabricManagedDiskCachingType>(nameof(DataDiskCaching), new string[] { "dataDiskCaching" });
+            _isDataDiskWriteAcceleratorEnabled = DefineProperty<bool>(nameof(IsDataDiskWriteAcceleratorEnabled), new string[] { "dataDiskWriteAcceleratorEnabled" });
+            _dataDiskIopsReadWrite = DefineProperty<int>(nameof(DataDiskIopsReadWrite), new string[] { "dataDiskIOPSReadWrite" });
+            _dataDiskMBpsReadWrite = DefineProperty<int>(nameof(DataDiskMBpsReadWrite), new string[] { "dataDiskMBpsReadWrite" });
             DefineAdditionalProperties();
         }
 

@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             {
                 throw new FormatException($"The model {nameof(ProxyAgentSettings)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Enabled))
+            if (Optional.IsDefined(IsEnabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(Enabled.Value);
+                writer.WriteBooleanValue(IsEnabled.Value);
             }
             if (Optional.IsDefined(KeyIncarnationId))
             {
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             {
                 return null;
             }
-            bool? enabled = default;
+            bool? isEnabled = default;
             int? keyIncarnationId = default;
             ProxyAgentHostEndpointSettings wireServer = default;
             ProxyAgentHostEndpointSettings imds = default;
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    enabled = prop.Value.GetBoolean();
+                    isEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("keyIncarnationId"u8))
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                 }
             }
             return new ProxyAgentSettings(
-                enabled,
+                isEnabled,
                 keyIncarnationId,
                 wireServer,
                 imds,
