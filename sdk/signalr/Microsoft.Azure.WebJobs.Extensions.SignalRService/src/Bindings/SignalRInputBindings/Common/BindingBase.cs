@@ -40,7 +40,9 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             }
         }
 
-        protected abstract Task<IValueProvider> BuildAsync(TAttribute attrResolved, IReadOnlyDictionary<string, object> bindingContext);
+        protected abstract Task<IValueProvider> BuildAsync(
+            TAttribute attrResolved,
+            IReadOnlyDictionary<string, object> bindingContext);
 
         public async Task<IValueProvider> BindAsync(BindingContext context)
         {
