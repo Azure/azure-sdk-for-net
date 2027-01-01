@@ -11,7 +11,6 @@ using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Cdn
 {
-    /// <summary> The JSON object that contains the properties of the domain to create. </summary>
     internal partial class FrontDoorCustomDomainProperties : ProvisionableConstruct
     {
         private BicepValue<string> _profileName;

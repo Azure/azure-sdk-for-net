@@ -4,9 +4,14 @@
 
 ### Features Added
 
+- Updated the `Microsoft.Cdn` API version to `2026-10-01`, adding Front Door batch rule sets, mutual TLS settings, server TLS groups, and edge actions. The hybrid TLS group members are `Secp256r1MlKem768`, `Secp384r1MlKem1024`, and `X25519MlKem768`.
+- Configure Front Door mutual TLS by assigning a concrete scenario settings type to `FrontDoorCustomDomain.MtlsSettings`. The abstract base settings type cannot be instantiated directly.
+
 ### Breaking Changes
 
 ### Bugs Fixed
+
+- Preserved references when copying Front Door mutual TLS settings from an existing domain or assigning settings already bound to another domain.
 
 ### Other Changes
 

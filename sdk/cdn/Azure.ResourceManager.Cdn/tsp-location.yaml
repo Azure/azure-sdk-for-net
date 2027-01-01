@@ -1,5 +1,5 @@
 directory: specification/cdn/resource-manager/Microsoft.Cdn/Cdn
-commit: 187629fee0dbf37bcc2eddd1ac7f1b42e181b3c0
+commit: bd73894aa4a9795ab2de75a646da11f29fda11f4
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

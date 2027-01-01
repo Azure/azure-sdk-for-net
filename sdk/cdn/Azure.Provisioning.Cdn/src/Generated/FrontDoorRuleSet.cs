@@ -24,7 +24,7 @@ namespace Azure.Provisioning.Cdn
         /// <summary> Creates a new FrontDoorRuleSet. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public FrontDoorRuleSet(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cdn/profiles/ruleSets", resourceVersion ?? "2025-06-01")
+        public FrontDoorRuleSet(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cdn/profiles/ruleSets", resourceVersion ?? "2026-10-01")
         {
         }
 
@@ -132,6 +132,40 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
+        /// <summary> Gets or sets the IsBatchMode. </summary>
+        public BicepValue<bool> IsBatchMode
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsBatchMode;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new CdnRuleSetProperties();
+                }
+                Properties.IsBatchMode = value;
+            }
+        }
+
+        /// <summary> Gets or sets the Rules. </summary>
+        public BicepList<BatchRuleProperties> Rules
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Rules;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new CdnRuleSetProperties();
+                }
+                Properties.Rules = value;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for FrontDoorRuleSet. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -160,8 +194,12 @@ namespace Azure.Provisioning.Cdn
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-06-01". </summary>
-            public static readonly string V2025_06_01 = "2025-06-01";
+            /// <summary> API version "2026-10-01". </summary>
+            public static readonly string V2026_10_01 = "2026-10-01";
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
+            /// <summary> API version "2025-12-01". </summary>
+            public static readonly string V2025_12_01 = "2025-12-01";
         }
     }
 }
