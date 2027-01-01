@@ -1,4 +1,4 @@
 directory: specification/loadtestservice/resource-manager/Microsoft.LoadTestService/loadtesting
-commit: aedbe3cd3521b92b9e15de1a532d5e4d81eddf90
+commit: fd8d35ac5f44a6102549eaa3f9f2a2c3f74b130e
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"

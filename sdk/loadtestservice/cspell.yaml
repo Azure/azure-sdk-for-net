@@ -1,0 +1,6 @@
+import:
+  - ../../.vscode/cspell.json
+overrides:
+  - filename: '**/sdk/loadtestservice/Azure.Provisioning.LoadTesting/**/*.cs'
+    words:
+      - AZPROVISION

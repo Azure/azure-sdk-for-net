@@ -6,6 +6,9 @@
 
 ### Breaking Changes
 
+- Renamed `AzureLoadTestingResourceId` to `LoadTestingResourceId` on `LoadTestMappingProperties`, `LoadTestMappingUpdateProperties`, `LoadTestProfileMappingProperties`, and `LoadTestProfileMappingUpdateProperties`.
+- Renamed the corresponding `ArmLoadTestingModelFactory` method parameters from `azureLoadTestingResourceId` to `loadTestingResourceId`.
+
 ### Bugs Fixed
 
 ### Other Changes

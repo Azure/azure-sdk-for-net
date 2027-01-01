@@ -323,12 +323,12 @@ namespace Azure.ResourceManager.LoadTesting.Models
         public static Azure.ResourceManager.LoadTesting.Models.LoadTestingResourcePatch LoadTestingResourcePatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null, string description = null, Azure.ResourceManager.LoadTesting.Models.LoadTestingCmkEncryptionProperties encryption = null) { throw null; }
         public static Azure.ResourceManager.LoadTesting.LoadTestMappingData LoadTestMappingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.LoadTesting.Models.LoadTestMappingProperties properties = null) { throw null; }
         public static Azure.ResourceManager.LoadTesting.Models.LoadTestMappingPatch LoadTestMappingPatch(Azure.ResourceManager.LoadTesting.Models.LoadTestMappingUpdateProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.LoadTesting.Models.LoadTestMappingProperties LoadTestMappingProperties(Azure.Core.ResourceIdentifier sourceResourceId = null, Azure.Core.ResourceIdentifier azureLoadTestingResourceId = null, string testId = null) { throw null; }
-        public static Azure.ResourceManager.LoadTesting.Models.LoadTestMappingUpdateProperties LoadTestMappingUpdateProperties(Azure.Core.ResourceIdentifier sourceResourceId = null, Azure.Core.ResourceIdentifier azureLoadTestingResourceId = null, string testId = null) { throw null; }
+        public static Azure.ResourceManager.LoadTesting.Models.LoadTestMappingProperties LoadTestMappingProperties(Azure.Core.ResourceIdentifier sourceResourceId = null, Azure.Core.ResourceIdentifier loadTestingResourceId = null, string testId = null) { throw null; }
+        public static Azure.ResourceManager.LoadTesting.Models.LoadTestMappingUpdateProperties LoadTestMappingUpdateProperties(Azure.Core.ResourceIdentifier sourceResourceId = null, Azure.Core.ResourceIdentifier loadTestingResourceId = null, string testId = null) { throw null; }
         public static Azure.ResourceManager.LoadTesting.LoadTestProfileMappingData LoadTestProfileMappingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingProperties properties = null) { throw null; }
         public static Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingPatch LoadTestProfileMappingPatch(Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingUpdateProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingProperties LoadTestProfileMappingProperties(Azure.Core.ResourceIdentifier sourceResourceId = null, Azure.Core.ResourceIdentifier azureLoadTestingResourceId = null, string testProfileId = null) { throw null; }
-        public static Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingUpdateProperties LoadTestProfileMappingUpdateProperties(Azure.Core.ResourceIdentifier sourceResourceId = null, Azure.Core.ResourceIdentifier azureLoadTestingResourceId = null, string testProfileId = null) { throw null; }
+        public static Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingProperties LoadTestProfileMappingProperties(Azure.Core.ResourceIdentifier sourceResourceId = null, Azure.Core.ResourceIdentifier loadTestingResourceId = null, string testProfileId = null) { throw null; }
+        public static Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingUpdateProperties LoadTestProfileMappingUpdateProperties(Azure.Core.ResourceIdentifier sourceResourceId = null, Azure.Core.ResourceIdentifier loadTestingResourceId = null, string testProfileId = null) { throw null; }
         public static Azure.ResourceManager.LoadTesting.MaxMonthlyVirtualUserHoursData MaxMonthlyVirtualUserHoursData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.LoadTesting.Models.MaxMonthlyVirtualUserHoursProperties properties = null) { throw null; }
         public static Azure.ResourceManager.LoadTesting.Models.MaxMonthlyVirtualUserHoursLimitContent MaxMonthlyVirtualUserHoursLimitContent(int? limit = default(int?)) { throw null; }
         public static Azure.ResourceManager.LoadTesting.Models.MaxMonthlyVirtualUserHoursProperties MaxMonthlyVirtualUserHoursProperties(int? limit = default(int?), int? usage = default(int?), Azure.ResourceManager.LoadTesting.Models.LoadTestingProvisioningState? provisioningState = default(Azure.ResourceManager.LoadTesting.Models.LoadTestingProvisioningState?)) { throw null; }
@@ -525,7 +525,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
     public partial class LoadTestMappingProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.LoadTesting.Models.LoadTestMappingProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.LoadTesting.Models.LoadTestMappingProperties>
     {
         public LoadTestMappingProperties() { }
-        public Azure.Core.ResourceIdentifier AzureLoadTestingResourceId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier LoadTestingResourceId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SourceResourceId { get { throw null; } set { } }
         public string TestId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.LoadTesting.Models.LoadTestMappingProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -541,7 +541,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
     public partial class LoadTestMappingUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.LoadTesting.Models.LoadTestMappingUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.LoadTesting.Models.LoadTestMappingUpdateProperties>
     {
         public LoadTestMappingUpdateProperties() { }
-        public Azure.Core.ResourceIdentifier AzureLoadTestingResourceId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier LoadTestingResourceId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SourceResourceId { get { throw null; } set { } }
         public string TestId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.LoadTesting.Models.LoadTestMappingUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -571,7 +571,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
     public partial class LoadTestProfileMappingProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingProperties>
     {
         public LoadTestProfileMappingProperties() { }
-        public Azure.Core.ResourceIdentifier AzureLoadTestingResourceId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier LoadTestingResourceId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SourceResourceId { get { throw null; } set { } }
         public string TestProfileId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -587,7 +587,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
     public partial class LoadTestProfileMappingUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingUpdateProperties>
     {
         public LoadTestProfileMappingUpdateProperties() { }
-        public Azure.Core.ResourceIdentifier AzureLoadTestingResourceId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier LoadTestingResourceId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SourceResourceId { get { throw null; } set { } }
         public string TestProfileId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.LoadTesting.Models.LoadTestProfileMappingUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

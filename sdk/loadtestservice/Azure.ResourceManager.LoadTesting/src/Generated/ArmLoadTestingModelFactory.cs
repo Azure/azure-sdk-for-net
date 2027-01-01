@@ -194,12 +194,12 @@ namespace Azure.ResourceManager.LoadTesting.Models
 
         /// <summary> Azure LoadTest mapping resource properties. </summary>
         /// <param name="sourceResourceId"> Mapped source resource Id. </param>
-        /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
+        /// <param name="loadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testId"> Mapped Azure Load Test resource test-id. </param>
         /// <returns> A new <see cref="Models.LoadTestMappingProperties"/> instance for mocking. </returns>
-        public static LoadTestMappingProperties LoadTestMappingProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier azureLoadTestingResourceId = default, string testId = default)
+        public static LoadTestMappingProperties LoadTestMappingProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier loadTestingResourceId = default, string testId = default)
         {
-            return new LoadTestMappingProperties(sourceResourceId, azureLoadTestingResourceId, testId, default);
+            return new LoadTestMappingProperties(sourceResourceId, loadTestingResourceId, testId, default);
         }
 
         /// <summary> The type used for update operations of the LoadTestMappingResource. </summary>
@@ -212,12 +212,12 @@ namespace Azure.ResourceManager.LoadTesting.Models
 
         /// <summary> The updatable properties of the LoadTestMappingResource. </summary>
         /// <param name="sourceResourceId"> Mapped source resource Id. </param>
-        /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
+        /// <param name="loadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testId"> Mapped Azure Load Test resource test-id. </param>
         /// <returns> A new <see cref="Models.LoadTestMappingUpdateProperties"/> instance for mocking. </returns>
-        public static LoadTestMappingUpdateProperties LoadTestMappingUpdateProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier azureLoadTestingResourceId = default, string testId = default)
+        public static LoadTestMappingUpdateProperties LoadTestMappingUpdateProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier loadTestingResourceId = default, string testId = default)
         {
-            return new LoadTestMappingUpdateProperties(sourceResourceId, azureLoadTestingResourceId, testId, default);
+            return new LoadTestMappingUpdateProperties(sourceResourceId, loadTestingResourceId, testId, default);
         }
 
         /// <summary> LoadTest profile mapping resource details. </summary>
@@ -240,12 +240,12 @@ namespace Azure.ResourceManager.LoadTesting.Models
 
         /// <summary> Azure LoadTest profile mapping resource properties. </summary>
         /// <param name="sourceResourceId"> Mapped source resource Id. </param>
-        /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
+        /// <param name="loadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testProfileId"> Mapped Azure Load Test resource test-profile-id. </param>
         /// <returns> A new <see cref="Models.LoadTestProfileMappingProperties"/> instance for mocking. </returns>
-        public static LoadTestProfileMappingProperties LoadTestProfileMappingProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier azureLoadTestingResourceId = default, string testProfileId = default)
+        public static LoadTestProfileMappingProperties LoadTestProfileMappingProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier loadTestingResourceId = default, string testProfileId = default)
         {
-            return new LoadTestProfileMappingProperties(sourceResourceId, azureLoadTestingResourceId, testProfileId, default);
+            return new LoadTestProfileMappingProperties(sourceResourceId, loadTestingResourceId, testProfileId, default);
         }
 
         /// <summary> The type used for update operations of the LoadTestProfileMappingResource. </summary>
@@ -258,12 +258,12 @@ namespace Azure.ResourceManager.LoadTesting.Models
 
         /// <summary> The updatable properties of the LoadTestProfileMappingResource. </summary>
         /// <param name="sourceResourceId"> Mapped source resource Id. </param>
-        /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
+        /// <param name="loadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testProfileId"> Mapped Azure Load Test resource test-profile-id. </param>
         /// <returns> A new <see cref="Models.LoadTestProfileMappingUpdateProperties"/> instance for mocking. </returns>
-        public static LoadTestProfileMappingUpdateProperties LoadTestProfileMappingUpdateProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier azureLoadTestingResourceId = default, string testProfileId = default)
+        public static LoadTestProfileMappingUpdateProperties LoadTestProfileMappingUpdateProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier loadTestingResourceId = default, string testProfileId = default)
         {
-            return new LoadTestProfileMappingUpdateProperties(sourceResourceId, azureLoadTestingResourceId, testProfileId, default);
+            return new LoadTestProfileMappingUpdateProperties(sourceResourceId, loadTestingResourceId, testProfileId, default);
         }
 
         /// <summary> Max monthly virtual usage hours resource. </summary>

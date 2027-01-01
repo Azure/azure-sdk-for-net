@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.LoadTesting.Models
 
         /// <summary> Initializes a new instance of <see cref="LoadTestProfileMappingUpdateProperties"/>. </summary>
         /// <param name="sourceResourceId"> Mapped source resource Id. </param>
-        /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
+        /// <param name="loadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testProfileId"> Mapped Azure Load Test resource test-profile-id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LoadTestProfileMappingUpdateProperties(ResourceIdentifier sourceResourceId, ResourceIdentifier azureLoadTestingResourceId, string testProfileId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LoadTestProfileMappingUpdateProperties(ResourceIdentifier sourceResourceId, ResourceIdentifier loadTestingResourceId, string testProfileId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceResourceId = sourceResourceId;
-            AzureLoadTestingResourceId = azureLoadTestingResourceId;
+            LoadTestingResourceId = loadTestingResourceId;
             TestProfileId = testProfileId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
         public ResourceIdentifier SourceResourceId { get; set; }
 
         /// <summary> Mapped Azure Load Test resource Id. </summary>
-        public ResourceIdentifier AzureLoadTestingResourceId { get; set; }
+        public ResourceIdentifier LoadTestingResourceId { get; set; }
 
         /// <summary> Mapped Azure Load Test resource test-profile-id. </summary>
         public string TestProfileId { get; set; }
