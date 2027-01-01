@@ -13,7 +13,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class ActiveSessionHostConfigurationProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -51,7 +51,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class AppAttachPackageInfoProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -154,6 +155,7 @@ namespace Azure.Provisioning.DesktopVirtualization
     {
         CacheDisk = 0,
         TempDisk = 1,
+        NvmeDisk = 2,
     }
     public partial class DesktopVirtualizationDiffDiskProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -394,7 +396,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public enum HostPoolLoadBalancerType
@@ -420,7 +423,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public enum HostPoolPublicNetworkAccess
@@ -490,7 +494,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class MsixPackageApplications : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -580,7 +585,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class ScalingPlanPersonalSchedule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -621,7 +627,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class ScalingPlanPooledSchedule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -656,7 +663,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class ScalingSchedule : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -734,7 +742,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class SessionHostAgentUpdateProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -764,7 +772,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public enum SessionHostConfigurationFailedSessionHostCleanupPolicy
@@ -866,7 +874,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class SessionHostManagementProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -939,7 +947,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public enum UserSessionState
@@ -970,7 +979,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ObjectId { get { throw null; } }
         public Azure.Provisioning.DesktopVirtualization.VirtualApplicationGroup Parent { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<bool> ShortcutsExtensionPutShortcutOnDesktop { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> ShortcutsExtensionShouldPutShortcutOnDesktop { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> ShowInPortal { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
@@ -978,7 +987,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public enum VirtualApplicationCommandLineSetting
@@ -1016,7 +1026,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public enum VirtualApplicationGroupType
@@ -1046,7 +1057,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class VirtualWorkspace : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1077,7 +1089,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class WorkspacePrivateEndpointConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1096,7 +1109,8 @@ namespace Azure.Provisioning.DesktopVirtualization
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2026_04_01_PREVIEW;
+            public static readonly string V2026_04_16;
+            public static readonly string V2026_09_01_PREVIEW;
         }
     }
 }

@@ -26,7 +26,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         /// <summary> Creates a new WorkspacePrivateEndpointConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public WorkspacePrivateEndpointConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DesktopVirtualization/workspaces/privateEndpointConnections", resourceVersion ?? "2026-04-01-preview")
+        public WorkspacePrivateEndpointConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DesktopVirtualization/workspaces/privateEndpointConnections", resourceVersion ?? "2026-09-01-preview")
         {
         }
 
@@ -184,9 +184,11 @@ namespace Azure.Provisioning.DesktopVirtualization
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-04-01-preview". </summary>
+            /// <summary> API version "2026-09-01-preview". </summary>
             [Experimental("AZPROVISION001")]
-            public static readonly string V2026_04_01_PREVIEW = "2026-04-01-preview";
+            public static readonly string V2026_09_01_PREVIEW = "2026-09-01-preview";
+            /// <summary> API version "2026-04-16". </summary>
+            public static readonly string V2026_04_16 = "2026-04-16";
         }
     }
 }
