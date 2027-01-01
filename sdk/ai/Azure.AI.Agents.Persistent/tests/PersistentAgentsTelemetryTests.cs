@@ -486,6 +486,58 @@ public partial class PersistentAgentTelemetryTests : RecordedTestBase<AIAgentsTe
         Assert.That(decodedData["NonParseableArgument"], Is.EqualTo(badJson));
     }
 
+    [Test]
+    [SyncOnly]
+    public void TestListRunStepsTracesNonAsciiToolCallContent()
+    {
+        Environment.SetEnvironmentVariable(TraceContentsEnvironmentVariable, "true", EnvironmentVariableTarget.Process);
+        OpenTelemetryScope.ResetEnvironmentForTests();
+
+        const string runSteps = """
+            {
+              "object": "list",
+              "data": [{
+                "id": "step_1",
+                "object": "thread.run.step",
+                "type": "tool_calls",
+                "assistant_id": "asst_1",
+                "thread_id": "thread_1",
+                "run_id": "run_1",
+                "status": "completed",
+                "step_details": {
+                  "type": "tool_calls",
+                  "tool_calls": [{
+                    "id": "call_1",
+                    "type": "function",
+                    "function": { "name": "get_weather", "arguments": "{\"city\":\"Zürich\",\"q\":\"東京\"}", "output": null }
+                  }]
+                },
+                "last_error": null,
+                "created_at": 1700000000,
+                "expired_at": null,
+                "completed_at": 1700000001,
+                "cancelled_at": null,
+                "failed_at": null,
+                "metadata": {}
+              }]
+            }
+            """;
+        var response = new MockResponse(200);
+        response.SetContent(runSteps);
+
+        using (OpenTelemetryScope scope = OpenTelemetryScope.StartListRunSteps("thread_1", "run_1", new Uri("https://example.com")))
+        {
+            Assert.IsNotNull(scope);
+            scope.RecordPagedResponse(response);
+        }
+
+        Activity listRunStepsSpan = _exporter.GetExportedActivities().Single(s => s.DisplayName == "list_run_steps");
+        ActivityEvent toolCallsEvent = listRunStepsSpan.Events.Single(e => e.Name == "gen_ai.run_step.tool_calls");
+        string content = toolCallsEvent.Tags.Single(t => t.Key == "gen_ai.event.content").Value as string;
+        StringAssert.Contains("Zürich", content);
+        StringAssert.Contains("東京", content);
+    }
+
     [RecordedTest]
     [TestCase(true)]
     [TestCase(false)]
