@@ -133,9 +133,10 @@ namespace Azure.Identity
             {
                 builder.WithClaims(claims);
             }
-            if (tenantId != null)
+            string normalizedTenantId = NormalizeTenantId(tenantId);
+            if (normalizedTenantId != null)
             {
-                builder.WithTenantId(tenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
 
             if (context.IsProofOfPossessionEnabled)
@@ -191,7 +192,11 @@ namespace Azure.Identity
 
             if (tenantId != null || record.TenantId != null)
             {
-                builder.WithTenantId(tenantId ?? record.TenantId);
+                string normalizedTenantId = NormalizeTenantId(tenantId ?? record.TenantId);
+                if (normalizedTenantId != null)
+                {
+                    builder.WithTenantId(normalizedTenantId);
+                }
             }
 
             if (!string.IsNullOrEmpty(claims))
@@ -291,9 +296,10 @@ namespace Azure.Identity
             {
                 builder.WithLoginHint(loginHint);
             }
-            if (tenantId != null)
+            string normalizedTenantId = NormalizeTenantId(tenantId);
+            if (normalizedTenantId != null)
             {
-                builder.WithTenantId(tenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
             if (browserOptions != null)
             {
@@ -337,9 +343,10 @@ namespace Azure.Identity
             {
                 builder.WithClaims(claims);
             }
-            if (!string.IsNullOrEmpty(tenantId))
+            string normalizedTenantId = NormalizeTenantId(tenantId);
+            if (!string.IsNullOrEmpty(normalizedTenantId))
             {
-                builder.WithTenantId(tenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
             ApplyTokenRequestCallback(builder);
             return await builder.ExecuteAsync(async, cancellationToken)
@@ -362,9 +369,10 @@ namespace Azure.Identity
             {
                 builder.WithClaims(claims);
             }
-            if (!string.IsNullOrEmpty(TenantId))
+            string normalizedTenantId = NormalizeTenantId(TenantId);
+            if (!string.IsNullOrEmpty(normalizedTenantId))
             {
-                builder.WithTenantId(TenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
 
             ApplyTokenRequestCallback(builder);
@@ -389,9 +397,10 @@ namespace Azure.Identity
                 builder.WithClaims(claims);
             }
 
-            if (!string.IsNullOrEmpty(TenantId))
+            string normalizedTenantId = NormalizeTenantId(TenantId);
+            if (!string.IsNullOrEmpty(normalizedTenantId))
             {
-                builder.WithTenantId(TenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
 
             ApplyTokenRequestCallback(builder);

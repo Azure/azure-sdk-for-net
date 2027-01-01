@@ -71,6 +71,42 @@ namespace Azure.Identity
             _clientWithCaeAsyncLock = new AsyncLockWithValue<(TClient Client, TokenCache Cache)>();
         }
 
+        /// <summary>
+        /// "dstsv2" is the dSTS path prefix, not a tenant. It can reach Azure.Identity as a
+        /// per-request tenant (for example from challenge-based tenant discovery that takes
+        /// the first path segment of the challenge authorization URI). Passing it to MSAL as
+        /// a tenant makes MSAL build a "/dstsv2/dstsv2/oauth2/v2.0/token" URL which returns
+        /// 404. Normalize it to the dSTS tenant embedded in <see cref="AuthorityHost"/>,
+        /// if any, or to the credential's configured tenant. Returns null when neither is
+        /// available, in which case the caller should skip WithTenantId so the app-level
+        /// authority is used.
+        /// See https://github.com/Azure/azure-sdk-for-net/issues/65304.
+        /// </summary>
+        internal string NormalizeTenantId(string tenantId)
+        {
+            if (!string.Equals(tenantId, "dstsv2", StringComparison.OrdinalIgnoreCase))
+            {
+                return tenantId;
+            }
+
+            if (AuthorityHost == null)
+            {
+                return tenantId;
+            }
+
+            string[] segments = AuthorityHost.AbsolutePath.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+            if (segments.Length >= 1 && string.Equals(segments[0], "dstsv2", StringComparison.OrdinalIgnoreCase))
+            {
+                if (segments.Length >= 2)
+                {
+                    return segments[1];
+                }
+                return string.Equals(TenantId, "dstsv2", StringComparison.OrdinalIgnoreCase) ? null : TenantId;
+            }
+
+            return tenantId;
+        }
+
         protected abstract ValueTask<TClient> CreateClientAsync(bool enableCae, bool async, CancellationToken cancellationToken);
 
         protected async ValueTask<TClient> GetClientAsync(bool enableCae, bool async, CancellationToken cancellationToken)
