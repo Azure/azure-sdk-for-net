@@ -20,15 +20,13 @@ namespace Azure.ResourceManager.ProviderHub
 {
     /// <summary>
     /// A class representing a collection of <see cref="NestedResourceTypeFirstSkuResource"/> and their operations.
-    /// Each <see cref="NestedResourceTypeFirstSkuResource"/> in the collection will belong to the same instance of <see cref="ResourceTypeRegistrationResource"/>.
-    /// To get a <see cref="NestedResourceTypeFirstSkuCollection"/> instance call the GetNestedResourceTypeFirstSkus method from an instance of <see cref="ResourceTypeRegistrationResource"/>.
+    /// Each <see cref="NestedResourceTypeFirstSkuResource"/> in the collection will belong to the same instance of <see cref="NestedResourceTypeFirstRegistrationResource"/>.
+    /// To get a <see cref="NestedResourceTypeFirstSkuCollection"/> instance call the GetNestedResourceTypeFirstSkus method from an instance of <see cref="NestedResourceTypeFirstRegistrationResource"/>.
     /// </summary>
     public partial class NestedResourceTypeFirstSkuCollection : ArmCollection, IEnumerable<NestedResourceTypeFirstSkuResource>, IAsyncEnumerable<NestedResourceTypeFirstSkuResource>
     {
         private readonly ClientDiagnostics _nestedResourceTypeFirstSkuClientDiagnostics;
         private readonly NestedResourceTypeFirstSku _nestedResourceTypeFirstSkuRestClient;
-        /// <summary> The nestedResourceTypeFirst. </summary>
-        private readonly string _nestedResourceTypeFirst;
 
         /// <summary> Initializes a new instance of NestedResourceTypeFirstSkuCollection for mocking. </summary>
         protected NestedResourceTypeFirstSkuCollection()
@@ -38,13 +36,11 @@ namespace Azure.ResourceManager.ProviderHub
         /// <summary> Initializes a new instance of <see cref="NestedResourceTypeFirstSkuCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        internal NestedResourceTypeFirstSkuCollection(ArmClient client, ResourceIdentifier id, string nestedResourceTypeFirst) : base(client, id)
+        internal NestedResourceTypeFirstSkuCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(NestedResourceTypeFirstSkuResource.ResourceType, out string nestedResourceTypeFirstSkuApiVersion);
-            _nestedResourceTypeFirst = nestedResourceTypeFirst;
             _nestedResourceTypeFirstSkuClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ProviderHub", NestedResourceTypeFirstSkuResource.ResourceType.Namespace, Diagnostics);
-            _nestedResourceTypeFirstSkuRestClient = new NestedResourceTypeFirstSku(_nestedResourceTypeFirstSkuClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, nestedResourceTypeFirstSkuApiVersion ?? "2025-10-01");
+            _nestedResourceTypeFirstSkuRestClient = new NestedResourceTypeFirstSku(_nestedResourceTypeFirstSkuClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, nestedResourceTypeFirstSkuApiVersion ?? "2026-10-01");
             ValidateResourceId(id);
         }
 
@@ -52,9 +48,9 @@ namespace Azure.ResourceManager.ProviderHub
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != ResourceTypeRegistrationResource.ResourceType)
+            if (id.ResourceType != NestedResourceTypeFirstRegistrationResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ResourceTypeRegistrationResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, NestedResourceTypeFirstRegistrationResource.ResourceType), nameof(id));
             }
         }
 
@@ -71,7 +67,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -94,7 +90,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateCreateOrUpdateNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, _nestedResourceTypeFirst, sku, ResourceTypeSkuData.ToRequestContent(data), context);
+                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateCreateOrUpdateNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, sku, ResourceTypeSkuData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ResourceTypeSkuData> response = Response.FromValue(ResourceTypeSkuData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -126,7 +122,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -149,7 +145,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateCreateOrUpdateNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, _nestedResourceTypeFirst, sku, ResourceTypeSkuData.ToRequestContent(data), context);
+                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateCreateOrUpdateNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, sku, ResourceTypeSkuData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ResourceTypeSkuData> response = Response.FromValue(ResourceTypeSkuData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -181,7 +177,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -201,7 +197,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, _nestedResourceTypeFirst, sku, context);
+                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, sku, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ResourceTypeSkuData> response = Response.FromValue(ResourceTypeSkuData.FromResponse(result), result);
                 if (response.Value == null)
@@ -230,7 +226,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -250,7 +246,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, _nestedResourceTypeFirst, sku, context);
+                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, sku, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ResourceTypeSkuData> response = Response.FromValue(ResourceTypeSkuData.FromResponse(result), result);
                 if (response.Value == null)
@@ -279,7 +275,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -294,9 +290,9 @@ namespace Azure.ResourceManager.ProviderHub
             return new AsyncPageableWrapper<ResourceTypeSkuData, NestedResourceTypeFirstSkuResource>(new NestedResourceTypeFirstSku.GetByResourceTypeRegistrationsNestedResourceTypeFirstAsyncCollectionResultOfT(
                 _nestedResourceTypeFirstSkuRestClient,
                 Guid.Parse(Id.SubscriptionId),
+                Id.Parent.Parent.Name,
                 Id.Parent.Name,
                 Id.Name,
-                _nestedResourceTypeFirst,
                 context,
                 "NestedResourceTypeFirstSkuCollection.GetAll"), data => new NestedResourceTypeFirstSkuResource(Client, data));
         }
@@ -314,7 +310,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -329,9 +325,9 @@ namespace Azure.ResourceManager.ProviderHub
             return new PageableWrapper<ResourceTypeSkuData, NestedResourceTypeFirstSkuResource>(new NestedResourceTypeFirstSku.GetByResourceTypeRegistrationsNestedResourceTypeFirstCollectionResultOfT(
                 _nestedResourceTypeFirstSkuRestClient,
                 Guid.Parse(Id.SubscriptionId),
+                Id.Parent.Parent.Name,
                 Id.Parent.Name,
                 Id.Name,
-                _nestedResourceTypeFirst,
                 context,
                 "NestedResourceTypeFirstSkuCollection.GetAll"), data => new NestedResourceTypeFirstSkuResource(Client, data));
         }
@@ -349,7 +345,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -369,7 +365,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, _nestedResourceTypeFirst, sku, context);
+                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, sku, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<ResourceTypeSkuData> response = default;
@@ -406,7 +402,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -426,7 +422,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, _nestedResourceTypeFirst, sku, context);
+                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, sku, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<ResourceTypeSkuData> response = default;
@@ -463,7 +459,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -483,7 +479,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, _nestedResourceTypeFirst, sku, context);
+                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, sku, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<ResourceTypeSkuData> response = default;
@@ -524,7 +520,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -544,7 +540,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, _nestedResourceTypeFirst, sku, context);
+                HttpMessage message = _nestedResourceTypeFirstSkuRestClient.CreateGetNestedResourceTypeFirstRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, sku, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<ResourceTypeSkuData> response = default;
