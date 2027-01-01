@@ -2058,13 +2058,13 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="vaultName"/>, <paramref name="fabricName"/> or <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="vaultName"/>, <paramref name="fabricName"/> or <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<BackupOperationStatus>> GetAsync(string vaultName, string fabricName, string operationId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<BackupOperationStatus>> GetBackupOperationStatusAsync(string vaultName, string fabricName, string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(vaultName, nameof(vaultName));
             Argument.AssertNotNullOrEmpty(fabricName, nameof(fabricName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = ProtectionContainerRefreshOperationStatusesClientDiagnostics.CreateScope("MockableRecoveryServicesBackupResourceGroupResource.Get");
+            using DiagnosticScope scope = ProtectionContainerRefreshOperationStatusesClientDiagnostics.CreateScope("MockableRecoveryServicesBackupResourceGroupResource.GetBackupOperationStatus");
             scope.Start();
             try
             {
@@ -2072,7 +2072,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProtectionContainerRefreshOperationStatusesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, vaultName, fabricName, operationId, context);
+                HttpMessage message = ProtectionContainerRefreshOperationStatusesRestClient.CreateGetBackupOperationStatusRequest(Id.SubscriptionId, Id.ResourceGroupName, vaultName, fabricName, operationId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<BackupOperationStatus> response = Response.FromValue(BackupOperationStatus.FromResponse(result), result);
                 if (response.Value == null)
@@ -2114,13 +2114,13 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="vaultName"/>, <paramref name="fabricName"/> or <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="vaultName"/>, <paramref name="fabricName"/> or <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<BackupOperationStatus> Get(string vaultName, string fabricName, string operationId, CancellationToken cancellationToken = default)
+        public virtual Response<BackupOperationStatus> GetBackupOperationStatus(string vaultName, string fabricName, string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(vaultName, nameof(vaultName));
             Argument.AssertNotNullOrEmpty(fabricName, nameof(fabricName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = ProtectionContainerRefreshOperationStatusesClientDiagnostics.CreateScope("MockableRecoveryServicesBackupResourceGroupResource.Get");
+            using DiagnosticScope scope = ProtectionContainerRefreshOperationStatusesClientDiagnostics.CreateScope("MockableRecoveryServicesBackupResourceGroupResource.GetBackupOperationStatus");
             scope.Start();
             try
             {
@@ -2128,7 +2128,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProtectionContainerRefreshOperationStatusesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, vaultName, fabricName, operationId, context);
+                HttpMessage message = ProtectionContainerRefreshOperationStatusesRestClient.CreateGetBackupOperationStatusRequest(Id.SubscriptionId, Id.ResourceGroupName, vaultName, fabricName, operationId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<BackupOperationStatus> response = Response.FromValue(BackupOperationStatus.FromResponse(result), result);
                 if (response.Value == null)

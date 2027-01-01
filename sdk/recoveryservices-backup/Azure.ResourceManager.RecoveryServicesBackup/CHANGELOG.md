@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added the descriptive `GetBackupOperationStatus` operation-status method while retaining the existing `Get` API for compatibility.
+
 ### Breaking Changes
 
 ### Bugs Fixed

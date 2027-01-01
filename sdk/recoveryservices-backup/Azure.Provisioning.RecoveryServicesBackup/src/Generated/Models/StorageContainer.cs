@@ -19,6 +19,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private BicepValue<long> _protectedItemCount;
         private BicepValue<AcquireStorageAccountLock> _acquireStorageAccountLock;
         private BicepValue<WorkloadOperationType> _operationType;
+        private BicepValue<AccessType> _accessType;
+        private BackupIdentityInfo _identityInfo;
 
         /// <summary> Creates a new StorageContainer. </summary>
         public StorageContainer()
@@ -116,6 +118,36 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
+        /// <summary> Gets or sets the AccessType. </summary>
+        public BicepValue<AccessType> AccessType
+        {
+            get
+            {
+                Initialize();
+                return _accessType;
+            }
+            set
+            {
+                Initialize();
+                _accessType.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the IdentityInfo. </summary>
+        public BackupIdentityInfo IdentityInfo
+        {
+            get
+            {
+                Initialize();
+                return _identityInfo;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _identityInfo, value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for StorageContainer. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -126,6 +158,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             _protectedItemCount = DefineProperty<long>(nameof(ProtectedItemCount), new string[] { "protectedItemCount" });
             _acquireStorageAccountLock = DefineProperty<AcquireStorageAccountLock>(nameof(AcquireStorageAccountLock), new string[] { "acquireStorageAccountLock" });
             _operationType = DefineProperty<WorkloadOperationType>(nameof(OperationType), new string[] { "operationType" });
+            _accessType = DefineProperty<AccessType>(nameof(AccessType), new string[] { "accessType" });
+            _identityInfo = DefineModelProperty<BackupIdentityInfo>(nameof(IdentityInfo), new string[] { "identityInfo" });
             DefineAdditionalProperties();
         }
 

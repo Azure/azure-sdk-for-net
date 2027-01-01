@@ -263,5 +263,29 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             var resourceVaultConfigResource = GetBackupResourceVaultConfig();
             return resourceVaultConfigResource.Get(cancellationToken);
         }
+
+        /// <summary> Fetches the status of a fabric-level asynchronous backup operation. </summary>
+        /// <param name="vaultName"> The name of the recovery services vault. </param>
+        /// <param name="fabricName"> Fabric name associated with the operation. </param>
+        /// <param name="operationId"> Operation ID whose status is fetched. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> The backup operation status. </returns>
+        [ForwardsClientCalls]
+        public virtual Response<BackupOperationStatus> Get(string vaultName, string fabricName, string operationId, CancellationToken cancellationToken = default)
+        {
+            return GetBackupOperationStatus(vaultName, fabricName, operationId, cancellationToken);
+        }
+
+        /// <summary> Fetches the status of a fabric-level asynchronous backup operation. </summary>
+        /// <param name="vaultName"> The name of the recovery services vault. </param>
+        /// <param name="fabricName"> Fabric name associated with the operation. </param>
+        /// <param name="operationId"> Operation ID whose status is fetched. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> The backup operation status. </returns>
+        [ForwardsClientCalls]
+        public virtual Task<Response<BackupOperationStatus>> GetAsync(string vaultName, string fabricName, string operationId, CancellationToken cancellationToken = default)
+        {
+            return GetBackupOperationStatusAsync(vaultName, fabricName, operationId, cancellationToken);
+        }
     }
 }

@@ -31,11 +31,5 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
             DatasourceName = datasourceName;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> Datasource Id for the database. </summary>
-        public string DatasourceId { get; set; }
-
-        /// <summary> Datasource name for the database. </summary>
-        public string DatasourceName { get; set; }
     }
 }

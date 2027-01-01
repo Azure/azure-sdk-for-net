@@ -17,6 +17,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         /// <summary> HardenedRP. </summary>
         HardenedRP = 2,
         /// <summary> ArchivedRP. </summary>
-        ArchivedRP = 3
+        ArchivedRP = 3,
+        /// <summary> Instant Access snapshot tier, retained for the policy's instantAccessDurationMinutes. </summary>
+        IASnapshotRP = 4
     }
 }
