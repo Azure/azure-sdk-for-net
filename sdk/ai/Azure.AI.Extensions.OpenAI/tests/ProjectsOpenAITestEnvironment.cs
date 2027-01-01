@@ -28,6 +28,7 @@ namespace Azure.AI.Extensions.OpenAI.Tests
         public string COMPUTER_SCREENSHOTS => WrappedGetRecordedVariable(nameof(COMPUTER_SCREENSHOTS), isSecret: false);
         public string IMAGE_GENERATION_DEPLOYMENT_NAME => WrappedGetRecordedVariable(nameof(IMAGE_GENERATION_DEPLOYMENT_NAME), isSecret: false);
         public string COMPUTER_USE_DEPLOYMENT_NAME => WrappedGetRecordedVariable(nameof(COMPUTER_USE_DEPLOYMENT_NAME), isSecret: false);
+        public string COMPUTER_USE_GA_DEPLOYMENT_NAME => WrappedGetRecordedVariable(nameof(COMPUTER_USE_GA_DEPLOYMENT_NAME), isSecret: false);
         public string CONTAINER_APP_RESOURCE_ID => WrappedGetRecordedVariable(nameof(CONTAINER_APP_RESOURCE_ID), isSecret: false);
         public string KNOWN_CONVERSATION_ID => WrappedGetRecordedVariable(nameof(KNOWN_CONVERSATION_ID), isSecret: false);
         public string PARITY_OPENAI_API_KEY => WrappedGetRecordedVariable("OPENAI_API_KEY");

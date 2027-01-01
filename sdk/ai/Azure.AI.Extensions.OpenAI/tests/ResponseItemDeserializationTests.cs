@@ -5,6 +5,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.Extensions.OpenAI.Tests.Samples;
 using NUnit.Framework;
 using OpenAI.Responses;
 
@@ -62,6 +63,44 @@ public class ResponseItemDeserializationTests
             AzureAIExtensionsOpenAIContext.Default);
 
         Assert.That(item, Is.InstanceOf(expectedType), $"'{discriminator}' should deserialize to {expectedType.Name} but was {item?.GetType().Name}.");
+    }
+
+    [TestCase("""[{"type":"type","text":"OpenAI news"},{"type":"keypress","keys":["ENTER"]}]""", "search_results")]
+    [TestCase("""[{"type":"keypress","keys":["ENTER"]},{"type":"type","text":"OpenAI news"}]""", "search_typed")]
+    public void GAComputerCallProcessesActionsInOrder(string actions, string expectedScreenshot)
+    {
+        ComputerCallResponseItem item = ReadComputerCall($"\"actions\":{actions}");
+
+        Assert.That(item.Actions, Has.Count.EqualTo(2));
+        Assert.That(Sample_ComputerUseGA.ProcessComputerUseCall(item, "browser_search"), Is.EqualTo(expectedScreenshot));
+    }
+
+    [TestCase("[]")]
+    [TestCase("""[{"type":"screenshot"}]""")]
+    public void GAComputerCallPreservesScreenshotState(string actions)
+    {
+        ComputerCallResponseItem item = ReadComputerCall($"\"actions\":{actions}");
+
+        Assert.That(Sample_ComputerUseGA.ProcessComputerUseCall(item, "search_results"), Is.EqualTo("search_results"));
+    }
+
+    [Test]
+    public void PreviewComputerCallPreservesSingularAction()
+    {
+        ComputerCallResponseItem item = ReadComputerCall(""" "action":{"type":"type","text":"OpenAI news"} """);
+
+        Assert.That(item.Action.TypeText, Is.EqualTo("OpenAI news"));
+        Assert.That(item.Actions, Has.Count.EqualTo(1));
+        Assert.That(item.Actions[0], Is.SameAs(item.Action));
+    }
+
+    private static ComputerCallResponseItem ReadComputerCall(string actionFields)
+    {
+        BinaryData data = BinaryData.FromString($$"""
+            {"type":"computer_call","id":"cu_1","call_id":"call_1","status":"completed","pending_safety_checks":[],{{actionFields}}}
+            """);
+        return (ComputerCallResponseItem)ModelReaderWriter.Read<ResponseItem>(
+            data, ModelReaderWriterOptions.Json, AzureAIExtensionsOpenAIContext.Default);
     }
 
     [TestCaseSource(nameof(AzureResponseItemKinds))]
@@ -128,7 +167,8 @@ public class ResponseItemDeserializationTests
         AgentReference agentReference = new(name: "MockAgent", version: "1.0");
         string id = "123", responseId = "456", callId = "789", actionId = "777", parentActionId = "888", previousActionId = "999", name = "test", arguments = "foo: bar";
         BinaryData output = BinaryData.FromString("\"foo\"");
-        ResponseItem item = toolDiscriminator.ToString() switch {
+        ResponseItem item = toolDiscriminator.ToString() switch
+        {
             "a2a_preview_call" => ExtensionsOpenAIModelFactory.A2AToolCall(
                 id: id,
                 agentReference: agentReference,
