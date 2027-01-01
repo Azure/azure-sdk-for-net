@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.KeyVault
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     [ModelReaderWriterBuildable(typeof(WrappingKeyAuthenticationData))]
     [ModelReaderWriterBuildable(typeof(WrappingKeyConfiguration))]
-    [ModelReaderWriterBuildable(typeof(WrappingKeyValue))]
+    [ModelReaderWriterBuildable(typeof(WrappingKeyReference))]
     public partial class AzureResourceManagerKeyVaultContext : ModelReaderWriterContext
     {
     }

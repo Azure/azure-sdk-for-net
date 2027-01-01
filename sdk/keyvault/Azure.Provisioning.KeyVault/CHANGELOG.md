@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Upgraded the API version to `2026-10-01-preview`.
+- Added support for token binding, cross-tenant access protection, and external protection-key wrapping.
+
 ### Breaking Changes
 
 ### Bugs Fixed

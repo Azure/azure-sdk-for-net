@@ -23,14 +23,14 @@ namespace Azure.ResourceManager.KeyVault.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="WrappingKeyAuthenticationData"/>. </summary>
-        /// <param name="authType">
+        /// <param name="type">
         /// Authentication mechanism. Only ServiceIdentity is supported.
         /// A caller-supplied vault managed identity is not required.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WrappingKeyAuthenticationData(string authType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WrappingKeyAuthenticationData(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            AuthType = authType;
+            Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -39,6 +39,6 @@ namespace Azure.ResourceManager.KeyVault.Models
         /// A caller-supplied vault managed identity is not required.
         /// </summary>
         [WirePath("authType")]
-        public string AuthType { get; } = "ServiceIdentity";
+        public string Type { get; } = "ServiceIdentity";
     }
 }

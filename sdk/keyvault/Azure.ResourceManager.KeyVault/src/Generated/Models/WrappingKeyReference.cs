@@ -12,26 +12,26 @@ using Azure.ResourceManager.KeyVault;
 namespace Azure.ResourceManager.KeyVault.Models
 {
     /// <summary> Reference to an external Managed HSM wrapping key. </summary>
-    public partial class WrappingKeyValue
+    public partial class WrappingKeyReference
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WrappingKeyValue"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="WrappingKeyReference"/>. </summary>
         /// <param name="uri">
         /// Absolute HTTPS URL of a key on a supported Managed HSM endpoint.
         /// The path must be /keys/{key-name} or /keys/{key-name}/{key-version}.
         /// User information, query strings, fragments, and non-default ports are not supported.
         /// </param>
         /// <exception cref="ArgumentNullException"> <paramref name="uri"/> is null. </exception>
-        public WrappingKeyValue(Uri uri)
+        public WrappingKeyReference(Uri uri)
         {
             Argument.AssertNotNull(uri, nameof(uri));
 
             Uri = uri;
         }
 
-        /// <summary> Initializes a new instance of <see cref="WrappingKeyValue"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="WrappingKeyReference"/>. </summary>
         /// <param name="uri">
         /// Absolute HTTPS URL of a key on a supported Managed HSM endpoint.
         /// The path must be /keys/{key-name} or /keys/{key-name}/{key-version}.
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.KeyVault.Models
         /// </param>
         /// <param name="keyType"> Wrapping key type. Only oct is supported. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WrappingKeyValue(Uri uri, string keyType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WrappingKeyReference(Uri uri, string keyType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Uri = uri;
             KeyType = keyType;

@@ -204,15 +204,15 @@ namespace Azure.ResourceManager.KeyVault.Models
             return new TokenBindingConfiguration(mode, minimumTokenBindingStrength, default);
         }
 
-        /// <param name="keyValue"> Identifies the external wrapping key. </param>
-        /// <param name="keyAuthenticationDataAuthType">
+        /// <param name="keyReference"> Identifies the external wrapping key. </param>
+        /// <param name="authenticationType">
         /// Authentication mechanism. Only ServiceIdentity is supported.
         /// A caller-supplied vault managed identity is not required.
         /// </param>
         /// <returns> A new <see cref="Models.WrappingKeyConfiguration"/> instance for mocking. </returns>
-        public static WrappingKeyConfiguration WrappingKeyConfiguration(WrappingKeyValue keyValue = default, string keyAuthenticationDataAuthType = default)
+        public static WrappingKeyConfiguration WrappingKeyConfiguration(WrappingKeyReference keyReference = default, string authenticationType = default)
         {
-            return new WrappingKeyConfiguration(keyValue, keyAuthenticationDataAuthType is null ? default : new WrappingKeyAuthenticationData(keyAuthenticationDataAuthType, default), default);
+            return new WrappingKeyConfiguration(keyReference, authenticationType is null ? default : new WrappingKeyAuthenticationData(authenticationType, default), default);
         }
 
         /// <summary> Reference to an external Managed HSM wrapping key. </summary>
@@ -221,10 +221,10 @@ namespace Azure.ResourceManager.KeyVault.Models
         /// The path must be /keys/{key-name} or /keys/{key-name}/{key-version}.
         /// User information, query strings, fragments, and non-default ports are not supported.
         /// </param>
-        /// <returns> A new <see cref="Models.WrappingKeyValue"/> instance for mocking. </returns>
-        public static WrappingKeyValue WrappingKeyValue(Uri uri = default)
+        /// <returns> A new <see cref="Models.WrappingKeyReference"/> instance for mocking. </returns>
+        public static WrappingKeyReference WrappingKeyReference(Uri uri = default)
         {
-            return new WrappingKeyValue(uri, "oct", default);
+            return new WrappingKeyReference(uri, "oct", default);
         }
 
         /// <summary> Properties of the vault. </summary>

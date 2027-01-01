@@ -6,19 +6,19 @@ using Azure.Core;
 using Microsoft.TypeSpec.Generator.Customizations;
 namespace Azure.ResourceManager.KeyVault.Models
 {
-    [CodeGenSuppress("WrappingKeyConfiguration", typeof(WrappingKeyValue), typeof(string))]
+    [CodeGenSuppress("WrappingKeyConfiguration", typeof(WrappingKeyReference), typeof(string))]
     public partial class WrappingKeyConfiguration
     {
         // The service only supports ServiceIdentity, so callers should not supply an ignored authentication type.
         /// <summary> Initializes a new instance of <see cref="WrappingKeyConfiguration"/>. </summary>
-        /// <param name="keyValue"> Identifies the external wrapping key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="keyValue"/> is null. </exception>
-        public WrappingKeyConfiguration(WrappingKeyValue keyValue)
+        /// <param name="keyReference"> Identifies the external wrapping key. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="keyReference"/> is null. </exception>
+        public WrappingKeyConfiguration(WrappingKeyReference keyReference)
         {
-            Argument.AssertNotNull(keyValue, nameof(keyValue));
+            Argument.AssertNotNull(keyReference, nameof(keyReference));
 
-            KeyValue = keyValue;
-            KeyAuthenticationData = new WrappingKeyAuthenticationData();
+            KeyReference = keyReference;
+            Authentication = new WrappingKeyAuthenticationData();
         }
     }
 }

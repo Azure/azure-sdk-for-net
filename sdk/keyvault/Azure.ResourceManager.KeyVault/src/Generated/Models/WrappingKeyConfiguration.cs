@@ -26,34 +26,34 @@ namespace Azure.ResourceManager.KeyVault.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="WrappingKeyConfiguration"/>. </summary>
-        /// <param name="keyValue"> Identifies the external wrapping key. </param>
-        /// <param name="keyAuthenticationData"> Specifies how the service authenticates to the external wrapping key. </param>
+        /// <param name="keyReference"> Identifies the external wrapping key. </param>
+        /// <param name="authentication"> Specifies how the service authenticates to the external wrapping key. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WrappingKeyConfiguration(WrappingKeyValue keyValue, WrappingKeyAuthenticationData keyAuthenticationData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WrappingKeyConfiguration(WrappingKeyReference keyReference, WrappingKeyAuthenticationData authentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            KeyValue = keyValue;
-            KeyAuthenticationData = keyAuthenticationData;
+            KeyReference = keyReference;
+            Authentication = authentication;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Identifies the external wrapping key. </summary>
         [WirePath("keyValue")]
-        public WrappingKeyValue KeyValue { get; set; }
+        public WrappingKeyReference KeyReference { get; set; }
 
         /// <summary> Specifies how the service authenticates to the external wrapping key. </summary>
         [WirePath("keyAuthenticationData")]
-        internal WrappingKeyAuthenticationData KeyAuthenticationData { get; set; }
+        internal WrappingKeyAuthenticationData Authentication { get; set; }
 
         /// <summary>
         /// Authentication mechanism. Only ServiceIdentity is supported.
         /// A caller-supplied vault managed identity is not required.
         /// </summary>
         [WirePath("keyAuthenticationData.authType")]
-        public string KeyAuthenticationDataAuthType
+        public string AuthenticationType
         {
             get
             {
-                return KeyAuthenticationData is null ? default : KeyAuthenticationData.AuthType;
+                return Authentication is null ? default : Authentication.Type;
             }
         }
     }
