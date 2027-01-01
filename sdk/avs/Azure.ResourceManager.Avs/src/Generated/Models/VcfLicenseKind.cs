@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> The kind of license. </summary>
-    internal readonly partial struct VcfLicenseKind : IEquatable<VcfLicenseKind>
+    public readonly partial struct VcfLicenseKind : IEquatable<VcfLicenseKind>
     {
         private readonly string _value;
         /// <summary> A VMware Cloud Foundation (VCF) 5.0 license. </summary>

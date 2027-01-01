@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.AppContainers.Models
 
         /// <summary> Type of the Java Component. </summary>
         [WirePath("componentType")]
-        internal JavaComponentType ComponentType { get; set; }
+        public JavaComponentType ComponentType { get; internal set; }
 
         /// <summary> Provisioning state of the Java Component. </summary>
         [WirePath("provisioningState")]

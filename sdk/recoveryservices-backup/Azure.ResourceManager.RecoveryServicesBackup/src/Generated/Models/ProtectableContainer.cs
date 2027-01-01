@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         /// Type of the container. The value of this property for
         /// <list type="number"><item><description>Compute Azure VM is Microsoft.Compute/virtualMachines</description></item><item><description>Classic Compute Azure VM is Microsoft.ClassicCompute/virtualMachines</description></item></list>
         /// </summary>
-        internal ProtectableContainerType ProtectableContainerType { get; set; }
+        public ProtectableContainerType ProtectableContainerType { get; internal set; }
 
         /// <summary> Status of health of the container. </summary>
         public string HealthStatus { get; set; }

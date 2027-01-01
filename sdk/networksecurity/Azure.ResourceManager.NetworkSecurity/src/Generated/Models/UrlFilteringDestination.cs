@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The type of destination selector. </summary>
-        internal UrlFilteringDestinationType Type { get; set; }
+        public UrlFilteringDestinationType Type { get; internal set; }
     }
 }

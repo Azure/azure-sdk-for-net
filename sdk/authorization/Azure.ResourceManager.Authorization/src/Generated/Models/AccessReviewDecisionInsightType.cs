@@ -12,7 +12,7 @@ using Azure.ResourceManager.Authorization;
 namespace Azure.ResourceManager.Authorization.Models
 {
     /// <summary> The type of insight. </summary>
-    internal readonly partial struct AccessReviewDecisionInsightType : IEquatable<AccessReviewDecisionInsightType>
+    public readonly partial struct AccessReviewDecisionInsightType : IEquatable<AccessReviewDecisionInsightType>
     {
         private readonly string _value;
         /// <summary> userSignInInsight. </summary>

@@ -12,7 +12,7 @@ using Azure.ResourceManager.WebPubSub;
 namespace Azure.ResourceManager.WebPubSub.Models
 {
     /// <summary></summary>
-    internal readonly partial struct ClientConnectionCountRuleDiscriminator : IEquatable<ClientConnectionCountRuleDiscriminator>
+    public readonly partial struct ClientConnectionCountRuleDiscriminator : IEquatable<ClientConnectionCountRuleDiscriminator>
     {
         private readonly string _value;
         private const string ThrottleByJwtSignatureRuleValue = "ThrottleByJwtSignatureRule";

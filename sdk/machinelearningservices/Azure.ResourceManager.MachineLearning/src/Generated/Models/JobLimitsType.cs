@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary></summary>
-    internal readonly partial struct JobLimitsType : IEquatable<JobLimitsType>
+    public readonly partial struct JobLimitsType : IEquatable<JobLimitsType>
     {
         private readonly string _value;
         private const string CommandValue = "Command";

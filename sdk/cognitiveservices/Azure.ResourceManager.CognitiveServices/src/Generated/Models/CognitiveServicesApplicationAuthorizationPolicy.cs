@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> Authorization scheme type. </summary>
         [WirePath("type")]
-        internal BuiltInAuthorizationScheme Type { get; set; }
+        public BuiltInAuthorizationScheme Type { get; internal set; }
     }
 }

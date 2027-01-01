@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Enumerates the ways that a service can be partitioned. </summary>
-    internal readonly partial struct ServiceScalingMechanismKind : IEquatable<ServiceScalingMechanismKind>
+    public readonly partial struct ServiceScalingMechanismKind : IEquatable<ServiceScalingMechanismKind>
     {
         private readonly string _value;
         /// <summary> Represents a scaling mechanism for adding or removing instances of stateless service partition. The value is 0. </summary>

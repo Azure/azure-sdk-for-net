@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of identity framework. </summary>
         [WirePath("identityType")]
-        internal IdentityConfigurationType IdentityType { get; set; }
+        public IdentityConfigurationType IdentityType { get; internal set; }
     }
 }

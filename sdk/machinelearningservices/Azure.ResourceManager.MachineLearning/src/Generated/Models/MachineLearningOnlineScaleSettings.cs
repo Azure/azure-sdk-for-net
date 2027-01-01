@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Type of deployment scaling algorithm. </summary>
         [WirePath("scaleType")]
-        internal ScaleType ScaleType { get; set; }
+        public ScaleType ScaleType { get; internal set; }
     }
 }

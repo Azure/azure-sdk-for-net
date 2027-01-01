@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Authorization.Models
 
         /// <summary> The type of decision target : User/ServicePrincipal. </summary>
         [WirePath("type")]
-        internal DecisionTargetType Type { get; set; }
+        public DecisionTargetType Type { get; internal set; }
 
         /// <summary> The id of principal whose access was reviewed. </summary>
         [WirePath("id")]

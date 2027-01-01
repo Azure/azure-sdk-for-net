@@ -12,7 +12,7 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The type of file share config. </summary>
-    internal readonly partial struct FileShareConfigurationType : IEquatable<FileShareConfigurationType>
+    public readonly partial struct FileShareConfigurationType : IEquatable<FileShareConfigurationType>
     {
         private readonly string _value;
         /// <summary> Skip creating the file share. </summary>

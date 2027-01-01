@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.StorageMover.Models
         }
 
         /// <summary> The Endpoint resource type. </summary>
-        internal EndpointType EndpointType { get; set; }
+        public EndpointType EndpointType { get; internal set; }
 
         /// <summary> A description for the Endpoint. </summary>
         public string Description { get; set; }

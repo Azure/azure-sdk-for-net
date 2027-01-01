@@ -12,7 +12,7 @@ using Azure.ResourceManager.MongoCluster;
 namespace Azure.ResourceManager.MongoCluster.Models
 {
     /// <summary> Identity provider types that a a user identity can belong to. </summary>
-    internal readonly partial struct IdentityProviderType : IEquatable<IdentityProviderType>
+    public readonly partial struct IdentityProviderType : IEquatable<IdentityProviderType>
     {
         private readonly string _value;
         /// <summary> Microsoft Entra ID provider. </summary>

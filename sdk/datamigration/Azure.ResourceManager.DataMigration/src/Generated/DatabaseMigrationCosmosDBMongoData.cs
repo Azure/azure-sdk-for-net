@@ -40,6 +40,26 @@ namespace Azure.ResourceManager.DataMigration
         /// <summary> Database Migration Resource properties for CosmosDb for Mongo. </summary>
         internal DatabaseMigrationPropertiesCosmosDBMongo Properties { get; set; }
 
+        /// <summary> Gets the Kind. </summary>
+        public Models.ResourceType? Kind
+        {
+            get
+            {
+                return Properties is null ? (Models.ResourceType?)default : Properties.Kind;
+            }
+            set
+            {
+                if (value.HasValue)
+                {
+                    if (Properties is null)
+                    {
+                        Properties = new DatabaseMigrationPropertiesCosmosDBMongo();
+                    }
+                    Properties.Kind = value.Value;
+                }
+            }
+        }
+
         /// <summary> Resource Id of the target resource. </summary>
         public string Scope
         {

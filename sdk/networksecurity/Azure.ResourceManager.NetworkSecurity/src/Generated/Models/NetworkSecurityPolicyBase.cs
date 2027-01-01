@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The network security policy type. </summary>
-        internal NetworkSecurityPolicyType Type { get; set; }
+        public NetworkSecurityPolicyType Type { get; internal set; }
     }
 }

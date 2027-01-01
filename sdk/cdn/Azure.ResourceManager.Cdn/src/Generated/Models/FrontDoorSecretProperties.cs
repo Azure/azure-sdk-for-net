@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> The type of the secret resource. </summary>
         [WirePath("type")]
-        internal SecretType SecretType { get; set; }
+        public SecretType SecretType { get; internal set; }
     }
 }

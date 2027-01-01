@@ -12,7 +12,7 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The pattern type to be used for resource naming. </summary>
-    internal readonly partial struct SapNamingPatternType : IEquatable<SapNamingPatternType>
+    public readonly partial struct SapNamingPatternType : IEquatable<SapNamingPatternType>
     {
         private readonly string _value;
         /// <summary> Full resource names that will be created by service. </summary>

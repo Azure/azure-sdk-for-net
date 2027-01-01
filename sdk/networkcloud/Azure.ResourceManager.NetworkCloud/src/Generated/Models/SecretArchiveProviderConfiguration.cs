@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> The provider of the secret archive. </summary>
-        internal SecretArchiveProviderType Provider { get; set; }
+        public SecretArchiveProviderType Provider { get; internal set; }
     }
 }

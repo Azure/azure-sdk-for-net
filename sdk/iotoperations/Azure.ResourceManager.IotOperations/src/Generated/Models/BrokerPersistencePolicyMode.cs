@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> Broker Persistence Policy Mode values. </summary>
-    internal readonly partial struct BrokerPersistencePolicyMode : IEquatable<BrokerPersistencePolicyMode>
+    public readonly partial struct BrokerPersistencePolicyMode : IEquatable<BrokerPersistencePolicyMode>
     {
         private readonly string _value;
         /// <summary> Policy mode for All. </summary>

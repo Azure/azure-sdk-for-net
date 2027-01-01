@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Billing.Trust.Models
         }
 
         /// <summary> The kind of rule. Acts as a discriminator for kind-specific properties. </summary>
-        internal RuleKind Kind { get; set; }
+        public RuleKind Kind { get; internal set; }
 
         /// <summary> The evaluation state of the rule. Server-managed. </summary>
         public BillingTrustRuleState? EvaluationState { get; }

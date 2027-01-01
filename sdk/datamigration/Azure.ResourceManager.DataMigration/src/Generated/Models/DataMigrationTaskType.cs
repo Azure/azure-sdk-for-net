@@ -12,7 +12,7 @@ using Azure.ResourceManager.DataMigration;
 namespace Azure.ResourceManager.DataMigration.Models
 {
     /// <summary> Task type. </summary>
-    internal readonly partial struct DataMigrationTaskType : IEquatable<DataMigrationTaskType>
+    public readonly partial struct DataMigrationTaskType : IEquatable<DataMigrationTaskType>
     {
         private readonly string _value;
         /// <summary> Connect.MongoDb. </summary>

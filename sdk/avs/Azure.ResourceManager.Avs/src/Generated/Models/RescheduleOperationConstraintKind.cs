@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> Constraints for rescheduling of maintenance. </summary>
-    internal readonly partial struct RescheduleOperationConstraintKind : IEquatable<RescheduleOperationConstraintKind>
+    public readonly partial struct RescheduleOperationConstraintKind : IEquatable<RescheduleOperationConstraintKind>
     {
         private readonly string _value;
         /// <summary> Time window in which maintenance can be rescheduled. </summary>

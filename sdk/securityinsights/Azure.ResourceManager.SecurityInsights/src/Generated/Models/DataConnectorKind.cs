@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The kind of the data connector. </summary>
-    internal readonly partial struct DataConnectorKind : IEquatable<DataConnectorKind>
+    public readonly partial struct DataConnectorKind : IEquatable<DataConnectorKind>
     {
         private readonly string _value;
         /// <summary> AzureActiveDirectory. </summary>

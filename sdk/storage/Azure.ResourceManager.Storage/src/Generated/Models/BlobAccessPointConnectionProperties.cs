@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Storage.Models
 
         /// <summary> The connection type. This value determines the remaining shape of the connection object. </summary>
         [WirePath("connectionType")]
-        internal BlobAccessPointConnectionType ConnectionType { get; set; }
+        public BlobAccessPointConnectionType ConnectionType { get; internal set; }
     }
 }

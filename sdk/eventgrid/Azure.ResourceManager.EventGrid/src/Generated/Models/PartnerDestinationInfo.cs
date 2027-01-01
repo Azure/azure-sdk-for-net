@@ -73,7 +73,7 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Type of the endpoint for the partner destination. </summary>
         [WirePath("endpointType")]
-        internal PartnerEndpointType EndpointType { get; set; }
+        public PartnerEndpointType EndpointType { get; internal set; }
 
         /// <summary> Additional context of the partner destination endpoint. </summary>
         [WirePath("endpointServiceContext")]

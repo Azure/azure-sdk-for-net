@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Type of the Nodes value. </summary>
         [WirePath("nodesValueType")]
-        internal NodesValueType NodesValueType { get; set; }
+        public NodesValueType NodesValueType { get; internal set; }
     }
 }

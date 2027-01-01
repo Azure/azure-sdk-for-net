@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The workload type of a member. </summary>
-    internal readonly partial struct WorkloadType : IEquatable<WorkloadType>
+    public readonly partial struct WorkloadType : IEquatable<WorkloadType>
     {
         private readonly string _value;
         /// <summary> ACI (Azure Container Instances) sandbox workload type. </summary>

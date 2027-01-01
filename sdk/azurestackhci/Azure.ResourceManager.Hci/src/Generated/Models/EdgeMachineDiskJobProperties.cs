@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Job Type to support polymorphic resource. </summary>
         [WirePath("jobType")]
-        internal DiskJobType JobType { get; set; }
+        public DiskJobType JobType { get; internal set; }
 
         /// <summary> Deployment mode to trigger job. </summary>
         [WirePath("deploymentMode")]

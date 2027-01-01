@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.AlertsManagement.Models
         }
 
         /// <summary> Identification of the information to be retrieved by API call. </summary>
-        internal ServiceAlertMetadataIdentifier MetadataIdentifier { get; set; }
+        public ServiceAlertMetadataIdentifier MetadataIdentifier { get; internal set; }
     }
 }

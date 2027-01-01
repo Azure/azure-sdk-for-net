@@ -998,6 +998,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="entityType"> Type of conditional credit entity. </param>
         /// <param name="displayName"> Display name for the conditional credit. </param>
         /// <param name="billingAccountResourceId"> The billing account resource ID. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
@@ -1012,15 +1013,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="milestones"> List of milestones copied from primary conditional credit (excludes award details). </param>
         /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary CACO. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
         /// <returns> A new <see cref="BillingBenefits.ConditionalCreditContributorData"/> instance for mocking. </returns>
-        public static ConditionalCreditContributorData ConditionalCreditContributorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, ResourceIdentifier billingAccountResourceId = default, ConditionalCreditsProvisioningState? provisioningState = default, ConditionalCreditStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string productCode = default, ResourceIdentifier benefitResourceId = default, ResourceIdentifier resourceId = default, ResourceIdentifier primaryResourceId = default, string systemId = default, IEnumerable<ContributorConditionalCreditMilestone> milestones = default, ResourceIdentifier primaryBillingAccountResourceId = default)
+        public static ConditionalCreditContributorData ConditionalCreditContributorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConditionalCreditEntityType? entityType = default, string displayName = default, ResourceIdentifier billingAccountResourceId = default, ConditionalCreditsProvisioningState? provisioningState = default, ConditionalCreditStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string productCode = default, ResourceIdentifier benefitResourceId = default, ResourceIdentifier resourceId = default, ResourceIdentifier primaryResourceId = default, string systemId = default, IEnumerable<ContributorConditionalCreditMilestone> milestones = default, ResourceIdentifier primaryBillingAccountResourceId = default)
         {
             return new ConditionalCreditContributorData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                displayName is null && billingAccountResourceId is null && provisioningState is null && status is null && startsOn is null && endsOn is null && productCode is null && benefitResourceId is null && resourceId is null && primaryResourceId is null && systemId is null && milestones is null && primaryBillingAccountResourceId is null ? default : new ContributorConditionalCreditProperties(
-                    default,
+                entityType is null && displayName is null && billingAccountResourceId is null && provisioningState is null && status is null && startsOn is null && endsOn is null && productCode is null && benefitResourceId is null && resourceId is null && primaryResourceId is null && systemId is null && milestones is null && primaryBillingAccountResourceId is null ? default : new ContributorConditionalCreditProperties(
+                    entityType.GetValueOrDefault(),
                     displayName,
                     billingAccountResourceId,
                     provisioningState,

@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] The type of the deployment. </summary>
         [WirePath("deploymentConfigurationType")]
-        internal BatchDeploymentConfigurationType DeploymentConfigurationType { get; set; }
+        public BatchDeploymentConfigurationType DeploymentConfigurationType { get; internal set; }
     }
 }

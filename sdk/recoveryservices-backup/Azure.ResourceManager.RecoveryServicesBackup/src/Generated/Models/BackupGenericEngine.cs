@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         public string HealthStatus { get; set; }
 
         /// <summary> Type of the backup engine. </summary>
-        internal BackupEngineType BackupEngineType { get; set; }
+        public BackupEngineType BackupEngineType { get; internal set; }
 
         /// <summary> Flag indicating if the backup engine be registered, once already registered. </summary>
         public bool? CanReRegister { get; set; }

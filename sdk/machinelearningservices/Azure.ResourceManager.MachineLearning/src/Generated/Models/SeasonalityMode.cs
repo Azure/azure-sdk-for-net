@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Forecasting seasonality mode. </summary>
-    internal readonly partial struct SeasonalityMode : IEquatable<SeasonalityMode>
+    public readonly partial struct SeasonalityMode : IEquatable<SeasonalityMode>
     {
         private readonly string _value;
         /// <summary> Seasonality to be determined automatically. </summary>

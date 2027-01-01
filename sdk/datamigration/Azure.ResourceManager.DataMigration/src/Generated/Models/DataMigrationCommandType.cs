@@ -12,7 +12,7 @@ using Azure.ResourceManager.DataMigration;
 namespace Azure.ResourceManager.DataMigration.Models
 {
     /// <summary> Command type. </summary>
-    internal readonly partial struct DataMigrationCommandType : IEquatable<DataMigrationCommandType>
+    public readonly partial struct DataMigrationCommandType : IEquatable<DataMigrationCommandType>
     {
         private readonly string _value;
         /// <summary> Migrate.Sync.Complete.Database. </summary>

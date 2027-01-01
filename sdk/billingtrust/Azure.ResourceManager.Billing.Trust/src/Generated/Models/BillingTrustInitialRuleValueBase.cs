@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Billing.Trust.Models
         }
 
         /// <summary> The kind of rule to initialize. </summary>
-        internal RuleKind Kind { get; set; }
+        public RuleKind Kind { get; internal set; }
     }
 }

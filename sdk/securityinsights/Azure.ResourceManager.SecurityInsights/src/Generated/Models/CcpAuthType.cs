@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> Type of paging. </summary>
-    internal readonly partial struct CcpAuthType : IEquatable<CcpAuthType>
+    public readonly partial struct CcpAuthType : IEquatable<CcpAuthType>
     {
         private readonly string _value;
         /// <summary> Basic. </summary>

@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of destination selector for an MCP policy. </summary>
-    internal readonly partial struct McpPolicyDestinationType : IEquatable<McpPolicyDestinationType>
+    public readonly partial struct McpPolicyDestinationType : IEquatable<McpPolicyDestinationType>
     {
         private readonly string _value;
         /// <summary> Select destinations by workload ID patterns. </summary>

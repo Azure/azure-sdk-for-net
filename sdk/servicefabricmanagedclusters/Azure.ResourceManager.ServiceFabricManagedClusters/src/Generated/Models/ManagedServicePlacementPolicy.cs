@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal ServicePlacementPolicyType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public ServicePlacementPolicyType Type { get; internal set; }
     }
 }

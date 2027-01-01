@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of source selector for a content inspection policy. </summary>
-    internal readonly partial struct ContentInspectionPolicySourceType : IEquatable<ContentInspectionPolicySourceType>
+    public readonly partial struct ContentInspectionPolicySourceType : IEquatable<ContentInspectionPolicySourceType>
     {
         private readonly string _value;
         /// <summary> Select sources by workload ID patterns. </summary>

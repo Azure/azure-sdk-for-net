@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary></summary>
-    internal readonly partial struct SparkJobEntryType : IEquatable<SparkJobEntryType>
+    public readonly partial struct SparkJobEntryType : IEquatable<SparkJobEntryType>
     {
         private readonly string _value;
         private const string SparkJobPythonEntryValue = "SparkJobPythonEntry";

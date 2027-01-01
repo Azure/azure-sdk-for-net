@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.DataBoxEdge
         }
 
         /// <summary> Trigger Kind. </summary>
-        internal TriggerEventType Kind { get; set; }
+        public TriggerEventType Kind { get; internal set; }
     }
 }

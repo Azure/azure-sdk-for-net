@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine OneLake artifact type. </summary>
-    internal readonly partial struct OneLakeArtifactType : IEquatable<OneLakeArtifactType>
+    public readonly partial struct OneLakeArtifactType : IEquatable<OneLakeArtifactType>
     {
         private readonly string _value;
         private const string LakeHouseValue = "LakeHouse";

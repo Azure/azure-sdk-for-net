@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Kind. </summary>
-        internal ServiceScalingMechanismKind Kind { get; set; }
+        /// <summary> Gets the Kind. </summary>
+        public ServiceScalingMechanismKind Kind { get; internal set; }
     }
 }

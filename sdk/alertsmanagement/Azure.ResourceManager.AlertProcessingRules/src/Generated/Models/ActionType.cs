@@ -12,7 +12,7 @@ using Azure.ResourceManager.AlertProcessingRules;
 namespace Azure.ResourceManager.AlertProcessingRules.Models
 {
     /// <summary> Action that should be applied. </summary>
-    internal readonly partial struct ActionType : IEquatable<ActionType>
+    public readonly partial struct ActionType : IEquatable<ActionType>
     {
         private readonly string _value;
         /// <summary> AddActionGroups. </summary>

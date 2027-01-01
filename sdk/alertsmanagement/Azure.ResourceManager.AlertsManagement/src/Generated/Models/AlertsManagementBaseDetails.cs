@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.AlertsManagement.Models
         }
 
         /// <summary> Type of modification details. </summary>
-        internal AlertModificationType Type { get; set; }
+        public AlertModificationType Type { get; internal set; }
     }
 }

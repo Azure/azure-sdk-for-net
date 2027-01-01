@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> The name of the action for the delivery rule. </summary>
         [WirePath("name")]
-        internal DeliveryRuleActionName Name { get; set; }
+        public DeliveryRuleActionName Name { get; internal set; }
     }
 }

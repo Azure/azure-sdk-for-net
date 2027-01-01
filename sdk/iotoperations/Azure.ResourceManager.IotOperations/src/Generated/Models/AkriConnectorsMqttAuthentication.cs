@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> The authentication method for the MQTT connection. </summary>
-        internal AkriConnectorsMqttAuthenticationMethod Method { get; set; }
+        public AkriConnectorsMqttAuthenticationMethod Method { get; internal set; }
     }
 }

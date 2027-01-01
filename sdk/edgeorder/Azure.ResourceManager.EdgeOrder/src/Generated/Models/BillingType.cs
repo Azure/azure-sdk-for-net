@@ -12,7 +12,7 @@ using Azure.ResourceManager.EdgeOrder;
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
     /// <summary> Represents billing type. </summary>
-    internal readonly partial struct BillingType : IEquatable<BillingType>
+    public readonly partial struct BillingType : IEquatable<BillingType>
     {
         private readonly string _value;
         /// <summary> PaV2 billing. </summary>

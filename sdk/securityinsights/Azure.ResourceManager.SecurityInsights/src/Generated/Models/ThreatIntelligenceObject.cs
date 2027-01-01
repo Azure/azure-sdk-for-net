@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The kind of the TI object. </summary>
         [WirePath("kind")]
-        internal TiObjectKind Kind { get; set; }
+        public TiObjectKind Kind { get; internal set; }
 
         /// <summary> The core STIX object that this TI object represents. </summary>
         [WirePath("properties.data")]

@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> The source type that will trigger the notification. </summary>
-    internal readonly partial struct SourceType : IEquatable<SourceType>
+    public readonly partial struct SourceType : IEquatable<SourceType>
     {
         private readonly string _value;
         /// <summary> Alert. </summary>

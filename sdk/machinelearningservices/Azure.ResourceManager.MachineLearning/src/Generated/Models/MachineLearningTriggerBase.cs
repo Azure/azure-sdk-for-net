@@ -96,6 +96,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required]. </summary>
         [WirePath("triggerType")]
-        internal MachineLearningTriggerType TriggerType { get; set; }
+        public MachineLearningTriggerType TriggerType { get; internal set; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> Type of DHCP: SERVER or RELAY. </summary>
-    internal readonly partial struct DhcpTypeEnum : IEquatable<DhcpTypeEnum>
+    public readonly partial struct DhcpTypeEnum : IEquatable<DhcpTypeEnum>
     {
         private readonly string _value;
         private const string ServerValue = "SERVER";

@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         }
 
         /// <summary> The data type of the query result, indicating the format of the returned response. </summary>
-        internal CarbonEmissionDataType DataType { get; set; }
+        public CarbonEmissionDataType DataType { get; internal set; }
 
         /// <summary> Total carbon emissions for the specified query parameters, measured in kgCO2E. This value represents total emissions over the specified date range (e.g., March-June). </summary>
         public double LatestMonthEmissions { get; }

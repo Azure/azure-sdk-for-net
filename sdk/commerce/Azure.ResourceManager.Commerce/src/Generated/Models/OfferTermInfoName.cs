@@ -12,7 +12,7 @@ using Azure.ResourceManager.Commerce;
 namespace Azure.ResourceManager.Commerce.Models
 {
     /// <summary> Name of the offer term. </summary>
-    internal readonly partial struct OfferTermInfoName : IEquatable<OfferTermInfoName>
+    public readonly partial struct OfferTermInfoName : IEquatable<OfferTermInfoName>
     {
         private readonly string _value;
         /// <summary> Recurring Charge. </summary>

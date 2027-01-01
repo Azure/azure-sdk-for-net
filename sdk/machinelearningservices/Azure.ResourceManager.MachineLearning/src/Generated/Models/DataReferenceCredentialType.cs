@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine the DataReference credentials type. </summary>
-    internal readonly partial struct DataReferenceCredentialType : IEquatable<DataReferenceCredentialType>
+    public readonly partial struct DataReferenceCredentialType : IEquatable<DataReferenceCredentialType>
     {
         private readonly string _value;
         private const string SASValue = "SAS";

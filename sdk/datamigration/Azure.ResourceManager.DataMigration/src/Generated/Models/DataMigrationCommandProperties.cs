@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.DataMigration.Models
         }
 
         /// <summary> Command type. </summary>
-        internal DataMigrationCommandType CommandType { get; set; }
+        public DataMigrationCommandType CommandType { get; internal set; }
 
         /// <summary> Array of errors. This is ignored if submitted. </summary>
         public IReadOnlyList<DataMigrationODataError> Errors { get; }

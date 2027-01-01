@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] JobLimit type. </summary>
         [WirePath("jobLimitsType")]
-        internal JobLimitsType JobLimitsType { get; set; }
+        public JobLimitsType JobLimitsType { get; internal set; }
 
         /// <summary> The max run duration in ISO 8601 format, after which the job will be cancelled. Only supports duration with precision as low as Seconds. </summary>
         [WirePath("timeout")]

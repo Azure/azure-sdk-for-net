@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Chaos.Models
         public string Id { get; set; }
 
         /// <summary> Chaos target selector discriminator type. </summary>
-        internal SelectorType Type { get; set; }
+        public SelectorType Type { get; internal set; }
 
         /// <summary> Model that represents available filter types that can be applied to a targets list. </summary>
         public ChaosTargetFilter Filter { get; set; }

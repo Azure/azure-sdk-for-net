@@ -12,7 +12,7 @@ using Azure.ResourceManager.HorizonDB;
 namespace Azure.ResourceManager.HorizonDB.Models
 {
     /// <summary> The destination type supported by this API version. </summary>
-    internal readonly partial struct ChangeDataCaptureDestinationType : IEquatable<ChangeDataCaptureDestinationType>
+    public readonly partial struct ChangeDataCaptureDestinationType : IEquatable<ChangeDataCaptureDestinationType>
     {
         private readonly string _value;
         /// <summary> A Microsoft Fabric destination. </summary>

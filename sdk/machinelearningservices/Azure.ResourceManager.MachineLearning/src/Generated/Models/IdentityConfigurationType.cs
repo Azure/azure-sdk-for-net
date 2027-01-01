@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine identity framework. </summary>
-    internal readonly partial struct IdentityConfigurationType : IEquatable<IdentityConfigurationType>
+    public readonly partial struct IdentityConfigurationType : IEquatable<IdentityConfigurationType>
     {
         private readonly string _value;
         private const string ManagedValue = "Managed";

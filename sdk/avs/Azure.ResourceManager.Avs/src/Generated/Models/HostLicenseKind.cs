@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> The kind of host license. </summary>
-    internal readonly partial struct HostLicenseKind : IEquatable<HostLicenseKind>
+    public readonly partial struct HostLicenseKind : IEquatable<HostLicenseKind>
     {
         private readonly string _value;
         /// <summary> The host is to be used with Azure Hybrid Benefit for Windows Server. </summary>

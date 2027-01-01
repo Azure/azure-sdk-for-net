@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The kind of the setting. </summary>
-    internal readonly partial struct SettingKind : IEquatable<SettingKind>
+    public readonly partial struct SettingKind : IEquatable<SettingKind>
     {
         private readonly string _value;
         /// <summary> Anomalies. </summary>

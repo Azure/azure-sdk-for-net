@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> The connector service type. </summary>
-        internal ConnectorServiceType ConnectorServiceType { get; set; }
+        public ConnectorServiceType ConnectorServiceType { get; internal set; }
     }
 }

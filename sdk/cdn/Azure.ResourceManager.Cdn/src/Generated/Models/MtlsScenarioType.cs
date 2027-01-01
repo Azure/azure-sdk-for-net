@@ -12,7 +12,7 @@ using Azure.ResourceManager.Cdn;
 namespace Azure.ResourceManager.Cdn.Models
 {
     /// <summary> Supported scenarios for establishing mTLS connection. </summary>
-    internal readonly partial struct MtlsScenarioType : IEquatable<MtlsScenarioType>
+    public readonly partial struct MtlsScenarioType : IEquatable<MtlsScenarioType>
     {
         private readonly string _value;
         private const string ClientCertificateRequiredAndValidatedValue = "ClientCertificateRequiredAndValidated";

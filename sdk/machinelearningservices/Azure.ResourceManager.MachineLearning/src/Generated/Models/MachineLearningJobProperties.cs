@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of job. </summary>
         [WirePath("jobType")]
-        internal JobType JobType { get; set; }
+        public JobType JobType { get; internal set; }
 
         /// <summary> Notification setting for the job. </summary>
         [WirePath("notificationSetting")]

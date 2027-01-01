@@ -24,6 +24,7 @@ namespace Azure.ResourceManager.DataMigration.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="kind"> Gets the Kind. </param>
         /// <param name="scope"> Resource Id of the target resource. </param>
         /// <param name="provisioningState"> Provisioning State of migration. ProvisioningState as Succeeded implies that validations have been performed and migration has started. </param>
         /// <param name="migrationStatus"> Migration status. </param>
@@ -37,15 +38,15 @@ namespace Azure.ResourceManager.DataMigration.Models
         /// <param name="targetMongoConnection"> Target Cosmos DB Mongo connection details. </param>
         /// <param name="collectionList"> List of Mongo Collections to be migrated. </param>
         /// <returns> A new <see cref="DataMigration.DatabaseMigrationCosmosDBMongoData"/> instance for mocking. </returns>
-        public static DatabaseMigrationCosmosDBMongoData DatabaseMigrationCosmosDBMongoData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, string scope = default, DataMigrationProvisioningState? provisioningState = default, string migrationStatus = default, DateTimeOffset? startedOn = default, DateTimeOffset? endedOn = default, ResourceIdentifier migrationService = default, string migrationOperationId = default, SqlMigrationErrorInfo migrationFailureError = default, string provisioningError = default, MongoConnectionInformation sourceMongoConnection = default, MongoConnectionInformation targetMongoConnection = default, IEnumerable<DataMigrationMongoMigrationCollectionInfo> collectionList = default)
+        public static DatabaseMigrationCosmosDBMongoData DatabaseMigrationCosmosDBMongoData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, ResourceType? kind = default, string scope = default, DataMigrationProvisioningState? provisioningState = default, string migrationStatus = default, DateTimeOffset? startedOn = default, DateTimeOffset? endedOn = default, ResourceIdentifier migrationService = default, string migrationOperationId = default, SqlMigrationErrorInfo migrationFailureError = default, string provisioningError = default, MongoConnectionInformation sourceMongoConnection = default, MongoConnectionInformation targetMongoConnection = default, IEnumerable<DataMigrationMongoMigrationCollectionInfo> collectionList = default)
         {
             return new DatabaseMigrationCosmosDBMongoData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                scope is null && provisioningState is null && migrationStatus is null && startedOn is null && endedOn is null && migrationService is null && migrationOperationId is null && migrationFailureError is null && provisioningError is null && sourceMongoConnection is null && targetMongoConnection is null && collectionList is null ? default : new DatabaseMigrationPropertiesCosmosDBMongo(
-                    default,
+                kind is null && scope is null && provisioningState is null && migrationStatus is null && startedOn is null && endedOn is null && migrationService is null && migrationOperationId is null && migrationFailureError is null && provisioningError is null && sourceMongoConnection is null && targetMongoConnection is null && collectionList is null ? default : new DatabaseMigrationPropertiesCosmosDBMongo(
+                    kind.GetValueOrDefault(),
                     scope,
                     provisioningState,
                     migrationStatus,

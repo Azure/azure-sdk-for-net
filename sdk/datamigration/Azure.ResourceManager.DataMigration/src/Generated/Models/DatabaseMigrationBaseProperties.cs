@@ -54,8 +54,8 @@ namespace Azure.ResourceManager.DataMigration.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Kind. </summary>
-        internal ResourceType Kind { get; set; }
+        /// <summary> Gets the Kind. </summary>
+        public ResourceType Kind { get; internal set; }
 
         /// <summary> Resource Id of the target resource. </summary>
         public string Scope { get; set; }

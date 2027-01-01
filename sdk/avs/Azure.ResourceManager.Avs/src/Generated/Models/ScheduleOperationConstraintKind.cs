@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> Constraints for scheduling of maintenance. </summary>
-    internal readonly partial struct ScheduleOperationConstraintKind : IEquatable<ScheduleOperationConstraintKind>
+    public readonly partial struct ScheduleOperationConstraintKind : IEquatable<ScheduleOperationConstraintKind>
     {
         private readonly string _value;
         /// <summary> Time window in which Customer has option to schedule maintenance. </summary>

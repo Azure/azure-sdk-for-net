@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The kind of the alert rule. </summary>
-    internal readonly partial struct AlertRuleKind : IEquatable<AlertRuleKind>
+    public readonly partial struct AlertRuleKind : IEquatable<AlertRuleKind>
     {
         private readonly string _value;
         /// <summary> Scheduled. </summary>

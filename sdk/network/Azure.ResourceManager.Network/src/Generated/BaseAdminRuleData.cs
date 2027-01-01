@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Whether the rule is custom or default. </summary>
         [WirePath("kind")]
-        internal AdminRuleKind Kind { get; set; }
+        public AdminRuleKind Kind { get; internal set; }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]

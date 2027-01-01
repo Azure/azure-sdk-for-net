@@ -12,7 +12,7 @@ using Azure.ResourceManager.Chaos;
 namespace Azure.ResourceManager.Chaos.Models
 {
     /// <summary> Enum union of Chaos experiment action types. </summary>
-    internal readonly partial struct ExperimentActionType : IEquatable<ExperimentActionType>
+    public readonly partial struct ExperimentActionType : IEquatable<ExperimentActionType>
     {
         private readonly string _value;
         private const string DelayValue = "delay";

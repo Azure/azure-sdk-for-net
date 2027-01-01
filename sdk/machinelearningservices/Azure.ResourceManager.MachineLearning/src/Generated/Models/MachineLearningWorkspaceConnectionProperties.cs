@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> Authentication type of the connection target. </summary>
         [WirePath("authType")]
-        internal ConnectionAuthType AuthType { get; set; }
+        public ConnectionAuthType AuthType { get; internal set; }
 
         /// <summary> Category of the connection. </summary>
         [WirePath("category")]

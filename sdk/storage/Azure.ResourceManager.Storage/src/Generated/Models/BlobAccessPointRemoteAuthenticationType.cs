@@ -12,7 +12,7 @@ using Azure.ResourceManager.Storage;
 namespace Azure.ResourceManager.Storage.Models
 {
     /// <summary> How Azure Storage authenticates to a non-Azure S3-compatible source. </summary>
-    internal readonly partial struct BlobAccessPointRemoteAuthenticationType : IEquatable<BlobAccessPointRemoteAuthenticationType>
+    public readonly partial struct BlobAccessPointRemoteAuthenticationType : IEquatable<BlobAccessPointRemoteAuthenticationType>
     {
         private readonly string _value;
         /// <summary> Authenticate with an S3 access key and secret access key. </summary>

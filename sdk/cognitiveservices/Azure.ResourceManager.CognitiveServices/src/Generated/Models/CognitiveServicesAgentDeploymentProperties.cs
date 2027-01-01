@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> Gets or sets the type of deployment for the agent. </summary>
         [WirePath("deploymentType")]
-        internal AgentDeploymentType DeploymentType { get; set; }
+        public AgentDeploymentType DeploymentType { get; internal set; }
 
         /// <summary> Gets or sets the provisioning state of the agent deployment. </summary>
         [WirePath("provisioningState")]

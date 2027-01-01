@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The source mode of the TLS inspection certificate. </summary>
-        internal TlsInspectionCertificateMode Mode { get; set; }
+        public TlsInspectionCertificateMode Mode { get; internal set; }
     }
 }

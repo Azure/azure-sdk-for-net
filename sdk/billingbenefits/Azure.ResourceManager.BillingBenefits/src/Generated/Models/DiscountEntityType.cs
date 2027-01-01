@@ -12,7 +12,7 @@ using Azure.ResourceManager.BillingBenefits;
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
     /// <summary> This defines whether the entity being created is primary or affiliate. Supported values: primary, affiliate. Validation: Required, must match one of the 2 values. </summary>
-    internal readonly partial struct DiscountEntityType : IEquatable<DiscountEntityType>
+    public readonly partial struct DiscountEntityType : IEquatable<DiscountEntityType>
     {
         private readonly string _value;
         private const string PrimaryValue = "Primary";

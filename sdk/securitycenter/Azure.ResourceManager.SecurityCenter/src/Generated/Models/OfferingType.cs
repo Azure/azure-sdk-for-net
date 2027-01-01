@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> The type of the security offering. </summary>
-    internal readonly partial struct OfferingType : IEquatable<OfferingType>
+    public readonly partial struct OfferingType : IEquatable<OfferingType>
     {
         private readonly string _value;
         /// <summary> CspmMonitorAws. </summary>

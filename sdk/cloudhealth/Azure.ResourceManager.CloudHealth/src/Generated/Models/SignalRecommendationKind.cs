@@ -12,7 +12,7 @@ using Azure.ResourceManager.CloudHealth;
 namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary> Supported signal recommendation kinds. </summary>
-    internal readonly partial struct SignalRecommendationKind : IEquatable<SignalRecommendationKind>
+    public readonly partial struct SignalRecommendationKind : IEquatable<SignalRecommendationKind>
     {
         private readonly string _value;
         /// <summary> Azure Resource Metric recommendation. </summary>

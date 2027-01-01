@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> Managed configuration types. </summary>
-    internal readonly partial struct AkriConnectorTemplateManagedConfigurationType : IEquatable<AkriConnectorTemplateManagedConfigurationType>
+    public readonly partial struct AkriConnectorTemplateManagedConfigurationType : IEquatable<AkriConnectorTemplateManagedConfigurationType>
     {
         private readonly string _value;
         /// <summary> Image Configuration Type. </summary>

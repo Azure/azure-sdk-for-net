@@ -12,7 +12,7 @@ using Azure.ResourceManager.WebPubSub;
 namespace Azure.ResourceManager.WebPubSub.Models
 {
     /// <summary></summary>
-    internal readonly partial struct EventListenerEndpointDiscriminator : IEquatable<EventListenerEndpointDiscriminator>
+    public readonly partial struct EventListenerEndpointDiscriminator : IEquatable<EventListenerEndpointDiscriminator>
     {
         private readonly string _value;
         private const string EventHubValue = "EventHub";

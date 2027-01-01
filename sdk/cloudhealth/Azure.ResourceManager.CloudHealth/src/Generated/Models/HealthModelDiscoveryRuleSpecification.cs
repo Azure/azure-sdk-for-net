@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> Kind of the discovery rule specification. </summary>
-        internal DiscoveryRuleKind Kind { get; set; }
+        public DiscoveryRuleKind Kind { get; internal set; }
     }
 }

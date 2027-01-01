@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The artifact type. </summary>
-        internal AzureArcKubernetesArtifactType ArtifactType { get; set; }
+        public AzureArcKubernetesArtifactType ArtifactType { get; internal set; }
     }
 }

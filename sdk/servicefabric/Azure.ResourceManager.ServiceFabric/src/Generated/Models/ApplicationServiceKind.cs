@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabric;
 namespace Azure.ResourceManager.ServiceFabric.Models
 {
     /// <summary> The kind of service (Stateless or Stateful). </summary>
-    internal readonly partial struct ApplicationServiceKind : IEquatable<ApplicationServiceKind>
+    public readonly partial struct ApplicationServiceKind : IEquatable<ApplicationServiceKind>
     {
         private readonly string _value;
         /// <summary> Indicates the service kind is invalid. All Service Fabric enumerations have the invalid type. The value is zero. </summary>

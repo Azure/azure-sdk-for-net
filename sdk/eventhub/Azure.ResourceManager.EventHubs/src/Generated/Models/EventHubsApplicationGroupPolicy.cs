@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.EventHubs.Models
 
         /// <summary> Application Group Policy types. </summary>
         [WirePath("type")]
-        internal ApplicationGroupPolicyType ApplicationGroupPolicyType { get; set; }
+        public ApplicationGroupPolicyType ApplicationGroupPolicyType { get; internal set; }
     }
 }

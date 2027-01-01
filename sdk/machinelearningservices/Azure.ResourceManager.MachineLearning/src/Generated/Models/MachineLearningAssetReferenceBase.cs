@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of asset reference. </summary>
         [WirePath("referenceType")]
-        internal ReferenceType ReferenceType { get; set; }
+        public ReferenceType ReferenceType { get; internal set; }
     }
 }

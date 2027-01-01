@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> The type of the Security policy to create. </summary>
         [WirePath("type")]
-        internal SecurityPolicyType PolicyType { get; set; }
+        public SecurityPolicyType PolicyType { get; internal set; }
     }
 }

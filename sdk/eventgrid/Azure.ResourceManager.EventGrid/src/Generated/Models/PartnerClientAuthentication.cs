@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Type of client authentication. </summary>
         [WirePath("clientAuthenticationType")]
-        internal PartnerClientAuthenticationType ClientAuthenticationType { get; set; }
+        public PartnerClientAuthenticationType ClientAuthenticationType { get; internal set; }
     }
 }

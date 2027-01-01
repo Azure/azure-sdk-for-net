@@ -44,6 +44,6 @@ namespace Azure.ResourceManager.DataFactory.Models
         public DataFactoryElement<string> Uri { get; set; }
 
         /// <summary> Type of authentication used to connect to the web table source. </summary>
-        internal WebAuthenticationType AuthenticationType { get; set; }
+        public WebAuthenticationType AuthenticationType { get; internal set; }
     }
 }

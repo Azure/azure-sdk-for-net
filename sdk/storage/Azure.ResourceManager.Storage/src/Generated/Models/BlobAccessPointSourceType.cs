@@ -12,7 +12,7 @@ using Azure.ResourceManager.Storage;
 namespace Azure.ResourceManager.Storage.Models
 {
     /// <summary> The type of the non-Azure S3-compatible data source exposed through the Blob Access Point. </summary>
-    internal readonly partial struct BlobAccessPointSourceType : IEquatable<BlobAccessPointSourceType>
+    public readonly partial struct BlobAccessPointSourceType : IEquatable<BlobAccessPointSourceType>
     {
         private readonly string _value;
         /// <summary> NetApp ONTAP. </summary>

@@ -41,8 +41,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
         }
 
-        /// <summary> Gets or sets the TypeName. </summary>
+        /// <summary> Gets the TypeName. </summary>
         [WirePath("typeName")]
-        internal DeliveryRuleConditionParametersType TypeName { get; set; }
+        public DeliveryRuleConditionParametersType TypeName { get; internal set; }
     }
 }

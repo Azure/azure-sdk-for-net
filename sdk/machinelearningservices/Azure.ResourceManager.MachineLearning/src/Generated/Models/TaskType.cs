@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> AutoMLJob Task type. </summary>
-    internal readonly partial struct TaskType : IEquatable<TaskType>
+    public readonly partial struct TaskType : IEquatable<TaskType>
     {
         private readonly string _value;
         /// <summary>

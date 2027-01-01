@@ -12,7 +12,7 @@ using Azure.ResourceManager.Monitor.Workspaces;
 namespace Azure.ResourceManager.Monitor.Workspaces.Models
 {
     /// <summary> The type of update that triggers a notification. </summary>
-    internal readonly partial struct IssueNotificationUpdateType : IEquatable<IssueNotificationUpdateType>
+    public readonly partial struct IssueNotificationUpdateType : IEquatable<IssueNotificationUpdateType>
     {
         private readonly string _value;
         /// <summary> Notification sent when an issue is created. </summary>

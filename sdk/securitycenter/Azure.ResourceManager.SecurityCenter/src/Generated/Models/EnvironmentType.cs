@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> The type of the environment data. </summary>
-    internal readonly partial struct EnvironmentType : IEquatable<EnvironmentType>
+    public readonly partial struct EnvironmentType : IEquatable<EnvironmentType>
     {
         private readonly string _value;
         /// <summary> AwsAccount. </summary>

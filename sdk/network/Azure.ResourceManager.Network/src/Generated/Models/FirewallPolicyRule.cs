@@ -50,6 +50,6 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Rule Type. </summary>
         [WirePath("ruleType")]
-        internal FirewallPolicyRuleType RuleType { get; set; }
+        public FirewallPolicyRuleType RuleType { get; internal set; }
     }
 }

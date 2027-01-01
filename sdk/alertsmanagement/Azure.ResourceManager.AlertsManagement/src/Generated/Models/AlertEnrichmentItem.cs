@@ -62,6 +62,6 @@ namespace Azure.ResourceManager.AlertsManagement.Models
         public string ErrorMessage { get; }
 
         /// <summary> The enrichment type. </summary>
-        internal AlertsManagementType AlertEnrichmentType { get; set; }
+        public AlertsManagementType AlertEnrichmentType { get; internal set; }
     }
 }

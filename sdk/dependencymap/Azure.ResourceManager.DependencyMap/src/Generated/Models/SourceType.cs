@@ -12,7 +12,7 @@ using Azure.ResourceManager.DependencyMap;
 namespace Azure.ResourceManager.DependencyMap.Models
 {
     /// <summary> Source type of the discoverySource. </summary>
-    internal readonly partial struct SourceType : IEquatable<SourceType>
+    public readonly partial struct SourceType : IEquatable<SourceType>
     {
         private readonly string _value;
         /// <summary> OffAzure source type. </summary>

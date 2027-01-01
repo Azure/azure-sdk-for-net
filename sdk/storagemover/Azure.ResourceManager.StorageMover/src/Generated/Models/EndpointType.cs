@@ -12,7 +12,7 @@ using Azure.ResourceManager.StorageMover;
 namespace Azure.ResourceManager.StorageMover.Models
 {
     /// <summary> The Endpoint resource type. </summary>
-    internal readonly partial struct EndpointType : IEquatable<EndpointType>
+    public readonly partial struct EndpointType : IEquatable<EndpointType>
     {
         private readonly string _value;
         private const string AzureStorageBlobContainerValue = "AzureStorageBlobContainer";

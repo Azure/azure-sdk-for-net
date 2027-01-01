@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> The type of the managed configuration. </summary>
-        internal AkriConnectorTemplateManagedConfigurationType ManagedConfigurationType { get; set; }
+        public AkriConnectorTemplateManagedConfigurationType ManagedConfigurationType { get; internal set; }
 
         /// <summary> Allocation settings for the managed configuration. </summary>
         public AkriConnectorTemplateAllocation Allocation { get; set; }

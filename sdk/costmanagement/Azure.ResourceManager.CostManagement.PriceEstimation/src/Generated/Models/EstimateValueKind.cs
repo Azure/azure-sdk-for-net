@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.CostManagement.PriceEstimation.Models
     /// still use one of the five typed variants supported by this API version;
     /// an unrecognized discriminator is rejected.
     /// </summary>
-    internal readonly partial struct EstimateValueKind : IEquatable<EstimateValueKind>
+    public readonly partial struct EstimateValueKind : IEquatable<EstimateValueKind>
     {
         private readonly string _value;
         /// <summary> A JSON string. </summary>

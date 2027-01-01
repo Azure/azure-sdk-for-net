@@ -12,7 +12,7 @@ using Azure.ResourceManager.Cdn;
 namespace Azure.ResourceManager.Cdn.Models
 {
     /// <summary></summary>
-    internal readonly partial struct DeliveryRuleActionParametersType : IEquatable<DeliveryRuleActionParametersType>
+    public readonly partial struct DeliveryRuleActionParametersType : IEquatable<DeliveryRuleActionParametersType>
     {
         private readonly string _value;
         private const string DeliveryRuleUrlRedirectActionParametersValue = "DeliveryRuleUrlRedirectActionParameters";

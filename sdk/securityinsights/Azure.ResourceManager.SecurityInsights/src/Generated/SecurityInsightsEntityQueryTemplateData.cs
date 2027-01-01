@@ -44,6 +44,6 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> The kind of the entity query template. </summary>
         [WirePath("kind")]
-        internal EntityQueryTemplateKind Kind { get; set; }
+        public EntityQueryTemplateKind Kind { get; internal set; }
     }
 }

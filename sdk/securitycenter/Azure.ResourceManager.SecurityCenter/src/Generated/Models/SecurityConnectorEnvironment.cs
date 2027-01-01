@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The type of the environment data. </summary>
-        internal EnvironmentType EnvironmentType { get; set; }
+        public EnvironmentType EnvironmentType { get; internal set; }
     }
 }

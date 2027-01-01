@@ -12,7 +12,7 @@ using Azure.ResourceManager.HybridNetwork;
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary> The resource reference arm id type. </summary>
-    internal readonly partial struct IdType : IEquatable<IdType>
+    public readonly partial struct IdType : IEquatable<IdType>
     {
         private readonly string _value;
         private const string UnknownValue = "Unknown";

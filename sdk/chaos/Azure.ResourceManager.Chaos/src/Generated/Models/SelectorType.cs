@@ -12,7 +12,7 @@ using Azure.ResourceManager.Chaos;
 namespace Azure.ResourceManager.Chaos.Models
 {
     /// <summary> Enum of the selector type. </summary>
-    internal readonly partial struct SelectorType : IEquatable<SelectorType>
+    public readonly partial struct SelectorType : IEquatable<SelectorType>
     {
         private readonly string _value;
         /// <summary> List selector type. </summary>

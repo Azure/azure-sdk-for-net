@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> There can be multiple identifiers of different type per alert, this field specify the identifier type. </summary>
-    internal readonly partial struct ResourceIdentifierType : IEquatable<ResourceIdentifierType>
+    public readonly partial struct ResourceIdentifierType : IEquatable<ResourceIdentifierType>
     {
         private readonly string _value;
         /// <summary> AzureResource. </summary>

@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Commerce.Models
         }
 
         /// <summary> Name of the offer term. </summary>
-        internal OfferTermInfoName Name { get; set; }
+        public OfferTermInfoName Name { get; internal set; }
 
         /// <summary> Indicates the date from which the offer term is effective. </summary>
         public DateTimeOffset? EffectiveOn { get; }

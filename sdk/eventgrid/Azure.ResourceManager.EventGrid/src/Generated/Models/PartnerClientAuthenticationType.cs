@@ -12,7 +12,7 @@ using Azure.ResourceManager.EventGrid;
 namespace Azure.ResourceManager.EventGrid.Models
 {
     /// <summary> Type of client authentication. </summary>
-    internal readonly partial struct PartnerClientAuthenticationType : IEquatable<PartnerClientAuthenticationType>
+    public readonly partial struct PartnerClientAuthenticationType : IEquatable<PartnerClientAuthenticationType>
     {
         private readonly string _value;
         /// <summary> AzureAD. </summary>

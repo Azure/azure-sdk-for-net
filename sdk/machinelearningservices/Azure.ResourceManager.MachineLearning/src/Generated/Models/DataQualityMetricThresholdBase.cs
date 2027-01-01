@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the data type of the metric threshold. </summary>
         [WirePath("dataType")]
-        internal MonitoringFeatureDataType DataType { get; set; }
+        public MonitoringFeatureDataType DataType { get; internal set; }
 
         /// <summary> The threshold value. If null, a default value will be set depending on the selected metric. </summary>
         [WirePath("threshold")]

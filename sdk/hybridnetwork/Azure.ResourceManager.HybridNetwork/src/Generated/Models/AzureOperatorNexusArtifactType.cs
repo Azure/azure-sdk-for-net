@@ -12,7 +12,7 @@ using Azure.ResourceManager.HybridNetwork;
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary> The artifact type. </summary>
-    internal readonly partial struct AzureOperatorNexusArtifactType : IEquatable<AzureOperatorNexusArtifactType>
+    public readonly partial struct AzureOperatorNexusArtifactType : IEquatable<AzureOperatorNexusArtifactType>
     {
         private readonly string _value;
         private const string UnknownValue = "Unknown";

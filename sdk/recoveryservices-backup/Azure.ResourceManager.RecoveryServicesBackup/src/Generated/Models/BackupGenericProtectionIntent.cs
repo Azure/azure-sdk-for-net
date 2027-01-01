@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         }
 
         /// <summary> backup protectionIntent type. </summary>
-        internal ProtectionIntentItemType ProtectionIntentItemType { get; set; }
+        public ProtectionIntentItemType ProtectionIntentItemType { get; internal set; }
 
         /// <summary> Type of backup management for the backed up item. </summary>
         public BackupManagementType? BackupManagementType { get; set; }

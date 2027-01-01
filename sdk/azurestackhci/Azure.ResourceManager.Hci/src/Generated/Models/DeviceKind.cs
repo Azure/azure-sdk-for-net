@@ -12,7 +12,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Edge device kind. </summary>
-    internal readonly partial struct DeviceKind : IEquatable<DeviceKind>
+    public readonly partial struct DeviceKind : IEquatable<DeviceKind>
     {
         private readonly string _value;
         /// <summary> Arc-enabled edge device with HCI OS. </summary>

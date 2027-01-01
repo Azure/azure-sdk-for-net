@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Monitor compute type enum. </summary>
-    internal readonly partial struct MonitorComputeType : IEquatable<MonitorComputeType>
+    public readonly partial struct MonitorComputeType : IEquatable<MonitorComputeType>
     {
         private readonly string _value;
         /// <summary> Serverless Spark compute. </summary>

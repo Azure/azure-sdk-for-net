@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The resource reference arm id type. </summary>
-        internal IdType IdType { get; set; }
+        public IdType IdType { get; internal set; }
     }
 }

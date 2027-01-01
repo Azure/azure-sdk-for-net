@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> The multi cloud account's membership type in the organization. </summary>
-    internal readonly partial struct OrganizationMembershipType : IEquatable<OrganizationMembershipType>
+    public readonly partial struct OrganizationMembershipType : IEquatable<OrganizationMembershipType>
     {
         private readonly string _value;
         /// <summary> Member. </summary>

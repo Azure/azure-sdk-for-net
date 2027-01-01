@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> The kind of operation. </summary>
-        internal RescheduleOperationConstraintKind Kind { get; set; }
+        public RescheduleOperationConstraintKind Kind { get; internal set; }
     }
 }

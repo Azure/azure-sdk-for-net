@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The type of the automation rule action. </summary>
         [WirePath("actionType")]
-        internal ActionType ActionType { get; set; }
+        public ActionType ActionType { get; internal set; }
     }
 }

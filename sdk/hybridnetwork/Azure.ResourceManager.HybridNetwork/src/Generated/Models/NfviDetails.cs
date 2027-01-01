@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string Name { get; set; }
 
         /// <summary> The NFVI type. </summary>
-        internal NfviType NfviType { get; set; }
+        public NfviType NfviType { get; internal set; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Type of network adapter job operation. </summary>
-    internal readonly partial struct NetworkAdapterJobType : IEquatable<NetworkAdapterJobType>
+    public readonly partial struct NetworkAdapterJobType : IEquatable<NetworkAdapterJobType>
     {
         private readonly string _value;
         /// <summary> Apply configuration to the network adapter. </summary>

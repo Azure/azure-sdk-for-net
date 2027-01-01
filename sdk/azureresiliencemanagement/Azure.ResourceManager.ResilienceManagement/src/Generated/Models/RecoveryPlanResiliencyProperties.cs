@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> The resiliency type represented by these properties. </summary>
-        internal ResiliencyType ResiliencyType { get; set; }
+        public ResiliencyType ResiliencyType { get; internal set; }
     }
 }

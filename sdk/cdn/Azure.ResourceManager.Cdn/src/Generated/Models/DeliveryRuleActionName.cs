@@ -12,7 +12,7 @@ using Azure.ResourceManager.Cdn;
 namespace Azure.ResourceManager.Cdn.Models
 {
     /// <summary> The name of the action for the delivery rule. </summary>
-    internal readonly partial struct DeliveryRuleActionName : IEquatable<DeliveryRuleActionName>
+    public readonly partial struct DeliveryRuleActionName : IEquatable<DeliveryRuleActionName>
     {
         private readonly string _value;
         private const string CacheExpirationValue = "CacheExpiration";

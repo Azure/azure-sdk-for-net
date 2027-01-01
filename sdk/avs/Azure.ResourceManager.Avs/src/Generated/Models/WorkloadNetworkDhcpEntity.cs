@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> Type of DHCP: SERVER or RELAY. </summary>
-        internal DhcpTypeEnum DhcpType { get; set; }
+        public DhcpTypeEnum DhcpType { get; internal set; }
 
         /// <summary> Display name of the DHCP entity. </summary>
         public string DisplayName { get; set; }

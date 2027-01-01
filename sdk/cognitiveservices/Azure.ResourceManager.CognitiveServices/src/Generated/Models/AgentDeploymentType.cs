@@ -12,7 +12,7 @@ using Azure.ResourceManager.CognitiveServices;
 namespace Azure.ResourceManager.CognitiveServices.Models
 {
     /// <summary> Specifies the type of deployment for an agent, indicating how the underlying compute and network infrastructure is managed. </summary>
-    internal readonly partial struct AgentDeploymentType : IEquatable<AgentDeploymentType>
+    public readonly partial struct AgentDeploymentType : IEquatable<AgentDeploymentType>
     {
         private readonly string _value;
         /// <summary> The underlying infra is managed by the platform in the deployer's subscription. </summary>

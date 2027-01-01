@@ -12,7 +12,7 @@ using Azure.ResourceManager.HybridNetwork;
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary> The artifact type. </summary>
-    internal readonly partial struct AzureArcKubernetesArtifactType : IEquatable<AzureArcKubernetesArtifactType>
+    public readonly partial struct AzureArcKubernetesArtifactType : IEquatable<AzureArcKubernetesArtifactType>
     {
         private readonly string _value;
         private const string UnknownValue = "Unknown";

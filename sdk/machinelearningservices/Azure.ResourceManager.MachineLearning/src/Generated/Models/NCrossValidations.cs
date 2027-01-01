@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Mode for determining N-Cross validations. </summary>
         [WirePath("mode")]
-        internal NCrossValidationsMode Mode { get; set; }
+        public NCrossValidationsMode Mode { get; internal set; }
     }
 }

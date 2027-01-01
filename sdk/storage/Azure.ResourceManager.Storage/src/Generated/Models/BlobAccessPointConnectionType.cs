@@ -12,7 +12,7 @@ using Azure.ResourceManager.Storage;
 namespace Azure.ResourceManager.Storage.Models
 {
     /// <summary> The connection type used to reach a non-Azure backing data source. </summary>
-    internal readonly partial struct BlobAccessPointConnectionType : IEquatable<BlobAccessPointConnectionType>
+    public readonly partial struct BlobAccessPointConnectionType : IEquatable<BlobAccessPointConnectionType>
     {
         private readonly string _value;
         /// <summary> Connect directly to a public or otherwise routable endpoint. </summary>

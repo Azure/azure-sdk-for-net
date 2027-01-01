@@ -67,6 +67,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public DeploymentResourceIdReference ConfigurationGroupSchemaResourceReference { get; set; }
 
         /// <summary> The value which indicates if configuration values are secrets. </summary>
-        internal ConfigurationGroupValueConfigurationType ConfigurationType { get; set; }
+        public ConfigurationGroupValueConfigurationType ConfigurationType { get; internal set; }
     }
 }

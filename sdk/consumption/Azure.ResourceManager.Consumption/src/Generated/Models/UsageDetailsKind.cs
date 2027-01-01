@@ -12,7 +12,7 @@ using Azure.ResourceManager.Consumption;
 namespace Azure.ResourceManager.Consumption.Models
 {
     /// <summary> Specifies the kind of usage details. </summary>
-    internal readonly partial struct UsageDetailsKind : IEquatable<UsageDetailsKind>
+    public readonly partial struct UsageDetailsKind : IEquatable<UsageDetailsKind>
     {
         private readonly string _value;
         private const string LegacyValue = "legacy";

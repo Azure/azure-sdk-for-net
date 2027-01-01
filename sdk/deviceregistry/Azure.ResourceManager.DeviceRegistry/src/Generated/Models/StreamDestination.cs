@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Target destination. </summary>
-        internal StreamDestinationTarget? Target { get; set; }
+        public StreamDestinationTarget? Target { get; internal set; }
     }
 }

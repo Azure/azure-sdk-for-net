@@ -12,7 +12,7 @@ using Azure.ResourceManager.EventHubs;
 namespace Azure.ResourceManager.EventHubs.Models
 {
     /// <summary> Application Group Policy types. </summary>
-    internal readonly partial struct ApplicationGroupPolicyType : IEquatable<ApplicationGroupPolicyType>
+    public readonly partial struct ApplicationGroupPolicyType : IEquatable<ApplicationGroupPolicyType>
     {
         private readonly string _value;
         private const string ThrottlingPolicyValue = "ThrottlingPolicy";

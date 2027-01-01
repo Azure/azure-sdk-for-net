@@ -12,7 +12,7 @@ using Azure.ResourceManager.Network;
 namespace Azure.ResourceManager.Network.Models
 {
     /// <summary> Whether the rule is custom or default. </summary>
-    internal readonly partial struct EffectiveAdminRuleKind : IEquatable<EffectiveAdminRuleKind>
+    public readonly partial struct EffectiveAdminRuleKind : IEquatable<EffectiveAdminRuleKind>
     {
         private readonly string _value;
         /// <summary> Custom. </summary>

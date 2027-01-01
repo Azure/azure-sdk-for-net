@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the action type of the schedule. </summary>
         [WirePath("actionType")]
-        internal ScheduleActionType ActionType { get; set; }
+        public ScheduleActionType ActionType { get; internal set; }
     }
 }

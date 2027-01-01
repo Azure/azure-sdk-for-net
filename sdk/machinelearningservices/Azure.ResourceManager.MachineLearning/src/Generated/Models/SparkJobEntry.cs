@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Type of the job's entry point. </summary>
         [WirePath("sparkJobEntryType")]
-        internal SparkJobEntryType SparkJobEntryType { get; set; }
+        public SparkJobEntryType SparkJobEntryType { get; internal set; }
     }
 }

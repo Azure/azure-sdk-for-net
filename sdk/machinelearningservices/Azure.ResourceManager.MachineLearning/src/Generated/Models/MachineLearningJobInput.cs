@@ -57,6 +57,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of job. </summary>
         [WirePath("jobInputType")]
-        internal JobInputType JobInputType { get; set; }
+        public JobInputType JobInputType { get; internal set; }
     }
 }

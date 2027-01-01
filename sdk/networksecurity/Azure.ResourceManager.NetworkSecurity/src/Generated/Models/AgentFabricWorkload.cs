@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The workload type. </summary>
-        internal WorkloadType Type { get; set; }
+        public WorkloadType Type { get; internal set; }
 
         /// <summary>
         /// The unique identifier (GUID) assigned to the member when it is created. For most workload

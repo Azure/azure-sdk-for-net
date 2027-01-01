@@ -12,7 +12,7 @@ using Azure.ResourceManager.Billing.Trust;
 namespace Azure.ResourceManager.Billing.Trust.Models
 {
     /// <summary> The kind of rule. Additional kinds may be added in future API versions. </summary>
-    internal readonly partial struct RuleKind : IEquatable<RuleKind>
+    public readonly partial struct RuleKind : IEquatable<RuleKind>
     {
         private readonly string _value;
         /// <summary> Education qualification rule. Verifies education-domain ownership for the billing account. </summary>

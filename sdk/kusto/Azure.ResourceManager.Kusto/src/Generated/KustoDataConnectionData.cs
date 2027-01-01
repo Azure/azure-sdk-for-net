@@ -55,6 +55,6 @@ namespace Azure.ResourceManager.Kusto
 
         /// <summary> Kind of the endpoint for the data connection. </summary>
         [WirePath("kind")]
-        internal DataConnectionKind Kind { get; set; }
+        public DataConnectionKind Kind { get; internal set; }
     }
 }

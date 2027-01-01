@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Authorization.Models
 
         /// <summary> The type of rule. </summary>
         [WirePath("ruleType")]
-        internal RoleManagementPolicyRuleType RuleType { get; set; }
+        public RoleManagementPolicyRuleType RuleType { get; internal set; }
 
         /// <summary> The target of the current rule. </summary>
         [WirePath("target")]

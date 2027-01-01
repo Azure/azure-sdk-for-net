@@ -12,7 +12,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Job Type supported for disk operations. </summary>
-    internal readonly partial struct DiskJobType : IEquatable<DiskJobType>
+    public readonly partial struct DiskJobType : IEquatable<DiskJobType>
     {
         private readonly string _value;
         /// <summary> Job to create a volume on the disk. </summary>

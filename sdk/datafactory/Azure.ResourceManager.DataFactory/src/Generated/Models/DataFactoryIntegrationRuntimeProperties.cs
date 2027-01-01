@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Type of integration runtime. </summary>
-        internal IntegrationRuntimeType IntegrationRuntimeType { get; set; }
+        public IntegrationRuntimeType IntegrationRuntimeType { get; internal set; }
 
         /// <summary> Integration runtime description. </summary>
         public string Description { get; set; }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> Placement Policy type. </summary>
-    internal readonly partial struct PlacementPolicyType : IEquatable<PlacementPolicyType>
+    public readonly partial struct PlacementPolicyType : IEquatable<PlacementPolicyType>
     {
         private readonly string _value;
         private const string VmVmValue = "VmVm";

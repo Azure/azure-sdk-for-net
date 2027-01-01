@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Target rolling windows size mode. </summary>
-    internal readonly partial struct TargetRollingWindowSizeMode : IEquatable<TargetRollingWindowSizeMode>
+    public readonly partial struct TargetRollingWindowSizeMode : IEquatable<TargetRollingWindowSizeMode>
     {
         private readonly string _value;
         /// <summary> Determine rolling windows size automatically. </summary>

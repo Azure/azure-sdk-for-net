@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The kind of the TI object. </summary>
-    internal readonly partial struct TiObjectKind : IEquatable<TiObjectKind>
+    public readonly partial struct TiObjectKind : IEquatable<TiObjectKind>
     {
         private readonly string _value;
         /// <summary> A TI object that represents an attack pattern. </summary>

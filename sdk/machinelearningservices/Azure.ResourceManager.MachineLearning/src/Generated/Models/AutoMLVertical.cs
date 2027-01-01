@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Task type for AutoMLJob. </summary>
         [WirePath("taskType")]
-        internal TaskType TaskType { get; set; }
+        public TaskType TaskType { get; internal set; }
 
         /// <summary> [Required] Training data input. </summary>
         [WirePath("trainingData")]

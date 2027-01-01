@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> The type of file share config, eg: Mount/CreateAndMount/Skip. </summary>
-        internal FileShareConfigurationType ConfigurationType { get; set; }
+        public FileShareConfigurationType ConfigurationType { get; internal set; }
     }
 }

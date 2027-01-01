@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> The source of the database: Use `None` for creating a new database. The default is `None`. </summary>
-        internal DBSystemSourceType? Source { get; set; }
+        public DBSystemSourceType? Source { get; internal set; }
 
         /// <summary> dbSystem provisioning state. </summary>
         public OracleDatabaseProvisioningState? ProvisioningState { get; }

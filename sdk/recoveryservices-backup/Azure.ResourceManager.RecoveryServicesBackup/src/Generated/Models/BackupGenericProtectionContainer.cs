@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         /// Windows 4. Azure SQL instance is AzureSqlContainer. 5. Storage containers is StorageContainer. 6. Azure workload
         /// Backup is VMAppContainer
         /// </summary>
-        internal ProtectableContainerType ContainerType { get; set; }
+        public ProtectableContainerType ContainerType { get; internal set; }
 
         /// <summary> Type of the protectable object associated with this container. </summary>
         public string ProtectableObjectType { get; set; }

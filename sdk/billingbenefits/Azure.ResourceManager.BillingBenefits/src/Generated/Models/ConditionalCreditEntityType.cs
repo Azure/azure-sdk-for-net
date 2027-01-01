@@ -12,7 +12,7 @@ using Azure.ResourceManager.BillingBenefits;
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
     /// <summary> Type of conditional credit entity. </summary>
-    internal readonly partial struct ConditionalCreditEntityType : IEquatable<ConditionalCreditEntityType>
+    public readonly partial struct ConditionalCreditEntityType : IEquatable<ConditionalCreditEntityType>
     {
         private readonly string _value;
         private const string PrimaryValue = "Primary";

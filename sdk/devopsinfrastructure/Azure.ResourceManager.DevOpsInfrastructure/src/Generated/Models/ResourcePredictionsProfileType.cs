@@ -12,7 +12,7 @@ using Azure.ResourceManager.DevOpsInfrastructure;
 namespace Azure.ResourceManager.DevOpsInfrastructure.Models
 {
     /// <summary> Determines how the stand-by scheme should be provided. </summary>
-    internal readonly partial struct ResourcePredictionsProfileType : IEquatable<ResourcePredictionsProfileType>
+    public readonly partial struct ResourcePredictionsProfileType : IEquatable<ResourcePredictionsProfileType>
     {
         private readonly string _value;
         /// <summary> Customer provides the stand-by agent scheme. </summary>

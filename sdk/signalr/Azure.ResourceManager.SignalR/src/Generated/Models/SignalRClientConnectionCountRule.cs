@@ -36,8 +36,8 @@ namespace Azure.ResourceManager.SignalR.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
+        /// <summary> Gets the Type. </summary>
         [WirePath("type")]
-        internal ClientConnectionCountRuleDiscriminator Type { get; set; }
+        public ClientConnectionCountRuleDiscriminator Type { get; internal set; }
     }
 }

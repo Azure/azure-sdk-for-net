@@ -12,7 +12,7 @@ using Azure.ResourceManager.DeviceRegistry;
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary> The set of supported event destinations for an asset. </summary>
-    internal readonly partial struct EventDestinationTarget : IEquatable<EventDestinationTarget>
+    public readonly partial struct EventDestinationTarget : IEquatable<EventDestinationTarget>
     {
         private readonly string _value;
         /// <summary> MQTT target. </summary>

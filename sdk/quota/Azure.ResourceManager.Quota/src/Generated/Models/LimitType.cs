@@ -12,7 +12,7 @@ using Azure.ResourceManager.Quota;
 namespace Azure.ResourceManager.Quota.Models
 {
     /// <summary> The limit object type. </summary>
-    internal readonly partial struct LimitType : IEquatable<LimitType>
+    public readonly partial struct LimitType : IEquatable<LimitType>
     {
         private readonly string _value;
         private const string LimitValueValue = "LimitValue";

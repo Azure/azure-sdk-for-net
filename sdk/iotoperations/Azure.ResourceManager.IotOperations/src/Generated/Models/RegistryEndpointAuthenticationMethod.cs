@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> The authentication method. </summary>
-    internal readonly partial struct RegistryEndpointAuthenticationMethod : IEquatable<RegistryEndpointAuthenticationMethod>
+    public readonly partial struct RegistryEndpointAuthenticationMethod : IEquatable<RegistryEndpointAuthenticationMethod>
     {
         private readonly string _value;
         /// <summary> SystemAssignedManagedIdentity type. </summary>

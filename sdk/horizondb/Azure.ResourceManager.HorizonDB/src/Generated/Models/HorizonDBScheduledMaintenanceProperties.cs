@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> Specifies whether scheduled maintenance is managed by the system or by the user. </summary>
-        internal HorizonDBScheduledMaintenanceManagementType MaintenanceManagementType { get; set; }
+        public HorizonDBScheduledMaintenanceManagementType MaintenanceManagementType { get; internal set; }
     }
 }
