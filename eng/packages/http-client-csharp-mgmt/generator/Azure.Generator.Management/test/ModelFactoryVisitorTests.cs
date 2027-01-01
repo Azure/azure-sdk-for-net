@@ -3,6 +3,9 @@
 
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
@@ -513,6 +516,212 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(modelFactory.Methods[0].Signature.Name, Is.EqualTo("TestModel"));
         }
 
+        [TestCase("none")]
+        [TestCase("generated")]
+        [TestCase("custom")]
+        public void RestoredFactoryPreservesOptionalCallsOnlyWithoutCompetingOverloads(string competitor)
+        {
+            var inputModel = InputFactory.Model("TestModel",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [InputFactory.Property("value", InputPrimitiveType.String)]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel],
+                configurationJson: """{"package-name":"Samples"}""");
+            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var historical = new TestModelFactoryView(factory.Name);
+            var signature = new MethodSignature("TestModel", $"Creates a test model.",
+                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static, model.Type, $"A test model.",
+                [new ParameterProvider("value", $"Value.", typeof(string), Default)],
+                [new AttributeStatement(typeof(ObsoleteAttribute), Literal("Historical factory."))]);
+            historical.MethodsToBuild = [new MethodProvider(signature, MethodBodyStatement.Empty, historical)];
+            ModelTestHelper.SetLastContractView(factory, historical);
+            var competingSignature = new MethodSignature("TestModel", $"Creates a test model.",
+                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static, model.Type, $"A test model.",
+                [
+                    new ParameterProvider("value", $"Value.", typeof(string), Default),
+                    new ParameterProvider("count", $"Count.", typeof(int?), Default)
+                ]);
+            factory.Update(methods: competitor == "generated"
+                ? [new MethodProvider(competingSignature, MethodBodyStatement.Empty, factory)] : []);
+            if (competitor == "custom")
+            {
+                var custom = new TestModelFactoryView(factory.Name);
+                custom.MethodsToBuild = [new MethodProvider(competingSignature, MethodBodyStatement.Empty, custom)];
+                ManagementMockHelpers.SetCustomCodeView(factory, custom);
+            }
+
+            var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
+                "VisitType", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [factory]);
+            var restored = factory.Methods.Single(method => method.Signature.Parameters.Count == 1);
+            Assert.Multiple(() =>
+            {
+                Assert.That(restored.Signature.Parameters.Single().DefaultValue is not null, Is.EqualTo(competitor == "none"));
+                Assert.That(Management.Visitors.ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(restored),
+                    Is.EqualTo(competitor != "none"));
+                Assert.That(restored.Signature.Attributes, Does.Contain(signature.Attributes.Single()),
+                    "Restoration must retain historical attributes in either case.");
+                Assert.That(signature.Parameters.Single().DefaultValue, Is.SameAs(Default));
+            });
+
+            var generated = new TypeProviderWriter(factory).Write().Content;
+            var root = CSharpSyntaxTree.ParseText(generated).GetRoot();
+            root = root.ReplaceNodes(root.DescendantNodes().OfType<MethodDeclarationSyntax>(),
+                (method, _) => method.WithBody(null)
+                    .WithExpressionBody(SyntaxFactory.ArrowExpressionClause(SyntaxFactory.LiteralExpression(SyntaxKind.DefaultLiteralExpression)))
+                    .WithSemicolonToken(SyntaxFactory.Token(SyntaxKind.SemicolonToken)));
+            var customSource = competitor == "custom"
+                ? $"namespace {factory.Type.Namespace} {{ public static partial class {factory.Name} {{ public static global::Samples.Models.TestModel TestModel(string value = default, int? count = default) => default; }} }}"
+                : "";
+            var compilation = Helpers.BuildCompilation(
+            [
+                ("Factory.cs", root.ToFullString()),
+                ("Custom.cs", customSource),
+                ("Callers.cs", $$"""
+                namespace Samples.Models { public class TestModel { } }
+                public class Caller
+                {
+                    public object Omitted() => {{factory.Type.FullyQualifiedName}}.TestModel();
+                    public object Supplied() => {{factory.Type.FullyQualifiedName}}.TestModel("value");
+                }
+                """)
+            ]);
+            Assert.That(compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error), Is.Empty,
+                "Compile actual restored signatures to catch missing defaults and ambiguous omitted-argument calls.");
+        }
+
+        [TestCase(true, "none")]
+        [TestCase(false, "none")]
+        [TestCase(true, "suppressed")]
+        [TestCase(false, "suppressed")]
+        [TestCase(false, "generated")]
+        [TestCase(false, "custom")]
+        public void RestoredFactoryPreservesRealLastContractVisibility(bool historicallyHidden, string competitor)
+        {
+            var inputModel = InputFactory.Model("TestModel",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [InputFactory.Property("value", InputPrimitiveType.String)]);
+            var historicalAttribute = historicallyHidden
+                ? "[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]"
+                : "";
+            var historicalDefault = historicallyHidden ? "" : " = default";
+            var customization = competitor switch
+            {
+                "suppressed" => """
+                    namespace Samples
+                    {
+                        [System.AttributeUsage(System.AttributeTargets.Class, AllowMultiple = true)]
+                        internal sealed class CodeGenSuppressAttribute : System.Attribute
+                        {
+                            public CodeGenSuppressAttribute(string name, params System.Type[] parameterTypes) { }
+                        }
+                        [CodeGenSuppress("TestModel", typeof(string))]
+                        public static partial class SamplesModelFactory { }
+                    }
+                    """,
+                "custom" => """
+                    namespace Samples
+                    {
+                        public static partial class SamplesModelFactory
+                        {
+                            public static Samples.Models.TestModel TestModel(string value = default) => default;
+                        }
+                    }
+                    """,
+                _ => ""
+            };
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [inputModel],
+                configurationJson: """{"package-name":"Samples"}""",
+                customizationCompilation: () => customization.Length == 0 ? null : Helpers.BuildCompilation(
+                [
+                    ("Customization.cs", customization),
+                    ("Model.cs", "namespace Samples.Models { public partial class TestModel { } }")
+                ]),
+                lastContractCompilation: () => Helpers.BuildCompilation(
+                [
+                    ("LastContract.cs", $$"""
+                    namespace Samples.Models { public partial class TestModel { } }
+                    namespace Samples
+                    {
+                        public static partial class SamplesModelFactory
+                        {
+                            {{historicalAttribute}}
+                            public static Samples.Models.TestModel TestModel(int? value{{historicalDefault}}) => default;
+                        }
+                    }
+                    """)
+                ]));
+            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
+            model.Update(@namespace: "Samples.Models");
+            var factory = plugin.Object.TypeFactory.CreateModelFactory([inputModel]);
+            Assert.That(factory.LastContractView, Is.Not.Null);
+            if (competitor == "none")
+            {
+                factory.Update(methods: []);
+            }
+            else if (competitor == "suppressed")
+            {
+                Assert.That(factory.Methods, Is.Empty, "The actual custom attribute must suppress the current string overload.");
+                Assert.That(factory.CustomCodeView!.Methods, Is.Empty, "A suppression is not a custom competing factory.");
+            }
+
+            var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
+                "VisitType", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [factory]);
+            var restored = factory.Methods.Single(method => method.Signature.Parameters.Single().Type.IsValueType);
+            var hasCompetitor = competitor is "generated" or "custom";
+            Assert.Multiple(() =>
+            {
+                Assert.That(Management.Visitors.ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(restored),
+                    Is.EqualTo(historicallyHidden || hasCompetitor));
+                Assert.That(restored.Signature.Parameters.Single().DefaultValue is not null,
+                    Is.EqualTo(!historicallyHidden && !hasCompetitor));
+                Assert.That(factory.Methods.Count + (factory.CustomCodeView?.Methods.Count ?? 0),
+                    Is.EqualTo(hasCompetitor ? 2 : 1));
+            });
+
+            var generated = new TypeProviderWriter(factory).Write().Content;
+            var root = CSharpSyntaxTree.ParseText(generated).GetRoot();
+            root = root.ReplaceNodes(root.DescendantNodes().OfType<MethodDeclarationSyntax>(),
+                (method, _) => method.WithBody(null)
+                    .WithExpressionBody(SyntaxFactory.ArrowExpressionClause(SyntaxFactory.LiteralExpression(SyntaxKind.DefaultLiteralExpression)))
+                    .WithSemicolonToken(SyntaxFactory.Token(SyntaxKind.SemicolonToken)));
+            var omittedCall = !historicallyHidden || hasCompetitor
+                ? $"public object Omitted() => {factory.Type.FullyQualifiedName}.TestModel();"
+                : "";
+            var compilation = Helpers.BuildCompilation(
+            [
+                ("Factory.cs", root.ToFullString()),
+                ("Customization.cs", customization),
+                ("Callers.cs", $$"""
+                namespace Samples.Models { public partial class TestModel { } }
+                public class Caller
+                {
+                    {{omittedCall}}
+                    public object Supplied() => {{factory.Type.FullyQualifiedName}}.TestModel((int?)1);
+                }
+                """)
+            ]);
+            using var assembly = new MemoryStream();
+            var result = compilation.Emit(assembly);
+            Assert.That(result.Success, Is.True, string.Join(Environment.NewLine, result.Diagnostics));
+            var methodSymbol = compilation.GetTypeByMetadataName(factory.Type.FullyQualifiedName)!
+                .GetMembers("TestModel").OfType<IMethodSymbol>().Single(method => method.Parameters.Single().Type.IsValueType);
+            var visibility = methodSymbol.GetAttributes().SingleOrDefault(attribute =>
+                attribute.AttributeClass?.ToDisplayString() == typeof(System.ComponentModel.EditorBrowsableAttribute).FullName);
+            Assert.That(visibility is not null, Is.EqualTo(historicallyHidden || hasCompetitor));
+            if (visibility is not null)
+            {
+                var argument = visibility.ConstructorArguments.Single();
+                Assert.Multiple(() =>
+                {
+                    Assert.That(argument.Kind, Is.EqualTo(TypedConstantKind.Enum));
+                    Assert.That(argument.Value, Is.EqualTo((int)System.ComponentModel.EditorBrowsableState.Never));
+                });
+            }
+        }
+
         [Test]
         public void RestoresMissingLastContractFactoryMethodsForSdkModels()
         {
@@ -546,10 +755,9 @@ namespace Azure.Generator.Mgmt.Tests
 
             Assert.That(modelFactory.Methods, Has.Count.EqualTo(1));
             Assert.That(modelFactory.Methods[0].Signature.Name, Is.EqualTo("TestModel"));
-            Assert.That(Management.Visitors.ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(modelFactory.Methods[0]), Is.True);
+            Assert.That(Management.Visitors.ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(modelFactory.Methods[0]), Is.False);
             var rendered = new TypeProviderWriter(modelFactory).Write().Content;
-            Assert.That(rendered, Does.Contain("EditorBrowsable"));
-            Assert.That(rendered, Does.Contain("EditorBrowsableState.Never"));
+            Assert.That(rendered, Does.Not.Contain("EditorBrowsable"));
             Assert.That(rendered, Does.Contain("return new global::Samples.Models.TestModel"));
         }
 
@@ -589,13 +797,20 @@ namespace Azure.Generator.Mgmt.Tests
             var lastContractView = new TestModelFactoryView(modelFactory.Name);
             lastContractView.MethodsToBuild = [new MethodProvider(previousSignature, MethodBodyStatement.Empty, lastContractView)];
             ModelTestHelper.SetLastContractView(modelFactory, lastContractView);
-            modelFactory.Update(methods: []);
+            var currentSignature = new MethodSignature(
+                previousSignature.Name, previousSignature.Description, previousSignature.Modifiers,
+                previousSignature.ReturnType, previousSignature.ReturnDescription,
+                [
+                    new ParameterProvider("value", $"Current value.", typeof(string), Default),
+                    new ParameterProvider("count", $"Current count.", typeof(int?), Default)
+                ]);
+            modelFactory.Update(methods: [new MethodProvider(currentSignature, MethodBodyStatement.Empty, modelFactory)]);
 
             var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
                 "VisitType", BindingFlags.NonPublic | BindingFlags.Instance)!;
             visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
 
-            var restoredMethod = modelFactory.Methods.Single();
+            var restoredMethod = modelFactory.Methods.Single(method => method.Signature.Parameters.Count == 1);
             var restoredParameter = restoredMethod.Signature.Parameters.Single();
             Assert.Multiple(() =>
             {

@@ -68,6 +68,7 @@ namespace Azure.Generator.Management.Visitors
             }
 
             var customMethods = modelFactory.CustomCodeView?.Methods ?? [];
+            var restoredOverloads = new List<(MethodProvider Method, MethodSignature PreviousSignature)>();
             foreach (var previousMethod in previousMethods)
             {
                 var returnType = previousMethod.Signature.ReturnType;
@@ -96,13 +97,28 @@ namespace Azure.Generator.Management.Visitors
                 }
                 else
                 {
+                    restoredOverloads.Add((restoredMethod, previousMethod.Signature));
+                    updatedMethods.Add(restoredMethod);
+                }
+            }
+
+            foreach (var (restoredMethod, previousSignature) in restoredOverloads)
+            {
+                var hasCompetingOverload = updatedMethods.Any(method => !ReferenceEquals(method, restoredMethod)
+                        && method.Signature.Name == previousSignature.Name)
+                    || customMethods.Any(method => method.Signature.Name == previousSignature.Name);
+                if (!hasCompetingOverload)
+                {
+                    restoredMethod.Signature.Update(attributes: previousSignature.Attributes);
+                }
+                else
+                {
                     // Hidden compatibility overloads require every argument (TypeSpec #11832).
-                    // Preserve defaults only for the visible-primary replacement above.
+                    // A sole restored primary retains its historical defaults and visibility.
                     foreach (var parameter in restoredMethod.Signature.Parameters)
                     {
                         parameter.DefaultValue = null;
                     }
-                    updatedMethods.Add(restoredMethod);
                 }
             }
         }

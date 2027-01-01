@@ -96,7 +96,8 @@ describe("collapseExtensionScopeParameters", () => {
       "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}";
 
     const method = {
-      crossLanguageDefinitionId: "Microsoft.Authorization.Permissions.listForResource",
+      crossLanguageDefinitionId:
+        "Microsoft.Authorization.Permissions.listForResource",
       operation: {
         path: rawPath,
         crossLanguageDefinitionId:
@@ -235,9 +236,9 @@ describe("collapseExtensionScopeParameters", () => {
       "/{scope}/providers/Microsoft.Authorization/denyAssignments"
     );
     expect(method.parameters.map((p) => p.name)).toEqual(["scope", "filter"]);
-    expect(schema.resources[0].metadata.methods[0].scope.scopeIdPattern.path).toBe(
-      "/{scope}"
-    );
+    expect(
+      schema.resources[0].metadata.methods[0].scope.scopeIdPattern.path
+    ).toBe("/{scope}");
   });
 
   it("avoids name collision when a non-scope query parameter is already named scope", () => {
