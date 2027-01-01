@@ -12,8 +12,8 @@ using Azure.ResourceManager.CognitiveServices;
 namespace Azure.ResourceManager.CognitiveServices.Models
 {
     /// <summary>
-    /// A partial budget update. Omitting properties preserves all existing budget properties.
-    /// Setting properties to null or an empty object ({}) clears all existing budget properties.
+    /// A partial budget update. The properties member is required; omitting it returns HTTP 400.
+    /// Setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
     /// A non-empty properties object updates the supplied fields according to their merge semantics; omitted fields retain their existing values.
     /// </summary>
     public partial class CostControlPatch
@@ -30,8 +30,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> Initializes a new instance of <see cref="CostControlPatch"/>. </summary>
         /// <param name="properties">
-        /// The budget properties to update. Omission preserves existing properties.
-        /// Null or an empty object ({}) clears all existing properties.
+        /// The budget properties to update. This member is required; omitting it returns HTTP 400.
+        /// Null or an empty object ({}) resets optional settings while preserving required budget properties.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal CostControlPatch(CostControlPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
@@ -41,8 +41,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary>
-        /// The budget properties to update. Omission preserves existing properties.
-        /// Null or an empty object ({}) clears all existing properties.
+        /// The budget properties to update. This member is required; omitting it returns HTTP 400.
+        /// Null or an empty object ({}) resets optional settings while preserving required budget properties.
         /// </summary>
         [WirePath("properties")]
         public CostControlPatchProperties Properties

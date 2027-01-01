@@ -4616,13 +4616,13 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary>
-        /// A partial budget update. Omitting properties preserves all existing budget properties.
-        /// Setting properties to null or an empty object ({}) clears all existing budget properties.
+        /// A partial budget update. The properties member is required; omitting it returns HTTP 400.
+        /// Setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
         /// A non-empty properties object updates the supplied fields according to their merge semantics; omitted fields retain their existing values.
         /// </summary>
         /// <param name="properties">
-        /// The budget properties to update. Omission preserves existing properties.
-        /// Null or an empty object ({}) clears all existing properties.
+        /// The budget properties to update. This member is required; omitting it returns HTTP 400.
+        /// Null or an empty object ({}) resets optional settings while preserving required budget properties.
         /// </param>
         /// <returns> A new <see cref="Models.CostControlPatch"/> instance for mocking. </returns>
         public static CostControlPatch CostControlPatch(CostControlPatchProperties properties = default)
