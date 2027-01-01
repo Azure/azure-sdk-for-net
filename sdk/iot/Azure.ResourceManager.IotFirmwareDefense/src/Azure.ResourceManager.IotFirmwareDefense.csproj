@@ -4,8 +4,8 @@
     <ApiCompatVersion>1.1.1</ApiCompatVersion>
     <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->
     <PackageId>Azure.ResourceManager.IotFirmwareDefense</PackageId>
+    <AssemblyTitle>Azure IoT Firmware Defense management client library</AssemblyTitle>
     <Description>Azure Resource Manager client SDK for Azure firmware analysis</Description>
     <PackageTags>azure;management;arm;resource manager;iotfirmwaredefense;firmware analysis</PackageTags>
-    <IncludeAutorestDependency>true</IncludeAutorestDependency>
   </PropertyGroup>
 </Project>
