@@ -30,6 +30,7 @@ namespace Azure.Provisioning.Network
         private AzureFirewallAutoscaleConfiguration _autoscaleConfiguration;
         private AfcConfiguration _afcConfiguration;
         private BicepValue<bool> _isAISecurityAddOnEnabled;
+        private BicepValue<int> _tcpIdleTimeoutInMinutes;
 
         /// <summary> Creates a new AzureFirewallPropertiesFormat. </summary>
         public AzureFirewallPropertiesFormat()
@@ -261,6 +262,21 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the TcpIdleTimeoutInMinutes. </summary>
+        public BicepValue<int> TcpIdleTimeoutInMinutes
+        {
+            get
+            {
+                Initialize();
+                return _tcpIdleTimeoutInMinutes;
+            }
+            set
+            {
+                Initialize();
+                _tcpIdleTimeoutInMinutes.Assign(value);
+            }
+        }
+
         /// <summary> Gets or sets the Id. </summary>
         public BicepValue<ResourceIdentifier> VirtualHubId
         {
@@ -324,6 +340,7 @@ namespace Azure.Provisioning.Network
             _autoscaleConfiguration = DefineModelProperty<AzureFirewallAutoscaleConfiguration>(nameof(AutoscaleConfiguration), new string[] { "autoscaleConfiguration" });
             _afcConfiguration = DefineModelProperty<AfcConfiguration>(nameof(AfcConfiguration), new string[] { "afcConfiguration" }, isOutput: true);
             _isAISecurityAddOnEnabled = DefineProperty<bool>(nameof(IsAISecurityAddOnEnabled), new string[] { "aiSecurityAddOn" });
+            _tcpIdleTimeoutInMinutes = DefineProperty<int>(nameof(TcpIdleTimeoutInMinutes), new string[] { "tcpIdleTimeoutInMinutes" });
             DefineAdditionalProperties();
         }
 

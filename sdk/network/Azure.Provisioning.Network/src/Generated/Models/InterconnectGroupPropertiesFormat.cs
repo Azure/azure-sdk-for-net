@@ -5,18 +5,19 @@
 
 #nullable disable
 
+using System;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Network
 {
     /// <summary> Interconnect group properties. </summary>
-    public partial class InterconnectGroupPropertiesFormat : ProvisionableConstruct
+    internal partial class InterconnectGroupPropertiesFormat : ProvisionableConstruct
     {
         private BicepValue<InterconnectGroupScope> _scope;
         private BicepList<InterconnectGroupSubgroup> _subgroups;
         private BicepValue<NetworkProvisioningState> _provisioningState;
-        private BicepValue<string> _resourceGuid;
+        private BicepValue<Guid> _resourceGuid;
         private SubgroupProfile _subgroupProfile;
 
         /// <summary> Creates a new InterconnectGroupPropertiesFormat. </summary>
@@ -60,7 +61,7 @@ namespace Azure.Provisioning.Network
         }
 
         /// <summary> Gets the ResourceGuid. </summary>
-        public BicepValue<string> ResourceGuid
+        public BicepValue<Guid> ResourceGuid
         {
             get
             {
@@ -91,7 +92,7 @@ namespace Azure.Provisioning.Network
             _scope = DefineProperty<InterconnectGroupScope>(nameof(Scope), new string[] { "scope" });
             _subgroups = DefineListProperty<InterconnectGroupSubgroup>(nameof(Subgroups), new string[] { "subgroups" }, isOutput: true);
             _provisioningState = DefineProperty<NetworkProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
-            _resourceGuid = DefineProperty<string>(nameof(ResourceGuid), new string[] { "resourceGuid" }, isOutput: true);
+            _resourceGuid = DefineProperty<Guid>(nameof(ResourceGuid), new string[] { "resourceGuid" }, isOutput: true);
             _subgroupProfile = DefineModelProperty<SubgroupProfile>(nameof(SubgroupProfile), new string[] { "subgroupProfile" }, isRequired: true);
             DefineAdditionalProperties();
         }

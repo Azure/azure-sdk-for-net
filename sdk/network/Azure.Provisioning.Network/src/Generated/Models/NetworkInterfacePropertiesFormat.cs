@@ -22,6 +22,7 @@ namespace Azure.Provisioning.Network
         private BicepList<NetworkInterfaceTapConfiguration> _tapConfigurations;
         private NetworkInterfaceDnsSettings _dnsSettings;
         private BicepValue<string> _macAddress;
+        private BicepValue<int> _networkAdapterIndex;
         private BicepValue<bool> _primary;
         private BicepValue<bool> _vnetEncryptionSupported;
         private BicepValue<bool> _defaultOutboundConnectivityEnabled;
@@ -126,6 +127,21 @@ namespace Azure.Provisioning.Network
             {
                 Initialize();
                 return _macAddress;
+            }
+        }
+
+        /// <summary> Gets or sets the NetworkAdapterIndex. </summary>
+        public BicepValue<int> NetworkAdapterIndex
+        {
+            get
+            {
+                Initialize();
+                return _networkAdapterIndex;
+            }
+            set
+            {
+                Initialize();
+                _networkAdapterIndex.Assign(value);
             }
         }
 
@@ -363,6 +379,7 @@ namespace Azure.Provisioning.Network
             _tapConfigurations = DefineListProperty<NetworkInterfaceTapConfiguration>(nameof(TapConfigurations), new string[] { "tapConfigurations" }, isOutput: true);
             _dnsSettings = DefineModelProperty<NetworkInterfaceDnsSettings>(nameof(DnsSettings), new string[] { "dnsSettings" });
             _macAddress = DefineProperty<string>(nameof(MacAddress), new string[] { "macAddress" }, isOutput: true);
+            _networkAdapterIndex = DefineProperty<int>(nameof(NetworkAdapterIndex), new string[] { "networkAdapterIndex" });
             _primary = DefineProperty<bool>(nameof(Primary), new string[] { "primary" }, isOutput: true);
             _vnetEncryptionSupported = DefineProperty<bool>(nameof(VnetEncryptionSupported), new string[] { "vnetEncryptionSupported" }, isOutput: true);
             _defaultOutboundConnectivityEnabled = DefineProperty<bool>(nameof(DefaultOutboundConnectivityEnabled), new string[] { "defaultOutboundConnectivityEnabled" }, isOutput: true);

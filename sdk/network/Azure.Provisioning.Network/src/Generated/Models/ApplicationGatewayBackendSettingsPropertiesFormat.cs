@@ -23,6 +23,9 @@ namespace Azure.Provisioning.Network
         private BicepValue<string> _hostName;
         private BicepValue<bool> _pickHostNameFromBackendAddress;
         private BicepValue<bool> _isL4ClientIPPreservationEnabled;
+        private BicepValue<bool> _pickServerNameIndicationFromBackendAddress;
+        private BicepValue<bool> _isValidateCertChainAndExpiryEnabled;
+        private BicepValue<bool> _isValidateSniEnabled;
         private BicepValue<NetworkProvisioningState> _provisioningState;
 
         /// <summary> Creates a new ApplicationGatewayBackendSettingsPropertiesFormat. </summary>
@@ -150,6 +153,51 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the PickServerNameIndicationFromBackendAddress. </summary>
+        public BicepValue<bool> PickServerNameIndicationFromBackendAddress
+        {
+            get
+            {
+                Initialize();
+                return _pickServerNameIndicationFromBackendAddress;
+            }
+            set
+            {
+                Initialize();
+                _pickServerNameIndicationFromBackendAddress.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the IsValidateCertChainAndExpiryEnabled. </summary>
+        public BicepValue<bool> IsValidateCertChainAndExpiryEnabled
+        {
+            get
+            {
+                Initialize();
+                return _isValidateCertChainAndExpiryEnabled;
+            }
+            set
+            {
+                Initialize();
+                _isValidateCertChainAndExpiryEnabled.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the IsValidateSniEnabled. </summary>
+        public BicepValue<bool> IsValidateSniEnabled
+        {
+            get
+            {
+                Initialize();
+                return _isValidateSniEnabled;
+            }
+            set
+            {
+                Initialize();
+                _isValidateSniEnabled.Assign(value);
+            }
+        }
+
         /// <summary> Gets the ProvisioningState. </summary>
         public BicepValue<NetworkProvisioningState> ProvisioningState
         {
@@ -189,6 +237,9 @@ namespace Azure.Provisioning.Network
             _hostName = DefineProperty<string>(nameof(HostName), new string[] { "hostName" });
             _pickHostNameFromBackendAddress = DefineProperty<bool>(nameof(PickHostNameFromBackendAddress), new string[] { "pickHostNameFromBackendAddress" });
             _isL4ClientIPPreservationEnabled = DefineProperty<bool>(nameof(IsL4ClientIPPreservationEnabled), new string[] { "enableL4ClientIpPreservation" });
+            _pickServerNameIndicationFromBackendAddress = DefineProperty<bool>(nameof(PickServerNameIndicationFromBackendAddress), new string[] { "pickServerNameIndicationFromBackendAddress" });
+            _isValidateCertChainAndExpiryEnabled = DefineProperty<bool>(nameof(IsValidateCertChainAndExpiryEnabled), new string[] { "validateCertChainAndExpiry" });
+            _isValidateSniEnabled = DefineProperty<bool>(nameof(IsValidateSniEnabled), new string[] { "validateSNI" });
             _provisioningState = DefineProperty<NetworkProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }

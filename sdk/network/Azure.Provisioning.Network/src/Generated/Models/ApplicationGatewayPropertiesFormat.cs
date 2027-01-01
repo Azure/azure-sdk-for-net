@@ -16,6 +16,7 @@ namespace Azure.Provisioning.Network
     internal partial class ApplicationGatewayPropertiesFormat : ProvisionableConstruct
     {
         private ApplicationGatewaySku _sku;
+        private BicepValue<ApplicationGatewayDeploymentTier> _deploymentTier;
         private ApplicationGatewaySslPolicy _sslPolicy;
         private BicepValue<ApplicationGatewayOperationalState> _operationalState;
         private BicepList<ApplicationGatewayIPConfiguration> _gatewayIPConfigurations;
@@ -43,6 +44,7 @@ namespace Azure.Provisioning.Network
         private NetworkSubResource _firewallPolicy;
         private BicepValue<bool> _enableHttp2;
         private BicepValue<bool> _enableFips;
+        private BicepValue<bool> _enableConfidentialCompute;
         private ApplicationGatewayAutoscaleConfiguration _autoscaleConfiguration;
         private BicepValue<int> _reservedCapacity;
         private BicepList<ApplicationGatewayPrivateLinkConfiguration> _privateLinkConfigurations;
@@ -73,6 +75,21 @@ namespace Azure.Provisioning.Network
             {
                 Initialize();
                 AssignOrReplace(ref _sku, value);
+            }
+        }
+
+        /// <summary> Gets or sets the DeploymentTier. </summary>
+        public BicepValue<ApplicationGatewayDeploymentTier> DeploymentTier
+        {
+            get
+            {
+                Initialize();
+                return _deploymentTier;
+            }
+            set
+            {
+                Initialize();
+                _deploymentTier.Assign(value);
             }
         }
 
@@ -476,6 +493,21 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the EnableConfidentialCompute. </summary>
+        public BicepValue<bool> EnableConfidentialCompute
+        {
+            get
+            {
+                Initialize();
+                return _enableConfidentialCompute;
+            }
+            set
+            {
+                Initialize();
+                _enableConfidentialCompute.Assign(value);
+            }
+        }
+
         /// <summary> Gets or sets the AutoscaleConfiguration. </summary>
         public ApplicationGatewayAutoscaleConfiguration AutoscaleConfiguration
         {
@@ -658,6 +690,7 @@ namespace Azure.Provisioning.Network
         {
             base.DefineProvisionableProperties();
             _sku = DefineModelProperty<ApplicationGatewaySku>(nameof(Sku), new string[] { "sku" });
+            _deploymentTier = DefineProperty<ApplicationGatewayDeploymentTier>(nameof(DeploymentTier), new string[] { "deploymentTier" });
             _sslPolicy = DefineModelProperty<ApplicationGatewaySslPolicy>(nameof(SslPolicy), new string[] { "sslPolicy" });
             _operationalState = DefineProperty<ApplicationGatewayOperationalState>(nameof(OperationalState), new string[] { "operationalState" }, isOutput: true);
             _gatewayIPConfigurations = DefineListProperty<ApplicationGatewayIPConfiguration>(nameof(GatewayIPConfigurations), new string[] { "gatewayIPConfigurations" });
@@ -685,6 +718,7 @@ namespace Azure.Provisioning.Network
             _firewallPolicy = DefineModelProperty<NetworkSubResource>(nameof(FirewallPolicy), new string[] { "firewallPolicy" });
             _enableHttp2 = DefineProperty<bool>(nameof(EnableHttp2), new string[] { "enableHttp2" });
             _enableFips = DefineProperty<bool>(nameof(EnableFips), new string[] { "enableFips" });
+            _enableConfidentialCompute = DefineProperty<bool>(nameof(EnableConfidentialCompute), new string[] { "enableConfidentialCompute" });
             _autoscaleConfiguration = DefineModelProperty<ApplicationGatewayAutoscaleConfiguration>(nameof(AutoscaleConfiguration), new string[] { "autoscaleConfiguration" });
             _reservedCapacity = DefineProperty<int>(nameof(ReservedCapacity), new string[] { "reservedCapacity" });
             _privateLinkConfigurations = DefineListProperty<ApplicationGatewayPrivateLinkConfiguration>(nameof(PrivateLinkConfigurations), new string[] { "privateLinkConfigurations" });

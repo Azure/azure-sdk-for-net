@@ -108,6 +108,23 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the ServerNameIndication. </summary>
+        public BicepValue<string> ServerNameIndication
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ServerNameIndication;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayProbePropertiesFormat();
+                }
+                Properties.ServerNameIndication = value;
+            }
+        }
+
         /// <summary> Gets or sets the Path. </summary>
         public BicepValue<string> Path
         {
@@ -258,6 +275,23 @@ namespace Azure.Provisioning.Network
                     Properties = new ApplicationGatewayProbePropertiesFormat();
                 }
                 Properties.IsProbeProxyProtocolHeaderEnabled = value;
+            }
+        }
+
+        /// <summary> Gets or sets the PickServerNameIndicationFromBackendSettings. </summary>
+        public BicepValue<bool> PickServerNameIndicationFromBackendSettings
+        {
+            get
+            {
+                return Properties is null ? default : Properties.PickServerNameIndicationFromBackendSettings;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayProbePropertiesFormat();
+                }
+                Properties.PickServerNameIndicationFromBackendSettings = value;
             }
         }
 

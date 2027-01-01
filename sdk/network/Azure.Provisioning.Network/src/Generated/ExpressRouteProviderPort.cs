@@ -27,7 +27,7 @@ namespace Azure.Provisioning.Network
         /// <summary> Creates a new ExpressRouteProviderPort. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal ExpressRouteProviderPort(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/expressRouteProviderPorts", resourceVersion ?? "2026-03-01")
+        internal ExpressRouteProviderPort(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/expressRouteProviderPorts", resourceVersion ?? "2026-07-01")
         {
         }
 
@@ -208,6 +208,10 @@ namespace Azure.Provisioning.Network
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
+            /// <summary> API version "2026-05-01". </summary>
+            public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>
             public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2026-01-01". </summary>

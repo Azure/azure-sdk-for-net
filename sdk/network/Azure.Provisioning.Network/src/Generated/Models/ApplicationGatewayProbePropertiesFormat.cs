@@ -15,6 +15,7 @@ namespace Azure.Provisioning.Network
     {
         private BicepValue<ApplicationGatewayProtocol> _protocol;
         private BicepValue<string> _host;
+        private BicepValue<string> _serverNameIndication;
         private BicepValue<string> _path;
         private BicepValue<int> _intervalInSeconds;
         private BicepValue<int> _timeoutInSeconds;
@@ -24,6 +25,7 @@ namespace Azure.Provisioning.Network
         private BicepValue<int> _minServers;
         private ApplicationGatewayProbeHealthResponseMatch _match;
         private BicepValue<bool> _isProbeProxyProtocolHeaderEnabled;
+        private BicepValue<bool> _pickServerNameIndicationFromBackendSettings;
         private BicepValue<NetworkProvisioningState> _provisioningState;
         private BicepValue<int> _port;
 
@@ -59,6 +61,21 @@ namespace Azure.Provisioning.Network
             {
                 Initialize();
                 _host.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the ServerNameIndication. </summary>
+        public BicepValue<string> ServerNameIndication
+        {
+            get
+            {
+                Initialize();
+                return _serverNameIndication;
+            }
+            set
+            {
+                Initialize();
+                _serverNameIndication.Assign(value);
             }
         }
 
@@ -197,6 +214,21 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the PickServerNameIndicationFromBackendSettings. </summary>
+        public BicepValue<bool> PickServerNameIndicationFromBackendSettings
+        {
+            get
+            {
+                Initialize();
+                return _pickServerNameIndicationFromBackendSettings;
+            }
+            set
+            {
+                Initialize();
+                _pickServerNameIndicationFromBackendSettings.Assign(value);
+            }
+        }
+
         /// <summary> Gets the ProvisioningState. </summary>
         public BicepValue<NetworkProvisioningState> ProvisioningState
         {
@@ -228,6 +260,7 @@ namespace Azure.Provisioning.Network
             base.DefineProvisionableProperties();
             _protocol = DefineProperty<ApplicationGatewayProtocol>(nameof(Protocol), new string[] { "protocol" });
             _host = DefineProperty<string>(nameof(Host), new string[] { "host" });
+            _serverNameIndication = DefineProperty<string>(nameof(ServerNameIndication), new string[] { "serverNameIndication" });
             _path = DefineProperty<string>(nameof(Path), new string[] { "path" });
             _intervalInSeconds = DefineProperty<int>(nameof(IntervalInSeconds), new string[] { "interval" });
             _timeoutInSeconds = DefineProperty<int>(nameof(TimeoutInSeconds), new string[] { "timeout" });
@@ -237,6 +270,7 @@ namespace Azure.Provisioning.Network
             _minServers = DefineProperty<int>(nameof(MinServers), new string[] { "minServers" });
             _match = DefineModelProperty<ApplicationGatewayProbeHealthResponseMatch>(nameof(Match), new string[] { "match" });
             _isProbeProxyProtocolHeaderEnabled = DefineProperty<bool>(nameof(IsProbeProxyProtocolHeaderEnabled), new string[] { "enableProbeProxyProtocolHeader" });
+            _pickServerNameIndicationFromBackendSettings = DefineProperty<bool>(nameof(PickServerNameIndicationFromBackendSettings), new string[] { "pickServerNameIndicationFromBackendSettings" });
             _provisioningState = DefineProperty<NetworkProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _port = DefineProperty<int>(nameof(Port), new string[] { "port" });
             DefineAdditionalProperties();

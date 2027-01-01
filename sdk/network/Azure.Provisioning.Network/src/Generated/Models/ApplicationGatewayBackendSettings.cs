@@ -194,6 +194,57 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the PickServerNameIndicationFromBackendAddress. </summary>
+        public BicepValue<bool> PickServerNameIndicationFromBackendAddress
+        {
+            get
+            {
+                return Properties is null ? default : Properties.PickServerNameIndicationFromBackendAddress;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayBackendSettingsPropertiesFormat();
+                }
+                Properties.PickServerNameIndicationFromBackendAddress = value;
+            }
+        }
+
+        /// <summary> Gets or sets the IsValidateCertChainAndExpiryEnabled. </summary>
+        public BicepValue<bool> IsValidateCertChainAndExpiryEnabled
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsValidateCertChainAndExpiryEnabled;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayBackendSettingsPropertiesFormat();
+                }
+                Properties.IsValidateCertChainAndExpiryEnabled = value;
+            }
+        }
+
+        /// <summary> Gets or sets the IsValidateSniEnabled. </summary>
+        public BicepValue<bool> IsValidateSniEnabled
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsValidateSniEnabled;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayBackendSettingsPropertiesFormat();
+                }
+                Properties.IsValidateSniEnabled = value;
+            }
+        }
+
         /// <summary> Gets the ProvisioningState. </summary>
         public BicepValue<NetworkProvisioningState> ProvisioningState
         {

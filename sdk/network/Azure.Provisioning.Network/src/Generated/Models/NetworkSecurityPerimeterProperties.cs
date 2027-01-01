@@ -16,6 +16,8 @@ namespace Azure.Provisioning.Network
     {
         private BicepValue<NetworkSecurityPerimeterProvisioningState> _provisioningState;
         private BicepValue<Guid> _perimeterGuid;
+        private BicepValue<NetworkSecurityPerimeterCreateMode> _createMode;
+        private BicepValue<string> _remotePerimeterId;
 
         /// <summary> Creates a new NetworkSecurityPerimeterProperties. </summary>
         public NetworkSecurityPerimeterProperties()
@@ -42,12 +44,44 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the CreateMode. </summary>
+        public BicepValue<NetworkSecurityPerimeterCreateMode> CreateMode
+        {
+            get
+            {
+                Initialize();
+                return _createMode;
+            }
+            set
+            {
+                Initialize();
+                _createMode.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the RemotePerimeterId. </summary>
+        public BicepValue<string> RemotePerimeterId
+        {
+            get
+            {
+                Initialize();
+                return _remotePerimeterId;
+            }
+            set
+            {
+                Initialize();
+                _remotePerimeterId.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for NetworkSecurityPerimeterProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _provisioningState = DefineProperty<NetworkSecurityPerimeterProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _perimeterGuid = DefineProperty<Guid>(nameof(PerimeterGuid), new string[] { "perimeterGuid" }, isOutput: true);
+            _createMode = DefineProperty<NetworkSecurityPerimeterCreateMode>(nameof(CreateMode), new string[] { "createMode" });
+            _remotePerimeterId = DefineProperty<string>(nameof(RemotePerimeterId), new string[] { "remotePerimeterId" });
             DefineAdditionalProperties();
         }
 
