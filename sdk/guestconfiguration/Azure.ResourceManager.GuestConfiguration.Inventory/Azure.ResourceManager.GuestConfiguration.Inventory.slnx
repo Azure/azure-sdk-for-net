@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Azure.ResourceManager.GuestConfiguration.Inventory.csproj" />
+  <Project Path="tests/Azure.ResourceManager.GuestConfiguration.Inventory.Tests.csproj" />
+</Solution>
