@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         private const string ResourceHighlyAvailableValue = "ResourceHighlyAvailable";
         /// <summary> The resource uses active-active protection. </summary>
         private const string ResourceActiveActiveProtectionValue = "ResourceActiveActiveProtection";
+        /// <summary> The resource is not recoverable in any of the recovery plan's target locations. </summary>
+        private const string NotRecoverableInTargetLocationsValue = "NotRecoverableInTargetLocations";
 
         /// <summary> Initializes a new instance of <see cref="ResourceInclusionDisabledReason"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -35,6 +37,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> The resource uses active-active protection. </summary>
         public static ResourceInclusionDisabledReason ResourceActiveActiveProtection { get; } = new ResourceInclusionDisabledReason(ResourceActiveActiveProtectionValue);
+
+        /// <summary> The resource is not recoverable in any of the recovery plan's target locations. </summary>
+        public static ResourceInclusionDisabledReason NotRecoverableInTargetLocations { get; } = new ResourceInclusionDisabledReason(NotRecoverableInTargetLocationsValue);
 
         /// <summary> Determines if two <see cref="ResourceInclusionDisabledReason"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

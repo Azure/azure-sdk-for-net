@@ -38,11 +38,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="provisioningState"> The provisioning state of the recovery job resource. </param>
         /// <param name="protectionSolutionType"> A setting that indicates the protection solution selected. </param>
         /// <param name="recoveryGroupActionSettings"> The recovery action settings. </param>
-        internal RecoveryJobResourceProperties(ResilienceManagementJobStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, TimeSpan? duration, ResilienceManagementJobErrorInfo errorDetails, ResourceIdentifier resourceId, string operation, IList<ResilienceManagementJobRetryDetails> retryDetails, ResilienceManagementJobExtendedInfo jobExtendedInfo, IReadOnlyList<ResilienceManagementJobUserComment> userComments, string jobId, string taskId, string taskName, JobResourceType jobResourceType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResilienceManagementProvisioningState? provisioningState, ResourceProtectionSolutionType? protectionSolutionType, RecoveryGroupActionSettings recoveryGroupActionSettings) : base(status, startsOn, endsOn, duration, errorDetails, resourceId, operation, retryDetails, jobExtendedInfo, userComments, jobId, taskId, taskName, jobResourceType, additionalBinaryDataProperties)
+        /// <param name="recoveryGroupId"> The unique identifier of the recovery orchestration group that contains the resource. </param>
+        internal RecoveryJobResourceProperties(ResilienceManagementJobStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, TimeSpan? duration, ResilienceManagementJobErrorInfo errorDetails, ResourceIdentifier resourceId, string operation, IList<ResilienceManagementJobRetryDetails> retryDetails, ResilienceManagementJobExtendedInfo jobExtendedInfo, IReadOnlyList<ResilienceManagementJobUserComment> userComments, string jobId, string taskId, string taskName, JobResourceType jobResourceType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResilienceManagementProvisioningState? provisioningState, ResourceProtectionSolutionType? protectionSolutionType, RecoveryGroupActionSettings recoveryGroupActionSettings, string recoveryGroupId) : base(status, startsOn, endsOn, duration, errorDetails, resourceId, operation, retryDetails, jobExtendedInfo, userComments, jobId, taskId, taskName, jobResourceType, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ProtectionSolutionType = protectionSolutionType;
             RecoveryGroupActionSettings = recoveryGroupActionSettings;
+            RecoveryGroupId = recoveryGroupId;
         }
 
         /// <summary> The provisioning state of the recovery job resource. </summary>
@@ -53,5 +55,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> The recovery action settings. </summary>
         public RecoveryGroupActionSettings RecoveryGroupActionSettings { get; }
+
+        /// <summary> The unique identifier of the recovery orchestration group that contains the resource. </summary>
+        public string RecoveryGroupId { get; }
     }
 }

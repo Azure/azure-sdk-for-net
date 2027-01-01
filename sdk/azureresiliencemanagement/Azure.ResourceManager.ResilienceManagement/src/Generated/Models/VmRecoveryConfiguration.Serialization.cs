@@ -18,11 +18,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     /// <summary> Recovery configuration for an Azure virtual machine. </summary>
     public partial class VmRecoveryConfiguration : WorkloadConfiguration, IJsonModel<VmRecoveryConfiguration>
     {
-        /// <summary> Initializes a new instance of <see cref="VmRecoveryConfiguration"/> for deserialization. </summary>
-        internal VmRecoveryConfiguration()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override WorkloadConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -92,14 +87,26 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("targetNamePrefix"u8);
                 writer.WriteStringValue(TargetNamePrefix);
             }
-            writer.WritePropertyName("resourceGroup"u8);
-            writer.WriteObjectValue(ResourceGroup, options);
-            writer.WritePropertyName("virtualNetwork"u8);
-            writer.WriteObjectValue(VirtualNetwork, options);
-            writer.WritePropertyName("subnet"u8);
-            writer.WriteObjectValue(Subnet, options);
-            writer.WritePropertyName("storageAccount"u8);
-            writer.WriteObjectValue(StorageAccount, options);
+            if (Optional.IsDefined(ResourceGroup))
+            {
+                writer.WritePropertyName("resourceGroup"u8);
+                writer.WriteObjectValue(ResourceGroup, options);
+            }
+            if (Optional.IsDefined(VirtualNetwork))
+            {
+                writer.WritePropertyName("virtualNetwork"u8);
+                writer.WriteObjectValue(VirtualNetwork, options);
+            }
+            if (Optional.IsDefined(Subnet))
+            {
+                writer.WritePropertyName("subnet"u8);
+                writer.WriteObjectValue(Subnet, options);
+            }
+            if (Optional.IsDefined(StorageAccount))
+            {
+                writer.WritePropertyName("storageAccount"u8);
+                writer.WriteObjectValue(StorageAccount, options);
+            }
             if (Optional.IsDefined(DiskEncryptionSet))
             {
                 writer.WritePropertyName("diskEncryptionSet"u8);
@@ -186,21 +193,37 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("resourceGroup"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     resourceGroup = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("virtualNetwork"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     virtualNetwork = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("subnet"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     subnet = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageAccount"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     storageAccount = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }

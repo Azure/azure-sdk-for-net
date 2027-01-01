@@ -91,6 +91,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("recoveryGroupActionSettings"u8);
                 writer.WriteObjectValue(RecoveryGroupActionSettings, options);
             }
+            if (options.Format != "W" && Optional.IsDefined(RecoveryGroupId))
+            {
+                writer.WritePropertyName("recoveryGroupId"u8);
+                writer.WriteStringValue(RecoveryGroupId);
+            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -136,6 +141,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             ResilienceManagementProvisioningState? provisioningState = default;
             ResourceProtectionSolutionType? protectionSolutionType = default;
             RecoveryGroupActionSettings recoveryGroupActionSettings = default;
+            string recoveryGroupId = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("status"u8))
@@ -281,6 +287,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     recoveryGroupActionSettings = RecoveryGroupActionSettings.DeserializeRecoveryGroupActionSettings(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("recoveryGroupId"u8))
+                {
+                    recoveryGroupId = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -304,7 +315,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 additionalBinaryDataProperties,
                 provisioningState,
                 protectionSolutionType,
-                recoveryGroupActionSettings);
+                recoveryGroupActionSettings,
+                recoveryGroupId);
         }
     }
 }

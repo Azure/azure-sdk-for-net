@@ -25,12 +25,17 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
         /// <param name="isNonRecoverable"> Indicates whether the database is left in the NORECOVERY state after restore. </param>
-        internal SqlDatabaseInAzureVmRecoveryConfiguration(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, DatabaseOverwriteOption? overwriteOption, string instanceName, bool? isNonRecoverable) : base(workloadType, additionalBinaryDataProperties, recoveryType, targetNamePrefix, targetDirectoryForFileRestore, targetVirtualMachineId, targetVaultId, overwriteOption, instanceName)
+        /// <param name="targetPhysicalPath"> The target physical directory path on the target virtual machine where the restored database data (.mdf), log (.ldf), and secondary data (.ndf) files are placed. </param>
+        internal SqlDatabaseInAzureVmRecoveryConfiguration(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, DatabaseOverwriteOption? overwriteOption, string instanceName, bool? isNonRecoverable, string targetPhysicalPath) : base(workloadType, additionalBinaryDataProperties, recoveryType, targetNamePrefix, targetDirectoryForFileRestore, targetVirtualMachineId, targetVaultId, overwriteOption, instanceName)
         {
             IsNonRecoverable = isNonRecoverable;
+            TargetPhysicalPath = targetPhysicalPath;
         }
 
         /// <summary> Indicates whether the database is left in the NORECOVERY state after restore. </summary>
         public bool? IsNonRecoverable { get; set; }
+
+        /// <summary> The target physical directory path on the target virtual machine where the restored database data (.mdf), log (.ldf), and secondary data (.ndf) files are placed. </summary>
+        public string TargetPhysicalPath { get; set; }
     }
 }

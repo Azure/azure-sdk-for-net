@@ -28,12 +28,17 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="resiliencyType"> The resiliency type represented by these properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="targetEnvironment"> The required subscriptions and locations where recovery is targeted. </param>
-        internal CyberResiliencyPlanProperties(ResiliencyType resiliencyType, IDictionary<string, BinaryData> additionalBinaryDataProperties, TargetEnvironment targetEnvironment) : base(resiliencyType, additionalBinaryDataProperties)
+        /// <param name="latestRestoreReadinessStatus"> The status of the most recent restore readiness check of the recovery plan. </param>
+        internal CyberResiliencyPlanProperties(ResiliencyType resiliencyType, IDictionary<string, BinaryData> additionalBinaryDataProperties, TargetEnvironment targetEnvironment, CyberRecoveryRestoreReadinessStatus latestRestoreReadinessStatus) : base(resiliencyType, additionalBinaryDataProperties)
         {
             TargetEnvironment = targetEnvironment;
+            LatestRestoreReadinessStatus = latestRestoreReadinessStatus;
         }
 
         /// <summary> The required subscriptions and locations where recovery is targeted. </summary>
         public TargetEnvironment TargetEnvironment { get; set; }
+
+        /// <summary> The status of the most recent restore readiness check of the recovery plan. </summary>
+        public CyberRecoveryRestoreReadinessStatus LatestRestoreReadinessStatus { get; }
     }
 }

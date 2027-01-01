@@ -21,18 +21,21 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         internal ResilienceManagementJobErrorInfo()
         {
             Recommendations = new ChangeTrackingList<string>();
+            AdditionalErrorDetails = new ChangeTrackingList<ResilienceManagementJobErrorInfo>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ResilienceManagementJobErrorInfo"/>. </summary>
         /// <param name="errorCode"> A code representing the error. </param>
         /// <param name="errorMessage"> A detailed message explaining the error. </param>
         /// <param name="recommendations"> A list of recommendations to resolve the error. </param>
+        /// <param name="additionalErrorDetails"> Structured child errors that provide additional details about this error. Each child can contain further errors. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResilienceManagementJobErrorInfo(string errorCode, string errorMessage, IReadOnlyList<string> recommendations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResilienceManagementJobErrorInfo(string errorCode, string errorMessage, IReadOnlyList<string> recommendations, IReadOnlyList<ResilienceManagementJobErrorInfo> additionalErrorDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ErrorCode = errorCode;
             ErrorMessage = errorMessage;
             Recommendations = recommendations;
+            AdditionalErrorDetails = additionalErrorDetails;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -44,5 +47,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> A list of recommendations to resolve the error. </summary>
         public IReadOnlyList<string> Recommendations { get; }
+
+        /// <summary> Structured child errors that provide additional details about this error. Each child can contain further errors. </summary>
+        public IReadOnlyList<ResilienceManagementJobErrorInfo> AdditionalErrorDetails { get; }
     }
 }

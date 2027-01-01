@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="attentionReasons"> Structured reasons that the profile requires attention. </param>
         /// <param name="effectiveConfiguration"> The effective profile configuration resolved at read time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryConfigurationProfileProperties(WorkloadType workloadType, TargetScope targetScope, WorkloadConfiguration workloadConfiguration, RecoveryPointPolicy recoveryPointPolicy, ResilienceManagementProvisioningState? provisioningState, bool? isAttentionRequired, IReadOnlyList<string> attentionReasons, EffectiveConfiguration effectiveConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryConfigurationProfileProperties(WorkloadType? workloadType, TargetScope targetScope, WorkloadConfiguration workloadConfiguration, RecoveryPointPolicy recoveryPointPolicy, ResilienceManagementProvisioningState? provisioningState, bool? isAttentionRequired, IReadOnlyList<string> attentionReasons, EffectiveConfiguration effectiveConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadType = workloadType;
             TargetScope = targetScope;
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> The workload type configured by this profile. This response-only value is populated by the service from workloadConfig.workloadType. </summary>
-        public WorkloadType WorkloadType { get; }
+        public WorkloadType? WorkloadType { get; }
 
         /// <summary> The subscription and location targeted by this profile. </summary>
         public TargetScope TargetScope { get; set; }

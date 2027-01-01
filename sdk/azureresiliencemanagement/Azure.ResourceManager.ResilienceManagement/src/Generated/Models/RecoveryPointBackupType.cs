@@ -15,12 +15,14 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     public readonly partial struct RecoveryPointBackupType : IEquatable<RecoveryPointBackupType>
     {
         private readonly string _value;
-        /// <summary> Streaming backups, including full, differential, incremental, and other supported backup categories. </summary>
-        private const string StreamingValue = "Streaming";
-        /// <summary> Log backups that provide point-in-time recovery candidates. </summary>
-        private const string LogValue = "Log";
+        /// <summary> Full and differential backups. </summary>
+        private const string FullDifferentialValue = "FullDifferential";
+        /// <summary> Full and differential backups, plus log backups that provide point-in-time recovery candidates. </summary>
+        private const string FullDifferentialAndLogValue = "FullDifferentialAndLog";
         /// <summary> Snapshot backups. </summary>
         private const string SnapshotValue = "Snapshot";
+        /// <summary> Snapshot backups, plus log backups that provide point-in-time recovery candidates. </summary>
+        private const string SnapshotAndLogValue = "SnapshotAndLog";
 
         /// <summary> Initializes a new instance of <see cref="RecoveryPointBackupType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -32,14 +34,17 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             _value = value;
         }
 
-        /// <summary> Streaming backups, including full, differential, incremental, and other supported backup categories. </summary>
-        public static RecoveryPointBackupType Streaming { get; } = new RecoveryPointBackupType(StreamingValue);
+        /// <summary> Full and differential backups. </summary>
+        public static RecoveryPointBackupType FullDifferential { get; } = new RecoveryPointBackupType(FullDifferentialValue);
 
-        /// <summary> Log backups that provide point-in-time recovery candidates. </summary>
-        public static RecoveryPointBackupType Log { get; } = new RecoveryPointBackupType(LogValue);
+        /// <summary> Full and differential backups, plus log backups that provide point-in-time recovery candidates. </summary>
+        public static RecoveryPointBackupType FullDifferentialAndLog { get; } = new RecoveryPointBackupType(FullDifferentialAndLogValue);
 
         /// <summary> Snapshot backups. </summary>
         public static RecoveryPointBackupType Snapshot { get; } = new RecoveryPointBackupType(SnapshotValue);
+
+        /// <summary> Snapshot backups, plus log backups that provide point-in-time recovery candidates. </summary>
+        public static RecoveryPointBackupType SnapshotAndLog { get; } = new RecoveryPointBackupType(SnapshotAndLogValue);
 
         /// <summary> Determines if two <see cref="RecoveryPointBackupType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

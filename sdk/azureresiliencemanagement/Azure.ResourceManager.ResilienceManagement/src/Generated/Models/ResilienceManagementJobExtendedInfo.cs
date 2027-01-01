@@ -21,16 +21,19 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         internal ResilienceManagementJobExtendedInfo()
         {
             TasksList = new ChangeTrackingList<ResilienceManagementJobTaskDetail>();
+            AdditionalDetails = new ChangeTrackingList<ResilienceManagementJobAdditionalDetail>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ResilienceManagementJobExtendedInfo"/>. </summary>
         /// <param name="tasksList"> List of tasks associated with this job. </param>
         /// <param name="dynamicErrorMessage"> Non localized error message on job execution. </param>
+        /// <param name="additionalDetails"> Additional job details as name-value pairs. The service can add new names without an API version change; clients should ignore unrecognized names. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResilienceManagementJobExtendedInfo(IReadOnlyList<ResilienceManagementJobTaskDetail> tasksList, string dynamicErrorMessage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResilienceManagementJobExtendedInfo(IReadOnlyList<ResilienceManagementJobTaskDetail> tasksList, string dynamicErrorMessage, IReadOnlyList<ResilienceManagementJobAdditionalDetail> additionalDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TasksList = tasksList;
             DynamicErrorMessage = dynamicErrorMessage;
+            AdditionalDetails = additionalDetails;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -39,5 +42,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Non localized error message on job execution. </summary>
         public string DynamicErrorMessage { get; }
+
+        /// <summary> Additional job details as name-value pairs. The service can add new names without an API version change; clients should ignore unrecognized names. </summary>
+        public IReadOnlyList<ResilienceManagementJobAdditionalDetail> AdditionalDetails { get; }
     }
 }

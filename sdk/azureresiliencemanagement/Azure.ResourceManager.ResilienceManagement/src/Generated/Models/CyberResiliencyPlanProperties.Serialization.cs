@@ -82,6 +82,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("targetEnvironment"u8);
             writer.WriteObjectValue(TargetEnvironment, options);
+            if (options.Format != "W" && Optional.IsDefined(LatestRestoreReadinessStatus))
+            {
+                writer.WritePropertyName("latestRestoreReadinessStatus"u8);
+                writer.WriteObjectValue(LatestRestoreReadinessStatus, options);
+            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -112,6 +117,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             ResiliencyType resiliencyType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             TargetEnvironment targetEnvironment = default;
+            CyberRecoveryRestoreReadinessStatus latestRestoreReadinessStatus = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("resiliencyType"u8))
@@ -124,12 +130,21 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     targetEnvironment = TargetEnvironment.DeserializeTargetEnvironment(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("latestRestoreReadinessStatus"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    latestRestoreReadinessStatus = CyberRecoveryRestoreReadinessStatus.DeserializeCyberRecoveryRestoreReadinessStatus(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CyberResiliencyPlanProperties(resiliencyType, additionalBinaryDataProperties, targetEnvironment);
+            return new CyberResiliencyPlanProperties(resiliencyType, additionalBinaryDataProperties, targetEnvironment, latestRestoreReadinessStatus);
         }
     }
 }

@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         {
             TryGetApiVersion(RecoveryConfigurationProfileResource.ResourceType, out string recoveryConfigurationProfileApiVersion);
             _recoveryConfigurationProfilesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ResilienceManagement", RecoveryConfigurationProfileResource.ResourceType.Namespace, Diagnostics);
-            _recoveryConfigurationProfilesRestClient = new RecoveryConfigurationProfiles(_recoveryConfigurationProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, recoveryConfigurationProfileApiVersion ?? "2026-11-30-preview");
+            _recoveryConfigurationProfilesRestClient = new RecoveryConfigurationProfiles(_recoveryConfigurationProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, recoveryConfigurationProfileApiVersion ?? "2026-12-31-preview");
             ValidateResourceId(id);
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -394,7 +394,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -451,7 +451,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -512,7 +512,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
