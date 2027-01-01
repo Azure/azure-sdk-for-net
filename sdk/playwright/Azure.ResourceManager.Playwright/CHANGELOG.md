@@ -1,14 +1,24 @@
 # Release History
 
-## 1.1.0-beta.3 (Unreleased)
+## 1.1.0-beta.3 (2026-12-24)
 
 ### Features Added
 
+- Upgraded the service API version to `2026-12-01-preview`.
+- Added workspace settings for subnet connectivity, session artifacts, storage managed identity, browser proxy, browser profiles, and web bot authentication.
+- Added long-running `PlaywrightWorkspaceResource.Update` and `UpdateAsync` overloads that take a `WaitUntil` argument and return `ArmOperation<PlaywrightWorkspaceResource>` and `Task<ArmOperation<PlaywrightWorkspaceResource>>`, respectively. Pass `WaitUntil.Completed` and read the operation's `Value` to access the updated workspace. Existing `Response<PlaywrightWorkspaceResource>`-returning overloads remain supported and wait for completion.
+
 ### Breaking Changes
+
+- Workspace updates now follow the service's long-running PATCH semantics, including when an older API version is selected. The legacy `Update` and `UpdateAsync` signatures remain available, but wait for the new long-running operation instead of preserving the previous synchronous request path.
+- The fallback paths in `AddTag`, `SetTags`, and `RemoveTag`, and their async counterparts, call the new long-running update overloads rather than overrides of the legacy update overloads.
 
 ### Bugs Fixed
 
-### Other Changes
+- Fixed long-running workspace updates failing when a transport closes polling response streams on disposal.
+- Fixed long-running workspace updates leaking intermediate responses or responses with malformed polling content.
+- Fixed workspace operations disposing caller-visible responses after interrupted waits or immediate-result conversion failures.
+- Fixed concurrent status updates disposing polling responses during delay calculation.
 
 ## 1.1.0-beta.2 (2026-06-23)
 

@@ -15,6 +15,12 @@
 
 ### Bugs Fixed
 
+- Fixed long-running operation polling disposing response streams before reading their state or returning the final response.
+- Fixed long-running operation waits leaking intermediate responses and failing to dispose responses when polling or result deserialization throws.
+- Fixed long-running operations disposing caller-visible responses after interrupted waits or immediate-result conversion failures.
+- Fixed concurrent long-running operation status updates disposing responses during delay calculation, and intermediate-response leaks in protocol custom-delay and rehydrated waits.
+- Fixed converted protocol operations leaking intermediate responses during custom-delay waits and preserved responses retained by user-defined delay strategies.
+- Fixed intermediate-response leaks when concurrent completion skips custom delay calculation, and preserved completed converted operations' response-only failure behavior.
 - Fixed `RequestHeaders.Add` and `RequestHeaders.SetValue` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
 
 ### Other Changes

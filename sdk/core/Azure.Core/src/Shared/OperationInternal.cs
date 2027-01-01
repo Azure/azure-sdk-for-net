@@ -106,8 +106,9 @@ namespace Azure.Core
 
         public override bool HasCompleted => _internalOperation.HasCompleted;
 
-        protected override async ValueTask<Response> UpdateStatusAsync(bool async, CancellationToken cancellationToken) =>
-            async ? await _internalOperation.UpdateStatusAsync(cancellationToken).ConfigureAwait(false) : _internalOperation.UpdateStatus(cancellationToken);
+        // Preserve the polling origin so the generic helper does not mistake an internal response for a public UpdateStatus result.
+        internal override ValueTask<Response> UpdateStatusAsync(bool async, ResponseLease? responseLease, CancellationToken cancellationToken) =>
+            _internalOperation.UpdateStatusAsync(async, responseLease, cancellationToken);
 
         // Wrapper type that converts OperationState to OperationState<T> and can be passed to `OperationInternal<T>` constructor.
         private class OperationToOperationOfTProxy : IOperation<VoidValue>

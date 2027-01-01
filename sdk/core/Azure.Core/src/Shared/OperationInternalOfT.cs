@@ -53,7 +53,8 @@ namespace Azure.Core
     {
         private readonly IOperation<T> _operation;
         private readonly AsyncLockWithValue<OperationState<T>> _stateLock;
-        private Response _rawResponse;
+        private readonly object _rawResponseLock = new();
+        private ResponseOwnership _rawResponse;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OperationInternal"/> class in a final successful state.
@@ -102,7 +103,7 @@ namespace Azure.Core
             : base(clientDiagnostics, operationTypeName ?? operation.GetType().Name, scopeAttributes, fallbackStrategy)
         {
             _operation = operation;
-            _rawResponse = rawResponse;
+            _rawResponse = new ResponseOwnership(rawResponse, false);
             _stateLock = new AsyncLockWithValue<OperationState<T>>();
         }
 
@@ -112,11 +113,22 @@ namespace Azure.Core
             // FinalOperation represents operation that is in final state and can't be updated.
             // It implements IOperation<T> and throws exception when UpdateStateAsync is called.
             _operation = new FinalOperation();
-            _rawResponse = finalState.RawResponse;
+            _rawResponse = new ResponseOwnership(finalState.RawResponse, false);
             _stateLock = new AsyncLockWithValue<OperationState<T>>(finalState);
         }
 
-        public override Response RawResponse => _stateLock.TryGetValue(out var state) ? state.RawResponse : _rawResponse;
+        public override Response RawResponse
+        {
+            get
+            {
+                lock (_rawResponseLock)
+                {
+                    // A caller can retain a response observed during a wait, even after a later poll replaces it.
+                    _rawResponse.IsOwned = false;
+                    return _rawResponse.Response;
+                }
+            }
+        }
 
         public override bool HasCompleted => _stateLock.HasValue;
 
@@ -238,7 +250,7 @@ namespace Azure.Core
             return Response.FromValue(Value, rawResponse);
         }
 
-        protected override async ValueTask<Response> UpdateStatusAsync(bool async, CancellationToken cancellationToken)
+        internal override async ValueTask<Response> UpdateStatusAsync(bool async, ResponseLease? responseLease, CancellationToken cancellationToken)
         {
             // If _stateLock has the final state, lockOrValue will contain that state, and no lock is acquired.
             // If _stateLock doesn't have the state, GetLockOrValueAsync will acquire the lock that will be released when lockOrValue is disposed
@@ -253,9 +265,31 @@ namespace Azure.Core
             try
             {
                 var state = await _operation.UpdateStateAsync(async, cancellationToken).ConfigureAwait(false);
+                Response? responseToDispose = null;
+                lock (_rawResponseLock)
+                {
+                    if (!ReferenceEquals(_rawResponse.Response, state.RawResponse))
+                    {
+                        _rawResponse.IsCurrent = false;
+                        responseToDispose = TakeDisposableResponse(_rawResponse);
+                        // Keep ownership until the poller actually exposes the leased response to a custom callback.
+                        _rawResponse = new ResponseOwnership(state.RawResponse, responseLease != null && !state.HasCompleted);
+                    }
+                    else if (responseLease == null || state.HasCompleted)
+                    {
+                        _rawResponse.IsOwned = false;
+                    }
+                    if (responseLease != null && _rawResponse.IsOwned)
+                    {
+                        var ownership = _rawResponse;
+                        ownership.Readers++;
+                        responseLease.SetRelease(preserveResponse => ReleaseResponse(ownership, preserveResponse));
+                    }
+                }
+                // Superseded responses remain alive until the poller finishes reading their headers.
+                responseToDispose?.Dispose();
                 if (!state.HasCompleted)
                 {
-                    Interlocked.Exchange(ref _rawResponse, state.RawResponse);
                     return state.RawResponse;
                 }
 
@@ -271,6 +305,48 @@ namespace Azure.Core
             {
                 scope.Failed(e);
                 throw;
+            }
+        }
+
+        // Releasing the last polling reader can reclaim a superseded response, but never a caller-observed one.
+        private void ReleaseResponse(ResponseOwnership ownership, bool preserveResponse)
+        {
+            Response? responseToDispose;
+            lock (_rawResponseLock)
+            {
+                if (preserveResponse)
+                {
+                    ownership.IsOwned = false;
+                }
+                ownership.Readers--;
+                responseToDispose = TakeDisposableResponse(ownership);
+            }
+            responseToDispose?.Dispose();
+        }
+
+        // Transfer ownership under the lock so replacement and lease release cannot both dispose the response.
+        private static Response? TakeDisposableResponse(ResponseOwnership ownership)
+        {
+            if (ownership.IsOwned && !ownership.IsCurrent && ownership.Readers == 0)
+            {
+                ownership.IsOwned = false;
+                return ownership.Response;
+            }
+            return null;
+        }
+
+        // Track readers per response rather than per operation because concurrent updates can replace the current response.
+        private sealed class ResponseOwnership
+        {
+            public Response Response { get; }
+            public bool IsOwned { get; set; }
+            public bool IsCurrent { get; set; } = true;
+            public int Readers { get; set; }
+
+            public ResponseOwnership(Response response, bool isOwned)
+            {
+                Response = response;
+                IsOwned = isOwned;
             }
         }
 

@@ -197,6 +197,64 @@ namespace Azure.Core
                 }
             }
 
+            // The inherited custom-delay loop uses public UpdateStatus and loses the wrapped operation's polling ownership.
+            // Delegate the wait while retaining this wrapper's diagnostics and result conversion.
+            public override Response<TTo> WaitForCompletion(DelayStrategy delayStrategy, CancellationToken cancellationToken)
+            {
+                if (_response != null)
+                {
+                    return _response;
+                }
+
+                using var scope = CreateScope(_waitForCompletionScopeName);
+                try
+                {
+                    return CreateResponseOfTTo(_operation.WaitForCompletion(delayStrategy, cancellationToken));
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+
+            // Async custom-delay waits must also delegate without bypassing conversion or exposing intermediate responses.
+            public override async ValueTask<Response<TTo>> WaitForCompletionAsync(DelayStrategy delayStrategy, CancellationToken cancellationToken)
+            {
+                if (_response != null)
+                {
+                    return _response;
+                }
+
+                using var scope = CreateScope(_waitForCompletionScopeName);
+                try
+                {
+                    var result = await _operation.WaitForCompletionAsync(delayStrategy, cancellationToken).ConfigureAwait(false);
+                    return CreateResponseOfTTo(result);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+
+            // Preserve the completed wrapper's raw-response contract, including failures, while delegating active polling ownership.
+            public override Response WaitForCompletionResponse(CancellationToken cancellationToken = default) =>
+                HasCompleted ? GetRawResponse() : _operation.WaitForCompletionResponse(cancellationToken);
+
+            // Interval-based response-only waits must also delegate without adding result conversion.
+            public override Response WaitForCompletionResponse(TimeSpan pollingInterval, CancellationToken cancellationToken = default) =>
+                HasCompleted ? GetRawResponse() : _operation.WaitForCompletionResponse(pollingInterval, cancellationToken);
+
+            // Delegate raw custom-delay waits without the ownership-losing public loop or a new conversion requirement.
+            public override Response WaitForCompletionResponse(DelayStrategy delayStrategy, CancellationToken cancellationToken = default) =>
+                HasCompleted ? GetRawResponse() : _operation.WaitForCompletionResponse(delayStrategy, cancellationToken);
+
+            // The async raw custom-delay overload has the same ownership issue and must not force wrapper conversion.
+            public override ValueTask<Response> WaitForCompletionResponseAsync(DelayStrategy delayStrategy, CancellationToken cancellationToken = default) =>
+                HasCompleted ? new ValueTask<Response>(GetRawResponse()) : _operation.WaitForCompletionResponseAsync(delayStrategy, cancellationToken);
+
             private TTo GetOrCreateValue()
                 => _response != null ? _response.Value : CreateResponseOfTTo(GetRawResponse()).Value;
 

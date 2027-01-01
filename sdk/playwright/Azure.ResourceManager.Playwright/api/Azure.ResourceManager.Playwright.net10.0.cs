@@ -168,7 +168,9 @@ namespace Azure.ResourceManager.Playwright
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.PlaywrightWorkspaceData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.PlaywrightWorkspaceData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.Playwright.PlaywrightWorkspaceResource> Update(Azure.ResourceManager.Playwright.Models.PlaywrightWorkspacePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Playwright.PlaywrightWorkspaceResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.Playwright.Models.PlaywrightWorkspacePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Playwright.PlaywrightWorkspaceResource>> UpdateAsync(Azure.ResourceManager.Playwright.Models.PlaywrightWorkspacePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Playwright.PlaywrightWorkspaceResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.Playwright.Models.PlaywrightWorkspacePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
 }
 namespace Azure.ResourceManager.Playwright.Mocking
@@ -204,6 +206,7 @@ namespace Azure.ResourceManager.Playwright.Models
     public static partial class ArmPlaywrightModelFactory
     {
         public static Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialProperties PlaywrightFreeTrialProperties(string workspaceId = null, Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialState state = default(Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialState)) { throw null; }
+        public static Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity PlaywrightManagedIdentity(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType? identityType = default(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType?), Azure.Core.ResourceIdentifier resourceId = null) { throw null; }
         public static Azure.ResourceManager.Playwright.Models.PlaywrightNameAvailabilityContent PlaywrightNameAvailabilityContent(string name = null, string type = null) { throw null; }
         public static Azure.ResourceManager.Playwright.Models.PlaywrightNameAvailabilityResult PlaywrightNameAvailabilityResult(bool? isNameAvailable = default(bool?), Azure.ResourceManager.Playwright.Models.PlaywrightNameUnavailableReason? reason = default(Azure.ResourceManager.Playwright.Models.PlaywrightNameUnavailableReason?), string message = null) { throw null; }
         public static Azure.ResourceManager.Playwright.PlaywrightQuotaData PlaywrightQuotaData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Playwright.Models.PlaywrightQuotaProperties properties = null) { throw null; }
@@ -213,10 +216,12 @@ namespace Azure.ResourceManager.Playwright.Models
         public static Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceFreeTrialProperties PlaywrightWorkspaceFreeTrialProperties(System.DateTimeOffset createdOn = default(System.DateTimeOffset), System.DateTimeOffset expiryOn = default(System.DateTimeOffset), int allocatedValue = 0, float usedValue = 0f, float percentageUsed = 0f) { throw null; }
         public static Azure.ResourceManager.Playwright.Models.PlaywrightWorkspacePatch PlaywrightWorkspacePatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceProperties PlaywrightWorkspaceProperties(Azure.ResourceManager.Playwright.Models.PlaywrightProvisioningState? provisioningState, System.Uri dataplaneUri, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? regionalAffinity, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? localAuth, string workspaceId) { throw null; }
-        public static Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceProperties PlaywrightWorkspaceProperties(Azure.ResourceManager.Playwright.Models.PlaywrightProvisioningState? provisioningState = default(Azure.ResourceManager.Playwright.Models.PlaywrightProvisioningState?), System.Uri dataplaneUri = null, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? regionalAffinity = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? localAuth = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), string workspaceId = null, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? reporting = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), System.Uri storageUri = null) { throw null; }
+        public static Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceProperties PlaywrightWorkspaceProperties(Azure.ResourceManager.Playwright.Models.PlaywrightProvisioningState? provisioningState = default(Azure.ResourceManager.Playwright.Models.PlaywrightProvisioningState?), System.Uri dataplaneUri = null, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? regionalAffinity = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? localAuth = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), string workspaceId = null, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? reporting = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), System.Uri storageUri = null, Azure.Core.ResourceIdentifier subnetId = null, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? sessionArtifacts = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity storageIdentity = null, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? browserProxy = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? browserProfile = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings webBotAuthentication = null) { throw null; }
         public static Azure.ResourceManager.Playwright.PlaywrightWorkspaceQuotaData PlaywrightWorkspaceQuotaData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceQuotaProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceQuotaProperties PlaywrightWorkspaceQuotaProperties(Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceFreeTrialProperties freeTrial = null, Azure.ResourceManager.Playwright.Models.PlaywrightProvisioningState? provisioningState = default(Azure.ResourceManager.Playwright.Models.PlaywrightProvisioningState?)) { throw null; }
-        public static Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties PlaywrightWorkspaceUpdateProperties(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? regionalAffinity = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? localAuth = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? reporting = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), System.Uri storageUri = null) { throw null; }
+        public static Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties PlaywrightWorkspaceUpdateProperties(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? regionalAffinity = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? localAuth = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? reporting = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), System.Uri storageUri = null, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? sessionArtifacts = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity storageIdentity = null, Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? browserProxy = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? browserProfile = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.Core.ResourceIdentifier subnetId = null, Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch webBotAuthentication = null) { throw null; }
+        public static Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings WebBotAuthenticationSettings(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? status = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey? signingKey = default(Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey?), System.Uri publicKeyDirectoryUri = null) { throw null; }
+        public static Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch WebBotAuthenticationSettingsPatch(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? status = default(Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus?), Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey? signingKey = default(Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey?)) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct PlaywrightEnablementStatus : System.IEquatable<Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus>
@@ -266,6 +271,38 @@ namespace Azure.ResourceManager.Playwright.Models
         public static implicit operator Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialState (string value) { throw null; }
         public static implicit operator Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialState? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialState left, Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialState right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class PlaywrightManagedIdentity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>
+    {
+        public PlaywrightManagedIdentity() { }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType? IdentityType { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier ResourceId { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct PlaywrightManagedIdentityType : System.IEquatable<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public PlaywrightManagedIdentityType(string value) { throw null; }
+        public static Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType SystemAssigned { get { throw null; } }
+        public static Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType UserAssigned { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType left, Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType left, Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType right) { throw null; }
         public override string ToString() { throw null; }
     }
     public partial class PlaywrightNameAvailabilityContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.PlaywrightNameAvailabilityContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightNameAvailabilityContent>
@@ -405,12 +442,18 @@ namespace Azure.ResourceManager.Playwright.Models
     public partial class PlaywrightWorkspaceProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceProperties>
     {
         public PlaywrightWorkspaceProperties() { }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? BrowserProfile { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? BrowserProxy { get { throw null; } set { } }
         public System.Uri DataplaneUri { get { throw null; } }
         public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? LocalAuth { get { throw null; } set { } }
         public Azure.ResourceManager.Playwright.Models.PlaywrightProvisioningState? ProvisioningState { get { throw null; } }
         public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? RegionalAffinity { get { throw null; } set { } }
         public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? Reporting { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? SessionArtifacts { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity StorageIdentity { get { throw null; } set { } }
         public System.Uri StorageUri { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier SubnetId { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings WebBotAuthentication { get { throw null; } set { } }
         public string WorkspaceId { get { throw null; } }
         protected virtual Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -440,10 +483,16 @@ namespace Azure.ResourceManager.Playwright.Models
     public partial class PlaywrightWorkspaceUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties>
     {
         public PlaywrightWorkspaceUpdateProperties() { }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? BrowserProfile { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? BrowserProxy { get { throw null; } set { } }
         public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? LocalAuth { get { throw null; } set { } }
         public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? RegionalAffinity { get { throw null; } set { } }
         public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? Reporting { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? SessionArtifacts { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity StorageIdentity { get { throw null; } set { } }
         public System.Uri StorageUri { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier SubnetId { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch WebBotAuthentication { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -453,5 +502,53 @@ namespace Azure.ResourceManager.Playwright.Models
         Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightWorkspaceUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class WebBotAuthenticationSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings>
+    {
+        public WebBotAuthenticationSettings() { }
+        public System.Uri PublicKeyDirectoryUri { get { throw null; } }
+        public Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey? SigningKey { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? Status { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class WebBotAuthenticationSettingsPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch>
+    {
+        public WebBotAuthenticationSettingsPatch() { }
+        public Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey? SigningKey { get { throw null; } set { } }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightEnablementStatus? Status { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSettingsPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct WebBotAuthenticationSigningKey : System.IEquatable<Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public WebBotAuthenticationSigningKey(string value) { throw null; }
+        public static Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey Microsoft { get { throw null; } }
+        public static Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey Workspace { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey left, Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey left, Azure.ResourceManager.Playwright.Models.WebBotAuthenticationSigningKey right) { throw null; }
+        public override string ToString() { throw null; }
     }
 }

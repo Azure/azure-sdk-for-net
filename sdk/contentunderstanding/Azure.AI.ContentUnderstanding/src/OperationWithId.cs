@@ -6,6 +6,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.Core;
 
 namespace Azure.AI.ContentUnderstanding
 {
@@ -85,6 +86,46 @@ namespace Azure.AI.ContentUnderstanding
         {
             return _internalOperation.WaitForCompletionAsync(pollingInterval, cancellationToken);
         }
+
+        // The base sync loop uses public UpdateStatus, losing the protocol operation's ownership of pending responses.
+        public override Response<BinaryData> WaitForCompletion(CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletion(cancellationToken);
+
+        // Interval-based sync waits must preserve internal polling ownership through this ID-only decorator too.
+        public override Response<BinaryData> WaitForCompletion(TimeSpan pollingInterval, CancellationToken cancellationToken) =>
+            _internalOperation.WaitForCompletion(pollingInterval, cancellationToken);
+
+        // Custom-delay waits otherwise fall back to the public poller and orphan detached pending responses.
+        public override Response<BinaryData> WaitForCompletion(DelayStrategy delayStrategy, CancellationToken cancellationToken) =>
+            _internalOperation.WaitForCompletion(delayStrategy, cancellationToken);
+
+        // Async custom-delay waits need the same ownership-preserving delegation without changing Value or Id.
+        public override ValueTask<Response<BinaryData>> WaitForCompletionAsync(DelayStrategy delayStrategy, CancellationToken cancellationToken) =>
+            _internalOperation.WaitForCompletionAsync(delayStrategy, cancellationToken);
+
+        // Raw sync waits must also avoid the ownership-losing inherited public UpdateStatus loop.
+        public override Response WaitForCompletionResponse(CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponse(cancellationToken);
+
+        // Preserve protocol ownership for interval-based raw sync waits.
+        public override Response WaitForCompletionResponse(TimeSpan pollingInterval, CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponse(pollingInterval, cancellationToken);
+
+        // Delegate custom-delay raw waits rather than consuming caller-owned public polling results.
+        public override Response WaitForCompletionResponse(DelayStrategy delayStrategy, CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponse(delayStrategy, cancellationToken);
+
+        // Keep the raw async overloads delegated through all wrapper layers, without adding result conversion.
+        public override ValueTask<Response> WaitForCompletionResponseAsync(CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponseAsync(cancellationToken);
+
+        // Interval-based raw async waits must retain the wrapped operation's wait behavior as well.
+        public override ValueTask<Response> WaitForCompletionResponseAsync(TimeSpan pollingInterval, CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponseAsync(pollingInterval, cancellationToken);
+
+        // The inherited custom-delay raw async loop also loses internal polling ownership.
+        public override ValueTask<Response> WaitForCompletionResponseAsync(DelayStrategy delayStrategy, CancellationToken cancellationToken = default) =>
+            _internalOperation.WaitForCompletionResponseAsync(delayStrategy, cancellationToken);
 
         private string? GetOperationId()
         {

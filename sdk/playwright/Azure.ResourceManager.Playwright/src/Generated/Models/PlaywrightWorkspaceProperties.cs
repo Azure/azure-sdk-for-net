@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Playwright.Models
 {
@@ -23,14 +24,20 @@ namespace Azure.ResourceManager.Playwright.Models
 
         /// <summary> Initializes a new instance of <see cref="PlaywrightWorkspaceProperties"/>. </summary>
         /// <param name="provisioningState"> The status of the last resource operation. </param>
-        /// <param name="dataplaneUri"> The workspace data plane service API URI. </param>
-        /// <param name="regionalAffinity"> Controls the connection region for client workers to cloud-hosted browsers. When enabled, workers connect to browsers in the closest Azure region for lower latency. When disabled, workers connect to browsers in the Azure region where the workspace was created. </param>
-        /// <param name="localAuth"> Enables the workspace to use local authentication through service access tokens for operations. </param>
+        /// <param name="dataplaneUri"> The API endpoint for workspace data plane operations. </param>
+        /// <param name="regionalAffinity"> Specifies where client workers connect to cloud-hosted browsers. When Enabled, workers connect to browsers in the nearest Azure region to reduce latency. When Disabled, workers connect to browsers in the workspace's Azure region. </param>
+        /// <param name="localAuth"> Specifies whether service access tokens can be used to authenticate workspace operations. </param>
         /// <param name="workspaceId"> The workspace ID in GUID format. </param>
-        /// <param name="reporting"> Indicates whether reporting is enabled for the workspace. When set to true, reports will be generated and available for the workspace. </param>
-        /// <param name="storageUri"> The URI of the Azure storage account used to store workspace artifacts, test results, and reports. </param>
+        /// <param name="reporting"> Specifies whether test reporting is enabled for the workspace. </param>
+        /// <param name="storageUri"> The URI of the Azure Storage account used to store workspace artifacts, test results, reports and browser profiles. </param>
+        /// <param name="subnetId"> The Azure Resource Manager resource ID of the subnet used for private network connectivity. Before creating the workspace, ensure the subnet meets the virtual network prerequisites at https://aka.ms/pww/docs/vnet. Regional affinity must be disabled when a subnet is configured. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Network/virtualNetworks/{virtualNetwork}/subnets/{subnet}. To change or remove the subnet after workspace creation, use the PATCH operation. </param>
+        /// <param name="sessionArtifacts"> Specifies whether session artifact recording is enabled for the workspace. </param>
+        /// <param name="storageIdentity"> The managed identity used to manage session artifacts in the storage account. </param>
+        /// <param name="browserProxy"> Specifies whether the browser proxy is enabled for the workspace. </param>
+        /// <param name="browserProfile"> Specifies whether the browser profile is enabled for the workspace. </param>
+        /// <param name="webBotAuthentication"> The Web Bot Authentication settings for the workspace. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlaywrightWorkspaceProperties(PlaywrightProvisioningState? provisioningState, Uri dataplaneUri, PlaywrightEnablementStatus? regionalAffinity, PlaywrightEnablementStatus? localAuth, string workspaceId, PlaywrightEnablementStatus? reporting, Uri storageUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlaywrightWorkspaceProperties(PlaywrightProvisioningState? provisioningState, Uri dataplaneUri, PlaywrightEnablementStatus? regionalAffinity, PlaywrightEnablementStatus? localAuth, string workspaceId, PlaywrightEnablementStatus? reporting, Uri storageUri, ResourceIdentifier subnetId, PlaywrightEnablementStatus? sessionArtifacts, PlaywrightManagedIdentity storageIdentity, PlaywrightEnablementStatus? browserProxy, PlaywrightEnablementStatus? browserProfile, WebBotAuthenticationSettings webBotAuthentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             DataplaneUri = dataplaneUri;
@@ -39,28 +46,52 @@ namespace Azure.ResourceManager.Playwright.Models
             WorkspaceId = workspaceId;
             Reporting = reporting;
             StorageUri = storageUri;
+            SubnetId = subnetId;
+            SessionArtifacts = sessionArtifacts;
+            StorageIdentity = storageIdentity;
+            BrowserProxy = browserProxy;
+            BrowserProfile = browserProfile;
+            WebBotAuthentication = webBotAuthentication;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The status of the last resource operation. </summary>
         public PlaywrightProvisioningState? ProvisioningState { get; }
 
-        /// <summary> The workspace data plane service API URI. </summary>
+        /// <summary> The API endpoint for workspace data plane operations. </summary>
         public Uri DataplaneUri { get; }
 
-        /// <summary> Controls the connection region for client workers to cloud-hosted browsers. When enabled, workers connect to browsers in the closest Azure region for lower latency. When disabled, workers connect to browsers in the Azure region where the workspace was created. </summary>
+        /// <summary> Specifies where client workers connect to cloud-hosted browsers. When Enabled, workers connect to browsers in the nearest Azure region to reduce latency. When Disabled, workers connect to browsers in the workspace's Azure region. </summary>
         public PlaywrightEnablementStatus? RegionalAffinity { get; set; }
 
-        /// <summary> Enables the workspace to use local authentication through service access tokens for operations. </summary>
+        /// <summary> Specifies whether service access tokens can be used to authenticate workspace operations. </summary>
         public PlaywrightEnablementStatus? LocalAuth { get; set; }
 
         /// <summary> The workspace ID in GUID format. </summary>
         public string WorkspaceId { get; }
 
-        /// <summary> Indicates whether reporting is enabled for the workspace. When set to true, reports will be generated and available for the workspace. </summary>
+        /// <summary> Specifies whether test reporting is enabled for the workspace. </summary>
         public PlaywrightEnablementStatus? Reporting { get; set; }
 
-        /// <summary> The URI of the Azure storage account used to store workspace artifacts, test results, and reports. </summary>
+        /// <summary> The URI of the Azure Storage account used to store workspace artifacts, test results, reports and browser profiles. </summary>
         public Uri StorageUri { get; set; }
+
+        /// <summary> The Azure Resource Manager resource ID of the subnet used for private network connectivity. Before creating the workspace, ensure the subnet meets the virtual network prerequisites at https://aka.ms/pww/docs/vnet. Regional affinity must be disabled when a subnet is configured. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Network/virtualNetworks/{virtualNetwork}/subnets/{subnet}. To change or remove the subnet after workspace creation, use the PATCH operation. </summary>
+        public ResourceIdentifier SubnetId { get; set; }
+
+        /// <summary> Specifies whether session artifact recording is enabled for the workspace. </summary>
+        public PlaywrightEnablementStatus? SessionArtifacts { get; set; }
+
+        /// <summary> The managed identity used to manage session artifacts in the storage account. </summary>
+        public PlaywrightManagedIdentity StorageIdentity { get; set; }
+
+        /// <summary> Specifies whether the browser proxy is enabled for the workspace. </summary>
+        public PlaywrightEnablementStatus? BrowserProxy { get; set; }
+
+        /// <summary> Specifies whether the browser profile is enabled for the workspace. </summary>
+        public PlaywrightEnablementStatus? BrowserProfile { get; set; }
+
+        /// <summary> The Web Bot Authentication settings for the workspace. </summary>
+        public WebBotAuthenticationSettings WebBotAuthentication { get; set; }
     }
 }

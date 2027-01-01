@@ -64,6 +64,10 @@ namespace Azure.Core
         /// <param name="response">The response, if any, returned from the service.</param>
         /// <param name="retryNumber">The retry number.</param>
         /// <returns>A <see cref="TimeSpan"/> representing the next delay interval.</returns>
+        /// <remarks>
+        /// During long-running operation polling, custom implementations may retain the response after this callback returns.
+        /// The poller does not dispose responses passed to custom implementations; release them when they are no longer needed.
+        /// </remarks>
         protected abstract TimeSpan GetNextDelayCore(Response? response, int retryNumber);
 
         /// <summary>

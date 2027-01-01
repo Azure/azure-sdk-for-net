@@ -42,6 +42,22 @@ Documentation is available to help you learn how to use this package:
 
 ## Examples
 
+### Disconnect a workspace subnet
+
+When constructing PATCH properties with `ArmPlaywrightModelFactory.PlaywrightWorkspaceUpdateProperties`, both omitting `subnetId` and passing `subnetId: null` leave the subnet unchanged. To send an explicit JSON null and disconnect the subnet, set `SubnetId = null` on the returned properties:
+
+```C# Snippet:PlaywrightWorkspaceDisconnectSubnet
+ArmClient client = new ArmClient(new DefaultAzureCredential());
+ResourceIdentifier workspaceId = PlaywrightWorkspaceResource.CreateResourceIdentifier(
+    "<subscription-id>", "<resource-group-name>", "<workspace-name>");
+PlaywrightWorkspaceResource workspace = client.GetPlaywrightWorkspaceResource(workspaceId);
+
+var properties = ArmPlaywrightModelFactory.PlaywrightWorkspaceUpdateProperties();
+properties.SubnetId = null;
+var patch = new PlaywrightWorkspacePatch { Properties = properties };
+await workspace.UpdateAsync(WaitUntil.Completed, patch);
+```
+
 Code samples for using the management library for .NET can be found in the following locations
 - [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)
 

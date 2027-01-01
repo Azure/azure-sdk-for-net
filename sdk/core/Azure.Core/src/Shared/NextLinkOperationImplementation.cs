@@ -239,35 +239,41 @@ namespace Azure.Core
 
         public async ValueTask<OperationState> UpdateStateAsync(bool async, CancellationToken cancellationToken)
         {
-            Response response = async
+            Response? response = async
                 ? await GetResponseAsync(_nextRequestUri, cancellationToken).ConfigureAwait(false)
                 : GetResponse(_nextRequestUri, cancellationToken);
 
-            var hasCompleted = IsFinalState(response, _headerSource, out var failureState, out var resourceLocation);
-            if (failureState != null)
+            try
             {
-                return failureState.Value;
-            }
+                var hasCompleted = IsFinalState(response, _headerSource, out var failureState, out var resourceLocation);
+                if (failureState != null)
+                {
+                    return failureState.Value;
+                }
 
-            if (hasCompleted)
+                if (hasCompleted)
+                {
+                    string? finalUri = GetFinalUri(resourceLocation);
+                    if (finalUri != null)
+                    {
+                        response.Dispose();
+                        response = null;
+                        response = async
+                            ? await GetResponseAsync(finalUri, cancellationToken).ConfigureAwait(false)
+                            : GetResponse(finalUri, cancellationToken);
+                    }
+                    return GetOperationStateFromFinalResponse(RequestMethod, response);
+                }
+
+                UpdateNextRequestUri(response.Headers);
+                return OperationState.Pending(response);
+            }
+            catch
             {
-                string? finalUri = GetFinalUri(resourceLocation);
-                Response finalResponse;
-                if (finalUri != null)
-                {
-                    finalResponse = async
-                        ? await GetResponseAsync(finalUri, cancellationToken).ConfigureAwait(false)
-                        : GetResponse(finalUri, cancellationToken);
-                }
-                else
-                {
-                    finalResponse = response;
-                }
-                return GetOperationStateFromFinalResponse(RequestMethod, finalResponse);
+                // A detached response has no caller owner if parsing or final-state processing fails.
+                response?.Dispose();
+                throw;
             }
-
-            UpdateNextRequestUri(response.Headers);
-            return OperationState.Pending(response);
         }
 
         private static OperationState GetOperationStateFromFinalResponse(RequestMethod requestMethod, Response response)
@@ -432,7 +438,10 @@ namespace Azure.Core
             {
                 return new EmptyResponse(HttpStatusCode.NoContent, message.Response.ClientRequestId);
             }
-            return message.Response;
+            // Transfer ownership so disposing the message cannot close the stream before the operation reads it.
+            Response response = message.Response;
+            message.Response = null!;
+            return response;
         }
 
         private async ValueTask<Response> GetResponseAsync(string uri, CancellationToken cancellationToken)
@@ -445,7 +454,10 @@ namespace Azure.Core
             {
                 return new EmptyResponse(HttpStatusCode.NoContent, message.Response.ClientRequestId);
             }
-            return message.Response;
+            // Transfer ownership so disposing the message cannot close the stream before the operation reads it.
+            Response response = message.Response;
+            message.Response = null!;
+            return response;
         }
 
         /// <summary>
@@ -680,11 +692,23 @@ namespace Azure.Core
                 var state = await _operation.UpdateStateAsync(async, cancellationToken).ConfigureAwait(false);
                 if (state.HasSucceeded)
                 {
-                    var result = async
-                        ? await _operationSource.CreateResultAsync(state.RawResponse, cancellationToken).ConfigureAwait(false)
-                        : _operationSource.CreateResult(state.RawResponse, cancellationToken);
+                    try
+                    {
+                        var result = async
+                            ? await _operationSource.CreateResultAsync(state.RawResponse, cancellationToken).ConfigureAwait(false)
+                            : _operationSource.CreateResult(state.RawResponse, cancellationToken);
 
-                    return OperationState<T>.Success(state.RawResponse, result);
+                        return OperationState<T>.Success(state.RawResponse, result);
+                    }
+                    catch
+                    {
+                        // CompletedOperation reuses the already-exposed initial response; only a newly fetched result is owned here.
+                        if (_operation is NextLinkOperationImplementation)
+                        {
+                            state.RawResponse.Dispose();
+                        }
+                        throw;
+                    }
                 }
 
                 if (state.HasCompleted)

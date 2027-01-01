@@ -12,6 +12,8 @@
 
 ### Bugs Fixed
 
+- Fixed long-running operation wrappers leaking intermediate polling responses during waits.
+
 ### Other Changes
 
 ## 1.0.0 (2024-12-16)
