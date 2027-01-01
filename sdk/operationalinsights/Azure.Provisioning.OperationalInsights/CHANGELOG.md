@@ -4,6 +4,10 @@
 
 ### Features Added
 
+- Updated the default API version to `2026-03-01` and added corresponding `ResourceVersions.V2026_03_01` constants.
+- Added summary log identity support (`OperationalInsightsSummaryLogs.Identity`, `SummaryLogsIdentity`, `SummaryLogsIdentityType`, `SummaryLogsUserIdentityProperties`).
+- Added `OperationalInsightsTable.ProtectionLevel`, `OperationalInsightsWorkspaceFeatures.IsDataAuthorizationMode`, and `OperationalInsightsColumnDataTypeHint.Vector16`.
+
 ### Breaking Changes
 
 ### Bugs Fixed
