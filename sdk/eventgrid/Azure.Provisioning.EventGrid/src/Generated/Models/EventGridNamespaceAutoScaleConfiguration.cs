@@ -11,29 +11,29 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.EventGrid
 {
     /// <summary> Auto-scale configuration for the namespace resource. </summary>
-    public partial class AutoScaleConfiguration : ProvisionableConstruct
+    public partial class EventGridNamespaceAutoScaleConfiguration : ProvisionableConstruct
     {
-        private BicepValue<bool> _enableAutoScale;
+        private BicepValue<bool> _isAutoScaleEnabled;
         private BicepValue<int> _minimumThroughputUnits;
         private BicepValue<int> _maximumThroughputUnits;
 
-        /// <summary> Creates a new AutoScaleConfiguration. </summary>
-        public AutoScaleConfiguration()
+        /// <summary> Creates a new EventGridNamespaceAutoScaleConfiguration. </summary>
+        public EventGridNamespaceAutoScaleConfiguration()
         {
         }
 
-        /// <summary> Gets or sets the EnableAutoScale. </summary>
-        public BicepValue<bool> EnableAutoScale
+        /// <summary> Gets or sets the IsAutoScaleEnabled. </summary>
+        public BicepValue<bool> IsAutoScaleEnabled
         {
             get
             {
                 Initialize();
-                return _enableAutoScale;
+                return _isAutoScaleEnabled;
             }
             set
             {
                 Initialize();
-                _enableAutoScale.Assign(value);
+                _isAutoScaleEnabled.Assign(value);
             }
         }
 
@@ -67,17 +67,17 @@ namespace Azure.Provisioning.EventGrid
             }
         }
 
-        /// <summary> Define all the provisionable properties for AutoScaleConfiguration. </summary>
+        /// <summary> Define all the provisionable properties for EventGridNamespaceAutoScaleConfiguration. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _enableAutoScale = DefineProperty<bool>(nameof(EnableAutoScale), new string[] { "enableAutoScale" });
+            _isAutoScaleEnabled = DefineProperty<bool>(nameof(IsAutoScaleEnabled), new string[] { "enableAutoScale" });
             _minimumThroughputUnits = DefineProperty<int>(nameof(MinimumThroughputUnits), new string[] { "minimumThroughputUnits" });
             _maximumThroughputUnits = DefineProperty<int>(nameof(MaximumThroughputUnits), new string[] { "maximumThroughputUnits" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Define additional provisionable properties for AutoScaleConfiguration that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for EventGridNamespaceAutoScaleConfiguration that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
     }
 }

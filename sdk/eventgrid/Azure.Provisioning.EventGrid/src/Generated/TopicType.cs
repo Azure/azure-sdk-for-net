@@ -24,7 +24,7 @@ namespace Azure.Provisioning.EventGrid
         /// <summary> Creates a new TopicType. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal TopicType(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.EventGrid/topicTypes", resourceVersion ?? "2025-11-15-preview")
+        internal TopicType(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.EventGrid/topicTypes", resourceVersion ?? "2026-06-15-preview")
         {
         }
 
@@ -190,6 +190,9 @@ namespace Azure.Provisioning.EventGrid
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-06-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW = "2026-06-15-preview";
             /// <summary> API version "2025-11-15-preview". </summary>
             [Experimental("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW = "2025-11-15-preview";

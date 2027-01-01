@@ -15,14 +15,6 @@ namespace Azure.Provisioning.EventGrid
         ClientCertificateIP = 3,
         ClientCertificateEmail = 4,
     }
-    public partial class AutoScaleConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public AutoScaleConfiguration() { }
-        public Azure.Provisioning.BicepValue<bool> EnableAutoScale { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> MaximumThroughputUnits { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> MinimumThroughputUnits { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
     public partial class AzureADPartnerClientAuthentication : Azure.Provisioning.EventGrid.PartnerClientAuthentication
     {
         public AzureADPartnerClientAuthentication() { }
@@ -71,6 +63,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum CaCertificateProvisioningState
@@ -258,6 +252,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class DomainNetworkSecurityPerimeterConfiguration : Azure.Provisioning.Primitives.ProvisionableResource
@@ -278,6 +274,8 @@ namespace Azure.Provisioning.EventGrid
         {
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class DomainTopic : Azure.Provisioning.Primitives.ProvisionableResource
@@ -299,6 +297,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class DomainTopicEventSubscription : Azure.Provisioning.Primitives.ProvisionableResource
@@ -332,6 +332,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum DomainTopicProvisioningState
@@ -443,6 +445,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class EventGridDomainPrivateEndpointConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -467,6 +471,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum EventGridDomainProvisioningState
@@ -537,10 +543,11 @@ namespace Azure.Provisioning.EventGrid
     public partial class EventGridNamespace : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public EventGridNamespace(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        public Azure.Provisioning.EventGrid.AutoScaleConfiguration AutoScaleConfiguration { get { throw null; } set { } }
+        public Azure.Provisioning.EventGrid.EventGridNamespaceAutoScaleConfiguration AutoScaleConfiguration { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.EventGrid.EventGridInboundIPRule> InboundIPRules { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.EventGrid.EventGridNamespaceIPAddressType> IPAddressType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsZoneRedundant { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.EventGrid.TlsVersion> MinimumTlsVersionAllowed { get { throw null; } set { } }
@@ -563,7 +570,17 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
+    }
+    public partial class EventGridNamespaceAutoScaleConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public EventGridNamespaceAutoScaleConfiguration() { }
+        public Azure.Provisioning.BicepValue<bool> IsAutoScaleEnabled { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> MaximumThroughputUnits { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> MinimumThroughputUnits { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class EventGridNamespaceClientGroup : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -583,6 +600,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum EventGridNamespaceClientProvisioningState
@@ -616,12 +635,19 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum EventGridNamespaceClientState
     {
         Enabled = 0,
         Disabled = 1,
+    }
+    public enum EventGridNamespaceIPAddressType
+    {
+        IPv4 = 0,
+        DualStack = 1,
     }
     public partial class EventGridNamespacePermissionBinding : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -643,6 +669,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class EventGridPartnerContent : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -672,6 +700,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     [System.ObsoleteAttribute("This type is deprecated and it will be removed in a future version. Please use EventGridDomainPrivateEndpointConnection instead.")]
@@ -774,6 +804,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class EventGridTopicPrivateEndpointConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -800,6 +832,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum EventGridTopicProvisioningState
@@ -856,6 +890,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class EventSubscriptionDestination : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -919,6 +955,8 @@ namespace Azure.Provisioning.EventGrid
         {
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class FiltersConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1033,6 +1071,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class NamespaceTopicEventSubscription : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1058,6 +1098,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class NamespaceTopicEventSubscriptionDestination : Azure.Provisioning.EventGrid.EventSubscriptionDestination
@@ -1289,6 +1331,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum PartnerConfigurationProvisioningState
@@ -1322,6 +1366,8 @@ namespace Azure.Provisioning.EventGrid
         {
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum PartnerDestinationActivationState
@@ -1390,6 +1436,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class PartnerNamespaceChannel : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1414,6 +1462,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum PartnerNamespaceChannelProvisioningState
@@ -1459,6 +1509,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum PartnerRegistrationProvisioningState
@@ -1495,6 +1547,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum PartnerTopicActivationState
@@ -1531,6 +1585,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class PartnerTopicEventTypeInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1830,6 +1886,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class SystemTopicEventSubscription : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1861,6 +1919,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum TlsVersion
@@ -1871,6 +1931,8 @@ namespace Azure.Provisioning.EventGrid
         One1 = 1,
         [System.Runtime.Serialization.DataMemberAttribute(Name="1.2")]
         One2 = 2,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="1.3")]
+        One3 = 3,
     }
     public partial class TopicEventSubscription : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -1905,6 +1967,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class TopicNetworkSecurityPerimeterConfiguration : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1925,6 +1989,8 @@ namespace Azure.Provisioning.EventGrid
         {
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class TopicsConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1952,6 +2018,8 @@ namespace Azure.Provisioning.EventGrid
             public static readonly string V2025_02_15;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum TopicSpaceProvisioningState
@@ -2005,6 +2073,8 @@ namespace Azure.Provisioning.EventGrid
         {
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public partial class TopicTypeAdditionalEnforcedPermission : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2048,6 +2118,8 @@ namespace Azure.Provisioning.EventGrid
         {
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_11_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_06_15_PREVIEW;
         }
     }
     public enum VerifiedPartnerProvisioningState
