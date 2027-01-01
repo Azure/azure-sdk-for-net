@@ -9,6 +9,8 @@
 
 ### Bugs Fixed
 
+- Fixed tenant discovery for dSTS authorization challenges so the credential receives the tenant ID instead of the `dstsv2` path prefix.
+
 ### Other Changes
 
 ## 12.30.0-beta.2 (2026-11-19)

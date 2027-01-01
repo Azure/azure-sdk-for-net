@@ -59,6 +59,18 @@ namespace Azure.Core
         }
 
         /// <summary>
+        /// Extracts the tenant ID from a challenge's authorization URI, skipping the dSTS path prefix when followed by a tenant segment.
+        /// </summary>
+        internal static string GetTenantIdFromAuthorizationUri(Uri authorizationUri)
+        {
+            string[] segments = authorizationUri.Segments;
+            string tenantId = segments[1].Trim('/');
+            return segments.Length > 2 && tenantId.Equals("dstsv2", StringComparison.OrdinalIgnoreCase)
+                ? segments[2].Trim('/')
+                : tenantId;
+        }
+
+        /// <summary>
         /// Iterates through the challenge schemes present in a challenge header.
         /// </summary>
         /// <param name="headerValue">
