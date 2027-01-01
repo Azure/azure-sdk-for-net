@@ -131,7 +131,8 @@ internal partial class AzureFileClient : OpenAIFileClient
 
         if (expirationOptions is not null)
         {
-            multipartFormDataBinaryContent.Add(ModelReaderWriter.Write(expirationOptions, ModelReaderWriterOptions.Json, AzureAIOpenAIContext.Default), "expires_after");
+            multipartFormDataBinaryContent.Add(expirationOptions.Seconds.ToString(System.Globalization.CultureInfo.InvariantCulture), "expires_after.seconds");
+            multipartFormDataBinaryContent.Add(expirationOptions.Anchor.ToString(), "expires_after.anchor");
         }
 
         return multipartFormDataBinaryContent;

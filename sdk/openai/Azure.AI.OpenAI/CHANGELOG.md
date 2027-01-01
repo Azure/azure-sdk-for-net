@@ -21,6 +21,10 @@ Previous support in `Azure.AI.OpenAI` for `RealtimeClient` was based on the Real
 
 A number of breaking changes, including the removal of model-/deployment-based client constructor variants in favor of `CreateResponseOptions` having a `Model` property, are propagated from the `OpenAI` release. Please see the `OpenAI` release notes for full details.
 
+### Bugs Fixed
+
+- Fixed `AzureFileClient` multipart form serialization of file expiration options so `expires_after[seconds]` and `expires_after[anchor]` are sent as flattened form fields instead of a JSON part.
+
 ## 2.8.0-beta.1 (2025-12-12)
 
 This update restores compatibility with the latest `2.8.0` release of `OpenAI` and enables access to the latest features. For details, please see [the full OpenAI 2.8.0 release notes](https://github.com/openai/openai-dotnet/blob/main/CHANGELOG.md#280-2025-12-11).
