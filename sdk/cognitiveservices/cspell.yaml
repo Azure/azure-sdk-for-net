@@ -12,4 +12,12 @@ overrides:
       - vllm
   - filename: '**/sdk/cognitiveservices/Azure.Provisioning.CognitiveServices/api/*.cs'
     words:
+      - aacs
+      - azprovision
+      - genai
       - hitl
+      - kuberay
+      - onnx
+      - rego
+      - regos
+      - vllm

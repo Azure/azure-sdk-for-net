@@ -8,7 +8,7 @@
 namespace Azure.Provisioning.CognitiveServices
 {
     /// <summary> Category of a managed network Outbound Rule of a cognitive services account. </summary>
-    public enum ServiceTagOutboundRuleCategory
+    public enum CognitiveServicesServiceTagOutboundRuleCategory
     {
         /// <summary> Required. </summary>
         Required = 0,

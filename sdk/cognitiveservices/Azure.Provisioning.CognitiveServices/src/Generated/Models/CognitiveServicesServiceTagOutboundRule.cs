@@ -8,18 +8,18 @@
 namespace Azure.Provisioning.CognitiveServices
 {
     /// <summary> Service Tag outbound rule for the managed network of a cognitive services account. </summary>
-    public partial class ServiceTagOutboundRule : CognitiveServicesOutboundRuleBasicProperties
+    public partial class CognitiveServicesServiceTagOutboundRule : CognitiveServicesOutboundRuleBasicProperties
     {
-        private ServiceTagOutboundRuleDestination _destination;
+        private CognitiveServicesServiceTagOutboundRuleDestination _destination;
 
-        /// <summary> Creates a new ServiceTagOutboundRule. </summary>
-        public ServiceTagOutboundRule()
+        /// <summary> Creates a new CognitiveServicesServiceTagOutboundRule. </summary>
+        public CognitiveServicesServiceTagOutboundRule()
         {
             Type.Assign(RuleType.ServiceTag);
         }
 
         /// <summary> Gets or sets the Destination. </summary>
-        public ServiceTagOutboundRuleDestination Destination
+        public CognitiveServicesServiceTagOutboundRuleDestination Destination
         {
             get
             {
@@ -33,15 +33,15 @@ namespace Azure.Provisioning.CognitiveServices
             }
         }
 
-        /// <summary> Define all the provisionable properties for ServiceTagOutboundRule. </summary>
+        /// <summary> Define all the provisionable properties for CognitiveServicesServiceTagOutboundRule. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _destination = DefineModelProperty<ServiceTagOutboundRuleDestination>(nameof(Destination), new string[] { "destination" });
+            _destination = DefineModelProperty<CognitiveServicesServiceTagOutboundRuleDestination>(nameof(Destination), new string[] { "destination" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Define additional provisionable properties for ServiceTagOutboundRule that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for CognitiveServicesServiceTagOutboundRule that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
     }
 }

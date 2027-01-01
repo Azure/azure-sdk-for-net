@@ -11,16 +11,16 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.CognitiveServices
 {
     /// <summary> Service Tag destination for an outbound rule. </summary>
-    public partial class ServiceTagOutboundRuleDestination : ProvisionableConstruct
+    public partial class CognitiveServicesServiceTagOutboundRuleDestination : ProvisionableConstruct
     {
         private BicepValue<string> _serviceTag;
         private BicepValue<string> _protocol;
         private BicepValue<string> _portRanges;
-        private BicepValue<ServiceTagOutboundRuleAction> _action;
+        private BicepValue<CognitiveServicesServiceTagOutboundRuleAction> _action;
         private BicepList<string> _addressPrefixes;
 
-        /// <summary> Creates a new ServiceTagOutboundRuleDestination. </summary>
-        public ServiceTagOutboundRuleDestination()
+        /// <summary> Creates a new CognitiveServicesServiceTagOutboundRuleDestination. </summary>
+        public CognitiveServicesServiceTagOutboundRuleDestination()
         {
         }
 
@@ -70,7 +70,7 @@ namespace Azure.Provisioning.CognitiveServices
         }
 
         /// <summary> Gets or sets the Action. </summary>
-        public BicepValue<ServiceTagOutboundRuleAction> Action
+        public BicepValue<CognitiveServicesServiceTagOutboundRuleAction> Action
         {
             get
             {
@@ -99,19 +99,19 @@ namespace Azure.Provisioning.CognitiveServices
             }
         }
 
-        /// <summary> Define all the provisionable properties for ServiceTagOutboundRuleDestination. </summary>
+        /// <summary> Define all the provisionable properties for CognitiveServicesServiceTagOutboundRuleDestination. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _serviceTag = DefineProperty<string>(nameof(ServiceTag), new string[] { "serviceTag" });
             _protocol = DefineProperty<string>(nameof(Protocol), new string[] { "protocol" });
             _portRanges = DefineProperty<string>(nameof(PortRanges), new string[] { "portRanges" });
-            _action = DefineProperty<ServiceTagOutboundRuleAction>(nameof(Action), new string[] { "action" });
+            _action = DefineProperty<CognitiveServicesServiceTagOutboundRuleAction>(nameof(Action), new string[] { "action" });
             _addressPrefixes = DefineListProperty<string>(nameof(AddressPrefixes), new string[] { "addressPrefixes" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Define additional provisionable properties for ServiceTagOutboundRuleDestination that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for CognitiveServicesServiceTagOutboundRuleDestination that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
     }
 }

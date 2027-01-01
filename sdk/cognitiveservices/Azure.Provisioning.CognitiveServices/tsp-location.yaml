@@ -1,4 +1,6 @@
-directory: specification/cognitiveservices/CognitiveServices.Management
-commit: 15dadde5298f335ba563535f1a3f0898ff3d2e23
+directory: specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices
+commit: fec8bb7523e78258f3e84a9c0d799584c5b414cf
 repo: Azure/azure-rest-api-specs
-emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json

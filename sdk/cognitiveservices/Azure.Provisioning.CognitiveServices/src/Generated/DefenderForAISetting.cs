@@ -6,6 +6,7 @@
 #nullable disable
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -28,7 +29,7 @@ namespace Azure.Provisioning.CognitiveServices
         /// <summary> Creates a new DefenderForAISetting. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public DefenderForAISetting(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.CognitiveServices/accounts/defenderForAISettings", resourceVersion ?? "2026-05-01")
+        public DefenderForAISetting(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.CognitiveServices/accounts/defenderForAISettings", resourceVersion ?? "2026-11-15-preview")
         {
         }
 
@@ -174,12 +175,39 @@ namespace Azure.Provisioning.CognitiveServices
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-11-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_11_15_PREVIEW = "2026-11-15-preview";
+            /// <summary> API version "2026-11-01". </summary>
+            public static readonly string V2026_11_01 = "2026-11-01";
+            /// <summary> API version "2026-09-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_09_15_PREVIEW = "2026-09-15-preview";
+            /// <summary> API version "2026-09-01". </summary>
+            public static readonly string V2026_09_01 = "2026-09-01";
+            /// <summary> API version "2026-07-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_07_15_PREVIEW = "2026-07-15-preview";
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
+            /// <summary> API version "2026-05-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_05_15_PREVIEW = "2026-05-15-preview";
             /// <summary> API version "2026-05-01". </summary>
             public static readonly string V2026_05_01 = "2026-05-01";
+            /// <summary> API version "2026-03-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_03_15_PREVIEW = "2026-03-15-preview";
             /// <summary> API version "2026-03-01". </summary>
             public static readonly string V2026_03_01 = "2026-03-01";
+            /// <summary> API version "2026-01-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_01_15_PREVIEW = "2026-01-15-preview";
             /// <summary> API version "2025-12-01". </summary>
             public static readonly string V2025_12_01 = "2025-12-01";
+            /// <summary> API version "2025-10-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_10_01_PREVIEW = "2025-10-01-preview";
         }
     }
 }

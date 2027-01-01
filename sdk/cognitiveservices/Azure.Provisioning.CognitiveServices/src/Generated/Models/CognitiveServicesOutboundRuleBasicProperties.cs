@@ -12,12 +12,12 @@ namespace Azure.Provisioning.CognitiveServices
 {
     /// <summary>
     /// Outbound Rule for the managed network of a cognitive services account.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="CognitiveServicesFqdnOutboundRule"/>, <see cref="CognitiveServicesPrivateEndpointOutboundRule"/>, and <see cref="ServiceTagOutboundRule"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="CognitiveServicesFqdnOutboundRule"/>, <see cref="CognitiveServicesPrivateEndpointOutboundRule"/>, and <see cref="CognitiveServicesServiceTagOutboundRule"/>.
     /// </summary>
     public partial class CognitiveServicesOutboundRuleBasicProperties : ProvisionableConstruct
     {
-        private BicepValue<ServiceTagOutboundRuleCategory> _category;
-        private BicepValue<ServiceTagOutboundRuleStatus> _status;
+        private BicepValue<CognitiveServicesServiceTagOutboundRuleCategory> _category;
+        private BicepValue<CognitiveServicesServiceTagOutboundRuleStatus> _status;
         private BicepValue<RuleType> _type;
         private BicepValue<string> _errorInformation;
         private BicepList<string> _parentRuleNames;
@@ -28,7 +28,7 @@ namespace Azure.Provisioning.CognitiveServices
         }
 
         /// <summary> Gets or sets the Category. </summary>
-        public BicepValue<ServiceTagOutboundRuleCategory> Category
+        public BicepValue<CognitiveServicesServiceTagOutboundRuleCategory> Category
         {
             get
             {
@@ -43,7 +43,7 @@ namespace Azure.Provisioning.CognitiveServices
         }
 
         /// <summary> Gets or sets the Status. </summary>
-        public BicepValue<ServiceTagOutboundRuleStatus> Status
+        public BicepValue<CognitiveServicesServiceTagOutboundRuleStatus> Status
         {
             get
             {
@@ -91,8 +91,8 @@ namespace Azure.Provisioning.CognitiveServices
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _category = DefineProperty<ServiceTagOutboundRuleCategory>(nameof(Category), new string[] { "category" });
-            _status = DefineProperty<ServiceTagOutboundRuleStatus>(nameof(Status), new string[] { "status" });
+            _category = DefineProperty<CognitiveServicesServiceTagOutboundRuleCategory>(nameof(Category), new string[] { "category" });
+            _status = DefineProperty<CognitiveServicesServiceTagOutboundRuleStatus>(nameof(Status), new string[] { "status" });
             _type = DefineProperty<RuleType>(nameof(Type), new string[] { "type" }, isRequired: true);
             _errorInformation = DefineProperty<string>(nameof(ErrorInformation), new string[] { "errorInformation" }, isOutput: true);
             _parentRuleNames = DefineListProperty<string>(nameof(ParentRuleNames), new string[] { "parentRuleNames" }, isOutput: true);

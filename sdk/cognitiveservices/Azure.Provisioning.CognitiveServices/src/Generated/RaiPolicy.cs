@@ -6,6 +6,7 @@
 #nullable disable
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -28,7 +29,7 @@ namespace Azure.Provisioning.CognitiveServices
         /// <summary> Creates a new RaiPolicy. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public RaiPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.CognitiveServices/accounts/raiPolicies", resourceVersion ?? "2026-05-01")
+        public RaiPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.CognitiveServices/accounts/raiPolicies", resourceVersion ?? "2026-11-15-preview")
         {
         }
 
@@ -157,12 +158,14 @@ namespace Azure.Provisioning.CognitiveServices
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-05-01". </summary>
-            public static readonly string V2026_05_01 = "2026-05-01";
-            /// <summary> API version "2026-03-01". </summary>
-            public static readonly string V2026_03_01 = "2026-03-01";
-            /// <summary> API version "2025-12-01". </summary>
-            public static readonly string V2025_12_01 = "2025-12-01";
+            /// <summary> API version "2026-11-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_11_15_PREVIEW = "2026-11-15-preview";
+            /// <summary> API version "2026-11-01". </summary>
+            public static readonly string V2026_11_01 = "2026-11-01";
+            /// <summary> API version "2026-09-15-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_09_15_PREVIEW = "2026-09-15-preview";
         }
     }
 }

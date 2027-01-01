@@ -8,7 +8,7 @@
 namespace Azure.Provisioning.CognitiveServices
 {
     /// <summary> Type of a managed network Outbound Rule of a cognitive services account. </summary>
-    public enum ServiceTagOutboundRuleStatus
+    public enum CognitiveServicesServiceTagOutboundRuleStatus
     {
         /// <summary> Inactive. </summary>
         Inactive = 0,

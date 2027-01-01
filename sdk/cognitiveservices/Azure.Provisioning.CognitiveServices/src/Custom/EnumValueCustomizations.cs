@@ -13,4 +13,7 @@ using Microsoft.TypeSpec.Generator.Customizations;
 [assembly: CodeGenEnumValue("CognitiveServicesConnectionCategory", "RemoteTool", 109)]
 [assembly: CodeGenEnumValue("CognitiveServicesConnectionCategory", "AppInsights", 110)]
 [assembly: CodeGenEnumValue("CognitiveServicesConnectionCategory", "AppConfig", 111)]
+// OpenApi is inserted before AmazonMws. Give it the next unused value so the 1.2.0 and
+// 1.3.0-beta.1 values stay the same.
+[assembly: CodeGenEnumValue("CognitiveServicesConnectionCategory", "OpenApi", 120)]
 [assembly: CodeGenEnumValue("ServiceAccountProvisioningState", "Canceled", 7)]

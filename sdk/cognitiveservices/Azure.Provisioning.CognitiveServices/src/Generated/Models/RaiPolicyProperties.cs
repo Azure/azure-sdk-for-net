@@ -13,16 +13,66 @@ namespace Azure.Provisioning.CognitiveServices
     /// <summary> Azure OpenAI Content Filters properties. </summary>
     public partial class RaiPolicyProperties : ProvisionableConstruct
     {
+        private BicepValue<RaiPolicyFormat> _format;
+        private RaiAcsManifest _acs;
+        private BicepList<RaiRegoReference> _acsRegos;
         private BicepValue<RaiPolicyType> _policyType;
         private BicepValue<RaiPolicyMode> _mode;
         private BicepValue<string> _basePolicyName;
         private BicepList<RaiPolicyContentFilter> _contentFilters;
         private BicepList<CustomBlocklistConfig> _customBlocklists;
         private BicepList<RaiSafetyProviderSourceConfig> _safetyProviders;
+        private BicepList<RaiPolicyCustomExternalSafetyProviderReference> _customExternalSafetyProviders;
+        private RaiEgressPolicyConfig _egressPolicy;
 
         /// <summary> Creates a new RaiPolicyProperties. </summary>
         public RaiPolicyProperties()
         {
+        }
+
+        /// <summary> Gets or sets the Format. </summary>
+        public BicepValue<RaiPolicyFormat> Format
+        {
+            get
+            {
+                Initialize();
+                return _format;
+            }
+            set
+            {
+                Initialize();
+                _format.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the Acs. </summary>
+        public RaiAcsManifest Acs
+        {
+            get
+            {
+                Initialize();
+                return _acs;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _acs, value);
+            }
+        }
+
+        /// <summary> Gets or sets the AcsRegos. </summary>
+        public BicepList<RaiRegoReference> AcsRegos
+        {
+            get
+            {
+                Initialize();
+                return _acsRegos;
+            }
+            set
+            {
+                Initialize();
+                _acsRegos.Assign(value);
+            }
         }
 
         /// <summary> Gets the PolicyType. </summary>
@@ -110,16 +160,51 @@ namespace Azure.Provisioning.CognitiveServices
             }
         }
 
+        /// <summary> Gets or sets the CustomExternalSafetyProviders. </summary>
+        public BicepList<RaiPolicyCustomExternalSafetyProviderReference> CustomExternalSafetyProviders
+        {
+            get
+            {
+                Initialize();
+                return _customExternalSafetyProviders;
+            }
+            set
+            {
+                Initialize();
+                _customExternalSafetyProviders.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the EgressPolicy. </summary>
+        public RaiEgressPolicyConfig EgressPolicy
+        {
+            get
+            {
+                Initialize();
+                return _egressPolicy;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _egressPolicy, value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for RaiPolicyProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
+            _format = DefineProperty<RaiPolicyFormat>(nameof(Format), new string[] { "format" });
+            _acs = DefineModelProperty<RaiAcsManifest>(nameof(Acs), new string[] { "acs" });
+            _acsRegos = DefineListProperty<RaiRegoReference>(nameof(AcsRegos), new string[] { "acsRegos" });
             _policyType = DefineProperty<RaiPolicyType>(nameof(PolicyType), new string[] { "type" }, isOutput: true);
             _mode = DefineProperty<RaiPolicyMode>(nameof(Mode), new string[] { "mode" });
             _basePolicyName = DefineProperty<string>(nameof(BasePolicyName), new string[] { "basePolicyName" });
             _contentFilters = DefineListProperty<RaiPolicyContentFilter>(nameof(ContentFilters), new string[] { "contentFilters" });
             _customBlocklists = DefineListProperty<CustomBlocklistConfig>(nameof(CustomBlocklists), new string[] { "customBlocklists" });
             _safetyProviders = DefineListProperty<RaiSafetyProviderSourceConfig>(nameof(SafetyProviders), new string[] { "safetyProviders" });
+            _customExternalSafetyProviders = DefineListProperty<RaiPolicyCustomExternalSafetyProviderReference>(nameof(CustomExternalSafetyProviders), new string[] { "customExternalSafetyProviders" });
+            _egressPolicy = DefineModelProperty<RaiEgressPolicyConfig>(nameof(EgressPolicy), new string[] { "egressPolicy" });
             DefineAdditionalProperties();
         }
 
