@@ -16,6 +16,7 @@ namespace Azure.Provisioning.DurableTask
     {
         private BicepValue<DurableTaskProvisioningState> _provisioningState;
         private BicepValue<Uri> _dashboardUri;
+        private BicepList<string> _capabilities;
 
         /// <summary> Creates a new DurableTaskHubProperties. </summary>
         public DurableTaskHubProperties()
@@ -42,12 +43,28 @@ namespace Azure.Provisioning.DurableTask
             }
         }
 
+        /// <summary> Gets or sets the Capabilities. </summary>
+        public BicepList<string> Capabilities
+        {
+            get
+            {
+                Initialize();
+                return _capabilities;
+            }
+            set
+            {
+                Initialize();
+                _capabilities.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for DurableTaskHubProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _provisioningState = DefineProperty<DurableTaskProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _dashboardUri = DefineProperty<Uri>(nameof(DashboardUri), new string[] { "dashboardUrl" }, isOutput: true);
+            _capabilities = DefineListProperty<string>(nameof(Capabilities), new string[] { "capabilities" });
             DefineAdditionalProperties();
         }
 

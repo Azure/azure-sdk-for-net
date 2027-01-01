@@ -6,6 +6,7 @@
 #nullable disable
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -25,7 +26,7 @@ namespace Azure.Provisioning.DurableTask
         /// <summary> Creates a new DurableTaskRetentionPolicy. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public DurableTaskRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DurableTask/schedulers/retentionPolicies", resourceVersion ?? "2026-02-01")
+        public DurableTaskRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DurableTask/schedulers/retentionPolicies", resourceVersion ?? "2026-07-01-preview")
         {
         }
 
@@ -127,10 +128,19 @@ namespace Azure.Provisioning.DurableTask
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-07-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_07_01_PREVIEW = "2026-07-01-preview";
+            /// <summary> API version "2026-05-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_05_01_PREVIEW = "2026-05-01-preview";
             /// <summary> API version "2026-02-01". </summary>
             public static readonly string V2026_02_01 = "2026-02-01";
             /// <summary> API version "2025-11-01". </summary>
             public static readonly string V2025_11_01 = "2025-11-01";
+            /// <summary> API version "2025-04-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_04_01_PREVIEW = "2025-04-01-preview";
         }
     }
 }
