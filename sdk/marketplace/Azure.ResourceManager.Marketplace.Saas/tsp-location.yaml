@@ -1,0 +1,6 @@
+directory: specification/saas/resource-manager/Microsoft.SaaS/Saas
+commit: e533aac6d974f16695e6ea2b2a3fab012e637b1e
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
