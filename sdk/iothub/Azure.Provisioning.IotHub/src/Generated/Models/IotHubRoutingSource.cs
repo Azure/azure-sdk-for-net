@@ -20,11 +20,7 @@ namespace Azure.Provisioning.IotHub
         DeviceLifecycleEvents = 3,
         /// <summary> DeviceJobLifecycleEvents. </summary>
         DeviceJobLifecycleEvents = 4,
-        /// <summary> DigitalTwinChangeEvents. </summary>
-        DigitalTwinChangeEvents = 5,
         /// <summary> DeviceConnectionStateEvents. </summary>
-        DeviceConnectionStateEvents = 6,
-        /// <summary> MqttBrokerMessages. </summary>
-        MqttBrokerMessages = 7
+        DeviceConnectionStateEvents = 5
     }
 }
