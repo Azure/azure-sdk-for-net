@@ -1,4 +1,4 @@
 directory: specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement
-commit: 653ffb1789c97a692c87bb0490735b72436d0f1c
+commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"
