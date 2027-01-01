@@ -1,12 +1,14 @@
 # Release History
 
-## 1.2.0-beta.1 (Unreleased)
+## 1.1.1 (Unreleased)
 
 ### Features Added
 
 ### Breaking Changes
 
 ### Bugs Fixed
+
+- Fixed shared-key authentication failures for bodyless POST and DELETE requests. These requests now always send and sign `Content-Length: 0`, so the signature matches the request on every HTTP transport, including `HttpClient` on .NET Framework.
 
 ### Other Changes
 
