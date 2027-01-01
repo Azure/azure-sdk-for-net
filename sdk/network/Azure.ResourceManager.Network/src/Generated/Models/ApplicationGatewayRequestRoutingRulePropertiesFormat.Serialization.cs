@@ -99,10 +99,10 @@ namespace Azure.ResourceManager.Network.Models
                 writer.WritePropertyName("httpListener"u8);
                 writer.WriteObjectValue(HttpListener, options);
             }
-            if (Optional.IsDefined(UrlPathMap))
+            if (Optional.IsDefined(UriPathMap))
             {
                 writer.WritePropertyName("urlPathMap"u8);
-                writer.WriteObjectValue(UrlPathMap, options);
+                writer.WriteObjectValue(UriPathMap, options);
             }
             if (Optional.IsDefined(AdvancedRoutingMap))
             {
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.Network.Models
             NetworkSubResource backendAddressPool = default;
             NetworkSubResource backendHttpSettings = default;
             NetworkSubResource httpListener = default;
-            NetworkSubResource urlPathMap = default;
+            NetworkSubResource uriPathMap = default;
             NetworkSubResource advancedRoutingMap = default;
             NetworkSubResource rewriteRuleSet = default;
             NetworkSubResource redirectConfiguration = default;
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.Network.Models
                     {
                         continue;
                     }
-                    urlPathMap = NetworkSubResource.DeserializeNetworkSubResource(prop.Value, options);
+                    uriPathMap = NetworkSubResource.DeserializeNetworkSubResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("advancedRoutingMap"u8))
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.Network.Models
                 backendAddressPool,
                 backendHttpSettings,
                 httpListener,
-                urlPathMap,
+                uriPathMap,
                 advancedRoutingMap,
                 rewriteRuleSet,
                 redirectConfiguration,

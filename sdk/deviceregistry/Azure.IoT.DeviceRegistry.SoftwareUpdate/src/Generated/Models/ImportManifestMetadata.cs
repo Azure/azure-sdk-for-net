@@ -20,7 +20,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ImportManifestMetadata"/>. </summary>
-        /// <param name="url">
+        /// <param name="uri">
         /// Azure Blob location from which the import manifest can be downloaded by Device
         /// Update for Device Registry. This is typically a read-only SAS-protected blob URL
         /// with an expiration set to at least 4 hours.
@@ -32,19 +32,19 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// key is the hash algorithm, and the value is the hash of the file calculated
         /// using that algorithm.
         /// </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="url"/> or <paramref name="hashes"/> is null. </exception>
-        public ImportManifestMetadata(string url, long sizeInBytes, IDictionary<string, string> hashes)
+        /// <exception cref="ArgumentNullException"> <paramref name="uri"/> or <paramref name="hashes"/> is null. </exception>
+        public ImportManifestMetadata(string uri, long sizeInBytes, IDictionary<string, string> hashes)
         {
-            Argument.AssertNotNull(url, nameof(url));
+            Argument.AssertNotNull(uri, nameof(uri));
             Argument.AssertNotNull(hashes, nameof(hashes));
 
-            Url = url;
+            Uri = uri;
             SizeInBytes = sizeInBytes;
             Hashes = hashes;
         }
 
         /// <summary> Initializes a new instance of <see cref="ImportManifestMetadata"/>. </summary>
-        /// <param name="url">
+        /// <param name="uri">
         /// Azure Blob location from which the import manifest can be downloaded by Device
         /// Update for Device Registry. This is typically a read-only SAS-protected blob URL
         /// with an expiration set to at least 4 hours.
@@ -57,9 +57,9 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// using that algorithm.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImportManifestMetadata(string url, long sizeInBytes, IDictionary<string, string> hashes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImportManifestMetadata(string uri, long sizeInBytes, IDictionary<string, string> hashes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Url = url;
+            Uri = uri;
             SizeInBytes = sizeInBytes;
             Hashes = hashes;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -70,7 +70,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// Update for Device Registry. This is typically a read-only SAS-protected blob URL
         /// with an expiration set to at least 4 hours.
         /// </summary>
-        public string Url { get; }
+        public string Uri { get; }
 
         /// <summary> File size in number of bytes. </summary>
         public long SizeInBytes { get; }

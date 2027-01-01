@@ -23,9 +23,9 @@ namespace Azure.ResourceManager.Cdn.Models
         private const string RequestHeaderValue = "RequestHeader";
         private const string RequestBodyValue = "RequestBody";
         private const string RequestSchemeValue = "RequestScheme";
-        private const string UrlPathValue = "UrlPath";
-        private const string UrlFileExtensionValue = "UrlFileExtension";
-        private const string UrlFileNameValue = "UrlFileName";
+        private const string UriPathValue = "UrlPath";
+        private const string UriFileExtensionValue = "UrlFileExtension";
+        private const string UriFileNameValue = "UrlFileName";
         private const string HttpVersionValue = "HttpVersion";
         private const string CookiesValue = "Cookies";
         private const string IsDeviceValue = "IsDevice";
@@ -69,14 +69,14 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <summary> Gets the RequestScheme. </summary>
         public static DeliveryRuleMatchVariable RequestScheme { get; } = new DeliveryRuleMatchVariable(RequestSchemeValue);
 
-        /// <summary> Gets the UrlPath. </summary>
-        public static DeliveryRuleMatchVariable UrlPath { get; } = new DeliveryRuleMatchVariable(UrlPathValue);
+        /// <summary> Gets the UriPath. </summary>
+        public static DeliveryRuleMatchVariable UriPath { get; } = new DeliveryRuleMatchVariable(UriPathValue);
 
-        /// <summary> Gets the UrlFileExtension. </summary>
-        public static DeliveryRuleMatchVariable UrlFileExtension { get; } = new DeliveryRuleMatchVariable(UrlFileExtensionValue);
+        /// <summary> Gets the UriFileExtension. </summary>
+        public static DeliveryRuleMatchVariable UriFileExtension { get; } = new DeliveryRuleMatchVariable(UriFileExtensionValue);
 
-        /// <summary> Gets the UrlFileName. </summary>
-        public static DeliveryRuleMatchVariable UrlFileName { get; } = new DeliveryRuleMatchVariable(UrlFileNameValue);
+        /// <summary> Gets the UriFileName. </summary>
+        public static DeliveryRuleMatchVariable UriFileName { get; } = new DeliveryRuleMatchVariable(UriFileNameValue);
 
         /// <summary> Gets the HttpVersion. </summary>
         public static DeliveryRuleMatchVariable HttpVersion { get; } = new DeliveryRuleMatchVariable(HttpVersionValue);

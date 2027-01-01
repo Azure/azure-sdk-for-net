@@ -73,10 +73,10 @@ namespace Azure.Analytics.Defender.Easm
             {
                 throw new FormatException($"The model {nameof(ResourceUri)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Url))
+            if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Url.AbsoluteUri);
+                writer.WriteStringValue(Uri.AbsoluteUri);
             }
             if (Optional.IsCollectionDefined(Resources))
             {
@@ -150,7 +150,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 return null;
             }
-            Uri url = default;
+            Uri uri = default;
             IList<DependentResource> resources = default;
             DateTimeOffset? firstSeen = default;
             DateTimeOffset? lastSeen = default;
@@ -165,7 +165,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    url = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("resources"u8))
@@ -224,7 +224,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
             }
             return new ResourceUri(
-                url,
+                uri,
                 resources ?? new ChangeTrackingList<DependentResource>(),
                 firstSeen,
                 lastSeen,

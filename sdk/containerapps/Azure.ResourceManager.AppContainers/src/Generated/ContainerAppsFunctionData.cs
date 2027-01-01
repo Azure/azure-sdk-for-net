@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                return Properties is null ? default : Properties.InvokeUrlTemplate;
+                return Properties is null ? default : Properties.InvokeUriTemplate;
             }
         }
 

@@ -11,28 +11,28 @@ namespace Azure.AI.Projects
     internal partial class EvalItemInputImage : EvalItemContentItemObject
     {
         /// <summary> Initializes a new instance of <see cref="EvalItemInputImage"/>. </summary>
-        /// <param name="imageUrl"> The URL of the image input. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="imageUrl"/> is null. </exception>
-        public EvalItemInputImage(Uri imageUrl) : base(EvalItemContentItemObjectType.InputImage)
+        /// <param name="imageUri"> The URL of the image input. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="imageUri"/> is null. </exception>
+        public EvalItemInputImage(Uri imageUri) : base(EvalItemContentItemObjectType.InputImage)
         {
-            Argument.AssertNotNull(imageUrl, nameof(imageUrl));
+            Argument.AssertNotNull(imageUri, nameof(imageUri));
 
-            ImageUrl = imageUrl;
+            ImageUri = imageUri;
         }
 
         /// <summary> Initializes a new instance of <see cref="EvalItemInputImage"/>. </summary>
         /// <param name="type"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="imageUrl"> The URL of the image input. </param>
+        /// <param name="imageUri"> The URL of the image input. </param>
         /// <param name="detail"> The detail level of the image to be sent to the model. One of `high`, `low`, or `auto`. Defaults to `auto`. </param>
-        internal EvalItemInputImage(EvalItemContentItemObjectType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri imageUrl, string detail) : base(@type, additionalBinaryDataProperties)
+        internal EvalItemInputImage(EvalItemContentItemObjectType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri imageUri, string detail) : base(@type, additionalBinaryDataProperties)
         {
-            ImageUrl = imageUrl;
+            ImageUri = imageUri;
             Detail = detail;
         }
 
         /// <summary> The URL of the image input. </summary>
-        public Uri ImageUrl { get; set; }
+        public Uri ImageUri { get; set; }
 
         /// <summary> The detail level of the image to be sent to the model. One of `high`, `low`, or `auto`. Defaults to `auto`. </summary>
         public string Detail { get; set; }

@@ -23,15 +23,15 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppsFunctionProperties"/>. </summary>
-        /// <param name="invokeUrlTemplate"> Invoke URL for the function. </param>
+        /// <param name="invokeUriTemplate"> Invoke URL for the function. </param>
         /// <param name="triggerType"> Trigger type of the function. </param>
         /// <param name="language"> Programming language of the function. </param>
         /// <param name="isDisabled"> Indicates whether the function is disabled. This property is deprecated; use `state` instead. </param>
         /// <param name="state"> The state of the function. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsFunctionProperties(Uri invokeUrlTemplate, string triggerType, string language, bool? isDisabled, ContainerAppsFunctionState? state, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsFunctionProperties(Uri invokeUriTemplate, string triggerType, string language, bool? isDisabled, ContainerAppsFunctionState? state, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            InvokeUrlTemplate = invokeUrlTemplate;
+            InvokeUriTemplate = invokeUriTemplate;
             TriggerType = triggerType;
             Language = language;
             IsDisabled = isDisabled;
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.AppContainers.Models
 
         /// <summary> Invoke URL for the function. </summary>
         [WirePath("invokeUrlTemplate")]
-        public Uri InvokeUrlTemplate { get; }
+        public Uri InvokeUriTemplate { get; }
 
         /// <summary> Trigger type of the function. </summary>
         [WirePath("triggerType")]

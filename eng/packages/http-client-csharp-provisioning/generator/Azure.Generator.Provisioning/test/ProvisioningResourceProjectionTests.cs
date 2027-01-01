@@ -904,7 +904,7 @@ namespace Azure.Generator.Provisioning.Tests
             Assert.That(properties["RetentionPeriod"].Format, Is.EqualTo("P"));
             Assert.That(properties["LastModified"].Format, Is.EqualTo("O"));
             Assert.That(properties["Blob"].Format, Is.EqualTo("base64"));
-            Assert.That(properties["UrlSafeBlob"].Format, Is.EqualTo("base64url"));
+            Assert.That(properties["UriSafeBlob"].Format, Is.EqualTo("base64url"));
             Assert.That(properties["Metadata"].Format, Is.Null);
         }
 

@@ -19,9 +19,9 @@ namespace Azure.ResourceManager.Cdn.Models
         private const string CacheKeyQueryStringValue = "CacheKeyQueryString";
         private const string ModifyRequestHeaderValue = "ModifyRequestHeader";
         private const string ModifyResponseHeaderValue = "ModifyResponseHeader";
-        private const string UrlRedirectValue = "UrlRedirect";
-        private const string UrlRewriteValue = "UrlRewrite";
-        private const string UrlSigningValue = "UrlSigning";
+        private const string UriRedirectValue = "UrlRedirect";
+        private const string UriRewriteValue = "UrlRewrite";
+        private const string UriSigningValue = "UrlSigning";
         private const string OriginGroupOverrideValue = "OriginGroupOverride";
         private const string RouteConfigurationOverrideValue = "RouteConfigurationOverride";
         private const string EdgeActionValue = "EdgeAction";
@@ -48,14 +48,14 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <summary> Gets the ModifyResponseHeader. </summary>
         public static DeliveryRuleActionName ModifyResponseHeader { get; } = new DeliveryRuleActionName(ModifyResponseHeaderValue);
 
-        /// <summary> Gets the UrlRedirect. </summary>
-        public static DeliveryRuleActionName UrlRedirect { get; } = new DeliveryRuleActionName(UrlRedirectValue);
+        /// <summary> Gets the UriRedirect. </summary>
+        public static DeliveryRuleActionName UriRedirect { get; } = new DeliveryRuleActionName(UriRedirectValue);
 
-        /// <summary> Gets the UrlRewrite. </summary>
-        public static DeliveryRuleActionName UrlRewrite { get; } = new DeliveryRuleActionName(UrlRewriteValue);
+        /// <summary> Gets the UriRewrite. </summary>
+        public static DeliveryRuleActionName UriRewrite { get; } = new DeliveryRuleActionName(UriRewriteValue);
 
-        /// <summary> Gets the UrlSigning. </summary>
-        public static DeliveryRuleActionName UrlSigning { get; } = new DeliveryRuleActionName(UrlSigningValue);
+        /// <summary> Gets the UriSigning. </summary>
+        public static DeliveryRuleActionName UriSigning { get; } = new DeliveryRuleActionName(UriSigningValue);
 
         /// <summary> Gets the OriginGroupOverride. </summary>
         public static DeliveryRuleActionName OriginGroupOverride { get; } = new DeliveryRuleActionName(OriginGroupOverrideValue);

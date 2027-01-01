@@ -185,7 +185,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// Metadata describing the import manifest, a document which describes the files
         /// and other metadata about an update version.
         /// </summary>
-        /// <param name="url">
+        /// <param name="uri">
         /// Azure Blob location from which the import manifest can be downloaded by Device
         /// Update for Device Registry. This is typically a read-only SAS-protected blob URL
         /// with an expiration set to at least 4 hours.
@@ -198,24 +198,24 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// using that algorithm.
         /// </param>
         /// <returns> A new <see cref="_SoftwareUpdate.ImportManifestMetadata"/> instance for mocking. </returns>
-        public static ImportManifestMetadata ImportManifestMetadata(string url = default, long sizeInBytes = default, IDictionary<string, string> hashes = default)
+        public static ImportManifestMetadata ImportManifestMetadata(string uri = default, long sizeInBytes = default, IDictionary<string, string> hashes = default)
         {
             hashes ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ImportManifestMetadata(url, sizeInBytes, hashes, additionalBinaryDataProperties: null);
+            return new ImportManifestMetadata(uri, sizeInBytes, hashes, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Metadata describing an update file. </summary>
         /// <param name="fileName"> Update file name as specified inside import manifest. </param>
-        /// <param name="url">
+        /// <param name="uri">
         /// Azure Blob location from which the update file can be downloaded by Device
         /// Update for Device Registry. This is typically a read-only SAS-protected blob URL
         /// with an expiration set to at least 4 hours.
         /// </param>
         /// <returns> A new <see cref="_SoftwareUpdate.FileImportMetadata"/> instance for mocking. </returns>
-        public static FileImportMetadata FileImportMetadata(string fileName = default, string url = default)
+        public static FileImportMetadata FileImportMetadata(string fileName = default, string uri = default)
         {
-            return new FileImportMetadata(fileName, url, additionalBinaryDataProperties: null);
+            return new FileImportMetadata(fileName, uri, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Operation metadata. </summary>

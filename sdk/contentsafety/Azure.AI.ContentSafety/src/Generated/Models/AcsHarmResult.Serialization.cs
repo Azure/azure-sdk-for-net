@@ -97,10 +97,10 @@ namespace Azure.AI.ContentSafety
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(Url))
+            if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Url.AbsoluteUri);
+                writer.WriteStringValue(Uri.AbsoluteUri);
             }
             if (Optional.IsDefined(License))
             {
@@ -153,7 +153,7 @@ namespace Azure.AI.ContentSafety
             bool detected = default;
             string severity = default;
             IList<AcsHarmDetail> details = default;
-            Uri url = default;
+            Uri uri = default;
             string license = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -193,7 +193,7 @@ namespace Azure.AI.ContentSafety
                     {
                         continue;
                     }
-                    url = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("license"u8))
@@ -211,7 +211,7 @@ namespace Azure.AI.ContentSafety
                 detected,
                 severity,
                 details ?? new ChangeTrackingList<AcsHarmDetail>(),
-                url,
+                uri,
                 license,
                 additionalBinaryDataProperties);
         }

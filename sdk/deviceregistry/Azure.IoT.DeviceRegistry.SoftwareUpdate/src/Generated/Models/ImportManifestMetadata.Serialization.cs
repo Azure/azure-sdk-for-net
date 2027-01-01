@@ -82,7 +82,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 throw new FormatException($"The model {nameof(ImportManifestMetadata)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("url"u8);
-            writer.WriteStringValue(Url);
+            writer.WriteStringValue(Uri);
             writer.WritePropertyName("sizeInBytes"u8);
             writer.WriteNumberValue(SizeInBytes);
             writer.WritePropertyName("hashes"u8);
@@ -140,7 +140,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 return null;
             }
-            string url = default;
+            string uri = default;
             long sizeInBytes = default;
             IDictionary<string, string> hashes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -148,7 +148,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 if (prop.NameEquals("url"u8))
                 {
-                    url = prop.Value.GetString();
+                    uri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("sizeInBytes"u8))
@@ -178,7 +178,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ImportManifestMetadata(url, sizeInBytes, hashes ?? new ChangeTrackingDictionary<string, string>(), additionalBinaryDataProperties);
+            return new ImportManifestMetadata(uri, sizeInBytes, hashes ?? new ChangeTrackingDictionary<string, string>(), additionalBinaryDataProperties);
         }
     }
 }

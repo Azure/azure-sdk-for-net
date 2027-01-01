@@ -505,7 +505,7 @@ namespace Azure.AI.Discovery
         /// <param name="id"> The ID for the resource. </param>
         /// <param name="bookshelfName"> The name of the associated Bookshelf tracked resource. </param>
         /// <param name="storageAssetReferences"> Storage asset references to index. </param>
-        /// <param name="knowledgeBaseUrl"> URL to access the knowledge base. </param>
+        /// <param name="knowledgeBaseUri"> URL to access the knowledge base. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="error"> Error details if provisioning failed. </param>
         /// <param name="status"> The status. </param>
@@ -521,7 +521,7 @@ namespace Azure.AI.Discovery
         /// <param name="description"> The description. </param>
         /// <param name="copilotInstruction"> The copilot instruction. </param>
         /// <returns> A new <see cref="Discovery.KnowledgeBase"/> instance for mocking. </returns>
-        public static KnowledgeBase KnowledgeBase(string name = default, string id = default, string bookshelfName = default, IEnumerable<StorageAssetReference> storageAssetReferences = default, string knowledgeBaseUrl = default, DiscoveryProvisioningState? provisioningState = default, ResponseError error = default, IndexingStatus? status = default, string createdByApiVersion = default, LastIndexingRun lastIndexingRun = default, DateTimeOffset? createdOn = default, string createdBy = default, DiscoveryActorType? createdByType = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, DiscoveryActorType? lastModifiedByType = default, IEnumerable<DiscoveryTag> tags = default, string description = default, string copilotInstruction = default)
+        public static KnowledgeBase KnowledgeBase(string name = default, string id = default, string bookshelfName = default, IEnumerable<StorageAssetReference> storageAssetReferences = default, string knowledgeBaseUri = default, DiscoveryProvisioningState? provisioningState = default, ResponseError error = default, IndexingStatus? status = default, string createdByApiVersion = default, LastIndexingRun lastIndexingRun = default, DateTimeOffset? createdOn = default, string createdBy = default, DiscoveryActorType? createdByType = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, DiscoveryActorType? lastModifiedByType = default, IEnumerable<DiscoveryTag> tags = default, string description = default, string copilotInstruction = default)
         {
             storageAssetReferences ??= new ChangeTrackingList<StorageAssetReference>();
             tags ??= new ChangeTrackingList<DiscoveryTag>();
@@ -531,7 +531,7 @@ namespace Azure.AI.Discovery
                 id,
                 bookshelfName,
                 storageAssetReferences.ToList(),
-                knowledgeBaseUrl,
+                knowledgeBaseUri,
                 provisioningState,
                 error,
                 status,

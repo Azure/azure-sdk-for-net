@@ -107,10 +107,10 @@ namespace Azure.AI.Discovery
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(KnowledgeBaseUrl))
+            if (options.Format != "W" && Optional.IsDefined(KnowledgeBaseUri))
             {
                 writer.WritePropertyName("knowledgeBaseUrl"u8);
-                writer.WriteStringValue(KnowledgeBaseUrl);
+                writer.WriteStringValue(KnowledgeBaseUri);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -227,7 +227,7 @@ namespace Azure.AI.Discovery
             string id = default;
             string bookshelfName = default;
             IList<StorageAssetReference> storageAssetReferences = default;
-            string knowledgeBaseUrl = default;
+            string knowledgeBaseUri = default;
             DiscoveryProvisioningState? provisioningState = default;
             ResponseError error = default;
             IndexingStatus? status = default;
@@ -276,7 +276,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("knowledgeBaseUrl"u8))
                 {
-                    knowledgeBaseUrl = prop.Value.GetString();
+                    knowledgeBaseUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -400,7 +400,7 @@ namespace Azure.AI.Discovery
                 id,
                 bookshelfName,
                 storageAssetReferences ?? new ChangeTrackingList<StorageAssetReference>(),
-                knowledgeBaseUrl,
+                knowledgeBaseUri,
                 provisioningState,
                 error,
                 status,

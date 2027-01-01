@@ -38,9 +38,9 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <param name="resultUrl"> The URL to use in order to download the exported project. </param>
+        /// <param name="resultUri"> The URL to use in order to download the exported project. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TextAuthoringExportProjectState(string jobId, DateTimeOffset createdOn, DateTimeOffset lastUpdatedOn, DateTimeOffset? expiresOn, TextAuthoringOperationStatus status, IList<ResponseError> warnings, IList<ResponseError> errors, string resultUrl, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TextAuthoringExportProjectState(string jobId, DateTimeOffset createdOn, DateTimeOffset lastUpdatedOn, DateTimeOffset? expiresOn, TextAuthoringOperationStatus status, IList<ResponseError> warnings, IList<ResponseError> errors, string resultUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             JobId = jobId;
             CreatedOn = createdOn;
@@ -49,7 +49,7 @@ namespace Azure.AI.Language.Text.Authoring
             Status = status;
             Warnings = warnings;
             Errors = errors;
-            ResultUrl = resultUrl;
+            ResultUri = resultUri;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -75,6 +75,6 @@ namespace Azure.AI.Language.Text.Authoring
         public IList<ResponseError> Errors { get; }
 
         /// <summary> The URL to use in order to download the exported project. </summary>
-        public string ResultUrl { get; }
+        public string ResultUri { get; }
     }
 }

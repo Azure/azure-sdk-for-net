@@ -23,12 +23,12 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <summary> Initializes a new instance of <see cref="ResourceLink"/>. </summary>
         /// <param name="displayName"> Display name for url. </param>
-        /// <param name="url"> web url. http or https. </param>
+        /// <param name="uri"> web url. http or https. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResourceLink(string displayName, string url, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceLink(string displayName, string uri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
-            Url = url;
+            Uri = uri;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -36,6 +36,6 @@ namespace Azure.Analytics.Purview.DataMap
         public string DisplayName { get; set; }
 
         /// <summary> web url. http or https. </summary>
-        public string Url { get; set; }
+        public string Uri { get; set; }
     }
 }

@@ -18,33 +18,33 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
         /// <summary> Initializes a new instance of <see cref="FileImportMetadata"/>. </summary>
         /// <param name="fileName"> Update file name as specified inside import manifest. </param>
-        /// <param name="url">
+        /// <param name="uri">
         /// Azure Blob location from which the update file can be downloaded by Device
         /// Update for Device Registry. This is typically a read-only SAS-protected blob URL
         /// with an expiration set to at least 4 hours.
         /// </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="fileName"/> or <paramref name="url"/> is null. </exception>
-        public FileImportMetadata(string fileName, string url)
+        /// <exception cref="ArgumentNullException"> <paramref name="fileName"/> or <paramref name="uri"/> is null. </exception>
+        public FileImportMetadata(string fileName, string uri)
         {
             Argument.AssertNotNull(fileName, nameof(fileName));
-            Argument.AssertNotNull(url, nameof(url));
+            Argument.AssertNotNull(uri, nameof(uri));
 
             FileName = fileName;
-            Url = url;
+            Uri = uri;
         }
 
         /// <summary> Initializes a new instance of <see cref="FileImportMetadata"/>. </summary>
         /// <param name="fileName"> Update file name as specified inside import manifest. </param>
-        /// <param name="url">
+        /// <param name="uri">
         /// Azure Blob location from which the update file can be downloaded by Device
         /// Update for Device Registry. This is typically a read-only SAS-protected blob URL
         /// with an expiration set to at least 4 hours.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FileImportMetadata(string fileName, string url, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FileImportMetadata(string fileName, string uri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FileName = fileName;
-            Url = url;
+            Uri = uri;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -56,6 +56,6 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// Update for Device Registry. This is typically a read-only SAS-protected blob URL
         /// with an expiration set to at least 4 hours.
         /// </summary>
-        public string Url { get; }
+        public string Uri { get; }
     }
 }

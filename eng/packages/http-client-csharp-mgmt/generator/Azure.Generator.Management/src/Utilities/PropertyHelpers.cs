@@ -240,9 +240,9 @@ namespace Azure.Generator.Management.Utilities
             return lazyCreateAndAssign;
         }
 
-        public static string GetCombinedPropertyName(PropertyProvider innerProperty, PropertyProvider immediateParentProperty, string? innerPropertyName = null)
+        public static string GetCombinedPropertyName(PropertyProvider innerProperty, PropertyProvider immediateParentProperty, string? innerPropertyName = null, string? parentPropertyName = null)
         {
-            var immediateParentPropertyName = GetPropertyName(immediateParentProperty);
+            var immediateParentPropertyName = parentPropertyName ?? GetPropertyName(immediateParentProperty);
             var name = innerPropertyName ?? innerProperty.Name;
 
             if (innerProperty.Type.Equals(typeof(bool)) || innerProperty.Type.Equals(typeof(bool?)))

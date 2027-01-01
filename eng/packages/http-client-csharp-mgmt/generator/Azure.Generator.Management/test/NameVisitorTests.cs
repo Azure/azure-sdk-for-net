@@ -187,6 +187,30 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(plugin.Object.TypeFactory.CreateModel(model)!.Name, Is.EqualTo(name));
         }
 
+        [Test]
+        public void LastContractUrlPropertyIsNotOverwrittenByNameVisitor()
+        {
+            var modelProperty = InputFactory.Property("testPropertyUrl", InputPrimitiveType.String, serializedName: "testPropertyUrl");
+            var model = InputFactory.Model("TestModel", properties: [modelProperty]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [model],
+                lastContractCompilation: () => Helpers.BuildCompilation(
+                [
+                    ("LastContract.cs", """
+                    namespace Samples.Models
+                    {
+                        public partial class TestModel
+                        {
+                            public string TestPropertyUrl { get; set; }
+                        }
+                    }
+                    """)
+                ]));
+
+            var type = plugin.Object.TypeFactory.CreateModel(model)!;
+            Assert.That(type.Properties.Single().Name, Is.EqualTo("TestPropertyUrl"));
+        }
+
         [TestCase(false, false)]
         [TestCase(false, true)]
         [TestCase(true, false)]

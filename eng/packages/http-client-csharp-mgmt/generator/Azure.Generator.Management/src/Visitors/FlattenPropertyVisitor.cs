@@ -387,6 +387,35 @@ namespace Azure.Generator.Management.Visitors
                     }
                 }
 
+                // If the flattened property kept a historical GA name that differs from the normalized inner
+                // constructor parameter name, match via its OriginalProperty before falling back to type matching.
+                if (nameMatchIndex < 0 && constructorParameter.Property is not null)
+                {
+                    for (int i = 0; i < flattenedProperties.Count; i++)
+                    {
+                        if (!usedFlattenedPropertyIndices.Contains(i) &&
+                            MatchesOriginalPropertyReference(flattenedProperties[i].FlattenedProperty, constructorParameter.Property))
+                        {
+                            nameMatchIndex = i;
+                            break;
+                        }
+                    }
+                }
+
+                if (nameMatchIndex < 0)
+                {
+                    for (int i = 0; i < flattenedProperties.Count; i++)
+                    {
+                        if (!usedFlattenedPropertyIndices.Contains(i) &&
+                            flattenedProperties[i].FlattenedProperty is FlattenedPropertyProvider fp &&
+                            string.Equals(constructorParameter.Name, fp.OriginalProperty.Name, StringComparison.OrdinalIgnoreCase))
+                        {
+                            nameMatchIndex = i;
+                            break;
+                        }
+                    }
+                }
+
                 if (nameMatchIndex >= 0)
                 {
                     // Found a name match - use that flattened property
@@ -650,12 +679,14 @@ namespace Azure.Generator.Management.Visitors
                 UpdateFlattenTypeCollectionProperty(internalProperty, innerProperty, model);
                 // flatten the property to public and associate it with the internal property
                 var (_, includeGetterNullCheck, _) = PropertyHelpers.GetFlags(internalProperty, innerProperty);
-                var flattenPropertyName = ResolveFlattenedDateTimePropertyName(
+                var matcher = ManagementClientGenerator.Instance.DateTimePropertyMatcher;
+                var flattenPropertyName = ResolveFlattenedPropertyName(
                     model,
                     innerProperty,
                     innerProperty.Name,
+                    innerProperties,
                     propertyMap,
-                    static historicalName => historicalName); // TODO: handle name conflicts
+                    matcher.GetHistoricalPropertyNames(innerProperty)); // TODO: handle name conflicts
 
                 // New properties reflect wrapper optionality; shipped value-type nullability
                 // takes precedence without changing the serialized inner property.
@@ -728,12 +759,14 @@ namespace Azure.Generator.Management.Visitors
             UpdateFlattenTypeCollectionProperty(internalProperty, innerProperty, model);
             // flatten the single property to public and associate it with the internal property
             var (isFlattenedPropertyReadOnly, includeGetterNullCheck, includeSetterNullCheck) = PropertyHelpers.GetFlags(internalProperty, innerProperty);
-            var flattenPropertyName = ResolveFlattenedDateTimePropertyName(
+            var matcher = ManagementClientGenerator.Instance.DateTimePropertyMatcher;
+            var flattenPropertyName = ResolveFlattenedPropertyName(
                 model,
                 innerProperty,
                 PropertyHelpers.GetCombinedPropertyName(innerProperty, internalProperty),
+                innerProperties,
                 propertyMap,
-                historicalName => PropertyHelpers.GetCombinedPropertyName(innerProperty, internalProperty, historicalName)); // TODO: handle name conflicts
+                matcher.GetHistoricalCombinedPropertyNames(innerProperty, internalProperty)); // TODO: handle name conflicts
 
             // Apply the same historical type preservation as explicit property flattening.
             var shouldLiftToNullable = ShouldLiftToNullable(internalProperty);
@@ -762,7 +795,8 @@ namespace Azure.Generator.Management.Visitors
                     ConstructFlattenPropertyWireInfo(internalProperty, innerProperty),
                     innerProperty.IsRef,
                     FilterAttributesForFlatten(innerProperty.Attributes),
-                    isLiftedToNullable: shouldLiftToNullable);
+                    isLiftedToNullable: shouldLiftToNullable,
+                    isSafeFlattened: true);
             ManagementClientGenerator.Instance.DateTimePropertyMatcher.RegisterDerivedProperty(flattenedProperty, innerProperty);
             PreserveConstructorParameterType(model, flattenedProperty, innerProperty, shouldLiftToNullable);
 
@@ -839,15 +873,31 @@ namespace Azure.Generator.Management.Visitors
             => (modifiers.HasFlag(MethodSignatureModifiers.Public) || modifiers.HasFlag(MethodSignatureModifiers.Protected)) &&
                 !modifiers.HasFlag(MethodSignatureModifiers.Private);
 
-        private static string ResolveFlattenedDateTimePropertyName(
+        private static bool MatchesOriginalPropertyReference(PropertyProvider flattenedProperty, PropertyProvider targetProperty)
+        {
+            var current = flattenedProperty;
+            while (current is FlattenedPropertyProvider fp)
+            {
+                if (ReferenceEquals(fp.OriginalProperty, targetProperty))
+                {
+                    return true;
+                }
+                current = fp.OriginalProperty;
+            }
+            return false;
+        }
+
+        private static string ResolveFlattenedPropertyName(
             ModelProvider model,
             PropertyProvider innerProperty,
             string currentName,
+            IReadOnlyList<PropertyProvider> siblingProperties,
             IReadOnlyDictionary<PropertyProvider, List<FlattenPropertyInfo>> propertyMap,
-            Func<string, string> buildHistoricalFlattenedName)
+            IReadOnlyList<string> historicalCandidates)
         {
             var lastContractProperties = model.LastContractView?.Properties;
             if (lastContractProperties is null ||
+                historicalCandidates.Count == 0 ||
                 lastContractProperties.Any(p =>
                     p.Name == currentName &&
                     p.Type.HasSamePublicType(innerProperty.Type, ignoreNullable: true)))
@@ -855,25 +905,24 @@ namespace Azure.Generator.Management.Visitors
                 return currentName;
             }
 
-            var matcher = ManagementClientGenerator.Instance.DateTimePropertyMatcher;
-            if (!matcher.TryGetPreviousMpgDateTimePropertyName(innerProperty, out var historicalInnerName))
+            foreach (var historicalName in historicalCandidates)
             {
-                return currentName;
+                var previousProperty = lastContractProperties.FirstOrDefault(p =>
+                    p.Name == historicalName &&
+                    p.Type.HasSamePublicType(innerProperty.Type, ignoreNullable: true));
+                if (previousProperty is null ||
+                    model.Properties.Any(p => p.Name == historicalName) ||
+                    model.CustomCodeView?.Properties.Any(p => p.Name == historicalName) == true ||
+                    propertyMap.Values.SelectMany(v => v).Any(info => info.FlattenedProperty.Name == historicalName) ||
+                    siblingProperties.Any(sibling => !ReferenceEquals(sibling, innerProperty) && IsFlattenableProperty(sibling) && sibling.Name == historicalName))
+                {
+                    continue;
+                }
+
+                return previousProperty.Name;
             }
 
-            var historicalName = buildHistoricalFlattenedName(historicalInnerName);
-            var previousProperty = lastContractProperties.FirstOrDefault(p =>
-                p.Name == historicalName &&
-                p.Type.HasSamePublicType(innerProperty.Type, ignoreNullable: true));
-            if (previousProperty is null ||
-                model.Properties.Any(p => p.Name == historicalName) ||
-                model.CustomCodeView?.Properties.Any(p => p.Name == historicalName) == true ||
-                propertyMap.Values.SelectMany(v => v).Any(info => info.FlattenedProperty.Name == historicalName))
-            {
-                return currentName;
-            }
-
-            return previousProperty.Name;
+            return currentName;
         }
 
         private bool IsFlattenedIntoParentWithLastContractSetter(ModelProvider model, string propertyName)

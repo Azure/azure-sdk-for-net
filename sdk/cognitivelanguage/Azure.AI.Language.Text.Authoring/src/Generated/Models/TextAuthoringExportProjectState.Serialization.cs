@@ -133,10 +133,10 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(ResultUrl))
+            if (Optional.IsDefined(ResultUri))
             {
                 writer.WritePropertyName("resultUrl"u8);
-                writer.WriteStringValue(ResultUrl);
+                writer.WriteStringValue(ResultUri);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -187,7 +187,7 @@ namespace Azure.AI.Language.Text.Authoring
             TextAuthoringOperationStatus status = default;
             IList<ResponseError> warnings = default;
             IList<ResponseError> errors = default;
-            string resultUrl = default;
+            string resultUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -264,7 +264,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("resultUrl"u8))
                 {
-                    resultUrl = prop.Value.GetString();
+                    resultUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -280,7 +280,7 @@ namespace Azure.AI.Language.Text.Authoring
                 status,
                 warnings ?? new ChangeTrackingList<ResponseError>(),
                 errors ?? new ChangeTrackingList<ResponseError>(),
-                resultUrl,
+                resultUri,
                 additionalBinaryDataProperties);
         }
     }

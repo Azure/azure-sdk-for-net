@@ -911,7 +911,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
             rules ??= new ChangeTrackingList<UrlFilteringRule>();
 
             return new UrlFilteringPolicy(
-                NetworkSecurityPolicyType.UrlFiltering,
+                NetworkSecurityPolicyType.UriFiltering,
                 default,
                 defaultAction,
                 source,

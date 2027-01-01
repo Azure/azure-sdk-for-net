@@ -75,10 +75,10 @@ namespace Azure.ResourceManager.AppContainers.Models
             {
                 throw new FormatException($"The model {nameof(BlobStorageTokenStore)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(AzureBlobStorageSasUrlSettingName))
+            if (Optional.IsDefined(AzureBlobStorageSasUriSettingName))
             {
                 writer.WritePropertyName("sasUrlSettingName"u8);
-                writer.WriteStringValue(AzureBlobStorageSasUrlSettingName);
+                writer.WriteStringValue(AzureBlobStorageSasUriSettingName);
             }
             if (Optional.IsDefined(BlobContainerUri))
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.AppContainers.Models
             {
                 return null;
             }
-            string azureBlobStorageSasUrlSettingName = default;
+            string azureBlobStorageSasUriSettingName = default;
             string blobContainerUri = default;
             string clientId = default;
             ResourceIdentifier managedIdentityResourceId = default;
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.AppContainers.Models
             {
                 if (prop.NameEquals("sasUrlSettingName"u8))
                 {
-                    azureBlobStorageSasUrlSettingName = prop.Value.GetString();
+                    azureBlobStorageSasUriSettingName = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("blobContainerUri"u8))
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.AppContainers.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BlobStorageTokenStore(azureBlobStorageSasUrlSettingName, blobContainerUri, clientId, managedIdentityResourceId, additionalBinaryDataProperties);
+            return new BlobStorageTokenStore(azureBlobStorageSasUriSettingName, blobContainerUri, clientId, managedIdentityResourceId, additionalBinaryDataProperties);
         }
     }
 }

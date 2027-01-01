@@ -234,11 +234,11 @@ namespace Azure.ResourceManager.Network.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(UrlPathMaps))
+            if (Optional.IsCollectionDefined(UriPathMaps))
             {
                 writer.WritePropertyName("urlPathMaps"u8);
                 writer.WriteStartArray();
-                foreach (ApplicationGatewayUrlPathMap item in UrlPathMaps)
+                foreach (ApplicationGatewayUrlPathMap item in UriPathMaps)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -474,7 +474,7 @@ namespace Azure.ResourceManager.Network.Models
             IList<ApplicationGatewayHttpListener> httpListeners = default;
             IList<ApplicationGatewayListener> listeners = default;
             IList<ApplicationGatewaySslProfile> sslProfiles = default;
-            IList<ApplicationGatewayUrlPathMap> urlPathMaps = default;
+            IList<ApplicationGatewayUrlPathMap> uriPathMaps = default;
             IList<ApplicationGatewayAdvancedRoutingMap> advancedRoutingMaps = default;
             IList<ApplicationGatewayRequestRoutingRule> requestRoutingRules = default;
             IList<ApplicationGatewayRoutingRule> routingRules = default;
@@ -744,7 +744,7 @@ namespace Azure.ResourceManager.Network.Models
                     {
                         array.Add(ApplicationGatewayUrlPathMap.DeserializeApplicationGatewayUrlPathMap(item, options));
                     }
-                    urlPathMaps = array;
+                    uriPathMaps = array;
                     continue;
                 }
                 if (prop.NameEquals("advancedRoutingMaps"u8))
@@ -1033,7 +1033,7 @@ namespace Azure.ResourceManager.Network.Models
                 httpListeners ?? new ChangeTrackingList<ApplicationGatewayHttpListener>(),
                 listeners ?? new ChangeTrackingList<ApplicationGatewayListener>(),
                 sslProfiles ?? new ChangeTrackingList<ApplicationGatewaySslProfile>(),
-                urlPathMaps ?? new ChangeTrackingList<ApplicationGatewayUrlPathMap>(),
+                uriPathMaps ?? new ChangeTrackingList<ApplicationGatewayUrlPathMap>(),
                 advancedRoutingMaps ?? new ChangeTrackingList<ApplicationGatewayAdvancedRoutingMap>(),
                 requestRoutingRules ?? new ChangeTrackingList<ApplicationGatewayRequestRoutingRule>(),
                 routingRules ?? new ChangeTrackingList<ApplicationGatewayRoutingRule>(),

@@ -42,11 +42,11 @@ namespace Azure.Analytics.Defender.Easm
             Errors = new ChangeTrackingList<ObservedString>();
             SslCerts = new ChangeTrackingList<SslCertAsset>();
             Sources = new ChangeTrackingList<SourceDetails>();
-            RedirectUrls = new ChangeTrackingList<ObservedString>();
-            FinalUrls = new ChangeTrackingList<ObservedString>();
+            RedirectUris = new ChangeTrackingList<ObservedString>();
+            FinalUris = new ChangeTrackingList<ObservedString>();
             FinalResponseCodes = new ChangeTrackingList<ObservedInteger>();
             ParkedPage = new ChangeTrackingList<ObservedBoolean>();
-            ResourceUrls = new ChangeTrackingList<ResourceUri>();
+            ResourceUris = new ChangeTrackingList<ResourceUri>();
             Guids = new ChangeTrackingList<GuidPair>();
             FinalIPAddresses = new ChangeTrackingList<ObservedString>();
             Asns = new ChangeTrackingList<ObservedLong>();
@@ -66,7 +66,7 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary> Initializes a new instance of <see cref="PageAsset"/>. </summary>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="url"></param>
+        /// <param name="uri"></param>
         /// <param name="httpMethod"></param>
         /// <param name="service"></param>
         /// <param name="ipAddresses"></param>
@@ -100,12 +100,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="count"></param>
         /// <param name="cause"></param>
         /// <param name="referrer"></param>
-        /// <param name="redirectUrls"></param>
+        /// <param name="redirectUris"></param>
         /// <param name="redirectType"></param>
-        /// <param name="finalUrls"></param>
+        /// <param name="finalUris"></param>
         /// <param name="finalResponseCodes"></param>
         /// <param name="parkedPage"></param>
-        /// <param name="resourceUrls"></param>
+        /// <param name="resourceUris"></param>
         /// <param name="guids"></param>
         /// <param name="finalIPAddresses"></param>
         /// <param name="asns"></param>
@@ -114,8 +114,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="finalIPBlocks"></param>
         /// <param name="responseBodies"></param>
         /// <param name="domainAsset"></param>
-        /// <param name="rootUrl"></param>
-        /// <param name="isRootUrl"></param>
+        /// <param name="rootUri"></param>
+        /// <param name="isRootUri"></param>
         /// <param name="location"></param>
         /// <param name="services"></param>
         /// <param name="siteStatus"></param>
@@ -127,9 +127,9 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="gdprAssetSecurityPolicies"></param>
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
-        internal PageAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri url, string httpMethod, string service, IList<ObservedString> ipAddresses, IList<ObservedBoolean> successful, IList<ObservedInteger> httpResponseCodes, IList<ObservedString> httpResponseMessages, IList<ObservedLong> responseTimes, IList<ObservedBoolean> frames, IList<ObservedBoolean> windows, IList<ObservedBoolean> nonHtmlFrames, IList<ObservedBoolean> undirectedContent, IList<ObservedString> contentTypes, IList<ObservedLong> contentLengths, IList<ObservedString> windowNames, IList<ObservedString> charsets, IList<ObservedString> titles, IList<ObservedString> languages, IList<ObservedHeader> responseHeaders, IList<CookieDetails> cookies, IList<WebComponent> webComponents, IList<AttributeDetails> attributes, IList<AssetSecurityPolicy> assetSecurityPolicies, IList<ObservedIntegers> responseBodyMinhashSignatures, IList<ObservedIntegers> fullDomMinhashSignatures, IList<ObservedString> responseBodyHashSignatures, IList<ObservedString> errors, IList<SslCertAsset> sslCerts, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, PageCause cause, string referrer, IList<ObservedString> redirectUrls, PageAssetRedirectType? redirectType, IList<ObservedString> finalUrls, IList<ObservedInteger> finalResponseCodes, IList<ObservedBoolean> parkedPage, IList<ResourceUri> resourceUrls, IList<GuidPair> guids, IList<ObservedString> finalIPAddresses, IList<ObservedLong> asns, IList<IPBlock> ipBlocks, IList<ObservedLong> finalAsns, IList<IPBlock> finalIPBlocks, IList<ObservedString> responseBodies, DomainAsset domainAsset, ObservedBoolean rootUrl, bool? isRootUrl, IList<ObservedLocation> location, IList<AssetService> services, string siteStatus, IList<ObservedString> cnames, IList<ObservedString> cdns, string host, string domain, IList<SslServerConfig> sslServerConfig, IList<AssetSecurityPolicy> gdprAssetSecurityPolicies, IList<ObservedBoolean> ipv4, IList<ObservedBoolean> ipv6) : base(additionalBinaryDataProperties)
+        internal PageAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri uri, string httpMethod, string service, IList<ObservedString> ipAddresses, IList<ObservedBoolean> successful, IList<ObservedInteger> httpResponseCodes, IList<ObservedString> httpResponseMessages, IList<ObservedLong> responseTimes, IList<ObservedBoolean> frames, IList<ObservedBoolean> windows, IList<ObservedBoolean> nonHtmlFrames, IList<ObservedBoolean> undirectedContent, IList<ObservedString> contentTypes, IList<ObservedLong> contentLengths, IList<ObservedString> windowNames, IList<ObservedString> charsets, IList<ObservedString> titles, IList<ObservedString> languages, IList<ObservedHeader> responseHeaders, IList<CookieDetails> cookies, IList<WebComponent> webComponents, IList<AttributeDetails> attributes, IList<AssetSecurityPolicy> assetSecurityPolicies, IList<ObservedIntegers> responseBodyMinhashSignatures, IList<ObservedIntegers> fullDomMinhashSignatures, IList<ObservedString> responseBodyHashSignatures, IList<ObservedString> errors, IList<SslCertAsset> sslCerts, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, PageCause cause, string referrer, IList<ObservedString> redirectUris, PageAssetRedirectType? redirectType, IList<ObservedString> finalUris, IList<ObservedInteger> finalResponseCodes, IList<ObservedBoolean> parkedPage, IList<ResourceUri> resourceUris, IList<GuidPair> guids, IList<ObservedString> finalIPAddresses, IList<ObservedLong> asns, IList<IPBlock> ipBlocks, IList<ObservedLong> finalAsns, IList<IPBlock> finalIPBlocks, IList<ObservedString> responseBodies, DomainAsset domainAsset, ObservedBoolean rootUri, bool? isRootUri, IList<ObservedLocation> location, IList<AssetService> services, string siteStatus, IList<ObservedString> cnames, IList<ObservedString> cdns, string host, string domain, IList<SslServerConfig> sslServerConfig, IList<AssetSecurityPolicy> gdprAssetSecurityPolicies, IList<ObservedBoolean> ipv4, IList<ObservedBoolean> ipv6) : base(additionalBinaryDataProperties)
         {
-            Url = url;
+            Uri = uri;
             HttpMethod = httpMethod;
             Service = service;
             IPAddresses = ipAddresses;
@@ -163,12 +163,12 @@ namespace Azure.Analytics.Defender.Easm
             Count = count;
             Cause = cause;
             Referrer = referrer;
-            RedirectUrls = redirectUrls;
+            RedirectUris = redirectUris;
             RedirectType = redirectType;
-            FinalUrls = finalUrls;
+            FinalUris = finalUris;
             FinalResponseCodes = finalResponseCodes;
             ParkedPage = parkedPage;
-            ResourceUrls = resourceUrls;
+            ResourceUris = resourceUris;
             Guids = guids;
             FinalIPAddresses = finalIPAddresses;
             Asns = asns;
@@ -177,8 +177,8 @@ namespace Azure.Analytics.Defender.Easm
             FinalIPBlocks = finalIPBlocks;
             ResponseBodies = responseBodies;
             DomainAsset = domainAsset;
-            RootUrl = rootUrl;
-            IsRootUrl = isRootUrl;
+            RootUri = rootUri;
+            IsRootUri = isRootUri;
             Location = location;
             Services = services;
             SiteStatus = siteStatus;
@@ -192,8 +192,8 @@ namespace Azure.Analytics.Defender.Easm
             IPv6 = ipv6;
         }
 
-        /// <summary> Gets the Url. </summary>
-        public Uri Url { get; }
+        /// <summary> Gets the Uri. </summary>
+        public Uri Uri { get; }
 
         /// <summary> Gets the HttpMethod. </summary>
         public string HttpMethod { get; }
@@ -294,14 +294,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Gets the Referrer. </summary>
         public string Referrer { get; }
 
-        /// <summary> Gets the RedirectUrls. </summary>
-        public IList<ObservedString> RedirectUrls { get; }
+        /// <summary> Gets the RedirectUris. </summary>
+        public IList<ObservedString> RedirectUris { get; }
 
         /// <summary> Gets the RedirectType. </summary>
         public PageAssetRedirectType? RedirectType { get; }
 
-        /// <summary> Gets the FinalUrls. </summary>
-        public IList<ObservedString> FinalUrls { get; }
+        /// <summary> Gets the FinalUris. </summary>
+        public IList<ObservedString> FinalUris { get; }
 
         /// <summary> Gets the FinalResponseCodes. </summary>
         public IList<ObservedInteger> FinalResponseCodes { get; }
@@ -309,8 +309,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Gets the ParkedPage. </summary>
         public IList<ObservedBoolean> ParkedPage { get; }
 
-        /// <summary> Gets the ResourceUrls. </summary>
-        public IList<ResourceUri> ResourceUrls { get; }
+        /// <summary> Gets the ResourceUris. </summary>
+        public IList<ResourceUri> ResourceUris { get; }
 
         /// <summary> Gets the Guids. </summary>
         public IList<GuidPair> Guids { get; }
@@ -336,11 +336,11 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Gets the DomainAsset. </summary>
         public DomainAsset DomainAsset { get; }
 
-        /// <summary> Gets the RootUrl. </summary>
-        public ObservedBoolean RootUrl { get; }
+        /// <summary> Gets the RootUri. </summary>
+        public ObservedBoolean RootUri { get; }
 
-        /// <summary> Gets the IsRootUrl. </summary>
-        public bool? IsRootUrl { get; }
+        /// <summary> Gets the IsRootUri. </summary>
+        public bool? IsRootUri { get; }
 
         /// <summary> Gets the Location. </summary>
         public IList<ObservedLocation> Location { get; }

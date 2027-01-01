@@ -83,10 +83,10 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
             writer.WriteStringValue(Id);
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
-            if (Optional.IsDefined(Url))
+            if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Url);
+                writer.WriteStringValue(Uri);
             }
             if (Optional.IsDefined(Duration))
             {
@@ -157,7 +157,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
             IDictionary<string, BinaryData> additionalProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string id = default;
             string name = default;
-            string url = default;
+            string uri = default;
             string duration = default;
             string referredUri = default;
             IDictionary<string, string> properties = default;
@@ -186,7 +186,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                 }
                 if (prop.NameEquals("url"u8))
                 {
-                    url = prop.Value.GetString();
+                    uri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("duration"u8))
@@ -242,7 +242,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                 additionalProperties,
                 id,
                 name,
-                url,
+                uri,
                 duration,
                 referredUri,
                 properties ?? new ChangeTrackingDictionary<string, string>(),

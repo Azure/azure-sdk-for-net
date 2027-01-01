@@ -174,10 +174,10 @@ namespace Azure.ResourceManager.ConnectedCache.Models
                 writer.WritePropertyName("bgpConfiguration"u8);
                 writer.WriteObjectValue(BgpConfiguration, options);
             }
-            if (Optional.IsDefined(ProxyUrlConfiguration))
+            if (Optional.IsDefined(ProxyUriConfiguration))
             {
                 writer.WritePropertyName("proxyUrlConfiguration"u8);
-                writer.WriteObjectValue(ProxyUrlConfiguration, options);
+                writer.WriteObjectValue(ProxyUriConfiguration, options);
             }
             if (Optional.IsDefined(IsProxyRequired))
             {
@@ -391,7 +391,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
             int? cacheNodeState = default;
             IList<CacheNodeDriveConfiguration> driveConfiguration = default;
             MccCacheNodeBgpConfiguration bgpConfiguration = default;
-            MccCacheNodeProxyUriConfiguration proxyUrlConfiguration = default;
+            MccCacheNodeProxyUriConfiguration proxyUriConfiguration = default;
             MccCacheNodeProxyRequired? isProxyRequired = default;
             MccCacheNodeOSType? osType = default;
             string autoUpdateVersion = default;
@@ -576,7 +576,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
                     {
                         continue;
                     }
-                    proxyUrlConfiguration = MccCacheNodeProxyUriConfiguration.DeserializeMccCacheNodeProxyUriConfiguration(prop.Value, options);
+                    proxyUriConfiguration = MccCacheNodeProxyUriConfiguration.DeserializeMccCacheNodeProxyUriConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("isProxyRequired"u8))
@@ -783,7 +783,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
                 cacheNodeState,
                 driveConfiguration ?? new ChangeTrackingList<CacheNodeDriveConfiguration>(),
                 bgpConfiguration,
-                proxyUrlConfiguration,
+                proxyUriConfiguration,
                 isProxyRequired,
                 osType,
                 autoUpdateVersion,

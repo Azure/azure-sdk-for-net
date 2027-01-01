@@ -33,12 +33,19 @@ namespace Azure.Generator.Management.Primitives
         /// </summary>
         public bool IsLiftedToNullable { get; }
 
-        public FlattenedPropertyProvider(FormattableString? description, MethodSignatureModifiers modifiers, CSharpType type, string name, PropertyBody body, TypeProvider enclosingType, PropertyProvider flattenedFrom, PropertyProvider originalProperty, CSharpType? explicitInterface = null, PropertyWireInformation? wireInfo = null, bool isRef = false, IEnumerable<AttributeStatement>? attributes = null, bool isLiftedToNullable = false)
+        /// <summary>
+        /// True when this flattened property was created by safe-flattening a single-property wrapper model
+        /// (so its name combines parent and inner names), rather than explicit property flattening.
+        /// </summary>
+        public bool IsSafeFlattened { get; }
+
+        public FlattenedPropertyProvider(FormattableString? description, MethodSignatureModifiers modifiers, CSharpType type, string name, PropertyBody body, TypeProvider enclosingType, PropertyProvider flattenedFrom, PropertyProvider originalProperty, CSharpType? explicitInterface = null, PropertyWireInformation? wireInfo = null, bool isRef = false, IEnumerable<AttributeStatement>? attributes = null, bool isLiftedToNullable = false, bool isSafeFlattened = false)
             : base(description, modifiers, type, name, body, enclosingType, explicitInterface, wireInfo, isRef, attributes)
         {
             FlattenedProperty = flattenedFrom;
             OriginalProperty = originalProperty;
             IsLiftedToNullable = isLiftedToNullable;
+            IsSafeFlattened = isSafeFlattened;
         }
     }
 }

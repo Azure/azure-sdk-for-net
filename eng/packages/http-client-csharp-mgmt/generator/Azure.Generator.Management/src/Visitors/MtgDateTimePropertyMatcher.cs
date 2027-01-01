@@ -1,6 +1,8 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Generator.Management.Primitives;
+using Azure.Generator.Management.Utilities;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Input.Extensions;
@@ -55,6 +57,132 @@ internal sealed class MtgDateTimePropertyMatcher
         {
             _sourceProperties[propertyProvider] = inputProperty;
         }
+    }
+
+    internal IReadOnlyList<string> GetHistoricalPropertyNames(PropertyProvider property)
+    {
+        var candidates = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal) { property.Name };
+        CollectHistoricalPropertyNames(property, candidates, seen);
+        return candidates;
+    }
+
+    internal IReadOnlyList<string> GetHistoricalCombinedPropertyNames(
+        PropertyProvider innerProperty,
+        PropertyProvider parentProperty)
+    {
+        var currentCombined = PropertyHelpers.GetCombinedPropertyName(innerProperty, parentProperty);
+        var candidates = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal) { currentCombined };
+
+        var parentCandidates = GetParentCandidateNames(parentProperty);
+        var innerCandidates = GetHistoricalPropertyNames(innerProperty);
+
+        foreach (var parentName in parentCandidates)
+        {
+            if (parentName is not null)
+            {
+                AddCandidate(PropertyHelpers.GetCombinedPropertyName(innerProperty, parentProperty, parentPropertyName: parentName), candidates, seen);
+            }
+
+            foreach (var innerName in innerCandidates)
+            {
+                AddCandidate(PropertyHelpers.GetCombinedPropertyName(innerProperty, parentProperty, innerName, parentName), candidates, seen);
+            }
+        }
+
+        return candidates;
+    }
+
+    private void CollectHistoricalPropertyNames(PropertyProvider property, List<string> candidates, HashSet<string> seen)
+    {
+        if (TryGetPreviousMpgDateTimePropertyName(property, out var previousDateTimeName))
+        {
+            AddCandidate(previousDateTimeName, candidates, seen);
+        }
+
+        if (property is FlattenedPropertyProvider { IsSafeFlattened: true } safeFlattened)
+        {
+            foreach (var combined in GetHistoricalCombinedPropertyNames(safeFlattened.OriginalProperty, safeFlattened.FlattenedProperty))
+            {
+                AddCandidate(combined, candidates, seen);
+            }
+        }
+
+        if (_sourceProperties.TryGetValue(property, out var inputProperty))
+        {
+            var rawName = inputProperty.Name.ToIdentifierName();
+            if (rawName != property.Name)
+            {
+                if (TryRestoreUrlTokens(property.Name, rawName, restoreTrailingUrl: false, out var restoredNonTrailing))
+                {
+                    AddCandidate(restoredNonTrailing, candidates, seen);
+                }
+
+                if (TryRestoreUrlTokens(property.Name, rawName, restoreTrailingUrl: true, out var restoredAll))
+                {
+                    AddCandidate(restoredAll, candidates, seen);
+                }
+            }
+        }
+    }
+
+    private List<string?> GetParentCandidateNames(PropertyProvider parentProperty)
+    {
+        var names = new List<string?> { null };
+        var seen = new HashSet<string>(StringComparer.Ordinal) { parentProperty.Name };
+        foreach (var historicalParent in GetHistoricalPropertyNames(parentProperty))
+        {
+            if (seen.Add(historicalParent))
+            {
+                names.Add(historicalParent);
+            }
+        }
+
+        return names;
+    }
+
+    private static void AddCandidate(string? candidate, List<string> candidates, HashSet<string> seen)
+    {
+        if (!string.IsNullOrEmpty(candidate) && seen.Add(candidate))
+        {
+            candidates.Add(candidate);
+        }
+    }
+
+    private static bool TryRestoreUrlTokens(string currentName, string rawName, bool restoreTrailingUrl, out string restoredName)
+    {
+        restoredName = string.Empty;
+        if (currentName.Length != rawName.Length || currentName.Length < 3)
+        {
+            return false;
+        }
+
+        char[]? buffer = null;
+        for (var i = 0; i <= rawName.Length - 3; i++)
+        {
+            if (!restoreTrailingUrl && i == rawName.Length - 3)
+            {
+                continue;
+            }
+
+            var rawSlice = rawName.AsSpan(i, 3);
+            if ((rawSlice.SequenceEqual("Url".AsSpan()) || rawSlice.SequenceEqual("URL".AsSpan())) &&
+                currentName.AsSpan(i, 3).SequenceEqual("Uri".AsSpan()))
+            {
+                buffer ??= currentName.ToCharArray();
+                rawSlice.CopyTo(buffer.AsSpan(i, 3));
+                i += 2;
+            }
+        }
+
+        if (buffer is null)
+        {
+            return false;
+        }
+
+        restoredName = new string(buffer);
+        return true;
     }
 
     internal bool IsMtgRenamedDateTimeProperty(PropertyProvider? property)

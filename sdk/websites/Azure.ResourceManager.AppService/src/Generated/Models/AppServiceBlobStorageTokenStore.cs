@@ -23,16 +23,16 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="AppServiceBlobStorageTokenStore"/>. </summary>
-        /// <param name="sasUrlSettingName"> The name of the app setting containing the SAS URL of the blob storage containing the tokens. </param>
+        /// <param name="sasUriSettingName"> The name of the app setting containing the SAS URL of the blob storage containing the tokens. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppServiceBlobStorageTokenStore(string sasUrlSettingName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AppServiceBlobStorageTokenStore(string sasUriSettingName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            SasUrlSettingName = sasUrlSettingName;
+            SasUriSettingName = sasUriSettingName;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The name of the app setting containing the SAS URL of the blob storage containing the tokens. </summary>
         [WirePath("sasUrlSettingName")]
-        public string SasUrlSettingName { get; set; }
+        public string SasUriSettingName { get; set; }
     }
 }

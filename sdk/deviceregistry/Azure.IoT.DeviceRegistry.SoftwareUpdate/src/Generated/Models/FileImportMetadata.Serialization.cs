@@ -81,7 +81,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             writer.WritePropertyName("fileName"u8);
             writer.WriteStringValue(FileName);
             writer.WritePropertyName("url"u8);
-            writer.WriteStringValue(Url);
+            writer.WriteStringValue(Uri);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -125,7 +125,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 return null;
             }
             string fileName = default;
-            string url = default;
+            string uri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,7 +136,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 }
                 if (prop.NameEquals("url"u8))
                 {
-                    url = prop.Value.GetString();
+                    uri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -144,7 +144,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FileImportMetadata(fileName, url, additionalBinaryDataProperties);
+            return new FileImportMetadata(fileName, uri, additionalBinaryDataProperties);
         }
     }
 }

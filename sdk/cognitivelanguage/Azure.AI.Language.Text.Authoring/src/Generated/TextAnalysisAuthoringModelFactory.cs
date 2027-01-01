@@ -287,9 +287,9 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <param name="resultUrl"> The URL to use in order to download the exported project. </param>
+        /// <param name="resultUri"> The URL to use in order to download the exported project. </param>
         /// <returns> A new <see cref="Authoring.TextAuthoringExportProjectState"/> instance for mocking. </returns>
-        public static TextAuthoringExportProjectState TextAuthoringExportProjectState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, TextAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default, string resultUrl = default)
+        public static TextAuthoringExportProjectState TextAuthoringExportProjectState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, TextAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default, string resultUri = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
@@ -302,7 +302,7 @@ namespace Azure.AI.Language.Text.Authoring
                 status,
                 warnings.ToList(),
                 errors.ToList(),
-                resultUrl,
+                resultUri,
                 additionalBinaryDataProperties: null);
         }
 

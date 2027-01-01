@@ -252,10 +252,10 @@ namespace Azure.Developer.LoadTesting
         /// <param name="testScriptFileInfo"> The test script file for the test run. </param>
         /// <param name="userPropertyFileInfo"> The user properties file. </param>
         /// <param name="inputArtifactsZipFileInfo"> The zip file with all input artifacts. </param>
-        /// <param name="urlTestConfigFileInfo"> The config json file for url based test. </param>
+        /// <param name="uriTestConfigFileInfo"> The config json file for url based test. </param>
         /// <param name="additionalFileInfo"> Additional supported files for the test run. </param>
         /// <returns> A new <see cref="LoadTesting.TestInputArtifacts"/> instance for mocking. </returns>
-        public static TestInputArtifacts TestInputArtifacts(TestFileInfo configFileInfo = default, TestFileInfo testScriptFileInfo = default, TestFileInfo userPropertyFileInfo = default, TestFileInfo inputArtifactsZipFileInfo = default, TestFileInfo urlTestConfigFileInfo = default, IEnumerable<TestFileInfo> additionalFileInfo = default)
+        public static TestInputArtifacts TestInputArtifacts(TestFileInfo configFileInfo = default, TestFileInfo testScriptFileInfo = default, TestFileInfo userPropertyFileInfo = default, TestFileInfo inputArtifactsZipFileInfo = default, TestFileInfo uriTestConfigFileInfo = default, IEnumerable<TestFileInfo> additionalFileInfo = default)
         {
             additionalFileInfo ??= new ChangeTrackingList<TestFileInfo>();
 
@@ -264,7 +264,7 @@ namespace Azure.Developer.LoadTesting
                 testScriptFileInfo,
                 userPropertyFileInfo,
                 inputArtifactsZipFileInfo,
-                urlTestConfigFileInfo,
+                uriTestConfigFileInfo,
                 additionalFileInfo.ToList(),
                 additionalBinaryDataProperties: null);
         }
@@ -937,10 +937,10 @@ namespace Azure.Developer.LoadTesting
         /// <param name="testScriptFileInfo"> The test script file for the test run. </param>
         /// <param name="userPropertyFileInfo"> The user properties file. </param>
         /// <param name="inputArtifactsZipFileInfo"> The zip file for all input artifacts. </param>
-        /// <param name="urlTestConfigFileInfo"> The config json file for url based test. </param>
+        /// <param name="uriTestConfigFileInfo"> The config json file for url based test. </param>
         /// <param name="additionalFileInfo"> Additional supported files for the test run. </param>
         /// <returns> A new <see cref="LoadTesting.TestRunInputArtifacts"/> instance for mocking. </returns>
-        public static TestRunInputArtifacts TestRunInputArtifacts(TestRunFileInfo configFileInfo = default, TestRunFileInfo testScriptFileInfo = default, TestRunFileInfo userPropertyFileInfo = default, TestRunFileInfo inputArtifactsZipFileInfo = default, TestRunFileInfo urlTestConfigFileInfo = default, IEnumerable<TestRunFileInfo> additionalFileInfo = default)
+        public static TestRunInputArtifacts TestRunInputArtifacts(TestRunFileInfo configFileInfo = default, TestRunFileInfo testScriptFileInfo = default, TestRunFileInfo userPropertyFileInfo = default, TestRunFileInfo inputArtifactsZipFileInfo = default, TestRunFileInfo uriTestConfigFileInfo = default, IEnumerable<TestRunFileInfo> additionalFileInfo = default)
         {
             additionalFileInfo ??= new ChangeTrackingList<TestRunFileInfo>();
 
@@ -949,7 +949,7 @@ namespace Azure.Developer.LoadTesting
                 testScriptFileInfo,
                 userPropertyFileInfo,
                 inputArtifactsZipFileInfo,
-                urlTestConfigFileInfo,
+                uriTestConfigFileInfo,
                 additionalFileInfo.ToList(),
                 additionalBinaryDataProperties: null);
         }

@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.Network.Models
         public ApplicationGatewayRedirectConfigurationPropertiesFormat()
         {
             RequestRoutingRules = new ChangeTrackingList<WritableSubResource>();
-            UrlPathMaps = new ChangeTrackingList<WritableSubResource>();
+            UriPathMaps = new ChangeTrackingList<WritableSubResource>();
             PathRules = new ChangeTrackingList<WritableSubResource>();
         }
 
@@ -34,10 +34,10 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="includePath"> Include path in the redirected url. </param>
         /// <param name="includeQueryString"> Include query string in the redirected url. </param>
         /// <param name="requestRoutingRules"> Request routing specifying redirect configuration. </param>
-        /// <param name="urlPathMaps"> Url path maps specifying default redirect configuration. </param>
+        /// <param name="uriPathMaps"> Url path maps specifying default redirect configuration. </param>
         /// <param name="pathRules"> Path rules specifying redirect configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationGatewayRedirectConfigurationPropertiesFormat(ApplicationGatewayRedirectType? redirectType, NetworkSubResource targetListener, Uri targetUri, bool? includePath, bool? includeQueryString, IList<WritableSubResource> requestRoutingRules, IList<WritableSubResource> urlPathMaps, IList<WritableSubResource> pathRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationGatewayRedirectConfigurationPropertiesFormat(ApplicationGatewayRedirectType? redirectType, NetworkSubResource targetListener, Uri targetUri, bool? includePath, bool? includeQueryString, IList<WritableSubResource> requestRoutingRules, IList<WritableSubResource> uriPathMaps, IList<WritableSubResource> pathRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RedirectType = redirectType;
             TargetListener = targetListener;
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Network.Models
             IncludePath = includePath;
             IncludeQueryString = includeQueryString;
             RequestRoutingRules = requestRoutingRules;
-            UrlPathMaps = urlPathMaps;
+            UriPathMaps = uriPathMaps;
             PathRules = pathRules;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Url path maps specifying default redirect configuration. </summary>
         [WirePath("urlPathMaps")]
-        public IList<WritableSubResource> UrlPathMaps { get; } = new ChangeTrackingList<WritableSubResource>();
+        public IList<WritableSubResource> UriPathMaps { get; } = new ChangeTrackingList<WritableSubResource>();
 
         /// <summary> Path rules specifying redirect configuration. </summary>
         [WirePath("pathRules")]

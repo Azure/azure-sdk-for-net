@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.Cdn.Models
     public partial class UriSigningActionProperties : DeliveryRuleActionProperties
     {
         /// <summary> Initializes a new instance of <see cref="UriSigningActionProperties"/>. </summary>
-        public UriSigningActionProperties() : base(DeliveryRuleActionParametersType.DeliveryRuleUrlSigningActionParameters)
+        public UriSigningActionProperties() : base(DeliveryRuleActionParametersType.DeliveryRuleUriSigningActionParameters)
         {
             ParameterNameOverride = new ChangeTrackingList<UriSigningParamIdentifier>();
         }

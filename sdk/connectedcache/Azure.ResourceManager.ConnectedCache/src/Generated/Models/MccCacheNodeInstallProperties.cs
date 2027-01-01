@@ -31,9 +31,9 @@ namespace Azure.ResourceManager.ConnectedCache.Models
         /// <param name="registrationKey"> Mcc Iot Central temporary device registration key, used once. </param>
         /// <param name="tlsCertificateProvisioningKey"> Mcc Tls certificate provisioning key. </param>
         /// <param name="driveConfiguration"> Cache node resource drive configurations. </param>
-        /// <param name="proxyUrlConfiguration"> proxyUrl configuration of the cache node. </param>
+        /// <param name="proxyUriConfiguration"> proxyUrl configuration of the cache node. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MccCacheNodeInstallProperties(string customerId, string cacheNodeId, string primaryAccountKey, string secondaryAccountKey, string registrationKey, string tlsCertificateProvisioningKey, IList<CacheNodeDriveConfiguration> driveConfiguration, MccCacheNodeProxyUriConfiguration proxyUrlConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MccCacheNodeInstallProperties(string customerId, string cacheNodeId, string primaryAccountKey, string secondaryAccountKey, string registrationKey, string tlsCertificateProvisioningKey, IList<CacheNodeDriveConfiguration> driveConfiguration, MccCacheNodeProxyUriConfiguration proxyUriConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CustomerId = customerId;
             CacheNodeId = cacheNodeId;
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
             RegistrationKey = registrationKey;
             TlsCertificateProvisioningKey = tlsCertificateProvisioningKey;
             DriveConfiguration = driveConfiguration;
-            ProxyUrlConfiguration = proxyUrlConfiguration;
+            ProxyUriConfiguration = proxyUriConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -68,14 +68,14 @@ namespace Azure.ResourceManager.ConnectedCache.Models
         public IList<CacheNodeDriveConfiguration> DriveConfiguration { get; }
 
         /// <summary> proxyUrl configuration of the cache node. </summary>
-        internal MccCacheNodeProxyUriConfiguration ProxyUrlConfiguration { get; }
+        internal MccCacheNodeProxyUriConfiguration ProxyUriConfiguration { get; }
 
         /// <summary> Host Proxy Address configuration along with port number. This can be a proxy or ip address. ex: xx.xx.xx.xxxx:80 or host name http://exampleproxy.com:80. </summary>
         public Uri ProxyUri
         {
             get
             {
-                return ProxyUrlConfiguration is null ? default : ProxyUrlConfiguration.ProxyUri;
+                return ProxyUriConfiguration is null ? default : ProxyUriConfiguration.ProxyUri;
             }
         }
     }

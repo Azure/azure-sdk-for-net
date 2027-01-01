@@ -17,25 +17,25 @@ namespace Azure.AI.Vision.ImageAnalysis
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ImageUrl"/>. </summary>
-        /// <param name="url"> Publicly reachable URL of an image to analyze. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="url"/> is null. </exception>
-        public ImageUrl(Uri url)
+        /// <param name="uri"> Publicly reachable URL of an image to analyze. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="uri"/> is null. </exception>
+        public ImageUrl(Uri uri)
         {
-            Argument.AssertNotNull(url, nameof(url));
+            Argument.AssertNotNull(uri, nameof(uri));
 
-            Url = url;
+            Uri = uri;
         }
 
         /// <summary> Initializes a new instance of <see cref="ImageUrl"/>. </summary>
-        /// <param name="url"> Publicly reachable URL of an image to analyze. </param>
+        /// <param name="uri"> Publicly reachable URL of an image to analyze. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImageUrl(Uri url, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImageUrl(Uri uri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Url = url;
+            Uri = uri;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Publicly reachable URL of an image to analyze. </summary>
-        public Uri Url { get; }
+        public Uri Uri { get; }
     }
 }

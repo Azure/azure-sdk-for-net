@@ -15,10 +15,10 @@ namespace Azure.ResourceManager.Cdn.Models
     internal readonly partial struct DeliveryRuleActionParametersType : IEquatable<DeliveryRuleActionParametersType>
     {
         private readonly string _value;
-        private const string DeliveryRuleUrlRedirectActionParametersValue = "DeliveryRuleUrlRedirectActionParameters";
-        private const string DeliveryRuleUrlSigningActionParametersValue = "DeliveryRuleUrlSigningActionParameters";
+        private const string DeliveryRuleUriRedirectActionParametersValue = "DeliveryRuleUrlRedirectActionParameters";
+        private const string DeliveryRuleUriSigningActionParametersValue = "DeliveryRuleUrlSigningActionParameters";
         private const string DeliveryRuleOriginGroupOverrideActionParametersValue = "DeliveryRuleOriginGroupOverrideActionParameters";
-        private const string DeliveryRuleUrlRewriteActionParametersValue = "DeliveryRuleUrlRewriteActionParameters";
+        private const string DeliveryRuleUriRewriteActionParametersValue = "DeliveryRuleUrlRewriteActionParameters";
         private const string DeliveryRuleHeaderActionParametersValue = "DeliveryRuleHeaderActionParameters";
         private const string DeliveryRuleCacheExpirationActionParametersValue = "DeliveryRuleCacheExpirationActionParameters";
         private const string DeliveryRuleCacheKeyQueryStringBehaviorActionParametersValue = "DeliveryRuleCacheKeyQueryStringBehaviorActionParameters";
@@ -35,17 +35,17 @@ namespace Azure.ResourceManager.Cdn.Models
             _value = value;
         }
 
-        /// <summary> Gets the DeliveryRuleUrlRedirectActionParameters. </summary>
-        public static DeliveryRuleActionParametersType DeliveryRuleUrlRedirectActionParameters { get; } = new DeliveryRuleActionParametersType(DeliveryRuleUrlRedirectActionParametersValue);
+        /// <summary> Gets the DeliveryRuleUriRedirectActionParameters. </summary>
+        public static DeliveryRuleActionParametersType DeliveryRuleUriRedirectActionParameters { get; } = new DeliveryRuleActionParametersType(DeliveryRuleUriRedirectActionParametersValue);
 
-        /// <summary> Gets the DeliveryRuleUrlSigningActionParameters. </summary>
-        public static DeliveryRuleActionParametersType DeliveryRuleUrlSigningActionParameters { get; } = new DeliveryRuleActionParametersType(DeliveryRuleUrlSigningActionParametersValue);
+        /// <summary> Gets the DeliveryRuleUriSigningActionParameters. </summary>
+        public static DeliveryRuleActionParametersType DeliveryRuleUriSigningActionParameters { get; } = new DeliveryRuleActionParametersType(DeliveryRuleUriSigningActionParametersValue);
 
         /// <summary> Gets the DeliveryRuleOriginGroupOverrideActionParameters. </summary>
         public static DeliveryRuleActionParametersType DeliveryRuleOriginGroupOverrideActionParameters { get; } = new DeliveryRuleActionParametersType(DeliveryRuleOriginGroupOverrideActionParametersValue);
 
-        /// <summary> Gets the DeliveryRuleUrlRewriteActionParameters. </summary>
-        public static DeliveryRuleActionParametersType DeliveryRuleUrlRewriteActionParameters { get; } = new DeliveryRuleActionParametersType(DeliveryRuleUrlRewriteActionParametersValue);
+        /// <summary> Gets the DeliveryRuleUriRewriteActionParameters. </summary>
+        public static DeliveryRuleActionParametersType DeliveryRuleUriRewriteActionParameters { get; } = new DeliveryRuleActionParametersType(DeliveryRuleUriRewriteActionParametersValue);
 
         /// <summary> Gets the DeliveryRuleHeaderActionParameters. </summary>
         public static DeliveryRuleActionParametersType DeliveryRuleHeaderActionParameters { get; } = new DeliveryRuleActionParametersType(DeliveryRuleHeaderActionParametersValue);

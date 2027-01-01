@@ -52,10 +52,10 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         /// Source of the request. Examples are the instrumentation key of the caller or
         /// the ip address of the caller.
         /// </param>
-        /// <param name="url"> Request URL with all query string parameters. </param>
+        /// <param name="uri"> Request URL with all query string parameters. </param>
         /// <param name="properties"> Collection of custom properties. </param>
         /// <param name="measurements"> Collection of custom measurements. </param>
-        internal RequestData(int version, MonitorDomainKind kind, IDictionary<string, BinaryData> additionalProperties, string id, string name, string duration, bool success, string responseCode, string source, string url, IDictionary<string, string> properties, IDictionary<string, double> measurements) : base(version, kind, additionalProperties)
+        internal RequestData(int version, MonitorDomainKind kind, IDictionary<string, BinaryData> additionalProperties, string id, string name, string duration, bool success, string responseCode, string source, string uri, IDictionary<string, string> properties, IDictionary<string, double> measurements) : base(version, kind, additionalProperties)
         {
             Id = id;
             Name = name;
@@ -63,7 +63,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
             Success = success;
             ResponseCode = responseCode;
             Source = source;
-            Url = url;
+            Uri = uri;
             Properties = properties;
             Measurements = measurements;
         }
@@ -97,7 +97,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         public string Source { get; set; }
 
         /// <summary> Request URL with all query string parameters. </summary>
-        public string Url { get; set; }
+        public string Uri { get; set; }
 
         /// <summary> Collection of custom properties. </summary>
         public IDictionary<string, string> Properties { get; }

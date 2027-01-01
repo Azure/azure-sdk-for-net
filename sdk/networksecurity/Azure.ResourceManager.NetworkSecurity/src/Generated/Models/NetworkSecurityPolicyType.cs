@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// <summary> FQDN filtering policy type. </summary>
         private const string FqdnFilteringValue = "FqdnFiltering";
         /// <summary> URL filtering policy type. </summary>
-        private const string UrlFilteringValue = "UrlFiltering";
+        private const string UriFilteringValue = "UrlFiltering";
         /// <summary> MCP server policy type. </summary>
         private const string McpValue = "Mcp";
         /// <summary> TLS inspection policy type. </summary>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         public static NetworkSecurityPolicyType FqdnFiltering { get; } = new NetworkSecurityPolicyType(FqdnFilteringValue);
 
         /// <summary> URL filtering policy type. </summary>
-        public static NetworkSecurityPolicyType UrlFiltering { get; } = new NetworkSecurityPolicyType(UrlFilteringValue);
+        public static NetworkSecurityPolicyType UriFiltering { get; } = new NetworkSecurityPolicyType(UriFilteringValue);
 
         /// <summary> MCP server policy type. </summary>
         public static NetworkSecurityPolicyType Mcp { get; } = new NetworkSecurityPolicyType(McpValue);

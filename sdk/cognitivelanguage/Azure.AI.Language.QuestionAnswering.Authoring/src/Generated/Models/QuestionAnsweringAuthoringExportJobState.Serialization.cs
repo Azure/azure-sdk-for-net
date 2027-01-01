@@ -119,7 +119,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 writer.WriteEndArray();
             }
             writer.WritePropertyName("resultUrl"u8);
-            writer.WriteStringValue(ResultUrl);
+            writer.WriteStringValue(ResultUri);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -168,7 +168,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             DateTimeOffset lastUpdatedOn = default;
             JobStatus status = default;
             IList<ResponseError> errors = default;
-            string resultUrl = default;
+            string resultUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -224,7 +224,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 }
                 if (prop.NameEquals("resultUrl"u8))
                 {
-                    resultUrl = prop.Value.GetString();
+                    resultUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -239,7 +239,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 lastUpdatedOn,
                 status,
                 errors ?? new ChangeTrackingList<ResponseError>(),
-                resultUrl,
+                resultUri,
                 additionalBinaryDataProperties);
         }
     }

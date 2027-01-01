@@ -48,7 +48,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             // Name is set later via operation name on TelemetryItem
             Assert.Null(requestData.Name);
             Assert.Equal(activity.Context.SpanId.ToHexString(), requestData.Id);
-            Assert.Equal(httpUrl, requestData.Url);
+            Assert.Equal(httpUrl, requestData.Uri);
             Assert.Equal("0", requestData.ResponseCode);
             Assert.Equal(activity.Duration.ToString("c", CultureInfo.InvariantCulture), requestData.Duration);
             Assert.True(requestData.Success);
@@ -249,7 +249,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             // Name is set later via operation name on TelemetryItem
             Assert.Null(requestData.Name);
             Assert.Equal(activity.Context.SpanId.ToHexString(), requestData.Id);
-            Assert.Equal("my.servicebus.windows.net/queueName", requestData.Url);
+            Assert.Equal("my.servicebus.windows.net/queueName", requestData.Uri);
             Assert.Equal("0", requestData.ResponseCode);
             Assert.Equal(activity.Duration.ToString("c", CultureInfo.InvariantCulture), requestData.Duration);
             Assert.True(requestData.Success);

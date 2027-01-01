@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                return Properties is null ? default : Properties.InvokeUrlTemplate;
+                return Properties is null ? default : Properties.InvokeUriTemplate;
             }
             set
             {
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.AppService
                 {
                     Properties = new FunctionEnvelopeProperties();
                 }
-                Properties.InvokeUrlTemplate = value;
+                Properties.InvokeUriTemplate = value;
             }
         }
 

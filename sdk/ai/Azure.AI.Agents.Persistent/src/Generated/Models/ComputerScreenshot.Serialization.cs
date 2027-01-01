@@ -80,10 +80,10 @@ namespace Azure.AI.Agents.Persistent
                 writer.WritePropertyName("file_id"u8);
                 writer.WriteStringValue(FileId);
             }
-            if (Optional.IsDefined(ImageUrl))
+            if (Optional.IsDefined(ImageUri))
             {
                 writer.WritePropertyName("image_url"u8);
-                writer.WriteStringValue(ImageUrl);
+                writer.WriteStringValue(ImageUri);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -129,7 +129,7 @@ namespace Azure.AI.Agents.Persistent
             }
             string @type = default;
             string fileId = default;
-            string imageUrl = default;
+            string imageUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -145,7 +145,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("image_url"u8))
                 {
-                    imageUrl = prop.Value.GetString();
+                    imageUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -153,7 +153,7 @@ namespace Azure.AI.Agents.Persistent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputerScreenshot(@type, fileId, imageUrl, additionalBinaryDataProperties);
+            return new ComputerScreenshot(@type, fileId, imageUri, additionalBinaryDataProperties);
         }
     }
 }

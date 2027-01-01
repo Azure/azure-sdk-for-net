@@ -43,7 +43,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                 // Apply overrides if present (these take precedence)
                 if (!string.IsNullOrEmpty(overrideUrl))
                 {
-                    Url = overrideUrl.Truncate(SchemaConstants.RequestData_Url_MaxLength);
+                    Uri = overrideUrl.Truncate(SchemaConstants.RequestData_Url_MaxLength);
                 }
 
                 if (!string.IsNullOrEmpty(overrideName))
@@ -101,7 +101,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
 
         private void SetHttpRequestPropertiesAndResponseCode(Activity activity, ref AzMonList httpTagObjects, out string responseCode)
         {
-            Url ??= httpTagObjects.GetRequestUrl()?.Truncate(SchemaConstants.RequestData_Url_MaxLength);
+            Uri ??= httpTagObjects.GetRequestUrl()?.Truncate(SchemaConstants.RequestData_Url_MaxLength);
             responseCode = httpTagObjects[SemanticSlot.HttpStatusCode]
                                                 ?.ToString().Truncate(SchemaConstants.RequestData_ResponseCode_MaxLength)
                                                 ?? "0";
@@ -109,7 +109,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
 
         private void SetHttpV2RequestPropertiesAndResponseCode(Activity activity, ref AzMonList httpTagObjects, out string responseCode)
         {
-            Url ??= httpTagObjects.GetNewSchemaRequestUrl()?.Truncate(SchemaConstants.RequestData_Url_MaxLength);
+            Uri ??= httpTagObjects.GetNewSchemaRequestUrl()?.Truncate(SchemaConstants.RequestData_Url_MaxLength);
             responseCode = httpTagObjects[SemanticSlot.HttpResponseStatusCode]
                                     ?.ToString().Truncate(SchemaConstants.RequestData_ResponseCode_MaxLength)
                                     ?? "0";
@@ -118,7 +118,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         private void SetMessagingRequestProperties(Activity activity, ref AzMonList messagingTagObjects)
         {
             var (messagingUrl, source) = messagingTagObjects.GetMessagingUrlAndSourceOrTarget(activity.Kind);
-            Url = messagingUrl?.Truncate(SchemaConstants.RequestData_Url_MaxLength);
+            Uri = messagingUrl?.Truncate(SchemaConstants.RequestData_Url_MaxLength);
             Source = source?.Truncate(SchemaConstants.RequestData_Source_MaxLength);
         }
     }

@@ -15,15 +15,15 @@ namespace Azure.AI.Agents.Persistent
     {
         /// <summary> Initializes a new instance of <see cref="MCPToolDefinition"/>. </summary>
         /// <param name="serverLabel"> The label for the MCP server. </param>
-        /// <param name="serverUrl"> The endpoint for the MCP server. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="serverLabel"/> or <paramref name="serverUrl"/> is null. </exception>
-        public MCPToolDefinition(string serverLabel, string serverUrl) : base("mcp")
+        /// <param name="serverUri"> The endpoint for the MCP server. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="serverLabel"/> or <paramref name="serverUri"/> is null. </exception>
+        public MCPToolDefinition(string serverLabel, string serverUri) : base("mcp")
         {
             Argument.AssertNotNull(serverLabel, nameof(serverLabel));
-            Argument.AssertNotNull(serverUrl, nameof(serverUrl));
+            Argument.AssertNotNull(serverUri, nameof(serverUri));
 
             ServerLabel = serverLabel;
-            ServerUrl = serverUrl;
+            ServerUri = serverUri;
             AllowedTools = new ChangeTrackingList<string>();
         }
 
@@ -31,12 +31,12 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="type"> The object type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="serverLabel"> The label for the MCP server. </param>
-        /// <param name="serverUrl"> The endpoint for the MCP server. </param>
+        /// <param name="serverUri"> The endpoint for the MCP server. </param>
         /// <param name="allowedTools"> List of allowed tools for MCP server. </param>
-        internal MCPToolDefinition(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serverLabel, string serverUrl, IList<string> allowedTools) : base(@type, additionalBinaryDataProperties)
+        internal MCPToolDefinition(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serverLabel, string serverUri, IList<string> allowedTools) : base(@type, additionalBinaryDataProperties)
         {
             ServerLabel = serverLabel;
-            ServerUrl = serverUrl;
+            ServerUri = serverUri;
             AllowedTools = allowedTools;
         }
 
@@ -44,7 +44,7 @@ namespace Azure.AI.Agents.Persistent
         public string ServerLabel { get; set; }
 
         /// <summary> The endpoint for the MCP server. </summary>
-        public string ServerUrl { get; set; }
+        public string ServerUri { get; set; }
 
         /// <summary> List of allowed tools for MCP server. </summary>
         public IList<string> AllowedTools { get; }

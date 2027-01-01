@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
         /// <param name="cacheNodeState"> Cache node resource state as integer. </param>
         /// <param name="driveConfiguration"> Cache node resource drive configurations. </param>
         /// <param name="bgpConfiguration"> Cache node resource Bgp configuration. </param>
-        /// <param name="proxyUrlConfiguration"> proxyUrl configuration of the cache node. </param>
+        /// <param name="proxyUriConfiguration"> proxyUrl configuration of the cache node. </param>
         /// <param name="isProxyRequired"> Cache node resource requires a proxy. </param>
         /// <param name="osType"> Operating system of the cache node. </param>
         /// <param name="autoUpdateVersion"> Auto update or fast update version. </param>
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
         /// <param name="optionalProperty4"> Optional property #4 of Mcc response object. </param>
         /// <param name="optionalProperty5"> Optional property #5 of Mcc response object. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MccCacheNodeAdditionalProperties(IList<string> cacheNodePropertiesDetailsIssuesList, IReadOnlyList<string> issuesList, int? issuesCount, MccCacheNodeTlsCertificate currentTlsCertificate, MccCacheNodeAutoUpdateInfo lastAutoUpdateInfo, string aggregatedStatusDetails, string aggregatedStatusText, int? aggregatedStatusCode, string productVersion, bool? isProvisioned, string cacheNodeStateDetailedText, string cacheNodeStateShortText, int? cacheNodeState, IList<CacheNodeDriveConfiguration> driveConfiguration, MccCacheNodeBgpConfiguration bgpConfiguration, MccCacheNodeProxyUriConfiguration proxyUrlConfiguration, MccCacheNodeProxyRequired? isProxyRequired, MccCacheNodeOSType? osType, string autoUpdateVersion, string updateInfoDetails, DateTimeOffset? updateRequestedOn, string autoUpdateNextAvailableVersion, DateTimeOffset? autoUpdateNextAvailableOn, string autoUpdateAppliedVersion, string autoUpdateLastAppliedDetails, string autoUpdateLastAppliedState, DateTimeOffset? autoUpdateLastAppliedOn, DateTimeOffset? autoUpdateLastTriggeredOn, int? creationMethod, string tlsStatus, string hostOSEdition, string hostOSVersion, string hostOSBuild, string distroOSEditionWsl, string distroOSVersionWsl, string distroOSBuildWsl, string containerOSEdition, string containerOSVersion, string containerOSBuild, string installVersionMsix, string installVersionScript, string appVersionWsl, string optionalProperty1, string optionalProperty2, string optionalProperty3, string optionalProperty4, string optionalProperty5, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MccCacheNodeAdditionalProperties(IList<string> cacheNodePropertiesDetailsIssuesList, IReadOnlyList<string> issuesList, int? issuesCount, MccCacheNodeTlsCertificate currentTlsCertificate, MccCacheNodeAutoUpdateInfo lastAutoUpdateInfo, string aggregatedStatusDetails, string aggregatedStatusText, int? aggregatedStatusCode, string productVersion, bool? isProvisioned, string cacheNodeStateDetailedText, string cacheNodeStateShortText, int? cacheNodeState, IList<CacheNodeDriveConfiguration> driveConfiguration, MccCacheNodeBgpConfiguration bgpConfiguration, MccCacheNodeProxyUriConfiguration proxyUriConfiguration, MccCacheNodeProxyRequired? isProxyRequired, MccCacheNodeOSType? osType, string autoUpdateVersion, string updateInfoDetails, DateTimeOffset? updateRequestedOn, string autoUpdateNextAvailableVersion, DateTimeOffset? autoUpdateNextAvailableOn, string autoUpdateAppliedVersion, string autoUpdateLastAppliedDetails, string autoUpdateLastAppliedState, DateTimeOffset? autoUpdateLastAppliedOn, DateTimeOffset? autoUpdateLastTriggeredOn, int? creationMethod, string tlsStatus, string hostOSEdition, string hostOSVersion, string hostOSBuild, string distroOSEditionWsl, string distroOSVersionWsl, string distroOSBuildWsl, string containerOSEdition, string containerOSVersion, string containerOSBuild, string installVersionMsix, string installVersionScript, string appVersionWsl, string optionalProperty1, string optionalProperty2, string optionalProperty3, string optionalProperty4, string optionalProperty5, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CacheNodePropertiesDetailsIssuesList = cacheNodePropertiesDetailsIssuesList;
             IssuesList = issuesList;
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
             CacheNodeState = cacheNodeState;
             DriveConfiguration = driveConfiguration;
             BgpConfiguration = bgpConfiguration;
-            ProxyUrlConfiguration = proxyUrlConfiguration;
+            ProxyUriConfiguration = proxyUriConfiguration;
             IsProxyRequired = isProxyRequired;
             OSType = osType;
             AutoUpdateVersion = autoUpdateVersion;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
         internal MccCacheNodeBgpConfiguration BgpConfiguration { get; set; }
 
         /// <summary> proxyUrl configuration of the cache node. </summary>
-        internal MccCacheNodeProxyUriConfiguration ProxyUrlConfiguration { get; set; }
+        internal MccCacheNodeProxyUriConfiguration ProxyUriConfiguration { get; set; }
 
         /// <summary> Cache node resource requires a proxy. </summary>
         public MccCacheNodeProxyRequired? IsProxyRequired { get; set; }
@@ -289,15 +289,15 @@ namespace Azure.ResourceManager.ConnectedCache.Models
         {
             get
             {
-                return ProxyUrlConfiguration is null ? default : ProxyUrlConfiguration.ProxyUri;
+                return ProxyUriConfiguration is null ? default : ProxyUriConfiguration.ProxyUri;
             }
             set
             {
-                if (ProxyUrlConfiguration is null)
+                if (ProxyUriConfiguration is null)
                 {
-                    ProxyUrlConfiguration = new MccCacheNodeProxyUriConfiguration();
+                    ProxyUriConfiguration = new MccCacheNodeProxyUriConfiguration();
                 }
-                ProxyUrlConfiguration.ProxyUri = value;
+                ProxyUriConfiguration.ProxyUri = value;
             }
         }
     }

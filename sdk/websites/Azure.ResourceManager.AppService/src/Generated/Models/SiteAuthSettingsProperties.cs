@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Initializes a new instance of <see cref="SiteAuthSettingsProperties"/>. </summary>
         public SiteAuthSettingsProperties()
         {
-            AllowedExternalRedirectUrls = new ChangeTrackingList<string>();
+            AllowedExternalRedirectUris = new ChangeTrackingList<string>();
             AllowedAudiences = new ChangeTrackingList<string>();
             AdditionalLoginParams = new ChangeTrackingList<string>();
             GoogleOAuthScopes = new ChangeTrackingList<string>();
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// &lt;code&gt;true&lt;/code&gt; to durably store platform-specific security tokens that are obtained during login flows; otherwise, &lt;code&gt;false&lt;/code&gt;.
         /// The default is &lt;code&gt;false&lt;/code&gt;.
         /// </param>
-        /// <param name="allowedExternalRedirectUrls">
+        /// <param name="allowedExternalRedirectUris">
         /// External URLs that can be redirected to as part of logging in or logging out of the app. Note that the query string part of the URL is ignored.
         /// This is an advanced setting typically only needed by Windows Store application backends.
         /// Note that URLs within the current domain are always implicitly allowed.
@@ -185,13 +185,13 @@ namespace Azure.ResourceManager.AppService.Models
         /// The setting in this value can control the behavior of the control plane for Authentication / Authorization.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteAuthSettingsProperties(bool? isEnabled, string runtimeVersion, UnauthenticatedClientAction? unauthenticatedClientAction, bool? isTokenStoreEnabled, IList<string> allowedExternalRedirectUrls, BuiltInAuthenticationProvider? defaultProvider, double? tokenRefreshExtensionHours, string clientId, string clientSecret, string clientSecretSettingName, string clientSecretCertificateThumbprintString, string issuer, bool? validateIssuer, IList<string> allowedAudiences, IList<string> additionalLoginParams, string aadClaimsAuthorization, string googleClientId, string googleClientSecret, string googleClientSecretSettingName, IList<string> googleOAuthScopes, string facebookAppId, string facebookAppSecret, string facebookAppSecretSettingName, IList<string> facebookOAuthScopes, string gitHubClientId, string gitHubClientSecret, string gitHubClientSecretSettingName, IList<string> gitHubOAuthScopes, string twitterConsumerKey, string twitterConsumerSecret, string twitterConsumerSecretSettingName, string microsoftAccountClientId, string microsoftAccountClientSecret, string microsoftAccountClientSecretSettingName, IList<string> microsoftAccountOAuthScopes, string isAuthFromFile, string authFilePath, string configVersion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SiteAuthSettingsProperties(bool? isEnabled, string runtimeVersion, UnauthenticatedClientAction? unauthenticatedClientAction, bool? isTokenStoreEnabled, IList<string> allowedExternalRedirectUris, BuiltInAuthenticationProvider? defaultProvider, double? tokenRefreshExtensionHours, string clientId, string clientSecret, string clientSecretSettingName, string clientSecretCertificateThumbprintString, string issuer, bool? validateIssuer, IList<string> allowedAudiences, IList<string> additionalLoginParams, string aadClaimsAuthorization, string googleClientId, string googleClientSecret, string googleClientSecretSettingName, IList<string> googleOAuthScopes, string facebookAppId, string facebookAppSecret, string facebookAppSecretSettingName, IList<string> facebookOAuthScopes, string gitHubClientId, string gitHubClientSecret, string gitHubClientSecretSettingName, IList<string> gitHubOAuthScopes, string twitterConsumerKey, string twitterConsumerSecret, string twitterConsumerSecretSettingName, string microsoftAccountClientId, string microsoftAccountClientSecret, string microsoftAccountClientSecretSettingName, IList<string> microsoftAccountOAuthScopes, string isAuthFromFile, string authFilePath, string configVersion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsEnabled = isEnabled;
             RuntimeVersion = runtimeVersion;
             UnauthenticatedClientAction = unauthenticatedClientAction;
             IsTokenStoreEnabled = isTokenStoreEnabled;
-            AllowedExternalRedirectUrls = allowedExternalRedirectUrls;
+            AllowedExternalRedirectUris = allowedExternalRedirectUris;
             DefaultProvider = defaultProvider;
             TokenRefreshExtensionHours = tokenRefreshExtensionHours;
             ClientId = clientId;
@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// Note that URLs within the current domain are always implicitly allowed.
         /// </summary>
         [WirePath("allowedExternalRedirectUrls")]
-        public IList<string> AllowedExternalRedirectUrls { get; } = new ChangeTrackingList<string>();
+        public IList<string> AllowedExternalRedirectUris { get; } = new ChangeTrackingList<string>();
 
         /// <summary>
         /// The default authentication provider to use when multiple providers are configured.

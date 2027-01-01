@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return Properties is null ? default : Properties.UrlPathMapId;
+                return Properties is null ? default : Properties.UriPathMapId;
             }
             set
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Network.Models
                 {
                     Properties = new ApplicationGatewayRequestRoutingRulePropertiesFormat();
                 }
-                Properties.UrlPathMapId = value;
+                Properties.UriPathMapId = value;
             }
         }
 

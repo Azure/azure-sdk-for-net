@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.Cdn.Models
     {
         /// <summary> Initializes a new instance of <see cref="UriRedirectActionProperties"/>. </summary>
         /// <param name="redirectType"> The redirect type the rule will use when redirecting traffic. </param>
-        public UriRedirectActionProperties(RedirectType redirectType) : base(DeliveryRuleActionParametersType.DeliveryRuleUrlRedirectActionParameters)
+        public UriRedirectActionProperties(RedirectType redirectType) : base(DeliveryRuleActionParametersType.DeliveryRuleUriRedirectActionParameters)
         {
             RedirectType = redirectType;
         }

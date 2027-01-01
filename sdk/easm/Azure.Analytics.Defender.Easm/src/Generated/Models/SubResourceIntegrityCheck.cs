@@ -26,19 +26,19 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
-        /// <param name="causePageUrl"></param>
+        /// <param name="causePageUri"></param>
         /// <param name="crawlGuid"></param>
         /// <param name="pageGuid"></param>
         /// <param name="resourceGuid"></param>
         /// <param name="expectedHash"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SubResourceIntegrityCheck(bool? violation, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, string causePageUrl, string crawlGuid, string pageGuid, string resourceGuid, string expectedHash, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SubResourceIntegrityCheck(bool? violation, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, string causePageUri, string crawlGuid, string pageGuid, string resourceGuid, string expectedHash, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Violation = violation;
             FirstSeen = firstSeen;
             LastSeen = lastSeen;
             Count = count;
-            CausePageUrl = causePageUrl;
+            CausePageUri = causePageUri;
             CrawlGuid = crawlGuid;
             PageGuid = pageGuid;
             ResourceGuid = resourceGuid;
@@ -58,8 +58,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Gets the Count. </summary>
         public long? Count { get; }
 
-        /// <summary> Gets the CausePageUrl. </summary>
-        public string CausePageUrl { get; }
+        /// <summary> Gets the CausePageUri. </summary>
+        public string CausePageUri { get; }
 
         /// <summary> Gets the CrawlGuid. </summary>
         public string CrawlGuid { get; }

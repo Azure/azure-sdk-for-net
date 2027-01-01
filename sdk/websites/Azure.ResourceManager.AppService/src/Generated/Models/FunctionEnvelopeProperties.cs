@@ -35,11 +35,11 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="config"> Config information. </param>
         /// <param name="files"> File list. </param>
         /// <param name="testData"> Test data used when testing via the Azure Portal. </param>
-        /// <param name="invokeUrlTemplate"> The invocation URL. </param>
+        /// <param name="invokeUriTemplate"> The invocation URL. </param>
         /// <param name="language"> The function language. </param>
         /// <param name="isDisabled"> Gets or sets a value indicating whether the function is disabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FunctionEnvelopeProperties(string functionAppId, string scriptRootPathHref, string scriptHref, string configHref, string testDataHref, string secretsFileHref, string href, BinaryData config, IDictionary<string, string> files, string testData, string invokeUrlTemplate, string language, bool? isDisabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FunctionEnvelopeProperties(string functionAppId, string scriptRootPathHref, string scriptHref, string configHref, string testDataHref, string secretsFileHref, string href, BinaryData config, IDictionary<string, string> files, string testData, string invokeUriTemplate, string language, bool? isDisabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FunctionAppId = functionAppId;
             ScriptRootPathHref = scriptRootPathHref;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.AppService.Models
             Config = config;
             Files = files;
             TestData = testData;
-            InvokeUrlTemplate = invokeUrlTemplate;
+            InvokeUriTemplate = invokeUriTemplate;
             Language = language;
             IsDisabled = isDisabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> The invocation URL. </summary>
         [WirePath("invoke_url_template")]
-        public string InvokeUrlTemplate { get; set; }
+        public string InvokeUriTemplate { get; set; }
 
         /// <summary> The function language. </summary>
         [WirePath("language")]

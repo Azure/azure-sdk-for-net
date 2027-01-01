@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         /// <param name="authorizations"> The  read-only authorizations property that is retrieved from the application package. </param>
         /// <param name="managementMode"> The managed application management mode. </param>
         /// <param name="customerSupport"> The read-only customer support property that is retrieved from the application package. </param>
-        /// <param name="supportUrls"> The read-only support URLs property that is retrieved from the application package. </param>
+        /// <param name="supportUris"> The read-only support URLs property that is retrieved from the application package. </param>
         /// <param name="artifacts"> The collection of managed application artifacts. </param>
         /// <param name="createdBy"> The client entity that created the JIT request. </param>
         /// <param name="updatedBy"> The client entity that last updated the JIT request. </param>
@@ -74,9 +74,9 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         /// <param name="kind"> The kind of the managed application. Allowed values are MarketPlace and ServiceCatalog. </param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <returns> A new <see cref="ManagedApplications.ManagedApplicationData"/> instance for mocking. </returns>
-        public static ManagedApplicationData ManagedApplicationData(ResourceIdentifier managedResourceGroupId = default, ResourceIdentifier applicationDefinitionId = default, BinaryData parameters = default, BinaryData outputs = default, ProvisioningState? provisioningState = default, ApplicationJitAccessPolicy jitAccessPolicy = default, string publisherTenantId = default, IEnumerable<ApplicationAuthorization> authorizations = default, ApplicationManagementMode? managementMode = default, ApplicationPackageContact customerSupport = default, ApplicationPackageSupportUrls supportUrls = default, IEnumerable<ApplicationArtifact> artifacts = default, ApplicationClientDetails createdBy = default, ApplicationClientDetails updatedBy = default, string billingDetailsResourceUsageId = default, ManagedApplicationsPlan plan = default, string kind = default, ManagedServiceIdentity identity = default)
+        public static ManagedApplicationData ManagedApplicationData(ResourceIdentifier managedResourceGroupId = default, ResourceIdentifier applicationDefinitionId = default, BinaryData parameters = default, BinaryData outputs = default, ProvisioningState? provisioningState = default, ApplicationJitAccessPolicy jitAccessPolicy = default, string publisherTenantId = default, IEnumerable<ApplicationAuthorization> authorizations = default, ApplicationManagementMode? managementMode = default, ApplicationPackageContact customerSupport = default, ApplicationPackageSupportUrls supportUris = default, IEnumerable<ApplicationArtifact> artifacts = default, ApplicationClientDetails createdBy = default, ApplicationClientDetails updatedBy = default, string billingDetailsResourceUsageId = default, ManagedApplicationsPlan plan = default, string kind = default, ManagedServiceIdentity identity = default)
         {
-            return new ManagedApplicationData(managedResourceGroupId is null && applicationDefinitionId is null && parameters is null && outputs is null && provisioningState is null && billingDetailsResourceUsageId is null && jitAccessPolicy is null && publisherTenantId is null && authorizations is null && managementMode is null && customerSupport is null && supportUrls is null && artifacts is null && createdBy is null && updatedBy is null ? default : new ApplicationProperties(
+            return new ManagedApplicationData(managedResourceGroupId is null && applicationDefinitionId is null && parameters is null && outputs is null && provisioningState is null && billingDetailsResourceUsageId is null && jitAccessPolicy is null && publisherTenantId is null && authorizations is null && managementMode is null && customerSupport is null && supportUris is null && artifacts is null && createdBy is null && updatedBy is null ? default : new ApplicationProperties(
                 managedResourceGroupId,
                 applicationDefinitionId,
                 parameters,
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
                 (authorizations ?? new ChangeTrackingList<ApplicationAuthorization>()).ToList(),
                 managementMode,
                 customerSupport,
-                supportUrls,
+                supportUris,
                 (artifacts ?? new ChangeTrackingList<ApplicationArtifact>()).ToList(),
                 createdBy,
                 updatedBy,
@@ -270,7 +270,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         /// <param name="authorizations"> The  read-only authorizations property that is retrieved from the application package. </param>
         /// <param name="managementMode"> The managed application management mode. </param>
         /// <param name="customerSupport"> The read-only customer support property that is retrieved from the application package. </param>
-        /// <param name="supportUrls"> The read-only support URLs property that is retrieved from the application package. </param>
+        /// <param name="supportUris"> The read-only support URLs property that is retrieved from the application package. </param>
         /// <param name="artifacts"> The collection of managed application artifacts. </param>
         /// <param name="createdBy"> The client entity that created the JIT request. </param>
         /// <param name="updatedBy"> The client entity that last updated the JIT request. </param>
@@ -279,7 +279,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         /// <param name="kind"> The kind of the managed application. Allowed values are MarketPlace and ServiceCatalog. </param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <returns> A new <see cref="Models.ApplicationPatch"/> instance for mocking. </returns>
-        public static ApplicationPatch ApplicationPatch(ResourceIdentifier id = default, string name = default, string @type = default, string location = default, IDictionary<string, string> tags = default, SystemData systemData = default, string managedBy = default, ManagedApplicationsSku sku = default, ResourceIdentifier managedResourceGroupId = default, ResourceIdentifier applicationDefinitionId = default, BinaryData parameters = default, BinaryData outputs = default, ProvisioningState? provisioningState = default, ApplicationJitAccessPolicy jitAccessPolicy = default, string publisherTenantId = default, IEnumerable<ApplicationAuthorization> authorizations = default, ApplicationManagementMode? managementMode = default, ApplicationPackageContact customerSupport = default, ApplicationPackageSupportUrls supportUrls = default, IEnumerable<ApplicationArtifact> artifacts = default, ApplicationClientDetails createdBy = default, ApplicationClientDetails updatedBy = default, string billingDetailsResourceUsageId = default, ManagedApplicationsPlanPatch plan = default, string kind = default, ManagedServiceIdentity identity = default)
+        public static ApplicationPatch ApplicationPatch(ResourceIdentifier id = default, string name = default, string @type = default, string location = default, IDictionary<string, string> tags = default, SystemData systemData = default, string managedBy = default, ManagedApplicationsSku sku = default, ResourceIdentifier managedResourceGroupId = default, ResourceIdentifier applicationDefinitionId = default, BinaryData parameters = default, BinaryData outputs = default, ProvisioningState? provisioningState = default, ApplicationJitAccessPolicy jitAccessPolicy = default, string publisherTenantId = default, IEnumerable<ApplicationAuthorization> authorizations = default, ApplicationManagementMode? managementMode = default, ApplicationPackageContact customerSupport = default, ApplicationPackageSupportUrls supportUris = default, IEnumerable<ApplicationArtifact> artifacts = default, ApplicationClientDetails createdBy = default, ApplicationClientDetails updatedBy = default, string billingDetailsResourceUsageId = default, ManagedApplicationsPlanPatch plan = default, string kind = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
                 default,
                 managedBy,
                 sku,
-                managedResourceGroupId is null && applicationDefinitionId is null && parameters is null && outputs is null && provisioningState is null && billingDetailsResourceUsageId is null && jitAccessPolicy is null && publisherTenantId is null && authorizations is null && managementMode is null && customerSupport is null && supportUrls is null && artifacts is null && createdBy is null && updatedBy is null ? default : new ApplicationProperties(
+                managedResourceGroupId is null && applicationDefinitionId is null && parameters is null && outputs is null && provisioningState is null && billingDetailsResourceUsageId is null && jitAccessPolicy is null && publisherTenantId is null && authorizations is null && managementMode is null && customerSupport is null && supportUris is null && artifacts is null && createdBy is null && updatedBy is null ? default : new ApplicationProperties(
                     managedResourceGroupId,
                     applicationDefinitionId,
                     parameters,
@@ -305,7 +305,7 @@ namespace Azure.ResourceManager.ManagedApplications.Models
                     (authorizations ?? new ChangeTrackingList<ApplicationAuthorization>()).ToList(),
                     managementMode,
                     customerSupport,
-                    supportUrls,
+                    supportUris,
                     (artifacts ?? new ChangeTrackingList<ApplicationArtifact>()).ToList(),
                     createdBy,
                     updatedBy,

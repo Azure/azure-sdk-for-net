@@ -214,11 +214,11 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WritePropertyName("count"u8);
                 writer.WriteNumberValue(Count.Value);
             }
-            if (Optional.IsCollectionDefined(ResourceUrls))
+            if (Optional.IsCollectionDefined(ResourceUris))
             {
                 writer.WritePropertyName("resourceUrls"u8);
                 writer.WriteStartArray();
-                foreach (ResourceUri item in ResourceUrls)
+                foreach (ResourceUri item in ResourceUris)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -414,7 +414,7 @@ namespace Azure.Analytics.Defender.Easm
             DateTimeOffset? firstSeen = default;
             DateTimeOffset? lastSeen = default;
             long? count = default;
-            IList<ResourceUri> resourceUrls = default;
+            IList<ResourceUri> resourceUris = default;
             IList<ScanMetadata> scanMetadata = default;
             IList<ObservedLong> asns = default;
             IList<IPBlock> ipBlocks = default;
@@ -643,7 +643,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         array.Add(ResourceUri.DeserializeResourceUri(item, options));
                     }
-                    resourceUrls = array;
+                    resourceUris = array;
                     continue;
                 }
                 if (prop.NameEquals("scanMetadata"u8))
@@ -875,7 +875,7 @@ namespace Azure.Analytics.Defender.Easm
                 firstSeen,
                 lastSeen,
                 count,
-                resourceUrls ?? new ChangeTrackingList<ResourceUri>(),
+                resourceUris ?? new ChangeTrackingList<ResourceUri>(),
                 scanMetadata ?? new ChangeTrackingList<ScanMetadata>(),
                 asns ?? new ChangeTrackingList<ObservedLong>(),
                 ipBlocks ?? new ChangeTrackingList<IPBlock>(),

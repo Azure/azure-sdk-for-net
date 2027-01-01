@@ -114,10 +114,10 @@ namespace Azure.ResourceManager.ConnectedCache.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(ProxyUrlConfiguration))
+            if (Optional.IsDefined(ProxyUriConfiguration))
             {
                 writer.WritePropertyName("proxyUrlConfiguration"u8);
-                writer.WriteObjectValue(ProxyUrlConfiguration, options);
+                writer.WriteObjectValue(ProxyUriConfiguration, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
             string registrationKey = default;
             string tlsCertificateProvisioningKey = default;
             IList<CacheNodeDriveConfiguration> driveConfiguration = default;
-            MccCacheNodeProxyUriConfiguration proxyUrlConfiguration = default;
+            MccCacheNodeProxyUriConfiguration proxyUriConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
                     {
                         continue;
                     }
-                    proxyUrlConfiguration = MccCacheNodeProxyUriConfiguration.DeserializeMccCacheNodeProxyUriConfiguration(prop.Value, options);
+                    proxyUriConfiguration = MccCacheNodeProxyUriConfiguration.DeserializeMccCacheNodeProxyUriConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -238,7 +238,7 @@ namespace Azure.ResourceManager.ConnectedCache.Models
                 registrationKey,
                 tlsCertificateProvisioningKey,
                 driveConfiguration ?? new ChangeTrackingList<CacheNodeDriveConfiguration>(),
-                proxyUrlConfiguration,
+                proxyUriConfiguration,
                 additionalBinaryDataProperties);
         }
     }

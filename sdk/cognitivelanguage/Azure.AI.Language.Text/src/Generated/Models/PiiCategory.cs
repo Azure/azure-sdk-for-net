@@ -343,7 +343,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Email. </summary>
         private const string EmailValue = "Email";
         /// <summary> URL. </summary>
-        private const string URLValue = "URL";
+        private const string UriValue = "URL";
         /// <summary> Age. </summary>
         private const string AgeValue = "Age";
         /// <summary> Phone Number. </summary>
@@ -916,7 +916,7 @@ namespace Azure.AI.Language.Text
         public static PiiCategory Email { get; } = new PiiCategory(EmailValue);
 
         /// <summary> URL. </summary>
-        public static PiiCategory URL { get; } = new PiiCategory(URLValue);
+        public static PiiCategory Uri { get; } = new PiiCategory(UriValue);
 
         /// <summary> Age. </summary>
         public static PiiCategory Age { get; } = new PiiCategory(AgeValue);

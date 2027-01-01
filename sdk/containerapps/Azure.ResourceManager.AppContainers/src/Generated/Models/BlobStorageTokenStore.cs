@@ -24,14 +24,14 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="BlobStorageTokenStore"/>. </summary>
-        /// <param name="azureBlobStorageSasUrlSettingName"> The name of the app secrets containing the SAS URL of the blob storage containing the tokens. </param>
+        /// <param name="azureBlobStorageSasUriSettingName"> The name of the app secrets containing the SAS URL of the blob storage containing the tokens. </param>
         /// <param name="blobContainerUri"> The URI of the blob storage containing the tokens. Should not be used along with sasUrlSettingName. </param>
         /// <param name="clientId"> The Client ID of a User-Assigned Managed Identity. Should not be used along with managedIdentityResourceId. </param>
         /// <param name="managedIdentityResourceId"> The Resource ID of a User-Assigned Managed Identity. Should not be used along with clientId. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BlobStorageTokenStore(string azureBlobStorageSasUrlSettingName, string blobContainerUri, string clientId, ResourceIdentifier managedIdentityResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BlobStorageTokenStore(string azureBlobStorageSasUriSettingName, string blobContainerUri, string clientId, ResourceIdentifier managedIdentityResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            AzureBlobStorageSasUrlSettingName = azureBlobStorageSasUrlSettingName;
+            AzureBlobStorageSasUriSettingName = azureBlobStorageSasUriSettingName;
             BlobContainerUri = blobContainerUri;
             ClientId = clientId;
             ManagedIdentityResourceId = managedIdentityResourceId;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.AppContainers.Models
 
         /// <summary> The name of the app secrets containing the SAS URL of the blob storage containing the tokens. </summary>
         [WirePath("sasUrlSettingName")]
-        public string AzureBlobStorageSasUrlSettingName { get; set; }
+        public string AzureBlobStorageSasUriSettingName { get; set; }
 
         /// <summary> The URI of the blob storage containing the tokens. Should not be used along with sasUrlSettingName. </summary>
         [WirePath("blobContainerUri")]

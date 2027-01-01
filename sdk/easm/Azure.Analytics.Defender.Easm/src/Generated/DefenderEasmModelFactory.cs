@@ -621,7 +621,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
-        /// <param name="resourceUrls"></param>
+        /// <param name="resourceUris"></param>
         /// <param name="scanMetadata"></param>
         /// <param name="asns"></param>
         /// <param name="ipBlocks"></param>
@@ -638,7 +638,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
         /// <returns> A new <see cref="Easm.HostAsset"/> instance for mocking. </returns>
-        public static HostAsset HostAsset(string host = default, string domain = default, IEnumerable<ObservedString> ipAddresses = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<ObservedHeader> headers = default, IEnumerable<AttributeDetails> attributes = default, IEnumerable<CookieDetails> cookies = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<ObservedString> parentHosts = default, IEnumerable<ObservedString> childHosts = default, HostCore hostCore = default, IEnumerable<AssetService> services = default, IEnumerable<ObservedString> cnames = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ResourceUri> resourceUrls = default, IEnumerable<ScanMetadata> scanMetadata = default, IEnumerable<ObservedLong> asns = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<ObservedString> responseBodies = default, DomainAsset domainAsset = default, IEnumerable<ObservedBoolean> nsRecord = default, IEnumerable<ObservedBoolean> mxRecord = default, IEnumerable<ObservedBoolean> webserver = default, IEnumerable<ObservedLocation> location = default, IEnumerable<ObservedBoolean> nxdomain = default, IEnumerable<SslServerConfig> sslServerConfig = default, IEnumerable<ObservedBoolean> isWildcard = default, IEnumerable<BannerDetails> banners = default, IEnumerable<ObservedBoolean> ipv4 = default, IEnumerable<ObservedBoolean> ipv6 = default)
+        public static HostAsset HostAsset(string host = default, string domain = default, IEnumerable<ObservedString> ipAddresses = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<ObservedHeader> headers = default, IEnumerable<AttributeDetails> attributes = default, IEnumerable<CookieDetails> cookies = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<ObservedString> parentHosts = default, IEnumerable<ObservedString> childHosts = default, HostCore hostCore = default, IEnumerable<AssetService> services = default, IEnumerable<ObservedString> cnames = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ResourceUri> resourceUris = default, IEnumerable<ScanMetadata> scanMetadata = default, IEnumerable<ObservedLong> asns = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<ObservedString> responseBodies = default, DomainAsset domainAsset = default, IEnumerable<ObservedBoolean> nsRecord = default, IEnumerable<ObservedBoolean> mxRecord = default, IEnumerable<ObservedBoolean> webserver = default, IEnumerable<ObservedLocation> location = default, IEnumerable<ObservedBoolean> nxdomain = default, IEnumerable<SslServerConfig> sslServerConfig = default, IEnumerable<ObservedBoolean> isWildcard = default, IEnumerable<BannerDetails> banners = default, IEnumerable<ObservedBoolean> ipv4 = default, IEnumerable<ObservedBoolean> ipv6 = default)
         {
             ipAddresses ??= new ChangeTrackingList<ObservedString>();
             webComponents ??= new ChangeTrackingList<WebComponent>();
@@ -651,7 +651,7 @@ namespace Azure.Analytics.Defender.Easm
             services ??= new ChangeTrackingList<AssetService>();
             cnames ??= new ChangeTrackingList<ObservedString>();
             sources ??= new ChangeTrackingList<SourceDetails>();
-            resourceUrls ??= new ChangeTrackingList<ResourceUri>();
+            resourceUris ??= new ChangeTrackingList<ResourceUri>();
             scanMetadata ??= new ChangeTrackingList<ScanMetadata>();
             asns ??= new ChangeTrackingList<ObservedLong>();
             ipBlocks ??= new ChangeTrackingList<IPBlock>();
@@ -686,7 +686,7 @@ namespace Azure.Analytics.Defender.Easm
                 firstSeen,
                 lastSeen,
                 count,
-                resourceUrls.ToList(),
+                resourceUris.ToList(),
                 scanMetadata.ToList(),
                 asns.ToList(),
                 ipBlocks.ToList(),
@@ -1106,19 +1106,19 @@ namespace Azure.Analytics.Defender.Easm
         }
 
         /// <summary> The ResourceUri. </summary>
-        /// <param name="url"></param>
+        /// <param name="uri"></param>
         /// <param name="resources"></param>
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
         /// <param name="recent"></param>
         /// <returns> A new <see cref="Easm.ResourceUri"/> instance for mocking. </returns>
-        public static ResourceUri ResourceUri(Uri url = default, IEnumerable<DependentResource> resources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default)
+        public static ResourceUri ResourceUri(Uri uri = default, IEnumerable<DependentResource> resources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default)
         {
             resources ??= new ChangeTrackingList<DependentResource>();
 
             return new ResourceUri(
-                url,
+                uri,
                 resources.ToList(),
                 firstSeen,
                 lastSeen,
@@ -1144,7 +1144,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="sha256"></param>
         /// <param name="sha384"></param>
         /// <param name="sha512"></param>
-        /// <param name="url"></param>
+        /// <param name="uri"></param>
         /// <param name="cached"></param>
         /// <param name="sriChecks"></param>
         /// <param name="host"></param>
@@ -1153,7 +1153,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="lastObservedActualSriHash"></param>
         /// <param name="lastObservedExpectedSriHash"></param>
         /// <returns> A new <see cref="Easm.DependentResource"/> instance for mocking. </returns>
-        public static DependentResource DependentResource(string md5 = default, long? responseBodySize = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, string firstSeenCrawlGuid = default, string firstSeenPageGuid = default, string firstSeenResourceGuid = default, string lastSeenCrawlGuid = default, string lastSeenPageGuid = default, string lastSeenResourceGuid = default, IEnumerable<int> responseBodyMinhash = default, string contentType = default, string sha256 = default, string sha384 = default, string sha512 = default, Uri url = default, bool? cached = default, IEnumerable<SubResourceIntegrityCheck> sriChecks = default, string host = default, DateTimeOffset? lastObservedViolation = default, DateTimeOffset? lastObservedValidation = default, string lastObservedActualSriHash = default, string lastObservedExpectedSriHash = default)
+        public static DependentResource DependentResource(string md5 = default, long? responseBodySize = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, string firstSeenCrawlGuid = default, string firstSeenPageGuid = default, string firstSeenResourceGuid = default, string lastSeenCrawlGuid = default, string lastSeenPageGuid = default, string lastSeenResourceGuid = default, IEnumerable<int> responseBodyMinhash = default, string contentType = default, string sha256 = default, string sha384 = default, string sha512 = default, Uri uri = default, bool? cached = default, IEnumerable<SubResourceIntegrityCheck> sriChecks = default, string host = default, DateTimeOffset? lastObservedViolation = default, DateTimeOffset? lastObservedValidation = default, string lastObservedActualSriHash = default, string lastObservedExpectedSriHash = default)
         {
             responseBodyMinhash ??= new ChangeTrackingList<int>();
             sriChecks ??= new ChangeTrackingList<SubResourceIntegrityCheck>();
@@ -1175,7 +1175,7 @@ namespace Azure.Analytics.Defender.Easm
                 sha256,
                 sha384,
                 sha512,
-                url,
+                uri,
                 cached,
                 sriChecks.ToList(),
                 host,
@@ -1191,20 +1191,20 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
-        /// <param name="causePageUrl"></param>
+        /// <param name="causePageUri"></param>
         /// <param name="crawlGuid"></param>
         /// <param name="pageGuid"></param>
         /// <param name="resourceGuid"></param>
         /// <param name="expectedHash"></param>
         /// <returns> A new <see cref="Easm.SubResourceIntegrityCheck"/> instance for mocking. </returns>
-        public static SubResourceIntegrityCheck SubResourceIntegrityCheck(bool? violation = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, string causePageUrl = default, string crawlGuid = default, string pageGuid = default, string resourceGuid = default, string expectedHash = default)
+        public static SubResourceIntegrityCheck SubResourceIntegrityCheck(bool? violation = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, string causePageUri = default, string crawlGuid = default, string pageGuid = default, string resourceGuid = default, string expectedHash = default)
         {
             return new SubResourceIntegrityCheck(
                 violation,
                 firstSeen,
                 lastSeen,
                 count,
-                causePageUrl,
+                causePageUri,
                 crawlGuid,
                 pageGuid,
                 resourceGuid,
@@ -1667,7 +1667,7 @@ namespace Azure.Analytics.Defender.Easm
         }
 
         /// <summary> The PageAsset. </summary>
-        /// <param name="url"></param>
+        /// <param name="uri"></param>
         /// <param name="httpMethod"></param>
         /// <param name="service"></param>
         /// <param name="ipAddresses"></param>
@@ -1701,12 +1701,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="count"></param>
         /// <param name="cause"></param>
         /// <param name="referrer"></param>
-        /// <param name="redirectUrls"></param>
+        /// <param name="redirectUris"></param>
         /// <param name="redirectType"></param>
-        /// <param name="finalUrls"></param>
+        /// <param name="finalUris"></param>
         /// <param name="finalResponseCodes"></param>
         /// <param name="parkedPage"></param>
-        /// <param name="resourceUrls"></param>
+        /// <param name="resourceUris"></param>
         /// <param name="guids"></param>
         /// <param name="finalIPAddresses"></param>
         /// <param name="asns"></param>
@@ -1715,8 +1715,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="finalIPBlocks"></param>
         /// <param name="responseBodies"></param>
         /// <param name="domainAsset"></param>
-        /// <param name="rootUrl"></param>
-        /// <param name="isRootUrl"></param>
+        /// <param name="rootUri"></param>
+        /// <param name="isRootUri"></param>
         /// <param name="location"></param>
         /// <param name="services"></param>
         /// <param name="siteStatus"></param>
@@ -1729,7 +1729,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
         /// <returns> A new <see cref="Easm.PageAsset"/> instance for mocking. </returns>
-        public static PageAsset PageAsset(Uri url = default, string httpMethod = default, string service = default, IEnumerable<ObservedString> ipAddresses = default, IEnumerable<ObservedBoolean> successful = default, IEnumerable<ObservedInteger> httpResponseCodes = default, IEnumerable<ObservedString> httpResponseMessages = default, IEnumerable<ObservedLong> responseTimes = default, IEnumerable<ObservedBoolean> frames = default, IEnumerable<ObservedBoolean> windows = default, IEnumerable<ObservedBoolean> nonHtmlFrames = default, IEnumerable<ObservedBoolean> undirectedContent = default, IEnumerable<ObservedString> contentTypes = default, IEnumerable<ObservedLong> contentLengths = default, IEnumerable<ObservedString> windowNames = default, IEnumerable<ObservedString> charsets = default, IEnumerable<ObservedString> titles = default, IEnumerable<ObservedString> languages = default, IEnumerable<ObservedHeader> responseHeaders = default, IEnumerable<CookieDetails> cookies = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<AttributeDetails> attributes = default, IEnumerable<AssetSecurityPolicy> assetSecurityPolicies = default, IEnumerable<ObservedIntegers> responseBodyMinhashSignatures = default, IEnumerable<ObservedIntegers> fullDomMinhashSignatures = default, IEnumerable<ObservedString> responseBodyHashSignatures = default, IEnumerable<ObservedString> errors = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, PageCause cause = default, string referrer = default, IEnumerable<ObservedString> redirectUrls = default, PageAssetRedirectType? redirectType = default, IEnumerable<ObservedString> finalUrls = default, IEnumerable<ObservedInteger> finalResponseCodes = default, IEnumerable<ObservedBoolean> parkedPage = default, IEnumerable<ResourceUri> resourceUrls = default, IEnumerable<GuidPair> guids = default, IEnumerable<ObservedString> finalIPAddresses = default, IEnumerable<ObservedLong> asns = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<ObservedLong> finalAsns = default, IEnumerable<IPBlock> finalIPBlocks = default, IEnumerable<ObservedString> responseBodies = default, DomainAsset domainAsset = default, ObservedBoolean rootUrl = default, bool? isRootUrl = default, IEnumerable<ObservedLocation> location = default, IEnumerable<AssetService> services = default, string siteStatus = default, IEnumerable<ObservedString> cnames = default, IEnumerable<ObservedString> cdns = default, string host = default, string domain = default, IEnumerable<SslServerConfig> sslServerConfig = default, IEnumerable<AssetSecurityPolicy> gdprAssetSecurityPolicies = default, IEnumerable<ObservedBoolean> ipv4 = default, IEnumerable<ObservedBoolean> ipv6 = default)
+        public static PageAsset PageAsset(Uri uri = default, string httpMethod = default, string service = default, IEnumerable<ObservedString> ipAddresses = default, IEnumerable<ObservedBoolean> successful = default, IEnumerable<ObservedInteger> httpResponseCodes = default, IEnumerable<ObservedString> httpResponseMessages = default, IEnumerable<ObservedLong> responseTimes = default, IEnumerable<ObservedBoolean> frames = default, IEnumerable<ObservedBoolean> windows = default, IEnumerable<ObservedBoolean> nonHtmlFrames = default, IEnumerable<ObservedBoolean> undirectedContent = default, IEnumerable<ObservedString> contentTypes = default, IEnumerable<ObservedLong> contentLengths = default, IEnumerable<ObservedString> windowNames = default, IEnumerable<ObservedString> charsets = default, IEnumerable<ObservedString> titles = default, IEnumerable<ObservedString> languages = default, IEnumerable<ObservedHeader> responseHeaders = default, IEnumerable<CookieDetails> cookies = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<AttributeDetails> attributes = default, IEnumerable<AssetSecurityPolicy> assetSecurityPolicies = default, IEnumerable<ObservedIntegers> responseBodyMinhashSignatures = default, IEnumerable<ObservedIntegers> fullDomMinhashSignatures = default, IEnumerable<ObservedString> responseBodyHashSignatures = default, IEnumerable<ObservedString> errors = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, PageCause cause = default, string referrer = default, IEnumerable<ObservedString> redirectUris = default, PageAssetRedirectType? redirectType = default, IEnumerable<ObservedString> finalUris = default, IEnumerable<ObservedInteger> finalResponseCodes = default, IEnumerable<ObservedBoolean> parkedPage = default, IEnumerable<ResourceUri> resourceUris = default, IEnumerable<GuidPair> guids = default, IEnumerable<ObservedString> finalIPAddresses = default, IEnumerable<ObservedLong> asns = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<ObservedLong> finalAsns = default, IEnumerable<IPBlock> finalIPBlocks = default, IEnumerable<ObservedString> responseBodies = default, DomainAsset domainAsset = default, ObservedBoolean rootUri = default, bool? isRootUri = default, IEnumerable<ObservedLocation> location = default, IEnumerable<AssetService> services = default, string siteStatus = default, IEnumerable<ObservedString> cnames = default, IEnumerable<ObservedString> cdns = default, string host = default, string domain = default, IEnumerable<SslServerConfig> sslServerConfig = default, IEnumerable<AssetSecurityPolicy> gdprAssetSecurityPolicies = default, IEnumerable<ObservedBoolean> ipv4 = default, IEnumerable<ObservedBoolean> ipv6 = default)
         {
             ipAddresses ??= new ChangeTrackingList<ObservedString>();
             successful ??= new ChangeTrackingList<ObservedBoolean>();
@@ -1757,11 +1757,11 @@ namespace Azure.Analytics.Defender.Easm
             errors ??= new ChangeTrackingList<ObservedString>();
             sslCerts ??= new ChangeTrackingList<SslCertAsset>();
             sources ??= new ChangeTrackingList<SourceDetails>();
-            redirectUrls ??= new ChangeTrackingList<ObservedString>();
-            finalUrls ??= new ChangeTrackingList<ObservedString>();
+            redirectUris ??= new ChangeTrackingList<ObservedString>();
+            finalUris ??= new ChangeTrackingList<ObservedString>();
             finalResponseCodes ??= new ChangeTrackingList<ObservedInteger>();
             parkedPage ??= new ChangeTrackingList<ObservedBoolean>();
-            resourceUrls ??= new ChangeTrackingList<ResourceUri>();
+            resourceUris ??= new ChangeTrackingList<ResourceUri>();
             guids ??= new ChangeTrackingList<GuidPair>();
             finalIPAddresses ??= new ChangeTrackingList<ObservedString>();
             asns ??= new ChangeTrackingList<ObservedLong>();
@@ -1780,7 +1780,7 @@ namespace Azure.Analytics.Defender.Easm
 
             return new PageAsset(
                 additionalBinaryDataProperties: null,
-                url,
+                uri,
                 httpMethod,
                 service,
                 ipAddresses.ToList(),
@@ -1814,12 +1814,12 @@ namespace Azure.Analytics.Defender.Easm
                 count,
                 cause,
                 referrer,
-                redirectUrls.ToList(),
+                redirectUris.ToList(),
                 redirectType,
-                finalUrls.ToList(),
+                finalUris.ToList(),
                 finalResponseCodes.ToList(),
                 parkedPage.ToList(),
-                resourceUrls.ToList(),
+                resourceUris.ToList(),
                 guids.ToList(),
                 finalIPAddresses.ToList(),
                 asns.ToList(),
@@ -1828,8 +1828,8 @@ namespace Azure.Analytics.Defender.Easm
                 finalIPBlocks.ToList(),
                 responseBodies.ToList(),
                 domainAsset,
-                rootUrl,
-                isRootUrl,
+                rootUri,
+                isRootUri,
                 location.ToList(),
                 services.ToList(),
                 siteStatus,

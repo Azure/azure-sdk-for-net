@@ -27,16 +27,16 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <param name="sourceData"> The source data for the reference. </param>
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="webUrl"> The url the reference data originated from. </param>
+        /// <param name="webUri"> The url the reference data originated from. </param>
         /// <param name="searchSensitivityLabelInfo"> The sensitivity label information for the reference. </param>
-        internal KnowledgeBaseRemoteSharePointReference(KnowledgeBaseReferenceType @type, string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri webUrl, PurviewSensitivityLabelInfo searchSensitivityLabelInfo) : base(@type, id, activitySource, sourceData, rerankerScore, additionalBinaryDataProperties)
+        internal KnowledgeBaseRemoteSharePointReference(KnowledgeBaseReferenceType @type, string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri webUri, PurviewSensitivityLabelInfo searchSensitivityLabelInfo) : base(@type, id, activitySource, sourceData, rerankerScore, additionalBinaryDataProperties)
         {
-            WebUrl = webUrl;
+            WebUri = webUri;
             SearchSensitivityLabelInfo = searchSensitivityLabelInfo;
         }
 
         /// <summary> The url the reference data originated from. </summary>
-        public Uri WebUrl { get; }
+        public Uri WebUri { get; }
 
         /// <summary> The sensitivity label information for the reference. </summary>
         public PurviewSensitivityLabelInfo SearchSensitivityLabelInfo { get; }

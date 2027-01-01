@@ -116,11 +116,11 @@ namespace Azure.ResourceManager.Network.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(UrlPathMaps))
+            if (Optional.IsCollectionDefined(UriPathMaps))
             {
                 writer.WritePropertyName("urlPathMaps"u8);
                 writer.WriteStartArray();
-                foreach (WritableSubResource item in UrlPathMaps)
+                foreach (WritableSubResource item in UriPathMaps)
                 {
                     if (item == null)
                     {
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.Network.Models
             bool? includePath = default;
             bool? includeQueryString = default;
             IList<WritableSubResource> requestRoutingRules = default;
-            IList<WritableSubResource> urlPathMaps = default;
+            IList<WritableSubResource> uriPathMaps = default;
             IList<WritableSubResource> pathRules = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -283,7 +283,7 @@ namespace Azure.ResourceManager.Network.Models
                             array.Add(ModelReaderWriter.Read<WritableSubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerNetworkContext.Default));
                         }
                     }
-                    urlPathMaps = array;
+                    uriPathMaps = array;
                     continue;
                 }
                 if (prop.NameEquals("pathRules"u8))
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Network.Models
                 includePath,
                 includeQueryString,
                 requestRoutingRules ?? new ChangeTrackingList<WritableSubResource>(),
-                urlPathMaps ?? new ChangeTrackingList<WritableSubResource>(),
+                uriPathMaps ?? new ChangeTrackingList<WritableSubResource>(),
                 pathRules ?? new ChangeTrackingList<WritableSubResource>(),
                 additionalBinaryDataProperties);
         }

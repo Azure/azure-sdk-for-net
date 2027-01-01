@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The AWS sqs urls for the connector. </summary>
         [WirePath("properties.sqsUrls")]
-        public IList<string> SqsUrls
+        public IList<string> SqsUris
         {
             get
             {
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 {
                     Properties = new AwsS3DataConnectorProperties();
                 }
-                return Properties.SqsUrls;
+                return Properties.SqsUris;
             }
         }
 

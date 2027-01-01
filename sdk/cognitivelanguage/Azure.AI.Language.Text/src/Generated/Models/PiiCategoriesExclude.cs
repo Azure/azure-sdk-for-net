@@ -343,7 +343,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Email. </summary>
         private const string EmailValue = "Email";
         /// <summary> URL. </summary>
-        private const string URLValue = "URL";
+        private const string UriValue = "URL";
         /// <summary> Age. </summary>
         private const string AgeValue = "Age";
         /// <summary> Phone Number. </summary>
@@ -912,7 +912,7 @@ namespace Azure.AI.Language.Text
         public static PiiCategoriesExclude Email { get; } = new PiiCategoriesExclude(EmailValue);
 
         /// <summary> URL. </summary>
-        public static PiiCategoriesExclude URL { get; } = new PiiCategoriesExclude(URLValue);
+        public static PiiCategoriesExclude Uri { get; } = new PiiCategoriesExclude(UriValue);
 
         /// <summary> Age. </summary>
         public static PiiCategoriesExclude Age { get; } = new PiiCategoriesExclude(AgeValue);
