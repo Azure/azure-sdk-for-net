@@ -116,6 +116,11 @@ namespace Azure.ResourceManager.Quota.Models
                 }
 #endif
             }
+            if (Optional.IsDefined(Comment))
+            {
+                writer.WritePropertyName("comment"u8);
+                writer.WriteStringValue(Comment);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -165,6 +170,7 @@ namespace Azure.ResourceManager.Quota.Models
             TimeSpan? quotaPeriod = default;
             bool? isQuotaApplicable = default;
             BinaryData properties = default;
+            string comment = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -223,6 +229,11 @@ namespace Azure.ResourceManager.Quota.Models
                     properties = prop.Value.GetUtf8Bytes();
                     continue;
                 }
+                if (prop.NameEquals("comment"u8))
+                {
+                    comment = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -236,6 +247,7 @@ namespace Azure.ResourceManager.Quota.Models
                 quotaPeriod,
                 isQuotaApplicable,
                 properties,
+                comment,
                 additionalBinaryDataProperties);
         }
     }

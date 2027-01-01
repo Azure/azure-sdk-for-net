@@ -30,8 +30,9 @@ namespace Azure.ResourceManager.Quota.Models
         /// <param name="message"> User-friendly status message. </param>
         /// <param name="subRequestId"> Quota request ID. </param>
         /// <param name="limit"> Resource quota limit properties. </param>
+        /// <param name="comment"> Reason submitted with the quota request. Don't include personal or confidential information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QuotaSubRequestDetail(QuotaRequestResourceName name, string resourceTypeName, string unit, QuotaRequestState? provisioningState, string message, Guid? subRequestId, QuotaLimitJsonObject limit, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QuotaSubRequestDetail(QuotaRequestResourceName name, string resourceTypeName, string unit, QuotaRequestState? provisioningState, string message, Guid? subRequestId, QuotaLimitJsonObject limit, string comment, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             ResourceTypeName = resourceTypeName;
@@ -40,6 +41,7 @@ namespace Azure.ResourceManager.Quota.Models
             Message = message;
             SubRequestId = subRequestId;
             Limit = limit;
+            Comment = comment;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -70,5 +72,9 @@ namespace Azure.ResourceManager.Quota.Models
         /// <summary> Resource quota limit properties. </summary>
         [WirePath("limit")]
         public QuotaLimitJsonObject Limit { get; }
+
+        /// <summary> Reason submitted with the quota request. Don't include personal or confidential information. </summary>
+        [WirePath("comment")]
+        public string Comment { get; }
     }
 }

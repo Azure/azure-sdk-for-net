@@ -109,6 +109,11 @@ namespace Azure.ResourceManager.Quota.Models
                 writer.WritePropertyName("limit"u8);
                 writer.WriteObjectValue(Limit, options);
             }
+            if (options.Format != "W" && Optional.IsDefined(Comment))
+            {
+                writer.WritePropertyName("comment"u8);
+                writer.WriteStringValue(Comment);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -158,6 +163,7 @@ namespace Azure.ResourceManager.Quota.Models
             string message = default;
             Guid? subRequestId = default;
             QuotaLimitJsonObject limit = default;
+            string comment = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -212,6 +218,11 @@ namespace Azure.ResourceManager.Quota.Models
                     limit = QuotaLimitJsonObject.DeserializeQuotaLimitJsonObject(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("comment"u8))
+                {
+                    comment = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -225,6 +236,7 @@ namespace Azure.ResourceManager.Quota.Models
                 message,
                 subRequestId,
                 limit,
+                comment,
                 additionalBinaryDataProperties);
         }
     }
