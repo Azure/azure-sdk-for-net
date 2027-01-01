@@ -99,10 +99,10 @@ namespace Azure.ResourceManager.PrivateDns.Models
 
         /// <summary> Reference to another subresource. </summary>
         /// <param name="id"> Resource ID. </param>
-        /// <returns> A new <see cref="Models.PrivateDnsSubResourceInfo"/> instance for mocking. </returns>
-        public static PrivateDnsSubResourceInfo PrivateDnsSubResourceInfo(ResourceIdentifier id = default)
+        /// <returns> A new <see cref="Models.PrivateDnsSubResourceReference"/> instance for mocking. </returns>
+        public static PrivateDnsSubResourceReference PrivateDnsSubResourceReference(ResourceIdentifier id = default)
         {
-            return new PrivateDnsSubResourceInfo(id, default);
+            return new PrivateDnsSubResourceReference(id, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -146,11 +146,11 @@ namespace Azure.ResourceManager.PrivateDns.Models
                 default);
         }
 
-        /// <param name="targetResources"> A list of references to azure resources for which referencing private DNS records need to be queried. </param>
+        /// <param name="targetResourceReferences"> A list of references to azure resources for which referencing private DNS records need to be queried. </param>
         /// <returns> A new <see cref="Models.PrivateDnsResourceReferenceContent"/> instance for mocking. </returns>
-        public static PrivateDnsResourceReferenceContent PrivateDnsResourceReferenceContent(IEnumerable<PrivateDnsSubResourceInfo> targetResources = default)
+        public static PrivateDnsResourceReferenceContent PrivateDnsResourceReferenceContent(IEnumerable<PrivateDnsSubResourceReference> targetResourceReferences = default)
         {
-            return new PrivateDnsResourceReferenceContent(targetResources is null ? default : new PrivateDnsResourceReferenceRequestProperties((targetResources ?? new ChangeTrackingList<PrivateDnsSubResourceInfo>()).ToList(), default), default);
+            return new PrivateDnsResourceReferenceContent(targetResourceReferences is null ? default : new PrivateDnsResourceReferenceRequestProperties((targetResourceReferences ?? new ChangeTrackingList<PrivateDnsSubResourceReference>()).ToList(), default), default);
         }
 
         /// <param name="privateDnsResourceReferences"> The result of private dns resource reference request. A list of private dns resource references for each of the azure resource in the request. </param>
@@ -160,14 +160,14 @@ namespace Azure.ResourceManager.PrivateDns.Models
             return new PrivateDnsResourceReferenceResult(privateDnsResourceReferences is null ? default : new PrivateDnsResourceReferenceResultProperties((privateDnsResourceReferences ?? new ChangeTrackingList<PrivateDnsResourceReference>()).ToList(), default), default);
         }
 
-        /// <param name="privateDnsResources"> A list of private DNS record sets that reference the target resource. </param>
+        /// <param name="privateDnsRecordReferences"> A list of private DNS record sets that reference the target resource. </param>
         /// <param name="targetResourceId"> Resource ID. </param>
         /// <returns> A new <see cref="Models.PrivateDnsResourceReference"/> instance for mocking. </returns>
-        public static PrivateDnsResourceReference PrivateDnsResourceReference(IEnumerable<PrivateDnsSubResourceInfo> privateDnsResources = default, ResourceIdentifier targetResourceId = default)
+        public static PrivateDnsResourceReference PrivateDnsResourceReference(IEnumerable<PrivateDnsSubResourceReference> privateDnsRecordReferences = default, ResourceIdentifier targetResourceId = default)
         {
-            privateDnsResources ??= new ChangeTrackingList<PrivateDnsSubResourceInfo>();
+            privateDnsRecordReferences ??= new ChangeTrackingList<PrivateDnsSubResourceReference>();
 
-            return new PrivateDnsResourceReference((privateDnsResources ?? new ChangeTrackingList<PrivateDnsSubResourceInfo>()).ToList(), targetResourceId is null ? default : new PrivateDnsSubResourceInfo(targetResourceId, default), default);
+            return new PrivateDnsResourceReference((privateDnsRecordReferences ?? new ChangeTrackingList<PrivateDnsSubResourceReference>()).ToList(), targetResourceId is null ? default : new PrivateDnsSubResourceReference(targetResourceId, default), default);
         }
 
         /// <summary> Describes a Private DNS zone. </summary>

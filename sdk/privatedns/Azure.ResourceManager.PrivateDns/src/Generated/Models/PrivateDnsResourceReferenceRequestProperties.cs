@@ -20,20 +20,20 @@ namespace Azure.ResourceManager.PrivateDns.Models
         /// <summary> Initializes a new instance of <see cref="PrivateDnsResourceReferenceRequestProperties"/>. </summary>
         public PrivateDnsResourceReferenceRequestProperties()
         {
-            TargetResources = new ChangeTrackingList<PrivateDnsSubResourceInfo>();
+            TargetResourceReferences = new ChangeTrackingList<PrivateDnsSubResourceReference>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PrivateDnsResourceReferenceRequestProperties"/>. </summary>
-        /// <param name="targetResources"> A list of references to azure resources for which referencing private DNS records need to be queried. </param>
+        /// <param name="targetResourceReferences"> A list of references to azure resources for which referencing private DNS records need to be queried. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateDnsResourceReferenceRequestProperties(IList<PrivateDnsSubResourceInfo> targetResources, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PrivateDnsResourceReferenceRequestProperties(IList<PrivateDnsSubResourceReference> targetResourceReferences, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            TargetResources = targetResources;
+            TargetResourceReferences = targetResourceReferences;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> A list of references to azure resources for which referencing private DNS records need to be queried. </summary>
         [WirePath("targetResources")]
-        public IList<PrivateDnsSubResourceInfo> TargetResources { get; } = new ChangeTrackingList<PrivateDnsSubResourceInfo>();
+        public IList<PrivateDnsSubResourceReference> TargetResourceReferences { get; } = new ChangeTrackingList<PrivateDnsSubResourceReference>();
     }
 }

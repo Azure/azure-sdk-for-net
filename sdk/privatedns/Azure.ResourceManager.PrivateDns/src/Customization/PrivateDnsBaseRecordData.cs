@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.PrivateDns
                 }
                 if (Properties.TrafficManagementProfile is null)
                 {
-                    Properties.TrafficManagementProfile = new PrivateDnsSubResourceInfo();
+                    Properties.TrafficManagementProfile = new PrivateDnsSubResourceReference();
                 }
                 Properties.TrafficManagementProfile.Id = value;
             }

@@ -4,11 +4,12 @@
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Added support for API version `2026-06-01-preview`, including resource-version constants.
+- Added `TrafficManagementProfileId` and read-only `ProvisioningState` properties to Private DNS record resources.
 
 ### Other Changes
+
+- Updated the default API version for generated Private DNS resources to `2026-06-01-preview`.
 
 ## 1.1.0-beta.1 (2026-09-03)
 

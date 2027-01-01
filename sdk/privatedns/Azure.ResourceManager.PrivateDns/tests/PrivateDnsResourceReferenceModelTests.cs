@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.PrivateDns.Tests
         public void ReferenceRequestRoundTripsTypedResourceIds(string format)
         {
             var content = new PrivateDnsResourceReferenceContent();
-            content.TargetResources.Add(new PrivateDnsSubResourceInfo { Id = new ResourceIdentifier(ProfileId) });
+            content.TargetResourceReferences.Add(new PrivateDnsSubResourceReference { Id = new ResourceIdentifier(ProfileId) });
             var options = new ModelReaderWriterOptions(format);
             BinaryData serialized = ModelReaderWriter.Write(content, options);
 
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.PrivateDns.Tests
             Assert.AreEqual(ProfileId, targets[0].GetProperty("id").GetString());
 
             var roundTripped = ModelReaderWriter.Read<PrivateDnsResourceReferenceContent>(serialized, options);
-            ResourceIdentifier targetId = roundTripped.TargetResources[0].Id;
+            ResourceIdentifier targetId = roundTripped.TargetResourceReferences[0].Id;
             Assert.AreEqual(new ResourceIdentifier(ProfileId), targetId);
         }
 
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.PrivateDns.Tests
             Assert.AreEqual(1, result.PrivateDnsResourceReferences.Count);
             var reference = result.PrivateDnsResourceReferences[0];
             ResourceIdentifier targetId = reference.TargetResourceId;
-            ResourceIdentifier recordId = reference.PrivateDnsResources[0].Id;
+            ResourceIdentifier recordId = reference.PrivateDnsRecordReferences[0].Id;
             Assert.AreEqual(new ResourceIdentifier(ProfileId), targetId);
             Assert.AreEqual(new ResourceIdentifier(RecordId), recordId);
 
@@ -98,10 +98,15 @@ namespace Azure.ResourceManager.PrivateDns.Tests
         }
 
         [Test]
-        public void SubResourceModelIsServiceQualifiedWithTypedId()
+        public void SubResourceReferenceModelUsesSpecificNamesAndTypedId()
         {
-            Assert.AreEqual(typeof(ResourceIdentifier), typeof(PrivateDnsSubResourceInfo).GetProperty(nameof(PrivateDnsSubResourceInfo.Id)).PropertyType);
-            Assert.IsNull(typeof(PrivateDnsSubResourceInfo).Assembly.GetType("Azure.ResourceManager.PrivateDns.Models.SubResource"));
+            Type referenceType = typeof(PrivateDnsSubResourceReference);
+
+            Assert.AreEqual(typeof(ResourceIdentifier), referenceType.GetProperty(nameof(PrivateDnsSubResourceReference.Id)).PropertyType);
+            Assert.IsNull(referenceType.Assembly.GetType("Azure.ResourceManager.PrivateDns.Models.SubResource"));
+            Assert.IsNull(referenceType.Assembly.GetType("Azure.ResourceManager.PrivateDns.Models.PrivateDnsSubResourceInfo"));
+            Assert.IsNull(typeof(PrivateDnsResourceReferenceContent).GetProperty("TargetResources"));
+            Assert.IsNull(typeof(PrivateDnsResourceReference).GetProperty("PrivateDnsResources"));
         }
     }
 }

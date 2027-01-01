@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -26,7 +27,7 @@ namespace Azure.Provisioning.PrivateDns
         /// <summary> Creates a new PrivateDnsCnameRecord. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public PrivateDnsCnameRecord(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/privateDnsZones/CNAME", resourceVersion ?? "2024-06-01")
+        public PrivateDnsCnameRecord(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/privateDnsZones/CNAME", resourceVersion ?? "2026-06-01-preview")
         {
         }
 
@@ -170,6 +171,19 @@ namespace Azure.Provisioning.PrivateDns
             }
         }
 
+        /// <summary> Gets the ProvisioningState. </summary>
+        public BicepValue<PrivateDnsProvisioningState> ProvisioningState
+        {
+            get
+            {
+                if (Properties is null)
+                {
+                    Properties = new PrivateDnsRecordSetProperties();
+                }
+                return Properties.ProvisioningState;
+            }
+        }
+
         /// <summary> Gets or sets the Cname. </summary>
         public BicepValue<string> Cname
         {
@@ -184,6 +198,23 @@ namespace Azure.Provisioning.PrivateDns
                     Properties = new PrivateDnsRecordSetProperties();
                 }
                 Properties.Cname = value;
+            }
+        }
+
+        /// <summary> Gets or sets the Id. </summary>
+        public BicepValue<ResourceIdentifier> TrafficManagementProfileId
+        {
+            get
+            {
+                return Properties is null ? default : Properties.TrafficManagementProfileId;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new PrivateDnsRecordSetProperties();
+                }
+                Properties.TrafficManagementProfileId = value;
             }
         }
 
@@ -216,6 +247,9 @@ namespace Azure.Provisioning.PrivateDns
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-06-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_06_01_PREVIEW = "2026-06-01-preview";
             /// <summary> API version "2024-06-01". </summary>
             public static readonly string V2024_06_01 = "2024-06-01";
         }

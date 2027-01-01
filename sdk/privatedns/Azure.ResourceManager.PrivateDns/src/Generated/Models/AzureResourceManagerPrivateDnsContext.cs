@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.PrivateDns
     [ModelReaderWriterBuildable(typeof(PrivateDnsSoaRecordResource))]
     [ModelReaderWriterBuildable(typeof(PrivateDnsSrvRecordInfo))]
     [ModelReaderWriterBuildable(typeof(PrivateDnsSrvRecordResource))]
-    [ModelReaderWriterBuildable(typeof(PrivateDnsSubResourceInfo))]
+    [ModelReaderWriterBuildable(typeof(PrivateDnsSubResourceReference))]
     [ModelReaderWriterBuildable(typeof(PrivateDnsTxtRecordInfo))]
     [ModelReaderWriterBuildable(typeof(PrivateDnsTxtRecordResource))]
     [ModelReaderWriterBuildable(typeof(PrivateDnsZoneData))]
