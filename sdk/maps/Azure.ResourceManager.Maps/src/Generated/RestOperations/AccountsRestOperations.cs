@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Maps/accounts/", false);
             uri.AppendPath(accountName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Maps/accounts/", false);
             uri.AppendPath(accountName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Maps/accounts/", false);
             uri.AppendPath(accountName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Maps/accounts/", false);
             uri.AppendPath(accountName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Maps/accounts", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.Maps
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _apiVersion ?? "2025-10-01-preview");
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-12-01");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath("/subscriptions/", false);
             uri.AppendPath(subscriptionId.ToString(), true);
             uri.AppendPath("/providers/Microsoft.Maps/accounts", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.Maps
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _apiVersion ?? "2025-10-01-preview");
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-12-01");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath("/providers/Microsoft.Maps/accounts/", false);
             uri.AppendPath(accountName, true);
             uri.AppendPath("/listSas", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath("/providers/Microsoft.Maps/accounts/", false);
             uri.AppendPath(accountName, true);
             uri.AppendPath("/listKeys", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.Maps
             uri.AppendPath("/providers/Microsoft.Maps/accounts/", false);
             uri.AppendPath(accountName, true);
             uri.AppendPath("/regenerateKey", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-10-01-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-12-01", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
