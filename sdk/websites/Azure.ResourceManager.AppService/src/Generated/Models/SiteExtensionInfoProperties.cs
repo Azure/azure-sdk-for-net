@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Provisioning state. </summary>
         [WirePath("provisioningState")]
-        public string ProvisioningState { get; set; }
+        public string ProvisioningState { get; }
 
         /// <summary> Site Extension comment. </summary>
         [WirePath("comment")]

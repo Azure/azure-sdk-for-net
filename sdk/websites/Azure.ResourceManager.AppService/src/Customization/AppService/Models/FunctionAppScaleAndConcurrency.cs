@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.AppService.Models
 {
@@ -43,10 +44,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
         }
 
-        // GA exposed this triggers.http.perInstanceConcurrency value directly as ConcurrentHttpPerInstanceConcurrency.
-        // The generator auto-prefixes flattened paths with the parent property name, producing TriggersConcurrentHttpPerInstanceConcurrency.
-        // Add an alias to restore the GA name.
+        // GA 1.5.0 exposed this triggers.http.perInstanceConcurrency value directly as ConcurrentHttpPerInstanceConcurrency.
+        // Rename the generated flattened property TriggersConcurrentHttpPerInstanceConcurrency via [CodeGenMember] so only the GA property name is exposed.
         /// <summary> The maximum number of concurrent HTTP trigger invocations per instance. </summary>
+        [CodeGenMember("TriggersConcurrentHttpPerInstanceConcurrency")]
         [WirePath("triggers.http.perInstanceConcurrency")]
         public int? ConcurrentHttpPerInstanceConcurrency
         {

@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.AppService.Models;
 using Azure.ResourceManager.Models;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.AppService
 {
@@ -84,23 +85,21 @@ namespace Azure.ResourceManager.AppService
         }
 
         /// <summary> &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise. </summary>
+        [CodeGenMember("IsMain")]
         [WirePath("properties.isMain")]
         public bool? IsMain
         {
             get
             {
-                return Properties is null ? (bool?)default : Properties.IsMain;
+                return Properties is null ? default : Properties.IsMain;
             }
             set
             {
-                if (value.HasValue)
+                if (Properties is null)
                 {
-                    if (Properties is null)
-                    {
-                        Properties = new SiteContainerProperties();
-                    }
-                    Properties.IsMain = value.Value;
+                    Properties = new SiteContainerProperties();
                 }
+                Properties.IsMain = value;
             }
         }
 

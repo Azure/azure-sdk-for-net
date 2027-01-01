@@ -12,31 +12,31 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> Configuration for an individual MCP server. </summary>
-    public partial class McpServerConfig
+    public partial class McpServerConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="McpServerConfig"/>. </summary>
-        public McpServerConfig()
+        /// <summary> Initializes a new instance of <see cref="McpServerConfiguration"/>. </summary>
+        public McpServerConfiguration()
         {
-            ToolList = new ChangeTrackingList<string>();
+            Tools = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="McpServerConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="McpServerConfiguration"/>. </summary>
         /// <param name="name"> The name of the MCP server. </param>
         /// <param name="description"> The description of the MCP server. </param>
-        /// <param name="enabled"> Whether the MCP server is enabled. Defaults to true when not specified on creation. </param>
-        /// <param name="endpoint"> The endpoint path for the MCP server. </param>
-        /// <param name="toolList"> The list of tools exposed by this MCP server. </param>
+        /// <param name="isEnabled"> Whether the MCP server is enabled. Defaults to true when not specified on creation. </param>
+        /// <param name="endpointPath"> The endpoint path for the MCP server. </param>
+        /// <param name="tools"> The list of tools exposed by this MCP server. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal McpServerConfig(string name, string description, bool? enabled, string endpoint, IList<string> toolList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal McpServerConfiguration(string name, string description, bool? isEnabled, string endpointPath, IList<string> tools, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Description = description;
-            Enabled = enabled;
-            Endpoint = endpoint;
-            ToolList = toolList;
+            IsEnabled = isEnabled;
+            EndpointPath = endpointPath;
+            Tools = tools;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -50,14 +50,14 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Whether the MCP server is enabled. Defaults to true when not specified on creation. </summary>
         [WirePath("enabled")]
-        public bool? Enabled { get; set; }
+        public bool? IsEnabled { get; set; }
 
         /// <summary> The endpoint path for the MCP server. </summary>
         [WirePath("endpoint")]
-        public string Endpoint { get; set; }
+        public string EndpointPath { get; set; }
 
         /// <summary> The list of tools exposed by this MCP server. </summary>
         [WirePath("toolList")]
-        public IList<string> ToolList { get; }
+        public IList<string> Tools { get; }
     }
 }

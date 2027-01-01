@@ -12,32 +12,32 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> AI integration configuration for the app. </summary>
-    public partial class AiIntegration
+    public partial class AIIntegration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiIntegration"/>. </summary>
-        public AiIntegration()
+        /// <summary> Initializes a new instance of <see cref="AIIntegration"/>. </summary>
+        public AIIntegration()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiIntegration"/>. </summary>
-        /// <param name="apiSpecPath"> Relative path to the API specification file from /home in site files. </param>
+        /// <summary> Initializes a new instance of <see cref="AIIntegration"/>. </summary>
+        /// <param name="apiSpecificationPath"> Relative path to the API specification file from /home in site files. </param>
         /// <param name="mcp"> MCP configuration. </param>
-        /// <param name="siteAuth"> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </param>
+        /// <param name="siteAuthentication"> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiIntegration(string apiSpecPath, McpSettings mcp, SiteAuthInfo siteAuth, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIIntegration(string apiSpecificationPath, McpSettings mcp, SiteAuthenticationConfiguration siteAuthentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ApiSpecPath = apiSpecPath;
+            ApiSpecificationPath = apiSpecificationPath;
             Mcp = mcp;
-            SiteAuth = siteAuth;
+            SiteAuthentication = siteAuthentication;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Relative path to the API specification file from /home in site files. </summary>
         [WirePath("apiSpecPath")]
-        public string ApiSpecPath { get; set; }
+        public string ApiSpecificationPath { get; set; }
 
         /// <summary> MCP configuration. </summary>
         [WirePath("mcp")]
@@ -45,11 +45,11 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </summary>
         [WirePath("siteAuth")]
-        public SiteAuthInfo SiteAuth { get; set; }
+        public SiteAuthenticationConfiguration SiteAuthentication { get; set; }
 
         /// <summary> Array of MCP server configurations. This array is replaced in its entirety on update; individual servers cannot be patched independently. An empty array signals that MCP should be disabled/deleted. </summary>
         [WirePath("mcp.servers")]
-        public IList<McpServerConfig> McpServers
+        public IList<McpServerConfiguration> McpServers
         {
             get
             {

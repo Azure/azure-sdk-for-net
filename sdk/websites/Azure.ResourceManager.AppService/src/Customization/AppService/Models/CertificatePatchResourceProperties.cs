@@ -23,6 +23,11 @@ namespace Azure.ResourceManager.AppService.Models
         [WirePath("cerBlob")]
         public BinaryData CerBlob { get; set; }
 
+        // Compatibility shim: property Password is writable to match GA AppCertificatePatch.Password.
+        /// <summary> Certificate password. </summary>
+        [WirePath("password")]
+        public string Password { get; set; }
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void DeserializeKeyVaultId(JsonProperty property, ref ResourceIdentifier keyVaultId)
         {

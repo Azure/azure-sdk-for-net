@@ -106,8 +106,20 @@ namespace Azure.ResourceManager.AppService
             thumbprintString = property.Value.GetString();
         }
 
+        // Forward Password to Properties.Password so wire serialization and deserialization stay in sync with Properties.
         /// <summary> Certificate password. </summary>
         [WirePath("properties.password")]
-        public string Password { get; set; }    // This property is settable.
+        public string Password
+        {
+            get => Properties is null ? default : Properties.Password;
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new CertificateProperties();
+                }
+                Properties.Password = value;
+            }
+        }
     }
 }

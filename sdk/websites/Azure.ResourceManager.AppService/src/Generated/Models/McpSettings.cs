@@ -20,13 +20,13 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Initializes a new instance of <see cref="McpSettings"/>. </summary>
         public McpSettings()
         {
-            Servers = new ChangeTrackingList<McpServerConfig>();
+            Servers = new ChangeTrackingList<McpServerConfiguration>();
         }
 
         /// <summary> Initializes a new instance of <see cref="McpSettings"/>. </summary>
         /// <param name="servers"> Array of MCP server configurations. This array is replaced in its entirety on update; individual servers cannot be patched independently. An empty array signals that MCP should be disabled/deleted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal McpSettings(IList<McpServerConfig> servers, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal McpSettings(IList<McpServerConfiguration> servers, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Servers = servers;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Array of MCP server configurations. This array is replaced in its entirety on update; individual servers cannot be patched independently. An empty array signals that MCP should be disabled/deleted. </summary>
         [WirePath("servers")]
-        public IList<McpServerConfig> Servers { get; } = new ChangeTrackingList<McpServerConfig>();
+        public IList<McpServerConfiguration> Servers { get; } = new ChangeTrackingList<McpServerConfiguration>();
     }
 }

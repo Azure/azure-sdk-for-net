@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Initializes a new instance of <see cref="AppServiceNetworkSecurityPerimeterProfileProvisioningIssueProperties"/>. </summary>
         internal AppServiceNetworkSecurityPerimeterProfileProvisioningIssueProperties()
         {
-            SuggestedResourceIds = new ChangeTrackingList<string>();
+            SuggestedResourceIds = new ChangeTrackingList<ResourceIdentifier>();
             SuggestedAccessRules = new ChangeTrackingList<string>();
         }
 
@@ -31,7 +32,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="suggestedResourceIds"> Recommended ARM Ids to resolve the issue. </param>
         /// <param name="suggestedAccessRules"> Recommended access rules to resolve the issue. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppServiceNetworkSecurityPerimeterProfileProvisioningIssueProperties(string issueType, string severity, string description, IList<string> suggestedResourceIds, IList<string> suggestedAccessRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AppServiceNetworkSecurityPerimeterProfileProvisioningIssueProperties(string issueType, string severity, string description, IList<ResourceIdentifier> suggestedResourceIds, IList<string> suggestedAccessRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IssueType = issueType;
             Severity = severity;
@@ -55,7 +56,7 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Recommended ARM Ids to resolve the issue. </summary>
         [WirePath("suggestedResourceIds")]
-        public IList<string> SuggestedResourceIds { get; }
+        public IList<ResourceIdentifier> SuggestedResourceIds { get; }
 
         /// <summary> Recommended access rules to resolve the issue. </summary>
         [WirePath("suggestedAccessRules")]

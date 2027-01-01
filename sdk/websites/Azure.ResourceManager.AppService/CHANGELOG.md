@@ -1,14 +1,22 @@
 # Release History
 
-## 1.6.0-beta.1 (Unreleased)
+## 1.6.0 (2026-12-21)
 
 ### Features Added
 
+- Upgraded api-version to `2026-03-15`.
+- Added support for AI Gateway resources (`AIGatewayResource`, `AIGatewayCollection`, `AIGatewayData`, `AIGatewayPatch`) and AI/MCP configuration models (`AIIntegration`, `SiteAuthenticationConfiguration`, `McpServerConfiguration`) on `WebSiteData` and `SitePatchInfo`.
+- Added support for Network Security Perimeter configuration models (`AppServiceNetworkSecurityPerimeterConfiguration`, `AppServiceNetworkSecurityPerimeter`, and related profile/association/issue types).
+- Added resource types for site authentication settings V2 (`WebSiteAuthSettingsV2Resource`, `WebSiteSlotAuthSettingsV2Resource`), deployment status (`CsmSiteDeploymentStatusResource`, `CsmSiteSlotDeploymentStatusResource`, `CsmDeploymentStatusData`), App Service Environment addresses (`AppServiceEnvironmentAddressResource`), deleted sites at location (`DeletedSiteAtLocationResource`), MySQL migration status (`SiteMigrateMySqlStatusResource`), and site network features (`SiteNetworkFeatureResource`).
+- Added `WebSiteData.PlatformReleaseChannel` (`PlatformReleaseChannel`), `WebSiteData.IsSiteScopedCertificatesEnabled`, `AppServiceSupportedTlsVersion.Tls1_3`, `OutboundVnetRouting.IsManagedIdentityTrafficEnabled`, `DefaultIdentity.ManagedServiceIdentityType` (`AppServiceManagedServiceIdentityType`, superseding obsolete `IdentityType` / `ManagedServiceIdentityType`), and `WebSiteResource.SwapSlot` / `SwapSlotAsync`.
+
 ### Breaking Changes
 
-### Bugs Fixed
+- Removed Bicep persistence serialization from management resource data models. Use `Azure.Provisioning.AppService` for Bicep generation instead.
 
 ### Other Changes
+
+- Upgraded dependent `Azure.Core` to `1.65.1`.
 
 ## 1.5.0 (2026-06-02)
 

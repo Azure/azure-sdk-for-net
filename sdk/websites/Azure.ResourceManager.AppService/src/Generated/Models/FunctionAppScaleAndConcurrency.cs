@@ -53,23 +53,5 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Scale and concurrency settings for the function app triggers. </summary>
         [WirePath("triggers")]
         internal FunctionsScaleAndConcurrencyTriggers Triggers { get; set; }
-
-        /// <summary> The maximum number of concurrent HTTP trigger invocations per instance. </summary>
-        [WirePath("triggers.http.perInstanceConcurrency")]
-        public int? TriggersConcurrentHttpPerInstanceConcurrency
-        {
-            get
-            {
-                return Triggers is null ? default : Triggers.ConcurrentHttpPerInstanceConcurrency;
-            }
-            set
-            {
-                if (Triggers is null)
-                {
-                    Triggers = new FunctionsScaleAndConcurrencyTriggers();
-                }
-                Triggers.ConcurrentHttpPerInstanceConcurrency = value;
-            }
-        }
     }
 }

@@ -7,9 +7,10 @@ namespace Azure.ResourceManager.AppService.Models
 {
     public partial class CustomHostnameAnalysisResult
     {
-        // Remove this customization when this issue is fixed: https://github.com/Azure/autorest.csharp/issues/4798
+        // Forward to the flattened Properties bag so CustomDomainVerificationFailureInfo returns
+        // the deserialized or model-factory ResponseError value instead of an unassigned auto-property.
         /// <summary> Raw failure information if DNS verification fails. </summary>
         [WirePath("properties.customDomainVerificationFailureInfo")]
-        public ResponseError CustomDomainVerificationFailureInfo { get; }
+        public ResponseError CustomDomainVerificationFailureInfo => Properties is null ? default : Properties.CustomDomainVerificationFailureInfo;
     }
 }

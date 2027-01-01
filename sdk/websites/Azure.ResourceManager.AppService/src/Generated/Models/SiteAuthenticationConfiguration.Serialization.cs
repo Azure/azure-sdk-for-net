@@ -13,52 +13,55 @@ using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    /// <summary> Configuration for an individual MCP server. </summary>
-    public partial class McpServerConfig : IJsonModel<McpServerConfig>
+    /// <summary>
+    /// External auth configuration for the MCP endpoint (used when EasyAuth is not enabled).
+    /// At minimum, `scopes` and either `wellKnownOpenIdConfiguration` or `issuer` must be provided.
+    /// </summary>
+    public partial class SiteAuthenticationConfiguration : IJsonModel<SiteAuthenticationConfiguration>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual McpServerConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual SiteAuthenticationConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<McpServerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthenticationConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMcpServerConfig(document.RootElement, options);
+                        return DeserializeSiteAuthenticationConfiguration(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(McpServerConfig)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SiteAuthenticationConfiguration)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<McpServerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthenticationConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerAppServiceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(McpServerConfig)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SiteAuthenticationConfiguration)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<McpServerConfig>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SiteAuthenticationConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        McpServerConfig IPersistableModel<McpServerConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SiteAuthenticationConfiguration IPersistableModel<SiteAuthenticationConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<McpServerConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<SiteAuthenticationConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<McpServerConfig>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<SiteAuthenticationConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,36 +72,36 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<McpServerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthenticationConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(McpServerConfig)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(SiteAuthenticationConfiguration)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Name))
+            if (Optional.IsDefined(JwksUri))
             {
-                writer.WritePropertyName("name"u8);
-                writer.WriteStringValue(Name);
+                writer.WritePropertyName("jwksUri"u8);
+                writer.WriteStringValue(JwksUri.AbsoluteUri);
             }
-            if (Optional.IsDefined(Description))
+            if (Optional.IsDefined(Issuer))
             {
-                writer.WritePropertyName("description"u8);
-                writer.WriteStringValue(Description);
+                writer.WritePropertyName("issuer"u8);
+                writer.WriteStringValue(Issuer);
             }
-            if (Optional.IsDefined(Enabled))
+            if (Optional.IsDefined(Audience))
             {
-                writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(Enabled.Value);
+                writer.WritePropertyName("audience"u8);
+                writer.WriteStringValue(Audience);
             }
-            if (Optional.IsDefined(Endpoint))
+            if (Optional.IsDefined(WellKnownOpenIdConfigurationUri))
             {
-                writer.WritePropertyName("endpoint"u8);
-                writer.WriteStringValue(Endpoint);
+                writer.WritePropertyName("wellKnownOpenIdConfiguration"u8);
+                writer.WriteStringValue(WellKnownOpenIdConfigurationUri.AbsoluteUri);
             }
-            if (Optional.IsCollectionDefined(ToolList))
+            if (Optional.IsCollectionDefined(Scopes))
             {
-                writer.WritePropertyName("toolList"u8);
+                writer.WritePropertyName("scopes"u8);
                 writer.WriteStartArray();
-                foreach (string item in ToolList)
+                foreach (string item in Scopes)
                 {
                     if (item == null)
                     {
@@ -128,62 +131,66 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        McpServerConfig IJsonModel<McpServerConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SiteAuthenticationConfiguration IJsonModel<SiteAuthenticationConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual McpServerConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual SiteAuthenticationConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<McpServerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthenticationConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(McpServerConfig)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(SiteAuthenticationConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMcpServerConfig(document.RootElement, options);
+            return DeserializeSiteAuthenticationConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static McpServerConfig DeserializeMcpServerConfig(JsonElement element, ModelReaderWriterOptions options)
+        internal static SiteAuthenticationConfiguration DeserializeSiteAuthenticationConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            string name = default;
-            string description = default;
-            bool? enabled = default;
-            string endpoint = default;
-            IList<string> toolList = default;
+            Uri jwksUri = default;
+            string issuer = default;
+            string audience = default;
+            Uri wellKnownOpenIdConfigurationUri = default;
+            IList<string> scopes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("name"u8))
-                {
-                    name = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("description"u8))
-                {
-                    description = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("enabled"u8))
+                if (prop.NameEquals("jwksUri"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    enabled = prop.Value.GetBoolean();
+                    jwksUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
-                if (prop.NameEquals("endpoint"u8))
+                if (prop.NameEquals("issuer"u8))
                 {
-                    endpoint = prop.Value.GetString();
+                    issuer = prop.Value.GetString();
                     continue;
                 }
-                if (prop.NameEquals("toolList"u8))
+                if (prop.NameEquals("audience"u8))
+                {
+                    audience = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("wellKnownOpenIdConfiguration"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    wellKnownOpenIdConfigurationUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    continue;
+                }
+                if (prop.NameEquals("scopes"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
@@ -201,7 +208,7 @@ namespace Azure.ResourceManager.AppService.Models
                             array.Add(item.GetString());
                         }
                     }
-                    toolList = array;
+                    scopes = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -209,12 +216,12 @@ namespace Azure.ResourceManager.AppService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new McpServerConfig(
-                name,
-                description,
-                enabled,
-                endpoint,
-                toolList ?? new ChangeTrackingList<string>(),
+            return new SiteAuthenticationConfiguration(
+                jwksUri,
+                issuer,
+                audience,
+                wellKnownOpenIdConfigurationUri,
+                scopes ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);
         }
     }
