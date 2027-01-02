@@ -56,6 +56,7 @@ import {
   expandArmResources,
   postProcessArmResources,
   assignNonResourceMethodsToResources,
+  sortResourceMethods,
   resolveResourceApiVersions,
   extractRbacRoles,
   extractNameConstraintOverrides,
@@ -347,9 +348,10 @@ export function resolveArmResources(
   // move it into that resource as an Action (longest prefix wins).
   assignNonResourceMethodsToResources(filteredResources, nonResourceMethods);
 
-  // Compute per-resource API versions after all post-processing is complete,
-  // so that merged/moved methods are reflected in the final version set.
+  // Finalize per-resource method ordering and API versions after all post-processing
+  // and method assignments are complete.
   for (const resource of filteredResources) {
+    sortResourceMethods(resource.metadata.methods);
     resource.metadata.apiVersions = resolveResourceApiVersions(
       resource.metadata.methods,
       methodMap

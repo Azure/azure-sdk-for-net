@@ -808,10 +808,6 @@ export function assignNonResourceMethodsToResources(
         nonResourceMethods.splice(i, 1);
       }
     }
-
-    for (const resource of resources) {
-      sortResourceMethods(resource.metadata.methods);
-    }
   }
 }
 
@@ -1228,14 +1224,7 @@ function postProcessExpandedArmResources(
     }
   }
 
-  // Step 6: Sort methods in all valid resources for deterministic ordering
-  // This is necessary because methods may have been merged from incomplete resources
-  // and list operations may have been processed
-  for (const resource of validResources) {
-    sortResourceMethods(resource.metadata.methods);
-  }
-
-  // Step 7: Filter out resources without Get/Read operations (non-singleton resources only)
+  // Step 6: Filter out resources without Get/Read operations (non-singleton resources only)
   // Singleton resources can exist without Get operations
   const filteredResources: ValidArmResourceSchema[] = [];
   for (const resource of validResources) {
@@ -1285,12 +1274,7 @@ function postProcessExpandedArmResources(
     filteredResources.push(resource);
   }
 
-  // Re-sort methods in resources that may have received additional methods from filtered resources
-  for (const resource of filteredResources) {
-    sortResourceMethods(resource.metadata.methods);
-  }
-
-  // Step 8: Update scope from resource ID patterns
+  // Step 7: Update scope from resource ID patterns
   // At this point all resources in filteredResources have a valid resourceIdPattern
   for (const resource of filteredResources) {
     const scopePath = resource.metadata.resourceIdPattern.scopePath;
