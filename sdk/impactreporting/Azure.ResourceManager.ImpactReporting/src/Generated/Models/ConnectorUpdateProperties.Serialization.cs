@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
             {
                 return null;
             }
-            ImpactConnectorType? connectorType = default;
+            Platform? connectorType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    connectorType = new ImpactConnectorType(prop.Value.GetString());
+                    connectorType = new Platform(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

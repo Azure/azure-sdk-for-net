@@ -133,21 +133,21 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                     writer.WriteNull("contentType"u8);
                 }
             }
-            if (Optional.IsCollectionDefined(ConfigurationParameters))
+            if (Optional.IsCollectionDefined(ConfigurationParameter))
             {
                 writer.WritePropertyName("configurationParameter"u8);
                 writer.WriteStartArray();
-                foreach (GuestConfigurationParameter item in ConfigurationParameters)
+                foreach (ConfigurationParameter item in ConfigurationParameter)
                 {
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(ConfigurationProtectedParameters))
+            if (Optional.IsCollectionDefined(ConfigurationProtectedParameter))
             {
                 writer.WritePropertyName("configurationProtectedParameter"u8);
                 writer.WriteStartArray();
-                foreach (GuestConfigurationParameter item in ConfigurationProtectedParameters)
+                foreach (ConfigurationParameter item in ConfigurationProtectedParameter)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
             if (options.Format != "W" && Optional.IsDefined(ConfigurationSetting))
             {
                 writer.WritePropertyName("configurationSetting"u8);
-                writer.WriteObjectValue(ConfigurationSetting, options);
+                writer.WriteObjectValue<LcmConfigurationSetting>(ConfigurationSetting, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -211,8 +211,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
             string assignmentSource = default;
             bool contentTypeIsDefined = false;
             string contentType = default;
-            IList<GuestConfigurationParameter> configurationParameters = default;
-            IList<GuestConfigurationParameter> configurationProtectedParameters = default;
+            IList<ConfigurationParameter> configurationParameter = default;
+            IList<ConfigurationParameter> configurationProtectedParameter = default;
             LcmConfigurationSetting configurationSetting = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -292,12 +292,12 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                     {
                         continue;
                     }
-                    List<GuestConfigurationParameter> array = new List<GuestConfigurationParameter>();
+                    List<ConfigurationParameter> array = new List<ConfigurationParameter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GuestConfigurationParameter.DeserializeGuestConfigurationParameter(item, options));
+                        array.Add(Models.ConfigurationParameter.DeserializeConfigurationParameter(item, options));
                     }
-                    configurationParameters = array;
+                    configurationParameter = array;
                     continue;
                 }
                 if (prop.NameEquals("configurationProtectedParameter"u8))
@@ -306,12 +306,12 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                     {
                         continue;
                     }
-                    List<GuestConfigurationParameter> array = new List<GuestConfigurationParameter>();
+                    List<ConfigurationParameter> array = new List<ConfigurationParameter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GuestConfigurationParameter.DeserializeGuestConfigurationParameter(item, options));
+                        array.Add(Models.ConfigurationParameter.DeserializeConfigurationParameter(item, options));
                     }
-                    configurationProtectedParameters = array;
+                    configurationProtectedParameter = array;
                     continue;
                 }
                 if (prop.NameEquals("configurationSetting"u8))
@@ -338,8 +338,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 assignmentType,
                 assignmentSource,
                 contentType,
-                configurationParameters ?? new ChangeTrackingList<GuestConfigurationParameter>(),
-                configurationProtectedParameters ?? new ChangeTrackingList<GuestConfigurationParameter>(),
+                configurationParameter ?? new ChangeTrackingList<ConfigurationParameter>(),
+                configurationProtectedParameter ?? new ChangeTrackingList<ConfigurationParameter>(),
                 configurationSetting,
                 additionalBinaryDataProperties)
             {

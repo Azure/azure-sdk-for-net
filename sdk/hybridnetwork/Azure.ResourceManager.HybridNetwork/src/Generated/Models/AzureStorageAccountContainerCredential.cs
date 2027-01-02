@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="containerName"> The storage account container name. </param>
         /// <param name="containerSasUri"> The storage account container sas uri. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AzureStorageAccountContainerCredential(string containerName, Uri containerSasUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AzureStorageAccountContainerCredential(string containerName, string containerSasUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ContainerName = containerName;
             ContainerSasUri = containerSasUri;
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string ContainerName { get; }
 
         /// <summary> The storage account container sas uri. </summary>
-        public Uri ContainerSasUri { get; }
+        public string ContainerSasUri { get; }
     }
 }

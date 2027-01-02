@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
 {
     internal partial class PrivateEndpointConnections
     {
-        internal partial class GetByDeidServiceCollectionResultOfT : Pageable<HealthDataAIServicesPrivateEndpointConnectionResourceData>
+        internal partial class GetByDeidServiceCollectionResultOfT : Pageable<PrivateEndpointConnectionResourceData>
         {
             private readonly PrivateEndpointConnections _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDeidServiceCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<HealthDataAIServicesPrivateEndpointConnectionResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<PrivateEndpointConnectionResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.HealthDataAIServices
                     {
                         yield break;
                     }
-                    HealthDataAIServicesPrivateEndpointConnectionResourceListResult result = HealthDataAIServicesPrivateEndpointConnectionResourceListResult.FromResponse(response);
+                    PrivateEndpointConnectionResourceListResult result = PrivateEndpointConnectionResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<HealthDataAIServicesPrivateEndpointConnectionResourceData>.FromValues((IReadOnlyList<HealthDataAIServicesPrivateEndpointConnectionResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<PrivateEndpointConnectionResourceData>.FromValues((IReadOnlyList<PrivateEndpointConnectionResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             }
         }
 
-        internal partial class GetByDeidServiceAsyncCollectionResultOfT : AsyncPageable<HealthDataAIServicesPrivateEndpointConnectionResourceData>
+        internal partial class GetByDeidServiceAsyncCollectionResultOfT : AsyncPageable<PrivateEndpointConnectionResourceData>
         {
             private readonly PrivateEndpointConnections _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDeidServiceAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<HealthDataAIServicesPrivateEndpointConnectionResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<PrivateEndpointConnectionResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<HealthDataAIServicesPrivateEndpointConnectionResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<PrivateEndpointConnectionResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.HealthDataAIServices
                     {
                         yield break;
                     }
-                    HealthDataAIServicesPrivateEndpointConnectionResourceListResult result = HealthDataAIServicesPrivateEndpointConnectionResourceListResult.FromResponse(response);
+                    PrivateEndpointConnectionResourceListResult result = PrivateEndpointConnectionResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<HealthDataAIServicesPrivateEndpointConnectionResourceData>.FromValues((IReadOnlyList<HealthDataAIServicesPrivateEndpointConnectionResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<PrivateEndpointConnectionResourceData>.FromValues((IReadOnlyList<PrivateEndpointConnectionResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

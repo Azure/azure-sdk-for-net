@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
 
         /// <summary> Initializes a new instance of <see cref="ContainerizedNetworkFunctionTemplate"/>. </summary>
         /// <param name="nfviType"> The network function type. </param>
-        private protected ContainerizedNetworkFunctionTemplate(ContainerizedNetworkFunctionNfviType nfviType)
+        private protected ContainerizedNetworkFunctionTemplate(ContainerizedNetworkFunctionNFVIType nfviType)
         {
             NfviType = nfviType;
         }
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Initializes a new instance of <see cref="ContainerizedNetworkFunctionTemplate"/>. </summary>
         /// <param name="nfviType"> The network function type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerizedNetworkFunctionTemplate(ContainerizedNetworkFunctionNfviType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerizedNetworkFunctionTemplate(ContainerizedNetworkFunctionNFVIType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NfviType = nfviType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The network function type. </summary>
-        internal ContainerizedNetworkFunctionNfviType NfviType { get; set; }
+        internal ContainerizedNetworkFunctionNFVIType NfviType { get; set; }
     }
 }

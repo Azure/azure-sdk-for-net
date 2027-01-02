@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.HybridNetwork;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
@@ -113,18 +112,18 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             if (options.Format != "W" && Optional.IsDefined(NetworkServiceDesignVersionOfferingLocation))
             {
                 writer.WritePropertyName("networkServiceDesignVersionOfferingLocation"u8);
-                writer.WriteStringValue(NetworkServiceDesignVersionOfferingLocation.Value);
+                writer.WriteStringValue(NetworkServiceDesignVersionOfferingLocation);
             }
             if (Optional.IsDefined(NetworkServiceDesignVersionResourceReference))
             {
                 writer.WritePropertyName("networkServiceDesignVersionResourceReference"u8);
                 writer.WriteObjectValue(NetworkServiceDesignVersionResourceReference, options);
             }
-            if (Optional.IsCollectionDefined(DesiredStateConfigurationGroupValueReferencedResources))
+            if (Optional.IsCollectionDefined(DesiredStateConfigurationGroupValueReferences))
             {
                 writer.WritePropertyName("desiredStateConfigurationGroupValueReferences"u8);
                 writer.WriteStartObject();
-                foreach (var item in DesiredStateConfigurationGroupValueReferencedResources)
+                foreach (var item in DesiredStateConfigurationGroupValueReferences)
                 {
                     writer.WritePropertyName(item.Key);
                     writer.WriteObjectValue(item.Value, options);
@@ -136,11 +135,11 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 writer.WritePropertyName("lastStateNetworkServiceDesignVersionName"u8);
                 writer.WriteStringValue(LastStateNetworkServiceDesignVersionName);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(LastStateConfigurationGroupValueReferencedResources))
+            if (options.Format != "W" && Optional.IsCollectionDefined(LastStateConfigurationGroupValueReferences))
             {
                 writer.WritePropertyName("lastStateConfigurationGroupValueReferences"u8);
                 writer.WriteStartObject();
-                foreach (var item in LastStateConfigurationGroupValueReferencedResources)
+                foreach (var item in LastStateConfigurationGroupValueReferences)
                 {
                     writer.WritePropertyName(item.Key);
                     writer.WriteObjectValue(item.Value, options);
@@ -191,16 +190,16 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             }
             ProvisioningState? provisioningState = default;
             ManagedResourceGroupConfiguration managedResourceGroupConfiguration = default;
-            ReferencedResourceById siteReference = default;
+            ReferencedResource siteReference = default;
             string publisherName = default;
             PublisherScope? publisherScope = default;
             string networkServiceDesignGroupName = default;
             string networkServiceDesignVersionName = default;
-            AzureLocation? networkServiceDesignVersionOfferingLocation = default;
+            string networkServiceDesignVersionOfferingLocation = default;
             DeploymentResourceIdReference networkServiceDesignVersionResourceReference = default;
-            IDictionary<string, ReferencedResourceById> desiredStateConfigurationGroupValueReferencedResources = default;
+            IDictionary<string, ReferencedResource> desiredStateConfigurationGroupValueReferences = default;
             string lastStateNetworkServiceDesignVersionName = default;
-            IReadOnlyDictionary<string, ReferencedResourceById> lastStateConfigurationGroupValueReferencedResources = default;
+            IReadOnlyDictionary<string, ReferencedResource> lastStateConfigurationGroupValueReferences = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -228,7 +227,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    siteReference = ReferencedResourceById.DeserializeReferencedResourceById(prop.Value, options);
+                    siteReference = ReferencedResource.DeserializeReferencedResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("publisherName"u8))
@@ -257,11 +256,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 if (prop.NameEquals("networkServiceDesignVersionOfferingLocation"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    networkServiceDesignVersionOfferingLocation = new AzureLocation(prop.Value.GetString());
+                    networkServiceDesignVersionOfferingLocation = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("networkServiceDesignVersionResourceReference"u8))
@@ -279,12 +274,12 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    Dictionary<string, ReferencedResourceById> dictionary = new Dictionary<string, ReferencedResourceById>();
+                    Dictionary<string, ReferencedResource> dictionary = new Dictionary<string, ReferencedResource>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ReferencedResourceById.DeserializeReferencedResourceById(prop0.Value, options));
+                        dictionary.Add(prop0.Name, ReferencedResource.DeserializeReferencedResource(prop0.Value, options));
                     }
-                    desiredStateConfigurationGroupValueReferencedResources = dictionary;
+                    desiredStateConfigurationGroupValueReferences = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("lastStateNetworkServiceDesignVersionName"u8))
@@ -298,12 +293,12 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    Dictionary<string, ReferencedResourceById> dictionary = new Dictionary<string, ReferencedResourceById>();
+                    Dictionary<string, ReferencedResource> dictionary = new Dictionary<string, ReferencedResource>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ReferencedResourceById.DeserializeReferencedResourceById(prop0.Value, options));
+                        dictionary.Add(prop0.Name, ReferencedResource.DeserializeReferencedResource(prop0.Value, options));
                     }
-                    lastStateConfigurationGroupValueReferencedResources = dictionary;
+                    lastStateConfigurationGroupValueReferences = dictionary;
                     continue;
                 }
                 if (options.Format != "W")
@@ -321,9 +316,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 networkServiceDesignVersionName,
                 networkServiceDesignVersionOfferingLocation,
                 networkServiceDesignVersionResourceReference,
-                desiredStateConfigurationGroupValueReferencedResources ?? new ChangeTrackingDictionary<string, ReferencedResourceById>(),
+                desiredStateConfigurationGroupValueReferences ?? new ChangeTrackingDictionary<string, ReferencedResource>(),
                 lastStateNetworkServiceDesignVersionName,
-                lastStateConfigurationGroupValueReferencedResources ?? new ChangeTrackingDictionary<string, ReferencedResourceById>(),
+                lastStateConfigurationGroupValueReferences ?? new ChangeTrackingDictionary<string, ReferencedResource>(),
                 additionalBinaryDataProperties);
         }
     }

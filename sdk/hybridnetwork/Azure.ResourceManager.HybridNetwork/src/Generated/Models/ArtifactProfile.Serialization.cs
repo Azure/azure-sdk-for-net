@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            ReferencedResourceById artifactStore = default;
+            ReferencedResource artifactStore = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    artifactStore = ReferencedResourceById.DeserializeReferencedResourceById(prop.Value, options);
+                    artifactStore = ReferencedResource.DeserializeReferencedResource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

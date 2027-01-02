@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.HybridNetwork;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
@@ -152,7 +151,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             BackingResourcePublicNetworkAccess? backingResourcePublicNetworkAccess = default;
             ArtifactReplicationStrategy? replicationStrategy = default;
             ArtifactStorePropertiesFormatManagedResourceGroupConfiguration managedResourceGroupConfiguration = default;
-            ResourceIdentifier storageResourceId = default;
+            string storageResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -203,11 +202,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 if (prop.NameEquals("storageResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    storageResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    storageResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

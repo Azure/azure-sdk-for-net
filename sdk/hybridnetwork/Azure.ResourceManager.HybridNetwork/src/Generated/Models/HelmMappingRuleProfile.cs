@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="values"> Helm release values. </param>
         /// <param name="options"> The helm deployment options. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HelmMappingRuleProfile(string releaseNamespace, string releaseName, string helmPackageVersion, string values, HelmMappingRuleProfileConfig options, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HelmMappingRuleProfile(string releaseNamespace, string releaseName, string helmPackageVersion, string values, HelmMappingRuleProfileOptions options, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ReleaseNamespace = releaseNamespace;
             ReleaseName = releaseName;
@@ -51,6 +51,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string Values { get; set; }
 
         /// <summary> The helm deployment options. </summary>
-        public HelmMappingRuleProfileConfig Options { get; set; }
+        public HelmMappingRuleProfileOptions Options { get; set; }
     }
 }

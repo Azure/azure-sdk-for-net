@@ -144,7 +144,7 @@ namespace Azure.Health.Deidentification
             string id = default;
             DeidentificationDocumentLocation inputLocation = default;
             DeidentificationDocumentLocation outputLocation = default;
-            OperationStatus status = default;
+            OperationState status = default;
             ResponseError error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -170,7 +170,7 @@ namespace Azure.Health.Deidentification
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    status = new OperationStatus(prop.Value.GetString());
+                    status = new OperationState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("error"u8))

@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             string releaseName = default;
             string helmPackageVersion = default;
             string values = default;
-            HelmMappingRuleProfileConfig options0 = default;
+            HelmMappingRuleProfileOptions options0 = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    options0 = HelmMappingRuleProfileConfig.DeserializeHelmMappingRuleProfileConfig(prop.Value, options);
+                    options0 = HelmMappingRuleProfileOptions.DeserializeHelmMappingRuleProfileOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

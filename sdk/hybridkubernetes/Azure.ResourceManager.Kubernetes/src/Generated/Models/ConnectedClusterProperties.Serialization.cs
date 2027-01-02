@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.Kubernetes;
 
 namespace Azure.ResourceManager.Kubernetes.Models
@@ -195,7 +194,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                 {
                     writer.WritePropertyName("arcAgentryConfigurations"u8);
                     writer.WriteStartArray();
-                    foreach (ConnectedClusterArcAgentryConfiguration item in ArcAgentryConfigurations)
+                    foreach (ArcAgentryConfigurations item in ArcAgentryConfigurations)
                     {
                         writer.WriteObjectValue(item, options);
                     }
@@ -269,24 +268,24 @@ namespace Azure.ResourceManager.Kubernetes.Models
             int? totalNodeCount = default;
             int? totalCoreCount = default;
             string agentVersion = default;
-            ConnectedClusterProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string distribution = default;
             string distributionVersion = default;
             string infrastructure = default;
             string offering = default;
             DateTimeOffset? managedIdentityCertificateExpiresOn = default;
             DateTimeOffset? lastConnectivityOn = default;
-            ConnectedClusterConnectivityStatus? connectivityStatus = default;
-            ConnectedClusterPrivateLinkState? privateLinkState = default;
-            ResourceIdentifier privateLinkScopeResourceId = default;
-            ConnectedClusterAzureHybridBenefit? azureHybridBenefit = default;
-            ConnectedClusterAadProfile aadProfile = default;
-            ConnectedClusterArcAgentProfile arcAgentProfile = default;
-            ConnectedClusterSecurityProfile securityProfile = default;
-            ConnectedClusterOidcIssuerProfile oidcIssuerProfile = default;
+            ConnectivityStatus? connectivityStatus = default;
+            PrivateLinkState? privateLinkState = default;
+            string privateLinkScopeResourceId = default;
+            AzureHybridBenefit? azureHybridBenefit = default;
+            AadProfile aadProfile = default;
+            ArcAgentProfile arcAgentProfile = default;
+            SecurityProfile securityProfile = default;
+            OidcIssuerProfile oidcIssuerProfile = default;
             bool gatewayIsDefined = false;
             Gateway gateway = default;
-            IList<ConnectedClusterArcAgentryConfiguration> arcAgentryConfigurations = new ChangeTrackingList<ConnectedClusterArcAgentryConfiguration>();
+            IList<ArcAgentryConfigurations> arcAgentryConfigurations = new ChangeTrackingList<ArcAgentryConfigurations>();
             IReadOnlyDictionary<string, string> miscellaneousProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -330,7 +329,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                     {
                         continue;
                     }
-                    provisioningState = new ConnectedClusterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("distribution"u8))
@@ -377,7 +376,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                     {
                         continue;
                     }
-                    connectivityStatus = new ConnectedClusterConnectivityStatus(prop.Value.GetString());
+                    connectivityStatus = new ConnectivityStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("privateLinkState"u8))
@@ -386,16 +385,12 @@ namespace Azure.ResourceManager.Kubernetes.Models
                     {
                         continue;
                     }
-                    privateLinkState = new ConnectedClusterPrivateLinkState(prop.Value.GetString());
+                    privateLinkState = new PrivateLinkState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("privateLinkScopeResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    privateLinkScopeResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    privateLinkScopeResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("azureHybridBenefit"u8))
@@ -404,7 +399,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                     {
                         continue;
                     }
-                    azureHybridBenefit = new ConnectedClusterAzureHybridBenefit(prop.Value.GetString());
+                    azureHybridBenefit = new AzureHybridBenefit(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("aadProfile"u8))
@@ -413,7 +408,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                     {
                         continue;
                     }
-                    aadProfile = ConnectedClusterAadProfile.DeserializeConnectedClusterAadProfile(prop.Value, options);
+                    aadProfile = AadProfile.DeserializeAadProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("arcAgentProfile"u8))
@@ -422,7 +417,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                     {
                         continue;
                     }
-                    arcAgentProfile = ConnectedClusterArcAgentProfile.DeserializeConnectedClusterArcAgentProfile(prop.Value, options);
+                    arcAgentProfile = ArcAgentProfile.DeserializeArcAgentProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("securityProfile"u8))
@@ -431,7 +426,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                     {
                         continue;
                     }
-                    securityProfile = ConnectedClusterSecurityProfile.DeserializeConnectedClusterSecurityProfile(prop.Value, options);
+                    securityProfile = SecurityProfile.DeserializeSecurityProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("oidcIssuerProfile"u8))
@@ -440,7 +435,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                     {
                         continue;
                     }
-                    oidcIssuerProfile = ConnectedClusterOidcIssuerProfile.DeserializeConnectedClusterOidcIssuerProfile(prop.Value, options);
+                    oidcIssuerProfile = OidcIssuerProfile.DeserializeOidcIssuerProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("gateway"u8))
@@ -461,10 +456,10 @@ namespace Azure.ResourceManager.Kubernetes.Models
                         arcAgentryConfigurations = null;
                         continue;
                     }
-                    List<ConnectedClusterArcAgentryConfiguration> array = new List<ConnectedClusterArcAgentryConfiguration>();
+                    List<ArcAgentryConfigurations> array = new List<ArcAgentryConfigurations>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConnectedClusterArcAgentryConfiguration.DeserializeConnectedClusterArcAgentryConfiguration(item, options));
+                        array.Add(Models.ArcAgentryConfigurations.DeserializeArcAgentryConfigurations(item, options));
                     }
                     arcAgentryConfigurations = array;
                     continue;

@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.ImpactReporting;
 
 namespace Azure.ResourceManager.ImpactReporting.Models
@@ -133,16 +132,16 @@ namespace Azure.ResourceManager.ImpactReporting.Models
             {
                 return null;
             }
-            ResourceIdentifier impactedResourceId = default;
+            string impactedResourceId = default;
             DateTimeOffset startsOn = default;
             DateTimeOffset? endsOn = default;
-            ResourceIdentifier impactId = default;
+            string impactId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("impactedResourceId"u8))
                 {
-                    impactedResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    impactedResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))
@@ -161,7 +160,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                 }
                 if (prop.NameEquals("impactId"u8))
                 {
-                    impactId = new ResourceIdentifier(prop.Value.GetString());
+                    impactId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

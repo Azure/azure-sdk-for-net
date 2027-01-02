@@ -34,20 +34,20 @@ namespace Azure.ResourceManager.Grafana.Mocking
             return new ManagedGrafanaResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="GrafanaPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GrafanaPrivateEndpointConnectionResource"/> object. </returns>
-        public virtual GrafanaPrivateEndpointConnectionResource GetGrafanaPrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            return new GrafanaPrivateEndpointConnectionResource(Client, id);
+            return new PrivateEndpointConnectionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="GrafanaPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GrafanaPrivateLinkResource"/> object. </returns>
-        public virtual GrafanaPrivateLinkResource GetGrafanaPrivateLinkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateLinkResource"/> object. </returns>
+        public virtual PrivateLinkResource GetPrivateLinkResource(ResourceIdentifier id)
         {
-            return new GrafanaPrivateLinkResource(Client, id);
+            return new PrivateLinkResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ManagedPrivateEndpointModelResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -58,12 +58,12 @@ namespace Azure.ResourceManager.Grafana.Mocking
             return new ManagedPrivateEndpointModelResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="GrafanaIntegrationFabricResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="IntegrationFabricResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GrafanaIntegrationFabricResource"/> object. </returns>
-        public virtual GrafanaIntegrationFabricResource GetGrafanaIntegrationFabricResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="IntegrationFabricResource"/> object. </returns>
+        public virtual IntegrationFabricResource GetIntegrationFabricResource(ResourceIdentifier id)
         {
-            return new GrafanaIntegrationFabricResource(Client, id);
+            return new IntegrationFabricResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ManagedDashboardResource"/> along with the instance operations that can be performed on it but with no data. </summary>

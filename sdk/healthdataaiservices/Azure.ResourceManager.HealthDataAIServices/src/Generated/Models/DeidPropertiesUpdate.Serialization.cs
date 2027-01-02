@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.HealthDataAIServices.Models
             {
                 return null;
             }
-            HealthDataAIServicesPublicNetworkAccess? publicNetworkAccess = default;
+            PublicNetworkAccess? publicNetworkAccess = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.HealthDataAIServices.Models
                     {
                         continue;
                     }
-                    publicNetworkAccess = prop.Value.GetString().ToHealthDataAIServicesPublicNetworkAccess();
+                    publicNetworkAccess = prop.Value.GetString().ToPublicNetworkAccess();
                     continue;
                 }
                 if (options.Format != "W")

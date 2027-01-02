@@ -406,11 +406,11 @@ namespace Azure.ResourceManager.ImpactReporting
             }
         }
 
-        /// <summary> Gets a collection of ImpactInsights in the <see cref="WorkloadImpactResource"/>. </summary>
-        /// <returns> An object representing collection of ImpactInsights and their operations over a ImpactInsightResource. </returns>
-        public virtual ImpactInsightCollection GetImpactInsights()
+        /// <summary> Gets a collection of Insights in the <see cref="WorkloadImpactResource"/>. </summary>
+        /// <returns> An object representing collection of Insights and their operations over a InsightResource. </returns>
+        public virtual InsightCollection GetInsights()
         {
-            return GetCachedClient(client => new ImpactInsightCollection(client, Id));
+            return GetCachedClient(client => new InsightCollection(client, Id));
         }
 
         /// <summary> Get Insight resources by workloadImpactName and insightName. </summary>
@@ -419,11 +419,11 @@ namespace Azure.ResourceManager.ImpactReporting
         /// <exception cref="ArgumentNullException"> <paramref name="insightName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="insightName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ImpactInsightResource>> GetImpactInsightAsync(string insightName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<InsightResource>> GetInsightAsync(string insightName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(insightName, nameof(insightName));
 
-            return await GetImpactInsights().GetAsync(insightName, cancellationToken).ConfigureAwait(false);
+            return await GetInsights().GetAsync(insightName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get Insight resources by workloadImpactName and insightName. </summary>
@@ -432,11 +432,11 @@ namespace Azure.ResourceManager.ImpactReporting
         /// <exception cref="ArgumentNullException"> <paramref name="insightName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="insightName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ImpactInsightResource> GetImpactInsight(string insightName, CancellationToken cancellationToken = default)
+        public virtual Response<InsightResource> GetInsight(string insightName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(insightName, nameof(insightName));
 
-            return GetImpactInsights().Get(insightName, cancellationToken);
+            return GetInsights().Get(insightName, cancellationToken);
         }
     }
 }

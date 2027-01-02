@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.GuestConfiguration
 {
     internal partial class GuestConfigurationAssignments
     {
-        internal partial class GetAllForVirtualMachineCollectionResultOfT : Pageable<GuestConfigurationAssignmentData>
+        internal partial class GetAllCollectionResultOfT : Pageable<GuestConfigurationAssignmentData>
         {
             private readonly GuestConfigurationAssignments _client;
             private readonly string _subscriptionId;
@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.GuestConfiguration
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAllForVirtualMachineCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The GuestConfigurationAssignments client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="vmName"> The name of the virtual machine. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllForVirtualMachineCollectionResultOfT(GuestConfigurationAssignments client, string subscriptionId, string resourceGroupName, string vmName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(GuestConfigurationAssignments client, string subscriptionId, string resourceGroupName, string vmName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -45,10 +45,10 @@ namespace Azure.ResourceManager.GuestConfiguration
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAllForVirtualMachineCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAllForVirtualMachineCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<GuestConfigurationAssignmentData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllForVirtualMachineRequest(nextLink, _subscriptionId, _resourceGroupName, _vmName, _context) : _client.CreateGetAllForVirtualMachineRequest(_subscriptionId, _resourceGroupName, _vmName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _vmName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _vmName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             }
         }
 
-        internal partial class GetAllForVirtualMachineAsyncCollectionResultOfT : AsyncPageable<GuestConfigurationAssignmentData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<GuestConfigurationAssignmentData>
         {
             private readonly GuestConfigurationAssignments _client;
             private readonly string _subscriptionId;
@@ -99,14 +99,14 @@ namespace Azure.ResourceManager.GuestConfiguration
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAllForVirtualMachineAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The GuestConfigurationAssignments client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="vmName"> The name of the virtual machine. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllForVirtualMachineAsyncCollectionResultOfT(GuestConfigurationAssignments client, string subscriptionId, string resourceGroupName, string vmName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(GuestConfigurationAssignments client, string subscriptionId, string resourceGroupName, string vmName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -116,10 +116,10 @@ namespace Azure.ResourceManager.GuestConfiguration
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAllForVirtualMachineAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAllForVirtualMachineAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<GuestConfigurationAssignmentData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllForVirtualMachineRequest(nextLink, _subscriptionId, _resourceGroupName, _vmName, _context) : _client.CreateGetAllForVirtualMachineRequest(_subscriptionId, _resourceGroupName, _vmName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _vmName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _vmName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -303,159 +303,6 @@ namespace Azure.ResourceManager.GuestConfiguration
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 HttpMessage message = nextLink != null ? _client.CreateNextSubscriptionListRequest(nextLink, _subscriptionId, _context) : _client.CreateSubscriptionListRequest(_subscriptionId, _context);
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
-                scope.Start();
-                try
-                {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
-                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
-
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
-                    {
-                        throw new RequestFailedException(message.Response);
-                    }
-
-                    return message.Response;
-                }
-                catch (Exception e)
-                {
-                    scope.Failed(e);
-                    throw;
-                }
-            }
-        }
-
-        internal partial class GetGuestConfigurationAssignmentsCollectionResultOfT : Pageable<GuestConfigurationAssignmentData>
-        {
-            private readonly GuestConfigurationAssignments _client;
-            private readonly string _resourceGroupName;
-            private readonly string _subscriptionId;
-            private readonly RequestContext _context;
-            private readonly string _diagnosticScope;
-
-            /// <summary> Initializes a new instance of GetGuestConfigurationAssignmentsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The GuestConfigurationAssignments client used to send requests. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
-            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetGuestConfigurationAssignmentsCollectionResultOfT(GuestConfigurationAssignments client, string resourceGroupName, string subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
-            {
-                _client = client;
-                _resourceGroupName = resourceGroupName;
-                _subscriptionId = subscriptionId;
-                _context = context;
-                _diagnosticScope = diagnosticScope;
-            }
-
-            /// <summary> Gets the pages of GetGuestConfigurationAssignmentsCollectionResultOfT as an enumerable collection. </summary>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetGuestConfigurationAssignmentsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<GuestConfigurationAssignmentData>> AsPages(string continuationToken, int? pageSizeHint)
-            {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
-                while (true)
-                {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
-                    {
-                        yield break;
-                    }
-                    GuestConfigurationAssignmentList result = GuestConfigurationAssignmentList.FromResponse(response);
-                    string nextPageString = result.NextLink;
-                    nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<GuestConfigurationAssignmentData>.FromValues((IReadOnlyList<GuestConfigurationAssignmentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
-                    {
-                        yield break;
-                    }
-                }
-            }
-
-            /// <summary> Get next page. </summary>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="nextLink"> The next link to use for the next page of results. </param>
-            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
-            {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetGuestConfigurationAssignmentsRequest(nextLink, _resourceGroupName, _subscriptionId, _context) : _client.CreateGetGuestConfigurationAssignmentsRequest(_resourceGroupName, _subscriptionId, _context);
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
-                scope.Start();
-                try
-                {
-                    return _client.Pipeline.ProcessMessage(message, _context);
-                }
-                catch (Exception e)
-                {
-                    scope.Failed(e);
-                    throw;
-                }
-            }
-        }
-
-        internal partial class GetGuestConfigurationAssignmentsAsyncCollectionResultOfT : AsyncPageable<GuestConfigurationAssignmentData>
-        {
-            private readonly GuestConfigurationAssignments _client;
-            private readonly string _resourceGroupName;
-            private readonly string _subscriptionId;
-            private readonly RequestContext _context;
-            private readonly string _diagnosticScope;
-
-            /// <summary> Initializes a new instance of GetGuestConfigurationAssignmentsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The GuestConfigurationAssignments client used to send requests. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
-            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetGuestConfigurationAssignmentsAsyncCollectionResultOfT(GuestConfigurationAssignments client, string resourceGroupName, string subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
-            {
-                _client = client;
-                _resourceGroupName = resourceGroupName;
-                _subscriptionId = subscriptionId;
-                _context = context;
-                _diagnosticScope = diagnosticScope;
-            }
-
-            /// <summary> Gets the pages of GetGuestConfigurationAssignmentsAsyncCollectionResultOfT as an enumerable collection. </summary>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetGuestConfigurationAssignmentsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<GuestConfigurationAssignmentData>> AsPages(string continuationToken, int? pageSizeHint)
-            {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
-            }
-
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<GuestConfigurationAssignmentData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
-            {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
-                while (true)
-                {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
-                    {
-                        yield break;
-                    }
-                    GuestConfigurationAssignmentList result = GuestConfigurationAssignmentList.FromResponse(response);
-                    string nextPageString = result.NextLink;
-                    nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<GuestConfigurationAssignmentData>.FromValues((IReadOnlyList<GuestConfigurationAssignmentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
-                    {
-                        yield break;
-                    }
-                }
-            }
-
-            /// <summary> Get next page. </summary>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="nextLink"> The next link to use for the next page of results. </param>
-            /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
-            {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetGuestConfigurationAssignmentsRequest(nextLink, _resourceGroupName, _subscriptionId, _context) : _client.CreateGetGuestConfigurationAssignmentsRequest(_resourceGroupName, _subscriptionId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

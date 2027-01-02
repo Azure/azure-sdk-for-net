@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
             {
                 return null;
             }
-            ImpactReportingProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string categoryId = default;
             string parentCategoryId = default;
             string description = default;
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    provisioningState = new ImpactReportingProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("categoryId"u8))

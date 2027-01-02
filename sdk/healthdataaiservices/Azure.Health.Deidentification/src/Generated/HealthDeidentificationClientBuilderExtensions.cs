@@ -15,27 +15,27 @@ namespace Microsoft.Extensions.Azure
     /// <summary> Extension methods to add clients to <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
     public static partial class HealthDeidentificationClientBuilderExtensions
     {
-        /// <summary> Registers a <see cref="DeidentificationClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <summary> Registers a <see cref="DeidServicesClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
         /// <param name="builder"> The builder to register with. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> is null. </exception>
-        public static IAzureClientBuilder<DeidentificationClient, DeidentificationClientOptions> AddDeidentificationClient<TBuilder>(this TBuilder builder, Uri endpoint)
+        public static IAzureClientBuilder<DeidServicesClient, DeidServicesClientOptions> AddDeidServicesClient<TBuilder>(this TBuilder builder, Uri endpoint)
             where TBuilder : IAzureClientFactoryBuilderWithCredential
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
 
-            return builder.RegisterClientFactory<DeidentificationClient, DeidentificationClientOptions>((options, credential) => new DeidentificationClient(endpoint, credential, options));
+            return builder.RegisterClientFactory<DeidServicesClient, DeidServicesClientOptions>((options, credential) => new DeidServicesClient(endpoint, credential, options));
         }
 
-        /// <summary> Registers a <see cref="DeidentificationClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <summary> Registers a <see cref="DeidServicesClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
         /// <param name="builder"> The builder to register with. </param>
         /// <param name="configuration"> The configuration to use for the client. </param>
         [RequiresUnreferencedCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
         [RequiresDynamicCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
-        public static IAzureClientBuilder<DeidentificationClient, DeidentificationClientOptions> AddDeidentificationClient<TBuilder, TConfiguration>(this TBuilder builder, TConfiguration configuration)
+        public static IAzureClientBuilder<DeidServicesClient, DeidServicesClientOptions> AddDeidServicesClient<TBuilder, TConfiguration>(this TBuilder builder, TConfiguration configuration)
             where TBuilder : IAzureClientFactoryBuilderWithConfiguration<TConfiguration>
         {
-            return builder.RegisterClientFactory<DeidentificationClient, DeidentificationClientOptions>(configuration);
+            return builder.RegisterClientFactory<DeidServicesClient, DeidServicesClientOptions>(configuration);
         }
     }
 }

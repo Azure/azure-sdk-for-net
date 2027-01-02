@@ -33,7 +33,7 @@ namespace Azure.Health.Deidentification
         /// <param name="startedAt"> Date and time when the job was started. </param>
         /// <param name="summary"> Summary of a job. Exists only when the job is completed. </param>
         /// <returns> A new <see cref="Deidentification.DeidentificationJob"/> instance for mocking. </returns>
-        public static DeidentificationJob DeidentificationJob(string jobName = default, DeidentificationOperationType? operationType = default, SourceStorageLocation sourceLocation = default, TargetStorageLocation targetLocation = default, DeidentificationJobCustomizationOptions customizations = default, OperationStatus status = default, ResponseError error = default, DateTimeOffset lastUpdatedAt = default, DateTimeOffset createdAt = default, DateTimeOffset? startedAt = default, DeidentificationJobSummary summary = default)
+        public static DeidentificationJob DeidentificationJob(string jobName = default, DeidentificationOperationType? operationType = default, SourceStorageLocation sourceLocation = default, TargetStorageLocation targetLocation = default, DeidentificationJobCustomizationOptions customizations = default, OperationState status = default, ResponseError error = default, DateTimeOffset lastUpdatedAt = default, DateTimeOffset createdAt = default, DateTimeOffset? startedAt = default, DeidentificationJobSummary summary = default)
         {
             return new DeidentificationJob(
                 jobName,
@@ -117,7 +117,7 @@ namespace Azure.Health.Deidentification
         /// <param name="status"> Status of the document. </param>
         /// <param name="error"> Error when document fails. </param>
         /// <returns> A new <see cref="Deidentification.DeidentificationDocumentDetails"/> instance for mocking. </returns>
-        public static DeidentificationDocumentDetails DeidentificationDocumentDetails(string id = default, DeidentificationDocumentLocation inputLocation = default, DeidentificationDocumentLocation outputLocation = default, OperationStatus status = default, ResponseError error = default)
+        public static DeidentificationDocumentDetails DeidentificationDocumentDetails(string id = default, DeidentificationDocumentLocation inputLocation = default, DeidentificationDocumentLocation outputLocation = default, OperationState status = default, ResponseError error = default)
         {
             return new DeidentificationDocumentDetails(
                 id,

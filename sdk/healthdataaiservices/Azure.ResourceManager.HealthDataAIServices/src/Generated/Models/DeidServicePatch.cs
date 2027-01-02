@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.HealthDataAIServices.Models
         internal DeidPropertiesUpdate Properties { get; set; }
 
         /// <summary> Gets or sets allow or disallow public network access to resource. </summary>
-        public HealthDataAIServicesPublicNetworkAccess? DeidPropertiesUpdatePublicNetworkAccess
+        public PublicNetworkAccess? DeidPropertiesUpdatePublicNetworkAccess
         {
             get
             {

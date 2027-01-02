@@ -10,37 +10,32 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
-    /// <summary>
-    /// The NFVI object.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureArcK8SClusterNfviDetails"/>, <see cref="AzureCoreNfviDetails"/>, and <see cref="AzureOperatorNexusClusterNfviDetails"/>.
-    /// </summary>
-    public abstract partial class NfviDetails
+    /// <summary> The nfvi details. </summary>
+    public partial class NfviDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="NfviDetails"/>. </summary>
-        /// <param name="nfviType"> The NFVI type. </param>
-        private protected NfviDetails(NfviType nfviType)
+        public NfviDetails()
         {
-            NfviType = nfviType;
         }
 
         /// <summary> Initializes a new instance of <see cref="NfviDetails"/>. </summary>
-        /// <param name="name"> Name of the nfvi. </param>
-        /// <param name="nfviType"> The NFVI type. </param>
+        /// <param name="name"> The nfvi name. </param>
+        /// <param name="type"> The nfvi type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NfviDetails(string name, NfviType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NfviDetails(string name, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
-            NfviType = nfviType;
+            Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Name of the nfvi. </summary>
+        /// <summary> The nfvi name. </summary>
         public string Name { get; set; }
 
-        /// <summary> The NFVI type. </summary>
-        internal NfviType NfviType { get; set; }
+        /// <summary> The nfvi type. </summary>
+        public string Type { get; set; }
     }
 }

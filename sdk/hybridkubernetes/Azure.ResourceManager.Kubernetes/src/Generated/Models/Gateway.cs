@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.Kubernetes.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="Gateway"/>. </summary>
-        /// <param name="isGatewayEnabled"> Indicates whether the gateway for arc router connectivity is enabled. </param>
+        /// <param name="enabled"> Indicates whether the gateway for arc router connectivity is enabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal Gateway(bool? isGatewayEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Gateway(bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsGatewayEnabled = isGatewayEnabled;
+            Enabled = enabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Indicates whether the gateway for arc router connectivity is enabled. </summary>
-        public bool? IsGatewayEnabled { get; set; }
+        public bool? Enabled { get; set; }
     }
 }

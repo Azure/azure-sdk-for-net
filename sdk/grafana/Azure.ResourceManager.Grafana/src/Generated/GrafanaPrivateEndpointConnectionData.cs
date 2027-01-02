@@ -41,11 +41,11 @@ namespace Azure.ResourceManager.Grafana
         internal PrivateEndpointConnectionProperties Properties { get; set; }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
-        public GrafanaPrivateLinkServiceConnectionState ConnectionState
+        public GrafanaPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState
         {
             get
             {
-                return Properties is null ? default : Properties.ConnectionState;
+                return Properties is null ? default : Properties.PrivateLinkServiceConnectionState;
             }
             set
             {
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Grafana
                 {
                     Properties = new PrivateEndpointConnectionProperties();
                 }
-                Properties.ConnectionState = value;
+                Properties.PrivateLinkServiceConnectionState = value;
             }
         }
 
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.Grafana
         }
 
         /// <summary> The resource identifier of the private endpoint. </summary>
-        public ResourceIdentifier PrivateEndpointId
+        public string PrivateEndpointId
         {
             get
             {

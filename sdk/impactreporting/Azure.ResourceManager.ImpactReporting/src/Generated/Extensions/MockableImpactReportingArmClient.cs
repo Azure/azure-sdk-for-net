@@ -42,20 +42,20 @@ namespace Azure.ResourceManager.ImpactReporting.Mocking
             return new ImpactCategoryResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ImpactInsightResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="InsightResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ImpactInsightResource"/> object. </returns>
-        public virtual ImpactInsightResource GetImpactInsightResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="InsightResource"/> object. </returns>
+        public virtual InsightResource GetInsightResource(ResourceIdentifier id)
         {
-            return new ImpactInsightResource(Client, id);
+            return new InsightResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ImpactConnectorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ConnectorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ImpactConnectorResource"/> object. </returns>
-        public virtual ImpactConnectorResource GetImpactConnectorResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ConnectorResource"/> object. </returns>
+        public virtual ConnectorResource GetConnectorResource(ResourceIdentifier id)
         {
-            return new ImpactConnectorResource(Client, id);
+            return new ConnectorResource(Client, id);
         }
     }
 }

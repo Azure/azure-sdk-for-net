@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
 
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkFunctionTemplate"/>. </summary>
         /// <param name="nfviType"> The network function type. </param>
-        private protected VirtualNetworkFunctionTemplate(VirtualNetworkFunctionNfviType nfviType)
+        private protected VirtualNetworkFunctionTemplate(VirtualNetworkFunctionNFVIType nfviType)
         {
             NfviType = nfviType;
         }
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkFunctionTemplate"/>. </summary>
         /// <param name="nfviType"> The network function type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualNetworkFunctionTemplate(VirtualNetworkFunctionNfviType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualNetworkFunctionTemplate(VirtualNetworkFunctionNFVIType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NfviType = nfviType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The network function type. </summary>
-        internal VirtualNetworkFunctionNfviType NfviType { get; set; }
+        internal VirtualNetworkFunctionNFVIType NfviType { get; set; }
     }
 }

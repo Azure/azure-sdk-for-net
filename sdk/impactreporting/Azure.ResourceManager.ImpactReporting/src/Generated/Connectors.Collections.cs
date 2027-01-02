@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ImpactReporting
 {
     internal partial class Connectors
     {
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<ImpactConnectorData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<ConnectorData>
         {
             private readonly Connectors _client;
             private readonly string _subscriptionId;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.ImpactReporting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ImpactConnectorData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ConnectorData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -53,9 +53,9 @@ namespace Azure.ResourceManager.ImpactReporting
                     {
                         yield break;
                     }
-                    ImpactConnectorListResult result = ImpactConnectorListResult.FromResponse(response);
+                    ConnectorListResult result = ConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ImpactConnectorData>.FromValues((IReadOnlyList<ImpactConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ConnectorData>.FromValues((IReadOnlyList<ConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ImpactReporting
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<ImpactConnectorData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<ConnectorData>
         {
             private readonly Connectors _client;
             private readonly string _subscriptionId;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.ImpactReporting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ImpactConnectorData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ConnectorData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.ImpactReporting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ImpactConnectorData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ConnectorData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -125,9 +125,9 @@ namespace Azure.ResourceManager.ImpactReporting
                     {
                         yield break;
                     }
-                    ImpactConnectorListResult result = ImpactConnectorListResult.FromResponse(response);
+                    ConnectorListResult result = ConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ImpactConnectorData>.FromValues((IReadOnlyList<ImpactConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ConnectorData>.FromValues((IReadOnlyList<ConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

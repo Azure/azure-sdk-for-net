@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.HealthDataAIServices;
@@ -101,7 +102,7 @@ namespace Azure.ResourceManager.HealthDataAIServices.Models
         /// <param name="identity"> Updatable managed service identity. </param>
         /// <param name="deidPropertiesUpdatePublicNetworkAccess"> Gets or sets allow or disallow public network access to resource. </param>
         /// <returns> A new <see cref="Models.DeidServicePatch"/> instance for mocking. </returns>
-        public static DeidServicePatch DeidServicePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, HealthDataAIServicesPublicNetworkAccess? deidPropertiesUpdatePublicNetworkAccess = default)
+        public static DeidServicePatch DeidServicePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, PublicNetworkAccess? deidPropertiesUpdatePublicNetworkAccess = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -114,10 +115,10 @@ namespace Azure.ResourceManager.HealthDataAIServices.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="HealthDataAIServices.HealthDataAIServicesPrivateEndpointConnectionResourceData"/> instance for mocking. </returns>
-        public static HealthDataAIServicesPrivateEndpointConnectionResourceData HealthDataAIServicesPrivateEndpointConnectionResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PrivateEndpointConnectionProperties properties = default)
+        /// <returns> A new <see cref="HealthDataAIServices.PrivateEndpointConnectionResourceData"/> instance for mocking. </returns>
+        public static PrivateEndpointConnectionResourceData PrivateEndpointConnectionResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PrivateEndpointConnectionProperties properties = default)
         {
-            return new HealthDataAIServicesPrivateEndpointConnectionResourceData(
+            return new PrivateEndpointConnectionResourceData(
                 id,
                 name,
                 resourceType,
@@ -132,10 +133,10 @@ namespace Azure.ResourceManager.HealthDataAIServices.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.HealthDataAIServicesPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static HealthDataAIServicesPrivateLinkResourceData HealthDataAIServicesPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthDataAIServicesPrivateLinkResourceProperties properties = default)
+        /// <returns> A new <see cref="Models.HealthDataAIServicesPrivateLinkResource"/> instance for mocking. </returns>
+        public static HealthDataAIServicesPrivateLinkResource HealthDataAIServicesPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthDataAIServicesPrivateLinkResourceProperties properties = default)
         {
-            return new HealthDataAIServicesPrivateLinkResourceData(
+            return new HealthDataAIServicesPrivateLinkResource(
                 id,
                 name,
                 resourceType,
@@ -155,6 +156,17 @@ namespace Azure.ResourceManager.HealthDataAIServices.Models
             requiredZoneNames ??= new ChangeTrackingList<string>();
 
             return new HealthDataAIServicesPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> Patch request body for DeidService. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="identity"> Updatable managed service identity. </param>
+        /// <param name="deidPropertiesUpdatePublicNetworkAccess"></param>
+        /// <returns> A new <see cref="Models.DeidServicePatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeidServicePatch DeidServicePatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, HealthDataAIServicesPublicNetworkAccess? deidPropertiesUpdatePublicNetworkAccess)
+        {
+            return new DeidServicePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default, default);
         }
     }
 }

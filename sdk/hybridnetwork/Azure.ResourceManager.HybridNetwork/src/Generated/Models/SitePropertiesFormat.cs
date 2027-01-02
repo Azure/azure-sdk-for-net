@@ -20,20 +20,20 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Initializes a new instance of <see cref="SitePropertiesFormat"/>. </summary>
         public SitePropertiesFormat()
         {
-            Nfvis = new ChangeTrackingList<NfviDetails>();
-            ReferencedSiteNetworkServices = new ChangeTrackingList<ReferencedResourceById>();
+            Nfvis = new ChangeTrackingList<NFVIs>();
+            SiteNetworkServiceReferences = new ChangeTrackingList<ReferencedResource>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SitePropertiesFormat"/>. </summary>
         /// <param name="provisioningState"> The provisioning state of the site resource. <b>TODO</b>: Confirm if this is needed. </param>
         /// <param name="nfvis"> List of NFVIs. </param>
-        /// <param name="referencedSiteNetworkServices"> The list of site network services on the site. </param>
+        /// <param name="siteNetworkServiceReferences"> The list of site network services on the site. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SitePropertiesFormat(ProvisioningState? provisioningState, IList<NfviDetails> nfvis, IReadOnlyList<ReferencedResourceById> referencedSiteNetworkServices, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SitePropertiesFormat(ProvisioningState? provisioningState, IList<NFVIs> nfvis, IReadOnlyList<ReferencedResource> siteNetworkServiceReferences, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Nfvis = nfvis;
-            ReferencedSiteNetworkServices = referencedSiteNetworkServices;
+            SiteNetworkServiceReferences = siteNetworkServiceReferences;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -41,9 +41,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> List of NFVIs. </summary>
-        public IList<NfviDetails> Nfvis { get; }
+        public IList<NFVIs> Nfvis { get; }
 
         /// <summary> The list of site network services on the site. </summary>
-        public IReadOnlyList<ReferencedResourceById> ReferencedSiteNetworkServices { get; }
+        public IReadOnlyList<ReferencedResource> SiteNetworkServiceReferences { get; }
     }
 }

@@ -1064,20 +1064,20 @@ namespace Azure.ResourceManager.HybridNetwork
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ProxyArtifactListOverview"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ProxyArtifactListOverview> GetProxyArtifactsAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ProxyArtifactListOverview> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new ProxyArtifact.GetProxyArtifactsAsyncCollectionResultOfT(
+            return new ProxyArtifact.GetAllAsyncCollectionResultOfT(
                 _proxyArtifactRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ArtifactStoreResource.GetProxyArtifacts");
+                "ArtifactStoreResource.GetAll");
         }
 
         /// <summary>
@@ -1103,20 +1103,20 @@ namespace Azure.ResourceManager.HybridNetwork
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ProxyArtifactListOverview"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ProxyArtifactListOverview> GetProxyArtifacts(CancellationToken cancellationToken = default)
+        public virtual Pageable<ProxyArtifactListOverview> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new ProxyArtifact.GetProxyArtifactsCollectionResultOfT(
+            return new ProxyArtifact.GetAllCollectionResultOfT(
                 _proxyArtifactRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ArtifactStoreResource.GetProxyArtifacts");
+                "ArtifactStoreResource.GetAll");
         }
 
         /// <summary>
@@ -1145,7 +1145,7 @@ namespace Azure.ResourceManager.HybridNetwork
         /// <exception cref="ArgumentNullException"> <paramref name="artifactName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="artifactName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="ProxyArtifactVersionsListOverview"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ProxyArtifactVersionsListOverview> GetProxyArtifactVersionsAsync(string artifactName, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ProxyArtifactVersionsListOverview> ProxyArtifactGetAsync(string artifactName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(artifactName, nameof(artifactName));
 
@@ -1153,7 +1153,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new ProxyArtifact.GetProxyArtifactVersionsAsyncCollectionResultOfT(
+            return new ProxyArtifact.ProxyArtifactGetAsyncCollectionResultOfT(
                 _proxyArtifactRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1161,7 +1161,7 @@ namespace Azure.ResourceManager.HybridNetwork
                 Id.Name,
                 artifactName,
                 context,
-                "ArtifactStoreResource.GetProxyArtifactVersions");
+                "ArtifactStoreResource.ProxyArtifactGet");
         }
 
         /// <summary>
@@ -1190,7 +1190,7 @@ namespace Azure.ResourceManager.HybridNetwork
         /// <exception cref="ArgumentNullException"> <paramref name="artifactName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="artifactName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="ProxyArtifactVersionsListOverview"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ProxyArtifactVersionsListOverview> GetProxyArtifactVersions(string artifactName, CancellationToken cancellationToken = default)
+        public virtual Pageable<ProxyArtifactVersionsListOverview> ProxyArtifactGet(string artifactName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(artifactName, nameof(artifactName));
 
@@ -1198,7 +1198,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new ProxyArtifact.GetProxyArtifactVersionsCollectionResultOfT(
+            return new ProxyArtifact.ProxyArtifactGetCollectionResultOfT(
                 _proxyArtifactRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1206,7 +1206,7 @@ namespace Azure.ResourceManager.HybridNetwork
                 Id.Name,
                 artifactName,
                 context,
-                "ArtifactStoreResource.GetProxyArtifactVersions");
+                "ArtifactStoreResource.ProxyArtifactGet");
         }
 
         /// <summary>
@@ -1237,13 +1237,13 @@ namespace Azure.ResourceManager.HybridNetwork
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="artifactVersionName"/>, <paramref name="artifactName"/> or <paramref name="artifactChangeState"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="artifactVersionName"/> or <paramref name="artifactName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<ProxyArtifactVersionsListOverview>> UpdateStateProxyArtifactAsync(WaitUntil waitUntil, string artifactVersionName, string artifactName, ArtifactChangeState artifactChangeState, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ProxyArtifactVersionsListOverview>> UpdateStateAsync(WaitUntil waitUntil, string artifactVersionName, string artifactName, ArtifactChangeState artifactChangeState, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(artifactVersionName, nameof(artifactVersionName));
             Argument.AssertNotNullOrEmpty(artifactName, nameof(artifactName));
             Argument.AssertNotNull(artifactChangeState, nameof(artifactChangeState));
 
-            using DiagnosticScope scope = _proxyArtifactClientDiagnostics.CreateScope("ArtifactStoreResource.UpdateStateProxyArtifact");
+            using DiagnosticScope scope = _proxyArtifactClientDiagnostics.CreateScope("ArtifactStoreResource.UpdateState");
             scope.Start();
             try
             {
@@ -1251,7 +1251,7 @@ namespace Azure.ResourceManager.HybridNetwork
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _proxyArtifactRestClient.CreateUpdateStateProxyArtifactRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, artifactVersionName, artifactName, ArtifactChangeState.ToRequestContent(artifactChangeState), context);
+                HttpMessage message = _proxyArtifactRestClient.CreateUpdateStateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, artifactVersionName, artifactName, ArtifactChangeState.ToRequestContent(artifactChangeState), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 HybridNetworkArmOperation<ProxyArtifactVersionsListOverview> operation = new HybridNetworkArmOperation<ProxyArtifactVersionsListOverview>(
                     new ProxyArtifactVersionsListOverviewOperationSource(),
@@ -1301,13 +1301,13 @@ namespace Azure.ResourceManager.HybridNetwork
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="artifactVersionName"/>, <paramref name="artifactName"/> or <paramref name="artifactChangeState"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="artifactVersionName"/> or <paramref name="artifactName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<ProxyArtifactVersionsListOverview> UpdateStateProxyArtifact(WaitUntil waitUntil, string artifactVersionName, string artifactName, ArtifactChangeState artifactChangeState, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ProxyArtifactVersionsListOverview> UpdateState(WaitUntil waitUntil, string artifactVersionName, string artifactName, ArtifactChangeState artifactChangeState, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(artifactVersionName, nameof(artifactVersionName));
             Argument.AssertNotNullOrEmpty(artifactName, nameof(artifactName));
             Argument.AssertNotNull(artifactChangeState, nameof(artifactChangeState));
 
-            using DiagnosticScope scope = _proxyArtifactClientDiagnostics.CreateScope("ArtifactStoreResource.UpdateStateProxyArtifact");
+            using DiagnosticScope scope = _proxyArtifactClientDiagnostics.CreateScope("ArtifactStoreResource.UpdateState");
             scope.Start();
             try
             {
@@ -1315,7 +1315,7 @@ namespace Azure.ResourceManager.HybridNetwork
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _proxyArtifactRestClient.CreateUpdateStateProxyArtifactRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, artifactVersionName, artifactName, ArtifactChangeState.ToRequestContent(artifactChangeState), context);
+                HttpMessage message = _proxyArtifactRestClient.CreateUpdateStateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, artifactVersionName, artifactName, ArtifactChangeState.ToRequestContent(artifactChangeState), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 HybridNetworkArmOperation<ProxyArtifactVersionsListOverview> operation = new HybridNetworkArmOperation<ProxyArtifactVersionsListOverview>(
                     new ProxyArtifactVersionsListOverviewOperationSource(),

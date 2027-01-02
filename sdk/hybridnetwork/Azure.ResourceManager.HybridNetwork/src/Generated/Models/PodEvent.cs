@@ -22,14 +22,14 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="PodEvent"/>. </summary>
-        /// <param name="eventType"> The type of pod event. </param>
+        /// <param name="type"> The type of pod event. </param>
         /// <param name="reason"> Event reason. </param>
         /// <param name="message"> Event message. </param>
         /// <param name="lastSeenOn"> Event Last seen. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PodEvent(PodEventType? eventType, string reason, string message, DateTimeOffset? lastSeenOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PodEvent(PodEventType? @type, string reason, string message, DateTimeOffset? lastSeenOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            EventType = eventType;
+            Type = @type;
             Reason = reason;
             Message = message;
             LastSeenOn = lastSeenOn;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The type of pod event. </summary>
-        public PodEventType? EventType { get; }
+        public PodEventType? Type { get; }
 
         /// <summary> Event reason. </summary>
         public string Reason { get; }

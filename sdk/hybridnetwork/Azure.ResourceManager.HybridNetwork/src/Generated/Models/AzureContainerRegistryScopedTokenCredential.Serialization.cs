@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             if (Optional.IsDefined(AcrServerUri))
             {
                 writer.WritePropertyName("acrServerUrl"u8);
-                writer.WriteStringValue(AcrServerUri.AbsoluteUri);
+                writer.WriteStringValue(AcrServerUri);
             }
             if (Optional.IsCollectionDefined(Repositories))
             {
@@ -105,10 +105,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(ExpiryOn))
+            if (Optional.IsDefined(Expiry))
             {
                 writer.WritePropertyName("expiry"u8);
-                writer.WriteStringValue(ExpiryOn.Value, "O");
+                writer.WriteStringValue(Expiry.Value, "O");
             }
         }
 
@@ -141,9 +141,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string username = default;
             string acrToken = default;
-            Uri acrServerUri = default;
+            string acrServerUri = default;
             IList<string> repositories = default;
-            DateTimeOffset? expiryOn = default;
+            DateTimeOffset? expiry = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("credentialType"u8))
@@ -163,11 +163,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 if (prop.NameEquals("acrServerUrl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    acrServerUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    acrServerUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("repositories"u8))
@@ -197,7 +193,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    expiryOn = prop.Value.GetDateTimeOffset("O");
+                    expiry = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -212,7 +208,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 acrToken,
                 acrServerUri,
                 repositories ?? new ChangeTrackingList<string>(),
-                expiryOn);
+                expiry);
         }
     }
 }

@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.Kubernetes
             writer.WritePropertyName("properties"u8);
             writer.WriteObjectValue(Properties, options);
             writer.WritePropertyName("identity"u8);
-            ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
+            writer.WriteObjectValue(Identity, options);
             if (Optional.IsDefined(Kind))
             {
                 writer.WritePropertyName("kind"u8);
@@ -152,25 +152,21 @@ namespace Azure.ResourceManager.Kubernetes
             {
                 return null;
             }
-            ResourceIdentifier id = default;
+            string id = default;
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
             ConnectedClusterProperties properties = default;
-            ManagedServiceIdentity identity = default;
+            ConnectedClusterIdentity identity = default;
             ConnectedClusterKind? kind = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("id"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    id = new ResourceIdentifier(prop.Value.GetString());
+                    id = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("name"u8))
@@ -229,7 +225,7 @@ namespace Azure.ResourceManager.Kubernetes
                 }
                 if (prop.NameEquals("identity"u8))
                 {
-                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerKubernetesContext.Default);
+                    identity = ConnectedClusterIdentity.DeserializeConnectedClusterIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("kind"u8))

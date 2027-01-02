@@ -12,7 +12,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary>
     /// Network function definition version properties.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContainerizedNetworkFunctionDefinitionVersion"/> and <see cref="VirtualNetworkFunctionDefinitionVersion"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContainerizedNetworkFunctionDefinitionVersion"/> and <see cref="VirtualNetworkFunctionNetworkFunctionDefinitionVersion"/>.
     /// </summary>
     public abstract partial class NetworkFunctionDefinitionVersionPropertiesFormat
     {

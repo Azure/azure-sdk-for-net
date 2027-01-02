@@ -7,23 +7,15 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.HybridNetwork;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
-    /// <summary>
-    /// The NFVI object.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureArcK8SClusterNfviDetails"/>, <see cref="AzureCoreNfviDetails"/>, and <see cref="AzureOperatorNexusClusterNfviDetails"/>.
-    /// </summary>
-    [PersistableModelProxy(typeof(UnknownNfviDetails))]
-    public abstract partial class NfviDetails : IJsonModel<NfviDetails>
+    /// <summary> The nfvi details. </summary>
+    public partial class NfviDetails : IJsonModel<NfviDetails>
     {
-        /// <summary> Initializes a new instance of <see cref="NfviDetails"/> for deserialization. </summary>
-        internal NfviDetails()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual NfviDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -87,8 +79,11 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 writer.WritePropertyName("name"u8);
                 writer.WriteStringValue(Name);
             }
-            writer.WritePropertyName("nfviType"u8);
-            writer.WriteStringValue(NfviType.ToString());
+            if (Optional.IsDefined(Type))
+            {
+                writer.WritePropertyName("type"u8);
+                writer.WriteStringValue(Type);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -131,19 +126,27 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            if (element.TryGetProperty("nfviType"u8, out JsonElement discriminator))
+            string name = default;
+            string @type = default;
+            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
+            foreach (var prop in element.EnumerateObject())
             {
-                switch (discriminator.GetString())
+                if (prop.NameEquals("name"u8))
                 {
-                    case "AzureArcKubernetes":
-                        return AzureArcK8SClusterNfviDetails.DeserializeAzureArcK8SClusterNfviDetails(element, options);
-                    case "AzureCore":
-                        return AzureCoreNfviDetails.DeserializeAzureCoreNfviDetails(element, options);
-                    case "AzureOperatorNexus":
-                        return AzureOperatorNexusClusterNfviDetails.DeserializeAzureOperatorNexusClusterNfviDetails(element, options);
+                    name = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("type"u8))
+                {
+                    @type = prop.Value.GetString();
+                    continue;
+                }
+                if (options.Format != "W")
+                {
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return UnknownNfviDetails.DeserializeUnknownNfviDetails(element, options);
+            return new NfviDetails(name, @type, additionalBinaryDataProperties);
         }
     }
 }

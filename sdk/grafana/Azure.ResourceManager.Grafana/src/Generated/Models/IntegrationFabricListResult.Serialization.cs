@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Grafana.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (GrafanaIntegrationFabricData item in Value)
+            foreach (IntegrationFabricData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 return null;
             }
-            IList<GrafanaIntegrationFabricData> value = default;
+            IList<IntegrationFabricData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<GrafanaIntegrationFabricData> array = new List<GrafanaIntegrationFabricData>();
+                    List<IntegrationFabricData> array = new List<IntegrationFabricData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GrafanaIntegrationFabricData.DeserializeGrafanaIntegrationFabricData(item, options));
+                        array.Add(IntegrationFabricData.DeserializeIntegrationFabricData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new IntegrationFabricListResult(value ?? new ChangeTrackingList<GrafanaIntegrationFabricData>(), nextLink, additionalBinaryDataProperties);
+            return new IntegrationFabricListResult(value ?? new ChangeTrackingList<IntegrationFabricData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

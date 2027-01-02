@@ -13,25 +13,25 @@ namespace Azure.Provisioning.Kubernetes
     /// <summary> The Gateway. </summary>
     internal partial class Gateway : ProvisionableConstruct
     {
-        private BicepValue<bool> _isGatewayEnabled;
+        private BicepValue<bool> _enabled;
 
         /// <summary> Creates a new Gateway. </summary>
         public Gateway()
         {
         }
 
-        /// <summary> Gets or sets the IsGatewayEnabled. </summary>
-        public BicepValue<bool> IsGatewayEnabled
+        /// <summary> Gets or sets the Enabled. </summary>
+        public BicepValue<bool> Enabled
         {
             get
             {
                 Initialize();
-                return _isGatewayEnabled;
+                return _enabled;
             }
             set
             {
                 Initialize();
-                _isGatewayEnabled.Assign(value);
+                _enabled.Assign(value);
             }
         }
 
@@ -39,7 +39,7 @@ namespace Azure.Provisioning.Kubernetes
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _isGatewayEnabled = DefineProperty<bool>(nameof(IsGatewayEnabled), new string[] { "enabled" });
+            _enabled = DefineProperty<bool>(nameof(Enabled), new string[] { "enabled" });
             DefineAdditionalProperties();
         }
 

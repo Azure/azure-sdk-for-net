@@ -416,7 +416,7 @@ namespace Azure.ResourceManager.HybridNetwork
         /// <param name="content"> Payload for execute request post call. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation> ExecuteRequestAsync(WaitUntil waitUntil, ExecuteRequestContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation> ExecuteRequestAsync(WaitUntil waitUntil, ExecuteRequestParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -428,7 +428,7 @@ namespace Azure.ResourceManager.HybridNetwork
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _networkFunctionsRestClient.CreateExecuteRequestRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ExecuteRequestContent.ToRequestContent(content), context);
+                HttpMessage message = _networkFunctionsRestClient.CreateExecuteRequestRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ExecuteRequestParameters.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 HybridNetworkArmOperation operation = new HybridNetworkArmOperation(_networkFunctionsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.HybridNetwork
         /// <param name="content"> Payload for execute request post call. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation ExecuteRequest(WaitUntil waitUntil, ExecuteRequestContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation ExecuteRequest(WaitUntil waitUntil, ExecuteRequestParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -481,7 +481,7 @@ namespace Azure.ResourceManager.HybridNetwork
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _networkFunctionsRestClient.CreateExecuteRequestRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ExecuteRequestContent.ToRequestContent(content), context);
+                HttpMessage message = _networkFunctionsRestClient.CreateExecuteRequestRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ExecuteRequestParameters.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 HybridNetworkArmOperation operation = new HybridNetworkArmOperation(_networkFunctionsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)

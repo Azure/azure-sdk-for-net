@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Grafana
         internal GrafanaPrivateLinkResourceProperties Properties { get; }
 
         /// <summary> Provisioning state of the resource. </summary>
-        public GrafanaProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

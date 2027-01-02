@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.HybridNetwork;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
@@ -113,10 +112,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             PublisherScope? publisherScope = default;
             string networkFunctionDefinitionGroupName = default;
             string networkFunctionDefinitionVersion = default;
-            AzureLocation? networkFunctionDefinitionOfferingLocation = default;
+            string networkFunctionDefinitionOfferingLocation = default;
             DeploymentResourceIdReference networkFunctionDefinitionVersionResourceReference = default;
             NfviType? nfviType = default;
-            ResourceIdentifier nfviId = default;
+            string nfviId = default;
             bool? allowSoftwareUpdate = default;
             NetworkFunctionConfigurationType configurationType = default;
             IList<string> roleOverrideValues = default;
@@ -159,11 +158,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 if (prop.NameEquals("networkFunctionDefinitionOfferingLocation"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    networkFunctionDefinitionOfferingLocation = new AzureLocation(prop.Value.GetString());
+                    networkFunctionDefinitionOfferingLocation = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("networkFunctionDefinitionVersionResourceReference"u8))
@@ -186,11 +181,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 if (prop.NameEquals("nfviId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    nfviId = new ResourceIdentifier(prop.Value.GetString());
+                    nfviId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("allowSoftwareUpdate"u8))

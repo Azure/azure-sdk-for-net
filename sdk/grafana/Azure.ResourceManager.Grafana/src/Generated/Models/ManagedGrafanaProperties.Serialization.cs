@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.Grafana.Models
             GrafanaPublicNetworkAccess? publicNetworkAccess = default;
             GrafanaZoneRedundancy? zoneRedundancy = default;
             GrafanaApiKey? apiKey = default;
-            GrafanaCreatorCanAdmin? creatorCanAdmin = default;
+            CreatorCanAdmin? creatorCanAdmin = default;
             DeterministicOutboundIP? deterministicOutboundIP = default;
             IReadOnlyList<string> outboundIPs = default;
             IReadOnlyList<GrafanaPrivateEndpointConnectionData> privateEndpointConnections = default;
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    creatorCanAdmin = new GrafanaCreatorCanAdmin(prop.Value.GetString());
+                    creatorCanAdmin = new CreatorCanAdmin(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("deterministicOutboundIP"u8))

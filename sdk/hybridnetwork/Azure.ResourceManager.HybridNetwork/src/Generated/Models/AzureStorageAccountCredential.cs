@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.HybridNetwork;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
@@ -26,21 +25,21 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="storageAccountId"> The storage account Id. </param>
         /// <param name="containerCredentials"> The containers that could be accessed using the current credential. </param>
-        /// <param name="expiryOn"> The UTC time when credential will expire. </param>
-        internal AzureStorageAccountCredential(CredentialType credentialType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier storageAccountId, IList<AzureStorageAccountContainerCredential> containerCredentials, DateTimeOffset? expiryOn) : base(credentialType, additionalBinaryDataProperties)
+        /// <param name="expiry"> The UTC time when credential will expire. </param>
+        internal AzureStorageAccountCredential(CredentialType credentialType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string storageAccountId, IList<AzureStorageAccountContainerCredential> containerCredentials, DateTimeOffset? expiry) : base(credentialType, additionalBinaryDataProperties)
         {
             StorageAccountId = storageAccountId;
             ContainerCredentials = containerCredentials;
-            ExpiryOn = expiryOn;
+            Expiry = expiry;
         }
 
         /// <summary> The storage account Id. </summary>
-        public ResourceIdentifier StorageAccountId { get; }
+        public string StorageAccountId { get; }
 
         /// <summary> The containers that could be accessed using the current credential. </summary>
         public IList<AzureStorageAccountContainerCredential> ContainerCredentials { get; }
 
         /// <summary> The UTC time when credential will expire. </summary>
-        public DateTimeOffset? ExpiryOn { get; }
+        public DateTimeOffset? Expiry { get; }
     }
 }

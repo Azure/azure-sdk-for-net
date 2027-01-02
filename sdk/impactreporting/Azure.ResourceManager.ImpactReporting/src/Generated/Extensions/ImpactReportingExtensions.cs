@@ -68,39 +68,39 @@ namespace Azure.ResourceManager.ImpactReporting
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ImpactInsightResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="InsightResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableImpactReportingArmClient.GetImpactInsightResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableImpactReportingArmClient.GetInsightResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ImpactInsightResource"/> object. </returns>
-        public static ImpactInsightResource GetImpactInsightResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="InsightResource"/> object. </returns>
+        public static InsightResource GetInsightResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableImpactReportingArmClient(client).GetImpactInsightResource(id);
+            return GetMockableImpactReportingArmClient(client).GetInsightResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ImpactConnectorResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ConnectorResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableImpactReportingArmClient.GetImpactConnectorResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableImpactReportingArmClient.GetConnectorResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ImpactConnectorResource"/> object. </returns>
-        public static ImpactConnectorResource GetImpactConnectorResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ConnectorResource"/> object. </returns>
+        public static ConnectorResource GetConnectorResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableImpactReportingArmClient(client).GetImpactConnectorResource(id);
+            return GetMockableImpactReportingArmClient(client).GetConnectorResource(id);
         }
 
         /// <summary>
@@ -214,27 +214,27 @@ namespace Azure.ResourceManager.ImpactReporting
         }
 
         /// <summary>
-        /// Gets a collection of ImpactConnectors in the <see cref="SubscriptionResource"/>
+        /// Gets a collection of Connectors in the <see cref="SubscriptionResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableImpactReportingSubscriptionResource.GetImpactConnectors()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableImpactReportingSubscriptionResource.GetConnectors()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> An object representing collection of ImpactConnectors and their operations over a ImpactConnectorResource. </returns>
-        public static ImpactConnectorCollection GetImpactConnectors(this SubscriptionResource subscriptionResource)
+        /// <returns> An object representing collection of Connectors and their operations over a ConnectorResource. </returns>
+        public static ConnectorCollection GetConnectors(this SubscriptionResource subscriptionResource)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableImpactReportingSubscriptionResource(subscriptionResource).GetImpactConnectors();
+            return GetMockableImpactReportingSubscriptionResource(subscriptionResource).GetConnectors();
         }
 
         /// <summary>
         /// Get a Connector
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableImpactReportingSubscriptionResource.GetImpactConnectorAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableImpactReportingSubscriptionResource.GetConnectorAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -242,18 +242,18 @@ namespace Azure.ResourceManager.ImpactReporting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ImpactConnectorResource>> GetImpactConnectorAsync(this SubscriptionResource subscriptionResource, string connectorName, CancellationToken cancellationToken = default)
+        public static async Task<Response<ConnectorResource>> GetConnectorAsync(this SubscriptionResource subscriptionResource, string connectorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableImpactReportingSubscriptionResource(subscriptionResource).GetImpactConnectorAsync(connectorName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableImpactReportingSubscriptionResource(subscriptionResource).GetConnectorAsync(connectorName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a Connector
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableImpactReportingSubscriptionResource.GetImpactConnector(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableImpactReportingSubscriptionResource.GetConnector(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -261,11 +261,11 @@ namespace Azure.ResourceManager.ImpactReporting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ImpactConnectorResource> GetImpactConnector(this SubscriptionResource subscriptionResource, string connectorName, CancellationToken cancellationToken = default)
+        public static Response<ConnectorResource> GetConnector(this SubscriptionResource subscriptionResource, string connectorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableImpactReportingSubscriptionResource(subscriptionResource).GetImpactConnector(connectorName, cancellationToken);
+            return GetMockableImpactReportingSubscriptionResource(subscriptionResource).GetConnector(connectorName, cancellationToken);
         }
     }
 }

@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetPrivateLinksRequest(Guid subscriptionId, string resourceGroupName, string deidServiceName, RequestContext context)
+        internal HttpMessage CreateGetByDeidServiceRequest(Guid subscriptionId, string resourceGroupName, string deidServiceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             return message;
         }
 
-        internal HttpMessage CreateNextGetPrivateLinksRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string deidServiceName, RequestContext context)
+        internal HttpMessage CreateNextGetByDeidServiceRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string deidServiceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

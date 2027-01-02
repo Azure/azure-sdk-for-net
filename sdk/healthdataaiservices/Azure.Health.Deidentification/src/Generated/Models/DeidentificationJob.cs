@@ -47,7 +47,7 @@ namespace Azure.Health.Deidentification
         /// <param name="startedAt"> Date and time when the job was started. </param>
         /// <param name="summary"> Summary of a job. Exists only when the job is completed. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeidentificationJob(string jobName, DeidentificationOperationType? operationType, SourceStorageLocation sourceLocation, TargetStorageLocation targetLocation, DeidentificationJobCustomizationOptions customizations, OperationStatus status, ResponseError error, DateTimeOffset lastUpdatedAt, DateTimeOffset createdAt, DateTimeOffset? startedAt, DeidentificationJobSummary summary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeidentificationJob(string jobName, DeidentificationOperationType? operationType, SourceStorageLocation sourceLocation, TargetStorageLocation targetLocation, DeidentificationJobCustomizationOptions customizations, OperationState status, ResponseError error, DateTimeOffset lastUpdatedAt, DateTimeOffset createdAt, DateTimeOffset? startedAt, DeidentificationJobSummary summary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             JobName = jobName;
             OperationType = operationType;
@@ -79,7 +79,7 @@ namespace Azure.Health.Deidentification
         public DeidentificationJobCustomizationOptions Customizations { get; set; }
 
         /// <summary> Current status of a job. </summary>
-        public OperationStatus Status { get; }
+        public OperationState Status { get; }
 
         /// <summary> Error when job fails in it's entirety. </summary>
         public ResponseError Error { get; }

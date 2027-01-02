@@ -74,11 +74,11 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 throw new FormatException($"The model {nameof(GrafanaIntegrations)} does not support writing '{format}' format.");
             }
-            if (Optional.IsCollectionDefined(MonitorWorkspaceIntegrations))
+            if (Optional.IsCollectionDefined(AzureMonitorWorkspaceIntegrations))
             {
                 writer.WritePropertyName("azureMonitorWorkspaceIntegrations"u8);
                 writer.WriteStartArray();
-                foreach (MonitorWorkspaceIntegration item in MonitorWorkspaceIntegrations)
+                foreach (AzureMonitorWorkspaceIntegration item in AzureMonitorWorkspaceIntegrations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 return null;
             }
-            IList<MonitorWorkspaceIntegration> monitorWorkspaceIntegrations = default;
+            IList<AzureMonitorWorkspaceIntegration> azureMonitorWorkspaceIntegrations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,12 +136,12 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    List<MonitorWorkspaceIntegration> array = new List<MonitorWorkspaceIntegration>();
+                    List<AzureMonitorWorkspaceIntegration> array = new List<AzureMonitorWorkspaceIntegration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MonitorWorkspaceIntegration.DeserializeMonitorWorkspaceIntegration(item, options));
+                        array.Add(AzureMonitorWorkspaceIntegration.DeserializeAzureMonitorWorkspaceIntegration(item, options));
                     }
-                    monitorWorkspaceIntegrations = array;
+                    azureMonitorWorkspaceIntegrations = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new GrafanaIntegrations(monitorWorkspaceIntegrations ?? new ChangeTrackingList<MonitorWorkspaceIntegration>(), additionalBinaryDataProperties);
+            return new GrafanaIntegrations(azureMonitorWorkspaceIntegrations ?? new ChangeTrackingList<AzureMonitorWorkspaceIntegration>(), additionalBinaryDataProperties);
         }
     }
 }

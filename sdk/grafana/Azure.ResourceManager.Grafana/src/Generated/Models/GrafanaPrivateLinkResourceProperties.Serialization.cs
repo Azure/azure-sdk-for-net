@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 return null;
             }
-            GrafanaProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string groupId = default;
             IReadOnlyList<string> requiredMembers = default;
             IList<string> requiredZoneNames = default;
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    provisioningState = new GrafanaProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("groupId"u8))

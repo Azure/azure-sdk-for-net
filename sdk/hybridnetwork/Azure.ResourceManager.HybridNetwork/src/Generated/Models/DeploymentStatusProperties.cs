@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="resources"> The resource related to the component resource. </param>
         /// <param name="nextExpectedUpdateOn"> The next expected update of deployment status. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeploymentStatusProperties(ComponentStatus? status, ComponentKubernetesResources resources, DateTimeOffset? nextExpectedUpdateOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeploymentStatusProperties(Status? status, Resources resources, DateTimeOffset? nextExpectedUpdateOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             Resources = resources;
@@ -35,10 +35,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The status of the component resource. </summary>
-        public ComponentStatus? Status { get; }
+        public Status? Status { get; }
 
         /// <summary> The resource related to the component resource. </summary>
-        public ComponentKubernetesResources Resources { get; }
+        public Resources Resources { get; }
 
         /// <summary> The next expected update of deployment status. </summary>
         public DateTimeOffset? NextExpectedUpdateOn { get; }

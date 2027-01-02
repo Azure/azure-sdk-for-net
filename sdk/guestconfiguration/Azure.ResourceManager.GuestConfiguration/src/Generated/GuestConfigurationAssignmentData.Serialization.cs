@@ -8,19 +8,21 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.GuestConfiguration.Models;
+using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.GuestConfiguration
 {
     /// <summary> Guest configuration assignment is an association between a machine and guest configuration. </summary>
-    public partial class GuestConfigurationAssignmentData : GuestConfigurationResourceData, IJsonModel<GuestConfigurationAssignmentData>
+    public partial class GuestConfigurationAssignmentData : ProxyResource, IJsonModel<GuestConfigurationAssignmentData>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override GuestConfigurationResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ProxyResource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationAssignmentData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -99,6 +101,11 @@ namespace Azure.ResourceManager.GuestConfiguration
                 writer.WritePropertyName("properties"u8);
                 writer.WriteObjectValue(Properties, options);
             }
+            if (options.Format != "W" && Optional.IsDefined(SystemData))
+            {
+                writer.WritePropertyName("systemData"u8);
+                ((IJsonModel<SystemData>)SystemData).Write(writer, options);
+            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -107,7 +114,7 @@ namespace Azure.ResourceManager.GuestConfiguration
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override GuestConfigurationResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ProxyResource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationAssignmentData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -128,10 +135,11 @@ namespace Azure.ResourceManager.GuestConfiguration
             }
             ResourceIdentifier id = default;
             string name = default;
-            AzureLocation? location = default;
-            ResourceType? resourceType = default;
+            string location = default;
+            ResourceType? @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             GuestConfigurationAssignmentProperties properties = default;
+            SystemData systemData = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("id"u8))
@@ -150,11 +158,7 @@ namespace Azure.ResourceManager.GuestConfiguration
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    location = new AzureLocation(prop.Value.GetString());
+                    location = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("type"u8))
@@ -163,7 +167,7 @@ namespace Azure.ResourceManager.GuestConfiguration
                     {
                         continue;
                     }
-                    resourceType = new ResourceType(prop.Value.GetString());
+                    @type = new ResourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
@@ -175,6 +179,15 @@ namespace Azure.ResourceManager.GuestConfiguration
                     properties = GuestConfigurationAssignmentProperties.DeserializeGuestConfigurationAssignmentProperties(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("systemData"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerGuestConfigurationContext.Default);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -184,9 +197,10 @@ namespace Azure.ResourceManager.GuestConfiguration
                 id,
                 name,
                 location,
-                resourceType,
+                @type,
                 additionalBinaryDataProperties,
-                properties);
+                properties,
+                systemData);
         }
     }
 }

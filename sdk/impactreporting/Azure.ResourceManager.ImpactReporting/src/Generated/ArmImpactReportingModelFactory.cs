@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="ImpactReporting.WorkloadImpactData"/> instance for mocking. </returns>
-        public static WorkloadImpactData WorkloadImpactData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadImpactProperties properties = default)
+        public static WorkloadImpactData WorkloadImpactData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadImpactProperties properties = default)
         {
             return new WorkloadImpactData(
                 id,
@@ -55,10 +55,10 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="confidenceLevel"> Degree of confidence on the impact being a platform issue. </param>
         /// <param name="clientIncidentDetails"> Client incident details ex: incidentId , incident source. </param>
         /// <returns> A new <see cref="Models.WorkloadImpactProperties"/> instance for mocking. </returns>
-        public static WorkloadImpactProperties WorkloadImpactProperties(ImpactReportingProvisioningState? provisioningState = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier impactedResourceId = default, string impactUniqueId = default, DateTimeOffset? reportedTimeUtc = default, string impactCategory = default, string impactDescription = default, IEnumerable<string> armCorrelationIds = default, IEnumerable<ImpactPerformance> performance = default, ImpactConnectivityDetails connectivity = default, IDictionary<string, BinaryData> additionalProperties = default, ImpactErrorDetails errorDetails = default, ImpactedWorkload workload = default, string impactGroupId = default, ImpactConfidenceLevel? confidenceLevel = default, ImpactClientIncidentDetails clientIncidentDetails = default)
+        public static WorkloadImpactProperties WorkloadImpactProperties(ProvisioningState? provisioningState = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, string impactedResourceId = default, string impactUniqueId = default, DateTimeOffset? reportedTimeUtc = default, string impactCategory = default, string impactDescription = default, IEnumerable<string> armCorrelationIds = default, IEnumerable<Performance> performance = default, Connectivity connectivity = default, IDictionary<string, BinaryData> additionalProperties = default, ErrorDetailProperties errorDetails = default, Workload workload = default, string impactGroupId = default, ConfidenceLevel? confidenceLevel = default, ClientIncidentDetails clientIncidentDetails = default)
         {
             armCorrelationIds ??= new ChangeTrackingList<string>();
-            performance ??= new ChangeTrackingList<ImpactPerformance>();
+            performance ??= new ChangeTrackingList<Performance>();
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
             return new WorkloadImpactProperties(
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                 impactCategory,
                 impactDescription,
                 (armCorrelationIds ?? new ChangeTrackingList<string>()).ToList(),
-                (performance ?? new ChangeTrackingList<ImpactPerformance>()).ToList(),
+                (performance ?? new ChangeTrackingList<Performance>()).ToList(),
                 connectivity,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 errorDetails,
@@ -88,10 +88,10 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="actual"> Observed value for the metric. </param>
         /// <param name="expectedValueRange"> Max and Min Threshold values for the metric. </param>
         /// <param name="unit"> Unit of the metric ex: Bytes, Percentage, Count, Seconds, Milliseconds, Bytes/Second, Count/Second, etc.., Other. </param>
-        /// <returns> A new <see cref="Models.ImpactPerformance"/> instance for mocking. </returns>
-        public static ImpactPerformance ImpactPerformance(string metricName = default, double? expected = default, double? actual = default, ImpactMetricExpectedValueRange expectedValueRange = default, ImpactMetricUnit? unit = default)
+        /// <returns> A new <see cref="Models.Performance"/> instance for mocking. </returns>
+        public static Performance Performance(string metricName = default, double? expected = default, double? actual = default, ExpectedValueRange expectedValueRange = default, MetricUnit? unit = default)
         {
-            return new ImpactPerformance(
+            return new Performance(
                 metricName,
                 expected,
                 actual,
@@ -103,47 +103,47 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <summary> Max and Min Threshold values for the metric. </summary>
         /// <param name="min"> Min threshold value for the metric. </param>
         /// <param name="max"> Max threshold value for the metric. </param>
-        /// <returns> A new <see cref="Models.ImpactMetricExpectedValueRange"/> instance for mocking. </returns>
-        public static ImpactMetricExpectedValueRange ImpactMetricExpectedValueRange(double min = default, double max = default)
+        /// <returns> A new <see cref="Models.ExpectedValueRange"/> instance for mocking. </returns>
+        public static ExpectedValueRange ExpectedValueRange(double min = default, double max = default)
         {
-            return new ImpactMetricExpectedValueRange(min, max, default);
+            return new ExpectedValueRange(min, max, default);
         }
 
         /// <param name="protocol"> Protocol used for the connection. </param>
         /// <param name="port"> Port number for the connection. </param>
         /// <param name="sourceAzureResourceId"> Azure resource id, example /subscription/{subscription}/resourceGroup/{rg}/Microsoft.compute/virtualMachine/{vmName}. </param>
         /// <param name="targetAzureResourceId"> Azure resource id, example /subscription/{subscription}/resourceGroup/{rg}/Microsoft.compute/virtualMachine/{vmName}. </param>
-        /// <returns> A new <see cref="Models.ImpactConnectivityDetails"/> instance for mocking. </returns>
-        public static ImpactConnectivityDetails ImpactConnectivityDetails(ImpactProtocol? protocol = default, int? port = default, ResourceIdentifier sourceAzureResourceId = default, ResourceIdentifier targetAzureResourceId = default)
+        /// <returns> A new <see cref="Models.Connectivity"/> instance for mocking. </returns>
+        public static Connectivity Connectivity(Protocol? protocol = default, int? port = default, string sourceAzureResourceId = default, string targetAzureResourceId = default)
         {
-            return new ImpactConnectivityDetails(protocol, port, sourceAzureResourceId is null ? default : new ImpactSourceOrTarget(sourceAzureResourceId, default), targetAzureResourceId is null ? default : new ImpactSourceOrTarget(targetAzureResourceId, default), default);
+            return new Connectivity(protocol, port, sourceAzureResourceId is null ? default : new SourceOrTarget(sourceAzureResourceId, default), targetAzureResourceId is null ? default : new SourceOrTarget(targetAzureResourceId, default), default);
         }
 
         /// <summary> ARM error code and error message associated with the impact. </summary>
         /// <param name="errorCode"> ARM Error code associated with the impact. </param>
         /// <param name="errorMessage"> ARM Error Message associated with the impact. </param>
-        /// <returns> A new <see cref="Models.ImpactErrorDetails"/> instance for mocking. </returns>
-        public static ImpactErrorDetails ImpactErrorDetails(string errorCode = default, string errorMessage = default)
+        /// <returns> A new <see cref="Models.ErrorDetailProperties"/> instance for mocking. </returns>
+        public static ErrorDetailProperties ErrorDetailProperties(string errorCode = default, string errorMessage = default)
         {
-            return new ImpactErrorDetails(errorCode, errorMessage, default);
+            return new ErrorDetailProperties(errorCode, errorMessage, default);
         }
 
         /// <summary> Information about the impacted workload. </summary>
         /// <param name="context"> the scenario for the workload. </param>
         /// <param name="toolset"> Tool used to interact with Azure. SDK, AzPortal, etc.., Other. </param>
-        /// <returns> A new <see cref="Models.ImpactedWorkload"/> instance for mocking. </returns>
-        public static ImpactedWorkload ImpactedWorkload(string context = default, ImpactToolset? toolset = default)
+        /// <returns> A new <see cref="Models.Workload"/> instance for mocking. </returns>
+        public static Workload Workload(string context = default, Toolset? toolset = default)
         {
-            return new ImpactedWorkload(context, toolset, default);
+            return new Workload(context, toolset, default);
         }
 
         /// <summary> Client incident details ex: incidentId , incident source. </summary>
         /// <param name="clientIncidentId"> Client incident id. ex : id of the incident created to investigate and address the impact if any. </param>
         /// <param name="clientIncidentSource"> Client incident source. ex : source system name where the incident is created. </param>
-        /// <returns> A new <see cref="Models.ImpactClientIncidentDetails"/> instance for mocking. </returns>
-        public static ImpactClientIncidentDetails ImpactClientIncidentDetails(string clientIncidentId = default, ImpactIncidentSource? clientIncidentSource = default)
+        /// <returns> A new <see cref="Models.ClientIncidentDetails"/> instance for mocking. </returns>
+        public static ClientIncidentDetails ClientIncidentDetails(string clientIncidentId = default, IncidentSource? clientIncidentSource = default)
         {
-            return new ImpactClientIncidentDetails(clientIncidentId, clientIncidentSource, default);
+            return new ClientIncidentDetails(clientIncidentId, clientIncidentSource, default);
         }
 
         /// <summary> ImpactCategory resource. </summary>
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="ImpactReporting.ImpactCategoryData"/> instance for mocking. </returns>
-        public static ImpactCategoryData ImpactCategoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ImpactCategoryProperties properties = default)
+        public static ImpactCategoryData ImpactCategoryData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ImpactCategoryProperties properties = default)
         {
             return new ImpactCategoryData(
                 id,
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="description"> Description of the category. </param>
         /// <param name="requiredImpactProperties"> The workloadImpact properties which are required when reporting with the impact category. </param>
         /// <returns> A new <see cref="Models.ImpactCategoryProperties"/> instance for mocking. </returns>
-        public static ImpactCategoryProperties ImpactCategoryProperties(ImpactReportingProvisioningState? provisioningState = default, string categoryId = default, string parentCategoryId = default, string description = default, IEnumerable<RequiredImpactProperties> requiredImpactProperties = default)
+        public static ImpactCategoryProperties ImpactCategoryProperties(ProvisioningState? provisioningState = default, string categoryId = default, string parentCategoryId = default, string description = default, IEnumerable<RequiredImpactProperties> requiredImpactProperties = default)
         {
             requiredImpactProperties ??= new ChangeTrackingList<RequiredImpactProperties>();
 
@@ -201,10 +201,10 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ImpactReporting.ImpactInsightData"/> instance for mocking. </returns>
-        public static ImpactInsightData ImpactInsightData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ImpactInsightProperties properties = default)
+        /// <returns> A new <see cref="ImpactReporting.InsightData"/> instance for mocking. </returns>
+        public static InsightData InsightData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InsightProperties properties = default)
         {
-            return new ImpactInsightData(
+            return new InsightData(
                 id,
                 name,
                 resourceType,
@@ -224,12 +224,10 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="insightUniqueId"> unique id of the insight. </param>
         /// <param name="impact"> details of of the impact for which insight has been generated. </param>
         /// <param name="additionalDetails"> additional details of the insight. </param>
-        /// <returns> A new <see cref="Models.ImpactInsightProperties"/> instance for mocking. </returns>
-        public static ImpactInsightProperties ImpactInsightProperties(ImpactReportingProvisioningState? provisioningState = default, string category = default, string status = default, string eventId = default, string groupId = default, ImpactInsightContent content = default, DateTimeOffset? eventOn = default, string insightUniqueId = default, ImpactDetails impact = default, IDictionary<string, BinaryData> additionalDetails = default)
+        /// <returns> A new <see cref="Models.InsightProperties"/> instance for mocking. </returns>
+        public static InsightProperties InsightProperties(ProvisioningState? provisioningState = default, string category = default, string status = default, string eventId = default, string groupId = default, Content content = default, DateTimeOffset? eventOn = default, string insightUniqueId = default, ImpactDetails impact = default, InsightPropertiesAdditionalDetails additionalDetails = default)
         {
-            additionalDetails ??= new ChangeTrackingDictionary<string, BinaryData>();
-
-            return new ImpactInsightProperties(
+            return new InsightProperties(
                 provisioningState,
                 category,
                 status,
@@ -239,17 +237,17 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                 eventOn,
                 insightUniqueId,
                 impact,
-                additionalDetails ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                additionalDetails,
                 default);
         }
 
         /// <summary> Article details of the insight like title, description etc. </summary>
         /// <param name="title"> Title of the insight. </param>
         /// <param name="description"> Description of the insight. </param>
-        /// <returns> A new <see cref="Models.ImpactInsightContent"/> instance for mocking. </returns>
-        public static ImpactInsightContent ImpactInsightContent(string title = default, string description = default)
+        /// <returns> A new <see cref="Models.Content"/> instance for mocking. </returns>
+        public static Content Content(string title = default, string description = default)
         {
-            return new ImpactInsightContent(title, description, default);
+            return new Content(title, description, default);
         }
 
         /// <summary> details of of the impact for which insight has been generated. </summary>
@@ -258,9 +256,16 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="endsOn"> Time at which impact was ended according to reported impact. </param>
         /// <param name="impactId"> Azure Id of the impact. </param>
         /// <returns> A new <see cref="Models.ImpactDetails"/> instance for mocking. </returns>
-        public static ImpactDetails ImpactDetails(ResourceIdentifier impactedResourceId = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier impactId = default)
+        public static ImpactDetails ImpactDetails(string impactedResourceId = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, string impactId = default)
         {
             return new ImpactDetails(impactedResourceId, startsOn, endsOn, impactId, default);
+        }
+
+        /// <summary> The InsightPropertiesAdditionalDetails. </summary>
+        /// <returns> A new <see cref="Models.InsightPropertiesAdditionalDetails"/> instance for mocking. </returns>
+        public static InsightPropertiesAdditionalDetails InsightPropertiesAdditionalDetails()
+        {
+            return new InsightPropertiesAdditionalDetails(default);
         }
 
         /// <summary> A connector is a resource that can be used to proactively report impacts against workloads in Azure to Microsoft. </summary>
@@ -269,10 +274,10 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ImpactReporting.ImpactConnectorData"/> instance for mocking. </returns>
-        public static ImpactConnectorData ImpactConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ImpactConnectorProperties properties = default)
+        /// <returns> A new <see cref="ImpactReporting.ConnectorData"/> instance for mocking. </returns>
+        public static ConnectorData ConnectorData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectorProperties properties = default)
         {
-            return new ImpactConnectorData(
+            return new ConnectorData(
                 id,
                 name,
                 resourceType,
@@ -286,24 +291,24 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="connectorId"> unique id of the connector. </param>
         /// <param name="tenantId"> tenant id of this connector. </param>
         /// <param name="connectorType"> connector type. </param>
-        /// <param name="lastRanOn"> last run time stamp of this connector in UTC time zone. </param>
-        /// <returns> A new <see cref="Models.ImpactConnectorProperties"/> instance for mocking. </returns>
-        public static ImpactConnectorProperties ImpactConnectorProperties(ImpactReportingProvisioningState? provisioningState = default, string connectorId = default, string tenantId = default, ImpactConnectorType connectorType = default, DateTimeOffset lastRanOn = default)
+        /// <param name="lastRunOn"> last run time stamp of this connector in UTC time zone. </param>
+        /// <returns> A new <see cref="Models.ConnectorProperties"/> instance for mocking. </returns>
+        public static ConnectorProperties ConnectorProperties(ProvisioningState? provisioningState = default, string connectorId = default, string tenantId = default, Platform connectorType = default, DateTimeOffset lastRunOn = default)
         {
-            return new ImpactConnectorProperties(
+            return new ConnectorProperties(
                 provisioningState,
                 connectorId,
                 tenantId,
                 connectorType,
-                lastRanOn,
+                lastRunOn,
                 default);
         }
 
         /// <param name="connectorType"> connector type. </param>
-        /// <returns> A new <see cref="Models.ImpactConnectorPatch"/> instance for mocking. </returns>
-        public static ImpactConnectorPatch ImpactConnectorPatch(ImpactConnectorType? connectorType = default)
+        /// <returns> A new <see cref="Models.ConnectorPatch"/> instance for mocking. </returns>
+        public static ConnectorPatch ConnectorPatch(Platform? connectorType = default)
         {
-            return new ImpactConnectorPatch(connectorType is null ? default : new ConnectorUpdateProperties(connectorType, default), default);
+            return new ConnectorPatch(connectorType is null ? default : new ConnectorUpdateProperties(connectorType, default), default);
         }
     }
 }

@@ -194,7 +194,7 @@ namespace Azure.Health.Deidentification
             SourceStorageLocation sourceLocation = default;
             TargetStorageLocation targetLocation = default;
             DeidentificationJobCustomizationOptions customizations = default;
-            OperationStatus status = default;
+            OperationState status = default;
             ResponseError error = default;
             DateTimeOffset lastUpdatedAt = default;
             DateTimeOffset createdAt = default;
@@ -238,7 +238,7 @@ namespace Azure.Health.Deidentification
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    status = new OperationStatus(prop.Value.GetString());
+                    status = new OperationState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("error"u8))

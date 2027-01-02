@@ -18,13 +18,8 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.Grafana
 {
     /// <summary> The grafana resource type. </summary>
-    public partial class ManagedGrafanaData : TrackedResourceData, IJsonModel<ManagedGrafanaData>
+    public partial class ManagedGrafanaData : ResourceData, IJsonModel<ManagedGrafanaData>
     {
-        /// <summary> Initializes a new instance of <see cref="ManagedGrafanaData"/> for deserialization. </summary>
-        internal ManagedGrafanaData()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -111,6 +106,27 @@ namespace Azure.ResourceManager.Grafana
                 writer.WritePropertyName("sku"u8);
                 writer.WriteObjectValue(Sku, options);
             }
+            if (Optional.IsCollectionDefined(Tags))
+            {
+                writer.WritePropertyName("tags"u8);
+                writer.WriteStartObject();
+                foreach (var item in Tags)
+                {
+                    writer.WritePropertyName(item.Key);
+                    if (item.Value == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item.Value);
+                }
+                writer.WriteEndObject();
+            }
+            if (Optional.IsDefined(Location))
+            {
+                writer.WritePropertyName("location"u8);
+                writer.WriteStringValue(Location);
+            }
             if (Optional.IsDefined(Identity))
             {
                 writer.WritePropertyName("identity"u8);
@@ -162,10 +178,10 @@ namespace Azure.ResourceManager.Grafana
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            IDictionary<string, string> tags = default;
-            AzureLocation location = default;
             ManagedGrafanaProperties properties = default;
-            ManagedGrafanaSku sku = default;
+            ResourceSku sku = default;
+            IDictionary<string, string> tags = default;
+            string location = default;
             ManagedServiceIdentity identity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -202,6 +218,24 @@ namespace Azure.ResourceManager.Grafana
                     systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerGrafanaContext.Default);
                     continue;
                 }
+                if (prop.NameEquals("properties"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    properties = ManagedGrafanaProperties.DeserializeManagedGrafanaProperties(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("sku"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    sku = ResourceSku.DeserializeResourceSku(prop.Value, options);
+                    continue;
+                }
                 if (prop.NameEquals("tags"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -225,25 +259,7 @@ namespace Azure.ResourceManager.Grafana
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    location = new AzureLocation(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("properties"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    properties = ManagedGrafanaProperties.DeserializeManagedGrafanaProperties(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("sku"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sku = ManagedGrafanaSku.DeserializeManagedGrafanaSku(prop.Value, options);
+                    location = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))
@@ -265,10 +281,10 @@ namespace Azure.ResourceManager.Grafana
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 properties,
                 sku,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 identity,
                 additionalBinaryDataProperties);
         }

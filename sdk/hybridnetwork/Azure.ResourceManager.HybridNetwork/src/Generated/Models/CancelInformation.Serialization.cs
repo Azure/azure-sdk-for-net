@@ -134,14 +134,14 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            ReferencedResourceById siteNetworkServiceReference = default;
-            CancelableLongRunningOperationType? longRunningOperation = default;
+            ReferencedResource siteNetworkServiceReference = default;
+            LongRunningOperation? longRunningOperation = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("siteNetworkServiceReference"u8))
                 {
-                    siteNetworkServiceReference = ReferencedResourceById.DeserializeReferencedResourceById(prop.Value, options);
+                    siteNetworkServiceReference = ReferencedResource.DeserializeReferencedResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("longRunningOperation"u8))
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    longRunningOperation = new CancelableLongRunningOperationType(prop.Value.GetString());
+                    longRunningOperation = new LongRunningOperation(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -97,22 +97,29 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 writer.WritePropertyName("complianceStatus"u8);
                 writer.WriteStringValue(ComplianceStatus.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(LastComplianceStatusCheckedOn, _lastComplianceStatusCheckedOnIsDefined))
+            if (options.Format != "W" && Optional.IsDefined(LastComplianceStatusChecked, _lastComplianceStatusCheckedIsDefined))
             {
-                if (LastComplianceStatusCheckedOn != null)
+                if (LastComplianceStatusChecked != null)
                 {
                     writer.WritePropertyName("lastComplianceStatusChecked"u8);
-                    writer.WriteStringValue(LastComplianceStatusCheckedOn.Value, "O");
+                    writer.WriteStringValue(LastComplianceStatusChecked.Value, "O");
                 }
                 else
                 {
                     writer.WriteNull("lastComplianceStatusChecked"u8);
                 }
             }
-            if (options.Format != "W" && Optional.IsDefined(LatestReportId))
+            if (options.Format != "W" && Optional.IsDefined(LatestReportId, _latestReportIdIsDefined))
             {
-                writer.WritePropertyName("latestReportId"u8);
-                writer.WriteStringValue(LatestReportId);
+                if (LatestReportId != null)
+                {
+                    writer.WritePropertyName("latestReportId"u8);
+                    writer.WriteStringValue(LatestReportId);
+                }
+                else
+                {
+                    writer.WriteNull("latestReportId"u8);
+                }
             }
             if (options.Format != "W" && Optional.IsDefined(ParameterHash, _parameterHashIsDefined))
             {
@@ -129,7 +136,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
             if (Optional.IsDefined(LatestAssignmentReport))
             {
                 writer.WritePropertyName("latestAssignmentReport"u8);
-                writer.WriteObjectValue(LatestAssignmentReport, options);
+                writer.WriteObjectValue<GuestConfigurationAssignmentReportInfo>(LatestAssignmentReport, options);
             }
             if (Optional.IsDefined(Context))
             {
@@ -172,11 +179,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                     writer.WriteNull("resourceType"u8);
                 }
             }
-            if (Optional.IsCollectionDefined(VmssVmList))
+            if (Optional.IsCollectionDefined(VmssVMList))
             {
                 writer.WritePropertyName("vmssVMList"u8);
                 writer.WriteStartArray();
-                foreach (GuestConfigurationVmssVmInfo item in VmssVmList)
+                foreach (VMSSVMInfo item in VmssVMList)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -228,8 +235,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
             string targetResourceId = default;
             GuestConfigurationNavigation guestConfiguration = default;
             AssignedGuestConfigurationMachineComplianceStatus? complianceStatus = default;
-            bool lastComplianceStatusCheckedOnIsDefined = false;
-            DateTimeOffset? lastComplianceStatusCheckedOn = default;
+            bool lastComplianceStatusCheckedIsDefined = false;
+            DateTimeOffset? lastComplianceStatusChecked = default;
+            bool latestReportIdIsDefined = false;
             ResourceIdentifier latestReportId = default;
             bool parameterHashIsDefined = false;
             string parameterHash = default;
@@ -241,7 +249,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
             GuestConfigurationProvisioningState? provisioningState = default;
             bool resourceTypeIsDefined = false;
             string resourceType = default;
-            IList<GuestConfigurationVmssVmInfo> vmssVmList = default;
+            IList<VMSSVMInfo> vmssVMList = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -276,19 +284,21 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 }
                 if (prop.NameEquals("lastComplianceStatusChecked"u8))
                 {
-                    lastComplianceStatusCheckedOnIsDefined = true;
+                    lastComplianceStatusCheckedIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        lastComplianceStatusCheckedOn = null;
+                        lastComplianceStatusChecked = null;
                         continue;
                     }
-                    lastComplianceStatusCheckedOn = prop.Value.GetDateTimeOffset("O");
+                    lastComplianceStatusChecked = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("latestReportId"u8))
                 {
+                    latestReportIdIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
+                        latestReportId = null;
                         continue;
                     }
                     latestReportId = new ResourceIdentifier(prop.Value.GetString());
@@ -358,12 +368,12 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                     {
                         continue;
                     }
-                    List<GuestConfigurationVmssVmInfo> array = new List<GuestConfigurationVmssVmInfo>();
+                    List<VMSSVMInfo> array = new List<VMSSVMInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GuestConfigurationVmssVmInfo.DeserializeGuestConfigurationVmssVmInfo(item, options));
+                        array.Add(VMSSVMInfo.DeserializeVMSSVMInfo(item, options));
                     }
-                    vmssVmList = array;
+                    vmssVMList = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -375,7 +385,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 targetResourceId,
                 guestConfiguration,
                 complianceStatus,
-                lastComplianceStatusCheckedOn,
+                lastComplianceStatusChecked,
                 latestReportId,
                 parameterHash,
                 latestAssignmentReport,
@@ -383,11 +393,12 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 assignmentHash,
                 provisioningState,
                 resourceType,
-                vmssVmList ?? new ChangeTrackingList<GuestConfigurationVmssVmInfo>(),
+                vmssVMList ?? new ChangeTrackingList<VMSSVMInfo>(),
                 additionalBinaryDataProperties)
             {
                 _targetResourceIdIsDefined = targetResourceIdIsDefined,
-                _lastComplianceStatusCheckedOnIsDefined = lastComplianceStatusCheckedOnIsDefined,
+                _lastComplianceStatusCheckedIsDefined = lastComplianceStatusCheckedIsDefined,
+                _latestReportIdIsDefined = latestReportIdIsDefined,
                 _parameterHashIsDefined = parameterHashIsDefined,
                 _assignmentHashIsDefined = assignmentHashIsDefined,
                 _provisioningStateIsDefined = provisioningStateIsDefined,

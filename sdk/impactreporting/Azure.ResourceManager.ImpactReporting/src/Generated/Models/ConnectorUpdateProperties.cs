@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <summary> Initializes a new instance of <see cref="ConnectorUpdateProperties"/>. </summary>
         /// <param name="connectorType"> connector type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectorUpdateProperties(ImpactConnectorType? connectorType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConnectorUpdateProperties(Platform? connectorType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConnectorType = connectorType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> connector type. </summary>
-        public ImpactConnectorType? ConnectorType { get; set; }
+        public Platform? ConnectorType { get; set; }
     }
 }

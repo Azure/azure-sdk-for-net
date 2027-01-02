@@ -11,6 +11,7 @@ using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.GuestConfiguration;
+using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.GuestConfiguration.Models
 {
@@ -22,25 +23,27 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <param name="id"> ARM resource id of the guest configuration assignment. </param>
         /// <param name="name"> The guest configuration assignment name. </param>
         /// <param name="location"> Region where the VM is located. </param>
-        /// <param name="resourceType"> The type of the resource. </param>
+        /// <param name="type"> The type of the resource. </param>
         /// <param name="properties"> Properties of the Guest configuration assignment. </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <returns> A new <see cref="GuestConfiguration.GuestConfigurationAssignmentData"/> instance for mocking. </returns>
-        public static GuestConfigurationAssignmentData GuestConfigurationAssignmentData(ResourceIdentifier id = default, string name = default, AzureLocation? location = default, ResourceType? resourceType = default, GuestConfigurationAssignmentProperties properties = default)
+        public static GuestConfigurationAssignmentData GuestConfigurationAssignmentData(ResourceIdentifier id = default, string name = default, string location = default, ResourceType? @type = default, GuestConfigurationAssignmentProperties properties = default, SystemData systemData = default)
         {
             return new GuestConfigurationAssignmentData(
                 id,
                 name,
                 location,
-                resourceType,
+                @type,
                 default,
-                properties);
+                properties,
+                systemData);
         }
 
         /// <summary> Guest configuration assignment properties. </summary>
         /// <param name="targetResourceId"> VM resource Id. </param>
         /// <param name="guestConfiguration"> The guest configuration to assign. </param>
         /// <param name="complianceStatus"> A value indicating compliance status of the machine for the assigned guest configuration. </param>
-        /// <param name="lastComplianceStatusCheckedOn"> Date and time when last compliance status was checked. </param>
+        /// <param name="lastComplianceStatusChecked"> Date and time when last compliance status was checked. </param>
         /// <param name="latestReportId"> Id of the latest report for the guest configuration assignment. </param>
         /// <param name="parameterHash"> parameter hash for the guest configuration assignment. </param>
         /// <param name="latestAssignmentReport"> Last reported guest configuration assignment report. </param>
@@ -48,17 +51,17 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <param name="assignmentHash"> Combined hash of the configuration package and parameters. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="resourceType"> Type of the resource - VMSS / VM. </param>
-        /// <param name="vmssVmList"> The list of VM Compliance data for VMSS. </param>
+        /// <param name="vmssVMList"> The list of VM Compliance data for VMSS. </param>
         /// <returns> A new <see cref="Models.GuestConfigurationAssignmentProperties"/> instance for mocking. </returns>
-        public static GuestConfigurationAssignmentProperties GuestConfigurationAssignmentProperties(string targetResourceId = default, GuestConfigurationNavigation guestConfiguration = default, AssignedGuestConfigurationMachineComplianceStatus? complianceStatus = default, DateTimeOffset? lastComplianceStatusCheckedOn = default, ResourceIdentifier latestReportId = default, string parameterHash = default, GuestConfigurationAssignmentReportInfo latestAssignmentReport = default, string context = default, string assignmentHash = default, GuestConfigurationProvisioningState? provisioningState = default, string resourceType = default, IEnumerable<GuestConfigurationVmssVmInfo> vmssVmList = default)
+        public static GuestConfigurationAssignmentProperties GuestConfigurationAssignmentProperties(string targetResourceId = default, GuestConfigurationNavigation guestConfiguration = default, AssignedGuestConfigurationMachineComplianceStatus? complianceStatus = default, DateTimeOffset? lastComplianceStatusChecked = default, ResourceIdentifier latestReportId = default, string parameterHash = default, GuestConfigurationAssignmentReportInfo latestAssignmentReport = default, string context = default, string assignmentHash = default, GuestConfigurationProvisioningState? provisioningState = default, string resourceType = default, IEnumerable<VMSSVMInfo> vmssVMList = default)
         {
-            vmssVmList ??= new ChangeTrackingList<GuestConfigurationVmssVmInfo>();
+            vmssVMList ??= new ChangeTrackingList<VMSSVMInfo>();
 
             return new GuestConfigurationAssignmentProperties(
                 targetResourceId,
                 guestConfiguration,
                 complianceStatus,
-                lastComplianceStatusCheckedOn,
+                lastComplianceStatusChecked,
                 latestReportId,
                 parameterHash,
                 latestAssignmentReport,
@@ -66,7 +69,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 assignmentHash,
                 provisioningState,
                 resourceType,
-                (vmssVmList ?? new ChangeTrackingList<GuestConfigurationVmssVmInfo>()).ToList(),
+                (vmssVMList ?? new ChangeTrackingList<VMSSVMInfo>()).ToList(),
                 default);
         }
 
@@ -80,14 +83,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <param name="assignmentType"> Specifies the assignment type and execution of the configuration. Possible values are Audit, DeployAndAutoCorrect, ApplyAndAutoCorrect and ApplyAndMonitor. </param>
         /// <param name="assignmentSource"> Specifies the origin of the configuration. </param>
         /// <param name="contentType"> Specifies the content type of the configuration. Possible values could be Builtin or Custom. </param>
-        /// <param name="configurationParameters"> The configuration parameters for the guest configuration. </param>
-        /// <param name="configurationProtectedParameters"> The protected configuration parameters for the guest configuration. </param>
+        /// <param name="configurationParameter"> The configuration parameters for the guest configuration. </param>
+        /// <param name="configurationProtectedParameter"> The protected configuration parameters for the guest configuration. </param>
         /// <param name="configurationSetting"> The configuration setting for the guest configuration. </param>
         /// <returns> A new <see cref="Models.GuestConfigurationNavigation"/> instance for mocking. </returns>
-        public static GuestConfigurationNavigation GuestConfigurationNavigation(GuestConfigurationKind? kind = default, string name = default, string version = default, Uri contentUri = default, string contentHash = default, string contentManagedIdentity = default, GuestConfigurationAssignmentType? assignmentType = default, string assignmentSource = default, string contentType = default, IEnumerable<GuestConfigurationParameter> configurationParameters = default, IEnumerable<GuestConfigurationParameter> configurationProtectedParameters = default, LcmConfigurationSetting configurationSetting = default)
+        public static GuestConfigurationNavigation GuestConfigurationNavigation(GuestConfigurationKind? kind = default, string name = default, string version = default, Uri contentUri = default, string contentHash = default, string contentManagedIdentity = default, GuestConfigurationAssignmentType? assignmentType = default, string assignmentSource = default, string contentType = default, IEnumerable<ConfigurationParameter> configurationParameter = default, IEnumerable<ConfigurationParameter> configurationProtectedParameter = default, LcmConfigurationSetting configurationSetting = default)
         {
-            configurationParameters ??= new ChangeTrackingList<GuestConfigurationParameter>();
-            configurationProtectedParameters ??= new ChangeTrackingList<GuestConfigurationParameter>();
+            configurationParameter ??= new ChangeTrackingList<ConfigurationParameter>();
+            configurationProtectedParameter ??= new ChangeTrackingList<ConfigurationParameter>();
 
             return new GuestConfigurationNavigation(
                 kind,
@@ -99,8 +102,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 assignmentType,
                 assignmentSource,
                 contentType,
-                (configurationParameters ?? new ChangeTrackingList<GuestConfigurationParameter>()).ToList(),
-                (configurationProtectedParameters ?? new ChangeTrackingList<GuestConfigurationParameter>()).ToList(),
+                (configurationParameter ?? new ChangeTrackingList<ConfigurationParameter>()).ToList(),
+                (configurationProtectedParameter ?? new ChangeTrackingList<ConfigurationParameter>()).ToList(),
                 configurationSetting,
                 default);
         }
@@ -108,98 +111,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <summary> Represents a configuration parameter. </summary>
         /// <param name="name"> Name of the configuration parameter. </param>
         /// <param name="value"> Value of the configuration parameter. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationParameter"/> instance for mocking. </returns>
-        public static GuestConfigurationParameter GuestConfigurationParameter(string name = default, string value = default)
+        /// <returns> A new <see cref="Models.ConfigurationParameter"/> instance for mocking. </returns>
+        public static ConfigurationParameter ConfigurationParameter(string name = default, string value = default)
         {
-            return new GuestConfigurationParameter(name, value, default);
-        }
-
-        /// <summary> Configuration setting of LCM (Local Configuration Manager). </summary>
-        /// <param name="configurationMode"> Specifies how the LCM(Local Configuration Manager) actually applies the configuration to the target nodes. Possible values are ApplyOnly, ApplyAndMonitor, and ApplyAndAutoCorrect. </param>
-        /// <param name="isModuleOverwriteAllowed"> If true - new configurations downloaded from the pull service are allowed to overwrite the old ones on the target node. Otherwise, false. </param>
-        /// <param name="actionAfterReboot"> Specifies what happens after a reboot during the application of a configuration. The possible values are ContinueConfiguration and StopConfiguration. </param>
-        /// <param name="refreshFrequencyInMins"> The time interval, in minutes, at which the LCM checks a pull service to get updated configurations. This value is ignored if the LCM is not configured in pull mode. The default value is 30. </param>
-        /// <param name="rebootIfNeeded"> Set this to true to automatically reboot the node after a configuration that requires reboot is applied. Otherwise, you will have to manually reboot the node for any configuration that requires it. The default value is false. To use this setting when a reboot condition is enacted by something other than DSC (such as Windows Installer), combine this setting with the xPendingReboot module. </param>
-        /// <param name="configurationModeFrequencyInMins"> How often, in minutes, the current configuration is checked and applied. This property is ignored if the ConfigurationMode property is set to ApplyOnly. The default value is 15. </param>
-        /// <returns> A new <see cref="Models.LcmConfigurationSetting"/> instance for mocking. </returns>
-        public static LcmConfigurationSetting LcmConfigurationSetting(LcmConfigurationMode? configurationMode = default, bool? isModuleOverwriteAllowed = default, ActionAfterReboot? actionAfterReboot = default, float? refreshFrequencyInMins = default, bool? rebootIfNeeded = default, float? configurationModeFrequencyInMins = default)
-        {
-            return new LcmConfigurationSetting(
-                configurationMode,
-                isModuleOverwriteAllowed,
-                actionAfterReboot,
-                refreshFrequencyInMins,
-                rebootIfNeeded,
-                configurationModeFrequencyInMins,
-                default);
-        }
-
-        /// <summary> The GuestConfigurationAssignmentReportInfo. </summary>
-        /// <param name="id"> ARM resource id of the report for the guest configuration assignment. </param>
-        /// <param name="reportId"> GUID that identifies the guest configuration assignment report under a subscription, resource group. </param>
-        /// <param name="assignment"> Configuration details of the guest configuration assignment. </param>
-        /// <param name="vm"> Information about the VM. </param>
-        /// <param name="startOn"> Start date and time of the guest configuration assignment compliance status check. </param>
-        /// <param name="endOn"> End date and time of the guest configuration assignment compliance status check. </param>
-        /// <param name="complianceStatus"> A value indicating compliance status of the machine for the assigned guest configuration. </param>
-        /// <param name="operationType"> Type of report, Consistency or Initial. </param>
-        /// <param name="resources"> The list of resources for which guest configuration assignment compliance is checked. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationAssignmentReportInfo"/> instance for mocking. </returns>
-        public static GuestConfigurationAssignmentReportInfo GuestConfigurationAssignmentReportInfo(ResourceIdentifier id = default, Guid? reportId = default, GuestConfigurationAssignmentInfo assignment = default, GuestConfigurationVmInfo vm = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, AssignedGuestConfigurationMachineComplianceStatus? complianceStatus = default, GuestConfigurationAssignmentReportType? operationType = default, IEnumerable<AssignmentReportResourceInfo> resources = default)
-        {
-            resources ??= new ChangeTrackingList<AssignmentReportResourceInfo>();
-
-            return new GuestConfigurationAssignmentReportInfo(
-                id,
-                reportId,
-                assignment,
-                vm,
-                startOn,
-                endOn,
-                complianceStatus,
-                operationType,
-                (resources ?? new ChangeTrackingList<AssignmentReportResourceInfo>()).ToList(),
-                default);
-        }
-
-        /// <summary> Information about the guest configuration assignment. </summary>
-        /// <param name="name"> Name of the guest configuration assignment. </param>
-        /// <param name="configuration"> Information about the configuration. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationAssignmentInfo"/> instance for mocking. </returns>
-        public static GuestConfigurationAssignmentInfo GuestConfigurationAssignmentInfo(string name = default, GuestConfigurationInfo configuration = default)
-        {
-            return new GuestConfigurationAssignmentInfo(name, configuration, default);
-        }
-
-        /// <summary> Information about the configuration. </summary>
-        /// <param name="name"> Name of the configuration. </param>
-        /// <param name="version"> Version of the configuration. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationInfo"/> instance for mocking. </returns>
-        public static GuestConfigurationInfo GuestConfigurationInfo(string name = default, string version = default)
-        {
-            return new GuestConfigurationInfo(name, version, default);
-        }
-
-        /// <summary> Information about the VM. </summary>
-        /// <param name="id"> Azure resource Id of the VM. </param>
-        /// <param name="uuid"> UUID(Universally Unique Identifier) of the VM. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationVmInfo"/> instance for mocking. </returns>
-        public static GuestConfigurationVmInfo GuestConfigurationVmInfo(ResourceIdentifier id = default, Guid? uuid = default)
-        {
-            return new GuestConfigurationVmInfo(id, uuid, default);
-        }
-
-        /// <summary> The guest configuration assignment resource. </summary>
-        /// <param name="complianceStatus"> A value indicating compliance status of the machine for the assigned guest configuration. </param>
-        /// <param name="assignmentResourceSettingName"> Name of the guest configuration assignment resource setting. </param>
-        /// <param name="reasons"> Compliance reason and reason code for a resource. </param>
-        /// <param name="properties"> Properties of a guest configuration assignment resource. </param>
-        /// <returns> A new <see cref="Models.AssignmentReportResourceInfo"/> instance for mocking. </returns>
-        public static AssignmentReportResourceInfo AssignmentReportResourceInfo(AssignedGuestConfigurationMachineComplianceStatus? complianceStatus = default, string assignmentResourceSettingName = default, IEnumerable<AssignmentReportResourceComplianceReason> reasons = default, BinaryData properties = default)
-        {
-            reasons ??= new ChangeTrackingList<AssignmentReportResourceComplianceReason>();
-
-            return new AssignmentReportResourceInfo(complianceStatus, assignmentResourceSettingName, (reasons ?? new ChangeTrackingList<AssignmentReportResourceComplianceReason>()).ToList(), properties, default);
+            return new ConfigurationParameter(name, value, default);
         }
 
         /// <summary> Reason and code for the compliance of the guest configuration assignment resource. </summary>
@@ -216,16 +131,16 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <param name="vmResourceId"> Azure resource Id of the VM. </param>
         /// <param name="complianceStatus"> A value indicating compliance status of the machine for the assigned guest configuration. </param>
         /// <param name="latestReportId"> Id of the latest report for the guest configuration assignment. </param>
-        /// <param name="lastComplianceCheckedOn"> Date and time when last compliance status was checked. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationVmssVmInfo"/> instance for mocking. </returns>
-        public static GuestConfigurationVmssVmInfo GuestConfigurationVmssVmInfo(Guid? vmId = default, ResourceIdentifier vmResourceId = default, AssignedGuestConfigurationMachineComplianceStatus? complianceStatus = default, Guid? latestReportId = default, DateTimeOffset? lastComplianceCheckedOn = default)
+        /// <param name="lastComplianceChecked"> Date and time when last compliance status was checked. </param>
+        /// <returns> A new <see cref="Models.VMSSVMInfo"/> instance for mocking. </returns>
+        public static VMSSVMInfo VMSSVMInfo(string vmId = default, string vmResourceId = default, ComplianceStatus? complianceStatus = default, string latestReportId = default, DateTimeOffset? lastComplianceChecked = default)
         {
-            return new GuestConfigurationVmssVmInfo(
+            return new VMSSVMInfo(
                 vmId,
                 vmResourceId,
                 complianceStatus,
                 latestReportId,
-                lastComplianceCheckedOn,
+                lastComplianceChecked,
                 default);
         }
 
@@ -233,11 +148,22 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <param name="id"> ARM resource id of the guest configuration assignment. </param>
         /// <param name="name"> The guest configuration assignment name. </param>
         /// <param name="location"> Region where the VM is located. </param>
-        /// <param name="resourceType"> The type of the resource. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationResourceData"/> instance for mocking. </returns>
-        public static GuestConfigurationResourceData GuestConfigurationResourceData(ResourceIdentifier id = default, string name = default, AzureLocation? location = default, ResourceType? resourceType = default)
+        /// <param name="type"> The type of the resource. </param>
+        /// <returns> A new <see cref="Models.ProxyResource"/> instance for mocking. </returns>
+        public static ProxyResource ProxyResource(ResourceIdentifier id = default, string name = default, string location = default, ResourceType? @type = default)
         {
-            return new GuestConfigurationResourceData(id, name, location, resourceType, default);
+            return new ProxyResource(id, name, location, @type, default);
+        }
+
+        /// <summary> List of guest configuration assignment reports. </summary>
+        /// <param name="value"> List of reports for the guest configuration. Report contains information such as compliance status, reason and more. </param>
+        /// <param name="nextLink"></param>
+        /// <returns> A new <see cref="Models.GuestConfigurationAssignmentReportList"/> instance for mocking. </returns>
+        public static GuestConfigurationAssignmentReportList GuestConfigurationAssignmentReportList(IEnumerable<GuestConfigurationAssignmentReport> value = default, string nextLink = default)
+        {
+            value ??= new ChangeTrackingList<GuestConfigurationAssignmentReport>();
+
+            return new GuestConfigurationAssignmentReportList((value ?? new ChangeTrackingList<GuestConfigurationAssignmentReport>()).ToList(), nextLink, default);
         }
 
         /// <summary> Report for the guest configuration assignment. Report contains information such as compliance status, reason, and more. </summary>
@@ -274,25 +200,69 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 default);
         }
 
-        /// <summary> Details of the guest configuration assignment report. </summary>
+        /// <summary> Guest configuration assignment properties. </summary>
+        /// <param name="targetResourceId"> VM resource Id. </param>
+        /// <param name="guestConfiguration"> The guest configuration to assign. </param>
         /// <param name="complianceStatus"> A value indicating compliance status of the machine for the assigned guest configuration. </param>
-        /// <param name="startOn"> Start date and time of the guest configuration assignment compliance status check. </param>
-        /// <param name="endOn"> End date and time of the guest configuration assignment compliance status check. </param>
-        /// <param name="jobId"> GUID of the report. </param>
-        /// <param name="operationType"> Type of report, Consistency or Initial. </param>
-        /// <param name="resources"> The list of resources for which guest configuration assignment compliance is checked. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationAssignmentReportDetails"/> instance for mocking. </returns>
-        public static GuestConfigurationAssignmentReportDetails GuestConfigurationAssignmentReportDetails(AssignedGuestConfigurationMachineComplianceStatus? complianceStatus = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, Guid? jobId = default, GuestConfigurationAssignmentReportType? operationType = default, IEnumerable<AssignmentReportResourceInfo> resources = default)
+        /// <param name="lastComplianceStatusCheckedOn"></param>
+        /// <param name="latestReportId"> Id of the latest report for the guest configuration assignment. </param>
+        /// <param name="parameterHash"> parameter hash for the guest configuration assignment. </param>
+        /// <param name="latestAssignmentReport"> Last reported guest configuration assignment report. </param>
+        /// <param name="context"> The source which initiated the guest configuration assignment. Ex: Azure Policy. </param>
+        /// <param name="assignmentHash"> Combined hash of the configuration package and parameters. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="resourceType"> Type of the resource - VMSS / VM. </param>
+        /// <param name="vmssVmList"></param>
+        /// <returns> A new <see cref="Models.GuestConfigurationAssignmentProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GuestConfigurationAssignmentProperties GuestConfigurationAssignmentProperties(string targetResourceId, GuestConfigurationNavigation guestConfiguration, AssignedGuestConfigurationMachineComplianceStatus? complianceStatus, DateTimeOffset? lastComplianceStatusCheckedOn, ResourceIdentifier latestReportId, string parameterHash, GuestConfigurationAssignmentReportInfo latestAssignmentReport, string context, string assignmentHash, GuestConfigurationProvisioningState? provisioningState, string resourceType, IEnumerable<GuestConfigurationVmssVmInfo> vmssVmList)
         {
-            resources ??= new ChangeTrackingList<AssignmentReportResourceInfo>();
-
-            return new GuestConfigurationAssignmentReportDetails(
+            return new GuestConfigurationAssignmentProperties(
+                targetResourceId,
+                guestConfiguration,
                 complianceStatus,
-                startOn,
-                endOn,
-                jobId,
-                operationType,
-                (resources ?? new ChangeTrackingList<AssignmentReportResourceInfo>()).ToList(),
+                default,
+                latestReportId,
+                parameterHash,
+                latestAssignmentReport,
+                context,
+                assignmentHash,
+                provisioningState,
+                resourceType,
+                default,
+                default);
+        }
+
+        /// <summary> Guest configuration is an artifact that encapsulates DSC configuration and its dependencies. The artifact is a zip file containing DSC configuration (as MOF) and dependent resources and other dependencies like modules. </summary>
+        /// <param name="kind"> Kind of the guest configuration. For example:DSC. </param>
+        /// <param name="name"> Name of the guest configuration. </param>
+        /// <param name="version"> Version of the guest configuration. </param>
+        /// <param name="contentUri"> Uri of the storage where guest configuration package is uploaded. </param>
+        /// <param name="contentHash"> Combined hash of the guest configuration package and configuration parameters. </param>
+        /// <param name="contentManagedIdentity"> Managed identity with storage access of the guest configuration package and configuration parameters. </param>
+        /// <param name="assignmentType"> Specifies the assignment type and execution of the configuration. Possible values are Audit, DeployAndAutoCorrect, ApplyAndAutoCorrect and ApplyAndMonitor. </param>
+        /// <param name="assignmentSource"> Specifies the origin of the configuration. </param>
+        /// <param name="contentType"> Specifies the content type of the configuration. Possible values could be Builtin or Custom. </param>
+        /// <param name="configurationParameters"></param>
+        /// <param name="configurationProtectedParameters"></param>
+        /// <param name="configurationSetting"> The configuration setting for the guest configuration. </param>
+        /// <returns> A new <see cref="Models.GuestConfigurationNavigation"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GuestConfigurationNavigation GuestConfigurationNavigation(GuestConfigurationKind? kind, string name, string version, Uri contentUri, string contentHash, string contentManagedIdentity, GuestConfigurationAssignmentType? assignmentType, string assignmentSource, string contentType, IEnumerable<GuestConfigurationParameter> configurationParameters, IEnumerable<GuestConfigurationParameter> configurationProtectedParameters, LcmConfigurationSetting configurationSetting)
+        {
+            return new GuestConfigurationNavigation(
+                kind,
+                name,
+                version,
+                contentUri,
+                contentHash,
+                contentManagedIdentity,
+                assignmentType,
+                assignmentSource,
+                contentType,
+                default,
+                default,
+                configurationSetting,
                 default);
         }
 
@@ -305,8 +275,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <param name="assignmentType"> Specifies the assignment type and execution of the configuration. Possible values are Audit, DeployAndAutoCorrect, ApplyAndAutoCorrect and ApplyAndMonitor. </param>
         /// <param name="assignmentSource"> Specifies the origin of the configuration. </param>
         /// <param name="contentType"> Specifies the content type of the configuration. Possible values could be Builtin or Custom. </param>
-        /// <param name="configurationParameters"> The configuration parameters for the guest configuration. </param>
-        /// <param name="configurationProtectedParameters"> The protected configuration parameters for the guest configuration. </param>
+        /// <param name="configurationParameters"></param>
+        /// <param name="configurationProtectedParameters"></param>
         /// <param name="configurationSetting"> The configuration setting for the guest configuration. </param>
         /// <returns> A new <see cref="Models.GuestConfigurationNavigation"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -322,8 +292,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 assignmentType,
                 assignmentSource,
                 contentType,
-                (configurationParameters ?? new ChangeTrackingList<GuestConfigurationParameter>()).ToList(),
-                (configurationProtectedParameters ?? new ChangeTrackingList<GuestConfigurationParameter>()).ToList(),
+                default,
+                default,
                 configurationSetting,
                 default);
         }

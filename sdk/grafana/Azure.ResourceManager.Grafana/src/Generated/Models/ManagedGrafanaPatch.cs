@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.Grafana.Models
         /// <param name="tags"> The new tags of the grafana resource. </param>
         /// <param name="properties"> Properties specific to the managed grafana resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedGrafanaPatch(ManagedGrafanaSku sku, ManagedServiceIdentity identity, IDictionary<string, string> tags, ManagedGrafanaPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedGrafanaPatch(ResourceSku sku, ManagedServiceIdentity identity, IDictionary<string, string> tags, ManagedGrafanaPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Sku = sku;
             Identity = identity;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Grafana.Models
         }
 
         /// <summary> Gets or sets the Sku. </summary>
-        public ManagedGrafanaSku Sku { get; set; }
+        public ResourceSku Sku { get; set; }
 
         /// <summary> The managed identity of the grafana resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }

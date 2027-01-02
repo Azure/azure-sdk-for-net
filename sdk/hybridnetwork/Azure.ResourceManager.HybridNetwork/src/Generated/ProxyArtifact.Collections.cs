@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.HybridNetwork
 {
     internal partial class ProxyArtifact
     {
-        internal partial class GetProxyArtifactsCollectionResultOfT : Pageable<ProxyArtifactListOverview>
+        internal partial class GetAllCollectionResultOfT : Pageable<ProxyArtifactListOverview>
         {
             private readonly ProxyArtifact _client;
             private readonly string _subscriptionId;
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.HybridNetwork
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetProxyArtifactsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProxyArtifact client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.HybridNetwork
             /// <param name="artifactStoreName"> The name of the artifact store. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProxyArtifactsCollectionResultOfT(ProxyArtifact client, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(ProxyArtifact client, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -48,10 +48,10 @@ namespace Azure.ResourceManager.HybridNetwork
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetProxyArtifactsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetProxyArtifactsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ProxyArtifactListOverview>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.HybridNetwork
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProxyArtifactsRequest(nextLink, _subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _context) : _client.CreateGetProxyArtifactsRequest(_subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.HybridNetwork
             }
         }
 
-        internal partial class GetProxyArtifactsAsyncCollectionResultOfT : AsyncPageable<ProxyArtifactListOverview>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<ProxyArtifactListOverview>
         {
             private readonly ProxyArtifact _client;
             private readonly string _subscriptionId;
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.HybridNetwork
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetProxyArtifactsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProxyArtifact client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.HybridNetwork
             /// <param name="artifactStoreName"> The name of the artifact store. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProxyArtifactsAsyncCollectionResultOfT(ProxyArtifact client, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(ProxyArtifact client, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -122,10 +122,10 @@ namespace Azure.ResourceManager.HybridNetwork
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetProxyArtifactsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetProxyArtifactsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ProxyArtifactListOverview>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.HybridNetwork
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProxyArtifactsRequest(nextLink, _subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _context) : _client.CreateGetProxyArtifactsRequest(_subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.HybridNetwork
             }
         }
 
-        internal partial class GetProxyArtifactVersionsCollectionResultOfT : Pageable<ProxyArtifactVersionsListOverview>
+        internal partial class ProxyArtifactGetCollectionResultOfT : Pageable<ProxyArtifactVersionsListOverview>
         {
             private readonly ProxyArtifact _client;
             private readonly string _subscriptionId;
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.HybridNetwork
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetProxyArtifactVersionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ProxyArtifactGetCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProxyArtifact client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.HybridNetwork
             /// <param name="artifactName"> The name of the artifact. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProxyArtifactVersionsCollectionResultOfT(ProxyArtifact client, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ProxyArtifactGetCollectionResultOfT(ProxyArtifact client, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -216,10 +216,10 @@ namespace Azure.ResourceManager.HybridNetwork
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetProxyArtifactVersionsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ProxyArtifactGetCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetProxyArtifactVersionsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of ProxyArtifactGetCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ProxyArtifactVersionsListOverview>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.HybridNetwork
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProxyArtifactVersionsRequest(nextLink, _subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _artifactName, _context) : _client.CreateGetProxyArtifactVersionsRequest(_subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _artifactName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextProxyArtifactGetRequest(nextLink, _subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _artifactName, _context) : _client.CreateProxyArtifactGetRequest(_subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _artifactName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.HybridNetwork
             }
         }
 
-        internal partial class GetProxyArtifactVersionsAsyncCollectionResultOfT : AsyncPageable<ProxyArtifactVersionsListOverview>
+        internal partial class ProxyArtifactGetAsyncCollectionResultOfT : AsyncPageable<ProxyArtifactVersionsListOverview>
         {
             private readonly ProxyArtifact _client;
             private readonly string _subscriptionId;
@@ -272,7 +272,7 @@ namespace Azure.ResourceManager.HybridNetwork
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetProxyArtifactVersionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ProxyArtifactGetAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProxyArtifact client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.HybridNetwork
             /// <param name="artifactName"> The name of the artifact. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProxyArtifactVersionsAsyncCollectionResultOfT(ProxyArtifact client, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ProxyArtifactGetAsyncCollectionResultOfT(ProxyArtifact client, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -293,10 +293,10 @@ namespace Azure.ResourceManager.HybridNetwork
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetProxyArtifactVersionsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ProxyArtifactGetAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetProxyArtifactVersionsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of ProxyArtifactGetAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ProxyArtifactVersionsListOverview>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.HybridNetwork
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProxyArtifactVersionsRequest(nextLink, _subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _artifactName, _context) : _client.CreateGetProxyArtifactVersionsRequest(_subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _artifactName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextProxyArtifactGetRequest(nextLink, _subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _artifactName, _context) : _client.CreateProxyArtifactGetRequest(_subscriptionId, _resourceGroupName, _publisherName, _artifactStoreName, _artifactName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

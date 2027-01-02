@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.GuestConfiguration
 {
     internal partial class GuestConfigurationAssignmentReportsVMSS
     {
-        internal partial class GetReportsCollectionResultOfT : Pageable<GuestConfigurationAssignmentReport>
+        internal partial class GuestConfigurationAssignmentReportsVMSSListCollectionResultOfT : Pageable<GuestConfigurationAssignmentReport>
         {
             private readonly GuestConfigurationAssignmentReportsVMSS _client;
             private readonly string _subscriptionId;
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetReportsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GuestConfigurationAssignmentReportsVMSSListCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The GuestConfigurationAssignmentReportsVMSS client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             /// <param name="name"> The guest configuration assignment name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetReportsCollectionResultOfT(GuestConfigurationAssignmentReportsVMSS client, string subscriptionId, string resourceGroupName, string vmssName, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GuestConfigurationAssignmentReportsVMSSListCollectionResultOfT(GuestConfigurationAssignmentReportsVMSS client, string subscriptionId, string resourceGroupName, string vmssName, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -48,10 +48,10 @@ namespace Azure.ResourceManager.GuestConfiguration
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetReportsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GuestConfigurationAssignmentReportsVMSSListCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetReportsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GuestConfigurationAssignmentReportsVMSSListCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<GuestConfigurationAssignmentReport>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetReportsRequest(nextLink, _subscriptionId, _resourceGroupName, _vmssName, _name, _context) : _client.CreateGetReportsRequest(_subscriptionId, _resourceGroupName, _vmssName, _name, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGuestConfigurationAssignmentReportsVMSSListRequest(nextLink, _subscriptionId, _resourceGroupName, _vmssName, _name, _context) : _client.CreateGuestConfigurationAssignmentReportsVMSSListRequest(_subscriptionId, _resourceGroupName, _vmssName, _name, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             }
         }
 
-        internal partial class GetReportsAsyncCollectionResultOfT : AsyncPageable<GuestConfigurationAssignmentReport>
+        internal partial class GuestConfigurationAssignmentReportsVMSSListAsyncCollectionResultOfT : AsyncPageable<GuestConfigurationAssignmentReport>
         {
             private readonly GuestConfigurationAssignmentReportsVMSS _client;
             private readonly string _subscriptionId;
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetReportsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GuestConfigurationAssignmentReportsVMSSListAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The GuestConfigurationAssignmentReportsVMSS client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             /// <param name="name"> The guest configuration assignment name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetReportsAsyncCollectionResultOfT(GuestConfigurationAssignmentReportsVMSS client, string subscriptionId, string resourceGroupName, string vmssName, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GuestConfigurationAssignmentReportsVMSSListAsyncCollectionResultOfT(GuestConfigurationAssignmentReportsVMSS client, string subscriptionId, string resourceGroupName, string vmssName, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -122,10 +122,10 @@ namespace Azure.ResourceManager.GuestConfiguration
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetReportsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GuestConfigurationAssignmentReportsVMSSListAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetReportsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GuestConfigurationAssignmentReportsVMSSListAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<GuestConfigurationAssignmentReport>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetReportsRequest(nextLink, _subscriptionId, _resourceGroupName, _vmssName, _name, _context) : _client.CreateGetReportsRequest(_subscriptionId, _resourceGroupName, _vmssName, _name, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGuestConfigurationAssignmentReportsVMSSListRequest(nextLink, _subscriptionId, _resourceGroupName, _vmssName, _name, _context) : _client.CreateGuestConfigurationAssignmentReportsVMSSListRequest(_subscriptionId, _resourceGroupName, _vmssName, _name, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

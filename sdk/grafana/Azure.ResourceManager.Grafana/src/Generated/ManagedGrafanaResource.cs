@@ -524,9 +524,9 @@ namespace Azure.ResourceManager.Grafana
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<ArmOperation> RefreshManagedPrivateEndpointAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation> RefreshAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _managedGrafanasClientDiagnostics.CreateScope("ManagedGrafanaResource.RefreshManagedPrivateEndpoint");
+            using DiagnosticScope scope = _managedGrafanasClientDiagnostics.CreateScope("ManagedGrafanaResource.Refresh");
             scope.Start();
             try
             {
@@ -534,7 +534,7 @@ namespace Azure.ResourceManager.Grafana
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _managedGrafanasRestClient.CreateRefreshManagedPrivateEndpointRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _managedGrafanasRestClient.CreateRefreshRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 GrafanaArmOperation operation = new GrafanaArmOperation(_managedGrafanasClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.AzureAsyncOperation);
                 if (waitUntil == WaitUntil.Completed)
@@ -573,9 +573,9 @@ namespace Azure.ResourceManager.Grafana
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual ArmOperation RefreshManagedPrivateEndpoint(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        public virtual ArmOperation Refresh(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _managedGrafanasClientDiagnostics.CreateScope("ManagedGrafanaResource.RefreshManagedPrivateEndpoint");
+            using DiagnosticScope scope = _managedGrafanasClientDiagnostics.CreateScope("ManagedGrafanaResource.Refresh");
             scope.Start();
             try
             {
@@ -583,7 +583,7 @@ namespace Azure.ResourceManager.Grafana
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _managedGrafanasRestClient.CreateRefreshManagedPrivateEndpointRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _managedGrafanasRestClient.CreateRefreshRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 GrafanaArmOperation operation = new GrafanaArmOperation(_managedGrafanasClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.AzureAsyncOperation);
                 if (waitUntil == WaitUntil.Completed)
@@ -871,11 +871,11 @@ namespace Azure.ResourceManager.Grafana
             }
         }
 
-        /// <summary> Gets a collection of GrafanaPrivateEndpointConnections in the <see cref="ManagedGrafanaResource"/>. </summary>
-        /// <returns> An object representing collection of GrafanaPrivateEndpointConnections and their operations over a GrafanaPrivateEndpointConnectionResource. </returns>
-        public virtual GrafanaPrivateEndpointConnectionCollection GetGrafanaPrivateEndpointConnections()
+        /// <summary> Gets a collection of PrivateEndpointConnections in the <see cref="ManagedGrafanaResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateEndpointConnections and their operations over a PrivateEndpointConnectionResource. </returns>
+        public virtual PrivateEndpointConnectionCollection GetPrivateEndpointConnections()
         {
-            return GetCachedClient(client => new GrafanaPrivateEndpointConnectionCollection(client, Id));
+            return GetCachedClient(client => new PrivateEndpointConnectionCollection(client, Id));
         }
 
         /// <summary> Get private endpoint connections. </summary>
@@ -884,11 +884,11 @@ namespace Azure.ResourceManager.Grafana
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<GrafanaPrivateEndpointConnectionResource>> GetGrafanaPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateEndpointConnectionResource>> GetPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return await GetGrafanaPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
+            return await GetPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get private endpoint connections. </summary>
@@ -897,31 +897,18 @@ namespace Azure.ResourceManager.Grafana
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<GrafanaPrivateEndpointConnectionResource> GetGrafanaPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual Response<PrivateEndpointConnectionResource> GetPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return GetGrafanaPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
+            return GetPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of GrafanaPrivateLinkResources in the <see cref="ManagedGrafanaResource"/>. </summary>
-        /// <returns> An object representing collection of GrafanaPrivateLinkResources and their operations over a GrafanaPrivateLinkResource. </returns>
-        public virtual GrafanaPrivateLinkResourceCollection GetGrafanaPrivateLinkResources()
+        /// <summary> Gets a collection of PrivateLinkResources in the <see cref="ManagedGrafanaResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateLinkResources and their operations over a PrivateLinkResource. </returns>
+        public virtual PrivateLinkResourceCollection GetPrivateLinkResources()
         {
-            return GetCachedClient(client => new GrafanaPrivateLinkResourceCollection(client, Id));
-        }
-
-        /// <summary> Get specific private link resource information for this grafana resource. </summary>
-        /// <param name="privateLinkResourceName"></param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<GrafanaPrivateLinkResource>> GetGrafanaPrivateLinkResourceAsync(string privateLinkResourceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
-
-            return await GetGrafanaPrivateLinkResources().GetAsync(privateLinkResourceName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new PrivateLinkResourceCollection(client, Id));
         }
 
         /// <summary> Get specific private link resource information for this grafana resource. </summary>
@@ -930,11 +917,24 @@ namespace Azure.ResourceManager.Grafana
         /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<GrafanaPrivateLinkResource> GetGrafanaPrivateLinkResource(string privateLinkResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateLinkResource>> GetPrivateLinkResourceAsync(string privateLinkResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
 
-            return GetGrafanaPrivateLinkResources().Get(privateLinkResourceName, cancellationToken);
+            return await GetPrivateLinkResources().GetAsync(privateLinkResourceName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Get specific private link resource information for this grafana resource. </summary>
+        /// <param name="privateLinkResourceName"></param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<PrivateLinkResource> GetPrivateLinkResource(string privateLinkResourceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
+
+            return GetPrivateLinkResources().Get(privateLinkResourceName, cancellationToken);
         }
 
         /// <summary> Gets a collection of ManagedPrivateEndpointModels in the <see cref="ManagedGrafanaResource"/>. </summary>
@@ -970,11 +970,11 @@ namespace Azure.ResourceManager.Grafana
             return GetManagedPrivateEndpointModels().Get(managedPrivateEndpointName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of GrafanaIntegrationFabrics in the <see cref="ManagedGrafanaResource"/>. </summary>
-        /// <returns> An object representing collection of GrafanaIntegrationFabrics and their operations over a GrafanaIntegrationFabricResource. </returns>
-        public virtual GrafanaIntegrationFabricCollection GetGrafanaIntegrationFabrics()
+        /// <summary> Gets a collection of IntegrationFabrics in the <see cref="ManagedGrafanaResource"/>. </summary>
+        /// <returns> An object representing collection of IntegrationFabrics and their operations over a IntegrationFabricResource. </returns>
+        public virtual IntegrationFabricCollection GetIntegrationFabrics()
         {
-            return GetCachedClient(client => new GrafanaIntegrationFabricCollection(client, Id));
+            return GetCachedClient(client => new IntegrationFabricCollection(client, Id));
         }
 
         /// <summary> Get a IntegrationFabric. </summary>
@@ -983,11 +983,11 @@ namespace Azure.ResourceManager.Grafana
         /// <exception cref="ArgumentNullException"> <paramref name="integrationFabricName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="integrationFabricName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<GrafanaIntegrationFabricResource>> GetGrafanaIntegrationFabricAsync(string integrationFabricName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<IntegrationFabricResource>> GetIntegrationFabricAsync(string integrationFabricName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(integrationFabricName, nameof(integrationFabricName));
 
-            return await GetGrafanaIntegrationFabrics().GetAsync(integrationFabricName, cancellationToken).ConfigureAwait(false);
+            return await GetIntegrationFabrics().GetAsync(integrationFabricName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a IntegrationFabric. </summary>
@@ -996,11 +996,11 @@ namespace Azure.ResourceManager.Grafana
         /// <exception cref="ArgumentNullException"> <paramref name="integrationFabricName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="integrationFabricName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<GrafanaIntegrationFabricResource> GetGrafanaIntegrationFabric(string integrationFabricName, CancellationToken cancellationToken = default)
+        public virtual Response<IntegrationFabricResource> GetIntegrationFabric(string integrationFabricName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(integrationFabricName, nameof(integrationFabricName));
 
-            return GetGrafanaIntegrationFabrics().Get(integrationFabricName, cancellationToken);
+            return GetIntegrationFabrics().Get(integrationFabricName, cancellationToken);
         }
     }
 }

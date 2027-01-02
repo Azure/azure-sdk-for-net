@@ -131,8 +131,8 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            ComponentStatus? status = default;
-            ComponentKubernetesResources resources = default;
+            Status? status = default;
+            Resources resources = default;
             DateTimeOffset? nextExpectedUpdateOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    status = new ComponentStatus(prop.Value.GetString());
+                    status = new Status(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("resources"u8))
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    resources = ComponentKubernetesResources.DeserializeComponentKubernetesResources(prop.Value, options);
+                    resources = Resources.DeserializeResources(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("nextExpectedUpdateAt"u8))

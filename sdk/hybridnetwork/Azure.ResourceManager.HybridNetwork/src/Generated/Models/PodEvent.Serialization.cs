@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 throw new FormatException($"The model {nameof(PodEvent)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(EventType))
+            if (Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(EventType.Value.ToString());
+                writer.WriteStringValue(Type.Value.ToString());
             }
             if (Optional.IsDefined(Reason))
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            PodEventType? eventType = default;
+            PodEventType? @type = default;
             string reason = default;
             string message = default;
             DateTimeOffset? lastSeenOn = default;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    eventType = new PodEventType(prop.Value.GetString());
+                    @type = new PodEventType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("reason"u8))
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PodEvent(eventType, reason, message, lastSeenOn, additionalBinaryDataProperties);
+            return new PodEvent(@type, reason, message, lastSeenOn, additionalBinaryDataProperties);
         }
     }
 }

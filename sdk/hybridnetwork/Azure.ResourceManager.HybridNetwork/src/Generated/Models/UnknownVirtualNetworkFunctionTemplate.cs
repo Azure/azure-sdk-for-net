@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Initializes a new instance of <see cref="UnknownVirtualNetworkFunctionTemplate"/>. </summary>
         /// <param name="nfviType"> The network function type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVirtualNetworkFunctionTemplate(VirtualNetworkFunctionNfviType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(nfviType != default ? nfviType : "unknown", additionalBinaryDataProperties)
+        internal UnknownVirtualNetworkFunctionTemplate(VirtualNetworkFunctionNFVIType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(nfviType != default ? nfviType : "unknown", additionalBinaryDataProperties)
         {
         }
     }

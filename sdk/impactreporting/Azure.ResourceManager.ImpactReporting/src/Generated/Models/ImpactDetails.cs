@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.ImpactReporting;
 
 namespace Azure.ResourceManager.ImpactReporting.Models
@@ -23,7 +22,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="startsOn"> Time at which impact was started according to reported impact. </param>
         /// <param name="impactId"> Azure Id of the impact. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="impactedResourceId"/> or <paramref name="impactId"/> is null. </exception>
-        public ImpactDetails(ResourceIdentifier impactedResourceId, DateTimeOffset startsOn, ResourceIdentifier impactId)
+        public ImpactDetails(string impactedResourceId, DateTimeOffset startsOn, string impactId)
         {
             Argument.AssertNotNull(impactedResourceId, nameof(impactedResourceId));
             Argument.AssertNotNull(impactId, nameof(impactId));
@@ -39,7 +38,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         /// <param name="endsOn"> Time at which impact was ended according to reported impact. </param>
         /// <param name="impactId"> Azure Id of the impact. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImpactDetails(ResourceIdentifier impactedResourceId, DateTimeOffset startsOn, DateTimeOffset? endsOn, ResourceIdentifier impactId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImpactDetails(string impactedResourceId, DateTimeOffset startsOn, DateTimeOffset? endsOn, string impactId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ImpactedResourceId = impactedResourceId;
             StartsOn = startsOn;
@@ -49,7 +48,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         }
 
         /// <summary> List of impacted Azure resources. </summary>
-        public ResourceIdentifier ImpactedResourceId { get; set; }
+        public string ImpactedResourceId { get; set; }
 
         /// <summary> Time at which impact was started according to reported impact. </summary>
         public DateTimeOffset StartsOn { get; set; }
@@ -58,6 +57,6 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         public DateTimeOffset? EndsOn { get; set; }
 
         /// <summary> Azure Id of the impact. </summary>
-        public ResourceIdentifier ImpactId { get; set; }
+        public string ImpactId { get; set; }
     }
 }
