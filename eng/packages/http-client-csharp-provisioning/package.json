@@ -70,7 +70,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "~26.0.1",
     "@types/pluralize": "^0.0.33",
-    "@typespec/compiler": "1.18.0",
+    "@typespec/compiler": "1.19.0",
     "@typespec/events": "0.88.0",
     "@typespec/http": "1.18.0",
     "@typespec/openapi": "1.18.0",
