@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.PlanetaryComputer.Mocking
         {
         }
 
-        /// <summary> Gets a collection of PlanetaryComputerGeoCatalogs in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of PlanetaryComputerGeoCatalogs and their operations over a PlanetaryComputerGeoCatalogResource. </returns>
-        public virtual PlanetaryComputerGeoCatalogCollection GetPlanetaryComputerGeoCatalogs()
+        /// <summary> Gets a collection of GeoCatalogs in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of GeoCatalogs and their operations over a GeoCatalogResource. </returns>
+        public virtual GeoCatalogCollection GetGeoCatalogs()
         {
-            return GetCachedClient(client => new PlanetaryComputerGeoCatalogCollection(client, Id));
+            return GetCachedClient(client => new GeoCatalogCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.PlanetaryComputer.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="catalogName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="catalogName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<PlanetaryComputerGeoCatalogResource>> GetPlanetaryComputerGeoCatalogAsync(string catalogName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<GeoCatalogResource>> GetGeoCatalogAsync(string catalogName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
 
-            return await GetPlanetaryComputerGeoCatalogs().GetAsync(catalogName, cancellationToken).ConfigureAwait(false);
+            return await GetGeoCatalogs().GetAsync(catalogName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.PlanetaryComputer.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="catalogName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="catalogName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<PlanetaryComputerGeoCatalogResource> GetPlanetaryComputerGeoCatalog(string catalogName, CancellationToken cancellationToken = default)
+        public virtual Response<GeoCatalogResource> GetGeoCatalog(string catalogName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
 
-            return GetPlanetaryComputerGeoCatalogs().Get(catalogName, cancellationToken);
+            return GetGeoCatalogs().Get(catalogName, cancellationToken);
         }
     }
 }

@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.Playwright
             return message;
         }
 
-        internal HttpMessage CreateCheckPlaywrightNameAvailabilityRequest(Guid subscriptionId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCheckNameAvailabilityRequest(Guid subscriptionId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

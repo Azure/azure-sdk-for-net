@@ -182,14 +182,30 @@ namespace Azure.ResourceManager.PowerBIDedicated.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CapacitySku"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CapacitySku> GetSkusCapacitiesAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SkuEnumerationForNewResourceResult>> GetSkusAsync(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = CapacitiesClientDiagnostics.CreateScope("MockablePowerBIDedicatedSubscriptionResource.GetSkus");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new Capacities.GetSkusCapacitiesAsyncCollectionResultOfT(CapacitiesRestClient, Id.SubscriptionId, context, "MockablePowerBIDedicatedSubscriptionResource.GetSkusCapacities");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = CapacitiesRestClient.CreateGetSkusRequest(Id.SubscriptionId, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<SkuEnumerationForNewResourceResult> response = Response.FromValue(SkuEnumerationForNewResourceResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -210,14 +226,30 @@ namespace Azure.ResourceManager.PowerBIDedicated.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CapacitySku"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CapacitySku> GetSkusCapacities(CancellationToken cancellationToken = default)
+        public virtual Response<SkuEnumerationForNewResourceResult> GetSkus(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = CapacitiesClientDiagnostics.CreateScope("MockablePowerBIDedicatedSubscriptionResource.GetSkus");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new Capacities.GetSkusCapacitiesCollectionResultOfT(CapacitiesRestClient, Id.SubscriptionId, context, "MockablePowerBIDedicatedSubscriptionResource.GetSkusCapacities");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = CapacitiesRestClient.CreateGetSkusRequest(Id.SubscriptionId, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<SkuEnumerationForNewResourceResult> response = Response.FromValue(SkuEnumerationForNewResourceResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -240,12 +272,14 @@ namespace Azure.ResourceManager.PowerBIDedicated.Mocking
         /// <param name="location"> The location name. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CheckCapacityNameAvailabilityResult>> CheckNameAvailabilityCapacityAsync(AzureLocation location, CheckCapacityNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<CheckCapacityNameAvailabilityResult>> CheckNameAvailabilityAsync(string location, CheckCapacityNameAvailabilityParameters content, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = CapacitiesClientDiagnostics.CreateScope("MockablePowerBIDedicatedSubscriptionResource.CheckNameAvailabilityCapacity");
+            using DiagnosticScope scope = CapacitiesClientDiagnostics.CreateScope("MockablePowerBIDedicatedSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -253,7 +287,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CapacitiesRestClient.CreateCheckNameAvailabilityCapacityRequest(Id.SubscriptionId, location, CheckCapacityNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CapacitiesRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, location, CheckCapacityNameAvailabilityParameters.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<CheckCapacityNameAvailabilityResult> response = Response.FromValue(CheckCapacityNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -289,12 +323,14 @@ namespace Azure.ResourceManager.PowerBIDedicated.Mocking
         /// <param name="location"> The location name. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<CheckCapacityNameAvailabilityResult> CheckNameAvailabilityCapacity(AzureLocation location, CheckCapacityNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<CheckCapacityNameAvailabilityResult> CheckNameAvailability(string location, CheckCapacityNameAvailabilityParameters content, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = CapacitiesClientDiagnostics.CreateScope("MockablePowerBIDedicatedSubscriptionResource.CheckNameAvailabilityCapacity");
+            using DiagnosticScope scope = CapacitiesClientDiagnostics.CreateScope("MockablePowerBIDedicatedSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -302,7 +338,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CapacitiesRestClient.CreateCheckNameAvailabilityCapacityRequest(Id.SubscriptionId, location, CheckCapacityNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CapacitiesRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, location, CheckCapacityNameAvailabilityParameters.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<CheckCapacityNameAvailabilityResult> response = Response.FromValue(CheckCapacityNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)

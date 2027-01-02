@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Peering.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (RoutingPreferenceUnbilledPrefix item in Value)
+            foreach (RpUnbilledPrefix item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Peering.Models
             {
                 return null;
             }
-            IList<RoutingPreferenceUnbilledPrefix> value = default;
+            IList<RpUnbilledPrefix> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<RoutingPreferenceUnbilledPrefix> array = new List<RoutingPreferenceUnbilledPrefix>();
+                    List<RpUnbilledPrefix> array = new List<RpUnbilledPrefix>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RoutingPreferenceUnbilledPrefix.DeserializeRoutingPreferenceUnbilledPrefix(item, options));
+                        array.Add(RpUnbilledPrefix.DeserializeRpUnbilledPrefix(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Peering.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RpUnbilledPrefixListResult(value ?? new ChangeTrackingList<RoutingPreferenceUnbilledPrefix>(), nextLink, additionalBinaryDataProperties);
+            return new RpUnbilledPrefixListResult(value ?? new ChangeTrackingList<RpUnbilledPrefix>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

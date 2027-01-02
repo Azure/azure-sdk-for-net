@@ -23,10 +23,10 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="PortalServicesCopilot.PortalServicesCopilotSettingData"/> instance for mocking. </returns>
-        public static PortalServicesCopilotSettingData PortalServicesCopilotSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PortalServicesCopilotSettingsProperties properties = default)
+        /// <returns> A new <see cref="PortalServicesCopilot.CopilotSettingsResourceData"/> instance for mocking. </returns>
+        public static CopilotSettingsResourceData CopilotSettingsResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CopilotSettingsProperties properties = default)
         {
-            return new PortalServicesCopilotSettingData(
+            return new CopilotSettingsResourceData(
                 id,
                 name,
                 resourceType,
@@ -36,19 +36,19 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Models
         }
 
         /// <summary> The Copilot Settings properties. </summary>
-        /// <param name="isAccessControlEnabled"> Boolean indicating if role-based access control is enabled for copilot in this tenant. </param>
+        /// <param name="accessControlEnabled"> Boolean indicating if role-based access control is enabled for copilot in this tenant. </param>
         /// <param name="provisioningState"> The status of the last provisioning operation performed on the resource. </param>
-        /// <returns> A new <see cref="Models.PortalServicesCopilotSettingsProperties"/> instance for mocking. </returns>
-        public static PortalServicesCopilotSettingsProperties PortalServicesCopilotSettingsProperties(bool isAccessControlEnabled = default, PortalServicesResourceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.CopilotSettingsProperties"/> instance for mocking. </returns>
+        public static CopilotSettingsProperties CopilotSettingsProperties(bool accessControlEnabled = default, ResourceProvisioningState? provisioningState = default)
         {
-            return new PortalServicesCopilotSettingsProperties(isAccessControlEnabled, provisioningState, default);
+            return new CopilotSettingsProperties(accessControlEnabled, provisioningState, default);
         }
 
-        /// <param name="isAccessControlEnabled"> Boolean indicating if role-based access control is enabled for copilot in this tenant. </param>
-        /// <returns> A new <see cref="Models.PortalServicesCopilotSettingPatch"/> instance for mocking. </returns>
-        public static PortalServicesCopilotSettingPatch PortalServicesCopilotSettingPatch(bool? isAccessControlEnabled = default)
+        /// <param name="accessControlEnabled"> Boolean indicating if role-based access control is enabled for copilot in this tenant. </param>
+        /// <returns> A new <see cref="Models.CopilotSettingsResourcePatch"/> instance for mocking. </returns>
+        public static CopilotSettingsResourcePatch CopilotSettingsResourcePatch(bool? accessControlEnabled = default)
         {
-            return new PortalServicesCopilotSettingPatch(isAccessControlEnabled is null ? default : new PortalServicesCopilotSettingUpdateProperties(isAccessControlEnabled, default), default);
+            return new CopilotSettingsResourcePatch(accessControlEnabled is null ? default : new CopilotSettingsResourceUpdateProperties(accessControlEnabled, default), default);
         }
     }
 }

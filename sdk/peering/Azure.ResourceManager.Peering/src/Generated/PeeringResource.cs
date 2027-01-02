@@ -219,12 +219,12 @@ namespace Azure.ResourceManager.Peering
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="patch"> The resource tags. </param>
+        /// <param name="tags"> The resource tags. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<PeeringResource>> UpdateAsync(PeeringResourceTagsPatch patch, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
+        public virtual async Task<Response<PeeringResource>> UpdateAsync(ResourceTags tags, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(patch, nameof(patch));
+            Argument.AssertNotNull(tags, nameof(tags));
 
             using DiagnosticScope scope = _peeringsClientDiagnostics.CreateScope("PeeringResource.Update");
             scope.Start();
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.Peering
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _peeringsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, PeeringResourceTagsPatch.ToRequestContent(patch), context);
+                HttpMessage message = _peeringsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ResourceTags.ToRequestContent(tags), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<PeeringData> response = Response.FromValue(PeeringData.FromResponse(result), result);
                 if (response.Value == null)
@@ -271,12 +271,12 @@ namespace Azure.ResourceManager.Peering
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="patch"> The resource tags. </param>
+        /// <param name="tags"> The resource tags. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<PeeringResource> Update(PeeringResourceTagsPatch patch, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
+        public virtual Response<PeeringResource> Update(ResourceTags tags, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(patch, nameof(patch));
+            Argument.AssertNotNull(tags, nameof(tags));
 
             using DiagnosticScope scope = _peeringsClientDiagnostics.CreateScope("PeeringResource.Update");
             scope.Start();
@@ -286,7 +286,7 @@ namespace Azure.ResourceManager.Peering
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _peeringsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, PeeringResourceTagsPatch.ToRequestContent(patch), context);
+                HttpMessage message = _peeringsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ResourceTags.ToRequestContent(tags), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<PeeringData> response = Response.FromValue(PeeringData.FromResponse(result), result);
                 if (response.Value == null)
@@ -427,21 +427,21 @@ namespace Azure.ResourceManager.Peering
         /// </summary>
         /// <param name="consolidate"> Flag to enable consolidation prefixes. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="RoutingPreferenceUnbilledPrefix"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<RoutingPreferenceUnbilledPrefix> GetRpUnbilledPrefixesAsync(bool? consolidate = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="RpUnbilledPrefix"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<RpUnbilledPrefix> GetAllAsync(bool? consolidate = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new RpUnbilledPrefixes.GetRpUnbilledPrefixesAsyncCollectionResultOfT(
+            return new RpUnbilledPrefixes.GetAllAsyncCollectionResultOfT(
                 _rpUnbilledPrefixesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Name,
                 consolidate,
                 context,
-                "PeeringResource.GetRpUnbilledPrefixes");
+                "PeeringResource.GetAll");
         }
 
         /// <summary>
@@ -467,21 +467,21 @@ namespace Azure.ResourceManager.Peering
         /// </summary>
         /// <param name="consolidate"> Flag to enable consolidation prefixes. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="RoutingPreferenceUnbilledPrefix"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<RoutingPreferenceUnbilledPrefix> GetRpUnbilledPrefixes(bool? consolidate = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="RpUnbilledPrefix"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<RpUnbilledPrefix> GetAll(bool? consolidate = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new RpUnbilledPrefixes.GetRpUnbilledPrefixesCollectionResultOfT(
+            return new RpUnbilledPrefixes.GetAllCollectionResultOfT(
                 _rpUnbilledPrefixesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Name,
                 consolidate,
                 context,
-                "PeeringResource.GetRpUnbilledPrefixes");
+                "PeeringResource.GetAll");
         }
 
         /// <summary>
@@ -512,13 +512,13 @@ namespace Azure.ResourceManager.Peering
         /// <param name="skipToken"> The optional page continuation token that is used in the event of paginated result. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringReceivedRoute"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PeeringReceivedRoute> GetReceivedRoutesAsync(string prefix = default, string asPath = default, string originAsValidationState = default, string rpkiValidationState = default, string skipToken = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<PeeringReceivedRoute> GetByPeeringAsync(string prefix = default, string asPath = default, string originAsValidationState = default, string rpkiValidationState = default, string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new ReceivedRoutes.GetReceivedRoutesAsyncCollectionResultOfT(
+            return new ReceivedRoutes.GetByPeeringAsyncCollectionResultOfT(
                 _receivedRoutesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.Peering
                 rpkiValidationState,
                 skipToken,
                 context,
-                "PeeringResource.GetReceivedRoutes");
+                "PeeringResource.GetByPeering");
         }
 
         /// <summary>
@@ -560,13 +560,13 @@ namespace Azure.ResourceManager.Peering
         /// <param name="skipToken"> The optional page continuation token that is used in the event of paginated result. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringReceivedRoute"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PeeringReceivedRoute> GetReceivedRoutes(string prefix = default, string asPath = default, string originAsValidationState = default, string rpkiValidationState = default, string skipToken = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<PeeringReceivedRoute> GetByPeering(string prefix = default, string asPath = default, string originAsValidationState = default, string rpkiValidationState = default, string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new ReceivedRoutes.GetReceivedRoutesCollectionResultOfT(
+            return new ReceivedRoutes.GetByPeeringCollectionResultOfT(
                 _receivedRoutesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -577,7 +577,7 @@ namespace Azure.ResourceManager.Peering
                 rpkiValidationState,
                 skipToken,
                 context,
-                "PeeringResource.GetReceivedRoutes");
+                "PeeringResource.GetByPeering");
         }
 
         /// <summary> Add a tag to the current resource. </summary>
@@ -611,7 +611,7 @@ namespace Azure.ResourceManager.Peering
                 else
                 {
                     PeeringData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    PeeringResourceTagsPatch patch = new PeeringResourceTagsPatch();
+                    ResourceTags patch = new ResourceTags();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -659,7 +659,7 @@ namespace Azure.ResourceManager.Peering
                 else
                 {
                     PeeringData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    PeeringResourceTagsPatch patch = new PeeringResourceTagsPatch();
+                    ResourceTags patch = new ResourceTags();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -705,7 +705,7 @@ namespace Azure.ResourceManager.Peering
                 else
                 {
                     PeeringData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    PeeringResourceTagsPatch patch = new PeeringResourceTagsPatch();
+                    ResourceTags patch = new ResourceTags();
                     patch.Tags.ReplaceWith(tags);
                     Response<PeeringResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -747,7 +747,7 @@ namespace Azure.ResourceManager.Peering
                 else
                 {
                     PeeringData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    PeeringResourceTagsPatch patch = new PeeringResourceTagsPatch();
+                    ResourceTags patch = new ResourceTags();
                     patch.Tags.ReplaceWith(tags);
                     Response<PeeringResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -789,7 +789,7 @@ namespace Azure.ResourceManager.Peering
                 else
                 {
                     PeeringData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    PeeringResourceTagsPatch patch = new PeeringResourceTagsPatch();
+                    ResourceTags patch = new ResourceTags();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -835,7 +835,7 @@ namespace Azure.ResourceManager.Peering
                 else
                 {
                     PeeringData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    PeeringResourceTagsPatch patch = new PeeringResourceTagsPatch();
+                    ResourceTags patch = new ResourceTags();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);

@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.Peering;
 
 namespace Azure.ResourceManager.Peering.Models
@@ -85,10 +84,10 @@ namespace Azure.ResourceManager.Peering.Models
                 writer.WritePropertyName("exchange"u8);
                 writer.WriteObjectValue(Exchange, options);
             }
-            if (Optional.IsDefined(PeeringLocationValue))
+            if (Optional.IsDefined(PeeringLocation))
             {
                 writer.WritePropertyName("peeringLocation"u8);
-                writer.WriteStringValue(PeeringLocationValue);
+                writer.WriteStringValue(PeeringLocation);
             }
             if (Optional.IsDefined(Country))
             {
@@ -98,7 +97,7 @@ namespace Azure.ResourceManager.Peering.Models
             if (Optional.IsDefined(AzureRegion))
             {
                 writer.WritePropertyName("azureRegion"u8);
-                writer.WriteStringValue(AzureRegion.Value);
+                writer.WriteStringValue(AzureRegion);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -142,11 +141,11 @@ namespace Azure.ResourceManager.Peering.Models
             {
                 return null;
             }
-            DirectPeeringLocationProperties direct = default;
+            PeeringLocationPropertiesDirect direct = default;
             PeeringLocationPropertiesExchange exchange = default;
-            string peeringLocationValue = default;
+            string peeringLocation = default;
             string country = default;
-            AzureLocation? azureRegion = default;
+            string azureRegion = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -156,7 +155,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    direct = DirectPeeringLocationProperties.DeserializeDirectPeeringLocationProperties(prop.Value, options);
+                    direct = PeeringLocationPropertiesDirect.DeserializePeeringLocationPropertiesDirect(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("exchange"u8))
@@ -170,7 +169,7 @@ namespace Azure.ResourceManager.Peering.Models
                 }
                 if (prop.NameEquals("peeringLocation"u8))
                 {
-                    peeringLocationValue = prop.Value.GetString();
+                    peeringLocation = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("country"u8))
@@ -180,11 +179,7 @@ namespace Azure.ResourceManager.Peering.Models
                 }
                 if (prop.NameEquals("azureRegion"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    azureRegion = new AzureLocation(prop.Value.GetString());
+                    azureRegion = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -195,7 +190,7 @@ namespace Azure.ResourceManager.Peering.Models
             return new PeeringLocationProperties(
                 direct,
                 exchange,
-                peeringLocationValue,
+                peeringLocation,
                 country,
                 azureRegion,
                 additionalBinaryDataProperties);

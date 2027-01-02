@@ -7,8 +7,8 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.OnlineExperimentation;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.OnlineExperimentation.Models
 {
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
         /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateEndpointConnectionProperties(IReadOnlyList<string> groupIds, SubResource privateEndpoint, OnlineExperimentationPrivateLinkServiceConnectionState privateLinkServiceConnectionState, OnlineExperimentationPrivateEndpointConnectionProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PrivateEndpointConnectionProperties(IReadOnlyList<string> groupIds, PrivateEndpoint privateEndpoint, OnlineExperimentationPrivateLinkServiceConnectionState privateLinkServiceConnectionState, OnlineExperimentationPrivateEndpointConnectionProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             GroupIds = groupIds;
             PrivateEndpoint = privateEndpoint;
@@ -48,12 +48,21 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
         public IReadOnlyList<string> GroupIds { get; }
 
         /// <summary> The private endpoint resource. </summary>
-        public SubResource PrivateEndpoint { get; set; }
+        internal PrivateEndpoint PrivateEndpoint { get; set; }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
         public OnlineExperimentationPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState { get; set; }
 
         /// <summary> The provisioning state of the private endpoint connection resource. </summary>
         public OnlineExperimentationPrivateEndpointConnectionProvisioningState? ProvisioningState { get; }
+
+        /// <summary> The resource identifier of the private endpoint. </summary>
+        public ResourceIdentifier PrivateEndpointId
+        {
+            get
+            {
+                return PrivateEndpoint is null ? default : PrivateEndpoint.Id;
+            }
+        }
     }
 }

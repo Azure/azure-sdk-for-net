@@ -22,10 +22,10 @@ namespace Azure.ResourceManager.Peering.Models
         /// <summary> Class for CheckServiceProviderAvailabilityInput. </summary>
         /// <param name="peeringServiceLocation"> Gets or sets the peering service location. </param>
         /// <param name="peeringServiceProvider"> Gets or sets the peering service provider. </param>
-        /// <returns> A new <see cref="Models.CheckPeeringServiceProviderAvailabilityContent"/> instance for mocking. </returns>
-        public static CheckPeeringServiceProviderAvailabilityContent CheckPeeringServiceProviderAvailabilityContent(string peeringServiceLocation = default, string peeringServiceProvider = default)
+        /// <returns> A new <see cref="Models.CheckServiceProviderAvailabilityInput"/> instance for mocking. </returns>
+        public static CheckServiceProviderAvailabilityInput CheckServiceProviderAvailabilityInput(string peeringServiceLocation = default, string peeringServiceProvider = default)
         {
-            return new CheckPeeringServiceProviderAvailabilityContent(peeringServiceLocation, peeringServiceProvider, default);
+            return new CheckServiceProviderAvailabilityInput(peeringServiceLocation, peeringServiceProvider, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="validationState"> The validation state of the ASN associated with the peer. </param>
         /// <param name="errorMessage"> The error message for the validation state. </param>
         /// <returns> A new <see cref="Peering.PeerAsnData"/> instance for mocking. </returns>
-        public static PeerAsnData PeerAsnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? peerAsn = default, IEnumerable<PeerAsnContactDetail> peerContactDetail = default, string peerName = default, PeerAsnValidationState? validationState = default, string errorMessage = default)
+        public static PeerAsnData PeerAsnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? peerAsn = default, IEnumerable<ContactDetail> peerContactDetail = default, string peerName = default, ValidationState? validationState = default, string errorMessage = default)
         {
             return new PeerAsnData(
                 id,
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Peering.Models
                 systemData,
                 peerAsn is null && peerContactDetail is null && peerName is null && validationState is null && errorMessage is null ? default : new PeerAsnProperties(
                     peerAsn,
-                    (peerContactDetail ?? new ChangeTrackingList<PeerAsnContactDetail>()).ToList(),
+                    (peerContactDetail ?? new ChangeTrackingList<ContactDetail>()).ToList(),
                     peerName,
                     validationState,
                     errorMessage,
@@ -59,10 +59,10 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="role"> The role of the contact. </param>
         /// <param name="email"> The e-mail address of the contact. </param>
         /// <param name="phone"> The phone number of the contact. </param>
-        /// <returns> A new <see cref="Models.PeerAsnContactDetail"/> instance for mocking. </returns>
-        public static PeerAsnContactDetail PeerAsnContactDetail(PeeringRole? role = default, string email = default, string phone = default)
+        /// <returns> A new <see cref="Models.ContactDetail"/> instance for mocking. </returns>
+        public static ContactDetail ContactDetail(Role? role = default, string email = default, string phone = default)
         {
-            return new PeerAsnContactDetail(role, email, phone, default);
+            return new ContactDetail(role, email, phone, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="sku"> The SKU that defines the tier and kind of the peering. </param>
         /// <param name="kind"> The kind of the peering. </param>
         /// <returns> A new <see cref="Peering.PeeringData"/> instance for mocking. </returns>
-        public static PeeringData PeeringData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DirectPeeringProperties direct = default, ExchangePeeringProperties exchange = default, IEnumerable<PeeringConnectivityProbe> connectivityProbes = default, string peeringLocation = default, PeeringProvisioningState? provisioningState = default, PeeringSku sku = default, PeeringKind kind = default)
+        public static PeeringData PeeringData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PeeringPropertiesDirect direct = default, PeeringPropertiesExchange exchange = default, IEnumerable<ConnectivityProbe> connectivityProbes = default, string peeringLocation = default, ProvisioningState? provisioningState = default, PeeringSku sku = default, PeeringKind kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.Peering.Models
                 direct is null && exchange is null && connectivityProbes is null && peeringLocation is null && provisioningState is null ? default : new PeeringProperties(
                     direct,
                     exchange,
-                    (connectivityProbes ?? new ChangeTrackingList<PeeringConnectivityProbe>()).ToList(),
+                    (connectivityProbes ?? new ChangeTrackingList<ConnectivityProbe>()).ToList(),
                     peeringLocation,
                     provisioningState,
                     default),
@@ -102,17 +102,16 @@ namespace Azure.ResourceManager.Peering.Models
                 default);
         }
 
-        /// <summary> The properties that define a direct peering. </summary>
         /// <param name="connections"> The set of connections that constitute a direct peering. </param>
         /// <param name="useForPeeringService"> The flag that indicates whether or not the peering is used for peering service. </param>
-        /// <param name="peerAsnId"> The reference of the peer ASN. </param>
+        /// <param name="peerAsnId"> The identifier of the referenced resource. </param>
         /// <param name="directPeeringType"> The type of direct peering. </param>
-        /// <returns> A new <see cref="Models.DirectPeeringProperties"/> instance for mocking. </returns>
-        public static DirectPeeringProperties DirectPeeringProperties(IEnumerable<PeeringDirectConnection> connections = default, bool? useForPeeringService = default, ResourceIdentifier peerAsnId = default, DirectPeeringType? directPeeringType = default)
+        /// <returns> A new <see cref="Models.PeeringPropertiesDirect"/> instance for mocking. </returns>
+        public static PeeringPropertiesDirect PeeringPropertiesDirect(IEnumerable<DirectConnection> connections = default, bool? useForPeeringService = default, string peerAsnId = default, DirectPeeringType? directPeeringType = default)
         {
-            connections ??= new ChangeTrackingList<PeeringDirectConnection>();
+            connections ??= new ChangeTrackingList<DirectConnection>();
 
-            return new DirectPeeringProperties((connections ?? new ChangeTrackingList<PeeringDirectConnection>()).ToList(), useForPeeringService, peerAsnId, directPeeringType, default);
+            return new PeeringPropertiesDirect((connections ?? new ChangeTrackingList<DirectConnection>()).ToList(), useForPeeringService, peerAsnId is null ? default : new SubResource(peerAsnId, default), directPeeringType, default);
         }
 
         /// <summary> The properties that define a direct connection. </summary>
@@ -126,10 +125,10 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="bgpSession"> The BGP session associated with the connection. </param>
         /// <param name="connectionIdentifier"> The unique identifier (GUID) for the connection. </param>
         /// <param name="errorMessage"> The error message related to the connection state, if any. </param>
-        /// <returns> A new <see cref="Models.PeeringDirectConnection"/> instance for mocking. </returns>
-        public static PeeringDirectConnection PeeringDirectConnection(int? bandwidthInMbps = default, int? provisionedBandwidthInMbps = default, PeeringSessionAddressProvider? sessionAddressProvider = default, bool? useForPeeringService = default, string microsoftTrackingId = default, int? peeringDBFacilityId = default, PeeringConnectionState? connectionState = default, PeeringBgpSession bgpSession = default, string connectionIdentifier = default, string errorMessage = default)
+        /// <returns> A new <see cref="Models.DirectConnection"/> instance for mocking. </returns>
+        public static DirectConnection DirectConnection(int? bandwidthInMbps = default, int? provisionedBandwidthInMbps = default, SessionAddressProvider? sessionAddressProvider = default, bool? useForPeeringService = default, string microsoftTrackingId = default, int? peeringDBFacilityId = default, ConnectionState? connectionState = default, BgpSession bgpSession = default, string connectionIdentifier = default, string errorMessage = default)
         {
-            return new PeeringDirectConnection(
+            return new DirectConnection(
                 bandwidthInMbps,
                 provisionedBandwidthInMbps,
                 sessionAddressProvider,
@@ -155,10 +154,10 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="maxPrefixesAdvertisedV4"> The maximum number of prefixes advertised over the IPv4 session. </param>
         /// <param name="maxPrefixesAdvertisedV6"> The maximum number of prefixes advertised over the IPv6 session. </param>
         /// <param name="md5AuthenticationKey"> The MD5 authentication key of the session. </param>
-        /// <returns> A new <see cref="Models.PeeringBgpSession"/> instance for mocking. </returns>
-        public static PeeringBgpSession PeeringBgpSession(string sessionPrefixV4 = default, string sessionPrefixV6 = default, IPAddress microsoftSessionIPv4Address = default, IPAddress microsoftSessionIPv6Address = default, IPAddress peerSessionIPv4Address = default, IPAddress peerSessionIPv6Address = default, PeeringSessionStateV4? sessionStateV4 = default, PeeringSessionStateV6? sessionStateV6 = default, int? maxPrefixesAdvertisedV4 = default, int? maxPrefixesAdvertisedV6 = default, string md5AuthenticationKey = default)
+        /// <returns> A new <see cref="Models.BgpSession"/> instance for mocking. </returns>
+        public static BgpSession BgpSession(string sessionPrefixV4 = default, string sessionPrefixV6 = default, string microsoftSessionIPv4Address = default, string microsoftSessionIPv6Address = default, string peerSessionIPv4Address = default, string peerSessionIPv6Address = default, SessionStateV4? sessionStateV4 = default, SessionStateV6? sessionStateV6 = default, int? maxPrefixesAdvertisedV4 = default, int? maxPrefixesAdvertisedV6 = default, string md5AuthenticationKey = default)
         {
-            return new PeeringBgpSession(
+            return new BgpSession(
                 sessionPrefixV4,
                 sessionPrefixV6,
                 microsoftSessionIPv4Address,
@@ -173,15 +172,14 @@ namespace Azure.ResourceManager.Peering.Models
                 default);
         }
 
-        /// <summary> The properties that define an exchange peering. </summary>
         /// <param name="connections"> The set of connections that constitute an exchange peering. </param>
-        /// <param name="peerAsnId"> The reference of the peer ASN. </param>
-        /// <returns> A new <see cref="Models.ExchangePeeringProperties"/> instance for mocking. </returns>
-        public static ExchangePeeringProperties ExchangePeeringProperties(IEnumerable<PeeringExchangeConnection> connections = default, ResourceIdentifier peerAsnId = default)
+        /// <param name="peerAsnId"> The identifier of the referenced resource. </param>
+        /// <returns> A new <see cref="Models.PeeringPropertiesExchange"/> instance for mocking. </returns>
+        public static PeeringPropertiesExchange PeeringPropertiesExchange(IEnumerable<ExchangeConnection> connections = default, string peerAsnId = default)
         {
-            connections ??= new ChangeTrackingList<PeeringExchangeConnection>();
+            connections ??= new ChangeTrackingList<ExchangeConnection>();
 
-            return new ExchangePeeringProperties((connections ?? new ChangeTrackingList<PeeringExchangeConnection>()).ToList(), peerAsnId, default);
+            return new PeeringPropertiesExchange((connections ?? new ChangeTrackingList<ExchangeConnection>()).ToList(), peerAsnId is null ? default : new SubResource(peerAsnId, default), default);
         }
 
         /// <summary> The properties that define an exchange connection. </summary>
@@ -190,10 +188,10 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="bgpSession"> The BGP session associated with the connection. </param>
         /// <param name="connectionIdentifier"> The unique identifier (GUID) for the connection. </param>
         /// <param name="errorMessage"> The error message related to the connection state, if any. </param>
-        /// <returns> A new <see cref="Models.PeeringExchangeConnection"/> instance for mocking. </returns>
-        public static PeeringExchangeConnection PeeringExchangeConnection(int? peeringDBFacilityId = default, PeeringConnectionState? connectionState = default, PeeringBgpSession bgpSession = default, Guid? connectionIdentifier = default, string errorMessage = default)
+        /// <returns> A new <see cref="Models.ExchangeConnection"/> instance for mocking. </returns>
+        public static ExchangeConnection ExchangeConnection(int? peeringDBFacilityId = default, ConnectionState? connectionState = default, BgpSession bgpSession = default, string connectionIdentifier = default, string errorMessage = default)
         {
-            return new PeeringExchangeConnection(
+            return new ExchangeConnection(
                 peeringDBFacilityId,
                 connectionState,
                 bgpSession,
@@ -215,12 +213,12 @@ namespace Azure.ResourceManager.Peering.Models
         /// Set to contain the prefixes that agents in Azure will send traffic from. For peers to allow into their
         /// network the connectivity probe traffic can reach their endpoint for the connectivity probe.
         /// </param>
-        /// <returns> A new <see cref="Models.PeeringConnectivityProbe"/> instance for mocking. </returns>
-        public static PeeringConnectivityProbe PeeringConnectivityProbe(string endpoint = default, string azureRegion = default, PeeringProtocol? protocol = default, IEnumerable<string> prefixesToAccesslist = default)
+        /// <returns> A new <see cref="Models.ConnectivityProbe"/> instance for mocking. </returns>
+        public static ConnectivityProbe ConnectivityProbe(string endpoint = default, string azureRegion = default, Protocol? protocol = default, IEnumerable<string> prefixesToAccesslist = default)
         {
             prefixesToAccesslist ??= new ChangeTrackingList<string>();
 
-            return new PeeringConnectivityProbe(endpoint, azureRegion, protocol, (prefixesToAccesslist ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new ConnectivityProbe(endpoint, azureRegion, protocol, (prefixesToAccesslist ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> The SKU that defines the tier and kind of the peering. </summary>
@@ -236,12 +234,12 @@ namespace Azure.ResourceManager.Peering.Models
 
         /// <summary> The resource tags. </summary>
         /// <param name="tags"> Gets or sets the tags, a dictionary of descriptors arm object. </param>
-        /// <returns> A new <see cref="Models.PeeringResourceTagsPatch"/> instance for mocking. </returns>
-        public static PeeringResourceTagsPatch PeeringResourceTagsPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.ResourceTags"/> instance for mocking. </returns>
+        public static ResourceTags ResourceTags(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PeeringResourceTagsPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new ResourceTags(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -256,7 +254,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="path"> The path representing the Connection Monitor test. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <returns> A new <see cref="Peering.ConnectionMonitorTestData"/> instance for mocking. </returns>
-        public static ConnectionMonitorTestData ConnectionMonitorTestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string sourceAgent = default, string destination = default, int? destinationPort = default, int? testFrequencyInSec = default, bool? isTestSuccessful = default, IEnumerable<string> path = default, PeeringProvisioningState? provisioningState = default)
+        public static ConnectionMonitorTestData ConnectionMonitorTestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string sourceAgent = default, string destination = default, int? destinationPort = default, int? testFrequencyInSec = default, bool? isTestSuccessful = default, IEnumerable<string> path = default, ProvisioningState? provisioningState = default)
         {
             return new ConnectionMonitorTestData(
                 id,
@@ -289,7 +287,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="logAnalyticsWorkspaceProperties"> The Log Analytics Workspace Properties. </param>
         /// <param name="skuName"> The name of the peering service SKU. </param>
         /// <returns> A new <see cref="Peering.PeeringServiceData"/> instance for mocking. </returns>
-        public static PeeringServiceData PeeringServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string peeringServiceLocation = default, string peeringServiceProvider = default, PeeringProvisioningState? provisioningState = default, string providerPrimaryPeeringLocation = default, string providerBackupPeeringLocation = default, PeeringLogAnalyticsWorkspaceProperties logAnalyticsWorkspaceProperties = default, string skuName = default)
+        public static PeeringServiceData PeeringServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string peeringServiceLocation = default, string peeringServiceProvider = default, ProvisioningState? provisioningState = default, string providerPrimaryPeeringLocation = default, string providerBackupPeeringLocation = default, LogAnalyticsWorkspaceProperties logAnalyticsWorkspaceProperties = default, string skuName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -313,15 +311,15 @@ namespace Azure.ResourceManager.Peering.Models
         }
 
         /// <summary> The properties that define a Log Analytics Workspace. </summary>
-        /// <param name="workspaceId"> The Workspace ID. </param>
+        /// <param name="workspaceID"> The Workspace ID. </param>
         /// <param name="key"> The Workspace Key. </param>
         /// <param name="connectedAgents"> The list of connected agents. </param>
-        /// <returns> A new <see cref="Models.PeeringLogAnalyticsWorkspaceProperties"/> instance for mocking. </returns>
-        public static PeeringLogAnalyticsWorkspaceProperties PeeringLogAnalyticsWorkspaceProperties(string workspaceId = default, string key = default, IEnumerable<string> connectedAgents = default)
+        /// <returns> A new <see cref="Models.LogAnalyticsWorkspaceProperties"/> instance for mocking. </returns>
+        public static LogAnalyticsWorkspaceProperties LogAnalyticsWorkspaceProperties(string workspaceID = default, string key = default, IEnumerable<string> connectedAgents = default)
         {
             connectedAgents ??= new ChangeTrackingList<string>();
 
-            return new PeeringLogAnalyticsWorkspaceProperties(workspaceId, key, (connectedAgents ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new LogAnalyticsWorkspaceProperties(workspaceID, key, (connectedAgents ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -332,7 +330,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="peeringServicePrefixKey"> The peering service prefix key that is to be shared with the customer. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <returns> A new <see cref="Peering.PeeringRegisteredAsnData"/> instance for mocking. </returns>
-        public static PeeringRegisteredAsnData PeeringRegisteredAsnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? asn = default, string peeringServicePrefixKey = default, PeeringProvisioningState? provisioningState = default)
+        public static PeeringRegisteredAsnData PeeringRegisteredAsnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? asn = default, string peeringServicePrefixKey = default, ProvisioningState? provisioningState = default)
         {
             return new PeeringRegisteredAsnData(
                 id,
@@ -369,10 +367,10 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="prefix"> The prefix. </param>
         /// <param name="azureRegion"> The Azure region. </param>
         /// <param name="peerAsn"> The peer ASN. </param>
-        /// <returns> A new <see cref="Models.RoutingPreferenceUnbilledPrefix"/> instance for mocking. </returns>
-        public static RoutingPreferenceUnbilledPrefix RoutingPreferenceUnbilledPrefix(string prefix = default, AzureLocation? azureRegion = default, int? peerAsn = default)
+        /// <returns> A new <see cref="Models.RpUnbilledPrefix"/> instance for mocking. </returns>
+        public static RpUnbilledPrefix RpUnbilledPrefix(string prefix = default, string azureRegion = default, int? peerAsn = default)
         {
-            return new RoutingPreferenceUnbilledPrefix(prefix, azureRegion, peerAsn, default);
+            return new RpUnbilledPrefix(prefix, azureRegion, peerAsn, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -385,7 +383,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="errorMessage"> The error message associated with the validation state, if any. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <returns> A new <see cref="Peering.PeeringRegisteredPrefixData"/> instance for mocking. </returns>
-        public static PeeringRegisteredPrefixData PeeringRegisteredPrefixData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string prefix = default, PeeringPrefixValidationState? prefixValidationState = default, string peeringServicePrefixKey = default, string errorMessage = default, PeeringProvisioningState? provisioningState = default)
+        public static PeeringRegisteredPrefixData PeeringRegisteredPrefixData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string prefix = default, PrefixValidationState? prefixValidationState = default, string peeringServicePrefixKey = default, string errorMessage = default, ProvisioningState? provisioningState = default)
         {
             return new PeeringRegisteredPrefixData(
                 id,
@@ -414,7 +412,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="peeringServicePrefixKey"> The peering service prefix key. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <returns> A new <see cref="Peering.PeeringServicePrefixData"/> instance for mocking. </returns>
-        public static PeeringServicePrefixData PeeringServicePrefixData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string prefix = default, PeeringPrefixValidationState? prefixValidationState = default, PeeringLearnedType? learnedType = default, string errorMessage = default, IEnumerable<PeeringServicePrefixEvent> events = default, string peeringServicePrefixKey = default, PeeringProvisioningState? provisioningState = default)
+        public static PeeringServicePrefixData PeeringServicePrefixData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string prefix = default, PrefixValidationState? prefixValidationState = default, LearnedType? learnedType = default, string errorMessage = default, IEnumerable<PeeringServicePrefixEvent> events = default, string peeringServicePrefixKey = default, ProvisioningState? provisioningState = default)
         {
             return new PeeringServicePrefixData(
                 id,
@@ -461,7 +459,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="isPrimaryRegion"> The flag that indicates whether or not this is the primary region. </param>
         /// <param name="bgpCommunity"> The BGP Community. </param>
         /// <returns> A new <see cref="Models.CdnPeeringPrefix"/> instance for mocking. </returns>
-        public static CdnPeeringPrefix CdnPeeringPrefix(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string prefix = default, AzureLocation? azureRegion = default, string azureService = default, bool? isPrimaryRegion = default, string bgpCommunity = default)
+        public static CdnPeeringPrefix CdnPeeringPrefix(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string prefix = default, string azureRegion = default, string azureService = default, bool? isPrimaryRegion = default, string bgpCommunity = default)
         {
             return new CdnPeeringPrefix(
                 id,
@@ -493,12 +491,12 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> The kind of peering that the peering location supports. </param>
         /// <param name="direct"> The properties that define a direct peering location. </param>
-        /// <param name="peeringLocationValue"> The name of the peering location. </param>
+        /// <param name="peeringLocation"> The name of the peering location. </param>
         /// <param name="country"> The country in which the peering location exists. </param>
         /// <param name="azureRegion"> The Azure region associated with the peering location. </param>
         /// <param name="exchangePeeringFacilities"> The list of exchange peering facilities at the peering location. </param>
         /// <returns> A new <see cref="Models.PeeringLocation"/> instance for mocking. </returns>
-        public static PeeringLocation PeeringLocation(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PeeringKind? kind = default, DirectPeeringLocationProperties direct = default, string peeringLocationValue = default, string country = default, AzureLocation? azureRegion = default, IEnumerable<ExchangePeeringFacility> exchangePeeringFacilities = default)
+        public static PeeringLocation PeeringLocation(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PeeringKind? kind = default, PeeringLocationPropertiesDirect direct = default, string peeringLocation = default, string country = default, string azureRegion = default, IEnumerable<ExchangePeeringFacility> exchangePeeringFacilities = default)
         {
             return new PeeringLocation(
                 id,
@@ -506,10 +504,10 @@ namespace Azure.ResourceManager.Peering.Models
                 resourceType,
                 systemData,
                 kind,
-                direct is null && exchangePeeringFacilities is null && peeringLocationValue is null && country is null && azureRegion is null ? default : new PeeringLocationProperties(
+                direct is null && exchangePeeringFacilities is null && peeringLocation is null && country is null && azureRegion is null ? default : new PeeringLocationProperties(
                     direct,
                     exchangePeeringFacilities is null ? default : new PeeringLocationPropertiesExchange((exchangePeeringFacilities ?? new ChangeTrackingList<ExchangePeeringFacility>()).ToList(), default),
-                    peeringLocationValue,
+                    peeringLocation,
                     country,
                     azureRegion,
                     default),
@@ -519,13 +517,13 @@ namespace Azure.ResourceManager.Peering.Models
         /// <summary> The properties that define a direct peering location. </summary>
         /// <param name="peeringFacilities"> The list of direct peering facilities at the peering location. </param>
         /// <param name="bandwidthOffers"> The list of bandwidth offers available at the peering location. </param>
-        /// <returns> A new <see cref="Models.DirectPeeringLocationProperties"/> instance for mocking. </returns>
-        public static DirectPeeringLocationProperties DirectPeeringLocationProperties(IEnumerable<DirectPeeringFacility> peeringFacilities = default, IEnumerable<PeeringBandwidthOffer> bandwidthOffers = default)
+        /// <returns> A new <see cref="Models.PeeringLocationPropertiesDirect"/> instance for mocking. </returns>
+        public static PeeringLocationPropertiesDirect PeeringLocationPropertiesDirect(IEnumerable<DirectPeeringFacility> peeringFacilities = default, IEnumerable<PeeringBandwidthOffer> bandwidthOffers = default)
         {
             peeringFacilities ??= new ChangeTrackingList<DirectPeeringFacility>();
             bandwidthOffers ??= new ChangeTrackingList<PeeringBandwidthOffer>();
 
-            return new DirectPeeringLocationProperties((peeringFacilities ?? new ChangeTrackingList<DirectPeeringFacility>()).ToList(), (bandwidthOffers ?? new ChangeTrackingList<PeeringBandwidthOffer>()).ToList(), default);
+            return new PeeringLocationPropertiesDirect((peeringFacilities ?? new ChangeTrackingList<DirectPeeringFacility>()).ToList(), (bandwidthOffers ?? new ChangeTrackingList<PeeringBandwidthOffer>()).ToList(), default);
         }
 
         /// <summary> The properties that define a direct peering facility. </summary>
@@ -591,7 +589,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="state"> State of the customer. </param>
         /// <param name="azureRegion"> Azure region for the location. </param>
         /// <returns> A new <see cref="Models.PeeringServiceLocation"/> instance for mocking. </returns>
-        public static PeeringServiceLocation PeeringServiceLocation(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string country = default, string state = default, AzureLocation? azureRegion = default)
+        public static PeeringServiceLocation PeeringServiceLocation(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string country = default, string state = default, string azureRegion = default)
         {
             return new PeeringServiceLocation(
                 id,
@@ -620,6 +618,306 @@ namespace Azure.ResourceManager.Peering.Models
                 default);
         }
 
+        /// <summary> The essential information related to the peer's ASN. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="peerAsn"> The Autonomous System Number (ASN) of the peer. </param>
+        /// <param name="peerContactDetail"></param>
+        /// <param name="peerName"> The name of the peer. </param>
+        /// <param name="validationState"></param>
+        /// <param name="errorMessage"> The error message for the validation state. </param>
+        /// <returns> A new <see cref="Peering.PeerAsnData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeerAsnData PeerAsnData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? peerAsn, IEnumerable<PeerAsnContactDetail> peerContactDetail, string peerName, PeerAsnValidationState? validationState, string errorMessage)
+        {
+            return new PeerAsnData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                peerAsn is null && peerName is null && errorMessage is null ? default : new PeerAsnProperties(
+                    peerAsn,
+                    default,
+                    peerName,
+                    default,
+                    errorMessage,
+                    default),
+                default);
+        }
+
+        /// <summary> Peering is a logical representation of a set of connections to the Microsoft Cloud Edge at a location. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="direct"></param>
+        /// <param name="exchange"></param>
+        /// <param name="connectivityProbes"></param>
+        /// <param name="peeringLocation"> The location of the peering. </param>
+        /// <param name="provisioningState"></param>
+        /// <param name="sku"> The SKU that defines the tier and kind of the peering. </param>
+        /// <param name="kind"> The kind of the peering. </param>
+        /// <returns> A new <see cref="Peering.PeeringData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeeringData PeeringData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DirectPeeringProperties direct, ExchangePeeringProperties exchange, IEnumerable<PeeringConnectivityProbe> connectivityProbes, string peeringLocation, PeeringProvisioningState? provisioningState, PeeringSku sku, PeeringKind kind)
+        {
+            return new PeeringData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                peeringLocation is null ? default : new PeeringProperties(
+                    default,
+                    default,
+                    default,
+                    peeringLocation,
+                    default,
+                    default),
+                sku,
+                kind,
+                default);
+        }
+
+        /// <summary> The Connection Monitor Test class. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="sourceAgent"> The Connection Monitor test source agent. </param>
+        /// <param name="destination"> The Connection Monitor test destination. </param>
+        /// <param name="destinationPort"> The Connection Monitor test destination port. </param>
+        /// <param name="testFrequencyInSec"> The Connection Monitor test frequency in seconds. </param>
+        /// <param name="isTestSuccessful"> The flag that indicates if the Connection Monitor test is successful or not. </param>
+        /// <param name="path"> The path representing the Connection Monitor test. </param>
+        /// <param name="provisioningState"></param>
+        /// <returns> A new <see cref="Peering.ConnectionMonitorTestData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ConnectionMonitorTestData ConnectionMonitorTestData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string sourceAgent, string destination, int? destinationPort, int? testFrequencyInSec, bool? isTestSuccessful, IEnumerable<string> path, PeeringProvisioningState? provisioningState)
+        {
+            return new ConnectionMonitorTestData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                sourceAgent is null && destination is null && destinationPort is null && testFrequencyInSec is null && isTestSuccessful is null && path is null ? default : new ConnectionMonitorTestProperties(
+                    sourceAgent,
+                    destination,
+                    destinationPort,
+                    testFrequencyInSec,
+                    isTestSuccessful,
+                    (path ?? new ChangeTrackingList<string>()).ToList(),
+                    default,
+                    default),
+                default);
+        }
+
+        /// <summary> Peering Service. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="peeringServiceLocation"> The location (state/province) of the customer. </param>
+        /// <param name="peeringServiceProvider"> The name of the service provider. </param>
+        /// <param name="provisioningState"></param>
+        /// <param name="providerPrimaryPeeringLocation"> The primary peering (Microsoft/service provider) location to be used for customer traffic. </param>
+        /// <param name="providerBackupPeeringLocation"> The backup peering (Microsoft/service provider) location to be used for customer traffic. </param>
+        /// <param name="logAnalyticsWorkspaceProperties"></param>
+        /// <param name="skuName"> The name of the peering service SKU. </param>
+        /// <returns> A new <see cref="Peering.PeeringServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeeringServiceData PeeringServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string peeringServiceLocation, string peeringServiceProvider, PeeringProvisioningState? provisioningState, string providerPrimaryPeeringLocation, string providerBackupPeeringLocation, PeeringLogAnalyticsWorkspaceProperties logAnalyticsWorkspaceProperties, string skuName)
+        {
+            return new PeeringServiceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                peeringServiceLocation is null && peeringServiceProvider is null && providerPrimaryPeeringLocation is null && providerBackupPeeringLocation is null ? default : new PeeringServiceProperties(
+                    peeringServiceLocation,
+                    peeringServiceProvider,
+                    default,
+                    providerPrimaryPeeringLocation,
+                    providerBackupPeeringLocation,
+                    default,
+                    default),
+                skuName is null ? default : new PeeringServiceSku(skuName, default),
+                default);
+        }
+
+        /// <summary> The customer's ASN that is registered by the peering service provider. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="asn"> The customer's ASN from which traffic originates. </param>
+        /// <param name="peeringServicePrefixKey"> The peering service prefix key that is to be shared with the customer. </param>
+        /// <param name="provisioningState"></param>
+        /// <returns> A new <see cref="Peering.PeeringRegisteredAsnData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeeringRegisteredAsnData PeeringRegisteredAsnData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? asn, string peeringServicePrefixKey, PeeringProvisioningState? provisioningState)
+        {
+            return new PeeringRegisteredAsnData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                asn is null && peeringServicePrefixKey is null ? default : new PeeringRegisteredAsnProperties(asn, peeringServicePrefixKey, default, default),
+                default);
+        }
+
+        /// <summary> The customer's prefix that is registered by the peering service provider. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="prefix"> The customer's prefix from which traffic originates. </param>
+        /// <param name="prefixValidationState"></param>
+        /// <param name="peeringServicePrefixKey"> The peering service prefix key that is to be shared with the customer. </param>
+        /// <param name="errorMessage"> The error message associated with the validation state, if any. </param>
+        /// <param name="provisioningState"></param>
+        /// <returns> A new <see cref="Peering.PeeringRegisteredPrefixData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeeringRegisteredPrefixData PeeringRegisteredPrefixData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string prefix, PeeringPrefixValidationState? prefixValidationState, string peeringServicePrefixKey, string errorMessage, PeeringProvisioningState? provisioningState)
+        {
+            return new PeeringRegisteredPrefixData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                prefix is null && peeringServicePrefixKey is null && errorMessage is null ? default : new PeeringRegisteredPrefixProperties(
+                    prefix,
+                    default,
+                    peeringServicePrefixKey,
+                    errorMessage,
+                    default,
+                    default),
+                default);
+        }
+
+        /// <summary> The peering service prefix class. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="prefix"> The prefix from which your traffic originates. </param>
+        /// <param name="prefixValidationState"></param>
+        /// <param name="learnedType"></param>
+        /// <param name="errorMessage"> The error message for validation state. </param>
+        /// <param name="events"> The list of events for peering service prefix. </param>
+        /// <param name="peeringServicePrefixKey"> The peering service prefix key. </param>
+        /// <param name="provisioningState"></param>
+        /// <returns> A new <see cref="Peering.PeeringServicePrefixData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeeringServicePrefixData PeeringServicePrefixData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string prefix, PeeringPrefixValidationState? prefixValidationState, PeeringLearnedType? learnedType, string errorMessage, IEnumerable<PeeringServicePrefixEvent> events, string peeringServicePrefixKey, PeeringProvisioningState? provisioningState)
+        {
+            return new PeeringServicePrefixData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                prefix is null && errorMessage is null && events is null && peeringServicePrefixKey is null ? default : new PeeringServicePrefixProperties(
+                    prefix,
+                    default,
+                    default,
+                    errorMessage,
+                    (events ?? new ChangeTrackingList<PeeringServicePrefixEvent>()).ToList(),
+                    peeringServicePrefixKey,
+                    default,
+                    default),
+                default);
+        }
+
+        /// <summary> The CDN peering prefix. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="prefix"> The prefix. </param>
+        /// <param name="azureRegion"></param>
+        /// <param name="azureService"> The Azure service. </param>
+        /// <param name="isPrimaryRegion"> The flag that indicates whether or not this is the primary region. </param>
+        /// <param name="bgpCommunity"> The BGP Community. </param>
+        /// <returns> A new <see cref="Models.CdnPeeringPrefix"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CdnPeeringPrefix CdnPeeringPrefix(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string prefix, AzureLocation? azureRegion, string azureService, bool? isPrimaryRegion, string bgpCommunity)
+        {
+            return new CdnPeeringPrefix(
+                id,
+                name,
+                resourceType,
+                systemData,
+                prefix is null && azureService is null && isPrimaryRegion is null && bgpCommunity is null ? default : new CdnPeeringPrefixProperties(
+                    prefix,
+                    default,
+                    azureService,
+                    isPrimaryRegion,
+                    bgpCommunity,
+                    default),
+                default);
+        }
+
+        /// <summary> Peering location is where connectivity could be established to the Microsoft Cloud Edge. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="kind"> The kind of peering that the peering location supports. </param>
+        /// <param name="direct"></param>
+        /// <param name="peeringLocationValue"></param>
+        /// <param name="country"> The country in which the peering location exists. </param>
+        /// <param name="azureRegion"></param>
+        /// <param name="exchangePeeringFacilities"> The list of exchange peering facilities at the peering location. </param>
+        /// <returns> A new <see cref="Models.PeeringLocation"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeeringLocation PeeringLocation(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PeeringKind? kind, DirectPeeringLocationProperties direct, string peeringLocationValue, string country, AzureLocation? azureRegion, IEnumerable<ExchangePeeringFacility> exchangePeeringFacilities)
+        {
+            return new PeeringLocation(
+                id,
+                name,
+                resourceType,
+                systemData,
+                kind,
+                exchangePeeringFacilities is null && country is null ? default : new PeeringLocationProperties(
+                    default,
+                    exchangePeeringFacilities is null ? default : new PeeringLocationPropertiesExchange((exchangePeeringFacilities ?? new ChangeTrackingList<ExchangePeeringFacility>()).ToList(), default),
+                    default,
+                    country,
+                    default,
+                    default),
+                default);
+        }
+
+        /// <summary> The peering service location. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="country"> Country of the customer. </param>
+        /// <param name="state"> State of the customer. </param>
+        /// <param name="azureRegion"></param>
+        /// <returns> A new <see cref="Models.PeeringServiceLocation"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeeringServiceLocation PeeringServiceLocation(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string country, string state, AzureLocation? azureRegion)
+        {
+            return new PeeringServiceLocation(
+                id,
+                name,
+                resourceType,
+                systemData,
+                country is null && state is null ? default : new PeeringServiceLocationProperties(country, state, default, default),
+                default);
+        }
+
         /// <summary> Peering is a logical representation of a set of connections to the Microsoft Cloud Edge at a location. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -629,10 +927,10 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU that defines the tier and kind of the peering. </param>
         /// <param name="kind"> The kind of the peering. </param>
-        /// <param name="direct"> The properties that define a direct peering. </param>
-        /// <param name="exchange"> The properties that define an exchange peering. </param>
+        /// <param name="direct"></param>
+        /// <param name="exchange"></param>
         /// <param name="peeringLocation"> The location of the peering. </param>
-        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="provisioningState"></param>
         /// <returns> A new <see cref="Peering.PeeringData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PeeringData PeeringData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PeeringSku sku, PeeringKind kind, DirectPeeringProperties direct, ExchangePeeringProperties exchange, string peeringLocation, PeeringProvisioningState? provisioningState)
@@ -644,12 +942,12 @@ namespace Azure.ResourceManager.Peering.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                direct is null && exchange is null && peeringLocation is null && provisioningState is null ? default : new PeeringProperties(
-                    direct,
-                    exchange,
+                peeringLocation is null ? default : new PeeringProperties(
+                    default,
+                    default,
                     default,
                     peeringLocation,
-                    provisioningState,
+                    default,
                     default),
                 sku,
                 kind,
@@ -662,11 +960,11 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> The kind of peering that the peering location supports. </param>
-        /// <param name="direct"> The properties that define a direct peering location. </param>
+        /// <param name="direct"></param>
         /// <param name="exchangePeeringFacilities"> The list of exchange peering facilities at the peering location. </param>
-        /// <param name="peeringLocationValue"> The name of the peering location. </param>
+        /// <param name="peeringLocationValue"></param>
         /// <param name="country"> The country in which the peering location exists. </param>
-        /// <param name="azureRegion"> The Azure region associated with the peering location. </param>
+        /// <param name="azureRegion"></param>
         /// <returns> A new <see cref="Models.PeeringLocation"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PeeringLocation PeeringLocation(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PeeringKind? kind, DirectPeeringLocationProperties direct, IEnumerable<ExchangePeeringFacility> exchangePeeringFacilities, string peeringLocationValue, string country, AzureLocation? azureRegion)
@@ -677,12 +975,12 @@ namespace Azure.ResourceManager.Peering.Models
                 resourceType,
                 systemData,
                 kind,
-                direct is null && exchangePeeringFacilities is null && peeringLocationValue is null && country is null && azureRegion is null ? default : new PeeringLocationProperties(
-                    direct,
+                exchangePeeringFacilities is null && country is null ? default : new PeeringLocationProperties(
+                    default,
                     exchangePeeringFacilities is null ? default : new PeeringLocationPropertiesExchange((exchangePeeringFacilities ?? new ChangeTrackingList<ExchangePeeringFacility>()).ToList(), default),
-                    peeringLocationValue,
+                    default,
                     country,
-                    azureRegion,
+                    default,
                     default),
                 default);
         }
@@ -697,10 +995,10 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="skuName"> The name of the peering service SKU. </param>
         /// <param name="peeringServiceLocation"> The location (state/province) of the customer. </param>
         /// <param name="peeringServiceProvider"> The name of the service provider. </param>
-        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="provisioningState"></param>
         /// <param name="providerPrimaryPeeringLocation"> The primary peering (Microsoft/service provider) location to be used for customer traffic. </param>
         /// <param name="providerBackupPeeringLocation"> The backup peering (Microsoft/service provider) location to be used for customer traffic. </param>
-        /// <param name="logAnalyticsWorkspaceProperties"> The Log Analytics Workspace Properties. </param>
+        /// <param name="logAnalyticsWorkspaceProperties"></param>
         /// <returns> A new <see cref="Peering.PeeringServiceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PeeringServiceData PeeringServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string skuName, string peeringServiceLocation, string peeringServiceProvider, PeeringProvisioningState? provisioningState, string providerPrimaryPeeringLocation, string providerBackupPeeringLocation, PeeringLogAnalyticsWorkspaceProperties logAnalyticsWorkspaceProperties)
@@ -712,13 +1010,13 @@ namespace Azure.ResourceManager.Peering.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                peeringServiceLocation is null && peeringServiceProvider is null && provisioningState is null && providerPrimaryPeeringLocation is null && providerBackupPeeringLocation is null && logAnalyticsWorkspaceProperties is null ? default : new PeeringServiceProperties(
+                peeringServiceLocation is null && peeringServiceProvider is null && providerPrimaryPeeringLocation is null && providerBackupPeeringLocation is null ? default : new PeeringServiceProperties(
                     peeringServiceLocation,
                     peeringServiceProvider,
-                    provisioningState,
+                    default,
                     providerPrimaryPeeringLocation,
                     providerBackupPeeringLocation,
-                    logAnalyticsWorkspaceProperties,
+                    default,
                     default),
                 skuName is null ? default : new PeeringServiceSku(skuName, default),
                 default);

@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public PeeringProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

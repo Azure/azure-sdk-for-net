@@ -148,10 +148,10 @@ namespace Azure.ResourceManager.Peering.Models
             }
             string peeringServiceLocation = default;
             string peeringServiceProvider = default;
-            PeeringProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string providerPrimaryPeeringLocation = default;
             string providerBackupPeeringLocation = default;
-            PeeringLogAnalyticsWorkspaceProperties logAnalyticsWorkspaceProperties = default;
+            LogAnalyticsWorkspaceProperties logAnalyticsWorkspaceProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    provisioningState = new PeeringProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("providerPrimaryPeeringLocation"u8))
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    logAnalyticsWorkspaceProperties = PeeringLogAnalyticsWorkspaceProperties.DeserializePeeringLogAnalyticsWorkspaceProperties(prop.Value, options);
+                    logAnalyticsWorkspaceProperties = LogAnalyticsWorkspaceProperties.DeserializeLogAnalyticsWorkspaceProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

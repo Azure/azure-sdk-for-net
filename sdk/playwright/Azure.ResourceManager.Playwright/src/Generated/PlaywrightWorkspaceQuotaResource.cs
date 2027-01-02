@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Playwright
         /// <param name="resourceGroupName"> The resourceGroupName. </param>
         /// <param name="playwrightWorkspaceName"> The playwrightWorkspaceName. </param>
         /// <param name="quotaName"> The quotaName. </param>
-        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string playwrightWorkspaceName, PlaywrightQuotaName quotaName)
+        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string playwrightWorkspaceName, QuotaName quotaName)
         {
             string resourceId = $"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LoadTestService/playwrightWorkspaces/{playwrightWorkspaceName}/quotas/{quotaName}";
             return new ResourceIdentifier(resourceId);

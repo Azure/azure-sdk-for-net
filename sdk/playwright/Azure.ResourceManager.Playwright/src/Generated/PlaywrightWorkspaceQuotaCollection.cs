@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Playwright
         /// </summary>
         /// <param name="quotaName"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<PlaywrightWorkspaceQuotaResource>> GetAsync(PlaywrightQuotaName quotaName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PlaywrightWorkspaceQuotaResource>> GetAsync(QuotaName quotaName, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _playwrightWorkspaceQuotasClientDiagnostics.CreateScope("PlaywrightWorkspaceQuotaCollection.Get");
             scope.Start();
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Playwright
         /// </summary>
         /// <param name="quotaName"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<PlaywrightWorkspaceQuotaResource> Get(PlaywrightQuotaName quotaName, CancellationToken cancellationToken = default)
+        public virtual Response<PlaywrightWorkspaceQuotaResource> Get(QuotaName quotaName, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _playwrightWorkspaceQuotasClientDiagnostics.CreateScope("PlaywrightWorkspaceQuotaCollection.Get");
             scope.Start();
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.Playwright
         /// </summary>
         /// <param name="quotaName"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<bool>> ExistsAsync(PlaywrightQuotaName quotaName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<bool>> ExistsAsync(QuotaName quotaName, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _playwrightWorkspaceQuotasClientDiagnostics.CreateScope("PlaywrightWorkspaceQuotaCollection.Exists");
             scope.Start();
@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.Playwright
         /// </summary>
         /// <param name="quotaName"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<bool> Exists(PlaywrightQuotaName quotaName, CancellationToken cancellationToken = default)
+        public virtual Response<bool> Exists(QuotaName quotaName, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _playwrightWorkspaceQuotasClientDiagnostics.CreateScope("PlaywrightWorkspaceQuotaCollection.Exists");
             scope.Start();
@@ -338,7 +338,7 @@ namespace Azure.ResourceManager.Playwright
         /// </summary>
         /// <param name="quotaName"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<NullableResponse<PlaywrightWorkspaceQuotaResource>> GetIfExistsAsync(PlaywrightQuotaName quotaName, CancellationToken cancellationToken = default)
+        public virtual async Task<NullableResponse<PlaywrightWorkspaceQuotaResource>> GetIfExistsAsync(QuotaName quotaName, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _playwrightWorkspaceQuotasClientDiagnostics.CreateScope("PlaywrightWorkspaceQuotaCollection.GetIfExists");
             scope.Start();
@@ -395,7 +395,7 @@ namespace Azure.ResourceManager.Playwright
         /// </summary>
         /// <param name="quotaName"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual NullableResponse<PlaywrightWorkspaceQuotaResource> GetIfExists(PlaywrightQuotaName quotaName, CancellationToken cancellationToken = default)
+        public virtual NullableResponse<PlaywrightWorkspaceQuotaResource> GetIfExists(QuotaName quotaName, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _playwrightWorkspaceQuotasClientDiagnostics.CreateScope("PlaywrightWorkspaceQuotaCollection.GetIfExists");
             scope.Start();

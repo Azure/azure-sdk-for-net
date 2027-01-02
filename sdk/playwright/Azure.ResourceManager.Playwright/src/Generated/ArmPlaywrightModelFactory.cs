@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <param name="reporting"> Indicates whether reporting is enabled for the workspace. When set to true, reports will be generated and available for the workspace. </param>
         /// <param name="storageUri"> The URI of the Azure storage account used to store workspace artifacts, test results, and reports. </param>
         /// <returns> A new <see cref="Models.PlaywrightWorkspaceProperties"/> instance for mocking. </returns>
-        public static PlaywrightWorkspaceProperties PlaywrightWorkspaceProperties(PlaywrightProvisioningState? provisioningState = default, Uri dataplaneUri = default, PlaywrightEnablementStatus? regionalAffinity = default, PlaywrightEnablementStatus? localAuth = default, string workspaceId = default, PlaywrightEnablementStatus? reporting = default, Uri storageUri = default)
+        public static PlaywrightWorkspaceProperties PlaywrightWorkspaceProperties(PlaywrightProvisioningState? provisioningState = default, Uri dataplaneUri = default, PlaywrightEnablementStatus? regionalAffinity = default, PlaywrightEnablementStatus? localAuth = default, string workspaceId = default, EnablementStatus? reporting = default, Uri storageUri = default)
         {
             return new PlaywrightWorkspaceProperties(
                 provisioningState,
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <param name="reporting"> Indicates whether reporting is enabled for the workspace. When set to true, reports will be generated and available for the workspace. </param>
         /// <param name="storageUri"> The URI of the Azure storage account used to store workspace artifacts, test results, and reports. </param>
         /// <returns> A new <see cref="Models.PlaywrightWorkspaceUpdateProperties"/> instance for mocking. </returns>
-        public static PlaywrightWorkspaceUpdateProperties PlaywrightWorkspaceUpdateProperties(PlaywrightEnablementStatus? regionalAffinity = default, PlaywrightEnablementStatus? localAuth = default, PlaywrightEnablementStatus? reporting = default, Uri storageUri = default)
+        public static PlaywrightWorkspaceUpdateProperties PlaywrightWorkspaceUpdateProperties(PlaywrightEnablementStatus? regionalAffinity = default, PlaywrightEnablementStatus? localAuth = default, EnablementStatus? reporting = default, Uri storageUri = default)
         {
             return new PlaywrightWorkspaceUpdateProperties(regionalAffinity, localAuth, reporting, storageUri, default);
         }
@@ -92,20 +92,20 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
         /// <param name="type"> The resource type. </param>
-        /// <returns> A new <see cref="Models.PlaywrightNameAvailabilityContent"/> instance for mocking. </returns>
-        public static PlaywrightNameAvailabilityContent PlaywrightNameAvailabilityContent(string name = default, string @type = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new PlaywrightNameAvailabilityContent(name, @type, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The check availability result. </summary>
-        /// <param name="isNameAvailable"> Indicates if the resource name is available. </param>
+        /// <param name="nameAvailable"> Indicates if the resource name is available. </param>
         /// <param name="reason"> The reason why the given name is not available. </param>
         /// <param name="message"> Detailed reason why the given name is not available. </param>
-        /// <returns> A new <see cref="Models.PlaywrightNameAvailabilityResult"/> instance for mocking. </returns>
-        public static PlaywrightNameAvailabilityResult PlaywrightNameAvailabilityResult(bool? isNameAvailable = default, PlaywrightNameUnavailableReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, CheckNameAvailabilityReason? reason = default, string message = default)
         {
-            return new PlaywrightNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
 
         /// <summary> Subscription-level location-based Playwright quota resource. </summary>
@@ -133,15 +133,6 @@ namespace Azure.ResourceManager.Playwright.Models
         public static PlaywrightQuotaProperties PlaywrightQuotaProperties(PlaywrightFreeTrialProperties freeTrial = default, PlaywrightProvisioningState? provisioningState = default)
         {
             return new PlaywrightQuotaProperties(freeTrial, provisioningState, default);
-        }
-
-        /// <summary> Subscription-level location-based Playwright quota free trial properties. </summary>
-        /// <param name="workspaceId"> The workspace ID in GUID format that has free trial enabled in the subscription. </param>
-        /// <param name="state"> The free trial state. </param>
-        /// <returns> A new <see cref="Models.PlaywrightFreeTrialProperties"/> instance for mocking. </returns>
-        public static PlaywrightFreeTrialProperties PlaywrightFreeTrialProperties(string workspaceId = default, PlaywrightFreeTrialState state = default)
-        {
-            return new PlaywrightFreeTrialProperties(workspaceId, state, default);
         }
 
         /// <summary> Playwright workspace quota resource. </summary>

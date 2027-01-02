@@ -142,10 +142,10 @@ namespace Azure.ResourceManager.Peering.Models
                 return null;
             }
             string prefix = default;
-            PeeringPrefixValidationState? prefixValidationState = default;
+            PrefixValidationState? prefixValidationState = default;
             string peeringServicePrefixKey = default;
             string errorMessage = default;
-            PeeringProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    prefixValidationState = new PeeringPrefixValidationState(prop.Value.GetString());
+                    prefixValidationState = new PrefixValidationState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("peeringServicePrefixKey"u8))
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    provisioningState = new PeeringProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

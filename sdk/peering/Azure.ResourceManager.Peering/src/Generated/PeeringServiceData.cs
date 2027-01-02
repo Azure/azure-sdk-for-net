@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public PeeringProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The Log Analytics Workspace Properties. </summary>
-        public PeeringLogAnalyticsWorkspaceProperties LogAnalyticsWorkspaceProperties
+        public LogAnalyticsWorkspaceProperties LogAnalyticsWorkspaceProperties
         {
             get
             {

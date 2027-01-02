@@ -19,11 +19,6 @@ namespace Azure.ResourceManager.Peering.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringServiceLocation"/>. </summary>
-        public PeeringServiceLocation()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="PeeringServiceLocation"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -36,8 +31,13 @@ namespace Azure.ResourceManager.Peering.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="PeeringServiceLocation"/>. </summary>
+        public PeeringServiceLocation()
+        {
+        }
+
         /// <summary> The properties that define a peering service location. </summary>
-        internal PeeringServiceLocationProperties Properties { get; set; }
+        internal PeeringServiceLocationProperties Properties { get; }
 
         /// <summary> Country of the customer. </summary>
         public string Country
@@ -45,14 +45,6 @@ namespace Azure.ResourceManager.Peering.Models
             get
             {
                 return Properties is null ? default : Properties.Country;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PeeringServiceLocationProperties();
-                }
-                Properties.Country = value;
             }
         }
 
@@ -63,30 +55,14 @@ namespace Azure.ResourceManager.Peering.Models
             {
                 return Properties is null ? default : Properties.State;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PeeringServiceLocationProperties();
-                }
-                Properties.State = value;
-            }
         }
 
         /// <summary> Azure region for the location. </summary>
-        public AzureLocation? AzureRegion
+        public string AzureRegion
         {
             get
             {
                 return Properties is null ? default : Properties.AzureRegion;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PeeringServiceLocationProperties();
-                }
-                Properties.AzureRegion = value;
             }
         }
     }

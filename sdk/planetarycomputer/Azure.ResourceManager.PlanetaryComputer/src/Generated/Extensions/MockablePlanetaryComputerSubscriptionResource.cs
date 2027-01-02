@@ -56,14 +56,14 @@ namespace Azure.ResourceManager.PlanetaryComputer.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="PlanetaryComputerGeoCatalogResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PlanetaryComputerGeoCatalogResource> GetPlanetaryComputerGeoCatalogsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="GeoCatalogResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<GeoCatalogResource> GetGeoCatalogsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PlanetaryComputerGeoCatalogData, PlanetaryComputerGeoCatalogResource>(new GeoCatalogs.GetBySubscriptionAsyncCollectionResultOfT(GeoCatalogsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePlanetaryComputerSubscriptionResource.GetPlanetaryComputerGeoCatalogs"), data => new PlanetaryComputerGeoCatalogResource(Client, data));
+            return new AsyncPageableWrapper<GeoCatalogData, GeoCatalogResource>(new GeoCatalogs.GetBySubscriptionAsyncCollectionResultOfT(GeoCatalogsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePlanetaryComputerSubscriptionResource.GetGeoCatalogs"), data => new GeoCatalogResource(Client, data));
         }
 
         /// <summary>
@@ -84,14 +84,14 @@ namespace Azure.ResourceManager.PlanetaryComputer.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="PlanetaryComputerGeoCatalogResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PlanetaryComputerGeoCatalogResource> GetPlanetaryComputerGeoCatalogs(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="GeoCatalogResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<GeoCatalogResource> GetGeoCatalogs(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PlanetaryComputerGeoCatalogData, PlanetaryComputerGeoCatalogResource>(new GeoCatalogs.GetBySubscriptionCollectionResultOfT(GeoCatalogsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePlanetaryComputerSubscriptionResource.GetPlanetaryComputerGeoCatalogs"), data => new PlanetaryComputerGeoCatalogResource(Client, data));
+            return new PageableWrapper<GeoCatalogData, GeoCatalogResource>(new GeoCatalogs.GetBySubscriptionCollectionResultOfT(GeoCatalogsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePlanetaryComputerSubscriptionResource.GetGeoCatalogs"), data => new GeoCatalogResource(Client, data));
         }
     }
 }

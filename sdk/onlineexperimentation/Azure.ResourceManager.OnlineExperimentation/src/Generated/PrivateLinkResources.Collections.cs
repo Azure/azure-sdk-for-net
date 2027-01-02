@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
 {
     internal partial class PrivateLinkResources
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<OnlineExperimentationPrivateLinkData>
+        internal partial class GetAllCollectionResultOfT : Pageable<OnlineExperimentationPrivateLinkResourceData>
         {
             private readonly PrivateLinkResources _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<OnlineExperimentationPrivateLinkData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<OnlineExperimentationPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.OnlineExperimentation
                     {
                         yield break;
                     }
-                    OnlineExperimentationPrivateLinkListResult result = OnlineExperimentationPrivateLinkListResult.FromResponse(response);
+                    OnlineExperimentationPrivateLinkResourceListResult result = OnlineExperimentationPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<OnlineExperimentationPrivateLinkData>.FromValues((IReadOnlyList<OnlineExperimentationPrivateLinkData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<OnlineExperimentationPrivateLinkResourceData>.FromValues((IReadOnlyList<OnlineExperimentationPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<OnlineExperimentationPrivateLinkData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<OnlineExperimentationPrivateLinkResourceData>
         {
             private readonly PrivateLinkResources _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<OnlineExperimentationPrivateLinkData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<OnlineExperimentationPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<OnlineExperimentationPrivateLinkData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<OnlineExperimentationPrivateLinkResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.OnlineExperimentation
                     {
                         yield break;
                     }
-                    OnlineExperimentationPrivateLinkListResult result = OnlineExperimentationPrivateLinkListResult.FromResponse(response);
+                    OnlineExperimentationPrivateLinkResourceListResult result = OnlineExperimentationPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<OnlineExperimentationPrivateLinkData>.FromValues((IReadOnlyList<OnlineExperimentationPrivateLinkData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<OnlineExperimentationPrivateLinkResourceData>.FromValues((IReadOnlyList<OnlineExperimentationPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

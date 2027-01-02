@@ -17,11 +17,6 @@ namespace Azure.ResourceManager.Peering.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringBandwidthOffer"/>. </summary>
-        public PeeringBandwidthOffer()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="PeeringBandwidthOffer"/>. </summary>
         /// <param name="offerName"> The name of the bandwidth offer. </param>
         /// <param name="valueInMbps"> The value of the bandwidth offer in Mbps. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
@@ -32,10 +27,15 @@ namespace Azure.ResourceManager.Peering.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="PeeringBandwidthOffer"/>. </summary>
+        public PeeringBandwidthOffer()
+        {
+        }
+
         /// <summary> The name of the bandwidth offer. </summary>
-        public string OfferName { get; set; }
+        public string OfferName { get; }
 
         /// <summary> The value of the bandwidth offer in Mbps. </summary>
-        public int? ValueInMbps { get; set; }
+        public int? ValueInMbps { get; }
     }
 }

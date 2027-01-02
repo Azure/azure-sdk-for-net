@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Peering
 {
     internal partial class RpUnbilledPrefixes
     {
-        internal partial class GetRpUnbilledPrefixesCollectionResultOfT : Pageable<RoutingPreferenceUnbilledPrefix>
+        internal partial class GetAllCollectionResultOfT : Pageable<RpUnbilledPrefix>
         {
             private readonly RpUnbilledPrefixes _client;
             private readonly string _subscriptionId;
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Peering
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetRpUnbilledPrefixesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The RpUnbilledPrefixes client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="consolidate"> Flag to enable consolidation prefixes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRpUnbilledPrefixesCollectionResultOfT(RpUnbilledPrefixes client, string subscriptionId, string resourceGroupName, string peeringName, bool? consolidate, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(RpUnbilledPrefixes client, string subscriptionId, string resourceGroupName, string peeringName, bool? consolidate, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -48,11 +48,11 @@ namespace Azure.ResourceManager.Peering
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetRpUnbilledPrefixesCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetRpUnbilledPrefixesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<RoutingPreferenceUnbilledPrefix>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<RpUnbilledPrefix>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.Peering
                     }
                     RpUnbilledPrefixListResult result = RpUnbilledPrefixListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<RoutingPreferenceUnbilledPrefix>.FromValues((IReadOnlyList<RoutingPreferenceUnbilledPrefix>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<RpUnbilledPrefix>.FromValues((IReadOnlyList<RpUnbilledPrefix>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetRpUnbilledPrefixesRequest(nextLink, _subscriptionId, _resourceGroupName, _peeringName, _consolidate, _context) : _client.CreateGetRpUnbilledPrefixesRequest(_subscriptionId, _resourceGroupName, _peeringName, _consolidate, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _peeringName, _consolidate, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _peeringName, _consolidate, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Peering
             }
         }
 
-        internal partial class GetRpUnbilledPrefixesAsyncCollectionResultOfT : AsyncPageable<RoutingPreferenceUnbilledPrefix>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<RpUnbilledPrefix>
         {
             private readonly RpUnbilledPrefixes _client;
             private readonly string _subscriptionId;
@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.Peering
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetRpUnbilledPrefixesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The RpUnbilledPrefixes client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="consolidate"> Flag to enable consolidation prefixes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRpUnbilledPrefixesAsyncCollectionResultOfT(RpUnbilledPrefixes client, string subscriptionId, string resourceGroupName, string peeringName, bool? consolidate, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(RpUnbilledPrefixes client, string subscriptionId, string resourceGroupName, string peeringName, bool? consolidate, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -121,11 +121,11 @@ namespace Azure.ResourceManager.Peering
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetRpUnbilledPrefixesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetRpUnbilledPrefixesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<RoutingPreferenceUnbilledPrefix>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<RpUnbilledPrefix>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<RoutingPreferenceUnbilledPrefix>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<RpUnbilledPrefix>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.Peering
                     }
                     RpUnbilledPrefixListResult result = RpUnbilledPrefixListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<RoutingPreferenceUnbilledPrefix>.FromValues((IReadOnlyList<RoutingPreferenceUnbilledPrefix>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<RpUnbilledPrefix>.FromValues((IReadOnlyList<RpUnbilledPrefix>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetRpUnbilledPrefixesRequest(nextLink, _subscriptionId, _resourceGroupName, _peeringName, _consolidate, _context) : _client.CreateGetRpUnbilledPrefixesRequest(_subscriptionId, _resourceGroupName, _peeringName, _consolidate, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _peeringName, _consolidate, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _peeringName, _consolidate, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

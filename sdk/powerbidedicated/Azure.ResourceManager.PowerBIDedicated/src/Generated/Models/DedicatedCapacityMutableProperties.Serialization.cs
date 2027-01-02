@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
             if (options.Format != "W" && Optional.IsDefined(TenantId))
             {
                 writer.WritePropertyName("tenantId"u8);
-                writer.WriteStringValue(TenantId.Value);
+                writer.WriteStringValue(TenantId);
             }
             if (options.Format != "W" && Optional.IsDefined(FriendlyName))
             {
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
             }
             DedicatedCapacityAdministrators administration = default;
             Mode? mode = default;
-            Guid? tenantId = default;
+            string tenantId = default;
             string friendlyName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -163,11 +163,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
                 }
                 if (prop.NameEquals("tenantId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    tenantId = new Guid(prop.Value.GetString());
+                    tenantId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("friendlyName"u8))

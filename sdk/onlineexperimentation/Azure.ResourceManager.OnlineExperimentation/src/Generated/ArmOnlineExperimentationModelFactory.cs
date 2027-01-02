@@ -11,7 +11,6 @@ using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.OnlineExperimentation;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.OnlineExperimentation.Models
 {
@@ -60,7 +59,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
         /// </param>
         /// <param name="privateEndpointConnections"> The private endpoint connections associated with the online experimentation workspace resource. </param>
         /// <returns> A new <see cref="Models.OnlineExperimentationWorkspaceProperties"/> instance for mocking. </returns>
-        public static OnlineExperimentationWorkspaceProperties OnlineExperimentationWorkspaceProperties(Guid? workspaceId = default, OnlineExperimentationProvisioningState? provisioningState = default, ResourceIdentifier logAnalyticsWorkspaceResourceId = default, ResourceIdentifier logsExporterStorageAccountResourceId = default, ResourceIdentifier appConfigurationResourceId = default, CustomerManagedKeyEncryption customerManagedKeyEncryption = default, Uri endpoint = default, PublicNetworkAccessType? publicNetworkAccess = default, IEnumerable<OnlineExperimentationPrivateEndpointConnectionData> privateEndpointConnections = default)
+        public static OnlineExperimentationWorkspaceProperties OnlineExperimentationWorkspaceProperties(string workspaceId = default, ResourceProvisioningState? provisioningState = default, ResourceIdentifier logAnalyticsWorkspaceResourceId = default, ResourceIdentifier logsExporterStorageAccountResourceId = default, ResourceIdentifier appConfigurationResourceId = default, CustomerManagedKeyEncryption customerManagedKeyEncryption = default, Uri endpoint = default, PublicNetworkAccessType? publicNetworkAccess = default, IEnumerable<OnlineExperimentationPrivateEndpointConnectionData> privateEndpointConnections = default)
         {
             privateEndpointConnections ??= new ChangeTrackingList<OnlineExperimentationPrivateEndpointConnectionData>();
 
@@ -114,17 +113,16 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
                 default);
         }
 
-        /// <summary> Properties of the private endpoint connection. </summary>
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
-        /// <param name="privateEndpoint"> The private endpoint resource. </param>
+        /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
         /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <returns> A new <see cref="Models.PrivateEndpointConnectionProperties"/> instance for mocking. </returns>
-        public static PrivateEndpointConnectionProperties PrivateEndpointConnectionProperties(IEnumerable<string> groupIds = default, SubResource privateEndpoint = default, OnlineExperimentationPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, OnlineExperimentationPrivateEndpointConnectionProvisioningState? provisioningState = default)
+        public static PrivateEndpointConnectionProperties PrivateEndpointConnectionProperties(IEnumerable<string> groupIds = default, ResourceIdentifier privateEndpointId = default, OnlineExperimentationPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, OnlineExperimentationPrivateEndpointConnectionProvisioningState? provisioningState = default)
         {
             groupIds ??= new ChangeTrackingList<string>();
 
-            return new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpoint, privateLinkServiceConnectionState, provisioningState, default);
+            return new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
@@ -178,10 +176,10 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="OnlineExperimentation.OnlineExperimentationPrivateLinkData"/> instance for mocking. </returns>
-        public static OnlineExperimentationPrivateLinkData OnlineExperimentationPrivateLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OnlineExperimentationPrivateLinkResourceProperties properties = default)
+        /// <returns> A new <see cref="OnlineExperimentation.OnlineExperimentationPrivateLinkResourceData"/> instance for mocking. </returns>
+        public static OnlineExperimentationPrivateLinkResourceData OnlineExperimentationPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OnlineExperimentationPrivateLinkResourceProperties properties = default)
         {
-            return new OnlineExperimentationPrivateLinkData(
+            return new OnlineExperimentationPrivateLinkResourceData(
                 id,
                 name,
                 resourceType,

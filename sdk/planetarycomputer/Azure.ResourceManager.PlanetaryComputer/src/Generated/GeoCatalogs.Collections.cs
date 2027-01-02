@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
 {
     internal partial class GeoCatalogs
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<PlanetaryComputerGeoCatalogData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<GeoCatalogData>
         {
             private readonly GeoCatalogs _client;
             private readonly Guid _subscriptionId;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<PlanetaryComputerGeoCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<GeoCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -56,9 +56,9 @@ namespace Azure.ResourceManager.PlanetaryComputer
                     {
                         yield break;
                     }
-                    PlanetaryComputerGeoCatalogListResult result = PlanetaryComputerGeoCatalogListResult.FromResponse(response);
+                    GeoCatalogListResult result = GeoCatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<PlanetaryComputerGeoCatalogData>.FromValues((IReadOnlyList<PlanetaryComputerGeoCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<GeoCatalogData>.FromValues((IReadOnlyList<GeoCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<PlanetaryComputerGeoCatalogData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<GeoCatalogData>
         {
             private readonly GeoCatalogs _client;
             private readonly Guid _subscriptionId;
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<PlanetaryComputerGeoCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<GeoCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<PlanetaryComputerGeoCatalogData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<GeoCatalogData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.PlanetaryComputer
                     {
                         yield break;
                     }
-                    PlanetaryComputerGeoCatalogListResult result = PlanetaryComputerGeoCatalogListResult.FromResponse(response);
+                    GeoCatalogListResult result = GeoCatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<PlanetaryComputerGeoCatalogData>.FromValues((IReadOnlyList<PlanetaryComputerGeoCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<GeoCatalogData>.FromValues((IReadOnlyList<GeoCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             }
         }
 
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<PlanetaryComputerGeoCatalogData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<GeoCatalogData>
         {
             private readonly GeoCatalogs _client;
             private readonly Guid _subscriptionId;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<PlanetaryComputerGeoCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<GeoCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -204,9 +204,9 @@ namespace Azure.ResourceManager.PlanetaryComputer
                     {
                         yield break;
                     }
-                    PlanetaryComputerGeoCatalogListResult result = PlanetaryComputerGeoCatalogListResult.FromResponse(response);
+                    GeoCatalogListResult result = GeoCatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<PlanetaryComputerGeoCatalogData>.FromValues((IReadOnlyList<PlanetaryComputerGeoCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<GeoCatalogData>.FromValues((IReadOnlyList<GeoCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<PlanetaryComputerGeoCatalogData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<GeoCatalogData>
         {
             private readonly GeoCatalogs _client;
             private readonly Guid _subscriptionId;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<PlanetaryComputerGeoCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<GeoCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.PlanetaryComputer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<PlanetaryComputerGeoCatalogData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<GeoCatalogData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -276,9 +276,9 @@ namespace Azure.ResourceManager.PlanetaryComputer
                     {
                         yield break;
                     }
-                    PlanetaryComputerGeoCatalogListResult result = PlanetaryComputerGeoCatalogListResult.FromResponse(response);
+                    GeoCatalogListResult result = GeoCatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<PlanetaryComputerGeoCatalogData>.FromValues((IReadOnlyList<PlanetaryComputerGeoCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<GeoCatalogData>.FromValues((IReadOnlyList<GeoCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

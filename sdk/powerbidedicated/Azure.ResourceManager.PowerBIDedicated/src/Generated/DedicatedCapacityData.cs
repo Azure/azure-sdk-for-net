@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
         }
 
         /// <summary> Tenant ID for the capacity. Used for creating Pro Plus capacity. </summary>
-        public Guid? TenantId
+        public string TenantId
         {
             get
             {

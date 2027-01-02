@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Peering.Models
         }
 
         /// <summary> The Azure region. </summary>
-        public AzureLocation? AzureRegion
+        public string AzureRegion
         {
             get
             {

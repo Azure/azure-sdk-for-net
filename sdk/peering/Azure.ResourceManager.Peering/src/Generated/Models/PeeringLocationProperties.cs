@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.Peering.Models
 {
@@ -18,52 +17,48 @@ namespace Azure.ResourceManager.Peering.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringLocationProperties"/>. </summary>
-        public PeeringLocationProperties()
+        internal PeeringLocationProperties()
         {
         }
 
         /// <summary> Initializes a new instance of <see cref="PeeringLocationProperties"/>. </summary>
         /// <param name="direct"> The properties that define a direct peering location. </param>
         /// <param name="exchange"> The properties that define an exchange peering location. </param>
-        /// <param name="peeringLocationValue"> The name of the peering location. </param>
+        /// <param name="peeringLocation"> The name of the peering location. </param>
         /// <param name="country"> The country in which the peering location exists. </param>
         /// <param name="azureRegion"> The Azure region associated with the peering location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PeeringLocationProperties(DirectPeeringLocationProperties direct, PeeringLocationPropertiesExchange exchange, string peeringLocationValue, string country, AzureLocation? azureRegion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PeeringLocationProperties(PeeringLocationPropertiesDirect direct, PeeringLocationPropertiesExchange exchange, string peeringLocation, string country, string azureRegion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Direct = direct;
             Exchange = exchange;
-            PeeringLocationValue = peeringLocationValue;
+            PeeringLocation = peeringLocation;
             Country = country;
             AzureRegion = azureRegion;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties that define a direct peering location. </summary>
-        public DirectPeeringLocationProperties Direct { get; set; }
+        public PeeringLocationPropertiesDirect Direct { get; }
 
         /// <summary> The properties that define an exchange peering location. </summary>
-        internal PeeringLocationPropertiesExchange Exchange { get; set; }
+        internal PeeringLocationPropertiesExchange Exchange { get; }
 
         /// <summary> The name of the peering location. </summary>
-        public string PeeringLocationValue { get; set; }
+        public string PeeringLocation { get; }
 
         /// <summary> The country in which the peering location exists. </summary>
-        public string Country { get; set; }
+        public string Country { get; }
 
         /// <summary> The Azure region associated with the peering location. </summary>
-        public AzureLocation? AzureRegion { get; set; }
+        public string AzureRegion { get; }
 
         /// <summary> The list of exchange peering facilities at the peering location. </summary>
         public IList<ExchangePeeringFacility> ExchangePeeringFacilities
         {
             get
             {
-                if (Exchange is null)
-                {
-                    Exchange = new PeeringLocationPropertiesExchange();
-                }
-                return Exchange.PeeringFacilities;
+                return Exchange is null ? default : Exchange.PeeringFacilities;
             }
         }
     }

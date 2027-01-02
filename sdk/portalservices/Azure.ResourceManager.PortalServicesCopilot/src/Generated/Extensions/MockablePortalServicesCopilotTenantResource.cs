@@ -44,14 +44,14 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Mocking
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="PortalServicesCopilotSettingResource"/>. </description>
+        /// <description> <see cref="CopilotSettingsResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
-        /// <returns> Returns a <see cref="PortalServicesCopilotSettingResource"/> object. </returns>
-        public virtual PortalServicesCopilotSettingResource GetPortalServicesCopilotSetting()
+        /// <returns> Returns a <see cref="CopilotSettingsResource"/> object. </returns>
+        public virtual CopilotSettingsResource GetCopilotSettingsResource()
         {
-            return new PortalServicesCopilotSettingResource(Client, Id.AppendProviderResource("Microsoft.PortalServices", "copilotSettings", "default"));
+            return new CopilotSettingsResource(Client, Id.AppendProviderResource("Microsoft.PortalServices", "copilotSettings", "default"));
         }
     }
 }

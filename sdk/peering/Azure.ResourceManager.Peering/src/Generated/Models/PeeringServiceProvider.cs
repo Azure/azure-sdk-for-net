@@ -19,11 +19,6 @@ namespace Azure.ResourceManager.Peering.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringServiceProvider"/>. </summary>
-        public PeeringServiceProvider()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="PeeringServiceProvider"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -36,8 +31,13 @@ namespace Azure.ResourceManager.Peering.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="PeeringServiceProvider"/>. </summary>
+        public PeeringServiceProvider()
+        {
+        }
+
         /// <summary> The properties that define a peering service provider. </summary>
-        internal PeeringServiceProviderProperties Properties { get; set; }
+        internal PeeringServiceProviderProperties Properties { get; }
 
         /// <summary> The name of the service provider. </summary>
         public string ServiceProviderName
@@ -46,14 +46,6 @@ namespace Azure.ResourceManager.Peering.Models
             {
                 return Properties is null ? default : Properties.ServiceProviderName;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PeeringServiceProviderProperties();
-                }
-                Properties.ServiceProviderName = value;
-            }
         }
 
         /// <summary> The list of locations at which the service provider peers with Microsoft. </summary>
@@ -61,11 +53,7 @@ namespace Azure.ResourceManager.Peering.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PeeringServiceProviderProperties();
-                }
-                return Properties.PeeringLocations;
+                return Properties is null ? default : Properties.PeeringLocations;
             }
         }
     }

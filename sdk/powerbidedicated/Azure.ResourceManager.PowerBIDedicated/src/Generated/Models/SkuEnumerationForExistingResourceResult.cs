@@ -12,7 +12,7 @@ using Azure.ResourceManager.PowerBIDedicated;
 namespace Azure.ResourceManager.PowerBIDedicated.Models
 {
     /// <summary> An object that represents enumerating SKUs for existing resources. </summary>
-    internal partial class SkuEnumerationForExistingResourceResult
+    public partial class SkuEnumerationForExistingResourceResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
         /// <summary> Initializes a new instance of <see cref="SkuEnumerationForExistingResourceResult"/>. </summary>
         internal SkuEnumerationForExistingResourceResult()
         {
-            Value = new ChangeTrackingList<SkuDetails>();
+            Value = new ChangeTrackingList<SkuDetailsForExistingResource>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SkuEnumerationForExistingResourceResult"/>. </summary>
         /// <param name="value"> The collection of available SKUs for existing resources. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SkuEnumerationForExistingResourceResult(IList<SkuDetails> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SkuEnumerationForExistingResourceResult(IList<SkuDetailsForExistingResource> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The collection of available SKUs for existing resources. </summary>
-        public IList<SkuDetails> Value { get; }
+        public IList<SkuDetailsForExistingResource> Value { get; }
     }
 }

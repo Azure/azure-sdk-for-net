@@ -298,11 +298,11 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<PeeringServiceProviderAvailability>> CheckPeeringServiceProviderAvailabilityAsync(CheckPeeringServiceProviderAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckServiceProviderAvailabilityResponse>> CheckServiceProviderAvailabilityAsync(CheckServiceProviderAvailabilityInput content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = PeeringClientClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.CheckPeeringServiceProviderAvailability");
+            using DiagnosticScope scope = PeeringClientClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.CheckServiceProviderAvailability");
             scope.Start();
             try
             {
@@ -310,9 +310,9 @@ namespace Azure.ResourceManager.Peering.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PeeringClientRestClient.CreateCheckPeeringServiceProviderAvailabilityRequest(Id.SubscriptionId, CheckPeeringServiceProviderAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = PeeringClientRestClient.CreateCheckServiceProviderAvailabilityRequest(Id.SubscriptionId, CheckServiceProviderAvailabilityInput.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PeeringServiceProviderAvailability> response = Response.FromValue(new PeeringServiceProviderAvailability(JsonDocument.Parse(result.Content, ModelSerializationExtensions.JsonDocumentOptions).RootElement.GetString()), result);
+                Response<CheckServiceProviderAvailabilityResponse> response = Response.FromValue(new CheckServiceProviderAvailabilityResponse(JsonDocument.Parse(result.Content, ModelSerializationExtensions.JsonDocumentOptions).RootElement.GetString()), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -346,11 +346,11 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<PeeringServiceProviderAvailability> CheckPeeringServiceProviderAvailability(CheckPeeringServiceProviderAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckServiceProviderAvailabilityResponse> CheckServiceProviderAvailability(CheckServiceProviderAvailabilityInput content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = PeeringClientClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.CheckPeeringServiceProviderAvailability");
+            using DiagnosticScope scope = PeeringClientClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.CheckServiceProviderAvailability");
             scope.Start();
             try
             {
@@ -358,9 +358,9 @@ namespace Azure.ResourceManager.Peering.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PeeringClientRestClient.CreateCheckPeeringServiceProviderAvailabilityRequest(Id.SubscriptionId, CheckPeeringServiceProviderAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = PeeringClientRestClient.CreateCheckServiceProviderAvailabilityRequest(Id.SubscriptionId, CheckServiceProviderAvailabilityInput.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PeeringServiceProviderAvailability> response = Response.FromValue(new PeeringServiceProviderAvailability(JsonDocument.Parse(result.Content, ModelSerializationExtensions.JsonDocumentOptions).RootElement.GetString()), result);
+                Response<CheckServiceProviderAvailabilityResponse> response = Response.FromValue(new CheckServiceProviderAvailabilityResponse(JsonDocument.Parse(result.Content, ModelSerializationExtensions.JsonDocumentOptions).RootElement.GetString()), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -392,9 +392,9 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response> InitializePeeringServiceConnectionMonitorAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response> InitializeConnectionMonitorAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = PeeringServicesClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.InitializePeeringServiceConnectionMonitor");
+            using DiagnosticScope scope = PeeringServicesClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.InitializeConnectionMonitor");
             scope.Start();
             try
             {
@@ -402,7 +402,7 @@ namespace Azure.ResourceManager.Peering.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PeeringServicesRestClient.CreateInitializePeeringServiceConnectionMonitorRequest(Id.SubscriptionId, context);
+                HttpMessage message = PeeringServicesRestClient.CreateInitializeConnectionMonitorRequest(Id.SubscriptionId, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 return response;
             }
@@ -431,9 +431,9 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response InitializePeeringServiceConnectionMonitor(CancellationToken cancellationToken = default)
+        public virtual Response InitializeConnectionMonitor(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = PeeringServicesClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.InitializePeeringServiceConnectionMonitor");
+            using DiagnosticScope scope = PeeringServicesClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.InitializeConnectionMonitor");
             scope.Start();
             try
             {
@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.Peering.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PeeringServicesRestClient.CreateInitializePeeringServiceConnectionMonitorRequest(Id.SubscriptionId, context);
+                HttpMessage message = PeeringServicesRestClient.CreateInitializeConnectionMonitorRequest(Id.SubscriptionId, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 return response;
             }
@@ -474,7 +474,7 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="peeringLocation"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="peeringLocation"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="CdnPeeringPrefix"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CdnPeeringPrefix> GetCdnPeeringPrefixesAsync(string peeringLocation, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<CdnPeeringPrefix> GetAllAsync(string peeringLocation, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(peeringLocation, nameof(peeringLocation));
 
@@ -482,7 +482,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnPeeringPrefixes.GetCdnPeeringPrefixesAsyncCollectionResultOfT(CdnPeeringPrefixesRestClient, Id.SubscriptionId, peeringLocation, context, "MockablePeeringSubscriptionResource.GetCdnPeeringPrefixes");
+            return new CdnPeeringPrefixes.GetAllAsyncCollectionResultOfT(CdnPeeringPrefixesRestClient, Id.SubscriptionId, peeringLocation, context, "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -507,7 +507,7 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="peeringLocation"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="peeringLocation"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="CdnPeeringPrefix"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CdnPeeringPrefix> GetCdnPeeringPrefixes(string peeringLocation, CancellationToken cancellationToken = default)
+        public virtual Pageable<CdnPeeringPrefix> GetAll(string peeringLocation, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(peeringLocation, nameof(peeringLocation));
 
@@ -515,7 +515,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnPeeringPrefixes.GetCdnPeeringPrefixesCollectionResultOfT(CdnPeeringPrefixesRestClient, Id.SubscriptionId, peeringLocation, context, "MockablePeeringSubscriptionResource.GetCdnPeeringPrefixes");
+            return new CdnPeeringPrefixes.GetAllCollectionResultOfT(CdnPeeringPrefixesRestClient, Id.SubscriptionId, peeringLocation, context, "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -543,7 +543,7 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="peeringLocation"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="peeringLocation"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="PeeringResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PeeringResource> GetPeeringsByLegacyPeeringAsync(string peeringLocation, LegacyPeeringsKind kind, int? asn = default, DirectPeeringType? directPeeringType = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<PeeringResource> GetAllAsync(string peeringLocation, LegacyPeeringsKind kind, int? asn = default, DirectPeeringType? directPeeringType = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(peeringLocation, nameof(peeringLocation));
 
@@ -551,7 +551,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PeeringData, PeeringResource>(new LegacyPeerings.GetPeeringsByLegacyPeeringAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PeeringData, PeeringResource>(new LegacyPeerings.GetAllAsyncCollectionResultOfT(
                 LegacyPeeringsRestClient,
                 Id.SubscriptionId,
                 peeringLocation,
@@ -559,7 +559,7 @@ namespace Azure.ResourceManager.Peering.Mocking
                 asn,
                 directPeeringType?.ToString(),
                 context,
-                "MockablePeeringSubscriptionResource.GetPeeringsByLegacyPeering"), data => new PeeringResource(Client, data));
+                "MockablePeeringSubscriptionResource.GetAll"), data => new PeeringResource(Client, data));
         }
 
         /// <summary>
@@ -587,7 +587,7 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="peeringLocation"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="peeringLocation"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="PeeringResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PeeringResource> GetPeeringsByLegacyPeering(string peeringLocation, LegacyPeeringsKind kind, int? asn = default, DirectPeeringType? directPeeringType = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<PeeringResource> GetAll(string peeringLocation, LegacyPeeringsKind kind, int? asn = default, DirectPeeringType? directPeeringType = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(peeringLocation, nameof(peeringLocation));
 
@@ -595,7 +595,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PeeringData, PeeringResource>(new LegacyPeerings.GetPeeringsByLegacyPeeringCollectionResultOfT(
+            return new PageableWrapper<PeeringData, PeeringResource>(new LegacyPeerings.GetAllCollectionResultOfT(
                 LegacyPeeringsRestClient,
                 Id.SubscriptionId,
                 peeringLocation,
@@ -603,7 +603,7 @@ namespace Azure.ResourceManager.Peering.Mocking
                 asn,
                 directPeeringType?.ToString(),
                 context,
-                "MockablePeeringSubscriptionResource.GetPeeringsByLegacyPeering"), data => new PeeringResource(Client, data));
+                "MockablePeeringSubscriptionResource.GetAll"), data => new PeeringResource(Client, data));
         }
 
         /// <summary>
@@ -630,12 +630,12 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sourceLocation"/> or <paramref name="destinationIP"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceLocation"/> or <paramref name="destinationIP"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<LookingGlassOutput>> InvokeLookingGlassAsync(LookingGlassCommand command, LookingGlassSourceType sourceType, string sourceLocation, string destinationIP, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<LookingGlassOutput>> InvokeAsync(LookingGlassCommand command, LookingGlassSourceType sourceType, string sourceLocation, string destinationIP, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceLocation, nameof(sourceLocation));
             Argument.AssertNotNullOrEmpty(destinationIP, nameof(destinationIP));
 
-            using DiagnosticScope scope = LookingGlassClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.InvokeLookingGlass");
+            using DiagnosticScope scope = LookingGlassClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.Invoke");
             scope.Start();
             try
             {
@@ -643,7 +643,7 @@ namespace Azure.ResourceManager.Peering.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = LookingGlassRestClient.CreateInvokeLookingGlassRequest(Id.SubscriptionId, command.ToString(), sourceType.ToString(), sourceLocation, destinationIP, context);
+                HttpMessage message = LookingGlassRestClient.CreateInvokeRequest(Id.SubscriptionId, command.ToString(), sourceType.ToString(), sourceLocation, destinationIP, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<LookingGlassOutput> response = Response.FromValue(LookingGlassOutput.FromResponse(result), result);
                 if (response.Value == null)
@@ -683,12 +683,12 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sourceLocation"/> or <paramref name="destinationIP"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceLocation"/> or <paramref name="destinationIP"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<LookingGlassOutput> InvokeLookingGlass(LookingGlassCommand command, LookingGlassSourceType sourceType, string sourceLocation, string destinationIP, CancellationToken cancellationToken = default)
+        public virtual Response<LookingGlassOutput> Invoke(LookingGlassCommand command, LookingGlassSourceType sourceType, string sourceLocation, string destinationIP, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceLocation, nameof(sourceLocation));
             Argument.AssertNotNullOrEmpty(destinationIP, nameof(destinationIP));
 
-            using DiagnosticScope scope = LookingGlassClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.InvokeLookingGlass");
+            using DiagnosticScope scope = LookingGlassClientDiagnostics.CreateScope("MockablePeeringSubscriptionResource.Invoke");
             scope.Start();
             try
             {
@@ -696,7 +696,7 @@ namespace Azure.ResourceManager.Peering.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = LookingGlassRestClient.CreateInvokeLookingGlassRequest(Id.SubscriptionId, command.ToString(), sourceType.ToString(), sourceLocation, destinationIP, context);
+                HttpMessage message = LookingGlassRestClient.CreateInvokeRequest(Id.SubscriptionId, command.ToString(), sourceType.ToString(), sourceLocation, destinationIP, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<LookingGlassOutput> response = Response.FromValue(LookingGlassOutput.FromResponse(result), result);
                 if (response.Value == null)
@@ -733,19 +733,19 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <param name="directPeeringType"> The type of direct peering. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringLocation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PeeringLocation> GetPeeringLocationsAsync(PeeringLocationsKind kind, PeeringLocationsDirectPeeringType? directPeeringType = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<PeeringLocation> GetAllAsync(PeeringLocationsKind kind, PeeringLocationsDirectPeeringType? directPeeringType = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringLocations.GetPeeringLocationsAsyncCollectionResultOfT(
+            return new PeeringLocations.GetAllAsyncCollectionResultOfT(
                 PeeringLocationsRestClient,
                 Id.SubscriptionId,
                 kind.ToString(),
                 directPeeringType?.ToString(),
                 context,
-                "MockablePeeringSubscriptionResource.GetPeeringLocations");
+                "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -769,19 +769,19 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <param name="directPeeringType"> The type of direct peering. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringLocation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PeeringLocation> GetPeeringLocations(PeeringLocationsKind kind, PeeringLocationsDirectPeeringType? directPeeringType = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<PeeringLocation> GetAll(PeeringLocationsKind kind, PeeringLocationsDirectPeeringType? directPeeringType = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringLocations.GetPeeringLocationsCollectionResultOfT(
+            return new PeeringLocations.GetAllCollectionResultOfT(
                 PeeringLocationsRestClient,
                 Id.SubscriptionId,
                 kind.ToString(),
                 directPeeringType?.ToString(),
                 context,
-                "MockablePeeringSubscriptionResource.GetPeeringLocations");
+                "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -803,13 +803,13 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringServiceCountry"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PeeringServiceCountry> GetPeeringServiceCountriesAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<PeeringServiceCountry> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceCountries.GetPeeringServiceCountriesAsyncCollectionResultOfT(PeeringServiceCountriesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceCountries");
+            return new PeeringServiceCountries.GetAllAsyncCollectionResultOfT(PeeringServiceCountriesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -831,13 +831,13 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringServiceCountry"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PeeringServiceCountry> GetPeeringServiceCountries(CancellationToken cancellationToken = default)
+        public virtual Pageable<PeeringServiceCountry> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceCountries.GetPeeringServiceCountriesCollectionResultOfT(PeeringServiceCountriesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceCountries");
+            return new PeeringServiceCountries.GetAllCollectionResultOfT(PeeringServiceCountriesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -860,13 +860,13 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <param name="country"> The country of interest, in which the locations are to be present. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringServiceLocation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PeeringServiceLocation> GetPeeringServiceLocationsAsync(string country = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<PeeringServiceLocation> GetAllAsync(string country = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceLocations.GetPeeringServiceLocationsAsyncCollectionResultOfT(PeeringServiceLocationsRestClient, Id.SubscriptionId, country, context, "MockablePeeringSubscriptionResource.GetPeeringServiceLocations");
+            return new PeeringServiceLocations.GetAllAsyncCollectionResultOfT(PeeringServiceLocationsRestClient, Id.SubscriptionId, country, context, "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -889,13 +889,13 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// <param name="country"> The country of interest, in which the locations are to be present. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringServiceLocation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PeeringServiceLocation> GetPeeringServiceLocations(string country = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<PeeringServiceLocation> GetAll(string country = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceLocations.GetPeeringServiceLocationsCollectionResultOfT(PeeringServiceLocationsRestClient, Id.SubscriptionId, country, context, "MockablePeeringSubscriptionResource.GetPeeringServiceLocations");
+            return new PeeringServiceLocations.GetAllCollectionResultOfT(PeeringServiceLocationsRestClient, Id.SubscriptionId, country, context, "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -917,13 +917,13 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringServiceProvider"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PeeringServiceProvider> GetPeeringServiceProvidersAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<PeeringServiceProvider> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceProviders.GetPeeringServiceProvidersAsyncCollectionResultOfT(PeeringServiceProvidersRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceProviders");
+            return new PeeringServiceProviders.GetAllAsyncCollectionResultOfT(PeeringServiceProvidersRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -945,13 +945,13 @@ namespace Azure.ResourceManager.Peering.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="PeeringServiceProvider"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PeeringServiceProvider> GetPeeringServiceProviders(CancellationToken cancellationToken = default)
+        public virtual Pageable<PeeringServiceProvider> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceProviders.GetPeeringServiceProvidersCollectionResultOfT(PeeringServiceProvidersRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceProviders");
+            return new PeeringServiceProviders.GetAllCollectionResultOfT(PeeringServiceProvidersRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetAll");
         }
     }
 }

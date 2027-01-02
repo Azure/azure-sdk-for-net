@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The prefix validation state. </summary>
-        public PeeringPrefixValidationState? PrefixValidationState
+        public PrefixValidationState? PrefixValidationState
         {
             get
             {
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The prefix learned type. </summary>
-        public PeeringLearnedType? LearnedType
+        public LearnedType? LearnedType
         {
             get
             {
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public PeeringProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

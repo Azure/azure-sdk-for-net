@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The contact details of the peer. </summary>
-        public IList<PeerAsnContactDetail> PeerContactDetail
+        public IList<ContactDetail> PeerContactDetail
         {
             get
             {
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The validation state of the ASN associated with the peer. </summary>
-        public PeerAsnValidationState? ValidationState
+        public ValidationState? ValidationState
         {
             get
             {

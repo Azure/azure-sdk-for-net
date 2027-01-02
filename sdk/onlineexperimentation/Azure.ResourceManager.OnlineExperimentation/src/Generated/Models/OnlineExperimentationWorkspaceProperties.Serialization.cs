@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
             if (options.Format != "W" && Optional.IsDefined(WorkspaceId))
             {
                 writer.WritePropertyName("workspaceId"u8);
-                writer.WriteStringValue(WorkspaceId.Value);
+                writer.WriteStringValue(WorkspaceId);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -163,8 +163,8 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
             {
                 return null;
             }
-            Guid? workspaceId = default;
-            OnlineExperimentationProvisioningState? provisioningState = default;
+            string workspaceId = default;
+            ResourceProvisioningState? provisioningState = default;
             ResourceIdentifier logAnalyticsWorkspaceResourceId = default;
             ResourceIdentifier logsExporterStorageAccountResourceId = default;
             ResourceIdentifier appConfigurationResourceId = default;
@@ -177,11 +177,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
             {
                 if (prop.NameEquals("workspaceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    workspaceId = new Guid(prop.Value.GetString());
+                    workspaceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -190,7 +186,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
                     {
                         continue;
                     }
-                    provisioningState = new OnlineExperimentationProvisioningState(prop.Value.GetString());
+                    provisioningState = new ResourceProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("logAnalyticsWorkspaceResourceId"u8))
