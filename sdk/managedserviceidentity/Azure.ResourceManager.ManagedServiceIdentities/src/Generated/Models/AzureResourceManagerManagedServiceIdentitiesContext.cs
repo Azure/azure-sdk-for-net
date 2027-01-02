@@ -17,19 +17,20 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AssignmentRestrictions))]
-    [ModelReaderWriterBuildable(typeof(FederatedIdentityClaimsMatchingExpression))]
+    [ModelReaderWriterBuildable(typeof(ClaimsMatchingExpression))]
     [ModelReaderWriterBuildable(typeof(FederatedIdentityCredentialData))]
     [ModelReaderWriterBuildable(typeof(FederatedIdentityCredentialProperties))]
     [ModelReaderWriterBuildable(typeof(FederatedIdentityCredentialResource))]
     [ModelReaderWriterBuildable(typeof(FederatedIdentityCredentialsListResult))]
+    [ModelReaderWriterBuildable(typeof(IdentityData))]
+    [ModelReaderWriterBuildable(typeof(IdentityPatch))]
+    [ModelReaderWriterBuildable(typeof(IdentityResource))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemAssignedIdentityData))]
     [ModelReaderWriterBuildable(typeof(SystemAssignedIdentityProperties))]
     [ModelReaderWriterBuildable(typeof(SystemAssignedIdentityResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentitiesListResult))]
-    [ModelReaderWriterBuildable(typeof(UserAssignedIdentityData))]
-    [ModelReaderWriterBuildable(typeof(UserAssignedIdentityPatch))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentityProperties))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentityResource))]
     public partial class AzureResourceManagerManagedServiceIdentitiesContext : ModelReaderWriterContext

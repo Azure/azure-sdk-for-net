@@ -14,7 +14,7 @@ using Azure.ResourceManager.LoadTesting;
 namespace Azure.ResourceManager.LoadTesting.Models
 {
     /// <summary> LoadTest resource properties. </summary>
-    internal partial class LoadTestProperties : IJsonModel<LoadTestProperties>
+    public partial class LoadTestProperties : IJsonModel<LoadTestProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.LoadTesting.Models
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(DataPlaneUri))
+            if (options.Format != "W" && Optional.IsDefined(DataPlaneURI))
             {
                 writer.WritePropertyName("dataPlaneURI"u8);
-                writer.WriteStringValue(DataPlaneUri);
+                writer.WriteStringValue(DataPlaneURI);
             }
             if (Optional.IsDefined(Encryption))
             {
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.LoadTesting.Models
                 return null;
             }
             string description = default;
-            LoadTestingProvisioningState? provisioningState = default;
-            string dataPlaneUri = default;
-            LoadTestingCmkEncryptionProperties encryption = default;
+            ResourceState? provisioningState = default;
+            string dataPlaneURI = default;
+            EncryptionProperties encryption = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -154,12 +154,12 @@ namespace Azure.ResourceManager.LoadTesting.Models
                     {
                         continue;
                     }
-                    provisioningState = new LoadTestingProvisioningState(prop.Value.GetString());
+                    provisioningState = new ResourceState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("dataPlaneURI"u8))
                 {
-                    dataPlaneUri = prop.Value.GetString();
+                    dataPlaneURI = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("encryption"u8))
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
                     {
                         continue;
                     }
-                    encryption = LoadTestingCmkEncryptionProperties.DeserializeLoadTestingCmkEncryptionProperties(prop.Value, options);
+                    encryption = EncryptionProperties.DeserializeEncryptionProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LoadTestProperties(description, provisioningState, dataPlaneUri, encryption, additionalBinaryDataProperties);
+            return new LoadTestProperties(description, provisioningState, dataPlaneURI, encryption, additionalBinaryDataProperties);
         }
     }
 }

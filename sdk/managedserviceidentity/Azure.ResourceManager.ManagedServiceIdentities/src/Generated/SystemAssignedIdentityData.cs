@@ -14,15 +14,17 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.ManagedServiceIdentities
 {
     /// <summary> Describes a system assigned identity resource. </summary>
-    public partial class SystemAssignedIdentityData : TrackedResourceData
+    public partial class SystemAssignedIdentityData : ResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="SystemAssignedIdentityData"/>. </summary>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        public SystemAssignedIdentityData(AzureLocation location) : base(location)
+        /// <param name="location"></param>
+        internal SystemAssignedIdentityData(string location)
         {
+            Location = location;
+            Tags = new ChangeTrackingDictionary<string, string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SystemAssignedIdentityData"/>. </summary>
@@ -30,58 +32,28 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The properties associated with the identity. </param>
+        /// <param name="location"></param>
+        /// <param name="tags"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SystemAssignedIdentityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SystemAssignedIdentityProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal SystemAssignedIdentityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SystemAssignedIdentityProperties properties, string location, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
+            Location = location;
+            Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties associated with the identity. </summary>
         [WirePath("properties")]
-        internal SystemAssignedIdentityProperties Properties { get; }
+        public SystemAssignedIdentityProperties Properties { get; }
 
-        /// <summary> The id of the tenant which the identity belongs to. </summary>
-        [WirePath("properties.tenantId")]
-        public Guid? TenantId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.TenantId;
-            }
-        }
+        /// <summary> Gets the Location. </summary>
+        [WirePath("location")]
+        public string Location { get; }
 
-        /// <summary> The id of the service principal object associated with the created identity. </summary>
-        [WirePath("properties.principalId")]
-        public Guid? PrincipalId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.PrincipalId;
-            }
-        }
-
-        /// <summary> The id of the app associated with the identity. This is a random generated UUID by MSI. </summary>
-        [WirePath("properties.clientId")]
-        public Guid? ClientId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ClientId;
-            }
-        }
-
-        /// <summary> The ManagedServiceIdentity DataPlane URL that can be queried to obtain the identity credentials. </summary>
-        [WirePath("properties.clientSecretUrl")]
-        public Uri ClientSecretUri
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ClientSecretUri;
-            }
-        }
+        /// <summary> Gets the Tags. </summary>
+        [WirePath("tags")]
+        public IDictionary<string, string> Tags { get; }
     }
 }

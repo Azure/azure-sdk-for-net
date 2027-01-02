@@ -8,7 +8,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     internal static partial class Optional
     {

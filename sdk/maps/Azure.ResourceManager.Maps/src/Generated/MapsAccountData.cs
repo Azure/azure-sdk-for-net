@@ -8,10 +8,10 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
-using Azure.ResourceManager.Maps.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._Maps.Models;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     /// <summary> An Azure resource which represents access to a suite of Maps REST APIs. </summary>
     public partial class MapsAccountData : TrackedResourceData
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Maps
         /// <param name="kind"> Get or Set Kind property. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MapsAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MapsAccountProperties properties, MapsSku sku, MapsAccountKind? kind, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal MapsAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MapsAccountProperties properties, MapsSku sku, MapsKind? kind, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             Sku = sku;
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.Maps
         public MapsSku Sku { get; set; }
 
         /// <summary> Get or Set Kind property. </summary>
-        public MapsAccountKind? Kind { get; set; }
+        public MapsKind? Kind { get; set; }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }

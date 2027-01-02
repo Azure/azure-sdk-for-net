@@ -14,7 +14,7 @@ using Azure.ResourceManager.LoadTesting;
 namespace Azure.ResourceManager.LoadTesting.Models
 {
     /// <summary> Quota bucket resource properties. </summary>
-    internal partial class QuotaResourceProperties : IJsonModel<QuotaResourceProperties>
+    public partial class QuotaResourceProperties : IJsonModel<QuotaResourceProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
             }
             int? limit = default;
             int? usage = default;
-            LoadTestingProvisioningState? provisioningState = default;
+            ResourceState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
                     {
                         continue;
                     }
-                    provisioningState = new LoadTestingProvisioningState(prop.Value.GetString());
+                    provisioningState = new ResourceState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

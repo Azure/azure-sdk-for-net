@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Properties of a private link resource. </summary>
     internal partial class MapsPrivateLinkResourceProperties

@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     internal static partial class TypeFormatters
     {

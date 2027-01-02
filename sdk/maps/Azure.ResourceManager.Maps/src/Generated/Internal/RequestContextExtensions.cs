@@ -9,7 +9,7 @@ using System;
 using System.Threading;
 using Azure;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     internal static partial class RequestContextExtensions
     {

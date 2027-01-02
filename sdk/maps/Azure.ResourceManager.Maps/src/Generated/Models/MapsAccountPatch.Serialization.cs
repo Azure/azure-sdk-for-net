@@ -11,10 +11,10 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.Maps;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Parameters used to update an existing Maps Account. </summary>
     public partial class MapsAccountPatch : IJsonModel<MapsAccountPatch>
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.Maps.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMapsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_MapsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MapsAccountPatch)} does not support writing '{options.Format}' format.");
             }
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Maps.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            MapsAccountKind? kind = default;
+            MapsKind? kind = default;
             MapsSku sku = default;
             ManagedServiceIdentity identity = default;
             MapsAccountProperties properties = default;
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    kind = new MapsAccountKind(prop.Value.GetString());
+                    kind = new MapsKind(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerMapsContext.Default);
+                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManager_MapsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))

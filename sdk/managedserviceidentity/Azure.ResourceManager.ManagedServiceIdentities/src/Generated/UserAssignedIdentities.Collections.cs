@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
 {
     internal partial class UserAssignedIdentities
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<UserAssignedIdentityData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<IdentityData>
         {
             private readonly UserAssignedIdentities _client;
             private readonly Guid _subscriptionId;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<UserAssignedIdentityData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<IdentityData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
                     }
                     UserAssignedIdentitiesListResult result = UserAssignedIdentitiesListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<UserAssignedIdentityData>.FromValues((IReadOnlyList<UserAssignedIdentityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<IdentityData>.FromValues((IReadOnlyList<IdentityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<UserAssignedIdentityData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<IdentityData>
         {
             private readonly UserAssignedIdentities _client;
             private readonly Guid _subscriptionId;
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<UserAssignedIdentityData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<IdentityData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<UserAssignedIdentityData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<IdentityData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
                     }
                     UserAssignedIdentitiesListResult result = UserAssignedIdentitiesListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<UserAssignedIdentityData>.FromValues((IReadOnlyList<UserAssignedIdentityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<IdentityData>.FromValues((IReadOnlyList<IdentityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             }
         }
 
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<UserAssignedIdentityData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<IdentityData>
         {
             private readonly UserAssignedIdentities _client;
             private readonly Guid _subscriptionId;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<UserAssignedIdentityData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<IdentityData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
                     }
                     UserAssignedIdentitiesListResult result = UserAssignedIdentitiesListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<UserAssignedIdentityData>.FromValues((IReadOnlyList<UserAssignedIdentityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<IdentityData>.FromValues((IReadOnlyList<IdentityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<UserAssignedIdentityData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<IdentityData>
         {
             private readonly UserAssignedIdentities _client;
             private readonly Guid _subscriptionId;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<UserAssignedIdentityData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<IdentityData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<UserAssignedIdentityData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<IdentityData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -278,7 +278,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
                     }
                     UserAssignedIdentitiesListResult result = UserAssignedIdentitiesListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<UserAssignedIdentityData>.FromValues((IReadOnlyList<UserAssignedIdentityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<IdentityData>.FromValues((IReadOnlyList<IdentityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

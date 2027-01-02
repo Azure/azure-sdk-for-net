@@ -12,10 +12,10 @@ using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
-using Azure.ResourceManager.Maps.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._Maps.Models;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     /// <summary> An Azure resource which represents access to a suite of Maps REST APIs. </summary>
     public partial class MapsAccountData : TrackedResourceData, IJsonModel<MapsAccountData>
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Maps
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMapsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_MapsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MapsAccountData)} does not support writing '{options.Format}' format.");
             }
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.Maps
             AzureLocation location = default;
             MapsAccountProperties properties = default;
             MapsSku sku = default;
-            MapsAccountKind? kind = default;
+            MapsKind? kind = default;
             ManagedServiceIdentity identity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.Maps
                     {
                         continue;
                     }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerMapsContext.Default);
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManager_MapsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.Maps
                     {
                         continue;
                     }
-                    kind = new MapsAccountKind(prop.Value.GetString());
+                    kind = new MapsKind(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.Maps
                     {
                         continue;
                     }
-                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerMapsContext.Default);
+                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManager_MapsContext.Default);
                     continue;
                 }
                 if (options.Format != "W")

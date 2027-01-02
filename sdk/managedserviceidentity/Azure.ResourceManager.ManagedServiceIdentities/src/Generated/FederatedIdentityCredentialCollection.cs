@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
 {
     /// <summary>
     /// A class representing a collection of <see cref="FederatedIdentityCredentialResource"/> and their operations.
-    /// Each <see cref="FederatedIdentityCredentialResource"/> in the collection will belong to the same instance of <see cref="UserAssignedIdentityResource"/>.
-    /// To get a <see cref="FederatedIdentityCredentialCollection"/> instance call the GetFederatedIdentityCredentials method from an instance of <see cref="UserAssignedIdentityResource"/>.
+    /// Each <see cref="FederatedIdentityCredentialResource"/> in the collection will belong to the same instance of <see cref="IdentityResource"/>.
+    /// To get a <see cref="FederatedIdentityCredentialCollection"/> instance call the GetFederatedIdentityCredentials method from an instance of <see cref="IdentityResource"/>.
     /// </summary>
     public partial class FederatedIdentityCredentialCollection : ArmCollection, IEnumerable<FederatedIdentityCredentialResource>, IAsyncEnumerable<FederatedIdentityCredentialResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != UserAssignedIdentityResource.ResourceType)
+            if (id.ResourceType != IdentityResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, UserAssignedIdentityResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, IdentityResource.ResourceType), nameof(id));
             }
         }
 

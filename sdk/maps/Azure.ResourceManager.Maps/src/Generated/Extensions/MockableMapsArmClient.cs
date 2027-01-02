@@ -7,9 +7,9 @@
 
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Mocking
+namespace Azure.ResourceManager._Maps.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableMapsArmClient : ArmResource
@@ -34,28 +34,28 @@ namespace Azure.ResourceManager.Maps.Mocking
             return new MapsAccountResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="MapsCreatorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="CreatorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MapsCreatorResource"/> object. </returns>
-        public virtual MapsCreatorResource GetMapsCreatorResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CreatorResource"/> object. </returns>
+        public virtual CreatorResource GetCreatorResource(ResourceIdentifier id)
         {
-            return new MapsCreatorResource(Client, id);
+            return new CreatorResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="MapsPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MapsPrivateLinkResource"/> object. </returns>
-        public virtual MapsPrivateLinkResource GetMapsPrivateLinkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateLinkResource"/> object. </returns>
+        public virtual PrivateLinkResource GetPrivateLinkResource(ResourceIdentifier id)
         {
-            return new MapsPrivateLinkResource(Client, id);
+            return new PrivateLinkResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="MapsPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MapsPrivateEndpointConnectionResource"/> object. </returns>
-        public virtual MapsPrivateEndpointConnectionResource GetMapsPrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            return new MapsPrivateEndpointConnectionResource(Client, id);
+            return new PrivateEndpointConnectionResource(Client, id);
         }
     }
 }

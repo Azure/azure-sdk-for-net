@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Whether the operation refers to the primary or secondary key. </summary>
     public partial class MapsKeySpecification : IJsonModel<MapsKeySpecification>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Maps.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMapsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_MapsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MapsKeySpecification)} does not support writing '{options.Format}' format.");
             }
@@ -134,13 +134,13 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 return null;
             }
-            MapsKeyType keyType = default;
+            KeyType keyType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("keyType"u8))
                 {
-                    keyType = new MapsKeyType(prop.Value.GetString());
+                    keyType = new KeyType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

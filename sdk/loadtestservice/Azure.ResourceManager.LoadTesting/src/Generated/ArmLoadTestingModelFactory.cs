@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.LoadTesting;
@@ -19,157 +18,174 @@ namespace Azure.ResourceManager.LoadTesting.Models
     public static partial class ArmLoadTestingModelFactory
     {
 
+        /// <summary> LoadTest details. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="description"> Description of the resource. </param>
-        /// <param name="provisioningState"> Resource provisioning state. </param>
-        /// <param name="dataPlaneUri"> Resource data plane URI. </param>
-        /// <param name="encryption"> CMK Encryption property. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestingResourceData"/> instance for mocking. </returns>
-        public static LoadTestingResourceData LoadTestingResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string description = default, LoadTestingProvisioningState? provisioningState = default, string dataPlaneUri = default, LoadTestingCmkEncryptionProperties encryption = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="LoadTesting.LoadTestResourceData"/> instance for mocking. </returns>
+        public static LoadTestResourceData LoadTestResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, LoadTestProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new LoadTestingResourceData(
+            return new LoadTestResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                description is null && provisioningState is null && dataPlaneUri is null && encryption is null ? default : new LoadTestProperties(description, provisioningState, dataPlaneUri, encryption, default),
+                properties,
                 identity,
                 default);
+        }
+
+        /// <summary> LoadTest resource properties. </summary>
+        /// <param name="description"> Description of the resource. </param>
+        /// <param name="provisioningState"> Resource provisioning state. </param>
+        /// <param name="dataPlaneURI"> Resource data plane URI. </param>
+        /// <param name="encryption"> CMK Encryption property. </param>
+        /// <returns> A new <see cref="Models.LoadTestProperties"/> instance for mocking. </returns>
+        public static LoadTestProperties LoadTestProperties(string description = default, ResourceState? provisioningState = default, string dataPlaneURI = default, EncryptionProperties encryption = default)
+        {
+            return new LoadTestProperties(description, provisioningState, dataPlaneURI, encryption, default);
         }
 
         /// <summary> Key and identity details for Customer Managed Key encryption of load test resource. </summary>
         /// <param name="identity"> All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault. </param>
         /// <param name="keyUri"> key encryption key Url, versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek. </param>
-        /// <returns> A new <see cref="Models.LoadTestingCmkEncryptionProperties"/> instance for mocking. </returns>
-        public static LoadTestingCmkEncryptionProperties LoadTestingCmkEncryptionProperties(LoadTestingCmkIdentity identity = default, Uri keyUri = default)
+        /// <returns> A new <see cref="Models.EncryptionProperties"/> instance for mocking. </returns>
+        public static EncryptionProperties EncryptionProperties(EncryptionPropertiesIdentity identity = default, string keyUri = default)
         {
-            return new LoadTestingCmkEncryptionProperties(identity, keyUri, default);
+            return new EncryptionProperties(identity, keyUri, default);
         }
 
         /// <summary> All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault. </summary>
-        /// <param name="identityType"> Managed identity type to use for accessing encryption key Url. </param>
+        /// <param name="type"> Managed identity type to use for accessing encryption key Url. </param>
         /// <param name="resourceId"> User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/a0a0a0a0-bbbb-cccd-dddd-e1e1e1e1e1e1/resourceGroups/&lt;resource group&gt;/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. </param>
-        /// <returns> A new <see cref="Models.LoadTestingCmkIdentity"/> instance for mocking. </returns>
-        public static LoadTestingCmkIdentity LoadTestingCmkIdentity(LoadTestingCmkIdentityType? identityType = default, ResourceIdentifier resourceId = default)
+        /// <returns> A new <see cref="Models.EncryptionPropertiesIdentity"/> instance for mocking. </returns>
+        public static EncryptionPropertiesIdentity EncryptionPropertiesIdentity(Type? @type = default, string resourceId = default)
         {
-            return new LoadTestingCmkIdentity(identityType, resourceId, default);
+            return new EncryptionPropertiesIdentity(@type, resourceId, default);
         }
 
+        /// <summary> The type used for update operations of the LoadTestResource. </summary>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
-        /// <param name="description"> Description of the resource. </param>
-        /// <param name="encryption"> CMK Encryption property. </param>
-        /// <returns> A new <see cref="Models.LoadTestingResourcePatch"/> instance for mocking. </returns>
-        public static LoadTestingResourcePatch LoadTestingResourcePatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, string description = default, LoadTestingCmkEncryptionProperties encryption = default)
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.LoadTestResourcePatch"/> instance for mocking. </returns>
+        public static LoadTestResourcePatch LoadTestResourcePatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, LoadTestResourceUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new LoadTestingResourcePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), description is null && encryption is null ? default : new LoadTestingResourceUpdateProperties(description, encryption, default), default);
+            return new LoadTestResourcePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+        }
+
+        /// <summary> The updatable properties of the LoadTestResource. </summary>
+        /// <param name="description"> Description of the resource. </param>
+        /// <param name="encryption"> CMK Encryption property. </param>
+        /// <returns> A new <see cref="Models.LoadTestResourceUpdateProperties"/> instance for mocking. </returns>
+        public static LoadTestResourceUpdateProperties LoadTestResourceUpdateProperties(string description = default, EncryptionProperties encryption = default)
+        {
+            return new LoadTestResourceUpdateProperties(description, encryption, default);
         }
 
         /// <summary> A collection of related endpoints from the same service for which the Batch service requires outbound access. </summary>
         /// <param name="category"> The type of service that Azure Load Testing connects to. </param>
         /// <param name="endpoints"> The endpoints for this service to which the Batch service makes outbound calls. </param>
-        /// <returns> A new <see cref="Models.LoadTestingOutboundEnvironmentEndpoint"/> instance for mocking. </returns>
-        public static LoadTestingOutboundEnvironmentEndpoint LoadTestingOutboundEnvironmentEndpoint(string category = default, IEnumerable<LoadTestingEndpointDependency> endpoints = default)
+        /// <returns> A new <see cref="Models.OutboundEnvironmentEndpoint"/> instance for mocking. </returns>
+        public static OutboundEnvironmentEndpoint OutboundEnvironmentEndpoint(string category = default, IEnumerable<EndpointDependency> endpoints = default)
         {
-            endpoints ??= new ChangeTrackingList<LoadTestingEndpointDependency>();
+            endpoints ??= new ChangeTrackingList<EndpointDependency>();
 
-            return new LoadTestingOutboundEnvironmentEndpoint(category, (endpoints ?? new ChangeTrackingList<LoadTestingEndpointDependency>()).ToList(), default);
+            return new OutboundEnvironmentEndpoint(category, (endpoints ?? new ChangeTrackingList<EndpointDependency>()).ToList(), default);
         }
 
         /// <summary> A domain name and connection details used to access a dependency. </summary>
         /// <param name="domainName"> The domain name of the dependency. Domain names may be fully qualified or may contain a * wildcard. </param>
         /// <param name="description"> Human-readable supplemental information about the dependency and when it is applicable. </param>
         /// <param name="endpointDetails"> The list of connection details for this endpoint. </param>
-        /// <returns> A new <see cref="Models.LoadTestingEndpointDependency"/> instance for mocking. </returns>
-        public static LoadTestingEndpointDependency LoadTestingEndpointDependency(string domainName = default, string description = default, IEnumerable<LoadTestingEndpointDetail> endpointDetails = default)
+        /// <returns> A new <see cref="Models.EndpointDependency"/> instance for mocking. </returns>
+        public static EndpointDependency EndpointDependency(string domainName = default, string description = default, IEnumerable<EndpointDetail> endpointDetails = default)
         {
-            endpointDetails ??= new ChangeTrackingList<LoadTestingEndpointDetail>();
+            endpointDetails ??= new ChangeTrackingList<EndpointDetail>();
 
-            return new LoadTestingEndpointDependency(domainName, description, (endpointDetails ?? new ChangeTrackingList<LoadTestingEndpointDetail>()).ToList(), default);
+            return new EndpointDependency(domainName, description, (endpointDetails ?? new ChangeTrackingList<EndpointDetail>()).ToList(), default);
         }
 
         /// <summary> Details about the connection between the Batch service and the endpoint. </summary>
         /// <param name="port"> The port an endpoint is connected to. </param>
-        /// <returns> A new <see cref="Models.LoadTestingEndpointDetail"/> instance for mocking. </returns>
-        public static LoadTestingEndpointDetail LoadTestingEndpointDetail(int? port = default)
+        /// <returns> A new <see cref="Models.EndpointDetail"/> instance for mocking. </returns>
+        public static EndpointDetail EndpointDetail(int? port = default)
         {
-            return new LoadTestingEndpointDetail(port, default);
+            return new EndpointDetail(port, default);
         }
 
+        /// <summary> Quota bucket details object. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="limit"> Current quota limit of the quota bucket. </param>
-        /// <param name="usage"> Current quota usage of the quota bucket. </param>
-        /// <param name="provisioningState"> Resource provisioning state. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestingQuotaData"/> instance for mocking. </returns>
-        public static LoadTestingQuotaData LoadTestingQuotaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? limit = default, int? usage = default, LoadTestingProvisioningState? provisioningState = default)
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="LoadTesting.QuotaResourceData"/> instance for mocking. </returns>
+        public static QuotaResourceData QuotaResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuotaResourceProperties properties = default)
         {
-            return new LoadTestingQuotaData(
+            return new QuotaResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                limit is null && usage is null && provisioningState is null ? default : new QuotaResourceProperties(limit, usage, provisioningState, default),
+                properties,
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Quota bucket resource properties. </summary>
+        /// <param name="limit"> Current quota limit of the quota bucket. </param>
+        /// <param name="usage"> Current quota usage of the quota bucket. </param>
+        /// <param name="provisioningState"> Resource provisioning state. </param>
+        /// <returns> A new <see cref="Models.QuotaResourceProperties"/> instance for mocking. </returns>
+        public static QuotaResourceProperties QuotaResourceProperties(int? limit = default, int? usage = default, ResourceState? provisioningState = default)
+        {
+            return new QuotaResourceProperties(limit, usage, provisioningState, default);
+        }
+
         /// <param name="currentUsage"> Current quota usage of the quota bucket. </param>
         /// <param name="currentQuota"> Current quota limit of the quota bucket. </param>
         /// <param name="newQuota"> New quota limit of the quota bucket. </param>
         /// <param name="dimensions"> Dimensions for new quota request. </param>
-        /// <returns> A new <see cref="Models.LoadTestingQuotaBucketContent"/> instance for mocking. </returns>
-        public static LoadTestingQuotaBucketContent LoadTestingQuotaBucketContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? currentUsage = default, int? currentQuota = default, int? newQuota = default, LoadTestingQuotaBucketDimensions dimensions = default)
+        /// <returns> A new <see cref="Models.QuotaBucketContent"/> instance for mocking. </returns>
+        public static QuotaBucketContent QuotaBucketContent(int? currentUsage = default, int? currentQuota = default, int? newQuota = default, QuotaBucketRequestPropertiesDimensions dimensions = default)
         {
-            return new LoadTestingQuotaBucketContent(
-                id,
-                name,
-                resourceType,
-                systemData,
-                currentUsage is null && currentQuota is null && newQuota is null && dimensions is null ? default : new QuotaBucketRequestProperties(currentUsage, currentQuota, newQuota, dimensions, default),
-                default);
+            return new QuotaBucketContent(currentUsage is null && currentQuota is null && newQuota is null && dimensions is null ? default : new QuotaBucketRequestProperties(currentUsage, currentQuota, newQuota, dimensions, default), default);
         }
 
         /// <summary> Dimensions for new quota request. </summary>
         /// <param name="subscriptionId"> Subscription Id dimension for new quota request of the quota bucket. </param>
         /// <param name="location"> Location dimension for new quota request of the quota bucket. </param>
-        /// <returns> A new <see cref="Models.LoadTestingQuotaBucketDimensions"/> instance for mocking. </returns>
-        public static LoadTestingQuotaBucketDimensions LoadTestingQuotaBucketDimensions(string subscriptionId = default, AzureLocation? location = default)
+        /// <returns> A new <see cref="Models.QuotaBucketRequestPropertiesDimensions"/> instance for mocking. </returns>
+        public static QuotaBucketRequestPropertiesDimensions QuotaBucketRequestPropertiesDimensions(string subscriptionId = default, string location = default)
         {
-            return new LoadTestingQuotaBucketDimensions(subscriptionId, location, default);
+            return new QuotaBucketRequestPropertiesDimensions(subscriptionId, location, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="type"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the resource. </param>
         /// <param name="isAvailable"> True/False indicating whether the quota request be granted based on availability. </param>
         /// <param name="availabilityStatus"> Message indicating additional details to add to quota support request. </param>
-        /// <returns> A new <see cref="Models.LoadTestingQuotaAvailabilityResult"/> instance for mocking. </returns>
-        public static LoadTestingQuotaAvailabilityResult LoadTestingQuotaAvailabilityResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isAvailable = default, string availabilityStatus = default)
+        /// <returns> A new <see cref="Models.CheckQuotaAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckQuotaAvailabilityResult CheckQuotaAvailabilityResult(string id = default, string @type = default, SystemData systemData = default, string name = default, bool? isAvailable = default, string availabilityStatus = default)
         {
-            return new LoadTestingQuotaAvailabilityResult(
+            return new CheckQuotaAvailabilityResult(
                 id,
-                name,
-                resourceType,
+                @type,
                 systemData,
+                name,
                 isAvailable is null && availabilityStatus is null ? default : new CheckQuotaAvailabilityResponseProperties(isAvailable, availabilityStatus, default),
                 default);
         }
@@ -180,10 +196,10 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestMappingData"/> instance for mocking. </returns>
-        public static LoadTestMappingData LoadTestMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoadTestMappingProperties properties = default)
+        /// <returns> A new <see cref="LoadTesting.LoadTestMappingResourceData"/> instance for mocking. </returns>
+        public static LoadTestMappingResourceData LoadTestMappingResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoadTestMappingProperties properties = default)
         {
-            return new LoadTestMappingData(
+            return new LoadTestMappingResourceData(
                 id,
                 name,
                 resourceType,
@@ -197,17 +213,17 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testId"> Mapped Azure Load Test resource test-id. </param>
         /// <returns> A new <see cref="Models.LoadTestMappingProperties"/> instance for mocking. </returns>
-        public static LoadTestMappingProperties LoadTestMappingProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier azureLoadTestingResourceId = default, string testId = default)
+        public static LoadTestMappingProperties LoadTestMappingProperties(string sourceResourceId = default, string azureLoadTestingResourceId = default, string testId = default)
         {
             return new LoadTestMappingProperties(sourceResourceId, azureLoadTestingResourceId, testId, default);
         }
 
         /// <summary> The type used for update operations of the LoadTestMappingResource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.LoadTestMappingPatch"/> instance for mocking. </returns>
-        public static LoadTestMappingPatch LoadTestMappingPatch(LoadTestMappingUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.LoadTestMappingResourcePatch"/> instance for mocking. </returns>
+        public static LoadTestMappingResourcePatch LoadTestMappingResourcePatch(LoadTestMappingUpdateProperties properties = default)
         {
-            return new LoadTestMappingPatch(properties, default);
+            return new LoadTestMappingResourcePatch(properties, default);
         }
 
         /// <summary> The updatable properties of the LoadTestMappingResource. </summary>
@@ -215,7 +231,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testId"> Mapped Azure Load Test resource test-id. </param>
         /// <returns> A new <see cref="Models.LoadTestMappingUpdateProperties"/> instance for mocking. </returns>
-        public static LoadTestMappingUpdateProperties LoadTestMappingUpdateProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier azureLoadTestingResourceId = default, string testId = default)
+        public static LoadTestMappingUpdateProperties LoadTestMappingUpdateProperties(string sourceResourceId = default, string azureLoadTestingResourceId = default, string testId = default)
         {
             return new LoadTestMappingUpdateProperties(sourceResourceId, azureLoadTestingResourceId, testId, default);
         }
@@ -226,10 +242,10 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestProfileMappingData"/> instance for mocking. </returns>
-        public static LoadTestProfileMappingData LoadTestProfileMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoadTestProfileMappingProperties properties = default)
+        /// <returns> A new <see cref="LoadTesting.LoadTestProfileMappingResourceData"/> instance for mocking. </returns>
+        public static LoadTestProfileMappingResourceData LoadTestProfileMappingResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoadTestProfileMappingProperties properties = default)
         {
-            return new LoadTestProfileMappingData(
+            return new LoadTestProfileMappingResourceData(
                 id,
                 name,
                 resourceType,
@@ -243,17 +259,17 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testProfileId"> Mapped Azure Load Test resource test-profile-id. </param>
         /// <returns> A new <see cref="Models.LoadTestProfileMappingProperties"/> instance for mocking. </returns>
-        public static LoadTestProfileMappingProperties LoadTestProfileMappingProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier azureLoadTestingResourceId = default, string testProfileId = default)
+        public static LoadTestProfileMappingProperties LoadTestProfileMappingProperties(string sourceResourceId = default, string azureLoadTestingResourceId = default, string testProfileId = default)
         {
             return new LoadTestProfileMappingProperties(sourceResourceId, azureLoadTestingResourceId, testProfileId, default);
         }
 
         /// <summary> The type used for update operations of the LoadTestProfileMappingResource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.LoadTestProfileMappingPatch"/> instance for mocking. </returns>
-        public static LoadTestProfileMappingPatch LoadTestProfileMappingPatch(LoadTestProfileMappingUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.LoadTestProfileMappingResourcePatch"/> instance for mocking. </returns>
+        public static LoadTestProfileMappingResourcePatch LoadTestProfileMappingResourcePatch(LoadTestProfileMappingUpdateProperties properties = default)
         {
-            return new LoadTestProfileMappingPatch(properties, default);
+            return new LoadTestProfileMappingResourcePatch(properties, default);
         }
 
         /// <summary> The updatable properties of the LoadTestProfileMappingResource. </summary>
@@ -261,7 +277,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="azureLoadTestingResourceId"> Mapped Azure Load Test resource Id. </param>
         /// <param name="testProfileId"> Mapped Azure Load Test resource test-profile-id. </param>
         /// <returns> A new <see cref="Models.LoadTestProfileMappingUpdateProperties"/> instance for mocking. </returns>
-        public static LoadTestProfileMappingUpdateProperties LoadTestProfileMappingUpdateProperties(ResourceIdentifier sourceResourceId = default, ResourceIdentifier azureLoadTestingResourceId = default, string testProfileId = default)
+        public static LoadTestProfileMappingUpdateProperties LoadTestProfileMappingUpdateProperties(string sourceResourceId = default, string azureLoadTestingResourceId = default, string testProfileId = default)
         {
             return new LoadTestProfileMappingUpdateProperties(sourceResourceId, azureLoadTestingResourceId, testProfileId, default);
         }
@@ -272,10 +288,10 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="LoadTesting.MaxMonthlyVirtualUserHoursData"/> instance for mocking. </returns>
-        public static MaxMonthlyVirtualUserHoursData MaxMonthlyVirtualUserHoursData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MaxMonthlyVirtualUserHoursProperties properties = default)
+        /// <returns> A new <see cref="LoadTesting.MaxMonthlyVirtualUserHoursResourceData"/> instance for mocking. </returns>
+        public static MaxMonthlyVirtualUserHoursResourceData MaxMonthlyVirtualUserHoursResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MaxMonthlyVirtualUserHoursResourceProperties properties = default)
         {
-            return new MaxMonthlyVirtualUserHoursData(
+            return new MaxMonthlyVirtualUserHoursResourceData(
                 id,
                 name,
                 resourceType,
@@ -288,10 +304,10 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="limit"> Current limit value, with -1 indicating that there is no limit. </param>
         /// <param name="usage"> Current usage value. </param>
         /// <param name="provisioningState"> Resource provisioning state. </param>
-        /// <returns> A new <see cref="Models.MaxMonthlyVirtualUserHoursProperties"/> instance for mocking. </returns>
-        public static MaxMonthlyVirtualUserHoursProperties MaxMonthlyVirtualUserHoursProperties(int? limit = default, int? usage = default, LoadTestingProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.MaxMonthlyVirtualUserHoursResourceProperties"/> instance for mocking. </returns>
+        public static MaxMonthlyVirtualUserHoursResourceProperties MaxMonthlyVirtualUserHoursResourceProperties(int? limit = default, int? usage = default, ResourceState? provisioningState = default)
         {
-            return new MaxMonthlyVirtualUserHoursProperties(limit, usage, provisioningState, default);
+            return new MaxMonthlyVirtualUserHoursResourceProperties(limit, usage, provisioningState, default);
         }
 
         /// <summary> Max monthly virtual usage hours limit request payload. </summary>
@@ -300,34 +316,6 @@ namespace Azure.ResourceManager.LoadTesting.Models
         public static MaxMonthlyVirtualUserHoursLimitContent MaxMonthlyVirtualUserHoursLimitContent(int? limit = default)
         {
             return new MaxMonthlyVirtualUserHoursLimitContent(limit, default);
-        }
-
-        /// <summary> LoadTest details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="description"> Description of the resource. </param>
-        /// <param name="provisioningState"> Resource provisioning state. </param>
-        /// <param name="dataPlaneUri"> Resource data plane URI. </param>
-        /// <param name="encryption"> CMK Encryption property. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestingResourceData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static LoadTestingResourceData LoadTestingResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, string description, LoadTestingProvisioningState? provisioningState, string dataPlaneUri, LoadTestingCmkEncryptionProperties encryption)
-        {
-            return new LoadTestingResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                description is null && provisioningState is null && dataPlaneUri is null && encryption is null ? default : new LoadTestProperties(description, provisioningState, dataPlaneUri, encryption, default),
-                identity,
-                default);
         }
     }
 }

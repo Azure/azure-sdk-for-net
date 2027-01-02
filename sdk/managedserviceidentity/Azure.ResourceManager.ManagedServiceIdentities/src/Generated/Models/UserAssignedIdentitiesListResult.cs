@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
 
         /// <summary> Initializes a new instance of <see cref="UserAssignedIdentitiesListResult"/>. </summary>
         /// <param name="value"> The Identity items on this page. </param>
-        internal UserAssignedIdentitiesListResult(IEnumerable<UserAssignedIdentityData> value)
+        internal UserAssignedIdentitiesListResult(IEnumerable<IdentityData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
         /// <param name="value"> The Identity items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UserAssignedIdentitiesListResult(IList<UserAssignedIdentityData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UserAssignedIdentitiesListResult(IList<IdentityData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
 
         /// <summary> The Identity items on this page. </summary>
         [WirePath("value")]
-        public IList<UserAssignedIdentityData> Value { get; }
+        public IList<IdentityData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

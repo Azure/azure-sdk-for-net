@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Customer-managed key encryption properties for the resource. </summary>
     public partial class CustomerManagedKeyEncryption : IJsonModel<CustomerManagedKeyEncryption>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Maps.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMapsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_MapsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(CustomerManagedKeyEncryption)} does not support writing '{options.Format}' format.");
             }
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.Maps.Models
             if (Optional.IsDefined(KeyEncryptionKeyUri))
             {
                 writer.WritePropertyName("keyEncryptionKeyUrl"u8);
-                writer.WriteStringValue(KeyEncryptionKeyUri.AbsoluteUri);
+                writer.WriteStringValue(KeyEncryptionKeyUri);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 return null;
             }
-            CustomerManagedKeyEncryptionKeyIdentity keyEncryptionKeyIdentity = default;
-            Uri keyEncryptionKeyUri = default;
+            KeyEncryptionKeyIdentity keyEncryptionKeyIdentity = default;
+            string keyEncryptionKeyUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,16 +137,12 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    keyEncryptionKeyIdentity = CustomerManagedKeyEncryptionKeyIdentity.DeserializeCustomerManagedKeyEncryptionKeyIdentity(prop.Value, options);
+                    keyEncryptionKeyIdentity = KeyEncryptionKeyIdentity.DeserializeKeyEncryptionKeyIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("keyEncryptionKeyUrl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    keyEncryptionKeyUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    keyEncryptionKeyUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

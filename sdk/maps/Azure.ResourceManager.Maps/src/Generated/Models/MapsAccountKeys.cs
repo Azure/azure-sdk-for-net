@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> The set of keys which can be used to access the Maps REST APIs. Two keys are provided for key rotation without interruption. </summary>
     public partial class MapsAccountKeys
@@ -22,22 +22,22 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="MapsAccountKeys"/>. </summary>
-        /// <param name="primaryKeyLastUpdatedOn"> The last updated date and time of the primary key. </param>
+        /// <param name="primaryKeyLastUpdated"> The last updated date and time of the primary key. </param>
         /// <param name="primaryKey"> The primary key for accessing the Maps REST APIs. </param>
         /// <param name="secondaryKey"> The secondary key for accessing the Maps REST APIs. </param>
-        /// <param name="secondaryKeyLastUpdatedOn"> The last updated date and time of the secondary key. </param>
+        /// <param name="secondaryKeyLastUpdated"> The last updated date and time of the secondary key. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MapsAccountKeys(DateTimeOffset? primaryKeyLastUpdatedOn, string primaryKey, string secondaryKey, DateTimeOffset? secondaryKeyLastUpdatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MapsAccountKeys(string primaryKeyLastUpdated, string primaryKey, string secondaryKey, string secondaryKeyLastUpdated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            PrimaryKeyLastUpdatedOn = primaryKeyLastUpdatedOn;
+            PrimaryKeyLastUpdated = primaryKeyLastUpdated;
             PrimaryKey = primaryKey;
             SecondaryKey = secondaryKey;
-            SecondaryKeyLastUpdatedOn = secondaryKeyLastUpdatedOn;
+            SecondaryKeyLastUpdated = secondaryKeyLastUpdated;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The last updated date and time of the primary key. </summary>
-        public DateTimeOffset? PrimaryKeyLastUpdatedOn { get; }
+        public string PrimaryKeyLastUpdated { get; }
 
         /// <summary> The primary key for accessing the Maps REST APIs. </summary>
         public string PrimaryKey { get; }
@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.Maps.Models
         public string SecondaryKey { get; }
 
         /// <summary> The last updated date and time of the secondary key. </summary>
-        public DateTimeOffset? SecondaryKeyLastUpdatedOn { get; }
+        public string SecondaryKeyLastUpdated { get; }
     }
 }

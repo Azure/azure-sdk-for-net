@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.LoadTesting
             return message;
         }
 
-        internal HttpMessage CreateGetOutboundNetworkDependenciesEndpointsRequest(Guid subscriptionId, string resourceGroupName, string loadTestName, RequestContext context)
+        internal HttpMessage CreateOutboundNetworkDependenciesEndpointsRequest(Guid subscriptionId, string resourceGroupName, string loadTestName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.LoadTesting
             return message;
         }
 
-        internal HttpMessage CreateNextGetOutboundNetworkDependenciesEndpointsRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string loadTestName, RequestContext context)
+        internal HttpMessage CreateNextOutboundNetworkDependenciesEndpointsRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string loadTestName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

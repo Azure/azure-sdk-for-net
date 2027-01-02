@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Whether the operation refers to the primary or secondary key. </summary>
     public partial class MapsKeySpecification
@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.Maps.Models
 
         /// <summary> Initializes a new instance of <see cref="MapsKeySpecification"/>. </summary>
         /// <param name="keyType"> Whether the operation refers to the primary or secondary key. </param>
-        public MapsKeySpecification(MapsKeyType keyType)
+        public MapsKeySpecification(KeyType keyType)
         {
             KeyType = keyType;
         }
@@ -26,13 +26,13 @@ namespace Azure.ResourceManager.Maps.Models
         /// <summary> Initializes a new instance of <see cref="MapsKeySpecification"/>. </summary>
         /// <param name="keyType"> Whether the operation refers to the primary or secondary key. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MapsKeySpecification(MapsKeyType keyType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MapsKeySpecification(KeyType keyType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             KeyType = keyType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Whether the operation refers to the primary or secondary key. </summary>
-        public MapsKeyType KeyType { get; }
+        public KeyType KeyType { get; }
     }
 }

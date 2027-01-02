@@ -8,10 +8,10 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
-using Azure.ResourceManager.Maps.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._Maps.Models;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     /// <summary> The private endpoint connection resource. </summary>
     public partial class MapsPrivateEndpointConnectionData : ResourceData

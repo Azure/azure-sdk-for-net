@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.LoadTesting
 {
     internal partial class LoadTests
     {
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<LoadTestingResourceData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<LoadTestResourceData>
         {
             private readonly LoadTests _client;
             private readonly Guid _subscriptionId;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<LoadTestingResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<LoadTestResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -53,9 +53,9 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    LoadTestingResourceListResult result = LoadTestingResourceListResult.FromResponse(response);
+                    LoadTestResourceListResult result = LoadTestResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestingResourceData>.FromValues((IReadOnlyList<LoadTestingResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LoadTestResourceData>.FromValues((IReadOnlyList<LoadTestResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.LoadTesting
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<LoadTestingResourceData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<LoadTestResourceData>
         {
             private readonly LoadTests _client;
             private readonly Guid _subscriptionId;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<LoadTestingResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<LoadTestResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<LoadTestingResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LoadTestResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -125,9 +125,9 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    LoadTestingResourceListResult result = LoadTestingResourceListResult.FromResponse(response);
+                    LoadTestResourceListResult result = LoadTestResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestingResourceData>.FromValues((IReadOnlyList<LoadTestingResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LoadTestResourceData>.FromValues((IReadOnlyList<LoadTestResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.LoadTesting
             }
         }
 
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<LoadTestingResourceData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<LoadTestResourceData>
         {
             private readonly LoadTests _client;
             private readonly Guid _subscriptionId;
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<LoadTestingResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<LoadTestResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -201,9 +201,9 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    LoadTestingResourceListResult result = LoadTestingResourceListResult.FromResponse(response);
+                    LoadTestResourceListResult result = LoadTestResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestingResourceData>.FromValues((IReadOnlyList<LoadTestingResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LoadTestResourceData>.FromValues((IReadOnlyList<LoadTestResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -231,7 +231,7 @@ namespace Azure.ResourceManager.LoadTesting
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<LoadTestingResourceData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<LoadTestResourceData>
         {
             private readonly LoadTests _client;
             private readonly Guid _subscriptionId;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<LoadTestingResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<LoadTestResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<LoadTestingResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LoadTestResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -276,9 +276,9 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    LoadTestingResourceListResult result = LoadTestingResourceListResult.FromResponse(response);
+                    LoadTestResourceListResult result = LoadTestResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestingResourceData>.FromValues((IReadOnlyList<LoadTestingResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LoadTestResourceData>.FromValues((IReadOnlyList<LoadTestResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.LoadTesting
             }
         }
 
-        internal partial class GetOutboundNetworkDependenciesEndpointsCollectionResultOfT : Pageable<LoadTestingOutboundEnvironmentEndpoint>
+        internal partial class OutboundNetworkDependenciesEndpointsCollectionResultOfT : Pageable<OutboundEnvironmentEndpoint>
         {
             private readonly LoadTests _client;
             private readonly Guid _subscriptionId;
@@ -324,14 +324,14 @@ namespace Azure.ResourceManager.LoadTesting
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetOutboundNetworkDependenciesEndpointsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of OutboundNetworkDependenciesEndpointsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The LoadTests client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="loadTestName"> Load Test name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(LoadTests client, Guid subscriptionId, string resourceGroupName, string loadTestName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public OutboundNetworkDependenciesEndpointsCollectionResultOfT(LoadTests client, Guid subscriptionId, string resourceGroupName, string loadTestName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -341,11 +341,11 @@ namespace Azure.ResourceManager.LoadTesting
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetOutboundNetworkDependenciesEndpointsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of OutboundNetworkDependenciesEndpointsCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetOutboundNetworkDependenciesEndpointsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<LoadTestingOutboundEnvironmentEndpoint>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of OutboundNetworkDependenciesEndpointsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<OutboundEnvironmentEndpoint>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.LoadTesting
                     }
                     PagedOutboundEnvironmentEndpoint result = PagedOutboundEnvironmentEndpoint.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestingOutboundEnvironmentEndpoint>.FromValues((IReadOnlyList<LoadTestingOutboundEnvironmentEndpoint>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<OutboundEnvironmentEndpoint>.FromValues((IReadOnlyList<OutboundEnvironmentEndpoint>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOutboundNetworkDependenciesEndpointsRequest(nextLink, _subscriptionId, _resourceGroupName, _loadTestName, _context) : _client.CreateGetOutboundNetworkDependenciesEndpointsRequest(_subscriptionId, _resourceGroupName, _loadTestName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextOutboundNetworkDependenciesEndpointsRequest(nextLink, _subscriptionId, _resourceGroupName, _loadTestName, _context) : _client.CreateOutboundNetworkDependenciesEndpointsRequest(_subscriptionId, _resourceGroupName, _loadTestName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -385,7 +385,7 @@ namespace Azure.ResourceManager.LoadTesting
             }
         }
 
-        internal partial class GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT : AsyncPageable<LoadTestingOutboundEnvironmentEndpoint>
+        internal partial class OutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT : AsyncPageable<OutboundEnvironmentEndpoint>
         {
             private readonly LoadTests _client;
             private readonly Guid _subscriptionId;
@@ -394,14 +394,14 @@ namespace Azure.ResourceManager.LoadTesting
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of OutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The LoadTests client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="loadTestName"> Load Test name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(LoadTests client, Guid subscriptionId, string resourceGroupName, string loadTestName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public OutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(LoadTests client, Guid subscriptionId, string resourceGroupName, string loadTestName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -411,11 +411,11 @@ namespace Azure.ResourceManager.LoadTesting
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of OutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<LoadTestingOutboundEnvironmentEndpoint>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of OutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<OutboundEnvironmentEndpoint>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -423,7 +423,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<LoadTestingOutboundEnvironmentEndpoint>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<OutboundEnvironmentEndpoint>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.LoadTesting
                     }
                     PagedOutboundEnvironmentEndpoint result = PagedOutboundEnvironmentEndpoint.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestingOutboundEnvironmentEndpoint>.FromValues((IReadOnlyList<LoadTestingOutboundEnvironmentEndpoint>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<OutboundEnvironmentEndpoint>.FromValues((IReadOnlyList<OutboundEnvironmentEndpoint>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -449,7 +449,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOutboundNetworkDependenciesEndpointsRequest(nextLink, _subscriptionId, _resourceGroupName, _loadTestName, _context) : _client.CreateGetOutboundNetworkDependenciesEndpointsRequest(_subscriptionId, _resourceGroupName, _loadTestName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextOutboundNetworkDependenciesEndpointsRequest(nextLink, _subscriptionId, _resourceGroupName, _loadTestName, _context) : _client.CreateOutboundNetworkDependenciesEndpointsRequest(_subscriptionId, _resourceGroupName, _loadTestName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

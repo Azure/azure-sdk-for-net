@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Additional Maps account properties. </summary>
     public partial class MapsAccountProperties
@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.Maps.Models
         /// <summary> Initializes a new instance of <see cref="MapsAccountProperties"/>. </summary>
         public MapsAccountProperties()
         {
-            LinkedResources = new ChangeTrackingList<MapsLinkedResource>();
-            Locations = new ChangeTrackingList<MapsLocationItem>();
+            LinkedResources = new ChangeTrackingList<LinkedResource>();
+            Locations = new ChangeTrackingList<LocationsItem>();
             PrivateEndpointConnections = new ChangeTrackingList<MapsPrivateEndpointConnectionData>();
         }
 
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="privateEndpointConnections"> List of private endpoint connections associated with the Maps Account. </param>
         /// <param name="publicNetworkAccess"> Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MapsAccountProperties(Guid? uniqueId, bool? disableLocalAuth, string provisioningState, IList<MapsLinkedResource> linkedResources, MapsCorsRules cors, MapsEncryption encryption, IList<MapsLocationItem> locations, IReadOnlyList<MapsPrivateEndpointConnectionData> privateEndpointConnections, MapsPublicNetworkAccess? publicNetworkAccess, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MapsAccountProperties(string uniqueId, bool? disableLocalAuth, string provisioningState, IList<LinkedResource> linkedResources, CorsRules cors, Encryption encryption, IList<LocationsItem> locations, IReadOnlyList<MapsPrivateEndpointConnectionData> privateEndpointConnections, PublicNetworkAccess? publicNetworkAccess, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             UniqueId = uniqueId;
             DisableLocalAuth = disableLocalAuth;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> A unique identifier for the Maps Account. </summary>
-        public Guid? UniqueId { get; }
+        public string UniqueId { get; }
 
         /// <summary> Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. </summary>
         public bool? DisableLocalAuth { get; set; }
@@ -60,33 +60,33 @@ namespace Azure.ResourceManager.Maps.Models
         public string ProvisioningState { get; }
 
         /// <summary> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </summary>
-        public IList<MapsLinkedResource> LinkedResources { get; } = new ChangeTrackingList<MapsLinkedResource>();
+        public IList<LinkedResource> LinkedResources { get; } = new ChangeTrackingList<LinkedResource>();
 
         /// <summary> Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service. </summary>
-        internal MapsCorsRules Cors { get; set; }
+        internal CorsRules Cors { get; set; }
 
         /// <summary> All encryption configuration for a resource. </summary>
-        public MapsEncryption Encryption { get; set; }
+        public Encryption Encryption { get; set; }
 
         /// <summary> List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). </summary>
-        public IList<MapsLocationItem> Locations { get; } = new ChangeTrackingList<MapsLocationItem>();
+        public IList<LocationsItem> Locations { get; } = new ChangeTrackingList<LocationsItem>();
 
         /// <summary> List of private endpoint connections associated with the Maps Account. </summary>
         public IReadOnlyList<MapsPrivateEndpointConnectionData> PrivateEndpointConnections { get; } = new ChangeTrackingList<MapsPrivateEndpointConnectionData>();
 
         /// <summary> Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. </summary>
-        public MapsPublicNetworkAccess? PublicNetworkAccess { get; set; }
+        public PublicNetworkAccess? PublicNetworkAccess { get; set; }
 
         /// <summary> The list of CORS rules. You can include up to five CorsRule elements in the request. </summary>
-        public IList<MapsCorsRule> CorsRules
+        public IList<CorsRule> CorsRulesProperty
         {
             get
             {
                 if (Cors is null)
                 {
-                    Cors = new MapsCorsRules();
+                    Cors = new CorsRules();
                 }
-                return Cors.CorsRules;
+                return Cors.CorsRulesProperty;
             }
         }
     }

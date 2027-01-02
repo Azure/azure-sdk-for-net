@@ -41,24 +41,6 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
         [WirePath("properties")]
         internal FederatedIdentityCredentialProperties Properties { get; set; }
 
-        /// <summary> The URL of the issuer to be trusted. </summary>
-        [WirePath("properties.issuer")]
-        public Uri IssuerUri
-        {
-            get
-            {
-                return Properties is null ? default : Properties.IssuerUri;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new FederatedIdentityCredentialProperties();
-                }
-                Properties.IssuerUri = value;
-            }
-        }
-
         /// <summary> The identifier of the external identity. </summary>
         [WirePath("properties.subject")]
         public string Subject
@@ -93,7 +75,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
 
         /// <summary> Object for defining the allowed identifiers of external identities. Either 'subject' or 'claimsMatchingExpression' must be defined, but not both. Introduced in 2025-01-31-preview. </summary>
         [WirePath("properties.claimsMatchingExpression")]
-        public FederatedIdentityClaimsMatchingExpression ClaimsMatchingExpression
+        public ClaimsMatchingExpression ClaimsMatchingExpression
         {
             get
             {

@@ -9,7 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     /// <summary></summary>
     public partial class MapsAccountResource : IJsonModel<MapsAccountData>
@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.Maps
         MapsAccountData IJsonModel<MapsAccountData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MapsAccountData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<MapsAccountData>(Data, options, AzureResourceManagerMapsContext.Default);
+        BinaryData IPersistableModel<MapsAccountData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<MapsAccountData>(Data, options, AzureResourceManager_MapsContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MapsAccountData IPersistableModel<MapsAccountData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<MapsAccountData>(data, options, AzureResourceManagerMapsContext.Default);
+        MapsAccountData IPersistableModel<MapsAccountData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<MapsAccountData>(data, options, AzureResourceManager_MapsContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<MapsAccountData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);

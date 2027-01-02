@@ -14,7 +14,7 @@ using Azure.ResourceManager.ManagedServiceIdentities;
 namespace Azure.ResourceManager.ManagedServiceIdentities.Models
 {
     /// <summary> System Assigned Identity properties. </summary>
-    internal partial class SystemAssignedIdentityProperties : IJsonModel<SystemAssignedIdentityProperties>
+    public partial class SystemAssignedIdentityProperties : IJsonModel<SystemAssignedIdentityProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
             if (options.Format != "W" && Optional.IsDefined(ClientSecretUri))
             {
                 writer.WritePropertyName("clientSecretUrl"u8);
-                writer.WriteStringValue(ClientSecretUri.AbsoluteUri);
+                writer.WriteStringValue(ClientSecretUri);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
             Guid? tenantId = default;
             Guid? principalId = default;
             Guid? clientId = default;
-            Uri clientSecretUri = default;
+            string clientSecretUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -172,11 +172,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
                 }
                 if (prop.NameEquals("clientSecretUrl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    clientSecretUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    clientSecretUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

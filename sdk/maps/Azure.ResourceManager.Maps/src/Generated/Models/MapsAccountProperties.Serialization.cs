@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Additional Maps account properties. </summary>
     public partial class MapsAccountProperties : IJsonModel<MapsAccountProperties>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Maps.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMapsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_MapsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MapsAccountProperties)} does not support writing '{options.Format}' format.");
             }
@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Maps.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueId))
             {
                 writer.WritePropertyName("uniqueId"u8);
-                writer.WriteStringValue(UniqueId.Value);
+                writer.WriteStringValue(UniqueId);
             }
             if (Optional.IsDefined(DisableLocalAuth))
             {
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 writer.WritePropertyName("linkedResources"u8);
                 writer.WriteStartArray();
-                foreach (MapsLinkedResource item in LinkedResources)
+                foreach (LinkedResource item in LinkedResources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 writer.WritePropertyName("locations"u8);
                 writer.WriteStartArray();
-                foreach (MapsLocationItem item in Locations)
+                foreach (LocationsItem item in Locations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -176,25 +176,21 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 return null;
             }
-            Guid? uniqueId = default;
+            string uniqueId = default;
             bool? disableLocalAuth = default;
             string provisioningState = default;
-            IList<MapsLinkedResource> linkedResources = default;
-            MapsCorsRules cors = default;
-            MapsEncryption encryption = default;
-            IList<MapsLocationItem> locations = default;
+            IList<LinkedResource> linkedResources = default;
+            CorsRules cors = default;
+            Encryption encryption = default;
+            IList<LocationsItem> locations = default;
             IReadOnlyList<MapsPrivateEndpointConnectionData> privateEndpointConnections = default;
-            MapsPublicNetworkAccess? publicNetworkAccess = default;
+            PublicNetworkAccess? publicNetworkAccess = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("uniqueId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueId = new Guid(prop.Value.GetString());
+                    uniqueId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("disableLocalAuth"u8))
@@ -217,10 +213,10 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    List<MapsLinkedResource> array = new List<MapsLinkedResource>();
+                    List<LinkedResource> array = new List<LinkedResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MapsLinkedResource.DeserializeMapsLinkedResource(item, options));
+                        array.Add(LinkedResource.DeserializeLinkedResource(item, options));
                     }
                     linkedResources = array;
                     continue;
@@ -231,7 +227,7 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    cors = MapsCorsRules.DeserializeMapsCorsRules(prop.Value, options);
+                    cors = CorsRules.DeserializeCorsRules(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("encryption"u8))
@@ -240,7 +236,7 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    encryption = MapsEncryption.DeserializeMapsEncryption(prop.Value, options);
+                    encryption = Encryption.DeserializeEncryption(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("locations"u8))
@@ -249,10 +245,10 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    List<MapsLocationItem> array = new List<MapsLocationItem>();
+                    List<LocationsItem> array = new List<LocationsItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MapsLocationItem.DeserializeMapsLocationItem(item, options));
+                        array.Add(LocationsItem.DeserializeLocationsItem(item, options));
                     }
                     locations = array;
                     continue;
@@ -277,7 +273,7 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    publicNetworkAccess = new MapsPublicNetworkAccess(prop.Value.GetString());
+                    publicNetworkAccess = new PublicNetworkAccess(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -289,10 +285,10 @@ namespace Azure.ResourceManager.Maps.Models
                 uniqueId,
                 disableLocalAuth,
                 provisioningState,
-                linkedResources ?? new ChangeTrackingList<MapsLinkedResource>(),
+                linkedResources ?? new ChangeTrackingList<LinkedResource>(),
                 cors,
                 encryption,
-                locations ?? new ChangeTrackingList<MapsLocationItem>(),
+                locations ?? new ChangeTrackingList<LocationsItem>(),
                 privateEndpointConnections ?? new ChangeTrackingList<MapsPrivateEndpointConnectionData>(),
                 publicNetworkAccess,
                 additionalBinaryDataProperties);
