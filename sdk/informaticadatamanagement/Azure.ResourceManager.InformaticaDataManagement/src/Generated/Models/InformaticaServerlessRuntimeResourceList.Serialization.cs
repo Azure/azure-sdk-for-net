@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
             writer.WriteStartArray();
             foreach (InformaticaRuntimeResourceFetchMetadata item in InformaticaRuntimeResources)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<InformaticaRuntimeResourceFetchMetadata>(item, options);
             }
             writer.WriteEndArray();
             if (options.Format != "W" && _additionalBinaryDataProperties != null)

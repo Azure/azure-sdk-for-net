@@ -10,10 +10,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Azure;
 using Azure.Core;
-using Azure.ResourceManager.KubernetesConfiguration.Extensions;
+using Azure.ResourceManager.KubernetesConfiguration._Extensions;
 using Azure.ResourceManager.Models;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmKubernetesConfigurationExtensionsModelFactory
@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="extensionType"> Type of the Extension, of which this resource is an instance of.  It must be one of the Extension Types registered with Microsoft.KubernetesConfiguration by the Extension publisher. </param>
-        /// <param name="isAutoUpgradeMinorVersionEnabled"> Flag to note if this extension participates in auto upgrade of minor version, or not. </param>
+        /// <param name="autoUpgradeMinorVersion"> Flag to note if this extension participates in auto upgrade of minor version, or not. </param>
         /// <param name="releaseTrain"> ReleaseTrain this extension participates in for auto-upgrade (e.g. Stable, Preview, etc.) - only if autoUpgradeMinorVersion is 'true'. </param>
         /// <param name="version"> User-specified version of the extension for this extension to 'pin'. To use 'version', autoUpgradeMinorVersion must be 'false'. </param>
         /// <param name="scope"> Scope at which the extension is installed. </param>
@@ -47,17 +47,17 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         /// <param name="identity"> Identity of the Extension resource. </param>
         /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
         /// <param name="plan"> Details of the resource plan. </param>
-        /// <returns> A new <see cref="Extensions.KubernetesClusterExtensionData"/> instance for mocking. </returns>
-        public static KubernetesClusterExtensionData KubernetesClusterExtensionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string extensionType = default, bool? isAutoUpgradeMinorVersionEnabled = default, string releaseTrain = default, string version = default, KubernetesClusterExtensionScope scope = default, IDictionary<string, string> configurationSettings = default, IDictionary<string, string> configurationProtectedSettings = default, string currentVersion = default, KubernetesConfigurationProvisioningState? provisioningState = default, IEnumerable<KubernetesClusterExtensionStatus> statuses = default, ResponseError errorInfo = default, IReadOnlyDictionary<string, string> customLocationSettings = default, Uri packageUri = default, ManagedServiceIdentity aksAssignedIdentity = default, bool? isSystemExtension = default, KubernetesClusterAutoUpgradeMode? autoUpgradeMode = default, KubernetesClusterManagementDetails managementDetails = default, KubernetesClusterAdditionalDetails additionalDetails = default, string extensionState = default, ManagedServiceIdentity identity = default, ResourceIdentifier managedBy = default, ArmPlan plan = default)
+        /// <returns> A new <see cref="_Extensions.ExtensionData"/> instance for mocking. </returns>
+        public static ExtensionData ExtensionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string extensionType = default, bool? autoUpgradeMinorVersion = default, string releaseTrain = default, string version = default, Scope scope = default, IDictionary<string, string> configurationSettings = default, IDictionary<string, string> configurationProtectedSettings = default, string currentVersion = default, ProvisioningState? provisioningState = default, IEnumerable<ExtensionStatus> statuses = default, ResponseError errorInfo = default, IReadOnlyDictionary<string, string> customLocationSettings = default, string packageUri = default, ExtensionPropertiesAksAssignedIdentity aksAssignedIdentity = default, bool? isSystemExtension = default, AutoUpgradeMode? autoUpgradeMode = default, ManagementDetails managementDetails = default, AdditionalDetails additionalDetails = default, string extensionState = default, Identity identity = default, ResourceIdentifier managedBy = default, ArmPlan plan = default)
         {
-            return new KubernetesClusterExtensionData(
+            return new ExtensionData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                extensionType is null && isAutoUpgradeMinorVersionEnabled is null && releaseTrain is null && version is null && scope is null && configurationSettings is null && configurationProtectedSettings is null && currentVersion is null && provisioningState is null && statuses is null && errorInfo is null && customLocationSettings is null && packageUri is null && aksAssignedIdentity is null && isSystemExtension is null && autoUpgradeMode is null && managementDetails is null && additionalDetails is null && extensionState is null ? default : new KubernetesClusterExtensionProperties(
+                extensionType is null && autoUpgradeMinorVersion is null && releaseTrain is null && version is null && scope is null && configurationSettings is null && configurationProtectedSettings is null && currentVersion is null && provisioningState is null && statuses is null && errorInfo is null && customLocationSettings is null && packageUri is null && aksAssignedIdentity is null && isSystemExtension is null && autoUpgradeMode is null && managementDetails is null && additionalDetails is null && extensionState is null ? default : new ExtensionProperties(
                     extensionType,
-                    isAutoUpgradeMinorVersionEnabled,
+                    autoUpgradeMinorVersion,
                     releaseTrain,
                     version,
                     scope,
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
                     configurationProtectedSettings ?? new ChangeTrackingDictionary<string, string>(),
                     currentVersion,
                     provisioningState,
-                    (statuses ?? new ChangeTrackingList<KubernetesClusterExtensionStatus>()).ToList(),
+                    (statuses ?? new ChangeTrackingList<ExtensionStatus>()).ToList(),
                     errorInfo,
                     customLocationSettings ?? new ChangeTrackingDictionary<string, string>(),
                     packageUri,
@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
 
         /// <param name="clusterReleaseNamespace"> Namespace where the extension Release must be placed, for a Cluster scoped extension.  If this namespace does not exist, it will be created. </param>
         /// <param name="targetNamespace"> Namespace where the extension will be created for an Namespace scoped extension.  If this namespace does not exist, it will be created. </param>
-        /// <returns> A new <see cref="Models.KubernetesClusterExtensionScope"/> instance for mocking. </returns>
-        public static KubernetesClusterExtensionScope KubernetesClusterExtensionScope(string clusterReleaseNamespace = default, string targetNamespace = default)
+        /// <returns> A new <see cref="Models.Scope"/> instance for mocking. </returns>
+        public static Scope Scope(string clusterReleaseNamespace = default, string targetNamespace = default)
         {
-            return new KubernetesClusterExtensionScope(clusterReleaseNamespace is null ? default : new KubernetesClusterExtensionScopeCluster(clusterReleaseNamespace, default), targetNamespace is null ? default : new KubernetesClusterExtensionScopeNamespace(targetNamespace, default), default);
+            return new Scope(clusterReleaseNamespace is null ? default : new ScopeCluster(clusterReleaseNamespace, default), targetNamespace is null ? default : new ScopeNamespace(targetNamespace, default), default);
         }
 
         /// <summary> Status from the extension. </summary>
@@ -96,10 +96,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         /// <param name="level"> Level of the status. </param>
         /// <param name="message"> Detailed message of the status from the Extension. </param>
         /// <param name="time"> DateLiteral (per ISO8601) noting the time of installation status. </param>
-        /// <returns> A new <see cref="Models.KubernetesClusterExtensionStatus"/> instance for mocking. </returns>
-        public static KubernetesClusterExtensionStatus KubernetesClusterExtensionStatus(string code = default, string displayStatus = default, KubernetesClusterExtensionStatusLevel? level = default, string message = default, string time = default)
+        /// <returns> A new <see cref="Models.ExtensionStatus"/> instance for mocking. </returns>
+        public static ExtensionStatus ExtensionStatus(string code = default, string displayStatus = default, LevelType? level = default, string message = default, string time = default)
         {
-            return new KubernetesClusterExtensionStatus(
+            return new ExtensionStatus(
                 code,
                 displayStatus,
                 level,
@@ -108,40 +108,70 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
                 default);
         }
 
+        /// <summary> Identity of the Extension resource in an AKS cluster. </summary>
+        /// <param name="principalId"> The principal ID of resource identity. </param>
+        /// <param name="tenantId"> The tenant ID of resource. </param>
+        /// <param name="type"> The identity type. </param>
+        /// <param name="objectId"> The object ID of resource identity. </param>
+        /// <param name="clientId"> The client ID of resource identity. </param>
+        /// <param name="resourceId"> The ID of the resource identity. </param>
+        /// <returns> A new <see cref="Models.ExtensionPropertiesAksAssignedIdentity"/> instance for mocking. </returns>
+        public static ExtensionPropertiesAksAssignedIdentity ExtensionPropertiesAksAssignedIdentity(string principalId = default, string tenantId = default, AKSIdentityType? @type = default, string objectId = default, string clientId = default, ResourceIdentifier resourceId = default)
+        {
+            return new ExtensionPropertiesAksAssignedIdentity(
+                principalId,
+                tenantId,
+                @type,
+                objectId,
+                clientId,
+                resourceId,
+                default);
+        }
+
         /// <summary> Metadata about the managing entity of the extension and the permitted operations. </summary>
         /// <param name="category"> The category of the managing entity. </param>
         /// <param name="accessDetails"> The list of access details of the managing entity. </param>
-        /// <returns> A new <see cref="Models.KubernetesClusterManagementDetails"/> instance for mocking. </returns>
-        public static KubernetesClusterManagementDetails KubernetesClusterManagementDetails(string category = default, IEnumerable<KubernetesClusterAccessDetail> accessDetails = default)
+        /// <returns> A new <see cref="Models.ManagementDetails"/> instance for mocking. </returns>
+        public static ManagementDetails ManagementDetails(string category = default, IEnumerable<AccessDetail> accessDetails = default)
         {
-            accessDetails ??= new ChangeTrackingList<KubernetesClusterAccessDetail>();
+            accessDetails ??= new ChangeTrackingList<AccessDetail>();
 
-            return new KubernetesClusterManagementDetails(category, (accessDetails ?? new ChangeTrackingList<KubernetesClusterAccessDetail>()).ToList(), default);
+            return new ManagementDetails(category, (accessDetails ?? new ChangeTrackingList<AccessDetail>()).ToList(), default);
         }
 
         /// <summary> Metadata about the access details of the managing entity of the extension. </summary>
         /// <param name="entity"> The entity to which the access details apply. </param>
         /// <param name="allowedActions"> The list of allowed actions for the entity. </param>
         /// <param name="description"> The description of the entity. </param>
-        /// <returns> A new <see cref="Models.KubernetesClusterAccessDetail"/> instance for mocking. </returns>
-        public static KubernetesClusterAccessDetail KubernetesClusterAccessDetail(string entity = default, IEnumerable<string> allowedActions = default, string description = default)
+        /// <returns> A new <see cref="Models.AccessDetail"/> instance for mocking. </returns>
+        public static AccessDetail AccessDetail(string entity = default, IEnumerable<string> allowedActions = default, string description = default)
         {
             allowedActions ??= new ChangeTrackingList<string>();
 
-            return new KubernetesClusterAccessDetail(entity, (allowedActions ?? new ChangeTrackingList<string>()).ToList(), description, default);
+            return new AccessDetail(entity, (allowedActions ?? new ChangeTrackingList<string>()).ToList(), description, default);
         }
 
         /// <summary> Additional details provided by the publisher of the extension. </summary>
         /// <param name="docs"> Documentation for the extension. </param>
         /// <param name="releaseNotes"> Release Notes of the extension. </param>
         /// <param name="troubleshootingGuide"> Troubleshooting guide for the extension. </param>
-        /// <returns> A new <see cref="Models.KubernetesClusterAdditionalDetails"/> instance for mocking. </returns>
-        public static KubernetesClusterAdditionalDetails KubernetesClusterAdditionalDetails(string docs = default, string releaseNotes = default, string troubleshootingGuide = default)
+        /// <returns> A new <see cref="Models.AdditionalDetails"/> instance for mocking. </returns>
+        public static AdditionalDetails AdditionalDetails(string docs = default, string releaseNotes = default, string troubleshootingGuide = default)
         {
-            return new KubernetesClusterAdditionalDetails(docs, releaseNotes, troubleshootingGuide, default);
+            return new AdditionalDetails(docs, releaseNotes, troubleshootingGuide, default);
         }
 
-        /// <param name="isAutoUpgradeMinorVersionEnabled"> Flag to note if this extension participates in auto upgrade of minor version, or not. </param>
+        /// <summary> Identity for the resource. </summary>
+        /// <param name="principalId"> The principal ID of resource identity. The value must be an UUID. </param>
+        /// <param name="tenantId"> The tenant ID of resource. The value must be an UUID. </param>
+        /// <param name="type"> The identity type. </param>
+        /// <returns> A new <see cref="Models.Identity"/> instance for mocking. </returns>
+        public static Identity Identity(string principalId = default, string tenantId = default, ResourceIdentityType? @type = default)
+        {
+            return new Identity(principalId, tenantId, @type, default);
+        }
+
+        /// <param name="autoUpgradeMinorVersion"> Flag to note if this extension participates in auto upgrade of minor version, or not. </param>
         /// <param name="autoUpgradeMode">
         /// The upgrade mode for auto upgrade.
         /// The default is "compatible".
@@ -150,17 +180,37 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         /// <param name="version"> Version of the extension for this extension, if it is 'pinned' to a specific version. autoUpgradeMinorVersion must be 'false'. </param>
         /// <param name="configurationSettings"> Configuration settings, as name-value pairs for configuring this extension. </param>
         /// <param name="configurationProtectedSettings"> Configuration settings that are sensitive, as name-value pairs for configuring this extension. </param>
-        /// <returns> A new <see cref="Models.KubernetesClusterExtensionPatch"/> instance for mocking. </returns>
-        public static KubernetesClusterExtensionPatch KubernetesClusterExtensionPatch(bool? isAutoUpgradeMinorVersionEnabled = default, KubernetesClusterAutoUpgradeMode? autoUpgradeMode = default, string releaseTrain = default, string version = default, IDictionary<string, string> configurationSettings = default, IDictionary<string, string> configurationProtectedSettings = default)
+        /// <returns> A new <see cref="Models.ExtensionPatch"/> instance for mocking. </returns>
+        public static ExtensionPatch ExtensionPatch(bool? autoUpgradeMinorVersion = default, AutoUpgradeMode? autoUpgradeMode = default, string releaseTrain = default, string version = default, IDictionary<string, string> configurationSettings = default, IDictionary<string, string> configurationProtectedSettings = default)
         {
-            return new KubernetesClusterExtensionPatch(isAutoUpgradeMinorVersionEnabled is null && autoUpgradeMode is null && releaseTrain is null && version is null && configurationSettings is null && configurationProtectedSettings is null ? default : new KubernetesClusterExtensionPatchProperties(
-                isAutoUpgradeMinorVersionEnabled,
+            return new ExtensionPatch(autoUpgradeMinorVersion is null && autoUpgradeMode is null && releaseTrain is null && version is null && configurationSettings is null && configurationProtectedSettings is null ? default : new PatchExtensionProperties(
+                autoUpgradeMinorVersion,
                 autoUpgradeMode,
                 releaseTrain,
                 version,
                 configurationSettings ?? new ChangeTrackingDictionary<string, string>(),
                 configurationProtectedSettings ?? new ChangeTrackingDictionary<string, string>(),
                 default), default);
+        }
+
+        /// <summary> The current status of an async operation. </summary>
+        /// <param name="id"> Fully qualified ID for the async operation. </param>
+        /// <param name="name"> Name of the async operation. </param>
+        /// <param name="status"> Operation status. </param>
+        /// <param name="properties"> Additional information, if available. </param>
+        /// <param name="error"> If present, details of the operation error. </param>
+        /// <returns> A new <see cref="Models.OperationStatusResult"/> instance for mocking. </returns>
+        public static OperationStatusResult OperationStatusResult(string id = default, string name = default, string status = default, IDictionary<string, string> properties = default, ResponseError error = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+
+            return new OperationStatusResult(
+                id,
+                name,
+                status,
+                properties ?? new ChangeTrackingDictionary<string, string>(),
+                error,
+                default);
         }
     }
 }

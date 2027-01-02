@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions
 {
     internal static partial class TypeFormatters
     {

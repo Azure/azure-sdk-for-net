@@ -8,57 +8,31 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Azure.Security.KeyVault.Administration.Models;
 
 namespace Azure.Security.KeyVault.Administration
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class KeyVaultAdministrationModelFactory
     {
-        /// <summary> Role definition permissions. </summary>
-        /// <param name="actions"> Action permissions that are granted. </param>
-        /// <param name="notActions"> Action permissions that are excluded but not denied. They may be granted by other role definitions assigned to a principal. </param>
-        /// <param name="dataActions"> Data action permissions that are granted. </param>
-        /// <param name="notDataActions"> Data action permissions that are excluded but not denied. They may be granted by other role definitions assigned to a principal. </param>
-        /// <returns> A new <see cref="Administration.KeyVaultPermission"/> instance for mocking. </returns>
-        public static KeyVaultPermission KeyVaultPermission(IEnumerable<string> actions = default, IEnumerable<string> notActions = default, IEnumerable<KeyVaultDataAction> dataActions = default, IEnumerable<KeyVaultDataAction> notDataActions = default)
-        {
-            actions ??= new ChangeTrackingList<string>();
-            notActions ??= new ChangeTrackingList<string>();
-            dataActions ??= new ChangeTrackingList<KeyVaultDataAction>();
-            notDataActions ??= new ChangeTrackingList<KeyVaultDataAction>();
 
-            return new KeyVaultPermission(actions.ToList(), notActions.ToList(), dataActions.ToList(), notDataActions.ToList(), additionalBinaryDataProperties: null);
+        /// <summary> The authentication method and location for the backup operation. </summary>
+        /// <param name="storageResourceUri"> Azure Blob storage container Uri. </param>
+        /// <param name="token"> The SAS token pointing to an Azure Blob storage container. </param>
+        /// <param name="useManagedIdentity"> Indicates which authentication method should be used. If set to true, Managed HSM will use the configured user-assigned managed identity to authenticate with Azure Storage. Otherwise, a SAS token has to be specified. </param>
+        /// <returns> A new <see cref="Models.PreBackupOperationParameters"/> instance for mocking. </returns>
+        public static PreBackupOperationParameters PreBackupOperationParameters(string storageResourceUri = default, string token = default, bool? useManagedIdentity = default)
+        {
+            return new PreBackupOperationParameters(storageResourceUri, token, useManagedIdentity, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Role Assignments. </summary>
-        /// <param name="id"> The role assignment ID. </param>
-        /// <param name="name"> The role assignment name. </param>
-        /// <param name="type"> The role assignment type. </param>
-        /// <param name="properties"> Role assignment properties. </param>
-        /// <returns> A new <see cref="Administration.KeyVaultRoleAssignment"/> instance for mocking. </returns>
-        public static KeyVaultRoleAssignment KeyVaultRoleAssignment(string id = default, string name = default, string @type = default, KeyVaultRoleAssignmentProperties properties = default)
+        /// <summary> The authentication method and location for the restore operation. </summary>
+        /// <param name="sasTokenParameters"> A user-provided SAS token to an Azure blob storage container. </param>
+        /// <param name="folderToRestore"> The Folder name of the blob where the previous successful full backup was stored. </param>
+        /// <returns> A new <see cref="Models.PreRestoreOperationParameters"/> instance for mocking. </returns>
+        public static PreRestoreOperationParameters PreRestoreOperationParameters(SASTokenParameter sasTokenParameters = default, string folderToRestore = default)
         {
-            return new KeyVaultRoleAssignment(id, name, @type, properties, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Role assignment properties with scope. </summary>
-        /// <param name="scope"> The role scope. </param>
-        /// <param name="roleDefinitionId"> The role definition ID. </param>
-        /// <param name="principalId"> The principal ID. </param>
-        /// <returns> A new <see cref="Administration.KeyVaultRoleAssignmentProperties"/> instance for mocking. </returns>
-        public static KeyVaultRoleAssignmentProperties KeyVaultRoleAssignmentProperties(KeyVaultRoleScope? scope = default, string roleDefinitionId = default, string principalId = default)
-        {
-            return new KeyVaultRoleAssignmentProperties(scope, roleDefinitionId, principalId, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> The settings list result. </summary>
-        /// <param name="settings"> A response message containing a list of account settings with their associated value. </param>
-        /// <returns> A new <see cref="Administration.GetSettingsResult"/> instance for mocking. </returns>
-        public static GetSettingsResult GetSettingsResult(IEnumerable<KeyVaultSetting> settings = default)
-        {
-            settings ??= new ChangeTrackingList<KeyVaultSetting>();
-
-            return new GetSettingsResult(settings.ToList(), additionalBinaryDataProperties: null);
+            return new PreRestoreOperationParameters(sasTokenParameters, folderToRestore, additionalBinaryDataProperties: null);
         }
 
         /// <summary> A EkmConnection model object. </summary>
@@ -101,6 +75,63 @@ namespace Azure.Security.KeyVault.Administration
                 ekmVendor,
                 ekmProduct,
                 additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A Key Vault account setting. </summary>
+        /// <param name="name"> The account setting to be updated. </param>
+        /// <param name="value"> The value of the pool setting. </param>
+        /// <param name="settingType"> The type specifier of the value. </param>
+        /// <returns> A new <see cref="Administration.KeyVaultSetting"/> instance for mocking. </returns>
+        public static KeyVaultSetting KeyVaultSetting(string name, KeyVaultSettingValue value, KeyVaultSettingType? settingType = default)
+        {
+            return new KeyVaultSetting(name, value, settingType, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The settings list result. </summary>
+        /// <param name="settings"> A response message containing a list of account settings with their associated value. </param>
+        /// <returns> A new <see cref="Administration.GetSettingsResult"/> instance for mocking. </returns>
+        public static GetSettingsResult GetSettingsResult(IEnumerable<KeyVaultSetting> settings = default)
+        {
+            settings ??= new ChangeTrackingList<KeyVaultSetting>();
+
+            return new GetSettingsResult(settings.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Role definition permissions. </summary>
+        /// <param name="actions"> Action permissions that are granted. </param>
+        /// <param name="notActions"> Action permissions that are excluded but not denied. They may be granted by other role definitions assigned to a principal. </param>
+        /// <param name="dataActions"> Data action permissions that are granted. </param>
+        /// <param name="notDataActions"> Data action permissions that are excluded but not denied. They may be granted by other role definitions assigned to a principal. </param>
+        /// <returns> A new <see cref="Administration.KeyVaultPermission"/> instance for mocking. </returns>
+        public static KeyVaultPermission KeyVaultPermission(IEnumerable<string> actions = default, IEnumerable<string> notActions = default, IEnumerable<KeyVaultDataAction> dataActions = default, IEnumerable<KeyVaultDataAction> notDataActions = default)
+        {
+            actions ??= new ChangeTrackingList<string>();
+            notActions ??= new ChangeTrackingList<string>();
+            dataActions ??= new ChangeTrackingList<KeyVaultDataAction>();
+            notDataActions ??= new ChangeTrackingList<KeyVaultDataAction>();
+
+            return new KeyVaultPermission(actions.ToList(), notActions.ToList(), dataActions.ToList(), notDataActions.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Role Assignments. </summary>
+        /// <param name="id"> The role assignment ID. </param>
+        /// <param name="name"> The role assignment name. </param>
+        /// <param name="type"> The role assignment type. </param>
+        /// <param name="properties"> Role assignment properties. </param>
+        /// <returns> A new <see cref="Administration.KeyVaultRoleAssignment"/> instance for mocking. </returns>
+        public static KeyVaultRoleAssignment KeyVaultRoleAssignment(string id = default, string name = default, string @type = default, KeyVaultRoleAssignmentProperties properties = default)
+        {
+            return new KeyVaultRoleAssignment(id, name, @type, properties, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Role assignment properties with scope. </summary>
+        /// <param name="scope"> The role scope. </param>
+        /// <param name="roleDefinitionId"> The role definition ID. </param>
+        /// <param name="principalId"> The principal ID. </param>
+        /// <returns> A new <see cref="Administration.KeyVaultRoleAssignmentProperties"/> instance for mocking. </returns>
+        public static KeyVaultRoleAssignmentProperties KeyVaultRoleAssignmentProperties(KeyVaultRoleScope? scope = default, string roleDefinitionId = default, string principalId = default)
+        {
+            return new KeyVaultRoleAssignmentProperties(scope, roleDefinitionId, principalId, additionalBinaryDataProperties: null);
         }
     }
 }

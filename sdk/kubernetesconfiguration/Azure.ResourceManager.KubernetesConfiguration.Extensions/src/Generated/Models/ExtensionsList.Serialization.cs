@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.KubernetesConfiguration.Extensions;
+using Azure.ResourceManager.KubernetesConfiguration._Extensions;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions.Models
 {
     /// <summary> Result of the request to list Extensions.  It contains a list of Extension objects and a URL link to get the next set of results. </summary>
     internal partial class ExtensionsList : IJsonModel<ExtensionsList>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerKubernetesConfigurationExtensionsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerKubernetesConfiguration_ExtensionsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(ExtensionsList)} does not support writing '{options.Format}' format.");
             }
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (KubernetesClusterExtensionData item in Value)
+            foreach (ExtensionData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
             {
                 return null;
             }
-            IList<KubernetesClusterExtensionData> value = default;
+            IList<ExtensionData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<KubernetesClusterExtensionData> array = new List<KubernetesClusterExtensionData>();
+                    List<ExtensionData> array = new List<ExtensionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KubernetesClusterExtensionData.DeserializeKubernetesClusterExtensionData(item, options));
+                        array.Add(ExtensionData.DeserializeExtensionData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExtensionsList(value ?? new ChangeTrackingList<KubernetesClusterExtensionData>(), nextLink, additionalBinaryDataProperties);
+            return new ExtensionsList(value ?? new ChangeTrackingList<ExtensionData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

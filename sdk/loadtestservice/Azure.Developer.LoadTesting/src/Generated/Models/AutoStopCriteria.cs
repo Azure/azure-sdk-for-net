@@ -24,14 +24,14 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Initializes a new instance of <see cref="AutoStopCriteria"/>. </summary>
         /// <param name="autoStopDisabled"> Whether auto-stop should be disabled. The default value is false. </param>
         /// <param name="errorRate"> Threshold percentage of errors on which test run should be automatically stopped. Allowed values are in range of 0.0-100.0. </param>
-        /// <param name="errorRateTimeWindow"> Time window during which the error percentage should be evaluated in seconds. </param>
+        /// <param name="errorRateTimeWindowInSeconds"> Time window during which the error percentage should be evaluated in seconds. </param>
         /// <param name="maximumVirtualUsersPerEngine"> Maximum number of virtual users per load testing engine, at which the test run should be automatically stopped. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AutoStopCriteria(bool? autoStopDisabled, float? errorRate, TimeSpan? errorRateTimeWindow, int? maximumVirtualUsersPerEngine, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AutoStopCriteria(bool? autoStopDisabled, float? errorRate, TimeSpan? errorRateTimeWindowInSeconds, int? maximumVirtualUsersPerEngine, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AutoStopDisabled = autoStopDisabled;
             ErrorRate = errorRate;
-            ErrorRateTimeWindow = errorRateTimeWindow;
+            ErrorRateTimeWindowInSeconds = errorRateTimeWindowInSeconds;
             MaximumVirtualUsersPerEngine = maximumVirtualUsersPerEngine;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,7 +43,7 @@ namespace Azure.Developer.LoadTesting
         public float? ErrorRate { get; set; }
 
         /// <summary> Time window during which the error percentage should be evaluated in seconds. </summary>
-        public TimeSpan? ErrorRateTimeWindow { get; set; }
+        public TimeSpan? ErrorRateTimeWindowInSeconds { get; set; }
 
         /// <summary> Maximum number of virtual users per load testing engine, at which the test run should be automatically stopped. </summary>
         public int? MaximumVirtualUsersPerEngine { get; set; }

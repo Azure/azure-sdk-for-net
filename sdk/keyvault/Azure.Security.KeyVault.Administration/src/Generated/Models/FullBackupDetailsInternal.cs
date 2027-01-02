@@ -14,7 +14,7 @@ namespace Azure.Security.KeyVault.Administration.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-        private KeyVaultServiceError _error;
+        private FullBackupOperationError _error;
         private bool _errorIsDefined;
         private DateTimeOffset? _endsOn;
         private bool _endsOnIsDefined;
@@ -33,7 +33,7 @@ namespace Azure.Security.KeyVault.Administration.Models
         /// <param name="jobId"> Identifier for the full backup operation. </param>
         /// <param name="azureStorageBlobContainerUri"> The Azure blob storage container Uri which contains the full backup. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FullBackupDetailsInternal(OperationStatus? status, string statusDetails, KeyVaultServiceError error, DateTimeOffset? startsOn, DateTimeOffset? endsOn, string jobId, string azureStorageBlobContainerUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FullBackupDetailsInternal(OperationStatus? status, string statusDetails, FullBackupOperationError error, DateTimeOffset? startsOn, DateTimeOffset? endsOn, string jobId, string azureStorageBlobContainerUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             StatusDetails = statusDetails;
@@ -52,7 +52,7 @@ namespace Azure.Security.KeyVault.Administration.Models
         public string StatusDetails { get; }
 
         /// <summary> Error encountered, if any, during the full backup operation. </summary>
-        public KeyVaultServiceError Error
+        public FullBackupOperationError Error
         {
             get
             {

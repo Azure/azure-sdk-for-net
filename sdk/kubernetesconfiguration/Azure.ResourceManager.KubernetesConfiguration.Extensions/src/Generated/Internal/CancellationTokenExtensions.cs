@@ -8,7 +8,7 @@
 using System.Threading;
 using Azure;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions
 {
     internal static partial class CancellationTokenExtensions
     {

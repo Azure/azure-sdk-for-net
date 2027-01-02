@@ -179,7 +179,7 @@ namespace Azure.Developer.LoadTesting
             string description = default;
             string name = default;
             string @namespace = default;
-            AggregationType? primaryAggregationType = default;
+            Aggregation? primaryAggregationType = default;
             IList<string> supportedAggregationTypes = default;
             MetricUnit? unit = default;
             IList<MetricAvailability> metricAvailabilities = default;
@@ -221,7 +221,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    primaryAggregationType = new AggregationType(prop.Value.GetString());
+                    primaryAggregationType = new Aggregation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("supportedAggregationTypes"u8))

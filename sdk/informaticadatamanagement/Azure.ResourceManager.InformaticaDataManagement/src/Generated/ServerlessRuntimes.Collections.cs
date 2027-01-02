@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
 {
     internal partial class ServerlessRuntimes
     {
-        internal partial class GetByInformaticaOrganizationResourceCollectionResultOfT : Pageable<InformaticaServerlessRuntimeData>
+        internal partial class GetByInformaticaOrganizationResourceCollectionResultOfT : Pageable<InformaticaServerlessRuntimeResourceData>
         {
             private readonly ServerlessRuntimes _client;
             private readonly string _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByInformaticaOrganizationResourceCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<InformaticaServerlessRuntimeData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<InformaticaServerlessRuntimeResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     {
                         yield break;
                     }
-                    InformaticaServerlessRuntimeListResult result = InformaticaServerlessRuntimeListResult.FromResponse(response);
+                    InformaticaServerlessRuntimeResourceListResult result = InformaticaServerlessRuntimeResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<InformaticaServerlessRuntimeData>.FromValues((IReadOnlyList<InformaticaServerlessRuntimeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<InformaticaServerlessRuntimeResourceData>.FromValues((IReadOnlyList<InformaticaServerlessRuntimeResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             }
         }
 
-        internal partial class GetByInformaticaOrganizationResourceAsyncCollectionResultOfT : AsyncPageable<InformaticaServerlessRuntimeData>
+        internal partial class GetByInformaticaOrganizationResourceAsyncCollectionResultOfT : AsyncPageable<InformaticaServerlessRuntimeResourceData>
         {
             private readonly ServerlessRuntimes _client;
             private readonly string _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByInformaticaOrganizationResourceAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<InformaticaServerlessRuntimeData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<InformaticaServerlessRuntimeResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<InformaticaServerlessRuntimeData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<InformaticaServerlessRuntimeResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     {
                         yield break;
                     }
-                    InformaticaServerlessRuntimeListResult result = InformaticaServerlessRuntimeListResult.FromResponse(response);
+                    InformaticaServerlessRuntimeResourceListResult result = InformaticaServerlessRuntimeResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<InformaticaServerlessRuntimeData>.FromValues((IReadOnlyList<InformaticaServerlessRuntimeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<InformaticaServerlessRuntimeResourceData>.FromValues((IReadOnlyList<InformaticaServerlessRuntimeResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

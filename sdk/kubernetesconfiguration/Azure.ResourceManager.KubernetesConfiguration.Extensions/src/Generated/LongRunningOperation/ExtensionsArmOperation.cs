@@ -13,7 +13,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions
 {
     internal partial class ExtensionsArmOperation : ArmOperation
     {

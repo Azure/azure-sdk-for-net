@@ -18,15 +18,15 @@ using Azure.ResourceManager.InformaticaDataManagement.Models;
 namespace Azure.ResourceManager.InformaticaDataManagement
 {
     /// <summary>
-    /// A class representing a InformaticaServerlessRuntime along with the instance operations that can be performed on it.
+    /// A class representing a InformaticaServerlessRuntimeResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="InformaticaServerlessRuntimeResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="InformaticaOrganizationResource"/> using the GetInformaticaServerlessRuntimes method.
+    /// Otherwise you can get one from its parent resource <see cref="InformaticaOrganizationResource"/> using the GetInformaticaServerlessRuntimeResources method.
     /// </summary>
     public partial class InformaticaServerlessRuntimeResource : ArmResource
     {
         private readonly ClientDiagnostics _serverlessRuntimesClientDiagnostics;
         private readonly ServerlessRuntimes _serverlessRuntimesRestClient;
-        private readonly InformaticaServerlessRuntimeData _data;
+        private readonly InformaticaServerlessRuntimeResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Informatica.DataManagement/organizations/serverlessRuntimes";
 
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <summary> Initializes a new instance of <see cref="InformaticaServerlessRuntimeResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal InformaticaServerlessRuntimeResource(ArmClient client, InformaticaServerlessRuntimeData data) : this(client, data.Id)
+        internal InformaticaServerlessRuntimeResource(ArmClient client, InformaticaServerlessRuntimeResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -49,9 +49,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal InformaticaServerlessRuntimeResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string informaticaServerlessRuntimeApiVersion);
+            TryGetApiVersion(ResourceType, out string informaticaServerlessRuntimeResourceApiVersion);
             _serverlessRuntimesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.InformaticaDataManagement", ResourceType.Namespace, Diagnostics);
-            _serverlessRuntimesRestClient = new ServerlessRuntimes(_serverlessRuntimesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, informaticaServerlessRuntimeApiVersion ?? "2024-05-08");
+            _serverlessRuntimesRestClient = new ServerlessRuntimes(_serverlessRuntimesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, informaticaServerlessRuntimeResourceApiVersion ?? "2024-05-08");
             ValidateResourceId(id);
         }
 
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual InformaticaServerlessRuntimeData Data
+        public virtual InformaticaServerlessRuntimeResourceData Data
         {
             get
             {
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 };
                 HttpMessage message = _serverlessRuntimesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<InformaticaServerlessRuntimeData> response = Response.FromValue(InformaticaServerlessRuntimeData.FromResponse(result), result);
+                Response<InformaticaServerlessRuntimeResourceData> response = Response.FromValue(InformaticaServerlessRuntimeResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 };
                 HttpMessage message = _serverlessRuntimesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<InformaticaServerlessRuntimeData> response = Response.FromValue(InformaticaServerlessRuntimeData.FromResponse(result), result);
+                Response<InformaticaServerlessRuntimeResourceData> response = Response.FromValue(InformaticaServerlessRuntimeResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<InformaticaServerlessRuntimeResource>> UpdateAsync(InformaticaServerlessRuntimePatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<InformaticaServerlessRuntimeResource>> UpdateAsync(InformaticaServerlessRuntimeResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -224,9 +224,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serverlessRuntimesRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, InformaticaServerlessRuntimePatch.ToRequestContent(patch), context);
+                HttpMessage message = _serverlessRuntimesRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, InformaticaServerlessRuntimeResourcePatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<InformaticaServerlessRuntimeData> response = Response.FromValue(InformaticaServerlessRuntimeData.FromResponse(result), result);
+                Response<InformaticaServerlessRuntimeResourceData> response = Response.FromValue(InformaticaServerlessRuntimeResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<InformaticaServerlessRuntimeResource> Update(InformaticaServerlessRuntimePatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<InformaticaServerlessRuntimeResource> Update(InformaticaServerlessRuntimeResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -276,9 +276,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serverlessRuntimesRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, InformaticaServerlessRuntimePatch.ToRequestContent(patch), context);
+                HttpMessage message = _serverlessRuntimesRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, InformaticaServerlessRuntimeResourcePatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<InformaticaServerlessRuntimeData> response = Response.FromValue(InformaticaServerlessRuntimeData.FromResponse(result), result);
+                Response<InformaticaServerlessRuntimeResourceData> response = Response.FromValue(InformaticaServerlessRuntimeResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -508,9 +508,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<InformaticaServerlessRuntimeResource>> GetServerlessResourceByIdAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<InformaticaServerlessRuntimeResource>> ServerlessResourceByIdAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _serverlessRuntimesClientDiagnostics.CreateScope("InformaticaServerlessRuntimeResource.GetServerlessResourceById");
+            using DiagnosticScope scope = _serverlessRuntimesClientDiagnostics.CreateScope("InformaticaServerlessRuntimeResource.ServerlessResourceById");
             scope.Start();
             try
             {
@@ -518,9 +518,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serverlessRuntimesRestClient.CreateGetServerlessResourceByIdRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _serverlessRuntimesRestClient.CreateServerlessResourceByIdRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<InformaticaServerlessRuntimeData> response = Response.FromValue(InformaticaServerlessRuntimeData.FromResponse(result), result);
+                Response<InformaticaServerlessRuntimeResourceData> response = Response.FromValue(InformaticaServerlessRuntimeResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -556,9 +556,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<InformaticaServerlessRuntimeResource> GetServerlessResourceById(CancellationToken cancellationToken = default)
+        public virtual Response<InformaticaServerlessRuntimeResource> ServerlessResourceById(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _serverlessRuntimesClientDiagnostics.CreateScope("InformaticaServerlessRuntimeResource.GetServerlessResourceById");
+            using DiagnosticScope scope = _serverlessRuntimesClientDiagnostics.CreateScope("InformaticaServerlessRuntimeResource.ServerlessResourceById");
             scope.Start();
             try
             {
@@ -566,9 +566,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serverlessRuntimesRestClient.CreateGetServerlessResourceByIdRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _serverlessRuntimesRestClient.CreateServerlessResourceByIdRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<InformaticaServerlessRuntimeData> response = Response.FromValue(InformaticaServerlessRuntimeData.FromResponse(result), result);
+                Response<InformaticaServerlessRuntimeResourceData> response = Response.FromValue(InformaticaServerlessRuntimeResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

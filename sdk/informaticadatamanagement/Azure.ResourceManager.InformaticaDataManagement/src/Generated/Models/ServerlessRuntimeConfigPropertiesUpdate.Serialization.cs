@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
                 writer.WriteStartArray();
                 foreach (CdiConfigProperties item in CdiConfigProps)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<CdiConfigProperties>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
                 writer.WriteStartArray();
                 foreach (CdiConfigProperties item in CdieConfigProps)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<CdiConfigProperties>(item, options);
                 }
                 writer.WriteEndArray();
             }

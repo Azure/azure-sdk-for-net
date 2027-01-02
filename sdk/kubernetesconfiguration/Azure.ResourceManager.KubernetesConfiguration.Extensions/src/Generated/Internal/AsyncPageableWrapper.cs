@@ -12,7 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions
 {
     internal partial class AsyncPageableWrapper<T, U> : AsyncPageable<U>
     {

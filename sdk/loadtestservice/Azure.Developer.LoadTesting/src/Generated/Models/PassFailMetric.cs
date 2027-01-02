@@ -39,7 +39,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="actualValue"> The actual value of the client metric for the test run. </param>
         /// <param name="result"> Outcome of the test run. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PassFailMetric(PfMetrics? clientMetric, PassFailAggregationFunction? aggregate, string condition, string requestName, double? value, PassFailAction? action, double? actualValue, PassFailResult? result, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PassFailMetric(PFMetrics? clientMetric, PassFailAggregationFunction? aggregate, string condition, string requestName, double? value, PassFailAction? action, double? actualValue, PassFailResult? result, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ClientMetric = clientMetric;
             Aggregate = aggregate;
@@ -53,7 +53,7 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <summary> The client metric on which the criteria should be applied. </summary>
-        public PfMetrics? ClientMetric { get; set; }
+        public PFMetrics? ClientMetric { get; set; }
 
         /// <summary>
         /// The aggregation function to be applied on the client metric. Allowed functions

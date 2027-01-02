@@ -8,7 +8,7 @@
 namespace Azure.Provisioning.KeyVault
 {
     /// <summary> The secret management attributes. </summary>
-    public partial class SecretAttributes : SecretBaseAttributes
+    public partial class SecretAttributes : Attributes
     {
         /// <summary> Creates a new SecretAttributes. </summary>
         public SecretAttributes()

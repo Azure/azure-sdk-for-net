@@ -155,7 +155,7 @@ namespace Azure.Developer.LoadTesting
             {
                 return null;
             }
-            PfMetrics? clientMetric = default;
+            PFMetrics? clientMetric = default;
             PassFailAggregationFunction? aggregate = default;
             string condition = default;
             string requestName = default;
@@ -172,7 +172,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    clientMetric = new PfMetrics(prop.Value.GetString());
+                    clientMetric = new PFMetrics(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("aggregate"u8))

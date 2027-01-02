@@ -16,6 +16,28 @@ namespace Azure.Security.KeyVault.Administration
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
+        /// <summary> Initializes a new instance of <see cref="KeyVaultSetting"/>. </summary>
+        /// <param name="name"> The account setting to be updated. </param>
+        /// <param name="value"> The value of the pool setting. </param>
+        internal KeyVaultSetting(string name, KeyVaultSettingValue value)
+        {
+            Name = name;
+            Value = value;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="KeyVaultSetting"/>. </summary>
+        /// <param name="name"> The account setting to be updated. </param>
+        /// <param name="value"> The value of the pool setting. </param>
+        /// <param name="settingType"> The type specifier of the value. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal KeyVaultSetting(string name, KeyVaultSettingValue value, KeyVaultSettingType? settingType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        {
+            Name = name;
+            Value = value;
+            SettingType = settingType;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
         /// <summary> The account setting to be updated. </summary>
         public string Name { get; }
     }

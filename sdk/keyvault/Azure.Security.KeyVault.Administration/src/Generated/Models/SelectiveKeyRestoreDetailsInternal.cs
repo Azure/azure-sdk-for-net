@@ -14,7 +14,7 @@ namespace Azure.Security.KeyVault.Administration.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-        private KeyVaultServiceError _error;
+        private FullBackupOperationError _error;
         private bool _errorIsDefined;
         private DateTimeOffset? _endsOn;
         private bool _endsOnIsDefined;
@@ -32,7 +32,7 @@ namespace Azure.Security.KeyVault.Administration.Models
         /// <param name="startsOn"> The start time of the restore operation. </param>
         /// <param name="endsOn"> The end time of the restore operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SelectiveKeyRestoreDetailsInternal(OperationStatus? status, string statusDetails, KeyVaultServiceError error, string jobId, DateTimeOffset? startsOn, DateTimeOffset? endsOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SelectiveKeyRestoreDetailsInternal(OperationStatus? status, string statusDetails, FullBackupOperationError error, string jobId, DateTimeOffset? startsOn, DateTimeOffset? endsOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             StatusDetails = statusDetails;
@@ -50,7 +50,7 @@ namespace Azure.Security.KeyVault.Administration.Models
         public string StatusDetails { get; }
 
         /// <summary> Error encountered, if any, during the selective key restore operation. </summary>
-        public KeyVaultServiceError Error
+        public FullBackupOperationError Error
         {
             get
             {

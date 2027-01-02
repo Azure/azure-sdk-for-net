@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.InformaticaDataManagement;
@@ -26,12 +27,12 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="InformaticaDataManagement.InformaticaOrganizationData"/> instance for mocking. </returns>
-        public static InformaticaOrganizationData InformaticaOrganizationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, InformaticaOrganizationProperties properties = default)
+        /// <returns> A new <see cref="InformaticaDataManagement.InformaticaOrganizationResourceData"/> instance for mocking. </returns>
+        public static InformaticaOrganizationResourceData InformaticaOrganizationResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, OrganizationProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new InformaticaOrganizationData(
+            return new InformaticaOrganizationResourceData(
                 id,
                 name,
                 resourceType,
@@ -48,10 +49,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="userDetails"> User details. </param>
         /// <param name="companyDetails"> Company details. </param>
         /// <param name="linkOrganizationToken"> Link organization token. </param>
-        /// <returns> A new <see cref="Models.InformaticaOrganizationProperties"/> instance for mocking. </returns>
-        public static InformaticaOrganizationProperties InformaticaOrganizationProperties(InformaticaProvisioningState? provisioningState = default, InformaticaProperties informaticaProperties = default, InformaticaMarketplaceDetails marketplaceDetails = default, InformaticaUserDetails userDetails = default, InformaticaCompanyDetails companyDetails = default, string linkOrganizationToken = default)
+        /// <returns> A new <see cref="Models.OrganizationProperties"/> instance for mocking. </returns>
+        public static OrganizationProperties OrganizationProperties(ProvisioningState? provisioningState = default, InformaticaProperties informaticaProperties = default, MarketplaceDetails marketplaceDetails = default, UserDetails userDetails = default, CompanyDetails companyDetails = default, string linkOrganizationToken = default)
         {
-            return new InformaticaOrganizationProperties(
+            return new OrganizationProperties(
                 provisioningState,
                 informaticaProperties,
                 marketplaceDetails,
@@ -75,10 +76,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <summary> Marketplace details. </summary>
         /// <param name="marketplaceSubscriptionId"> Marketplace Subscription Id. </param>
         /// <param name="offerDetails"> Marketplace offer details. </param>
-        /// <returns> A new <see cref="Models.InformaticaMarketplaceDetails"/> instance for mocking. </returns>
-        public static InformaticaMarketplaceDetails InformaticaMarketplaceDetails(string marketplaceSubscriptionId = default, InformaticaOfferDetails offerDetails = default)
+        /// <returns> A new <see cref="Models.MarketplaceDetails"/> instance for mocking. </returns>
+        public static MarketplaceDetails MarketplaceDetails(string marketplaceSubscriptionId = default, OfferDetails offerDetails = default)
         {
-            return new InformaticaMarketplaceDetails(marketplaceSubscriptionId, offerDetails, default);
+            return new MarketplaceDetails(marketplaceSubscriptionId, offerDetails, default);
         }
 
         /// <summary> Details of the product offering. </summary>
@@ -88,10 +89,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="planName"> Name of the product offer plan. </param>
         /// <param name="termUnit"> Offer plan term unit. </param>
         /// <param name="termId"> Offer plan term id. </param>
-        /// <returns> A new <see cref="Models.InformaticaOfferDetails"/> instance for mocking. </returns>
-        public static InformaticaOfferDetails InformaticaOfferDetails(string publisherId = default, string offerId = default, string planId = default, string planName = default, string termUnit = default, string termId = default)
+        /// <returns> A new <see cref="Models.OfferDetails"/> instance for mocking. </returns>
+        public static OfferDetails OfferDetails(string publisherId = default, string offerId = default, string planId = default, string planName = default, string termUnit = default, string termId = default)
         {
-            return new InformaticaOfferDetails(
+            return new OfferDetails(
                 publisherId,
                 offerId,
                 planId,
@@ -107,10 +108,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="emailAddress"> User email address. </param>
         /// <param name="upn"> UPN of user. </param>
         /// <param name="phoneNumber"> Phone number of the user used by for contacting them if needed. </param>
-        /// <returns> A new <see cref="Models.InformaticaUserDetails"/> instance for mocking. </returns>
-        public static InformaticaUserDetails InformaticaUserDetails(string firstName = default, string lastName = default, string emailAddress = default, string upn = default, string phoneNumber = default)
+        /// <returns> A new <see cref="Models.UserDetails"/> instance for mocking. </returns>
+        public static UserDetails UserDetails(string firstName = default, string lastName = default, string emailAddress = default, string upn = default, string phoneNumber = default)
         {
-            return new InformaticaUserDetails(
+            return new UserDetails(
                 firstName,
                 lastName,
                 emailAddress,
@@ -126,10 +127,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="domain"> Domain name. </param>
         /// <param name="business"> Business phone number. </param>
         /// <param name="numberOfEmployees"> Number Of Employees. </param>
-        /// <returns> A new <see cref="Models.InformaticaCompanyDetails"/> instance for mocking. </returns>
-        public static InformaticaCompanyDetails InformaticaCompanyDetails(string companyName = default, string officeAddress = default, string country = default, string domain = default, string business = default, int? numberOfEmployees = default)
+        /// <returns> A new <see cref="Models.CompanyDetails"/> instance for mocking. </returns>
+        public static CompanyDetails CompanyDetails(string companyName = default, string officeAddress = default, string country = default, string domain = default, string business = default, int? numberOfEmployees = default)
         {
-            return new InformaticaCompanyDetails(
+            return new CompanyDetails(
                 companyName,
                 officeAddress,
                 country,
@@ -142,12 +143,12 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <summary> The template for adding optional properties. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> Patchable PropertieInformaticaOrganizationPropertiesUpdates of the Organization observability resource. </param>
-        /// <returns> A new <see cref="Models.InformaticaOrganizationPatch"/> instance for mocking. </returns>
-        public static InformaticaOrganizationPatch InformaticaOrganizationPatch(IDictionary<string, string> tags = default, InformaticaOrganizationPropertiesUpdate properties = default)
+        /// <returns> A new <see cref="Models.InformaticaOrganizationResourcePatch"/> instance for mocking. </returns>
+        public static InformaticaOrganizationResourcePatch InformaticaOrganizationResourcePatch(IDictionary<string, string> tags = default, OrganizationPropertiesCustomUpdate properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new InformaticaOrganizationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new InformaticaOrganizationResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <summary> Patchable Properties of the Informatica Organization resource. </summary>
@@ -156,10 +157,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="userDetails"> User details. </param>
         /// <param name="companyDetails"> Company Details. </param>
         /// <param name="existingResourceId"> Existing Resource Id. </param>
-        /// <returns> A new <see cref="Models.InformaticaOrganizationPropertiesUpdate"/> instance for mocking. </returns>
-        public static InformaticaOrganizationPropertiesUpdate InformaticaOrganizationPropertiesUpdate(InformaticaOrganizationPatch informaticaOrganizationProperties = default, InformaticaMarketplaceDetailsUpdate marketplaceDetails = default, InformaticaUserDetailsUpdate userDetails = default, InformaticaCompanyDetailsUpdate companyDetails = default, ResourceIdentifier existingResourceId = default)
+        /// <returns> A new <see cref="Models.OrganizationPropertiesCustomUpdate"/> instance for mocking. </returns>
+        public static OrganizationPropertiesCustomUpdate OrganizationPropertiesCustomUpdate(InformaticaOrganizationResourcePatch informaticaOrganizationProperties = default, MarketplaceDetailsUpdate marketplaceDetails = default, UserDetailsUpdate userDetails = default, CompanyDetailsUpdate companyDetails = default, ResourceIdentifier existingResourceId = default)
         {
-            return new InformaticaOrganizationPropertiesUpdate(
+            return new OrganizationPropertiesCustomUpdate(
                 informaticaOrganizationProperties,
                 marketplaceDetails,
                 userDetails,
@@ -171,10 +172,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <summary> Marketplace details. </summary>
         /// <param name="marketplaceSubscriptionId"> Marketplace Subscription Id. </param>
         /// <param name="offerDetails"> Marketplace offer details. </param>
-        /// <returns> A new <see cref="Models.InformaticaMarketplaceDetailsUpdate"/> instance for mocking. </returns>
-        public static InformaticaMarketplaceDetailsUpdate InformaticaMarketplaceDetailsUpdate(string marketplaceSubscriptionId = default, InformaticaOfferDetailsUpdate offerDetails = default)
+        /// <returns> A new <see cref="Models.MarketplaceDetailsUpdate"/> instance for mocking. </returns>
+        public static MarketplaceDetailsUpdate MarketplaceDetailsUpdate(string marketplaceSubscriptionId = default, OfferDetailsUpdate offerDetails = default)
         {
-            return new InformaticaMarketplaceDetailsUpdate(marketplaceSubscriptionId, offerDetails, default);
+            return new MarketplaceDetailsUpdate(marketplaceSubscriptionId, offerDetails, default);
         }
 
         /// <summary> Details of the product offering. </summary>
@@ -184,10 +185,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="planName"> Name of the product offer plan. </param>
         /// <param name="termUnit"> Offer plan term unit. </param>
         /// <param name="termId"> Offer plan term id. </param>
-        /// <returns> A new <see cref="Models.InformaticaOfferDetailsUpdate"/> instance for mocking. </returns>
-        public static InformaticaOfferDetailsUpdate InformaticaOfferDetailsUpdate(string publisherId = default, string offerId = default, string planId = default, string planName = default, string termUnit = default, string termId = default)
+        /// <returns> A new <see cref="Models.OfferDetailsUpdate"/> instance for mocking. </returns>
+        public static OfferDetailsUpdate OfferDetailsUpdate(string publisherId = default, string offerId = default, string planId = default, string planName = default, string termUnit = default, string termId = default)
         {
-            return new InformaticaOfferDetailsUpdate(
+            return new OfferDetailsUpdate(
                 publisherId,
                 offerId,
                 planId,
@@ -203,10 +204,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="emailAddress"> User email address. </param>
         /// <param name="upn"> UPN of user. </param>
         /// <param name="phoneNumber"> Phone number of the user used by for contacting them if needed. </param>
-        /// <returns> A new <see cref="Models.InformaticaUserDetailsUpdate"/> instance for mocking. </returns>
-        public static InformaticaUserDetailsUpdate InformaticaUserDetailsUpdate(string firstName = default, string lastName = default, string emailAddress = default, string upn = default, string phoneNumber = default)
+        /// <returns> A new <see cref="Models.UserDetailsUpdate"/> instance for mocking. </returns>
+        public static UserDetailsUpdate UserDetailsUpdate(string firstName = default, string lastName = default, string emailAddress = default, string upn = default, string phoneNumber = default)
         {
-            return new InformaticaUserDetailsUpdate(
+            return new UserDetailsUpdate(
                 firstName,
                 lastName,
                 emailAddress,
@@ -222,10 +223,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="domain"> Domain name. </param>
         /// <param name="business"> Business phone number. </param>
         /// <param name="numberOfEmployees"> Number Of Employees. </param>
-        /// <returns> A new <see cref="Models.InformaticaCompanyDetailsUpdate"/> instance for mocking. </returns>
-        public static InformaticaCompanyDetailsUpdate InformaticaCompanyDetailsUpdate(string companyName = default, string officeAddress = default, string country = default, string domain = default, string business = default, int? numberOfEmployees = default)
+        /// <returns> A new <see cref="Models.CompanyDetailsUpdate"/> instance for mocking. </returns>
+        public static CompanyDetailsUpdate CompanyDetailsUpdate(string companyName = default, string officeAddress = default, string country = default, string domain = default, string business = default, int? numberOfEmployees = default)
         {
-            return new InformaticaCompanyDetailsUpdate(
+            return new CompanyDetailsUpdate(
                 companyName,
                 officeAddress,
                 country,
@@ -236,13 +237,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         }
 
         /// <summary> Serverless Runtime environment Metadata response. </summary>
-        /// <param name="runtimeType"> type of the runtime environment. </param>
+        /// <param name="type"> type of the runtime environment. </param>
         /// <param name="serverlessConfigProperties"> serverless config properties. </param>
         /// <param name="serverlessRuntimeConfigProperties"> serverless runtime config properties. </param>
         /// <returns> A new <see cref="Models.ServerlessMetadataResponse"/> instance for mocking. </returns>
-        public static ServerlessMetadataResponse ServerlessMetadataResponse(InformaticaRuntimeType? runtimeType = default, ServerlessConfigProperties serverlessConfigProperties = default, ServerlessRuntimeConfigProperties serverlessRuntimeConfigProperties = default)
+        public static ServerlessMetadataResponse ServerlessMetadataResponse(RuntimeType? @type = default, ServerlessConfigProperties serverlessConfigProperties = default, ServerlessRuntimeConfigProperties serverlessRuntimeConfigProperties = default)
         {
-            return new ServerlessMetadataResponse(runtimeType, serverlessConfigProperties, serverlessRuntimeConfigProperties, default);
+            return new ServerlessMetadataResponse(@type, serverlessConfigProperties, serverlessRuntimeConfigProperties, default);
         }
 
         /// <summary> Metadata Serverless Config Properties. </summary>
@@ -268,15 +269,6 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         }
 
         /// <summary> Informatica Serverless Runtime Application type Metadata. </summary>
-        /// <param name="name"> Application type name. </param>
-        /// <param name="value"> Application type value. </param>
-        /// <returns> A new <see cref="Models.InformaticaApplicationTypeMetadata"/> instance for mocking. </returns>
-        public static InformaticaApplicationTypeMetadata InformaticaApplicationTypeMetadata(string name = default, string value = default)
-        {
-            return new InformaticaApplicationTypeMetadata(name, value, default);
-        }
-
-        /// <summary> Informatica Serverless Runtime Application type Metadata. </summary>
         /// <param name="name"> ComputeUnit name. </param>
         /// <param name="value"> ComputeUnit value. </param>
         /// <returns> A new <see cref="Models.ComputeUnitsMetadata"/> instance for mocking. </returns>
@@ -285,15 +277,6 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
             value ??= new ChangeTrackingList<string>();
 
             return new ComputeUnitsMetadata(name, (value ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
-        /// <summary> Informatica Serverless Runtime Regions Metadata. </summary>
-        /// <param name="id"> Region Id. </param>
-        /// <param name="name"> Region name. </param>
-        /// <returns> A new <see cref="Models.InformaticaRegionsMetadata"/> instance for mocking. </returns>
-        public static InformaticaRegionsMetadata InformaticaRegionsMetadata(string id = default, string name = default)
-        {
-            return new InformaticaRegionsMetadata(id, name, default);
         }
 
         /// <summary> Serverless Runtime config properties. </summary>
@@ -308,38 +291,6 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
             return new ServerlessRuntimeConfigProperties((cdiConfigProps ?? new ChangeTrackingList<CdiConfigProperties>()).ToList(), (cdieConfigProps ?? new ChangeTrackingList<CdiConfigProperties>()).ToList(), default);
         }
 
-        /// <summary> Informatica CDI Configuration Properties. </summary>
-        /// <param name="engineName"> EngineName of the application config. </param>
-        /// <param name="engineVersion"> EngineVersion of the application config. </param>
-        /// <param name="applicationConfigs"> ApplicationConfigs of the CDI or CDIE. </param>
-        /// <returns> A new <see cref="Models.CdiConfigProperties"/> instance for mocking. </returns>
-        public static CdiConfigProperties CdiConfigProperties(string engineName = default, string engineVersion = default, IEnumerable<InformaticaApplicationConfigs> applicationConfigs = default)
-        {
-            applicationConfigs ??= new ChangeTrackingList<InformaticaApplicationConfigs>();
-
-            return new CdiConfigProperties(engineName, engineVersion, (applicationConfigs ?? new ChangeTrackingList<InformaticaApplicationConfigs>()).ToList(), default);
-        }
-
-        /// <summary> Application configs. </summary>
-        /// <param name="applicationConfigsType"> Type of the application config. </param>
-        /// <param name="name"> Name of the application config. </param>
-        /// <param name="value"> Value of the application config. </param>
-        /// <param name="platform"> Platform type of the application config. </param>
-        /// <param name="customized"> Customized value of the application config. </param>
-        /// <param name="defaultValue"> Default value of the application config. </param>
-        /// <returns> A new <see cref="Models.InformaticaApplicationConfigs"/> instance for mocking. </returns>
-        public static InformaticaApplicationConfigs InformaticaApplicationConfigs(string applicationConfigsType = default, string name = default, string value = default, string platform = default, string customized = default, string defaultValue = default)
-        {
-            return new InformaticaApplicationConfigs(
-                applicationConfigsType,
-                name,
-                value,
-                platform,
-                customized,
-                defaultValue,
-                default);
-        }
-
         /// <summary> A list of serverless runtime resources as fetched using the informatica APIs. </summary>
         /// <param name="informaticaRuntimeResources"> List of runtime resources for the fetch all API. </param>
         /// <returns> A new <see cref="Models.InformaticaServerlessRuntimeResourceList"/> instance for mocking. </returns>
@@ -350,84 +301,16 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
             return new InformaticaServerlessRuntimeResourceList((informaticaRuntimeResources ?? new ChangeTrackingList<InformaticaRuntimeResourceFetchMetadata>()).ToList(), default);
         }
 
-        /// <summary> Informatica runtime resource metadata as received via the informatica fetch all runtime environments API. </summary>
-        /// <param name="name"> Environment name. </param>
-        /// <param name="createdTime"> Created time. </param>
-        /// <param name="updatedTime"> Updated Time. </param>
-        /// <param name="createdBy"> Created by. </param>
-        /// <param name="updatedBy"> Last Updated by. </param>
-        /// <param name="id"> Informatica serverless runtime id. </param>
-        /// <param name="runtimeType"> Environment Type. </param>
-        /// <param name="status"> Status of the environment. </param>
-        /// <param name="statusLocalized"> Display message for the given status. </param>
-        /// <param name="statusMessage"> status message. </param>
-        /// <param name="serverlessConfigProperties"> Serverless Config Properties. </param>
-        /// <param name="description"> Description of the runtime resource. </param>
-        /// <returns> A new <see cref="Models.InformaticaRuntimeResourceFetchMetadata"/> instance for mocking. </returns>
-        public static InformaticaRuntimeResourceFetchMetadata InformaticaRuntimeResourceFetchMetadata(string name = default, string createdTime = default, string updatedTime = default, string createdBy = default, string updatedBy = default, string id = default, InformaticaRuntimeType runtimeType = default, string status = default, string statusLocalized = default, string statusMessage = default, InformaticaServerlessFetchConfigProperties serverlessConfigProperties = default, string description = default)
-        {
-            return new InformaticaRuntimeResourceFetchMetadata(
-                name,
-                createdTime,
-                updatedTime,
-                createdBy,
-                updatedBy,
-                id,
-                runtimeType,
-                status,
-                statusLocalized,
-                statusMessage,
-                serverlessConfigProperties,
-                description,
-                default);
-        }
-
-        /// <summary> InfaServerlessFetchConfigProperties for the fetch all serverless API as received from informatica API response. </summary>
-        /// <param name="subnet"> subnet name. </param>
-        /// <param name="applicationType"> applicationType name. </param>
-        /// <param name="resourceGroupName"> Resource group name. </param>
-        /// <param name="advancedCustomProperties"> Advanced custom properties. </param>
-        /// <param name="supplementaryFileLocation"> Supplementary File location. </param>
-        /// <param name="platform"> Serverless Account Platform. </param>
-        /// <param name="tags"> Tags for the resource. </param>
-        /// <param name="vnet"> virtual network. </param>
-        /// <param name="executionTimeout"> Execution timeout. </param>
-        /// <param name="computeUnits"> Compute Units. </param>
-        /// <param name="tenantId"> Tenant ID. </param>
-        /// <param name="subscriptionId"> subscription ID. </param>
-        /// <param name="region"> region name for the runtime environment. </param>
-        /// <param name="serverlessArmResourceId"> Serverless Arm Resource ID. </param>
-        /// <returns> A new <see cref="Models.InformaticaServerlessFetchConfigProperties"/> instance for mocking. </returns>
-        public static InformaticaServerlessFetchConfigProperties InformaticaServerlessFetchConfigProperties(string subnet = default, string applicationType = default, string resourceGroupName = default, string advancedCustomProperties = default, string supplementaryFileLocation = default, string platform = default, string tags = default, string vnet = default, string executionTimeout = default, string computeUnits = default, Guid? tenantId = default, string subscriptionId = default, string region = default, ResourceIdentifier serverlessArmResourceId = default)
-        {
-            return new InformaticaServerlessFetchConfigProperties(
-                subnet,
-                applicationType,
-                resourceGroupName,
-                advancedCustomProperties,
-                supplementaryFileLocation,
-                platform,
-                tags,
-                vnet,
-                executionTimeout,
-                computeUnits,
-                tenantId,
-                subscriptionId,
-                region,
-                serverlessArmResourceId,
-                default);
-        }
-
         /// <summary> A Serverless Runtime environment  resource by Informatica. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="InformaticaDataManagement.InformaticaServerlessRuntimeData"/> instance for mocking. </returns>
-        public static InformaticaServerlessRuntimeData InformaticaServerlessRuntimeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InformaticaServerlessRuntimeProperties properties = default)
+        /// <returns> A new <see cref="InformaticaDataManagement.InformaticaServerlessRuntimeResourceData"/> instance for mocking. </returns>
+        public static InformaticaServerlessRuntimeResourceData InformaticaServerlessRuntimeResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InformaticaServerlessRuntimeProperties properties = default)
         {
-            return new InformaticaServerlessRuntimeData(
+            return new InformaticaServerlessRuntimeResourceData(
                 id,
                 name,
                 resourceType,
@@ -450,7 +333,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="serverlessRuntimeTags"> Serverless Runtime Tags. </param>
         /// <param name="userContextToken"> User context token for OBO flow. </param>
         /// <returns> A new <see cref="Models.InformaticaServerlessRuntimeProperties"/> instance for mocking. </returns>
-        public static InformaticaServerlessRuntimeProperties InformaticaServerlessRuntimeProperties(InformaticaProvisioningState? provisioningState = default, string description = default, InformaticaPlatformType? platform = default, InformaticaApplicationType? applicationType = default, string computeUnits = default, string executionTimeout = default, string serverlessAccountLocation = default, InformaticaNetworkInterfaceConfiguration networkInterfaceConfiguration = default, IEnumerable<AdvancedCustomProperties> advancedCustomProperties = default, string supplementaryFileLocation = default, ServerlessRuntimeConfigProperties serverlessRuntimeConfig = default, IEnumerable<ServerlessRuntimeTag> serverlessRuntimeTags = default, string userContextToken = default)
+        public static InformaticaServerlessRuntimeProperties InformaticaServerlessRuntimeProperties(InformaticaProvisioningState? provisioningState = default, string description = default, InformaticaPlatformType? platform = default, InformaticaApplicationType? applicationType = default, string computeUnits = default, string executionTimeout = default, string serverlessAccountLocation = default, NetworkInterfaceConfiguration networkInterfaceConfiguration = default, IEnumerable<AdvancedCustomProperties> advancedCustomProperties = default, string supplementaryFileLocation = default, ServerlessRuntimeConfigProperties serverlessRuntimeConfig = default, IEnumerable<ServerlessRuntimeTag> serverlessRuntimeTags = default, string userContextToken = default)
         {
             advancedCustomProperties ??= new ChangeTrackingList<AdvancedCustomProperties>();
             serverlessRuntimeTags ??= new ChangeTrackingList<ServerlessRuntimeTag>();
@@ -476,10 +359,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="vnetId"> Virtual network resource id. </param>
         /// <param name="subnetId"> Virtual network subnet resource id. </param>
         /// <param name="vnetResourceGuid"> Virtual network resource guid. </param>
-        /// <returns> A new <see cref="Models.InformaticaNetworkInterfaceConfiguration"/> instance for mocking. </returns>
-        public static InformaticaNetworkInterfaceConfiguration InformaticaNetworkInterfaceConfiguration(ResourceIdentifier vnetId = default, ResourceIdentifier subnetId = default, string vnetResourceGuid = default)
+        /// <returns> A new <see cref="Models.NetworkInterfaceConfiguration"/> instance for mocking. </returns>
+        public static NetworkInterfaceConfiguration NetworkInterfaceConfiguration(ResourceIdentifier vnetId = default, ResourceIdentifier subnetId = default, string vnetResourceGuid = default)
         {
-            return new InformaticaNetworkInterfaceConfiguration(vnetId, subnetId, vnetResourceGuid, default);
+            return new NetworkInterfaceConfiguration(vnetId, subnetId, vnetResourceGuid, default);
         }
 
         /// <summary> Informatica Serverless advanced custom properties. </summary>
@@ -502,10 +385,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
 
         /// <summary> The template for adding optional properties. </summary>
         /// <param name="properties"> Patchable PropertieInformaticaOrganizationPropertiesUpdates of the Organization observability resource. </param>
-        /// <returns> A new <see cref="Models.InformaticaServerlessRuntimePatch"/> instance for mocking. </returns>
-        public static InformaticaServerlessRuntimePatch InformaticaServerlessRuntimePatch(ServerlessRuntimePropertiesUpdate properties = default)
+        /// <returns> A new <see cref="Models.InformaticaServerlessRuntimeResourcePatch"/> instance for mocking. </returns>
+        public static InformaticaServerlessRuntimeResourcePatch InformaticaServerlessRuntimeResourcePatch(ServerlessRuntimePropertiesCustomUpdate properties = default)
         {
-            return new InformaticaServerlessRuntimePatch(properties, default);
+            return new InformaticaServerlessRuntimeResourcePatch(properties, default);
         }
 
         /// <param name="description"> description of the serverless runtime. </param>
@@ -520,13 +403,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="serverlessRuntimeConfig"> Serverless config properties. </param>
         /// <param name="serverlessRuntimeTags"> Serverless Runtime Tags. </param>
         /// <param name="userContextToken"> User context token for OBO flow. </param>
-        /// <returns> A new <see cref="Models.ServerlessRuntimePropertiesUpdate"/> instance for mocking. </returns>
-        public static ServerlessRuntimePropertiesUpdate ServerlessRuntimePropertiesUpdate(string description = default, InformaticaPlatformType? platform = default, InformaticaApplicationType? applicationType = default, string computeUnits = default, string executionTimeout = default, string serverlessAccountLocation = default, InformaticaNetworkInterfaceConfigurationUpdate networkInterfaceConfiguration = default, IEnumerable<AdvancedCustomProperties> advancedCustomProperties = default, string supplementaryFileLocation = default, ServerlessRuntimeConfigPropertiesUpdate serverlessRuntimeConfig = default, IEnumerable<ServerlessRuntimeTag> serverlessRuntimeTags = default, string userContextToken = default)
+        /// <returns> A new <see cref="Models.ServerlessRuntimePropertiesCustomUpdate"/> instance for mocking. </returns>
+        public static ServerlessRuntimePropertiesCustomUpdate ServerlessRuntimePropertiesCustomUpdate(string description = default, PlatformType? platform = default, ApplicationType? applicationType = default, string computeUnits = default, string executionTimeout = default, string serverlessAccountLocation = default, NetworkInterfaceConfigurationUpdate networkInterfaceConfiguration = default, IEnumerable<AdvancedCustomProperties> advancedCustomProperties = default, string supplementaryFileLocation = default, ServerlessRuntimeConfigPropertiesUpdate serverlessRuntimeConfig = default, IEnumerable<ServerlessRuntimeTag> serverlessRuntimeTags = default, string userContextToken = default)
         {
             advancedCustomProperties ??= new ChangeTrackingList<AdvancedCustomProperties>();
             serverlessRuntimeTags ??= new ChangeTrackingList<ServerlessRuntimeTag>();
 
-            return new ServerlessRuntimePropertiesUpdate(
+            return new ServerlessRuntimePropertiesCustomUpdate(
                 description,
                 platform,
                 applicationType,
@@ -546,10 +429,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <param name="vnetId"> Virtual network resource id. </param>
         /// <param name="subnetId"> Virtual network subnet resource id. </param>
         /// <param name="vnetResourceGuid"> Virtual network resource guid. </param>
-        /// <returns> A new <see cref="Models.InformaticaNetworkInterfaceConfigurationUpdate"/> instance for mocking. </returns>
-        public static InformaticaNetworkInterfaceConfigurationUpdate InformaticaNetworkInterfaceConfigurationUpdate(ResourceIdentifier vnetId = default, ResourceIdentifier subnetId = default, string vnetResourceGuid = default)
+        /// <returns> A new <see cref="Models.NetworkInterfaceConfigurationUpdate"/> instance for mocking. </returns>
+        public static NetworkInterfaceConfigurationUpdate NetworkInterfaceConfigurationUpdate(ResourceIdentifier vnetId = default, ResourceIdentifier subnetId = default, string vnetResourceGuid = default)
         {
-            return new InformaticaNetworkInterfaceConfigurationUpdate(vnetId, subnetId, vnetResourceGuid, default);
+            return new NetworkInterfaceConfigurationUpdate(vnetId, subnetId, vnetResourceGuid, default);
         }
 
         /// <summary> The template for adding optional properties. </summary>
@@ -593,6 +476,41 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
                 documentType,
                 description,
                 lastUpdatedTime,
+                default);
+        }
+
+        /// <summary> Serverless Runtime properties. </summary>
+        /// <param name="provisioningState"> Provisioning State of the resource. </param>
+        /// <param name="description"> description of the serverless runtime. </param>
+        /// <param name="platform"> Platform type of the Serverless Runtime. </param>
+        /// <param name="applicationType"> Application type of the Serverless Runtime environment. </param>
+        /// <param name="computeUnits"> Compute units of the serverless runtime. </param>
+        /// <param name="executionTimeout"> Serverless Execution timeout. </param>
+        /// <param name="serverlessAccountLocation"> Serverless account creation location. </param>
+        /// <param name="networkInterfaceConfiguration"></param>
+        /// <param name="advancedCustomProperties"> String KV pairs indicating Advanced custom properties. </param>
+        /// <param name="supplementaryFileLocation"> Supplementary file location. </param>
+        /// <param name="serverlessRuntimeConfig"> Serverless config properties. </param>
+        /// <param name="serverlessRuntimeTags"> Serverless Runtime Tags. </param>
+        /// <param name="userContextToken"> User context token for OBO flow. </param>
+        /// <returns> A new <see cref="Models.InformaticaServerlessRuntimeProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static InformaticaServerlessRuntimeProperties InformaticaServerlessRuntimeProperties(InformaticaProvisioningState? provisioningState, string description, InformaticaPlatformType? platform, InformaticaApplicationType? applicationType, string computeUnits, string executionTimeout, string serverlessAccountLocation, InformaticaNetworkInterfaceConfiguration networkInterfaceConfiguration, IEnumerable<AdvancedCustomProperties> advancedCustomProperties, string supplementaryFileLocation, ServerlessRuntimeConfigProperties serverlessRuntimeConfig, IEnumerable<ServerlessRuntimeTag> serverlessRuntimeTags, string userContextToken)
+        {
+            return new InformaticaServerlessRuntimeProperties(
+                provisioningState,
+                description,
+                platform,
+                applicationType,
+                computeUnits,
+                executionTimeout,
+                serverlessAccountLocation,
+                default,
+                (advancedCustomProperties ?? new ChangeTrackingList<AdvancedCustomProperties>()).ToList(),
+                supplementaryFileLocation,
+                serverlessRuntimeConfig,
+                (serverlessRuntimeTags ?? new ChangeTrackingList<ServerlessRuntimeTag>()).ToList(),
+                userContextToken is null ? default : new ServerlessRuntimeUserContextProperties(userContextToken, default),
                 default);
         }
     }

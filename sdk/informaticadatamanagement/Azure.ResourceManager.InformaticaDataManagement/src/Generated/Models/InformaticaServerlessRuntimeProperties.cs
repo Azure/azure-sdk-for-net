@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         internal ServerlessRuntimeUserContextProperties ServerlessRuntimeUserContextProperties { get; set; }
 
         /// <summary> Network Interface Configuration Profile. </summary>
-        public InformaticaNetworkInterfaceConfiguration NetworkInterfaceConfiguration
+        public NetworkInterfaceConfiguration NetworkInterfaceConfiguration
         {
             get
             {

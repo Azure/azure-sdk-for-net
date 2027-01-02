@@ -22,16 +22,16 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <summary> Initializes a new instance of <see cref="OptionalLoadTestConfiguration"/>. </summary>
-        /// <param name="endpointUri"> Test URL. Provide the complete HTTP URL. For example, https://contoso-app.azurewebsites.net/login. </param>
+        /// <param name="endpointUrl"> Test URL. Provide the complete HTTP URL. For example, https://contoso-app.azurewebsites.net/login. </param>
         /// <param name="requestsPerSecond"> Target throughput (requests per second). This may not be necessarily achieved. The actual throughput will be lower if the application is not capable of handling it. </param>
         /// <param name="maxResponseTimeInMs"> Maximum response time in milliseconds of the API/endpoint. </param>
         /// <param name="virtualUsers"> No of concurrent virtual users. </param>
         /// <param name="rampUpTime"> Ramp up time in seconds. </param>
         /// <param name="duration"> Test run duration in seconds. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OptionalLoadTestConfiguration(Uri endpointUri, int? requestsPerSecond, int? maxResponseTimeInMs, int? virtualUsers, int? rampUpTime, TimeSpan? duration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OptionalLoadTestConfiguration(string endpointUrl, int? requestsPerSecond, int? maxResponseTimeInMs, int? virtualUsers, int? rampUpTime, TimeSpan? duration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            EndpointUri = endpointUri;
+            EndpointUrl = endpointUrl;
             RequestsPerSecond = requestsPerSecond;
             MaxResponseTimeInMs = maxResponseTimeInMs;
             VirtualUsers = virtualUsers;
@@ -41,7 +41,7 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <summary> Test URL. Provide the complete HTTP URL. For example, https://contoso-app.azurewebsites.net/login. </summary>
-        public Uri EndpointUri { get; set; }
+        public string EndpointUrl { get; set; }
 
         /// <summary> Target throughput (requests per second). This may not be necessarily achieved. The actual throughput will be lower if the application is not capable of handling it. </summary>
         public int? RequestsPerSecond { get; set; }

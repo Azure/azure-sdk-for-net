@@ -14,7 +14,8 @@ using Azure.Security.KeyVault.Administration;
 
 namespace Azure.Security.KeyVault.Administration.Models
 {
-    internal partial class PreRestoreOperationParameters : IJsonModel<PreRestoreOperationParameters>
+    /// <summary> The authentication method and location for the restore operation. </summary>
+    public partial class PreRestoreOperationParameters : IJsonModel<PreRestoreOperationParameters>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

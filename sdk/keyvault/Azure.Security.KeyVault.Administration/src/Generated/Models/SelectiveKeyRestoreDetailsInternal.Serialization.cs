@@ -170,7 +170,7 @@ namespace Azure.Security.KeyVault.Administration.Models
             OperationStatus? status = default;
             string statusDetails = default;
             bool errorIsDefined = false;
-            KeyVaultServiceError error = default;
+            FullBackupOperationError error = default;
             string jobId = default;
             DateTimeOffset? startsOn = default;
             bool endsOnIsDefined = false;
@@ -200,7 +200,7 @@ namespace Azure.Security.KeyVault.Administration.Models
                         error = null;
                         continue;
                     }
-                    error = KeyVaultServiceError.DeserializeKeyVaultServiceError(prop.Value, options);
+                    error = FullBackupOperationError.DeserializeFullBackupOperationError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobId"u8))

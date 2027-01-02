@@ -73,10 +73,10 @@ namespace Azure.Developer.LoadTesting
             {
                 throw new FormatException($"The model {nameof(ArtifactsContainerInfo)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Uri))
+            if (Optional.IsDefined(Url))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Uri.AbsoluteUri);
+                writer.WriteStringValue(Url.AbsoluteUri);
             }
             if (Optional.IsDefined(ExpiresOn))
             {
@@ -125,7 +125,7 @@ namespace Azure.Developer.LoadTesting
             {
                 return null;
             }
-            Uri uri = default;
+            Uri url = default;
             DateTimeOffset? expiresOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -136,7 +136,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    url = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("expireDateTime"u8))
@@ -153,7 +153,7 @@ namespace Azure.Developer.LoadTesting
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ArtifactsContainerInfo(uri, expiresOn, additionalBinaryDataProperties);
+            return new ArtifactsContainerInfo(url, expiresOn, additionalBinaryDataProperties);
         }
     }
 }

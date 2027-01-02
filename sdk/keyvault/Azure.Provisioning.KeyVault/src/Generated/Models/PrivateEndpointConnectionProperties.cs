@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -15,7 +14,7 @@ namespace Azure.Provisioning.KeyVault
     internal partial class PrivateEndpointConnectionProperties : ProvisionableConstruct
     {
         private PrivateEndpoint _privateEndpoint;
-        private KeyVaultPrivateLinkServiceConnectionState _connectionState;
+        private KeyVaultPrivateLinkServiceConnectionState _privateLinkServiceConnectionState;
         private BicepValue<KeyVaultPrivateEndpointConnectionProvisioningState> _provisioningState;
 
         /// <summary> Creates a new PrivateEndpointConnectionProperties. </summary>
@@ -38,18 +37,18 @@ namespace Azure.Provisioning.KeyVault
             }
         }
 
-        /// <summary> Gets or sets the ConnectionState. </summary>
-        public KeyVaultPrivateLinkServiceConnectionState ConnectionState
+        /// <summary> Gets or sets the PrivateLinkServiceConnectionState. </summary>
+        public KeyVaultPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState
         {
             get
             {
                 Initialize();
-                return _connectionState;
+                return _privateLinkServiceConnectionState;
             }
             set
             {
                 Initialize();
-                AssignOrReplace(ref _connectionState, value);
+                AssignOrReplace(ref _privateLinkServiceConnectionState, value);
             }
         }
 
@@ -64,7 +63,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<ResourceIdentifier> PrivateEndpointId
+        public BicepValue<string> PrivateEndpointId
         {
             get
             {
@@ -81,7 +80,7 @@ namespace Azure.Provisioning.KeyVault
         {
             base.DefineProvisionableProperties();
             _privateEndpoint = DefineModelProperty<PrivateEndpoint>(nameof(PrivateEndpoint), new string[] { "privateEndpoint" });
-            _connectionState = DefineModelProperty<KeyVaultPrivateLinkServiceConnectionState>(nameof(ConnectionState), new string[] { "privateLinkServiceConnectionState" });
+            _privateLinkServiceConnectionState = DefineModelProperty<KeyVaultPrivateLinkServiceConnectionState>(nameof(PrivateLinkServiceConnectionState), new string[] { "privateLinkServiceConnectionState" });
             _provisioningState = DefineProperty<KeyVaultPrivateEndpointConnectionProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }

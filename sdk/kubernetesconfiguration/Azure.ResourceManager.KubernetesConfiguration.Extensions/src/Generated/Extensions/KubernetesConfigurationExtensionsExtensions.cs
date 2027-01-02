@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.KubernetesConfiguration.Extensions.Mocking;
+using Azure.ResourceManager.KubernetesConfiguration._Extensions.Mocking;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.KubernetesConfiguration.Extensions. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager.KubernetesConfiguration._Extensions. </summary>
     public static partial class KubernetesConfigurationExtensionsExtensions
     {
         /// <param name="client"></param>
@@ -25,46 +25,46 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="KubernetesClusterExtensionResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ExtensionResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableKubernetesConfigurationExtensionsArmClient.GetKubernetesClusterExtensionResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableKubernetesConfigurationExtensionsArmClient.GetExtensionResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="KubernetesClusterExtensionResource"/> object. </returns>
-        public static KubernetesClusterExtensionResource GetKubernetesClusterExtensionResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ExtensionResource"/> object. </returns>
+        public static ExtensionResource GetExtensionResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableKubernetesConfigurationExtensionsArmClient(client).GetKubernetesClusterExtensionResource(id);
+            return GetMockableKubernetesConfigurationExtensionsArmClient(client).GetExtensionResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="KubernetesClusterExtensionCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="ExtensionCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableKubernetesConfigurationExtensionsArmClient.GetKubernetesClusterExtensions(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableKubernetesConfigurationExtensionsArmClient.GetExtensions(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="KubernetesClusterExtensionResource"/> objects. </returns>
-        public static KubernetesClusterExtensionCollection GetKubernetesClusterExtensions(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="ExtensionResource"/> objects. </returns>
+        public static ExtensionCollection GetExtensions(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableKubernetesConfigurationExtensionsArmClient(client).GetKubernetesClusterExtensions(scope);
+            return GetMockableKubernetesConfigurationExtensionsArmClient(client).GetExtensions(scope);
         }
 
         /// <summary>
         /// Gets Kubernetes Cluster Extension.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableKubernetesConfigurationExtensionsArmClient.GetKubernetesClusterExtension(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableKubernetesConfigurationExtensionsArmClient.GetExtension(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -73,18 +73,18 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<KubernetesClusterExtensionResource> GetKubernetesClusterExtension(this ArmClient client, ResourceIdentifier scope, string extensionName, CancellationToken cancellationToken = default)
+        public static Response<ExtensionResource> GetExtension(this ArmClient client, ResourceIdentifier scope, string extensionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableKubernetesConfigurationExtensionsArmClient(client).GetKubernetesClusterExtension(scope, extensionName, cancellationToken);
+            return GetMockableKubernetesConfigurationExtensionsArmClient(client).GetExtension(scope, extensionName, cancellationToken);
         }
 
         /// <summary>
         /// Gets Kubernetes Cluster Extension.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableKubernetesConfigurationExtensionsArmClient.GetKubernetesClusterExtensionAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableKubernetesConfigurationExtensionsArmClient.GetExtensionAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -93,11 +93,11 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<KubernetesClusterExtensionResource>> GetKubernetesClusterExtensionAsync(this ArmClient client, ResourceIdentifier scope, string extensionName, CancellationToken cancellationToken = default)
+        public static async Task<Response<ExtensionResource>> GetExtensionAsync(this ArmClient client, ResourceIdentifier scope, string extensionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableKubernetesConfigurationExtensionsArmClient(client).GetKubernetesClusterExtensionAsync(scope, extensionName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableKubernetesConfigurationExtensionsArmClient(client).GetExtensionAsync(scope, extensionName, cancellationToken).ConfigureAwait(false);
         }
     }
 }

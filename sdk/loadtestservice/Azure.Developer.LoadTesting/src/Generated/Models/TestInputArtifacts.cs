@@ -25,16 +25,16 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Initializes a new instance of <see cref="TestInputArtifacts"/>. </summary>
         /// <param name="configFileInfo"> The load test YAML file that contains the the test configuration. </param>
         /// <param name="testScriptFileInfo"> The test script file for the test run. </param>
-        /// <param name="userPropertyFileInfo"> The user properties file. </param>
+        /// <param name="userPropFileInfo"> The user properties file. </param>
         /// <param name="inputArtifactsZipFileInfo"> The zip file with all input artifacts. </param>
         /// <param name="urlTestConfigFileInfo"> The config json file for url based test. </param>
         /// <param name="additionalFileInfo"> Additional supported files for the test run. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TestInputArtifacts(TestFileInfo configFileInfo, TestFileInfo testScriptFileInfo, TestFileInfo userPropertyFileInfo, TestFileInfo inputArtifactsZipFileInfo, TestFileInfo urlTestConfigFileInfo, IReadOnlyList<TestFileInfo> additionalFileInfo, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TestInputArtifacts(TestFileInfo configFileInfo, TestFileInfo testScriptFileInfo, TestFileInfo userPropFileInfo, TestFileInfo inputArtifactsZipFileInfo, TestFileInfo urlTestConfigFileInfo, IReadOnlyList<TestFileInfo> additionalFileInfo, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConfigFileInfo = configFileInfo;
             TestScriptFileInfo = testScriptFileInfo;
-            UserPropertyFileInfo = userPropertyFileInfo;
+            UserPropFileInfo = userPropFileInfo;
             InputArtifactsZipFileInfo = inputArtifactsZipFileInfo;
             UrlTestConfigFileInfo = urlTestConfigFileInfo;
             AdditionalFileInfo = additionalFileInfo;
@@ -48,7 +48,7 @@ namespace Azure.Developer.LoadTesting
         public TestFileInfo TestScriptFileInfo { get; }
 
         /// <summary> The user properties file. </summary>
-        public TestFileInfo UserPropertyFileInfo { get; }
+        public TestFileInfo UserPropFileInfo { get; }
 
         /// <summary> The zip file with all input artifacts. </summary>
         public TestFileInfo InputArtifactsZipFileInfo { get; }

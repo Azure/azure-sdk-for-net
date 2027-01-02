@@ -89,7 +89,7 @@ namespace Azure.Security.KeyVault.Administration
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
             writer.WritePropertyName("value"u8);
-            writer.WriteStringValue(Content);
+            writer.WriteObjectValue(Value, options);
             if (Optional.IsDefined(SettingType))
             {
                 writer.WritePropertyName("type"u8);
@@ -138,7 +138,7 @@ namespace Azure.Security.KeyVault.Administration
                 return null;
             }
             string name = default;
-            string content = default;
+            KeyVaultSettingValue value = default;
             KeyVaultSettingType? settingType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,7 +150,7 @@ namespace Azure.Security.KeyVault.Administration
                 }
                 if (prop.NameEquals("value"u8))
                 {
-                    content = prop.Value.GetString();
+                    value = KeyVaultSettingValue.DeserializeKeyVaultSettingValue(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("type"u8))
@@ -167,7 +167,7 @@ namespace Azure.Security.KeyVault.Administration
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new KeyVaultSetting(name, content, settingType, additionalBinaryDataProperties);
+            return new KeyVaultSetting(name, value, settingType, additionalBinaryDataProperties);
         }
     }
 }

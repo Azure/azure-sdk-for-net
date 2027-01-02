@@ -4,9 +4,9 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "KeyVaultAccessControlClient": {
+        "KeyVaultClient": {
           "type": "object",
-          "description": "Configuration for KeyVaultAccessControlClient.",
+          "description": "Configuration for KeyVaultClient.",
           "properties": {
             "VaultBaseUrl": {
               "type": "string",
@@ -17,24 +17,7 @@
               "$ref": "#/definitions/credential"
             },
             "Options": {
-              "$ref": "#/definitions/keyVaultAdministrationClientOptions"
-            }
-          }
-        },
-        "KeyVaultEkmClient": {
-          "type": "object",
-          "description": "Configuration for KeyVaultEkmClient.",
-          "properties": {
-            "VaultBaseUrl": {
-              "type": "string",
-              "format": "uri",
-              "description": "Gets or sets the VaultBaseUrl."
-            },
-            "Credential": {
-              "$ref": "#/definitions/credential"
-            },
-            "Options": {
-              "$ref": "#/definitions/keyVaultAdministrationClientOptions"
+              "$ref": "#/definitions/keyVaultClientOptions"
             }
           }
         }
@@ -46,7 +29,7 @@
     }
   },
   "definitions": {
-    "keyVaultAdministrationClientOptions": {
+    "keyVaultClientOptions": {
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"
@@ -55,10 +38,15 @@
           "type": "object",
           "properties": {
             "Version": {
-              "type": "string"
-            },
-            "DisableChallengeResourceVerification": {
-              "type": "boolean"
+              "type": "string",
+              "enum": [
+                "7.5",
+                "7.6-preview.2",
+                "7.6",
+                "2025-06-01-preview",
+                "2025-07-01",
+                "2026-01-01-preview"
+              ]
             }
           }
         }

@@ -13,11 +13,11 @@ using System.Text.Json;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> ScheduleTestsTrigger model. </summary>
-    public partial class ScheduleTestsTrigger : LoadTestingTrigger, IJsonModel<ScheduleTestsTrigger>
+    public partial class ScheduleTestsTrigger : Trigger, IJsonModel<ScheduleTestsTrigger>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override LoadTestingTrigger PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override Trigger PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ScheduleTestsTrigger>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -109,7 +109,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override LoadTestingTrigger JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override Trigger JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ScheduleTestsTrigger>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -142,7 +142,7 @@ namespace Azure.Developer.LoadTesting
             IList<string> testIds = default;
             DateTimeOffset? startsOn = default;
             RecurrenceStatus recurrenceStatus = default;
-            LoadTestingRecurrence recurrence = default;
+            Recurrence recurrence = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("triggerId"u8))
@@ -252,7 +252,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    recurrence = LoadTestingRecurrence.DeserializeLoadTestingRecurrence(prop.Value, options);
+                    recurrence = Recurrence.DeserializeRecurrence(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

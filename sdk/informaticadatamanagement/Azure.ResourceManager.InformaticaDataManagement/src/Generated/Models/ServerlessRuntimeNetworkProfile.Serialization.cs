@@ -123,13 +123,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
             {
                 return null;
             }
-            InformaticaNetworkInterfaceConfiguration networkInterfaceConfiguration = default;
+            NetworkInterfaceConfiguration networkInterfaceConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("networkInterfaceConfiguration"u8))
                 {
-                    networkInterfaceConfiguration = InformaticaNetworkInterfaceConfiguration.DeserializeInformaticaNetworkInterfaceConfiguration(prop.Value, options);
+                    networkInterfaceConfiguration = NetworkInterfaceConfiguration.DeserializeNetworkInterfaceConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

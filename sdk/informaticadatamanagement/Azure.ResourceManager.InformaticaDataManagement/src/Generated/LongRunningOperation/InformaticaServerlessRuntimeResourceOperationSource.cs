@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         InformaticaServerlessRuntimeResource IOperationSource<InformaticaServerlessRuntimeResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            InformaticaServerlessRuntimeData data = InformaticaServerlessRuntimeData.DeserializeInformaticaServerlessRuntimeData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            InformaticaServerlessRuntimeResourceData data = InformaticaServerlessRuntimeResourceData.DeserializeInformaticaServerlessRuntimeResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new InformaticaServerlessRuntimeResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         async ValueTask<InformaticaServerlessRuntimeResource> IOperationSource<InformaticaServerlessRuntimeResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            InformaticaServerlessRuntimeData data = InformaticaServerlessRuntimeData.DeserializeInformaticaServerlessRuntimeData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            InformaticaServerlessRuntimeResourceData data = InformaticaServerlessRuntimeResourceData.DeserializeInformaticaServerlessRuntimeResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new InformaticaServerlessRuntimeResource(_client, data);
         }
     }

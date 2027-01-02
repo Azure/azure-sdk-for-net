@@ -16,17 +16,17 @@ namespace Azure.Provisioning.KeyVault
     {
         private BicepValue<Guid> _tenantId;
         private BicepList<string> _initialAdminObjectIds;
-        private BicepValue<Uri> _hsmUri;
+        private BicepValue<string> _hsmUri;
         private BicepValue<bool> _enableSoftDelete;
         private BicepValue<int> _softDeleteRetentionInDays;
         private BicepValue<bool> _enablePurgeProtection;
-        private BicepValue<ManagedHsmCreateMode> _createMode;
+        private BicepValue<CreateMode> _createMode;
         private BicepValue<string> _statusMessage;
-        private BicepValue<ManagedHsmProvisioningState> _provisioningState;
-        private ManagedHsmNetworkRuleSet _networkRuleSet;
-        private BicepList<ManagedHsmGeoReplicatedRegion> _regions;
-        private BicepList<ManagedHsmPrivateEndpointConnectionItemData> _privateEndpointConnections;
-        private BicepValue<ManagedHsmPublicNetworkAccess> _publicNetworkAccess;
+        private BicepValue<ProvisioningState> _provisioningState;
+        private MhsmNetworkRuleSet _networkAcls;
+        private BicepList<MhsmGeoReplicatedRegion> _regions;
+        private BicepList<MhsmPrivateEndpointConnectionItem> _privateEndpointConnections;
+        private BicepValue<PublicNetworkAccess> _publicNetworkAccess;
         private BicepValue<DateTimeOffset> _scheduledPurgeOn;
         private ManagedHSMSecurityDomainProperties _securityDomainProperties;
 
@@ -66,7 +66,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets the HsmUri. </summary>
-        public BicepValue<Uri> HsmUri
+        public BicepValue<string> HsmUri
         {
             get
             {
@@ -121,7 +121,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets or sets the CreateMode. </summary>
-        public BicepValue<ManagedHsmCreateMode> CreateMode
+        public BicepValue<CreateMode> CreateMode
         {
             get
             {
@@ -146,7 +146,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<ManagedHsmProvisioningState> ProvisioningState
+        public BicepValue<ProvisioningState> ProvisioningState
         {
             get
             {
@@ -155,23 +155,23 @@ namespace Azure.Provisioning.KeyVault
             }
         }
 
-        /// <summary> Gets or sets the NetworkRuleSet. </summary>
-        public ManagedHsmNetworkRuleSet NetworkRuleSet
+        /// <summary> Gets or sets the NetworkAcls. </summary>
+        public MhsmNetworkRuleSet NetworkAcls
         {
             get
             {
                 Initialize();
-                return _networkRuleSet;
+                return _networkAcls;
             }
             set
             {
                 Initialize();
-                AssignOrReplace(ref _networkRuleSet, value);
+                AssignOrReplace(ref _networkAcls, value);
             }
         }
 
         /// <summary> Gets or sets the Regions. </summary>
-        public BicepList<ManagedHsmGeoReplicatedRegion> Regions
+        public BicepList<MhsmGeoReplicatedRegion> Regions
         {
             get
             {
@@ -186,7 +186,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets the PrivateEndpointConnections. </summary>
-        public BicepList<ManagedHsmPrivateEndpointConnectionItemData> PrivateEndpointConnections
+        public BicepList<MhsmPrivateEndpointConnectionItem> PrivateEndpointConnections
         {
             get
             {
@@ -196,7 +196,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets or sets the PublicNetworkAccess. </summary>
-        public BicepValue<ManagedHsmPublicNetworkAccess> PublicNetworkAccess
+        public BicepValue<PublicNetworkAccess> PublicNetworkAccess
         {
             get
             {
@@ -236,17 +236,17 @@ namespace Azure.Provisioning.KeyVault
             base.DefineProvisionableProperties();
             _tenantId = DefineProperty<Guid>(nameof(TenantId), new string[] { "tenantId" });
             _initialAdminObjectIds = DefineListProperty<string>(nameof(InitialAdminObjectIds), new string[] { "initialAdminObjectIds" });
-            _hsmUri = DefineProperty<Uri>(nameof(HsmUri), new string[] { "hsmUri" }, isOutput: true);
+            _hsmUri = DefineProperty<string>(nameof(HsmUri), new string[] { "hsmUri" }, isOutput: true);
             _enableSoftDelete = DefineProperty<bool>(nameof(EnableSoftDelete), new string[] { "enableSoftDelete" });
             _softDeleteRetentionInDays = DefineProperty<int>(nameof(SoftDeleteRetentionInDays), new string[] { "softDeleteRetentionInDays" });
             _enablePurgeProtection = DefineProperty<bool>(nameof(EnablePurgeProtection), new string[] { "enablePurgeProtection" });
-            _createMode = DefineProperty<ManagedHsmCreateMode>(nameof(CreateMode), new string[] { "createMode" });
+            _createMode = DefineProperty<CreateMode>(nameof(CreateMode), new string[] { "createMode" });
             _statusMessage = DefineProperty<string>(nameof(StatusMessage), new string[] { "statusMessage" }, isOutput: true);
-            _provisioningState = DefineProperty<ManagedHsmProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
-            _networkRuleSet = DefineModelProperty<ManagedHsmNetworkRuleSet>(nameof(NetworkRuleSet), new string[] { "networkAcls" });
-            _regions = DefineListProperty<ManagedHsmGeoReplicatedRegion>(nameof(Regions), new string[] { "regions" });
-            _privateEndpointConnections = DefineListProperty<ManagedHsmPrivateEndpointConnectionItemData>(nameof(PrivateEndpointConnections), new string[] { "privateEndpointConnections" }, isOutput: true);
-            _publicNetworkAccess = DefineProperty<ManagedHsmPublicNetworkAccess>(nameof(PublicNetworkAccess), new string[] { "publicNetworkAccess" });
+            _provisioningState = DefineProperty<ProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
+            _networkAcls = DefineModelProperty<MhsmNetworkRuleSet>(nameof(NetworkAcls), new string[] { "networkAcls" });
+            _regions = DefineListProperty<MhsmGeoReplicatedRegion>(nameof(Regions), new string[] { "regions" });
+            _privateEndpointConnections = DefineListProperty<MhsmPrivateEndpointConnectionItem>(nameof(PrivateEndpointConnections), new string[] { "privateEndpointConnections" }, isOutput: true);
+            _publicNetworkAccess = DefineProperty<PublicNetworkAccess>(nameof(PublicNetworkAccess), new string[] { "publicNetworkAccess" });
             _scheduledPurgeOn = DefineProperty<DateTimeOffset>(nameof(ScheduledPurgeOn), new string[] { "scheduledPurgeDate" }, isOutput: true, format: "O");
             _securityDomainProperties = DefineModelProperty<ManagedHSMSecurityDomainProperties>(nameof(SecurityDomainProperties), new string[] { "securityDomainProperties" }, isOutput: true);
             DefineAdditionalProperties();

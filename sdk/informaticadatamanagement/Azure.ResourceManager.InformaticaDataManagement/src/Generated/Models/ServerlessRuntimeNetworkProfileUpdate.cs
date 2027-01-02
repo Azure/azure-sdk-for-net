@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <summary> Initializes a new instance of <see cref="ServerlessRuntimeNetworkProfileUpdate"/>. </summary>
         /// <param name="networkInterfaceConfiguration"> Network Interface Configuration Profile Update. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="networkInterfaceConfiguration"/> is null. </exception>
-        public ServerlessRuntimeNetworkProfileUpdate(InformaticaNetworkInterfaceConfigurationUpdate networkInterfaceConfiguration)
+        public ServerlessRuntimeNetworkProfileUpdate(NetworkInterfaceConfigurationUpdate networkInterfaceConfiguration)
         {
             Argument.AssertNotNull(networkInterfaceConfiguration, nameof(networkInterfaceConfiguration));
 
@@ -30,13 +30,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         /// <summary> Initializes a new instance of <see cref="ServerlessRuntimeNetworkProfileUpdate"/>. </summary>
         /// <param name="networkInterfaceConfiguration"> Network Interface Configuration Profile Update. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServerlessRuntimeNetworkProfileUpdate(InformaticaNetworkInterfaceConfigurationUpdate networkInterfaceConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServerlessRuntimeNetworkProfileUpdate(NetworkInterfaceConfigurationUpdate networkInterfaceConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NetworkInterfaceConfiguration = networkInterfaceConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Network Interface Configuration Profile Update. </summary>
-        public InformaticaNetworkInterfaceConfigurationUpdate NetworkInterfaceConfiguration { get; set; }
+        public NetworkInterfaceConfigurationUpdate NetworkInterfaceConfiguration { get; }
     }
 }

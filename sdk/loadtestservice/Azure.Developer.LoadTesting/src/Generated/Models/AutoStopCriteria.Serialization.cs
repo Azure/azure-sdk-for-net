@@ -83,10 +83,10 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("errorRate"u8);
                 writer.WriteNumberValue(ErrorRate.Value);
             }
-            if (Optional.IsDefined(ErrorRateTimeWindow))
+            if (Optional.IsDefined(ErrorRateTimeWindowInSeconds))
             {
                 writer.WritePropertyName("errorRateTimeWindowInSeconds"u8);
-                writer.WriteNumberValue(Convert.ToInt32(Math.Round(ErrorRateTimeWindow.Value.TotalSeconds)));
+                writer.WriteNumberValue(Convert.ToInt32(Math.Round(ErrorRateTimeWindowInSeconds.Value.TotalSeconds)));
             }
             if (Optional.IsDefined(MaximumVirtualUsersPerEngine))
             {
@@ -137,7 +137,7 @@ namespace Azure.Developer.LoadTesting
             }
             bool? autoStopDisabled = default;
             float? errorRate = default;
-            TimeSpan? errorRateTimeWindow = default;
+            TimeSpan? errorRateTimeWindowInSeconds = default;
             int? maximumVirtualUsersPerEngine = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -166,7 +166,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    errorRateTimeWindow = TimeSpan.FromSeconds(prop.Value.GetInt32());
+                    errorRateTimeWindowInSeconds = TimeSpan.FromSeconds(prop.Value.GetInt32());
                     continue;
                 }
                 if (prop.NameEquals("maximumVirtualUsersPerEngine"u8))
@@ -183,7 +183,7 @@ namespace Azure.Developer.LoadTesting
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AutoStopCriteria(autoStopDisabled, errorRate, errorRateTimeWindow, maximumVirtualUsersPerEngine, additionalBinaryDataProperties);
+            return new AutoStopCriteria(autoStopDisabled, errorRate, errorRateTimeWindowInSeconds, maximumVirtualUsersPerEngine, additionalBinaryDataProperties);
         }
     }
 }

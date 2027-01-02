@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.ResourceManager.KubernetesConfiguration.Extensions;
+using Azure.ResourceManager.KubernetesConfiguration._Extensions;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions.Models
 {
     /// <summary> Result of the request to list Extensions.  It contains a list of Extension objects and a URL link to get the next set of results. </summary>
     internal partial class ExtensionsList
@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
 
         /// <summary> Initializes a new instance of <see cref="ExtensionsList"/>. </summary>
         /// <param name="value"> The Extension items on this page. </param>
-        internal ExtensionsList(IEnumerable<KubernetesClusterExtensionData> value)
+        internal ExtensionsList(IEnumerable<ExtensionData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         /// <param name="value"> The Extension items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExtensionsList(IList<KubernetesClusterExtensionData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExtensionsList(IList<ExtensionData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         }
 
         /// <summary> The Extension items on this page. </summary>
-        public IList<KubernetesClusterExtensionData> Value { get; }
+        public IList<ExtensionData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

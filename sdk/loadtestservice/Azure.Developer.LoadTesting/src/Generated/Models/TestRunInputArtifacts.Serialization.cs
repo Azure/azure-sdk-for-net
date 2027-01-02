@@ -83,10 +83,10 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("testScriptFileInfo"u8);
                 writer.WriteObjectValue(TestScriptFileInfo, options);
             }
-            if (Optional.IsDefined(UserPropertyFileInfo))
+            if (Optional.IsDefined(UserPropFileInfo))
             {
                 writer.WritePropertyName("userPropFileInfo"u8);
-                writer.WriteObjectValue(UserPropertyFileInfo, options);
+                writer.WriteObjectValue(UserPropFileInfo, options);
             }
             if (Optional.IsDefined(InputArtifactsZipFileInfo))
             {
@@ -152,7 +152,7 @@ namespace Azure.Developer.LoadTesting
             }
             TestRunFileInfo configFileInfo = default;
             TestRunFileInfo testScriptFileInfo = default;
-            TestRunFileInfo userPropertyFileInfo = default;
+            TestRunFileInfo userPropFileInfo = default;
             TestRunFileInfo inputArtifactsZipFileInfo = default;
             TestRunFileInfo urlTestConfigFileInfo = default;
             IReadOnlyList<TestRunFileInfo> additionalFileInfo = default;
@@ -183,7 +183,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    userPropertyFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    userPropFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("inputArtifactsZipFileInfo"u8))
@@ -226,7 +226,7 @@ namespace Azure.Developer.LoadTesting
             return new TestRunInputArtifacts(
                 configFileInfo,
                 testScriptFileInfo,
-                userPropertyFileInfo,
+                userPropFileInfo,
                 inputArtifactsZipFileInfo,
                 urlTestConfigFileInfo,
                 additionalFileInfo ?? new ChangeTrackingList<TestRunFileInfo>(),
