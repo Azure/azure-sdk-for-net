@@ -16,14 +16,15 @@ namespace Azure.ResourceManager.SiteManager
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(EdgeSiteAddressProperties))]
-    [ModelReaderWriterBuildable(typeof(EdgeSiteData))]
-    [ModelReaderWriterBuildable(typeof(EdgeSitePatch))]
-    [ModelReaderWriterBuildable(typeof(EdgeSitePatchProperties))]
-    [ModelReaderWriterBuildable(typeof(EdgeSiteProperties))]
-    [ModelReaderWriterBuildable(typeof(ResourceGroupEdgeSiteResource))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(ServiceGroupEdgeSiteResource))]
+    [ModelReaderWriterBuildable(typeof(SiteAddressProperties))]
+    [ModelReaderWriterBuildable(typeof(SiteData))]
+    [ModelReaderWriterBuildable(typeof(SiteListResult))]
+    [ModelReaderWriterBuildable(typeof(SiteProperties))]
+    [ModelReaderWriterBuildable(typeof(SiteResource))]
+    [ModelReaderWriterBuildable(typeof(SiteUpdate))]
+    [ModelReaderWriterBuildable(typeof(SiteUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(SubscriptionEdgeSiteResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerSiteManagerContext : ModelReaderWriterContext

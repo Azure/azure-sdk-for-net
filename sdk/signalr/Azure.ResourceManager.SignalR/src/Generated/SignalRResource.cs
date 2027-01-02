@@ -21,15 +21,15 @@ using Azure.ResourceManager.SignalR.Models;
 namespace Azure.ResourceManager.SignalR
 {
     /// <summary>
-    /// A class representing a SignalR along with the instance operations that can be performed on it.
+    /// A class representing a SignalRResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="SignalRResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetSignalRs method.
+    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetSignalRResources method.
     /// </summary>
     public partial class SignalRResource : ArmResource
     {
         private readonly ClientDiagnostics _signalRResourcesClientDiagnostics;
         private readonly SignalRResources _signalRResourcesRestClient;
-        private readonly SignalRData _data;
+        private readonly SignalRResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.SignalRService/signalR";
 
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.SignalR
         /// <summary> Initializes a new instance of <see cref="SignalRResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal SignalRResource(ArmClient client, SignalRData data) : this(client, data.Id)
+        internal SignalRResource(ArmClient client, SignalRResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.SignalR
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual SignalRData Data
+        public virtual SignalRResourceData Data
         {
             get
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.SignalR
                 };
                 HttpMessage message = _signalRResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SignalRData> response = Response.FromValue(SignalRData.FromResponse(result), result);
+                Response<SignalRResourceData> response = Response.FromValue(SignalRResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.SignalR
                 };
                 HttpMessage message = _signalRResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SignalRData> response = Response.FromValue(SignalRData.FromResponse(result), result);
+                Response<SignalRResourceData> response = Response.FromValue(SignalRResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.SignalR
         /// <param name="data"> Parameters for the update operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual async Task<ArmOperation<SignalRResource>> UpdateAsync(WaitUntil waitUntil, SignalRData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<SignalRResource>> UpdateAsync(WaitUntil waitUntil, SignalRResourceData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.SignalR
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _signalRResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, SignalRData.ToRequestContent(data), context);
+                HttpMessage message = _signalRResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, SignalRResourceData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 SignalRArmOperation<SignalRResource> operation = new SignalRArmOperation<SignalRResource>(
                     new SignalRResourceOperationSource(Client),
@@ -273,7 +273,7 @@ namespace Azure.ResourceManager.SignalR
         /// <param name="data"> Parameters for the update operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual ArmOperation<SignalRResource> Update(WaitUntil waitUntil, SignalRData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<SignalRResource> Update(WaitUntil waitUntil, SignalRResourceData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.SignalR
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _signalRResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, SignalRData.ToRequestContent(data), context);
+                HttpMessage message = _signalRResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, SignalRResourceData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 SignalRArmOperation<SignalRResource> operation = new SignalRArmOperation<SignalRResource>(
                     new SignalRResourceOperationSource(Client),
@@ -428,19 +428,19 @@ namespace Azure.ResourceManager.SignalR
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="SignalRPrivateLinkResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SignalRPrivateLinkResource> GetSignalRPrivateLinkResourcesAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<SignalRPrivateLinkResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRResources.GetSignalRPrivateLinkResourcesAsyncCollectionResultOfT(
+            return new SignalRResources.GetAllAsyncCollectionResultOfT(
                 _signalRResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "SignalRResource.GetSignalRPrivateLinkResources");
+                "SignalRResource.GetAll");
         }
 
         /// <summary>
@@ -466,19 +466,19 @@ namespace Azure.ResourceManager.SignalR
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="SignalRPrivateLinkResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SignalRPrivateLinkResource> GetSignalRPrivateLinkResources(CancellationToken cancellationToken = default)
+        public virtual Pageable<SignalRPrivateLinkResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRResources.GetSignalRPrivateLinkResourcesCollectionResultOfT(
+            return new SignalRResources.GetAllCollectionResultOfT(
                 _signalRResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "SignalRResource.GetSignalRPrivateLinkResources");
+                "SignalRResource.GetAll");
         }
 
         /// <summary>
@@ -599,20 +599,30 @@ namespace Azure.ResourceManager.SignalR
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SignalRSku"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SignalRSku> GetSkusAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SkuList>> GetSkusAsync(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = _signalRResourcesClientDiagnostics.CreateScope("SignalRResource.GetSkus");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new SignalRResources.GetSkusAsyncCollectionResultOfT(
-                _signalRResourcesRestClient,
-                Guid.Parse(Id.SubscriptionId),
-                Id.ResourceGroupName,
-                Id.Name,
-                context,
-                "SignalRResource.GetSkus");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _signalRResourcesRestClient.CreateGetSkusRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<SkuList> response = Response.FromValue(SkuList.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -637,20 +647,30 @@ namespace Azure.ResourceManager.SignalR
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SignalRSku"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SignalRSku> GetSkus(CancellationToken cancellationToken = default)
+        public virtual Response<SkuList> GetSkus(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = _signalRResourcesClientDiagnostics.CreateScope("SignalRResource.GetSkus");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new SignalRResources.GetSkusCollectionResultOfT(
-                _signalRResourcesRestClient,
-                Guid.Parse(Id.SubscriptionId),
-                Id.ResourceGroupName,
-                Id.Name,
-                context,
-                "SignalRResource.GetSkus");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _signalRResourcesRestClient.CreateGetSkusRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<SkuList> response = Response.FromValue(SkuList.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -678,7 +698,7 @@ namespace Azure.ResourceManager.SignalR
         /// <param name="content"> Parameter that describes the Regenerate Key Operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<SignalRKeys>> RegenerateKeyAsync(WaitUntil waitUntil, SignalRRegenerateKeyContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<SignalRKeys>> RegenerateKeyAsync(WaitUntil waitUntil, RegenerateKeyParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -690,7 +710,7 @@ namespace Azure.ResourceManager.SignalR
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _signalRResourcesRestClient.CreateRegenerateKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, SignalRRegenerateKeyContent.ToRequestContent(content), context);
+                HttpMessage message = _signalRResourcesRestClient.CreateRegenerateKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, RegenerateKeyParameters.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 SignalRArmOperation<SignalRKeys> operation = new SignalRArmOperation<SignalRKeys>(
                     new SignalRKeysOperationSource(),
@@ -737,7 +757,7 @@ namespace Azure.ResourceManager.SignalR
         /// <param name="content"> Parameter that describes the Regenerate Key Operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<SignalRKeys> RegenerateKey(WaitUntil waitUntil, SignalRRegenerateKeyContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<SignalRKeys> RegenerateKey(WaitUntil waitUntil, RegenerateKeyParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -749,7 +769,7 @@ namespace Azure.ResourceManager.SignalR
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _signalRResourcesRestClient.CreateRegenerateKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, SignalRRegenerateKeyContent.ToRequestContent(content), context);
+                HttpMessage message = _signalRResourcesRestClient.CreateRegenerateKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, RegenerateKeyParameters.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 SignalRArmOperation<SignalRKeys> operation = new SignalRArmOperation<SignalRKeys>(
                     new SignalRKeysOperationSource(),
@@ -894,13 +914,13 @@ namespace Azure.ResourceManager.SignalR
                     };
                     HttpMessage message = _signalRResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<SignalRData> response = Response.FromValue(SignalRData.FromResponse(result), result);
+                    Response<SignalRResourceData> response = Response.FromValue(SignalRResourceData.FromResponse(result), result);
                     return Response.FromValue(new SignalRResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    SignalRData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    SignalRData patch = new SignalRData(current.Location);
+                    SignalRResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    SignalRResourceData patch = new SignalRResourceData(current.Location);
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -942,13 +962,13 @@ namespace Azure.ResourceManager.SignalR
                     };
                     HttpMessage message = _signalRResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<SignalRData> response = Response.FromValue(SignalRData.FromResponse(result), result);
+                    Response<SignalRResourceData> response = Response.FromValue(SignalRResourceData.FromResponse(result), result);
                     return Response.FromValue(new SignalRResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    SignalRData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    SignalRData patch = new SignalRData(current.Location);
+                    SignalRResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    SignalRResourceData patch = new SignalRResourceData(current.Location);
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -988,13 +1008,13 @@ namespace Azure.ResourceManager.SignalR
                     };
                     HttpMessage message = _signalRResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<SignalRData> response = Response.FromValue(SignalRData.FromResponse(result), result);
+                    Response<SignalRResourceData> response = Response.FromValue(SignalRResourceData.FromResponse(result), result);
                     return Response.FromValue(new SignalRResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    SignalRData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    SignalRData patch = new SignalRData(current.Location);
+                    SignalRResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    SignalRResourceData patch = new SignalRResourceData(current.Location);
                     patch.Tags.ReplaceWith(tags);
                     ArmOperation<SignalRResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -1030,13 +1050,13 @@ namespace Azure.ResourceManager.SignalR
                     };
                     HttpMessage message = _signalRResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<SignalRData> response = Response.FromValue(SignalRData.FromResponse(result), result);
+                    Response<SignalRResourceData> response = Response.FromValue(SignalRResourceData.FromResponse(result), result);
                     return Response.FromValue(new SignalRResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    SignalRData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    SignalRData patch = new SignalRData(current.Location);
+                    SignalRResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    SignalRResourceData patch = new SignalRResourceData(current.Location);
                     patch.Tags.ReplaceWith(tags);
                     ArmOperation<SignalRResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -1072,13 +1092,13 @@ namespace Azure.ResourceManager.SignalR
                     };
                     HttpMessage message = _signalRResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<SignalRData> response = Response.FromValue(SignalRData.FromResponse(result), result);
+                    Response<SignalRResourceData> response = Response.FromValue(SignalRResourceData.FromResponse(result), result);
                     return Response.FromValue(new SignalRResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    SignalRData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    SignalRData patch = new SignalRData(current.Location);
+                    SignalRResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    SignalRResourceData patch = new SignalRResourceData(current.Location);
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -1118,13 +1138,13 @@ namespace Azure.ResourceManager.SignalR
                     };
                     HttpMessage message = _signalRResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<SignalRData> response = Response.FromValue(SignalRData.FromResponse(result), result);
+                    Response<SignalRResourceData> response = Response.FromValue(SignalRResourceData.FromResponse(result), result);
                     return Response.FromValue(new SignalRResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    SignalRData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    SignalRData patch = new SignalRData(current.Location);
+                    SignalRResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    SignalRResourceData patch = new SignalRResourceData(current.Location);
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -1141,11 +1161,11 @@ namespace Azure.ResourceManager.SignalR
             }
         }
 
-        /// <summary> Gets a collection of SignalRCustomCertificates in the <see cref="SignalRResource"/>. </summary>
-        /// <returns> An object representing collection of SignalRCustomCertificates and their operations over a SignalRCustomCertificateResource. </returns>
-        public virtual SignalRCustomCertificateCollection GetSignalRCustomCertificates()
+        /// <summary> Gets a collection of CustomCertificates in the <see cref="SignalRResource"/>. </summary>
+        /// <returns> An object representing collection of CustomCertificates and their operations over a CustomCertificateResource. </returns>
+        public virtual CustomCertificateCollection GetCustomCertificates()
         {
-            return GetCachedClient(client => new SignalRCustomCertificateCollection(client, Id));
+            return GetCachedClient(client => new CustomCertificateCollection(client, Id));
         }
 
         /// <summary> Get a custom certificate. </summary>
@@ -1154,11 +1174,11 @@ namespace Azure.ResourceManager.SignalR
         /// <exception cref="ArgumentNullException"> <paramref name="certificateName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="certificateName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SignalRCustomCertificateResource>> GetSignalRCustomCertificateAsync(string certificateName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CustomCertificateResource>> GetCustomCertificateAsync(string certificateName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(certificateName, nameof(certificateName));
 
-            return await GetSignalRCustomCertificates().GetAsync(certificateName, cancellationToken).ConfigureAwait(false);
+            return await GetCustomCertificates().GetAsync(certificateName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a custom certificate. </summary>
@@ -1167,31 +1187,18 @@ namespace Azure.ResourceManager.SignalR
         /// <exception cref="ArgumentNullException"> <paramref name="certificateName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="certificateName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SignalRCustomCertificateResource> GetSignalRCustomCertificate(string certificateName, CancellationToken cancellationToken = default)
+        public virtual Response<CustomCertificateResource> GetCustomCertificate(string certificateName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(certificateName, nameof(certificateName));
 
-            return GetSignalRCustomCertificates().Get(certificateName, cancellationToken);
+            return GetCustomCertificates().Get(certificateName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of SignalRCustomDomains in the <see cref="SignalRResource"/>. </summary>
-        /// <returns> An object representing collection of SignalRCustomDomains and their operations over a SignalRCustomDomainResource. </returns>
-        public virtual SignalRCustomDomainCollection GetSignalRCustomDomains()
+        /// <summary> Gets a collection of CustomDomains in the <see cref="SignalRResource"/>. </summary>
+        /// <returns> An object representing collection of CustomDomains and their operations over a CustomDomainResource. </returns>
+        public virtual CustomDomainCollection GetCustomDomains()
         {
-            return GetCachedClient(client => new SignalRCustomDomainCollection(client, Id));
-        }
-
-        /// <summary> Get a custom domain. </summary>
-        /// <param name="name"> Custom domain name. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<SignalRCustomDomainResource>> GetSignalRCustomDomainAsync(string name, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(name, nameof(name));
-
-            return await GetSignalRCustomDomains().GetAsync(name, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new CustomDomainCollection(client, Id));
         }
 
         /// <summary> Get a custom domain. </summary>
@@ -1200,18 +1207,31 @@ namespace Azure.ResourceManager.SignalR
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SignalRCustomDomainResource> GetSignalRCustomDomain(string name, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CustomDomainResource>> GetCustomDomainAsync(string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return GetSignalRCustomDomains().Get(name, cancellationToken);
+            return await GetCustomDomains().GetAsync(name, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets a collection of SignalRPrivateEndpointConnections in the <see cref="SignalRResource"/>. </summary>
-        /// <returns> An object representing collection of SignalRPrivateEndpointConnections and their operations over a SignalRPrivateEndpointConnectionResource. </returns>
-        public virtual SignalRPrivateEndpointConnectionCollection GetSignalRPrivateEndpointConnections()
+        /// <summary> Get a custom domain. </summary>
+        /// <param name="name"> Custom domain name. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<CustomDomainResource> GetCustomDomain(string name, CancellationToken cancellationToken = default)
         {
-            return GetCachedClient(client => new SignalRPrivateEndpointConnectionCollection(client, Id));
+            Argument.AssertNotNullOrEmpty(name, nameof(name));
+
+            return GetCustomDomains().Get(name, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of PrivateEndpointConnections in the <see cref="SignalRResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateEndpointConnections and their operations over a PrivateEndpointConnectionResource. </returns>
+        public virtual PrivateEndpointConnectionCollection GetPrivateEndpointConnections()
+        {
+            return GetCachedClient(client => new PrivateEndpointConnectionCollection(client, Id));
         }
 
         /// <summary> Get the specified private endpoint connection. </summary>
@@ -1220,11 +1240,11 @@ namespace Azure.ResourceManager.SignalR
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SignalRPrivateEndpointConnectionResource>> GetSignalRPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateEndpointConnectionResource>> GetPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return await GetSignalRPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
+            return await GetPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get the specified private endpoint connection. </summary>
@@ -1233,31 +1253,18 @@ namespace Azure.ResourceManager.SignalR
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SignalRPrivateEndpointConnectionResource> GetSignalRPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual Response<PrivateEndpointConnectionResource> GetPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return GetSignalRPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
+            return GetPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of SignalRReplicas in the <see cref="SignalRResource"/>. </summary>
-        /// <returns> An object representing collection of SignalRReplicas and their operations over a SignalRReplicaResource. </returns>
-        public virtual SignalRReplicaCollection GetSignalRReplicas()
+        /// <summary> Gets a collection of Replicas in the <see cref="SignalRResource"/>. </summary>
+        /// <returns> An object representing collection of Replicas and their operations over a ReplicaResource. </returns>
+        public virtual ReplicaCollection GetReplicas()
         {
-            return GetCachedClient(client => new SignalRReplicaCollection(client, Id));
-        }
-
-        /// <summary> Get the replica and its properties. </summary>
-        /// <param name="replicaName"> The name of the replica. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="replicaName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="replicaName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<SignalRReplicaResource>> GetSignalRReplicaAsync(string replicaName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(replicaName, nameof(replicaName));
-
-            return await GetSignalRReplicas().GetAsync(replicaName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new ReplicaCollection(client, Id));
         }
 
         /// <summary> Get the replica and its properties. </summary>
@@ -1266,11 +1273,24 @@ namespace Azure.ResourceManager.SignalR
         /// <exception cref="ArgumentNullException"> <paramref name="replicaName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="replicaName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SignalRReplicaResource> GetSignalRReplica(string replicaName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ReplicaResource>> GetReplicaAsync(string replicaName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(replicaName, nameof(replicaName));
 
-            return GetSignalRReplicas().Get(replicaName, cancellationToken);
+            return await GetReplicas().GetAsync(replicaName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Get the replica and its properties. </summary>
+        /// <param name="replicaName"> The name of the replica. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="replicaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="replicaName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ReplicaResource> GetReplica(string replicaName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(replicaName, nameof(replicaName));
+
+            return GetReplicas().Get(replicaName, cancellationToken);
         }
 
         /// <summary> Gets a collection of SignalRSharedPrivateLinkResources in the <see cref="SignalRResource"/>. </summary>

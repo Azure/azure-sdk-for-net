@@ -23,16 +23,16 @@ namespace Azure.ResourceManager.SignalR.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="SignalRTlsSettings"/>. </summary>
-        /// <param name="isClientCertEnabled"> Request client certificate during TLS handshake if enabled. Not supported for free tier. Any input will be ignored for free tier. </param>
+        /// <param name="clientCertEnabled"> Request client certificate during TLS handshake if enabled. Not supported for free tier. Any input will be ignored for free tier. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SignalRTlsSettings(bool? isClientCertEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SignalRTlsSettings(bool? clientCertEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsClientCertEnabled = isClientCertEnabled;
+            ClientCertEnabled = clientCertEnabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Request client certificate during TLS handshake if enabled. Not supported for free tier. Any input will be ignored for free tier. </summary>
         [WirePath("clientCertEnabled")]
-        public bool? IsClientCertEnabled { get; set; }
+        public bool? ClientCertEnabled { get; set; }
     }
 }

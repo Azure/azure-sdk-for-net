@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.SignalR
 {
     /// <summary></summary>
-    public partial class SignalRSharedPrivateLinkResource : IJsonModel<SignalRSharedPrivateLinkResourceData>
+    public partial class SignalRSharedPrivateLinkResource : IJsonModel<SharedPrivateLinkResourceData>
     {
-        private static IJsonModel<SignalRSharedPrivateLinkResourceData> s_dataDeserializationInstance;
+        private static IJsonModel<SharedPrivateLinkResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<SignalRSharedPrivateLinkResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new SignalRSharedPrivateLinkResourceData();
+        private static IJsonModel<SharedPrivateLinkResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new SharedPrivateLinkResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SignalRSharedPrivateLinkResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<SignalRSharedPrivateLinkResourceData>)Data).Write(writer, options);
+        void IJsonModel<SharedPrivateLinkResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<SharedPrivateLinkResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SignalRSharedPrivateLinkResourceData IJsonModel<SignalRSharedPrivateLinkResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        SharedPrivateLinkResourceData IJsonModel<SharedPrivateLinkResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SignalRSharedPrivateLinkResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<SignalRSharedPrivateLinkResourceData>(Data, options, AzureResourceManagerSignalRContext.Default);
+        BinaryData IPersistableModel<SharedPrivateLinkResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<SharedPrivateLinkResourceData>(Data, options, AzureResourceManagerSignalRContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SignalRSharedPrivateLinkResourceData IPersistableModel<SignalRSharedPrivateLinkResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<SignalRSharedPrivateLinkResourceData>(data, options, AzureResourceManagerSignalRContext.Default);
+        SharedPrivateLinkResourceData IPersistableModel<SharedPrivateLinkResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<SharedPrivateLinkResourceData>(data, options, AzureResourceManagerSignalRContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SignalRSharedPrivateLinkResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<SharedPrivateLinkResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

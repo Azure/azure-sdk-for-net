@@ -25,8 +25,8 @@ namespace Azure.ResourceManager.SiteManager
     /// </summary>
     public partial class ServiceGroupEdgeSiteCollection : ArmCollection, IEnumerable<ServiceGroupEdgeSiteResource>, IAsyncEnumerable<ServiceGroupEdgeSiteResource>
     {
-        private readonly ClientDiagnostics _serviceGroupEdgeSiteClientDiagnostics;
-        private readonly ServiceGroupEdgeSite _serviceGroupEdgeSiteRestClient;
+        private readonly ClientDiagnostics _sitesByServiceGroupClientDiagnostics;
+        private readonly SitesByServiceGroup _sitesByServiceGroupRestClient;
 
         /// <summary> Initializes a new instance of ServiceGroupEdgeSiteCollection for mocking. </summary>
         protected ServiceGroupEdgeSiteCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.SiteManager
         internal ServiceGroupEdgeSiteCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ServiceGroupEdgeSiteResource.ResourceType, out string serviceGroupEdgeSiteApiVersion);
-            _serviceGroupEdgeSiteClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.SiteManager", ServiceGroupEdgeSiteResource.ResourceType.Namespace, Diagnostics);
-            _serviceGroupEdgeSiteRestClient = new ServiceGroupEdgeSite(_serviceGroupEdgeSiteClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, serviceGroupEdgeSiteApiVersion ?? "2025-06-01");
+            _sitesByServiceGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.SiteManager", ServiceGroupEdgeSiteResource.ResourceType.Namespace, Diagnostics);
+            _sitesByServiceGroupRestClient = new SitesByServiceGroup(_sitesByServiceGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, serviceGroupEdgeSiteApiVersion ?? "2025-06-01");
             ValidateResourceId(id);
         }
 
@@ -77,12 +77,12 @@ namespace Azure.ResourceManager.SiteManager
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="siteName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="siteName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<ServiceGroupEdgeSiteResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string siteName, EdgeSiteData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ServiceGroupEdgeSiteResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string siteName, SiteData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(siteName, nameof(siteName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _serviceGroupEdgeSiteClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _sitesByServiceGroupClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -90,11 +90,11 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupEdgeSiteRestClient.CreateCreateOrUpdateRequest(Id.Name, siteName, EdgeSiteData.ToRequestContent(data), context);
+                HttpMessage message = _sitesByServiceGroupRestClient.CreateCreateOrUpdateRequest(Id.Name, siteName, SiteData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 SiteManagerArmOperation<ServiceGroupEdgeSiteResource> operation = new SiteManagerArmOperation<ServiceGroupEdgeSiteResource>(
                     new ServiceGroupEdgeSiteResourceOperationSource(Client),
-                    _serviceGroupEdgeSiteClientDiagnostics,
+                    _sitesByServiceGroupClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -135,12 +135,12 @@ namespace Azure.ResourceManager.SiteManager
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="siteName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="siteName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<ServiceGroupEdgeSiteResource> CreateOrUpdate(WaitUntil waitUntil, string siteName, EdgeSiteData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ServiceGroupEdgeSiteResource> CreateOrUpdate(WaitUntil waitUntil, string siteName, SiteData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(siteName, nameof(siteName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _serviceGroupEdgeSiteClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _sitesByServiceGroupClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -148,11 +148,11 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupEdgeSiteRestClient.CreateCreateOrUpdateRequest(Id.Name, siteName, EdgeSiteData.ToRequestContent(data), context);
+                HttpMessage message = _sitesByServiceGroupRestClient.CreateCreateOrUpdateRequest(Id.Name, siteName, SiteData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 SiteManagerArmOperation<ServiceGroupEdgeSiteResource> operation = new SiteManagerArmOperation<ServiceGroupEdgeSiteResource>(
                     new ServiceGroupEdgeSiteResourceOperationSource(Client),
-                    _serviceGroupEdgeSiteClientDiagnostics,
+                    _sitesByServiceGroupClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.SiteManager
         {
             Argument.AssertNotNullOrEmpty(siteName, nameof(siteName));
 
-            using DiagnosticScope scope = _serviceGroupEdgeSiteClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.Get");
+            using DiagnosticScope scope = _sitesByServiceGroupClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.Get");
             scope.Start();
             try
             {
@@ -203,9 +203,9 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupEdgeSiteRestClient.CreateGetRequest(Id.Name, siteName, context);
+                HttpMessage message = _sitesByServiceGroupRestClient.CreateGetRequest(Id.Name, siteName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<EdgeSiteData> response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                Response<SiteData> response = Response.FromValue(SiteData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.SiteManager
         {
             Argument.AssertNotNullOrEmpty(siteName, nameof(siteName));
 
-            using DiagnosticScope scope = _serviceGroupEdgeSiteClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.Get");
+            using DiagnosticScope scope = _sitesByServiceGroupClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.Get");
             scope.Start();
             try
             {
@@ -252,9 +252,9 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupEdgeSiteRestClient.CreateGetRequest(Id.Name, siteName, context);
+                HttpMessage message = _sitesByServiceGroupRestClient.CreateGetRequest(Id.Name, siteName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<EdgeSiteData> response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                Response<SiteData> response = Response.FromValue(SiteData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.SiteManager
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeSiteData, ServiceGroupEdgeSiteResource>(new ServiceGroupEdgeSite.GetByServiceGroupAsyncCollectionResultOfT(_serviceGroupEdgeSiteRestClient, Id.Name, context, "ServiceGroupEdgeSiteCollection.GetAll"), data => new ServiceGroupEdgeSiteResource(Client, data));
+            return new AsyncPageableWrapper<SiteData, ServiceGroupEdgeSiteResource>(new SitesByServiceGroup.GetByServiceGroupAsyncCollectionResultOfT(_sitesByServiceGroupRestClient, Id.Name, context, "ServiceGroupEdgeSiteCollection.GetAll"), data => new ServiceGroupEdgeSiteResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.SiteManager
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeSiteData, ServiceGroupEdgeSiteResource>(new ServiceGroupEdgeSite.GetByServiceGroupCollectionResultOfT(_serviceGroupEdgeSiteRestClient, Id.Name, context, "ServiceGroupEdgeSiteCollection.GetAll"), data => new ServiceGroupEdgeSiteResource(Client, data));
+            return new PageableWrapper<SiteData, ServiceGroupEdgeSiteResource>(new SitesByServiceGroup.GetByServiceGroupCollectionResultOfT(_sitesByServiceGroupRestClient, Id.Name, context, "ServiceGroupEdgeSiteCollection.GetAll"), data => new ServiceGroupEdgeSiteResource(Client, data));
         }
 
         /// <summary>
@@ -349,7 +349,7 @@ namespace Azure.ResourceManager.SiteManager
         {
             Argument.AssertNotNullOrEmpty(siteName, nameof(siteName));
 
-            using DiagnosticScope scope = _serviceGroupEdgeSiteClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.Exists");
+            using DiagnosticScope scope = _sitesByServiceGroupClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.Exists");
             scope.Start();
             try
             {
@@ -357,17 +357,17 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupEdgeSiteRestClient.CreateGetRequest(Id.Name, siteName, context);
+                HttpMessage message = _sitesByServiceGroupRestClient.CreateGetRequest(Id.Name, siteName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<EdgeSiteData> response = default;
+                Response<SiteData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                        response = Response.FromValue(SiteData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((EdgeSiteData)null, result);
+                        response = Response.FromValue((SiteData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -406,7 +406,7 @@ namespace Azure.ResourceManager.SiteManager
         {
             Argument.AssertNotNullOrEmpty(siteName, nameof(siteName));
 
-            using DiagnosticScope scope = _serviceGroupEdgeSiteClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.Exists");
+            using DiagnosticScope scope = _sitesByServiceGroupClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.Exists");
             scope.Start();
             try
             {
@@ -414,17 +414,17 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupEdgeSiteRestClient.CreateGetRequest(Id.Name, siteName, context);
+                HttpMessage message = _sitesByServiceGroupRestClient.CreateGetRequest(Id.Name, siteName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<EdgeSiteData> response = default;
+                Response<SiteData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                        response = Response.FromValue(SiteData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((EdgeSiteData)null, result);
+                        response = Response.FromValue((SiteData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -463,7 +463,7 @@ namespace Azure.ResourceManager.SiteManager
         {
             Argument.AssertNotNullOrEmpty(siteName, nameof(siteName));
 
-            using DiagnosticScope scope = _serviceGroupEdgeSiteClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.GetIfExists");
+            using DiagnosticScope scope = _sitesByServiceGroupClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -471,17 +471,17 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupEdgeSiteRestClient.CreateGetRequest(Id.Name, siteName, context);
+                HttpMessage message = _sitesByServiceGroupRestClient.CreateGetRequest(Id.Name, siteName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<EdgeSiteData> response = default;
+                Response<SiteData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                        response = Response.FromValue(SiteData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((EdgeSiteData)null, result);
+                        response = Response.FromValue((SiteData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -524,7 +524,7 @@ namespace Azure.ResourceManager.SiteManager
         {
             Argument.AssertNotNullOrEmpty(siteName, nameof(siteName));
 
-            using DiagnosticScope scope = _serviceGroupEdgeSiteClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.GetIfExists");
+            using DiagnosticScope scope = _sitesByServiceGroupClientDiagnostics.CreateScope("ServiceGroupEdgeSiteCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -532,17 +532,17 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupEdgeSiteRestClient.CreateGetRequest(Id.Name, siteName, context);
+                HttpMessage message = _sitesByServiceGroupRestClient.CreateGetRequest(Id.Name, siteName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<EdgeSiteData> response = default;
+                Response<SiteData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                        response = Response.FromValue(SiteData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((EdgeSiteData)null, result);
+                        response = Response.FromValue((SiteData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

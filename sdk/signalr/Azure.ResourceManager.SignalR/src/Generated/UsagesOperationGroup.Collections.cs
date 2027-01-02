@@ -19,21 +19,21 @@ namespace Azure.ResourceManager.SignalR
 {
     internal partial class UsagesOperationGroup
     {
-        internal partial class GetUsagesCollectionResultOfT : Pageable<SignalRUsage>
+        internal partial class GetAllCollectionResultOfT : Pageable<SignalRUsage>
         {
             private readonly UsagesOperationGroup _client;
             private readonly Guid _subscriptionId;
-            private readonly AzureLocation _location;
+            private readonly string _location;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetUsagesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The UsagesOperationGroup client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="location"> The location name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsagesCollectionResultOfT(UsagesOperationGroup client, Guid subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(UsagesOperationGroup client, Guid subscriptionId, string location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -42,10 +42,10 @@ namespace Azure.ResourceManager.SignalR
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetUsagesCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetUsagesCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<SignalRUsage>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.SignalR
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetUsagesRequest(nextLink, _subscriptionId, _location, _context) : _client.CreateGetUsagesRequest(_subscriptionId, _location, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _location, _context) : _client.CreateGetAllRequest(_subscriptionId, _location, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -86,21 +86,21 @@ namespace Azure.ResourceManager.SignalR
             }
         }
 
-        internal partial class GetUsagesAsyncCollectionResultOfT : AsyncPageable<SignalRUsage>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SignalRUsage>
         {
             private readonly UsagesOperationGroup _client;
             private readonly Guid _subscriptionId;
-            private readonly AzureLocation _location;
+            private readonly string _location;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetUsagesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The UsagesOperationGroup client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="location"> The location name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsagesAsyncCollectionResultOfT(UsagesOperationGroup client, Guid subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(UsagesOperationGroup client, Guid subscriptionId, string location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -109,10 +109,10 @@ namespace Azure.ResourceManager.SignalR
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetUsagesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetUsagesAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<SignalRUsage>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.SignalR
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetUsagesRequest(nextLink, _subscriptionId, _location, _context) : _client.CreateGetUsagesRequest(_subscriptionId, _location, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _location, _context) : _client.CreateGetAllRequest(_subscriptionId, _location, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

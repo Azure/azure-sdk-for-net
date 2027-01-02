@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.SignalR;
 
 namespace Azure.ResourceManager.SignalR.Models
@@ -157,11 +156,11 @@ namespace Azure.ResourceManager.SignalR.Models
                 return null;
             }
             string groupId = default;
-            ResourceIdentifier privateLinkResourceId = default;
-            SignalRProvisioningState? provisioningState = default;
+            string privateLinkResourceId = default;
+            ProvisioningState? provisioningState = default;
             string requestMessage = default;
             IList<string> fqdns = default;
-            SignalRSharedPrivateLinkResourceStatus? status = default;
+            SharedPrivateLinkResourceStatus? status = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -172,7 +171,7 @@ namespace Azure.ResourceManager.SignalR.Models
                 }
                 if (prop.NameEquals("privateLinkResourceId"u8))
                 {
-                    privateLinkResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    privateLinkResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -181,7 +180,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    provisioningState = new SignalRProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("requestMessage"u8))
@@ -216,7 +215,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    status = new SignalRSharedPrivateLinkResourceStatus(prop.Value.GetString());
+                    status = new SharedPrivateLinkResourceStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

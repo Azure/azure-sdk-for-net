@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.SignalR
 
         /// <summary> Provisioning state of the resource. </summary>
         [WirePath("properties.provisioningState")]
-        public SignalRProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -67,11 +67,11 @@ namespace Azure.ResourceManager.SignalR
 
         /// <summary> Connection state of the private endpoint connection. </summary>
         [WirePath("properties.privateLinkServiceConnectionState")]
-        public SignalRPrivateLinkServiceConnectionState ConnectionState
+        public SignalRPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState
         {
             get
             {
-                return Properties is null ? default : Properties.ConnectionState;
+                return Properties is null ? default : Properties.PrivateLinkServiceConnectionState;
             }
             set
             {
@@ -79,13 +79,13 @@ namespace Azure.ResourceManager.SignalR
                 {
                     Properties = new PrivateEndpointConnectionProperties();
                 }
-                Properties.ConnectionState = value;
+                Properties.PrivateLinkServiceConnectionState = value;
             }
         }
 
         /// <summary> Full qualified Id of the private endpoint. </summary>
         [WirePath("properties.privateEndpoint.id")]
-        public ResourceIdentifier PrivateEndpointId
+        public string PrivateEndpointId
         {
             get
             {

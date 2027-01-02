@@ -71,13 +71,13 @@ namespace Azure.ResourceManager.SignalR.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="SignalRResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SignalRResource> GetSignalRsAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<SignalRResource> GetSignalRResourcesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SignalRData, SignalRResource>(new SignalRResources.GetBySubscriptionAsyncCollectionResultOfT(SignalRResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSignalRSubscriptionResource.GetSignalRs"), data => new SignalRResource(Client, data));
+            return new AsyncPageableWrapper<SignalRResourceData, SignalRResource>(new SignalRResources.GetBySubscriptionAsyncCollectionResultOfT(SignalRResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSignalRSubscriptionResource.GetSignalRResources"), data => new SignalRResource(Client, data));
         }
 
         /// <summary>
@@ -99,13 +99,13 @@ namespace Azure.ResourceManager.SignalR.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="SignalRResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SignalRResource> GetSignalRs(CancellationToken cancellationToken = default)
+        public virtual Pageable<SignalRResource> GetSignalRResources(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SignalRData, SignalRResource>(new SignalRResources.GetBySubscriptionCollectionResultOfT(SignalRResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSignalRSubscriptionResource.GetSignalRs"), data => new SignalRResource(Client, data));
+            return new PageableWrapper<SignalRResourceData, SignalRResource>(new SignalRResources.GetBySubscriptionCollectionResultOfT(SignalRResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSignalRSubscriptionResource.GetSignalRResources"), data => new SignalRResource(Client, data));
         }
 
         /// <summary>
@@ -128,12 +128,14 @@ namespace Azure.ResourceManager.SignalR.Mocking
         /// <param name="location"> The location name. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<SignalRNameAvailabilityResult>> CheckSignalRNameAvailabilityAsync(AzureLocation location, SignalRNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<NameAvailability>> CheckNameAvailabilityAsync(string location, NameAvailabilityParameters content, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SignalROperationGroupClientDiagnostics.CreateScope("MockableSignalRSubscriptionResource.CheckSignalRNameAvailability");
+            using DiagnosticScope scope = SignalROperationGroupClientDiagnostics.CreateScope("MockableSignalRSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -141,9 +143,9 @@ namespace Azure.ResourceManager.SignalR.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SignalROperationGroupRestClient.CreateCheckSignalRNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, SignalRNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = SignalROperationGroupRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, NameAvailabilityParameters.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SignalRNameAvailabilityResult> response = Response.FromValue(SignalRNameAvailabilityResult.FromResponse(result), result);
+                Response<NameAvailability> response = Response.FromValue(NameAvailability.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -177,12 +179,14 @@ namespace Azure.ResourceManager.SignalR.Mocking
         /// <param name="location"> The location name. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<SignalRNameAvailabilityResult> CheckSignalRNameAvailability(AzureLocation location, SignalRNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<NameAvailability> CheckNameAvailability(string location, NameAvailabilityParameters content, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SignalROperationGroupClientDiagnostics.CreateScope("MockableSignalRSubscriptionResource.CheckSignalRNameAvailability");
+            using DiagnosticScope scope = SignalROperationGroupClientDiagnostics.CreateScope("MockableSignalRSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -190,9 +194,9 @@ namespace Azure.ResourceManager.SignalR.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SignalROperationGroupRestClient.CreateCheckSignalRNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, SignalRNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = SignalROperationGroupRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, NameAvailabilityParameters.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SignalRNameAvailabilityResult> response = Response.FromValue(SignalRNameAvailabilityResult.FromResponse(result), result);
+                Response<NameAvailability> response = Response.FromValue(NameAvailability.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -225,14 +229,18 @@ namespace Azure.ResourceManager.SignalR.Mocking
         /// </summary>
         /// <param name="location"> The location name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="SignalRUsage"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SignalRUsage> GetUsagesAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<SignalRUsage> GetAllAsync(string location, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
+
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new UsagesOperationGroup.GetUsagesAsyncCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableSignalRSubscriptionResource.GetUsages");
+            return new UsagesOperationGroup.GetAllAsyncCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableSignalRSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -254,14 +262,18 @@ namespace Azure.ResourceManager.SignalR.Mocking
         /// </summary>
         /// <param name="location"> The location name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="SignalRUsage"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SignalRUsage> GetUsages(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual Pageable<SignalRUsage> GetAll(string location, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
+
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new UsagesOperationGroup.GetUsagesCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableSignalRSubscriptionResource.GetUsages");
+            return new UsagesOperationGroup.GetAllCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableSignalRSubscriptionResource.GetAll");
         }
     }
 }

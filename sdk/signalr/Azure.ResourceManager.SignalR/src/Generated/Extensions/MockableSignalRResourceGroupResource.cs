@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.SignalR.Mocking
         {
         }
 
-        /// <summary> Gets a collection of SignalRs in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of SignalRs and their operations over a SignalRResource. </returns>
-        public virtual SignalRCollection GetSignalRs()
+        /// <summary> Gets a collection of SignalRResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of SignalRResources and their operations over a SignalRResource. </returns>
+        public virtual SignalRResourceCollection GetSignalRResources()
         {
-            return GetCachedClient(client => new SignalRCollection(client, Id));
+            return GetCachedClient(client => new SignalRResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.SignalR.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="resourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="resourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SignalRResource>> GetSignalRAsync(string resourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SignalRResource>> GetSignalRResourceAsync(string resourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            return await GetSignalRs().GetAsync(resourceName, cancellationToken).ConfigureAwait(false);
+            return await GetSignalRResources().GetAsync(resourceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.SignalR.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="resourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="resourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SignalRResource> GetSignalR(string resourceName, CancellationToken cancellationToken = default)
+        public virtual Response<SignalRResource> GetSignalRResource(string resourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            return GetSignalRs().Get(resourceName, cancellationToken);
+            return GetSignalRResources().Get(resourceName, cancellationToken);
         }
     }
 }

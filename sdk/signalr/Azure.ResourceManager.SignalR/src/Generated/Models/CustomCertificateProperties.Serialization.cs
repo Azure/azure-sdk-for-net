@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.SignalR.Models
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
             }
             writer.WritePropertyName("keyVaultBaseUri"u8);
-            writer.WriteStringValue(KeyVaultBaseUri.AbsoluteUri);
+            writer.WriteStringValue(KeyVaultBaseUri);
             writer.WritePropertyName("keyVaultSecretName"u8);
             writer.WriteStringValue(KeyVaultSecretName);
             if (Optional.IsDefined(KeyVaultSecretVersion))
@@ -135,8 +135,8 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 return null;
             }
-            SignalRProvisioningState? provisioningState = default;
-            Uri keyVaultBaseUri = default;
+            ProvisioningState? provisioningState = default;
+            string keyVaultBaseUri = default;
             string keyVaultSecretName = default;
             string keyVaultSecretVersion = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -148,12 +148,12 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    provisioningState = new SignalRProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("keyVaultBaseUri"u8))
                 {
-                    keyVaultBaseUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    keyVaultBaseUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("keyVaultSecretName"u8))

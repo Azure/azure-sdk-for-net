@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public TroubleshooterInstanceProperties()
         {
             Parameters = new ChangeTrackingDictionary<string, string>();
-            Steps = new ChangeTrackingList<SelfHelpStep>();
+            Steps = new ChangeTrackingList<Step>();
         }
 
         /// <summary> Initializes a new instance of <see cref="TroubleshooterInstanceProperties"/>. </summary>
@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="provisioningState"> Status of troubleshooter provisioning. </param>
         /// <param name="steps"> List of step object. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TroubleshooterInstanceProperties(string solutionId, IDictionary<string, string> parameters, TroubleshooterProvisioningState? provisioningState, IReadOnlyList<SelfHelpStep> steps, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TroubleshooterInstanceProperties(string solutionId, IDictionary<string, string> parameters, TroubleshooterProvisioningState? provisioningState, IReadOnlyList<Step> steps, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SolutionId = solutionId;
             Parameters = parameters;
@@ -49,6 +49,6 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public TroubleshooterProvisioningState? ProvisioningState { get; }
 
         /// <summary> List of step object. </summary>
-        public IReadOnlyList<SelfHelpStep> Steps { get; } = new ChangeTrackingList<SelfHelpStep>();
+        public IReadOnlyList<Step> Steps { get; } = new ChangeTrackingList<Step>();
     }
 }

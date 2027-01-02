@@ -89,10 +89,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 writer.WritePropertyName("result"u8);
                 writer.WriteStringValue(Result);
             }
-            if (Optional.IsDefined(ResultType))
+            if (Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(ResultType.Value.ToString());
+                writer.WriteStringValue(Type.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             string version = default;
             string status = default;
             string result = default;
-            AutomatedCheckResultType? resultType = default;
+            AutomatedCheckResultType? @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    resultType = new AutomatedCheckResultType(prop.Value.GetString());
+                    @type = new AutomatedCheckResultType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AutomatedCheckResult(version, status, result, resultType, additionalBinaryDataProperties);
+            return new AutomatedCheckResult(version, status, result, @type, additionalBinaryDataProperties);
         }
     }
 }

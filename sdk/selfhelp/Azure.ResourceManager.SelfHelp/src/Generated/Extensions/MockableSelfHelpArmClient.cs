@@ -39,20 +39,20 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
 
         private CheckNameAvailability CheckNameAvailabilityRestClient => _checkNameAvailabilityRestClient ??= new CheckNameAvailability(CheckNameAvailabilityClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-03-01-preview");
 
-        /// <summary> Gets an object representing a <see cref="SelfHelpDiagnosticResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DiagnosticResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SelfHelpDiagnosticResource"/> object. </returns>
-        public virtual SelfHelpDiagnosticResource GetSelfHelpDiagnosticResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DiagnosticResource"/> object. </returns>
+        public virtual DiagnosticResource GetDiagnosticResource(ResourceIdentifier id)
         {
-            return new SelfHelpDiagnosticResource(Client, id);
+            return new DiagnosticResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="SelfHelpDiagnosticCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="DiagnosticResourceCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="SelfHelpDiagnosticResource"/> objects. </returns>
-        public virtual SelfHelpDiagnosticCollection GetSelfHelpDiagnostics(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="DiagnosticResource"/> objects. </returns>
+        public virtual DiagnosticResourceCollection GetDiagnosticResources(ResourceIdentifier scope)
         {
-            return new SelfHelpDiagnosticCollection(Client, scope);
+            return new DiagnosticResourceCollection(Client, scope);
         }
 
         /// <summary> Get the diagnostics using the 'diagnosticsResourceName' you chose while creating the diagnostic. </summary>
@@ -62,11 +62,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="diagnosticsResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="diagnosticsResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SelfHelpDiagnosticResource> GetSelfHelpDiagnostic(ResourceIdentifier scope, string diagnosticsResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<DiagnosticResource> GetDiagnosticResource(ResourceIdentifier scope, string diagnosticsResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(diagnosticsResourceName, nameof(diagnosticsResourceName));
 
-            return GetSelfHelpDiagnostics(scope).Get(diagnosticsResourceName, cancellationToken);
+            return GetDiagnosticResources(scope).Get(diagnosticsResourceName, cancellationToken);
         }
 
         /// <summary> Get the diagnostics using the 'diagnosticsResourceName' you chose while creating the diagnostic. </summary>
@@ -76,27 +76,27 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="diagnosticsResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="diagnosticsResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SelfHelpDiagnosticResource>> GetSelfHelpDiagnosticAsync(ResourceIdentifier scope, string diagnosticsResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DiagnosticResource>> GetDiagnosticResourceAsync(ResourceIdentifier scope, string diagnosticsResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(diagnosticsResourceName, nameof(diagnosticsResourceName));
 
-            return await GetSelfHelpDiagnostics(scope).GetAsync(diagnosticsResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetDiagnosticResources(scope).GetAsync(diagnosticsResourceName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="SelfHelpSolutionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SolutionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SelfHelpSolutionResource"/> object. </returns>
-        public virtual SelfHelpSolutionResource GetSelfHelpSolutionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SolutionResource"/> object. </returns>
+        public virtual SolutionResource GetSolutionResource(ResourceIdentifier id)
         {
-            return new SelfHelpSolutionResource(Client, id);
+            return new SolutionResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="SelfHelpSolutionCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="SolutionResourceCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="SelfHelpSolutionResource"/> objects. </returns>
-        public virtual SelfHelpSolutionCollection GetSelfHelpSolutions(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="SolutionResource"/> objects. </returns>
+        public virtual SolutionResourceCollection GetSolutionResources(ResourceIdentifier scope)
         {
-            return new SelfHelpSolutionCollection(Client, scope);
+            return new SolutionResourceCollection(Client, scope);
         }
 
         /// <summary> Get the solution using the applicable solutionResourceName while creating the solution. </summary>
@@ -106,11 +106,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="solutionResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="solutionResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SelfHelpSolutionResource> GetSelfHelpSolution(ResourceIdentifier scope, string solutionResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<SolutionResource> GetSolutionResource(ResourceIdentifier scope, string solutionResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(solutionResourceName, nameof(solutionResourceName));
 
-            return GetSelfHelpSolutions(scope).Get(solutionResourceName, cancellationToken);
+            return GetSolutionResources(scope).Get(solutionResourceName, cancellationToken);
         }
 
         /// <summary> Get the solution using the applicable solutionResourceName while creating the solution. </summary>
@@ -120,27 +120,27 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="solutionResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="solutionResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SelfHelpSolutionResource>> GetSelfHelpSolutionAsync(ResourceIdentifier scope, string solutionResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SolutionResource>> GetSolutionResourceAsync(ResourceIdentifier scope, string solutionResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(solutionResourceName, nameof(solutionResourceName));
 
-            return await GetSelfHelpSolutions(scope).GetAsync(solutionResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetSolutionResources(scope).GetAsync(solutionResourceName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="SelfHelpSimplifiedSolutionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SimplifiedSolutionsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SelfHelpSimplifiedSolutionResource"/> object. </returns>
-        public virtual SelfHelpSimplifiedSolutionResource GetSelfHelpSimplifiedSolutionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SimplifiedSolutionsResource"/> object. </returns>
+        public virtual SimplifiedSolutionsResource GetSimplifiedSolutionsResource(ResourceIdentifier id)
         {
-            return new SelfHelpSimplifiedSolutionResource(Client, id);
+            return new SimplifiedSolutionsResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="SelfHelpSimplifiedSolutionCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="SimplifiedSolutionsResourceCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="SelfHelpSimplifiedSolutionResource"/> objects. </returns>
-        public virtual SelfHelpSimplifiedSolutionCollection GetSelfHelpSimplifiedSolutions(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="SimplifiedSolutionsResource"/> objects. </returns>
+        public virtual SimplifiedSolutionsResourceCollection GetSimplifiedSolutionsResources(ResourceIdentifier scope)
         {
-            return new SelfHelpSimplifiedSolutionCollection(Client, scope);
+            return new SimplifiedSolutionsResourceCollection(Client, scope);
         }
 
         /// <summary> Get the simplified Solutions using the applicable solutionResourceName while creating the simplified Solutions. </summary>
@@ -150,11 +150,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="simplifiedSolutionsResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="simplifiedSolutionsResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SelfHelpSimplifiedSolutionResource> GetSelfHelpSimplifiedSolution(ResourceIdentifier scope, string simplifiedSolutionsResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<SimplifiedSolutionsResource> GetSimplifiedSolutionsResource(ResourceIdentifier scope, string simplifiedSolutionsResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(simplifiedSolutionsResourceName, nameof(simplifiedSolutionsResourceName));
 
-            return GetSelfHelpSimplifiedSolutions(scope).Get(simplifiedSolutionsResourceName, cancellationToken);
+            return GetSimplifiedSolutionsResources(scope).Get(simplifiedSolutionsResourceName, cancellationToken);
         }
 
         /// <summary> Get the simplified Solutions using the applicable solutionResourceName while creating the simplified Solutions. </summary>
@@ -164,27 +164,27 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="simplifiedSolutionsResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="simplifiedSolutionsResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SelfHelpSimplifiedSolutionResource>> GetSelfHelpSimplifiedSolutionAsync(ResourceIdentifier scope, string simplifiedSolutionsResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SimplifiedSolutionsResource>> GetSimplifiedSolutionsResourceAsync(ResourceIdentifier scope, string simplifiedSolutionsResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(simplifiedSolutionsResourceName, nameof(simplifiedSolutionsResourceName));
 
-            return await GetSelfHelpSimplifiedSolutions(scope).GetAsync(simplifiedSolutionsResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetSimplifiedSolutionsResources(scope).GetAsync(simplifiedSolutionsResourceName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="SelfHelpTroubleshooterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="TroubleshooterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SelfHelpTroubleshooterResource"/> object. </returns>
-        public virtual SelfHelpTroubleshooterResource GetSelfHelpTroubleshooterResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="TroubleshooterResource"/> object. </returns>
+        public virtual TroubleshooterResource GetTroubleshooterResource(ResourceIdentifier id)
         {
-            return new SelfHelpTroubleshooterResource(Client, id);
+            return new TroubleshooterResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="SelfHelpTroubleshooterCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="TroubleshooterResourceCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="SelfHelpTroubleshooterResource"/> objects. </returns>
-        public virtual SelfHelpTroubleshooterCollection GetSelfHelpTroubleshooters(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="TroubleshooterResource"/> objects. </returns>
+        public virtual TroubleshooterResourceCollection GetTroubleshooterResources(ResourceIdentifier scope)
         {
-            return new SelfHelpTroubleshooterCollection(Client, scope);
+            return new TroubleshooterResourceCollection(Client, scope);
         }
 
         /// <summary> Gets troubleshooter instance result which includes the step status/result of the troubleshooter resource name that is being executed.&lt;br/&gt; Get API is used to retrieve the result of a Troubleshooter instance, which includes the status and result of each step in the Troubleshooter workflow. This API requires the Troubleshooter resource name that was created using the Create API. </summary>
@@ -194,11 +194,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="troubleshooterName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="troubleshooterName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SelfHelpTroubleshooterResource> GetSelfHelpTroubleshooter(ResourceIdentifier scope, string troubleshooterName, CancellationToken cancellationToken = default)
+        public virtual Response<TroubleshooterResource> GetTroubleshooterResource(ResourceIdentifier scope, string troubleshooterName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(troubleshooterName, nameof(troubleshooterName));
 
-            return GetSelfHelpTroubleshooters(scope).Get(troubleshooterName, cancellationToken);
+            return GetTroubleshooterResources(scope).Get(troubleshooterName, cancellationToken);
         }
 
         /// <summary> Gets troubleshooter instance result which includes the step status/result of the troubleshooter resource name that is being executed.&lt;br/&gt; Get API is used to retrieve the result of a Troubleshooter instance, which includes the status and result of each step in the Troubleshooter workflow. This API requires the Troubleshooter resource name that was created using the Create API. </summary>
@@ -208,19 +208,19 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="troubleshooterName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="troubleshooterName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SelfHelpTroubleshooterResource>> GetSelfHelpTroubleshooterAsync(ResourceIdentifier scope, string troubleshooterName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<TroubleshooterResource>> GetTroubleshooterResourceAsync(ResourceIdentifier scope, string troubleshooterName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(troubleshooterName, nameof(troubleshooterName));
 
-            return await GetSelfHelpTroubleshooters(scope).GetAsync(troubleshooterName, cancellationToken).ConfigureAwait(false);
+            return await GetTroubleshooterResources(scope).GetAsync(troubleshooterName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="SelfHelpSolutionResultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SolutionResourceSelfHelpResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SelfHelpSolutionResultResource"/> object. </returns>
-        public virtual SelfHelpSolutionResultResource GetSelfHelpSolutionResultResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SolutionResourceSelfHelpResource"/> object. </returns>
+        public virtual SolutionResourceSelfHelpResource GetSolutionResourceSelfHelpResource(ResourceIdentifier id)
         {
-            return new SelfHelpSolutionResultResource(Client, id);
+            return new SolutionResourceSelfHelpResource(Client, id);
         }
 
         /// <summary>
@@ -244,11 +244,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <param name="content"> The required parameters for availability check. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        public virtual async Task<Response<SelfHelpNameAvailabilityResult>> CheckSelfHelpNameAvailabilityAsync(ResourceIdentifier scope, SelfHelpNameAvailabilityContent content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckAvailabilityAsync(ResourceIdentifier scope, CheckNameAvailabilityContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
-            using DiagnosticScope scope0 = CheckNameAvailabilityClientDiagnostics.CreateScope("MockableSelfHelpArmClient.CheckSelfHelpNameAvailability");
+            using DiagnosticScope scope0 = CheckNameAvailabilityClientDiagnostics.CreateScope("MockableSelfHelpArmClient.CheckAvailability");
             scope0.Start();
             try
             {
@@ -256,9 +256,9 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CheckNameAvailabilityRestClient.CreateCheckSelfHelpNameAvailabilityRequest(scope.ToString(), SelfHelpNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CheckNameAvailabilityRestClient.CreateCheckAvailabilityRequest(scope.ToString(), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SelfHelpNameAvailabilityResult> response = Response.FromValue(SelfHelpNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -293,11 +293,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <param name="content"> The required parameters for availability check. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        public virtual Response<SelfHelpNameAvailabilityResult> CheckSelfHelpNameAvailability(ResourceIdentifier scope, SelfHelpNameAvailabilityContent content = default, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckAvailability(ResourceIdentifier scope, CheckNameAvailabilityContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
-            using DiagnosticScope scope0 = CheckNameAvailabilityClientDiagnostics.CreateScope("MockableSelfHelpArmClient.CheckSelfHelpNameAvailability");
+            using DiagnosticScope scope0 = CheckNameAvailabilityClientDiagnostics.CreateScope("MockableSelfHelpArmClient.CheckAvailability");
             scope0.Start();
             try
             {
@@ -305,9 +305,9 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CheckNameAvailabilityRestClient.CreateCheckSelfHelpNameAvailabilityRequest(scope.ToString(), SelfHelpNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CheckNameAvailabilityRestClient.CreateCheckAvailabilityRequest(scope.ToString(), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SelfHelpNameAvailabilityResult> response = Response.FromValue(SelfHelpNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 return null;
             }
-            SignalRProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string regionEndpointEnabled = default;
             string resourceStopped = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    provisioningState = new SignalRProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("regionEndpointEnabled"u8))

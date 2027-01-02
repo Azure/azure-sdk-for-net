@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="description"> A detailed description of solution. </param>
         /// <param name="requiredInputs"> Required parameters for invoking this particular solution. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SolutionMetadataProperties(string solutionId, SelfHelpSolutionType? solutionType, string description, IReadOnlyList<string> requiredInputs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SolutionMetadataProperties(string solutionId, SolutionType? solutionType, string description, IReadOnlyList<string> requiredInputs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SolutionId = solutionId;
             SolutionType = solutionType;
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public string SolutionId { get; set; }
 
         /// <summary> Solution Type. </summary>
-        public SelfHelpSolutionType? SolutionType { get; }
+        public SolutionType? SolutionType { get; }
 
         /// <summary> A detailed description of solution. </summary>
         public string Description { get; }

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.SignalR
                     {
                         yield break;
                     }
-                    SignalRPrivateEndpointConnectionListResult result = SignalRPrivateEndpointConnectionListResult.FromResponse(response);
+                    PrivateEndpointConnectionList result = PrivateEndpointConnectionList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SignalRPrivateEndpointConnectionData>.FromValues((IReadOnlyList<SignalRPrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.SignalR
                     {
                         yield break;
                     }
-                    SignalRPrivateEndpointConnectionListResult result = SignalRPrivateEndpointConnectionListResult.FromResponse(response);
+                    PrivateEndpointConnectionList result = PrivateEndpointConnectionList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SignalRPrivateEndpointConnectionData>.FromValues((IReadOnlyList<SignalRPrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

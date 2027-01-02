@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="filterGroup"> Filter group. </param>
         /// <param name="replacementKey"> Place holder used in HTML Content replace control with the content. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MetricsBasedChart(string name, ChartAggregationType? aggregationType, TimeSpan? timeSpanDuration, string title, ChartFilterGroup filterGroup, string replacementKey, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MetricsBasedChart(string name, AggregationType? aggregationType, string timeSpanDuration, string title, FilterGroup filterGroup, string replacementKey, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             AggregationType = aggregationType;
@@ -44,22 +44,22 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public string Name { get; }
 
         /// <summary> Allowed values are Sum, Avg, Count, Min, Max. Default is Sum. </summary>
-        public ChartAggregationType? AggregationType { get; }
+        public AggregationType? AggregationType { get; }
 
         /// <summary> Time span duration. </summary>
-        public TimeSpan? TimeSpanDuration { get; }
+        public string TimeSpanDuration { get; }
 
         /// <summary> Chart title. </summary>
         public string Title { get; }
 
         /// <summary> Filter group. </summary>
-        internal ChartFilterGroup FilterGroup { get; }
+        internal FilterGroup FilterGroup { get; }
 
         /// <summary> Place holder used in HTML Content replace control with the content. </summary>
         public string ReplacementKey { get; }
 
         /// <summary> List of filters. </summary>
-        public IList<SelfHelpFilter> Filter
+        public IList<Filter> Filter
         {
             get
             {

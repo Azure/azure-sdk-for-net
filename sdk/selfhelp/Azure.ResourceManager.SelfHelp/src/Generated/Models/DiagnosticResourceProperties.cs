@@ -21,22 +21,22 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public DiagnosticResourceProperties()
         {
             GlobalParameters = new ChangeTrackingDictionary<string, string>();
-            Insights = new ChangeTrackingList<SelfHelpDiagnosticInvocation>();
-            Diagnostics = new ChangeTrackingList<SelfHelpDiagnosticInfo>();
+            Insights = new ChangeTrackingList<DiagnosticInvocation>();
+            Diagnostics = new ChangeTrackingList<Diagnostic>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DiagnosticResourceProperties"/>. </summary>
         /// <param name="globalParameters"> Global parameters is an optional map which can be used to add key and  value to request body to improve the diagnostics results. </param>
         /// <param name="insights"> SolutionIds that are needed to be invoked. </param>
-        /// <param name="acceptedOn"> Diagnostic Request Accepted time. </param>
+        /// <param name="acceptedAt"> Diagnostic Request Accepted time. </param>
         /// <param name="provisioningState"> Status of diagnostic provisioning. </param>
         /// <param name="diagnostics"> Array of Diagnostics. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DiagnosticResourceProperties(IDictionary<string, string> globalParameters, IList<SelfHelpDiagnosticInvocation> insights, DateTimeOffset? acceptedOn, SelfHelpProvisioningState? provisioningState, IReadOnlyList<SelfHelpDiagnosticInfo> diagnostics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DiagnosticResourceProperties(IDictionary<string, string> globalParameters, IList<DiagnosticInvocation> insights, string acceptedAt, DiagnosticProvisioningState? provisioningState, IReadOnlyList<Diagnostic> diagnostics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             GlobalParameters = globalParameters;
             Insights = insights;
-            AcceptedOn = acceptedOn;
+            AcceptedAt = acceptedAt;
             ProvisioningState = provisioningState;
             Diagnostics = diagnostics;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -46,15 +46,15 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public IDictionary<string, string> GlobalParameters { get; } = new ChangeTrackingDictionary<string, string>();
 
         /// <summary> SolutionIds that are needed to be invoked. </summary>
-        public IList<SelfHelpDiagnosticInvocation> Insights { get; } = new ChangeTrackingList<SelfHelpDiagnosticInvocation>();
+        public IList<DiagnosticInvocation> Insights { get; } = new ChangeTrackingList<DiagnosticInvocation>();
 
         /// <summary> Diagnostic Request Accepted time. </summary>
-        public DateTimeOffset? AcceptedOn { get; }
+        public string AcceptedAt { get; }
 
         /// <summary> Status of diagnostic provisioning. </summary>
-        public SelfHelpProvisioningState? ProvisioningState { get; }
+        public DiagnosticProvisioningState? ProvisioningState { get; }
 
         /// <summary> Array of Diagnostics. </summary>
-        public IReadOnlyList<SelfHelpDiagnosticInfo> Diagnostics { get; } = new ChangeTrackingList<SelfHelpDiagnosticInfo>();
+        public IReadOnlyList<Diagnostic> Diagnostics { get; } = new ChangeTrackingList<Diagnostic>();
     }
 }

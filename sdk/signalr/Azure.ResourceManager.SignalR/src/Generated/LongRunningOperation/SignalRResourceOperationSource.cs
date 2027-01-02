@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.SignalR
         SignalRResource IOperationSource<SignalRResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            SignalRData data = SignalRData.DeserializeSignalRData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            SignalRResourceData data = SignalRResourceData.DeserializeSignalRResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new SignalRResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.SignalR
         async ValueTask<SignalRResource> IOperationSource<SignalRResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            SignalRData data = SignalRData.DeserializeSignalRData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            SignalRResourceData data = SignalRResourceData.DeserializeSignalRResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new SignalRResource(_client, data);
         }
     }

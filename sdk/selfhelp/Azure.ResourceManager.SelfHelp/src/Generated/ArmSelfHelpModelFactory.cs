@@ -25,23 +25,23 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="globalParameters"> Global parameters is an optional map which can be used to add key and  value to request body to improve the diagnostics results. </param>
         /// <param name="insights"> SolutionIds that are needed to be invoked. </param>
-        /// <param name="acceptedOn"> Diagnostic Request Accepted time. </param>
+        /// <param name="acceptedAt"> Diagnostic Request Accepted time. </param>
         /// <param name="provisioningState"> Status of diagnostic provisioning. </param>
         /// <param name="diagnostics"> Array of Diagnostics. </param>
-        /// <returns> A new <see cref="SelfHelp.SelfHelpDiagnosticData"/> instance for mocking. </returns>
-        public static SelfHelpDiagnosticData SelfHelpDiagnosticData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> globalParameters = default, IEnumerable<SelfHelpDiagnosticInvocation> insights = default, DateTimeOffset? acceptedOn = default, SelfHelpProvisioningState? provisioningState = default, IEnumerable<SelfHelpDiagnosticInfo> diagnostics = default)
+        /// <returns> A new <see cref="SelfHelp.DiagnosticResourceData"/> instance for mocking. </returns>
+        public static DiagnosticResourceData DiagnosticResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> globalParameters = default, IEnumerable<DiagnosticInvocation> insights = default, string acceptedAt = default, DiagnosticProvisioningState? provisioningState = default, IEnumerable<Diagnostic> diagnostics = default)
         {
-            return new SelfHelpDiagnosticData(
+            return new DiagnosticResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                globalParameters is null && insights is null && acceptedOn is null && provisioningState is null && diagnostics is null ? default : new DiagnosticResourceProperties(
+                globalParameters is null && insights is null && acceptedAt is null && provisioningState is null && diagnostics is null ? default : new DiagnosticResourceProperties(
                     globalParameters ?? new ChangeTrackingDictionary<string, string>(),
-                    (insights ?? new ChangeTrackingList<SelfHelpDiagnosticInvocation>()).ToList(),
-                    acceptedOn,
+                    (insights ?? new ChangeTrackingList<DiagnosticInvocation>()).ToList(),
+                    acceptedAt,
                     provisioningState,
-                    (diagnostics ?? new ChangeTrackingList<SelfHelpDiagnosticInfo>()).ToList(),
+                    (diagnostics ?? new ChangeTrackingList<Diagnostic>()).ToList(),
                     default),
                 default);
         }
@@ -49,12 +49,12 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <summary> Solution Invocation with additional params needed for invocation. </summary>
         /// <param name="solutionId"> Solution Id to invoke. </param>
         /// <param name="additionalParameters"> Additional parameters required to invoke the solutionId. </param>
-        /// <returns> A new <see cref="Models.SelfHelpDiagnosticInvocation"/> instance for mocking. </returns>
-        public static SelfHelpDiagnosticInvocation SelfHelpDiagnosticInvocation(string solutionId = default, IDictionary<string, string> additionalParameters = default)
+        /// <returns> A new <see cref="Models.DiagnosticInvocation"/> instance for mocking. </returns>
+        public static DiagnosticInvocation DiagnosticInvocation(string solutionId = default, IDictionary<string, string> additionalParameters = default)
         {
             additionalParameters ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SelfHelpDiagnosticInvocation(solutionId, additionalParameters ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new DiagnosticInvocation(solutionId, additionalParameters ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Properties returned with in an insight. </summary>
@@ -62,36 +62,36 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="status"> Denotes the status of the diagnostic resource. </param>
         /// <param name="insights"> The problems (if any) detected by this insight. </param>
         /// <param name="error"> Error definition. </param>
-        /// <returns> A new <see cref="Models.SelfHelpDiagnosticInfo"/> instance for mocking. </returns>
-        public static SelfHelpDiagnosticInfo SelfHelpDiagnosticInfo(string solutionId = default, SelfHelpDiagnosticStatus? status = default, IEnumerable<SelfHelpDiagnosticInsight> insights = default, SelfHelpError error = default)
+        /// <returns> A new <see cref="Models.Diagnostic"/> instance for mocking. </returns>
+        public static Diagnostic Diagnostic(string solutionId = default, Status? status = default, IEnumerable<Insight> insights = default, Error error = default)
         {
-            insights ??= new ChangeTrackingList<SelfHelpDiagnosticInsight>();
+            insights ??= new ChangeTrackingList<Insight>();
 
-            return new SelfHelpDiagnosticInfo(solutionId, status, (insights ?? new ChangeTrackingList<SelfHelpDiagnosticInsight>()).ToList(), error, default);
+            return new Diagnostic(solutionId, status, (insights ?? new ChangeTrackingList<Insight>()).ToList(), error, default);
         }
 
         /// <summary> Detailed insights(s) obtained via the invocation of an insight diagnostic. </summary>
         /// <param name="id"> Article id. </param>
         /// <param name="title"> This insight's title. </param>
         /// <param name="results"> Detailed result content. </param>
-        /// <param name="insightImportanceLevel"> Importance level of the insight. </param>
-        /// <returns> A new <see cref="Models.SelfHelpDiagnosticInsight"/> instance for mocking. </returns>
-        public static SelfHelpDiagnosticInsight SelfHelpDiagnosticInsight(string id = default, string title = default, string results = default, SelfHelpImportanceLevel? insightImportanceLevel = default)
+        /// <param name="importanceLevel"> Importance level of the insight. </param>
+        /// <returns> A new <see cref="Models.Insight"/> instance for mocking. </returns>
+        public static Insight Insight(string id = default, string title = default, string results = default, ImportanceLevel? importanceLevel = default)
         {
-            return new SelfHelpDiagnosticInsight(id, title, results, insightImportanceLevel, default);
+            return new Insight(id, title, results, importanceLevel, default);
         }
 
         /// <summary> Error definition. </summary>
         /// <param name="code"> Service specific error code which serves as the substatus for the HTTP error code. </param>
-        /// <param name="errorType"> Service specific error type which serves as additional context for the error herein. </param>
+        /// <param name="type"> Service specific error type which serves as additional context for the error herein. </param>
         /// <param name="message"> Description of the error. </param>
         /// <param name="details"> An array of additional nested error response info objects, as described by this contract. </param>
-        /// <returns> A new <see cref="Models.SelfHelpError"/> instance for mocking. </returns>
-        public static SelfHelpError SelfHelpError(string code = default, string errorType = default, string message = default, IEnumerable<SelfHelpError> details = default)
+        /// <returns> A new <see cref="Models.Error"/> instance for mocking. </returns>
+        public static Error Error(string code = default, string @type = default, string message = default, IEnumerable<Error> details = default)
         {
-            details ??= new ChangeTrackingList<SelfHelpError>();
+            details ??= new ChangeTrackingList<Error>();
 
-            return new SelfHelpError(code, errorType, message, (details ?? new ChangeTrackingList<SelfHelpError>()).ToList(), default);
+            return new Error(code, @type, message, (details ?? new ChangeTrackingList<Error>()).ToList(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -106,23 +106,23 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="content"> The HTML content that needs to be rendered and shown to customer. </param>
         /// <param name="replacementMaps"> Solution replacement maps. </param>
         /// <param name="sections"> List of section object. </param>
-        /// <returns> A new <see cref="SelfHelp.SelfHelpSolutionData"/> instance for mocking. </returns>
-        public static SelfHelpSolutionData SelfHelpSolutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<SolutionTriggerCriterion> triggerCriteria = default, IDictionary<string, string> parameters = default, string solutionId = default, SolutionProvisioningState? provisioningState = default, string title = default, string content = default, SolutionReplacementMaps replacementMaps = default, IEnumerable<SelfHelpSection> sections = default)
+        /// <returns> A new <see cref="SelfHelp.SolutionResourceData"/> instance for mocking. </returns>
+        public static SolutionResourceData SolutionResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<TriggerCriterion> triggerCriteria = default, IDictionary<string, string> parameters = default, string solutionId = default, SolutionProvisioningState? provisioningState = default, string title = default, string content = default, ReplacementMaps replacementMaps = default, IEnumerable<Section> sections = default)
         {
-            return new SelfHelpSolutionData(
+            return new SolutionResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 triggerCriteria is null && parameters is null && solutionId is null && provisioningState is null && title is null && content is null && replacementMaps is null && sections is null ? default : new SolutionResourceProperties(
-                    (triggerCriteria ?? new ChangeTrackingList<SolutionTriggerCriterion>()).ToList(),
+                    (triggerCriteria ?? new ChangeTrackingList<TriggerCriterion>()).ToList(),
                     parameters ?? new ChangeTrackingDictionary<string, string>(),
                     solutionId,
                     provisioningState,
                     title,
                     content,
                     replacementMaps,
-                    (sections ?? new ChangeTrackingList<SelfHelpSection>()).ToList(),
+                    (sections ?? new ChangeTrackingList<Section>()).ToList(),
                     default),
                 default);
         }
@@ -130,10 +130,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <summary> Solution request trigger criterion. SolutionId/ProblemClassificationId is the only supported trigger type for Solution PUT request. ReplacementKey is the only supported trigger type for Solution PATCH request. </summary>
         /// <param name="name"> Trigger criterion name. </param>
         /// <param name="value"> Trigger criterion value. </param>
-        /// <returns> A new <see cref="Models.SolutionTriggerCriterion"/> instance for mocking. </returns>
-        public static SolutionTriggerCriterion SolutionTriggerCriterion(SelfHelpName? name = default, string value = default)
+        /// <returns> A new <see cref="Models.TriggerCriterion"/> instance for mocking. </returns>
+        public static TriggerCriterion TriggerCriterion(Name? name = default, string value = default)
         {
-            return new SolutionTriggerCriterion(name, value, default);
+            return new TriggerCriterion(name, value, default);
         }
 
         /// <summary> Solution replacement maps. </summary>
@@ -143,35 +143,35 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="metricsBasedCharts"> Solution metrics based charts. </param>
         /// <param name="videos"> Video solutions, which have the power to engage the customer by stimulating their senses. </param>
         /// <param name="videoGroups"> Group of Videos. </param>
-        /// <returns> A new <see cref="Models.SolutionReplacementMaps"/> instance for mocking. </returns>
-        public static SolutionReplacementMaps SolutionReplacementMaps(IEnumerable<KBWebResult> webResults = default, IEnumerable<SolutionsDiagnostic> diagnostics = default, IEnumerable<SolutionsTroubleshooters> troubleshooters = default, IEnumerable<MetricsBasedChart> metricsBasedCharts = default, IEnumerable<SelfHelpVideo> videos = default, IEnumerable<VideoGroupDetail> videoGroups = default)
+        /// <returns> A new <see cref="Models.ReplacementMaps"/> instance for mocking. </returns>
+        public static ReplacementMaps ReplacementMaps(IEnumerable<WebResult> webResults = default, IEnumerable<SolutionsDiagnostic> diagnostics = default, IEnumerable<SolutionsTroubleshooters> troubleshooters = default, IEnumerable<MetricsBasedChart> metricsBasedCharts = default, IEnumerable<Video> videos = default, IEnumerable<VideoGroup> videoGroups = default)
         {
-            webResults ??= new ChangeTrackingList<KBWebResult>();
+            webResults ??= new ChangeTrackingList<WebResult>();
             diagnostics ??= new ChangeTrackingList<SolutionsDiagnostic>();
             troubleshooters ??= new ChangeTrackingList<SolutionsTroubleshooters>();
             metricsBasedCharts ??= new ChangeTrackingList<MetricsBasedChart>();
-            videos ??= new ChangeTrackingList<SelfHelpVideo>();
-            videoGroups ??= new ChangeTrackingList<VideoGroupDetail>();
+            videos ??= new ChangeTrackingList<Video>();
+            videoGroups ??= new ChangeTrackingList<VideoGroup>();
 
-            return new SolutionReplacementMaps(
-                (webResults ?? new ChangeTrackingList<KBWebResult>()).ToList(),
+            return new ReplacementMaps(
+                (webResults ?? new ChangeTrackingList<WebResult>()).ToList(),
                 (diagnostics ?? new ChangeTrackingList<SolutionsDiagnostic>()).ToList(),
                 (troubleshooters ?? new ChangeTrackingList<SolutionsTroubleshooters>()).ToList(),
                 (metricsBasedCharts ?? new ChangeTrackingList<MetricsBasedChart>()).ToList(),
-                (videos ?? new ChangeTrackingList<SelfHelpVideo>()).ToList(),
-                (videoGroups ?? new ChangeTrackingList<VideoGroupDetail>()).ToList(),
+                (videos ?? new ChangeTrackingList<Video>()).ToList(),
+                (videoGroups ?? new ChangeTrackingList<VideoGroup>()).ToList(),
                 default);
         }
 
         /// <summary> AzureKB web result. </summary>
         /// <param name="replacementKey"> Place holder used in HTML Content replace control with the content. </param>
         /// <param name="searchResults"> AzureKB search results. </param>
-        /// <returns> A new <see cref="Models.KBWebResult"/> instance for mocking. </returns>
-        public static KBWebResult KBWebResult(string replacementKey = default, IEnumerable<KBSearchResult> searchResults = default)
+        /// <returns> A new <see cref="Models.WebResult"/> instance for mocking. </returns>
+        public static WebResult WebResult(string replacementKey = default, IEnumerable<SearchResult> searchResults = default)
         {
-            searchResults ??= new ChangeTrackingList<KBSearchResult>();
+            searchResults ??= new ChangeTrackingList<SearchResult>();
 
-            return new KBWebResult(replacementKey, (searchResults ?? new ChangeTrackingList<KBSearchResult>()).ToList(), default);
+            return new WebResult(replacementKey, (searchResults ?? new ChangeTrackingList<SearchResult>()).ToList(), default);
         }
 
         /// <summary> Details of an AzureKB search result. </summary>
@@ -183,10 +183,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="resultType"> Result type of the search result. </param>
         /// <param name="rank"> rank of the search result. </param>
         /// <param name="link"> Link to the document. </param>
-        /// <returns> A new <see cref="Models.KBSearchResult"/> instance for mocking. </returns>
-        public static KBSearchResult KBSearchResult(string solutionId = default, string content = default, string title = default, SelfHelpConfidence? confidence = default, string source = default, KBSearchResultType? resultType = default, int? rank = default, string link = default)
+        /// <returns> A new <see cref="Models.SearchResult"/> instance for mocking. </returns>
+        public static SearchResult SearchResult(string solutionId = default, string content = default, string title = default, Confidence? confidence = default, string source = default, ResultType? resultType = default, int? rank = default, string link = default)
         {
-            return new KBSearchResult(
+            return new SearchResult(
                 solutionId,
                 content,
                 title,
@@ -207,10 +207,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="requiredParameters"> Required parameters of this item. </param>
         /// <param name="insights"> Diagnostic insights. </param>
         /// <returns> A new <see cref="Models.SolutionsDiagnostic"/> instance for mocking. </returns>
-        public static SolutionsDiagnostic SolutionsDiagnostic(string solutionId = default, SelfHelpDiagnosticStatus? status = default, string statusDetails = default, string replacementKey = default, string estimatedCompletionTime = default, IEnumerable<string> requiredParameters = default, IEnumerable<SelfHelpDiagnosticInsight> insights = default)
+        public static SolutionsDiagnostic SolutionsDiagnostic(string solutionId = default, Status? status = default, string statusDetails = default, string replacementKey = default, string estimatedCompletionTime = default, IEnumerable<string> requiredParameters = default, IEnumerable<Insight> insights = default)
         {
             requiredParameters ??= new ChangeTrackingList<string>();
-            insights ??= new ChangeTrackingList<SelfHelpDiagnosticInsight>();
+            insights ??= new ChangeTrackingList<Insight>();
 
             return new SolutionsDiagnostic(
                 solutionId,
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 replacementKey,
                 estimatedCompletionTime,
                 (requiredParameters ?? new ChangeTrackingList<string>()).ToList(),
-                (insights ?? new ChangeTrackingList<SelfHelpDiagnosticInsight>()).ToList(),
+                (insights ?? new ChangeTrackingList<Insight>()).ToList(),
                 default);
         }
 
@@ -240,14 +240,14 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="filter"> List of filters. </param>
         /// <param name="replacementKey"> Place holder used in HTML Content replace control with the content. </param>
         /// <returns> A new <see cref="Models.MetricsBasedChart"/> instance for mocking. </returns>
-        public static MetricsBasedChart MetricsBasedChart(string name = default, ChartAggregationType? aggregationType = default, TimeSpan? timeSpanDuration = default, string title = default, IEnumerable<SelfHelpFilter> filter = default, string replacementKey = default)
+        public static MetricsBasedChart MetricsBasedChart(string name = default, AggregationType? aggregationType = default, string timeSpanDuration = default, string title = default, IEnumerable<Filter> filter = default, string replacementKey = default)
         {
             return new MetricsBasedChart(
                 name,
                 aggregationType,
                 timeSpanDuration,
                 title,
-                filter is null ? default : new ChartFilterGroup((filter ?? new ChangeTrackingList<SelfHelpFilter>()).ToList(), default),
+                filter is null ? default : new FilterGroup((filter ?? new ChangeTrackingList<Filter>()).ToList(), default),
                 replacementKey,
                 default);
         }
@@ -256,20 +256,20 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="name"> Filter name. </param>
         /// <param name="values"> Filter values. </param>
         /// <param name="operator"> Filter operator. </param>
-        /// <returns> A new <see cref="Models.SelfHelpFilter"/> instance for mocking. </returns>
-        public static SelfHelpFilter SelfHelpFilter(string name = default, string values = default, string @operator = default)
+        /// <returns> A new <see cref="Models.Filter"/> instance for mocking. </returns>
+        public static Filter Filter(string name = default, string values = default, string @operator = default)
         {
-            return new SelfHelpFilter(name, values, @operator, default);
+            return new Filter(name, values, @operator, default);
         }
 
         /// <summary> Video detail. </summary>
         /// <param name="src"> Link to the video. </param>
         /// <param name="title"> Title of the video. </param>
         /// <param name="replacementKey"> Place holder used in HTML Content replace control with the insight content. </param>
-        /// <returns> A new <see cref="Models.SelfHelpVideo"/> instance for mocking. </returns>
-        public static SelfHelpVideo SelfHelpVideo(string src = default, string title = default, string replacementKey = default)
+        /// <returns> A new <see cref="Models.Video"/> instance for mocking. </returns>
+        public static Video Video(string src = default, string title = default, string replacementKey = default)
         {
-            return new SelfHelpVideo(src, title, default, replacementKey);
+            return new Video(src, title, default, replacementKey);
         }
 
         /// <summary> VideoGroup video detail. </summary>
@@ -284,22 +284,22 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <summary> Video group detail. </summary>
         /// <param name="videos"> List of videos will be shown to customers. </param>
         /// <param name="replacementKey"> Place holder used in HTML Content replace control with the insight content. </param>
-        /// <returns> A new <see cref="Models.VideoGroupDetail"/> instance for mocking. </returns>
-        public static VideoGroupDetail VideoGroupDetail(IEnumerable<VideoGroupVideo> videos = default, string replacementKey = default)
+        /// <returns> A new <see cref="Models.VideoGroup"/> instance for mocking. </returns>
+        public static VideoGroup VideoGroup(IEnumerable<VideoGroupVideo> videos = default, string replacementKey = default)
         {
             videos ??= new ChangeTrackingList<VideoGroupVideo>();
 
-            return new VideoGroupDetail((videos ?? new ChangeTrackingList<VideoGroupVideo>()).ToList(), replacementKey, default);
+            return new VideoGroup((videos ?? new ChangeTrackingList<VideoGroupVideo>()).ToList(), replacementKey, default);
         }
 
         /// <summary> Part of the solution and are dividers in the solution rendering. </summary>
         /// <param name="title"> Solution sections title. </param>
         /// <param name="content"> Solution sections content. </param>
         /// <param name="replacementMaps"> Solution replacement maps. </param>
-        /// <returns> A new <see cref="Models.SelfHelpSection"/> instance for mocking. </returns>
-        public static SelfHelpSection SelfHelpSection(string title = default, string content = default, SolutionReplacementMaps replacementMaps = default)
+        /// <returns> A new <see cref="Models.Section"/> instance for mocking. </returns>
+        public static Section Section(string title = default, string content = default, ReplacementMaps replacementMaps = default)
         {
-            return new SelfHelpSection(title, content, replacementMaps, default);
+            return new Section(title, content, replacementMaps, default);
         }
 
         /// <param name="triggerCriteria"> Solution request trigger criteria. </param>
@@ -310,29 +310,29 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="content"> The HTML content that needs to be rendered and shown to customer. </param>
         /// <param name="replacementMaps"> Solution replacement maps. </param>
         /// <param name="sections"> List of section object. </param>
-        /// <returns> A new <see cref="Models.SelfHelpSolutionPatch"/> instance for mocking. </returns>
-        public static SelfHelpSolutionPatch SelfHelpSolutionPatch(IEnumerable<SolutionTriggerCriterion> triggerCriteria = default, IDictionary<string, string> parameters = default, string solutionId = default, SolutionProvisioningState? provisioningState = default, string title = default, string content = default, SolutionReplacementMaps replacementMaps = default, IEnumerable<SelfHelpSection> sections = default)
+        /// <returns> A new <see cref="Models.SolutionResourcePatch"/> instance for mocking. </returns>
+        public static SolutionResourcePatch SolutionResourcePatch(IEnumerable<TriggerCriterion> triggerCriteria = default, IDictionary<string, string> parameters = default, string solutionId = default, SolutionProvisioningState? provisioningState = default, string title = default, string content = default, ReplacementMaps replacementMaps = default, IEnumerable<Section> sections = default)
         {
-            return new SelfHelpSolutionPatch(triggerCriteria is null && parameters is null && solutionId is null && provisioningState is null && title is null && content is null && replacementMaps is null && sections is null ? default : new SolutionResourceProperties(
-                (triggerCriteria ?? new ChangeTrackingList<SolutionTriggerCriterion>()).ToList(),
+            return new SolutionResourcePatch(triggerCriteria is null && parameters is null && solutionId is null && provisioningState is null && title is null && content is null && replacementMaps is null && sections is null ? default : new SolutionResourceProperties(
+                (triggerCriteria ?? new ChangeTrackingList<TriggerCriterion>()).ToList(),
                 parameters ?? new ChangeTrackingDictionary<string, string>(),
                 solutionId,
                 provisioningState,
                 title,
                 content,
                 replacementMaps,
-                (sections ?? new ChangeTrackingList<SelfHelpSection>()).ToList(),
+                (sections ?? new ChangeTrackingList<Section>()).ToList(),
                 default), default);
         }
 
         /// <summary> Solution WarmUpRequest body. </summary>
         /// <param name="parameters"> Dictionary of &lt;string&gt;. </param>
-        /// <returns> A new <see cref="Models.SolutionWarmUpContent"/> instance for mocking. </returns>
-        public static SolutionWarmUpContent SolutionWarmUpContent(IDictionary<string, string> parameters = default)
+        /// <returns> A new <see cref="Models.SolutionWarmUpRequestBody"/> instance for mocking. </returns>
+        public static SolutionWarmUpRequestBody SolutionWarmUpRequestBody(IDictionary<string, string> parameters = default)
         {
             parameters ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SolutionWarmUpContent(parameters ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new SolutionWarmUpRequestBody(parameters ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -345,10 +345,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="appendix"> Additional parameter response for Simplified Solutions. </param>
         /// <param name="content"> The HTML content that needs to be rendered and shown to customer. </param>
         /// <param name="provisioningState"> Status of Simplified Solution provisioning. </param>
-        /// <returns> A new <see cref="SelfHelp.SelfHelpSimplifiedSolutionData"/> instance for mocking. </returns>
-        public static SelfHelpSimplifiedSolutionData SelfHelpSimplifiedSolutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, IDictionary<string, string> parameters = default, string title = default, IReadOnlyDictionary<string, string> appendix = default, string content = default, SolutionProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="SelfHelp.SimplifiedSolutionsResourceData"/> instance for mocking. </returns>
+        public static SimplifiedSolutionsResourceData SimplifiedSolutionsResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, IDictionary<string, string> parameters = default, string title = default, IReadOnlyDictionary<string, string> appendix = default, string content = default, SolutionProvisioningState? provisioningState = default)
         {
-            return new SelfHelpSimplifiedSolutionData(
+            return new SimplifiedSolutionsResourceData(
                 id,
                 name,
                 resourceType,
@@ -372,15 +372,15 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="parameters"> Client input parameters to run Troubleshooter Resource. </param>
         /// <param name="provisioningState"> Status of troubleshooter provisioning. </param>
         /// <param name="steps"> List of step object. </param>
-        /// <returns> A new <see cref="SelfHelp.SelfHelpTroubleshooterData"/> instance for mocking. </returns>
-        public static SelfHelpTroubleshooterData SelfHelpTroubleshooterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, IDictionary<string, string> parameters = default, TroubleshooterProvisioningState? provisioningState = default, IEnumerable<SelfHelpStep> steps = default)
+        /// <returns> A new <see cref="SelfHelp.TroubleshooterResourceData"/> instance for mocking. </returns>
+        public static TroubleshooterResourceData TroubleshooterResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, IDictionary<string, string> parameters = default, TroubleshooterProvisioningState? provisioningState = default, IEnumerable<Step> steps = default)
         {
-            return new SelfHelpTroubleshooterData(
+            return new TroubleshooterResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                solutionId is null && parameters is null && provisioningState is null && steps is null ? default : new TroubleshooterInstanceProperties(solutionId, parameters ?? new ChangeTrackingDictionary<string, string>(), provisioningState, (steps ?? new ChangeTrackingList<SelfHelpStep>()).ToList(), default),
+                solutionId is null && parameters is null && provisioningState is null && steps is null ? default : new TroubleshooterInstanceProperties(solutionId, parameters ?? new ChangeTrackingDictionary<string, string>(), provisioningState, (steps ?? new ChangeTrackingList<Step>()).ToList(), default),
                 default);
         }
 
@@ -391,30 +391,30 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="guidance"> Get or sets the Step guidance. </param>
         /// <param name="executionStatus"> Status of Troubleshooter Step execution. </param>
         /// <param name="executionStatusDescription"> This field has more detailed status description of the execution status. </param>
-        /// <param name="stepType"> Type of Troubleshooting step. </param>
+        /// <param name="type"> Type of Troubleshooting step. </param>
         /// <param name="isLastStep"> is this last step of the workflow. </param>
         /// <param name="inputs"></param>
         /// <param name="automatedCheckResults"> Only for AutomatedStep type. </param>
         /// <param name="insights"></param>
         /// <param name="error"> The error detail. </param>
-        /// <returns> A new <see cref="Models.SelfHelpStep"/> instance for mocking. </returns>
-        public static SelfHelpStep SelfHelpStep(string id = default, string title = default, string description = default, string guidance = default, TroubleshooterExecutionStatus? executionStatus = default, string executionStatusDescription = default, SelfHelpType? stepType = default, bool? isLastStep = default, IEnumerable<TroubleshooterStepInput> inputs = default, AutomatedCheckResult automatedCheckResults = default, IEnumerable<SelfHelpDiagnosticInsight> insights = default, ResponseError error = default)
+        /// <returns> A new <see cref="Models.Step"/> instance for mocking. </returns>
+        public static Step Step(string id = default, string title = default, string description = default, string guidance = default, ExecutionStatus? executionStatus = default, string executionStatusDescription = default, Type? @type = default, bool? isLastStep = default, IEnumerable<StepInput> inputs = default, AutomatedCheckResult automatedCheckResults = default, IEnumerable<Insight> insights = default, ResponseError error = default)
         {
-            inputs ??= new ChangeTrackingList<TroubleshooterStepInput>();
-            insights ??= new ChangeTrackingList<SelfHelpDiagnosticInsight>();
+            inputs ??= new ChangeTrackingList<StepInput>();
+            insights ??= new ChangeTrackingList<Insight>();
 
-            return new SelfHelpStep(
+            return new Step(
                 id,
                 title,
                 description,
                 guidance,
                 executionStatus,
                 executionStatusDescription,
-                stepType,
+                @type,
                 isLastStep,
-                (inputs ?? new ChangeTrackingList<TroubleshooterStepInput>()).ToList(),
+                (inputs ?? new ChangeTrackingList<StepInput>()).ToList(),
                 automatedCheckResults,
-                (insights ?? new ChangeTrackingList<SelfHelpDiagnosticInsight>()).ToList(),
+                (insights ?? new ChangeTrackingList<Insight>()).ToList(),
                 error,
                 default);
         }
@@ -430,12 +430,12 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="selectedOptionValue"> Text of response that was selected. </param>
         /// <param name="responseValidationProperties"> Troubleshooter step input response validation properties. </param>
         /// <param name="responseOptions"></param>
-        /// <returns> A new <see cref="Models.TroubleshooterStepInput"/> instance for mocking. </returns>
-        public static TroubleshooterStepInput TroubleshooterStepInput(string questionId = default, TroubleshooterQuestionType? questionType = default, string questionTitle = default, string questionContent = default, TroubleshooterQuestionContentType? questionContentType = default, string responseHint = default, string recommendedOption = default, string selectedOptionValue = default, ResponseValidationProperties responseValidationProperties = default, IEnumerable<ResponseConfig> responseOptions = default)
+        /// <returns> A new <see cref="Models.StepInput"/> instance for mocking. </returns>
+        public static StepInput StepInput(string questionId = default, QuestionType? questionType = default, string questionTitle = default, string questionContent = default, QuestionContentType? questionContentType = default, string responseHint = default, string recommendedOption = default, string selectedOptionValue = default, ResponseValidationProperties responseValidationProperties = default, IEnumerable<ResponseOption> responseOptions = default)
         {
-            responseOptions ??= new ChangeTrackingList<ResponseConfig>();
+            responseOptions ??= new ChangeTrackingList<ResponseOption>();
 
-            return new TroubleshooterStepInput(
+            return new StepInput(
                 questionId,
                 questionType,
                 questionTitle,
@@ -445,7 +445,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 recommendedOption,
                 selectedOptionValue,
                 responseValidationProperties,
-                (responseOptions ?? new ChangeTrackingList<ResponseConfig>()).ToList(),
+                (responseOptions ?? new ChangeTrackingList<ResponseOption>()).ToList(),
                 default);
         }
 
@@ -456,7 +456,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="validationErrorMessage"> Validation Error Message. </param>
         /// <param name="maxLength"> Max text input (open Ended Text). </param>
         /// <returns> A new <see cref="Models.ResponseValidationProperties"/> instance for mocking. </returns>
-        public static ResponseValidationProperties ResponseValidationProperties(string regex = default, TroubleshooterValidationScope? validationScope = default, bool? isRequired = default, string validationErrorMessage = default, long? maxLength = default)
+        public static ResponseValidationProperties ResponseValidationProperties(string regex = default, ValidationScope? validationScope = default, bool? isRequired = default, string validationErrorMessage = default, long? maxLength = default)
         {
             return new ResponseValidationProperties(
                 regex,
@@ -470,32 +470,32 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <summary> The status of the resource. </summary>
         /// <param name="key"> Unique string. </param>
         /// <param name="value"> Option description. </param>
-        /// <returns> A new <see cref="Models.ResponseConfig"/> instance for mocking. </returns>
-        public static ResponseConfig ResponseConfig(string key = default, string value = default)
+        /// <returns> A new <see cref="Models.ResponseOption"/> instance for mocking. </returns>
+        public static ResponseOption ResponseOption(string key = default, string value = default)
         {
-            return new ResponseConfig(key, value, default);
+            return new ResponseOption(key, value, default);
         }
 
         /// <summary> Only for AutomatedStep type. </summary>
         /// <param name="version"> Version for automated check result. </param>
         /// <param name="status"> Status for automated check result. </param>
         /// <param name="result"> Insight Article Content. </param>
-        /// <param name="resultType"> Type of Result. </param>
+        /// <param name="type"> Type of Result. </param>
         /// <returns> A new <see cref="Models.AutomatedCheckResult"/> instance for mocking. </returns>
-        public static AutomatedCheckResult AutomatedCheckResult(string version = default, string status = default, string result = default, AutomatedCheckResultType? resultType = default)
+        public static AutomatedCheckResult AutomatedCheckResult(string version = default, string status = default, string result = default, AutomatedCheckResultType? @type = default)
         {
-            return new AutomatedCheckResult(version, status, result, resultType, default);
+            return new AutomatedCheckResult(version, status, result, @type, default);
         }
 
         /// <summary> Troubleshooter ContinueRequest body. </summary>
         /// <param name="stepId"> Unique id of the result. </param>
         /// <param name="responses"></param>
-        /// <returns> A new <see cref="Models.TroubleshooterContinueContent"/> instance for mocking. </returns>
-        public static TroubleshooterContinueContent TroubleshooterContinueContent(string stepId = default, IEnumerable<TroubleshooterResult> responses = default)
+        /// <returns> A new <see cref="Models.ContinueRequestBody"/> instance for mocking. </returns>
+        public static ContinueRequestBody ContinueRequestBody(string stepId = default, IEnumerable<TroubleshooterResult> responses = default)
         {
             responses ??= new ChangeTrackingList<TroubleshooterResult>();
 
-            return new TroubleshooterContinueContent(stepId, (responses ?? new ChangeTrackingList<TroubleshooterResult>()).ToList(), default);
+            return new ContinueRequestBody(stepId, (responses ?? new ChangeTrackingList<TroubleshooterResult>()).ToList(), default);
         }
 
         /// <summary> User Response for Troubleshooter continue request. </summary>
@@ -503,7 +503,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="questionType"> Type of Question. </param>
         /// <param name="response"> Response key for SingleInput. For Multi-line test/open ended question it is free form text. </param>
         /// <returns> A new <see cref="Models.TroubleshooterResult"/> instance for mocking. </returns>
-        public static TroubleshooterResult TroubleshooterResult(string questionId = default, TroubleshooterQuestionType? questionType = default, string response = default)
+        public static TroubleshooterResult TroubleshooterResult(string questionId = default, QuestionType? questionType = default, string response = default)
         {
             return new TroubleshooterResult(questionId, questionType, response, default);
         }
@@ -527,6 +527,16 @@ namespace Azure.ResourceManager.SelfHelp.Models
             return new DiscoveryNlpContent(issueSummary, resourceId, serviceId, additionalContext, default);
         }
 
+        /// <summary> Successfully fetched list of solution metadata. </summary>
+        /// <param name="value"> The list of solution metadata. </param>
+        /// <returns> A new <see cref="Models.DiscoveryNlpResult"/> instance for mocking. </returns>
+        public static DiscoveryNlpResult DiscoveryNlpResult(IEnumerable<SolutionNlpMetadataResource> value = default)
+        {
+            value ??= new ChangeTrackingList<SolutionNlpMetadataResource>();
+
+            return new DiscoveryNlpResult((value ?? new ChangeTrackingList<SolutionNlpMetadataResource>()).ToList(), default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -537,10 +547,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="problemClassificationId"> Id of the ProblemClassification (https://learn.microsoft.com/en-us/rest/api/support/problem-classifications?view=rest-support-2020-04-01) that may be used to create a support ticket. </param>
         /// <param name="solutions"> The list of solution metadata. </param>
         /// <param name="relatedServices"> The set of services that are most likely related to the request. If relatedServices is included in the response then solutions may not be discovered until the client calls a second time specifying one of the service Ids in the relatedServices object. </param>
-        /// <returns> A new <see cref="Models.SolutionNlpMetadata"/> instance for mocking. </returns>
-        public static SolutionNlpMetadata SolutionNlpMetadata(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string problemTitle = default, string problemDescription = default, string serviceId = default, string problemClassificationId = default, IEnumerable<SolutionMetadataProperties> solutions = default, IEnumerable<ClassificationService> relatedServices = default)
+        /// <returns> A new <see cref="Models.SolutionNlpMetadataResource"/> instance for mocking. </returns>
+        public static SolutionNlpMetadataResource SolutionNlpMetadataResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string problemTitle = default, string problemDescription = default, string serviceId = default, string problemClassificationId = default, IEnumerable<SolutionMetadataProperties> solutions = default, IEnumerable<ClassificationService> relatedServices = default)
         {
-            return new SolutionNlpMetadata(
+            return new SolutionNlpMetadataResource(
                 id,
                 name,
                 resourceType,
@@ -562,7 +572,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="description"> A detailed description of solution. </param>
         /// <param name="requiredInputs"> Required parameters for invoking this particular solution. </param>
         /// <returns> A new <see cref="Models.SolutionMetadataProperties"/> instance for mocking. </returns>
-        public static SolutionMetadataProperties SolutionMetadataProperties(string solutionId = default, SelfHelpSolutionType? solutionType = default, string description = default, IEnumerable<string> requiredInputs = default)
+        public static SolutionMetadataProperties SolutionMetadataProperties(string solutionId = default, SolutionType? solutionType = default, string description = default, IEnumerable<string> requiredInputs = default)
         {
             requiredInputs ??= new ChangeTrackingList<string>();
 
@@ -590,10 +600,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="content"> The HTML content that needs to be rendered and shown to customer. </param>
         /// <param name="replacementMaps"> Solution replacement maps. </param>
         /// <param name="sections"> List of section object. </param>
-        /// <returns> A new <see cref="SelfHelp.SelfHelpSolutionResultData"/> instance for mocking. </returns>
-        public static SelfHelpSolutionResultData SelfHelpSolutionResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, string title = default, string content = default, ReplacementMapsResult replacementMaps = default, IEnumerable<SolutionSection> sections = default)
+        /// <returns> A new <see cref="SelfHelp.SolutionResourceSelfHelpData"/> instance for mocking. </returns>
+        public static SolutionResourceSelfHelpData SolutionResourceSelfHelpData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, string title = default, string content = default, ReplacementMapsSelfHelp replacementMaps = default, IEnumerable<SectionSelfHelp> sections = default)
         {
-            return new SelfHelpSolutionResultData(
+            return new SolutionResourceSelfHelpData(
                 id,
                 name,
                 resourceType,
@@ -603,7 +613,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     title,
                     content,
                     replacementMaps,
-                    (sections ?? new ChangeTrackingList<SolutionSection>()).ToList(),
+                    (sections ?? new ChangeTrackingList<SectionSelfHelp>()).ToList(),
                     default),
                 default);
         }
@@ -612,59 +622,59 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="webResults"> Solution AzureKB results. </param>
         /// <param name="videos"> Video solutions, which have the power to engage the customer by stimulating their senses. </param>
         /// <param name="videoGroups"> Group of Videos. </param>
-        /// <returns> A new <see cref="Models.ReplacementMapsResult"/> instance for mocking. </returns>
-        public static ReplacementMapsResult ReplacementMapsResult(IEnumerable<KBWebResult> webResults = default, IEnumerable<SelfHelpVideo> videos = default, IEnumerable<VideoGroupDetail> videoGroups = default)
+        /// <returns> A new <see cref="Models.ReplacementMapsSelfHelp"/> instance for mocking. </returns>
+        public static ReplacementMapsSelfHelp ReplacementMapsSelfHelp(IEnumerable<WebResult> webResults = default, IEnumerable<Video> videos = default, IEnumerable<VideoGroup> videoGroups = default)
         {
-            webResults ??= new ChangeTrackingList<KBWebResult>();
-            videos ??= new ChangeTrackingList<SelfHelpVideo>();
-            videoGroups ??= new ChangeTrackingList<VideoGroupDetail>();
+            webResults ??= new ChangeTrackingList<WebResult>();
+            videos ??= new ChangeTrackingList<Video>();
+            videoGroups ??= new ChangeTrackingList<VideoGroup>();
 
-            return new ReplacementMapsResult((webResults ?? new ChangeTrackingList<KBWebResult>()).ToList(), (videos ?? new ChangeTrackingList<SelfHelpVideo>()).ToList(), (videoGroups ?? new ChangeTrackingList<VideoGroupDetail>()).ToList(), default);
+            return new ReplacementMapsSelfHelp((webResults ?? new ChangeTrackingList<WebResult>()).ToList(), (videos ?? new ChangeTrackingList<Video>()).ToList(), (videoGroups ?? new ChangeTrackingList<VideoGroup>()).ToList(), default);
         }
 
         /// <summary> Part of the solution and are dividers in the solution rendering. </summary>
         /// <param name="title"> Solution sections title. </param>
         /// <param name="content"> Solution sections content. </param>
         /// <param name="replacementMaps"> Solution replacement maps. </param>
-        /// <returns> A new <see cref="Models.SolutionSection"/> instance for mocking. </returns>
-        public static SolutionSection SolutionSection(string title = default, string content = default, ReplacementMapsResult replacementMaps = default)
+        /// <returns> A new <see cref="Models.SectionSelfHelp"/> instance for mocking. </returns>
+        public static SectionSelfHelp SectionSelfHelp(string title = default, string content = default, ReplacementMapsSelfHelp replacementMaps = default)
         {
-            return new SolutionSection(title, content, replacementMaps, default);
+            return new SectionSelfHelp(title, content, replacementMaps, default);
         }
 
         /// <summary> The check availability request body. </summary>
-        /// <param name="resourceName"> The name of the resource for which availability needs to be checked. </param>
-        /// <param name="resourceType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.SelfHelpNameAvailabilityContent"/> instance for mocking. </returns>
-        public static SelfHelpNameAvailabilityContent SelfHelpNameAvailabilityContent(string resourceName = default, ResourceType? resourceType = default)
+        /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new SelfHelpNameAvailabilityContent(resourceName, resourceType, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> Response for whether the requested resource name is available or not. </summary>
-        /// <param name="isNameAvailable"> Returns true or false depending on the availability of the name. </param>
+        /// <param name="nameAvailable"> Returns true or false depending on the availability of the name. </param>
         /// <param name="reason"> Reason for why value is not available. This field is returned if nameAvailable is false. </param>
         /// <param name="message"> Gets an error message explaining the 'reason' value with more details. This field is returned iif nameAvailable is false. </param>
-        /// <returns> A new <see cref="Models.SelfHelpNameAvailabilityResult"/> instance for mocking. </returns>
-        public static SelfHelpNameAvailabilityResult SelfHelpNameAvailabilityResult(bool? isNameAvailable = default, string reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, string reason = default, string message = default)
         {
-            return new SelfHelpNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="solutions"> List of metadata. </param>
-        /// <returns> A new <see cref="Models.SelfHelpSolutionMetadata"/> instance for mocking. </returns>
-        public static SelfHelpSolutionMetadata SelfHelpSolutionMetadata(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<SolutionMetadataProperties> solutions = default)
+        /// <param name="solutionsProperty"> List of metadata. </param>
+        /// <returns> A new <see cref="Models.SolutionMetadataResource"/> instance for mocking. </returns>
+        public static SolutionMetadataResource SolutionMetadataResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<SolutionMetadataProperties> solutionsProperty = default)
         {
-            return new SelfHelpSolutionMetadata(
+            return new SolutionMetadataResource(
                 id,
                 name,
                 resourceType,
                 systemData,
-                solutions is null ? default : new SelfhelpSolutions((solutions ?? new ChangeTrackingList<SolutionMetadataProperties>()).ToList(), default),
+                solutionsProperty is null ? default : new Solutions((solutionsProperty ?? new ChangeTrackingList<SolutionMetadataProperties>()).ToList(), default),
                 default);
         }
     }

@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 writer.WritePropertyName("sharedPrivateLinkResources"u8);
                 writer.WriteStartArray();
-                foreach (SignalRSharedPrivateLinkResourceData item in SharedPrivateLinkResources)
+                foreach (SharedPrivateLinkResourceData item in SharedPrivateLinkResources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -251,30 +251,30 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 return null;
             }
-            SignalRProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string externalIP = default;
             string hostName = default;
             int? publicPort = default;
             int? serverPort = default;
             string version = default;
             IReadOnlyList<SignalRPrivateEndpointConnectionData> privateEndpointConnections = default;
-            IReadOnlyList<SignalRSharedPrivateLinkResourceData> sharedPrivateLinkResources = default;
+            IReadOnlyList<SharedPrivateLinkResourceData> sharedPrivateLinkResources = default;
             SignalRTlsSettings tls = default;
             string hostNamePrefix = default;
             IList<SignalRFeature> features = default;
-            SignalRLiveTraceConfiguration liveTraceConfiguration = default;
-            SignalRResourceLogConfiguration resourceLogConfiguration = default;
+            LiveTraceConfiguration liveTraceConfiguration = default;
+            ResourceLogConfiguration resourceLogConfiguration = default;
             SignalRCorsSettings cors = default;
-            SignalRServerlessSettings serverless = default;
+            ServerlessSettings serverless = default;
             ServerlessUpstreamSettings upstream = default;
-            SignalRNetworkAcls networkACLs = default;
-            SignalRApplicationFirewallSettings applicationFirewall = default;
+            SignalRNetworkACLs networkACLs = default;
+            ApplicationFirewallSettings applicationFirewall = default;
             string publicNetworkAccess = default;
             bool? disableLocalAuth = default;
             bool? disableAadAuth = default;
             string regionEndpointEnabled = default;
             string resourceStopped = default;
-            SignalRRouteSettings routeSettings = default;
+            RouteSettings routeSettings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    provisioningState = new SignalRProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("externalIP"u8))
@@ -340,10 +340,10 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    List<SignalRSharedPrivateLinkResourceData> array = new List<SignalRSharedPrivateLinkResourceData>();
+                    List<SharedPrivateLinkResourceData> array = new List<SharedPrivateLinkResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SignalRSharedPrivateLinkResourceData.DeserializeSignalRSharedPrivateLinkResourceData(item, options));
+                        array.Add(SharedPrivateLinkResourceData.DeserializeSharedPrivateLinkResourceData(item, options));
                     }
                     sharedPrivateLinkResources = array;
                     continue;
@@ -382,7 +382,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    liveTraceConfiguration = SignalRLiveTraceConfiguration.DeserializeSignalRLiveTraceConfiguration(prop.Value, options);
+                    liveTraceConfiguration = LiveTraceConfiguration.DeserializeLiveTraceConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resourceLogConfiguration"u8))
@@ -391,7 +391,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    resourceLogConfiguration = SignalRResourceLogConfiguration.DeserializeSignalRResourceLogConfiguration(prop.Value, options);
+                    resourceLogConfiguration = ResourceLogConfiguration.DeserializeResourceLogConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cors"u8))
@@ -409,7 +409,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    serverless = SignalRServerlessSettings.DeserializeSignalRServerlessSettings(prop.Value, options);
+                    serverless = ServerlessSettings.DeserializeServerlessSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("upstream"u8))
@@ -427,7 +427,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    networkACLs = SignalRNetworkAcls.DeserializeSignalRNetworkAcls(prop.Value, options);
+                    networkACLs = SignalRNetworkACLs.DeserializeSignalRNetworkACLs(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("applicationFirewall"u8))
@@ -436,7 +436,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    applicationFirewall = SignalRApplicationFirewallSettings.DeserializeSignalRApplicationFirewallSettings(prop.Value, options);
+                    applicationFirewall = ApplicationFirewallSettings.DeserializeApplicationFirewallSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("publicNetworkAccess"u8))
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    routeSettings = SignalRRouteSettings.DeserializeSignalRRouteSettings(prop.Value, options);
+                    routeSettings = RouteSettings.DeserializeRouteSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -494,7 +494,7 @@ namespace Azure.ResourceManager.SignalR.Models
                 serverPort,
                 version,
                 privateEndpointConnections ?? new ChangeTrackingList<SignalRPrivateEndpointConnectionData>(),
-                sharedPrivateLinkResources ?? new ChangeTrackingList<SignalRSharedPrivateLinkResourceData>(),
+                sharedPrivateLinkResources ?? new ChangeTrackingList<SharedPrivateLinkResourceData>(),
                 tls,
                 hostNamePrefix,
                 features ?? new ChangeTrackingList<SignalRFeature>(),

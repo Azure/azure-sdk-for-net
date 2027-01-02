@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.SelfHelp
 {
     internal partial class DiscoverySolution
     {
-        internal partial class DiscoverSolutionsCollectionResultOfT : Pageable<SelfHelpSolutionMetadata>
+        internal partial class GetAllCollectionResultOfT : Pageable<SolutionMetadataResource>
         {
             private readonly DiscoverySolution _client;
             private readonly string _filter;
@@ -27,13 +27,13 @@ namespace Azure.ResourceManager.SelfHelp
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of DiscoverSolutionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DiscoverySolution client used to send requests. </param>
             /// <param name="filter"> 'ProblemClassificationId' is a mandatory filter to get solutions ids. It also supports optional 'ResourceType' and 'SolutionType' filters. The [$filter](https://learn.microsoft.com/en-us/odata/webapi/first-odata-api#filter) supports only 'and', 'or' and 'eq' operators. Example: $filter=ProblemClassificationId eq '1ddda5b4-cf6c-4d4f-91ad-bc38ab0e811e'. </param>
             /// <param name="skiptoken"> Skiptoken is only used if a previous operation returned a partial result. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DiscoverSolutionsCollectionResultOfT(DiscoverySolution client, string filter, string skiptoken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(DiscoverySolution client, string filter, string skiptoken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _filter = filter;
@@ -42,11 +42,11 @@ namespace Azure.ResourceManager.SelfHelp
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of DiscoverSolutionsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of DiscoverSolutionsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<SelfHelpSolutionMetadata>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<SolutionMetadataResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -56,9 +56,9 @@ namespace Azure.ResourceManager.SelfHelp
                     {
                         yield break;
                     }
-                    SelfHelpDiscoverySolutionResult result = SelfHelpDiscoverySolutionResult.FromResponse(response);
+                    DiscoveryResult result = DiscoveryResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SelfHelpSolutionMetadata>.FromValues((IReadOnlyList<SelfHelpSolutionMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SolutionMetadataResource>.FromValues((IReadOnlyList<SolutionMetadataResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.SelfHelp
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextDiscoverSolutionsRequest(nextLink, _filter, _skiptoken, _context) : _client.CreateDiscoverSolutionsRequest(_filter, _skiptoken, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _filter, _skiptoken, _context) : _client.CreateGetAllRequest(_filter, _skiptoken, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.SelfHelp
             }
         }
 
-        internal partial class DiscoverSolutionsAsyncCollectionResultOfT : AsyncPageable<SelfHelpSolutionMetadata>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SolutionMetadataResource>
         {
             private readonly DiscoverySolution _client;
             private readonly string _filter;
@@ -94,13 +94,13 @@ namespace Azure.ResourceManager.SelfHelp
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of DiscoverSolutionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DiscoverySolution client used to send requests. </param>
             /// <param name="filter"> 'ProblemClassificationId' is a mandatory filter to get solutions ids. It also supports optional 'ResourceType' and 'SolutionType' filters. The [$filter](https://learn.microsoft.com/en-us/odata/webapi/first-odata-api#filter) supports only 'and', 'or' and 'eq' operators. Example: $filter=ProblemClassificationId eq '1ddda5b4-cf6c-4d4f-91ad-bc38ab0e811e'. </param>
             /// <param name="skiptoken"> Skiptoken is only used if a previous operation returned a partial result. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DiscoverSolutionsAsyncCollectionResultOfT(DiscoverySolution client, string filter, string skiptoken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(DiscoverySolution client, string filter, string skiptoken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _filter = filter;
@@ -109,11 +109,11 @@ namespace Azure.ResourceManager.SelfHelp
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of DiscoverSolutionsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of DiscoverSolutionsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<SelfHelpSolutionMetadata>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<SolutionMetadataResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.SelfHelp
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SelfHelpSolutionMetadata>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SolutionMetadataResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.SelfHelp
                     {
                         yield break;
                     }
-                    SelfHelpDiscoverySolutionResult result = SelfHelpDiscoverySolutionResult.FromResponse(response);
+                    DiscoveryResult result = DiscoveryResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SelfHelpSolutionMetadata>.FromValues((IReadOnlyList<SelfHelpSolutionMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SolutionMetadataResource>.FromValues((IReadOnlyList<SolutionMetadataResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.SelfHelp
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextDiscoverSolutionsRequest(nextLink, _filter, _skiptoken, _context) : _client.CreateDiscoverSolutionsRequest(_filter, _skiptoken, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _filter, _skiptoken, _context) : _client.CreateGetAllRequest(_filter, _skiptoken, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             if (Optional.IsDefined(TimeSpanDuration))
             {
                 writer.WritePropertyName("timeSpanDuration"u8);
-                writer.WriteStringValue(TimeSpanDuration.Value, "P");
+                writer.WriteStringValue(TimeSpanDuration);
             }
             if (Optional.IsDefined(Title))
             {
@@ -147,10 +147,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 return null;
             }
             string name = default;
-            ChartAggregationType? aggregationType = default;
-            TimeSpan? timeSpanDuration = default;
+            AggregationType? aggregationType = default;
+            string timeSpanDuration = default;
             string title = default;
-            ChartFilterGroup filterGroup = default;
+            FilterGroup filterGroup = default;
             string replacementKey = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -166,16 +166,12 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    aggregationType = new ChartAggregationType(prop.Value.GetString());
+                    aggregationType = new AggregationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("timeSpanDuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    timeSpanDuration = prop.Value.GetTimeSpan("P");
+                    timeSpanDuration = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("title"u8))
@@ -189,7 +185,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    filterGroup = ChartFilterGroup.DeserializeChartFilterGroup(prop.Value, options);
+                    filterGroup = FilterGroup.DeserializeFilterGroup(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("replacementKey"u8))

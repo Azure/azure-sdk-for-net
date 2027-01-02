@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 writer.WritePropertyName("sections"u8);
                 writer.WriteStartArray();
-                foreach (SolutionSection item in Sections)
+                foreach (SectionSelfHelp item in Sections)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -149,8 +149,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
             string solutionId = default;
             string title = default;
             string content = default;
-            ReplacementMapsResult replacementMaps = default;
-            IReadOnlyList<SolutionSection> sections = default;
+            ReplacementMapsSelfHelp replacementMaps = default;
+            IReadOnlyList<SectionSelfHelp> sections = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    replacementMaps = ReplacementMapsResult.DeserializeReplacementMapsResult(prop.Value, options);
+                    replacementMaps = ReplacementMapsSelfHelp.DeserializeReplacementMapsSelfHelp(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sections"u8))
@@ -184,10 +184,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    List<SolutionSection> array = new List<SolutionSection>();
+                    List<SectionSelfHelp> array = new List<SectionSelfHelp>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SolutionSection.DeserializeSolutionSection(item, options));
+                        array.Add(SectionSelfHelp.DeserializeSectionSelfHelp(item, options));
                     }
                     sections = array;
                     continue;
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 title,
                 content,
                 replacementMaps,
-                sections ?? new ChangeTrackingList<SolutionSection>(),
+                sections ?? new ChangeTrackingList<SectionSelfHelp>(),
                 additionalBinaryDataProperties);
         }
     }

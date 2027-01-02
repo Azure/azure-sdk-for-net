@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.SiteManager
         SubscriptionEdgeSiteResource IOperationSource<SubscriptionEdgeSiteResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            EdgeSiteData data = EdgeSiteData.DeserializeEdgeSiteData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            SiteData data = SiteData.DeserializeSiteData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new SubscriptionEdgeSiteResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.SiteManager
         async ValueTask<SubscriptionEdgeSiteResource> IOperationSource<SubscriptionEdgeSiteResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            EdgeSiteData data = EdgeSiteData.DeserializeEdgeSiteData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            SiteData data = SiteData.DeserializeSiteData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new SubscriptionEdgeSiteResource(_client, data);
         }
     }

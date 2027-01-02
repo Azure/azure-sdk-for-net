@@ -34,44 +34,44 @@ namespace Azure.ResourceManager.SignalR.Mocking
             return new SignalRResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SignalRCustomCertificateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="CustomCertificateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SignalRCustomCertificateResource"/> object. </returns>
-        public virtual SignalRCustomCertificateResource GetSignalRCustomCertificateResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CustomCertificateResource"/> object. </returns>
+        public virtual CustomCertificateResource GetCustomCertificateResource(ResourceIdentifier id)
         {
-            return new SignalRCustomCertificateResource(Client, id);
+            return new CustomCertificateResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SignalRCustomDomainResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="CustomDomainResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SignalRCustomDomainResource"/> object. </returns>
-        public virtual SignalRCustomDomainResource GetSignalRCustomDomainResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CustomDomainResource"/> object. </returns>
+        public virtual CustomDomainResource GetCustomDomainResource(ResourceIdentifier id)
         {
-            return new SignalRCustomDomainResource(Client, id);
+            return new CustomDomainResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SignalRPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SignalRPrivateEndpointConnectionResource"/> object. </returns>
-        public virtual SignalRPrivateEndpointConnectionResource GetSignalRPrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            return new SignalRPrivateEndpointConnectionResource(Client, id);
+            return new PrivateEndpointConnectionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SignalRReplicaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ReplicaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SignalRReplicaResource"/> object. </returns>
-        public virtual SignalRReplicaResource GetSignalRReplicaResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ReplicaResource"/> object. </returns>
+        public virtual ReplicaResource GetReplicaResource(ResourceIdentifier id)
         {
-            return new SignalRReplicaResource(Client, id);
+            return new ReplicaResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SignalRReplicaSharedPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SharedPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SignalRReplicaSharedPrivateLinkResource"/> object. </returns>
-        public virtual SignalRReplicaSharedPrivateLinkResource GetSignalRReplicaSharedPrivateLinkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SharedPrivateLinkResource"/> object. </returns>
+        public virtual SharedPrivateLinkResource GetSharedPrivateLinkResource(ResourceIdentifier id)
         {
-            return new SignalRReplicaSharedPrivateLinkResource(Client, id);
+            return new SharedPrivateLinkResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SignalRSharedPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>

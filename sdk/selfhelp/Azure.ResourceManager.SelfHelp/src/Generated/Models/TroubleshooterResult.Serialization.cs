@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 return null;
             }
             string questionId = default;
-            TroubleshooterQuestionType? questionType = default;
+            QuestionType? questionType = default;
             string response = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    questionType = new TroubleshooterQuestionType(prop.Value.GetString());
+                    questionType = new QuestionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("response"u8))

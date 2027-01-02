@@ -20,9 +20,9 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <summary> Initializes a new instance of <see cref="SolutionResourceProperties"/>. </summary>
         public SolutionResourceProperties()
         {
-            TriggerCriteria = new ChangeTrackingList<SolutionTriggerCriterion>();
+            TriggerCriteria = new ChangeTrackingList<TriggerCriterion>();
             Parameters = new ChangeTrackingDictionary<string, string>();
-            Sections = new ChangeTrackingList<SelfHelpSection>();
+            Sections = new ChangeTrackingList<Section>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SolutionResourceProperties"/>. </summary>
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="replacementMaps"> Solution replacement maps. </param>
         /// <param name="sections"> List of section object. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SolutionResourceProperties(IList<SolutionTriggerCriterion> triggerCriteria, IDictionary<string, string> parameters, string solutionId, SolutionProvisioningState? provisioningState, string title, string content, SolutionReplacementMaps replacementMaps, IReadOnlyList<SelfHelpSection> sections, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SolutionResourceProperties(IList<TriggerCriterion> triggerCriteria, IDictionary<string, string> parameters, string solutionId, SolutionProvisioningState? provisioningState, string title, string content, ReplacementMaps replacementMaps, IReadOnlyList<Section> sections, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TriggerCriteria = triggerCriteria;
             Parameters = parameters;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         }
 
         /// <summary> Solution request trigger criteria. </summary>
-        public IList<SolutionTriggerCriterion> TriggerCriteria { get; } = new ChangeTrackingList<SolutionTriggerCriterion>();
+        public IList<TriggerCriterion> TriggerCriteria { get; } = new ChangeTrackingList<TriggerCriterion>();
 
         /// <summary> Client input parameters to run Solution. </summary>
         public IDictionary<string, string> Parameters { get; } = new ChangeTrackingDictionary<string, string>();
@@ -67,9 +67,9 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public string Content { get; }
 
         /// <summary> Solution replacement maps. </summary>
-        public SolutionReplacementMaps ReplacementMaps { get; }
+        public ReplacementMaps ReplacementMaps { get; }
 
         /// <summary> List of section object. </summary>
-        public IReadOnlyList<SelfHelpSection> Sections { get; } = new ChangeTrackingList<SelfHelpSection>();
+        public IReadOnlyList<Section> Sections { get; } = new ChangeTrackingList<Section>();
     }
 }

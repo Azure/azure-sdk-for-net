@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.SignalR;
 
 namespace Azure.ResourceManager.SignalR.Models
@@ -33,7 +32,7 @@ namespace Azure.ResourceManager.SignalR.Models
         /// <param name="domainName"> The custom domain name. </param>
         /// <param name="customCertificate"> Reference to a resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CustomDomainProperties(SignalRProvisioningState? provisioningState, string domainName, ResourceReference customCertificate, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CustomDomainProperties(ProvisioningState? provisioningState, string domainName, ResourceReference customCertificate, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             DomainName = domainName;
@@ -43,7 +42,7 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Provisioning state of the resource. </summary>
         [WirePath("provisioningState")]
-        public SignalRProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The custom domain name. </summary>
         [WirePath("domainName")]
@@ -55,7 +54,7 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Resource ID. </summary>
         [WirePath("customCertificate.id")]
-        public ResourceIdentifier CustomCertificateId
+        public string CustomCertificateId
         {
             get
             {

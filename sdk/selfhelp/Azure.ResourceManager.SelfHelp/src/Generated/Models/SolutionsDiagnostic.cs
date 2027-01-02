@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         internal SolutionsDiagnostic()
         {
             RequiredParameters = new ChangeTrackingList<string>();
-            Insights = new ChangeTrackingList<SelfHelpDiagnosticInsight>();
+            Insights = new ChangeTrackingList<Insight>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SolutionsDiagnostic"/>. </summary>
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="requiredParameters"> Required parameters of this item. </param>
         /// <param name="insights"> Diagnostic insights. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SolutionsDiagnostic(string solutionId, SelfHelpDiagnosticStatus? status, string statusDetails, string replacementKey, string estimatedCompletionTime, IList<string> requiredParameters, IList<SelfHelpDiagnosticInsight> insights, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SolutionsDiagnostic(string solutionId, Status? status, string statusDetails, string replacementKey, string estimatedCompletionTime, IList<string> requiredParameters, IList<Insight> insights, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SolutionId = solutionId;
             Status = status;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public string SolutionId { get; }
 
         /// <summary> Denotes the status of the diagnostic resource. </summary>
-        public SelfHelpDiagnosticStatus? Status { get; }
+        public Status? Status { get; }
 
         /// <summary> Details of the status. </summary>
         public string StatusDetails { get; }
@@ -64,6 +64,6 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public IList<string> RequiredParameters { get; }
 
         /// <summary> Diagnostic insights. </summary>
-        public IList<SelfHelpDiagnosticInsight> Insights { get; }
+        public IList<Insight> Insights { get; }
     }
 }

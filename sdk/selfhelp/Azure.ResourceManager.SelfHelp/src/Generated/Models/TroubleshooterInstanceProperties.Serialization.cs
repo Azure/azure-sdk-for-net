@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 writer.WritePropertyName("steps"u8);
                 writer.WriteStartArray();
-                foreach (SelfHelpStep item in Steps)
+                foreach (Step item in Steps)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             string solutionId = default;
             IDictionary<string, string> parameters = default;
             TroubleshooterProvisioningState? provisioningState = default;
-            IReadOnlyList<SelfHelpStep> steps = default;
+            IReadOnlyList<Step> steps = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -200,10 +200,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    List<SelfHelpStep> array = new List<SelfHelpStep>();
+                    List<Step> array = new List<Step>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SelfHelpStep.DeserializeSelfHelpStep(item, options));
+                        array.Add(Step.DeserializeStep(item, options));
                     }
                     steps = array;
                     continue;
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TroubleshooterInstanceProperties(solutionId, parameters ?? new ChangeTrackingDictionary<string, string>(), provisioningState, steps ?? new ChangeTrackingList<SelfHelpStep>(), additionalBinaryDataProperties);
+            return new TroubleshooterInstanceProperties(solutionId, parameters ?? new ChangeTrackingDictionary<string, string>(), provisioningState, steps ?? new ChangeTrackingList<Step>(), additionalBinaryDataProperties);
         }
     }
 }
