@@ -123,13 +123,13 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            TransportShipmentType preferredShipmentType = default;
+            TransportShipmentTypes preferredShipmentType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("preferredShipmentType"u8))
                 {
-                    preferredShipmentType = new TransportShipmentType(prop.Value.GetString());
+                    preferredShipmentType = new TransportShipmentTypes(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -9,11 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure;
 using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
-    /// <summary> Product families metadata details. </summary>
+    /// <summary> Holds details about product family metadata. </summary>
     public partial class ProductFamiliesMetadata : IJsonModel<ProductFamiliesMetadata>
     {
         /// <param name="data"> The data to parse. </param>
@@ -56,6 +57,13 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ProductFamiliesMetadata>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ProductFamiliesMetadata"/> from. </param>
+        internal static ProductFamiliesMetadata FromResponse(Response response)
+        {
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeProductFamiliesMetadata(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ProductFamiliesMetadata>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -74,10 +82,20 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 throw new FormatException($"The model {nameof(ProductFamiliesMetadata)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(Properties))
+            if (options.Format != "W")
             {
-                writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WritePropertyName("value"u8);
+                writer.WriteStartArray();
+                foreach (ProductFamiliesMetadataDetails item in Value)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
+            if (Optional.IsDefined(NextLink))
+            {
+                writer.WritePropertyName("nextLink"u8);
+                writer.WriteStringValue(NextLink.AbsoluteUri);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,17 +139,28 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            ProductFamilyProperties properties = default;
+            IReadOnlyList<ProductFamiliesMetadataDetails> value = default;
+            Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("properties"u8))
+                if (prop.NameEquals("value"u8))
+                {
+                    List<ProductFamiliesMetadataDetails> array = new List<ProductFamiliesMetadataDetails>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(ProductFamiliesMetadataDetails.DeserializeProductFamiliesMetadataDetails(item, options));
+                    }
+                    value = array;
+                    continue;
+                }
+                if (prop.NameEquals("nextLink"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    properties = ProductFamilyProperties.DeserializeProductFamilyProperties(prop.Value, options);
+                    nextLink = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +168,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProductFamiliesMetadata(properties, additionalBinaryDataProperties);
+            return new ProductFamiliesMetadata(value ?? new ChangeTrackingList<ProductFamiliesMetadataDetails>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

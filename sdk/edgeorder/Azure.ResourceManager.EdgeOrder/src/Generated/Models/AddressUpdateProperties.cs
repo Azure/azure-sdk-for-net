@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="shippingAddress"> Shipping details for the address. </param>
         /// <param name="contactDetails"> Contact details for the address. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AddressUpdateProperties(EdgeOrderShippingAddress shippingAddress, EdgeOrderAddressContactDetails contactDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AddressUpdateProperties(ShippingAddress shippingAddress, ContactDetails contactDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ShippingAddress = shippingAddress;
             ContactDetails = contactDetails;
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Shipping details for the address. </summary>
-        public EdgeOrderShippingAddress ShippingAddress { get; set; }
+        public ShippingAddress ShippingAddress { get; set; }
 
         /// <summary> Contact details for the address. </summary>
-        public EdgeOrderAddressContactDetails ContactDetails { get; set; }
+        public ContactDetails ContactDetails { get; set; }
     }
 }

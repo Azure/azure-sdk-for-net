@@ -26,8 +26,8 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         private OrderItemResources _orderItemResourcesRestClient;
         private ClientDiagnostics _productsAndConfigurationsOperationGroupClientDiagnostics;
         private ProductsAndConfigurationsOperationGroup _productsAndConfigurationsOperationGroupRestClient;
-        private ClientDiagnostics _ordersOperationGroup2ClientDiagnostics;
-        private OrdersOperationGroup2 _ordersOperationGroup2RestClient;
+        private ClientDiagnostics _ordersOperationGroupClientDiagnostics;
+        private OrdersOperationGroup _ordersOperationGroupRestClient;
 
         /// <summary> Initializes a new instance of MockableEdgeOrderSubscriptionResource for mocking. </summary>
         protected MockableEdgeOrderSubscriptionResource()
@@ -53,9 +53,9 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
 
         private ProductsAndConfigurationsOperationGroup ProductsAndConfigurationsOperationGroupRestClient => _productsAndConfigurationsOperationGroupRestClient ??= new ProductsAndConfigurationsOperationGroup(ProductsAndConfigurationsOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-02-01");
 
-        private ClientDiagnostics OrdersOperationGroup2ClientDiagnostics => _ordersOperationGroup2ClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EdgeOrder.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics OrdersOperationGroupClientDiagnostics => _ordersOperationGroupClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EdgeOrder.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private OrdersOperationGroup2 OrdersOperationGroup2RestClient => _ordersOperationGroup2RestClient ??= new OrdersOperationGroup2(OrdersOperationGroup2ClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-02-01");
+        private OrdersOperationGroup OrdersOperationGroupRestClient => _ordersOperationGroupRestClient ??= new OrdersOperationGroup(OrdersOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-02-01");
 
         /// <summary>
         /// List all the addresses available under the subscription.
@@ -78,21 +78,21 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on Get list of addresses, which provides the next page in the list of addresses. </param>
         /// <param name="top"> $top is supported on fetching list of resources. $top=10 means that the first 10 items in the list will be returned to the API caller. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderAddressResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<EdgeOrderAddressResource> GetEdgeOrderAddressesAsync(string filter = default, string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AddressResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AddressResource> GetAddressResourcesAsync(string filter = default, string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderAddressData, EdgeOrderAddressResource>(new AddressResources.GetBySubscriptionAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AddressResourceData, AddressResource>(new AddressResources.GetBySubscriptionAsyncCollectionResultOfT(
                 AddressResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
                 skipToken,
                 top,
                 context,
-                "MockableEdgeOrderSubscriptionResource.GetEdgeOrderAddresses"), data => new EdgeOrderAddressResource(Client, data));
+                "MockableEdgeOrderSubscriptionResource.GetAddressResources"), data => new AddressResource(Client, data));
         }
 
         /// <summary>
@@ -116,21 +116,21 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on Get list of addresses, which provides the next page in the list of addresses. </param>
         /// <param name="top"> $top is supported on fetching list of resources. $top=10 means that the first 10 items in the list will be returned to the API caller. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderAddressResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<EdgeOrderAddressResource> GetEdgeOrderAddresses(string filter = default, string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AddressResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AddressResource> GetAddressResources(string filter = default, string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderAddressData, EdgeOrderAddressResource>(new AddressResources.GetBySubscriptionCollectionResultOfT(
+            return new PageableWrapper<AddressResourceData, AddressResource>(new AddressResources.GetBySubscriptionCollectionResultOfT(
                 AddressResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
                 skipToken,
                 top,
                 context,
-                "MockableEdgeOrderSubscriptionResource.GetEdgeOrderAddresses"), data => new EdgeOrderAddressResource(Client, data));
+                "MockableEdgeOrderSubscriptionResource.GetAddressResources"), data => new AddressResource(Client, data));
         }
 
         /// <summary>
@@ -155,14 +155,14 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on Get list of order items, which provides the next page in the list of order items. </param>
         /// <param name="top"> $top is supported on fetching list of resources. $top=10 means that the first 10 items in the list will be returned to the API caller. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderItemResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<EdgeOrderItemResource> GetEdgeOrderItemsAsync(string filter = default, string expand = default, string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OrderItemResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<OrderItemResource> GetOrderItemResourcesAsync(string filter = default, string expand = default, string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new OrderItemResources.GetBySubscriptionAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OrderItemResourceData, OrderItemResource>(new OrderItemResources.GetBySubscriptionAsyncCollectionResultOfT(
                 OrderItemResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
                 skipToken,
                 top,
                 context,
-                "MockableEdgeOrderSubscriptionResource.GetEdgeOrderItems"), data => new EdgeOrderItemResource(Client, data));
+                "MockableEdgeOrderSubscriptionResource.GetOrderItemResources"), data => new OrderItemResource(Client, data));
         }
 
         /// <summary>
@@ -195,14 +195,14 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on Get list of order items, which provides the next page in the list of order items. </param>
         /// <param name="top"> $top is supported on fetching list of resources. $top=10 means that the first 10 items in the list will be returned to the API caller. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderItemResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<EdgeOrderItemResource> GetEdgeOrderItems(string filter = default, string expand = default, string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OrderItemResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<OrderItemResource> GetOrderItemResources(string filter = default, string expand = default, string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new OrderItemResources.GetBySubscriptionCollectionResultOfT(
+            return new PageableWrapper<OrderItemResourceData, OrderItemResource>(new OrderItemResources.GetBySubscriptionCollectionResultOfT(
                 OrderItemResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
                 skipToken,
                 top,
                 context,
-                "MockableEdgeOrderSubscriptionResource.GetEdgeOrderItems"), data => new EdgeOrderItemResource(Client, data));
+                "MockableEdgeOrderSubscriptionResource.GetOrderItemResources"), data => new OrderItemResource(Client, data));
         }
 
         /// <summary>
@@ -234,8 +234,8 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on list of configurations, which provides the next page in the list of configurations. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        /// <returns> A collection of <see cref="ProductConfiguration"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ProductConfiguration> GetConfigurationsAsync(ConfigurationsContent content, string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Configuration"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<Configuration> GetConfigurationsAsync(ConfigurationsContent content, string skipToken = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -273,8 +273,8 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on list of configurations, which provides the next page in the list of configurations. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        /// <returns> A collection of <see cref="ProductConfiguration"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ProductConfiguration> GetConfigurations(ConfigurationsContent content, string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Configuration"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<Configuration> GetConfigurations(ConfigurationsContent content, string skipToken = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -392,8 +392,8 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// </summary>
         /// <param name="skipToken"> $skipToken is supported on list of product families metadata, which provides the next page in the list of product families metadata. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ProductFamiliesMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ProductFamiliesMetadata> GetProductFamiliesMetadataAsync(string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ProductFamiliesMetadataDetails"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ProductFamiliesMetadataDetails> GetProductFamiliesMetadataAsync(string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -421,8 +421,8 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// </summary>
         /// <param name="skipToken"> $skipToken is supported on list of product families metadata, which provides the next page in the list of product families metadata. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ProductFamiliesMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ProductFamiliesMetadata> GetProductFamiliesMetadata(string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ProductFamiliesMetadataDetails"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ProductFamiliesMetadataDetails> GetProductFamiliesMetadata(string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -451,20 +451,20 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on Get list of orders, which provides the next page in the list of orders. </param>
         /// <param name="top"> $top is supported on fetching list of resources. $top=10 means that the first 10 items in the list will be returned to the API caller. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<EdgeOrderResource> GetEdgeOrdersAsync(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OrderResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<OrderResource> GetBySubscriptionAsync(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderData, EdgeOrderResource>(new OrdersOperationGroup2.GetEdgeOrdersAsyncCollectionResultOfT(
-                OrdersOperationGroup2RestClient,
+            return new AsyncPageableWrapper<OrderResourceData, OrderResource>(new OrdersOperationGroup.GetBySubscriptionAsyncCollectionResultOfT(
+                OrdersOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 skipToken,
                 top,
                 context,
-                "MockableEdgeOrderSubscriptionResource.GetEdgeOrders"), data => new EdgeOrderResource(Client, data));
+                "MockableEdgeOrderSubscriptionResource.GetBySubscription"), data => new OrderResource(Client, data));
         }
 
         /// <summary>
@@ -487,20 +487,20 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on Get list of orders, which provides the next page in the list of orders. </param>
         /// <param name="top"> $top is supported on fetching list of resources. $top=10 means that the first 10 items in the list will be returned to the API caller. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<EdgeOrderResource> GetEdgeOrders(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OrderResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<OrderResource> GetBySubscription(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderData, EdgeOrderResource>(new OrdersOperationGroup2.GetEdgeOrdersCollectionResultOfT(
-                OrdersOperationGroup2RestClient,
+            return new PageableWrapper<OrderResourceData, OrderResource>(new OrdersOperationGroup.GetBySubscriptionCollectionResultOfT(
+                OrdersOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 skipToken,
                 top,
                 context,
-                "MockableEdgeOrderSubscriptionResource.GetEdgeOrders"), data => new EdgeOrderResource(Client, data));
+                "MockableEdgeOrderSubscriptionResource.GetBySubscription"), data => new OrderResource(Client, data));
         }
     }
 }

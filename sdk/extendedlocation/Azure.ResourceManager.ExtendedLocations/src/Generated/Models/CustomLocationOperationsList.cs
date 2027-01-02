@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
 
         /// <summary> Initializes a new instance of <see cref="CustomLocationOperationsList"/>. </summary>
         /// <param name="value"> The CustomLocationOperation items. </param>
-        internal CustomLocationOperationsList(IEnumerable<CustomLocationOperationInfo> value)
+        internal CustomLocationOperationsList(IEnumerable<CustomLocationOperation> value)
         {
             Value = value.ToList();
         }
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="value"> The CustomLocationOperation items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CustomLocationOperationsList(Uri nextLink, IList<CustomLocationOperationInfo> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CustomLocationOperationsList(Uri nextLink, IList<CustomLocationOperation> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NextLink = nextLink;
             Value = value;
@@ -39,6 +39,6 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         public Uri NextLink { get; }
 
         /// <summary> The CustomLocationOperation items. </summary>
-        public IList<CustomLocationOperationInfo> Value { get; }
+        public IList<CustomLocationOperation> Value { get; }
     }
 }

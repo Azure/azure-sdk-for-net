@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (EdgeOrderData item in Value)
+                foreach (OrderResourceData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            IReadOnlyList<EdgeOrderData> value = default;
+            IReadOnlyList<OrderResourceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<EdgeOrderData> array = new List<EdgeOrderData>();
+                    List<OrderResourceData> array = new List<OrderResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EdgeOrderData.DeserializeEdgeOrderData(item, options));
+                        array.Add(OrderResourceData.DeserializeOrderResourceData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new OrderResourceList(value ?? new ChangeTrackingList<EdgeOrderData>(), nextLink, additionalBinaryDataProperties);
+            return new OrderResourceList(value ?? new ChangeTrackingList<OrderResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

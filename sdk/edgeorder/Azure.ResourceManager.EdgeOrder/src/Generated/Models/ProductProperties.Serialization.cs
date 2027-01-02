@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 writer.WritePropertyName("configurations"u8);
                 writer.WriteStartArray();
-                foreach (ProductConfiguration item in Configurations)
+                foreach (Configuration item in Configurations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -113,15 +113,15 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 return null;
             }
             string displayName = default;
-            ProductDescription description = default;
-            IReadOnlyList<EdgeOrderProductImageInformation> imageInformation = default;
-            EdgeOrderProductCostInformation costInformation = default;
-            ProductAvailabilityInformation availabilityInformation = default;
+            Description description = default;
+            IReadOnlyList<ImageInformation> imageInformation = default;
+            CostInformation costInformation = default;
+            AvailabilityInformation availabilityInformation = default;
             HierarchyInformation hierarchyInformation = default;
-            EdgeOrderFulfillmentType? fulfilledBy = default;
+            FulfillmentType? fulfilledBy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IReadOnlyList<FilterableProperty> filterableProperties = default;
-            IReadOnlyList<ProductConfiguration> configurations = default;
+            IReadOnlyList<Configuration> configurations = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("displayName"u8))
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    description = ProductDescription.DeserializeProductDescription(prop.Value, options);
+                    description = Description.DeserializeDescription(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("imageInformation"u8))
@@ -144,10 +144,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    List<EdgeOrderProductImageInformation> array = new List<EdgeOrderProductImageInformation>();
+                    List<ImageInformation> array = new List<ImageInformation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EdgeOrderProductImageInformation.DeserializeEdgeOrderProductImageInformation(item, options));
+                        array.Add(Models.ImageInformation.DeserializeImageInformation(item, options));
                     }
                     imageInformation = array;
                     continue;
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    costInformation = EdgeOrderProductCostInformation.DeserializeEdgeOrderProductCostInformation(prop.Value, options);
+                    costInformation = CostInformation.DeserializeCostInformation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("availabilityInformation"u8))
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    availabilityInformation = ProductAvailabilityInformation.DeserializeProductAvailabilityInformation(prop.Value, options);
+                    availabilityInformation = AvailabilityInformation.DeserializeAvailabilityInformation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("hierarchyInformation"u8))
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    fulfilledBy = new EdgeOrderFulfillmentType(prop.Value.GetString());
+                    fulfilledBy = new FulfillmentType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("filterableProperties"u8))
@@ -208,10 +208,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    List<ProductConfiguration> array = new List<ProductConfiguration>();
+                    List<Configuration> array = new List<Configuration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ProductConfiguration.DeserializeProductConfiguration(item, options));
+                        array.Add(Configuration.DeserializeConfiguration(item, options));
                     }
                     configurations = array;
                     continue;
@@ -224,14 +224,14 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             return new ProductProperties(
                 displayName,
                 description,
-                imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>(),
+                imageInformation ?? new ChangeTrackingList<ImageInformation>(),
                 costInformation,
                 availabilityInformation,
                 hierarchyInformation,
                 fulfilledBy,
                 additionalBinaryDataProperties,
                 filterableProperties ?? new ChangeTrackingList<FilterableProperty>(),
-                configurations ?? new ChangeTrackingList<ProductConfiguration>());
+                configurations ?? new ChangeTrackingList<Configuration>());
         }
     }
 }

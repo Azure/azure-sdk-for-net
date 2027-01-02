@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Description related to the product system. </summary>
-        public ProductDescription Description
+        public Description Description
         {
             get
             {
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Image information for the product system. </summary>
-        public IReadOnlyList<EdgeOrderProductImageInformation> ImageInformation
+        public IReadOnlyList<ImageInformation> ImageInformation
         {
             get
             {
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Cost information for the product system. </summary>
-        public EdgeOrderProductCostInformation CostInformation
+        public CostInformation CostInformation
         {
             get
             {
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Availability information of the product system. </summary>
-        public ProductAvailabilityInformation AvailabilityInformation
+        public AvailabilityInformation AvailabilityInformation
         {
             get
             {
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> The entity responsible for fulfillment of the item at the given hierarchy level. </summary>
-        public EdgeOrderFulfillmentType? FulfilledBy
+        public FulfillmentType? FulfilledBy
         {
             get
             {
@@ -111,15 +111,6 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             get
             {
                 return Properties is null ? default : Properties.ProductLines;
-            }
-        }
-
-        /// <summary> Contains details related to resource provider. </summary>
-        public IList<ResourceProviderDetails> ResourceProviderDetailsList
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ResourceProviderDetailsList;
             }
         }
     }

@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 writer.WritePropertyName("specifications"u8);
                 writer.WriteStartArray();
-                foreach (ProductSpecification item in Specifications)
+                foreach (Specification item in Specifications)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 writer.WritePropertyName("childConfigurationTypes"u8);
                 writer.WriteStartArray();
-                foreach (EdgeOrderChildConfigurationType item in ChildConfigurationTypes)
+                foreach (ChildConfigurationType item in ChildConfigurationTypes)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 writer.WritePropertyName("groupedChildConfigurations"u8);
                 writer.WriteStartArray();
-                foreach (EdgeOrderGroupedChildConfigurations item in GroupedChildConfigurations)
+                foreach (GroupedChildConfigurations item in GroupedChildConfigurations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -153,19 +153,19 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 return null;
             }
             string displayName = default;
-            ProductDescription description = default;
-            IReadOnlyList<EdgeOrderProductImageInformation> imageInformation = default;
-            EdgeOrderProductCostInformation costInformation = default;
-            ProductAvailabilityInformation availabilityInformation = default;
+            Description description = default;
+            IReadOnlyList<ImageInformation> imageInformation = default;
+            CostInformation costInformation = default;
+            AvailabilityInformation availabilityInformation = default;
             HierarchyInformation hierarchyInformation = default;
-            EdgeOrderFulfillmentType? fulfilledBy = default;
+            FulfillmentType? fulfilledBy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IReadOnlyList<FilterableProperty> filterableProperties = default;
-            IReadOnlyList<ProductSpecification> specifications = default;
-            ProductDimensions dimensions = default;
-            EdgeOrderProvisioningSupport? provisioningSupport = default;
-            IReadOnlyList<EdgeOrderChildConfigurationType> childConfigurationTypes = default;
-            IReadOnlyList<EdgeOrderGroupedChildConfigurations> groupedChildConfigurations = default;
+            IReadOnlyList<Specification> specifications = default;
+            Dimensions dimensions = default;
+            ProvisioningSupport? provisioningSupport = default;
+            IReadOnlyList<ChildConfigurationType> childConfigurationTypes = default;
+            IReadOnlyList<GroupedChildConfigurations> groupedChildConfigurations = default;
             IReadOnlyList<TimeSpan> supportedTermCommitmentDurations = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    description = ProductDescription.DeserializeProductDescription(prop.Value, options);
+                    description = Description.DeserializeDescription(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("imageInformation"u8))
@@ -189,10 +189,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    List<EdgeOrderProductImageInformation> array = new List<EdgeOrderProductImageInformation>();
+                    List<ImageInformation> array = new List<ImageInformation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EdgeOrderProductImageInformation.DeserializeEdgeOrderProductImageInformation(item, options));
+                        array.Add(Models.ImageInformation.DeserializeImageInformation(item, options));
                     }
                     imageInformation = array;
                     continue;
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    costInformation = EdgeOrderProductCostInformation.DeserializeEdgeOrderProductCostInformation(prop.Value, options);
+                    costInformation = CostInformation.DeserializeCostInformation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("availabilityInformation"u8))
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    availabilityInformation = ProductAvailabilityInformation.DeserializeProductAvailabilityInformation(prop.Value, options);
+                    availabilityInformation = AvailabilityInformation.DeserializeAvailabilityInformation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("hierarchyInformation"u8))
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    fulfilledBy = new EdgeOrderFulfillmentType(prop.Value.GetString());
+                    fulfilledBy = new FulfillmentType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("filterableProperties"u8))
@@ -253,10 +253,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    List<ProductSpecification> array = new List<ProductSpecification>();
+                    List<Specification> array = new List<Specification>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ProductSpecification.DeserializeProductSpecification(item, options));
+                        array.Add(Specification.DeserializeSpecification(item, options));
                     }
                     specifications = array;
                     continue;
@@ -267,7 +267,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    dimensions = ProductDimensions.DeserializeProductDimensions(prop.Value, options);
+                    dimensions = Dimensions.DeserializeDimensions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningSupport"u8))
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    provisioningSupport = new EdgeOrderProvisioningSupport(prop.Value.GetString());
+                    provisioningSupport = new ProvisioningSupport(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("childConfigurationTypes"u8))
@@ -285,10 +285,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    List<EdgeOrderChildConfigurationType> array = new List<EdgeOrderChildConfigurationType>();
+                    List<ChildConfigurationType> array = new List<ChildConfigurationType>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new EdgeOrderChildConfigurationType(item.GetString()));
+                        array.Add(new ChildConfigurationType(item.GetString()));
                     }
                     childConfigurationTypes = array;
                     continue;
@@ -299,10 +299,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    List<EdgeOrderGroupedChildConfigurations> array = new List<EdgeOrderGroupedChildConfigurations>();
+                    List<GroupedChildConfigurations> array = new List<GroupedChildConfigurations>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EdgeOrderGroupedChildConfigurations.DeserializeEdgeOrderGroupedChildConfigurations(item, options));
+                        array.Add(Models.GroupedChildConfigurations.DeserializeGroupedChildConfigurations(item, options));
                     }
                     groupedChildConfigurations = array;
                     continue;
@@ -329,18 +329,18 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             return new ConfigurationProperties(
                 displayName,
                 description,
-                imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>(),
+                imageInformation ?? new ChangeTrackingList<ImageInformation>(),
                 costInformation,
                 availabilityInformation,
                 hierarchyInformation,
                 fulfilledBy,
                 additionalBinaryDataProperties,
                 filterableProperties ?? new ChangeTrackingList<FilterableProperty>(),
-                specifications ?? new ChangeTrackingList<ProductSpecification>(),
+                specifications ?? new ChangeTrackingList<Specification>(),
                 dimensions,
                 provisioningSupport,
-                childConfigurationTypes ?? new ChangeTrackingList<EdgeOrderChildConfigurationType>(),
-                groupedChildConfigurations ?? new ChangeTrackingList<EdgeOrderGroupedChildConfigurations>(),
+                childConfigurationTypes ?? new ChangeTrackingList<ChildConfigurationType>(),
+                groupedChildConfigurations ?? new ChangeTrackingList<GroupedChildConfigurations>(),
                 supportedTermCommitmentDurations ?? new ChangeTrackingList<TimeSpan>());
         }
     }

@@ -17,9 +17,9 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Initializes a new instance of <see cref="ConfigurationProperties"/>. </summary>
         internal ConfigurationProperties()
         {
-            Specifications = new ChangeTrackingList<ProductSpecification>();
-            ChildConfigurationTypes = new ChangeTrackingList<EdgeOrderChildConfigurationType>();
-            GroupedChildConfigurations = new ChangeTrackingList<EdgeOrderGroupedChildConfigurations>();
+            Specifications = new ChangeTrackingList<Specification>();
+            ChildConfigurationTypes = new ChangeTrackingList<ChildConfigurationType>();
+            GroupedChildConfigurations = new ChangeTrackingList<GroupedChildConfigurations>();
             SupportedTermCommitmentDurations = new ChangeTrackingList<TimeSpan>();
         }
 
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="childConfigurationTypes"> Different types of child configurations which exist for this configuration, these can be used to populate the child configuration filter. </param>
         /// <param name="groupedChildConfigurations"> Child configurations present for the configuration after applying child configuration filter, grouped by the category name of the child configuration. </param>
         /// <param name="supportedTermCommitmentDurations"> The Term Commitment Durations that are supported for a configuration. </param>
-        internal ConfigurationProperties(string displayName, ProductDescription description, IReadOnlyList<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, EdgeOrderFulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<FilterableProperty> filterableProperties, IReadOnlyList<ProductSpecification> specifications, ProductDimensions dimensions, EdgeOrderProvisioningSupport? provisioningSupport, IReadOnlyList<EdgeOrderChildConfigurationType> childConfigurationTypes, IReadOnlyList<EdgeOrderGroupedChildConfigurations> groupedChildConfigurations, IReadOnlyList<TimeSpan> supportedTermCommitmentDurations) : base(displayName, description, imageInformation, costInformation, availabilityInformation, hierarchyInformation, fulfilledBy, additionalBinaryDataProperties, filterableProperties)
+        internal ConfigurationProperties(string displayName, Description description, IReadOnlyList<ImageInformation> imageInformation, CostInformation costInformation, AvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, FulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<FilterableProperty> filterableProperties, IReadOnlyList<Specification> specifications, Dimensions dimensions, ProvisioningSupport? provisioningSupport, IReadOnlyList<ChildConfigurationType> childConfigurationTypes, IReadOnlyList<GroupedChildConfigurations> groupedChildConfigurations, IReadOnlyList<TimeSpan> supportedTermCommitmentDurations) : base(displayName, description, imageInformation, costInformation, availabilityInformation, hierarchyInformation, fulfilledBy, additionalBinaryDataProperties, filterableProperties)
         {
             Specifications = specifications;
             Dimensions = dimensions;
@@ -50,19 +50,19 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Specifications of the configuration. </summary>
-        public IReadOnlyList<ProductSpecification> Specifications { get; } = new ChangeTrackingList<ProductSpecification>();
+        public IReadOnlyList<Specification> Specifications { get; } = new ChangeTrackingList<Specification>();
 
         /// <summary> Dimensions of the configuration. </summary>
-        public ProductDimensions Dimensions { get; }
+        public Dimensions Dimensions { get; }
 
         /// <summary> Determining nature of provisioning that the configuration supports. </summary>
-        public EdgeOrderProvisioningSupport? ProvisioningSupport { get; }
+        public ProvisioningSupport? ProvisioningSupport { get; }
 
         /// <summary> Different types of child configurations which exist for this configuration, these can be used to populate the child configuration filter. </summary>
-        public IReadOnlyList<EdgeOrderChildConfigurationType> ChildConfigurationTypes { get; } = new ChangeTrackingList<EdgeOrderChildConfigurationType>();
+        public IReadOnlyList<ChildConfigurationType> ChildConfigurationTypes { get; } = new ChangeTrackingList<ChildConfigurationType>();
 
         /// <summary> Child configurations present for the configuration after applying child configuration filter, grouped by the category name of the child configuration. </summary>
-        public IReadOnlyList<EdgeOrderGroupedChildConfigurations> GroupedChildConfigurations { get; } = new ChangeTrackingList<EdgeOrderGroupedChildConfigurations>();
+        public IReadOnlyList<GroupedChildConfigurations> GroupedChildConfigurations { get; } = new ChangeTrackingList<GroupedChildConfigurations>();
 
         /// <summary> The Term Commitment Durations that are supported for a configuration. </summary>
         public IReadOnlyList<TimeSpan> SupportedTermCommitmentDurations { get; } = new ChangeTrackingList<TimeSpan>();

@@ -12,7 +12,7 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     /// <summary></summary>
     internal partial class FileShareSnapshotResourceOperationSource : IOperationSource<FileShareSnapshotResource>

@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> The status of file share's ProvisioningState. </summary>
     public readonly partial struct FileShareProvisioningState : IEquatable<FileShareProvisioningState>

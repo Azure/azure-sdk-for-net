@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.ExtendedLocations
         /// <param name="patch"> The updatable fields of an existing Resource Sync Rule. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<ArmOperation<ResourceSyncRuleResource>> UpdateAsync(WaitUntil waitUntil, ResourceSyncRulePatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ResourceSyncRuleResource>> UpdateAsync(WaitUntil waitUntil, resourceSyncRulePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _resourceSyncRulesRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ResourceSyncRulePatch.ToRequestContent(patch), context);
+                HttpMessage message = _resourceSyncRulesRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, resourceSyncRulePatch.ToRequestContent(patch), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ExtendedLocationsArmOperation<ResourceSyncRuleResource> operation = new ExtendedLocationsArmOperation<ResourceSyncRuleResource>(
                     new ResourceSyncRuleResourceOperationSource(Client),
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.ExtendedLocations
         /// <param name="patch"> The updatable fields of an existing Resource Sync Rule. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual ArmOperation<ResourceSyncRuleResource> Update(WaitUntil waitUntil, ResourceSyncRulePatch patch, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ResourceSyncRuleResource> Update(WaitUntil waitUntil, resourceSyncRulePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _resourceSyncRulesRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ResourceSyncRulePatch.ToRequestContent(patch), context);
+                HttpMessage message = _resourceSyncRulesRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, resourceSyncRulePatch.ToRequestContent(patch), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ExtendedLocationsArmOperation<ResourceSyncRuleResource> operation = new ExtendedLocationsArmOperation<ResourceSyncRuleResource>(
                     new ResourceSyncRuleResourceOperationSource(Client),
@@ -442,7 +442,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     ResourceSyncRuleData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    ResourceSyncRulePatch patch = new ResourceSyncRulePatch();
+                    resourceSyncRulePatch patch = new resourceSyncRulePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -490,7 +490,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     ResourceSyncRuleData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    ResourceSyncRulePatch patch = new ResourceSyncRulePatch();
+                    resourceSyncRulePatch patch = new resourceSyncRulePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -536,7 +536,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     ResourceSyncRuleData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    ResourceSyncRulePatch patch = new ResourceSyncRulePatch();
+                    resourceSyncRulePatch patch = new resourceSyncRulePatch();
                     patch.Tags.ReplaceWith(tags);
                     ArmOperation<ResourceSyncRuleResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -578,7 +578,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     ResourceSyncRuleData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    ResourceSyncRulePatch patch = new ResourceSyncRulePatch();
+                    resourceSyncRulePatch patch = new resourceSyncRulePatch();
                     patch.Tags.ReplaceWith(tags);
                     ArmOperation<ResourceSyncRuleResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -620,7 +620,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     ResourceSyncRuleData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    ResourceSyncRulePatch patch = new ResourceSyncRulePatch();
+                    resourceSyncRulePatch patch = new resourceSyncRulePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -666,7 +666,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     ResourceSyncRuleData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    ResourceSyncRulePatch patch = new ResourceSyncRulePatch();
+                    resourceSyncRulePatch patch = new resourceSyncRulePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);

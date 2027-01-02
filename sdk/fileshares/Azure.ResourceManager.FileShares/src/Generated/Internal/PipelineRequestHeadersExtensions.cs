@@ -9,7 +9,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     internal static partial class PipelineRequestHeadersExtensions
     {

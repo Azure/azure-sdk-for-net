@@ -26,10 +26,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="isDataAction"> Is this Operation a data plane operation. </param>
         /// <param name="name"> The name of the compute operation. </param>
         /// <param name="origin"> The origin of the compute operation. </param>
-        /// <returns> A new <see cref="Models.CustomLocationOperationInfo"/> instance for mocking. </returns>
-        public static CustomLocationOperationInfo CustomLocationOperationInfo(string description = default, string operation = default, string provider = default, string resource = default, bool? isDataAction = default, string name = default, string origin = default)
+        /// <returns> A new <see cref="Models.CustomLocationOperation"/> instance for mocking. </returns>
+        public static CustomLocationOperation CustomLocationOperation(string description = default, string operation = default, string provider = default, string resource = default, bool? isDataAction = default, string name = default, string origin = default)
         {
-            return new CustomLocationOperationInfo(description is null && operation is null && provider is null && resource is null ? default : new CustomLocationOperationValueDisplay(description, operation, provider, resource, default), isDataAction, name, origin, default);
+            return new CustomLocationOperation(description is null && operation is null && provider is null && resource is null ? default : new CustomLocationOperationValueDisplay(description, operation, provider, resource, default), isDataAction, name, origin, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="provisioningState"> Provisioning State for the Custom Location. </param>
         /// <param name="identity"> Identity for the resource. </param>
         /// <returns> A new <see cref="ExtendedLocations.CustomLocationData"/> instance for mocking. </returns>
-        public static CustomLocationData CustomLocationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CustomLocationAuthentication authentication = default, IEnumerable<ResourceIdentifier> clusterExtensionIds = default, string displayName = default, ResourceIdentifier hostResourceId = default, CustomLocationHostType? hostType = default, string @namespace = default, string provisioningState = default, ManagedServiceIdentity identity = default)
+        public static CustomLocationData CustomLocationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CustomLocationPropertiesAuthentication authentication = default, IEnumerable<string> clusterExtensionIds = default, string displayName = default, string hostResourceId = default, HostType? hostType = default, string @namespace = default, string provisioningState = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                 location,
                 authentication is null && clusterExtensionIds is null && displayName is null && hostResourceId is null && hostType is null && @namespace is null && provisioningState is null ? default : new CustomLocationProperties(
                     authentication,
-                    (clusterExtensionIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                    (clusterExtensionIds ?? new ChangeTrackingList<string>()).ToList(),
                     displayName,
                     hostResourceId,
                     hostType,
@@ -72,12 +72,22 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         }
 
         /// <summary> This is optional input that contains the authentication that should be used to generate the namespace. </summary>
-        /// <param name="customLocationPropertiesAuthenticationType"> The type of the Custom Locations authentication. </param>
+        /// <param name="type"> The type of the Custom Locations authentication. </param>
         /// <param name="value"> The kubeconfig value. </param>
-        /// <returns> A new <see cref="Models.CustomLocationAuthentication"/> instance for mocking. </returns>
-        public static CustomLocationAuthentication CustomLocationAuthentication(string customLocationPropertiesAuthenticationType = default, string value = default)
+        /// <returns> A new <see cref="Models.CustomLocationPropertiesAuthentication"/> instance for mocking. </returns>
+        public static CustomLocationPropertiesAuthentication CustomLocationPropertiesAuthentication(string @type = default, string value = default)
         {
-            return new CustomLocationAuthentication(customLocationPropertiesAuthenticationType, value, default);
+            return new CustomLocationPropertiesAuthentication(@type, value, default);
+        }
+
+        /// <summary> Identity for the resource. </summary>
+        /// <param name="principalId"> The principal ID of resource identity. </param>
+        /// <param name="tenantId"> The tenant ID of resource. </param>
+        /// <param name="type"> The identity type. </param>
+        /// <returns> A new <see cref="Models.Identity"/> instance for mocking. </returns>
+        public static Identity Identity(string principalId = default, string tenantId = default, ResourceIdentityType? @type = default)
+        {
+            return new Identity(principalId, tenantId, @type, default);
         }
 
         /// <param name="identity"> Identity for the resource. </param>
@@ -89,14 +99,14 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="namespace"> Kubernetes namespace that will be created on the specified cluster. </param>
         /// <param name="provisioningState"> Provisioning State for the Custom Location. </param>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.CustomLocationPatch"/> instance for mocking. </returns>
-        public static CustomLocationPatch CustomLocationPatch(ManagedServiceIdentity identity = default, CustomLocationAuthentication authentication = default, IEnumerable<ResourceIdentifier> clusterExtensionIds = default, string displayName = default, ResourceIdentifier hostResourceId = default, CustomLocationHostType? hostType = default, string @namespace = default, string provisioningState = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.customLocationPatch"/> instance for mocking. </returns>
+        public static customLocationPatch customLocationPatch(Identity identity = default, CustomLocationPropertiesAuthentication authentication = default, IEnumerable<string> clusterExtensionIds = default, string displayName = default, string hostResourceId = default, HostType? hostType = default, string @namespace = default, string provisioningState = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CustomLocationPatch(identity, authentication is null && clusterExtensionIds is null && displayName is null && hostResourceId is null && hostType is null && @namespace is null && provisioningState is null ? default : new CustomLocationProperties(
+            return new customLocationPatch(identity, authentication is null && clusterExtensionIds is null && displayName is null && hostResourceId is null && hostType is null && @namespace is null && provisioningState is null ? default : new CustomLocationProperties(
                 authentication,
-                (clusterExtensionIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                (clusterExtensionIds ?? new ChangeTrackingList<string>()).ToList(),
                 displayName,
                 hostResourceId,
                 hostType,
@@ -112,15 +122,15 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="clusterExtensionId"> Cluster Extension ID. </param>
         /// <param name="extensionType"> Cluster Extension Type. </param>
         /// <param name="typesMetadata"> Metadata of the Resource Type. </param>
-        /// <returns> A new <see cref="Models.CustomLocationEnabledResourceType"/> instance for mocking. </returns>
-        public static CustomLocationEnabledResourceType CustomLocationEnabledResourceType(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier clusterExtensionId = default, string extensionType = default, IEnumerable<CustomLocationEnabledResourceTypeMetadata> typesMetadata = default)
+        /// <returns> A new <see cref="Models.EnabledResourceType"/> instance for mocking. </returns>
+        public static EnabledResourceType EnabledResourceType(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string clusterExtensionId = default, string extensionType = default, IEnumerable<EnabledResourceTypePropertiesTypesMetadataItem> typesMetadata = default)
         {
-            return new CustomLocationEnabledResourceType(
+            return new EnabledResourceType(
                 id,
                 name,
                 resourceType,
                 systemData,
-                clusterExtensionId is null && extensionType is null && typesMetadata is null ? default : new EnabledResourceTypeProperties(clusterExtensionId, extensionType, (typesMetadata ?? new ChangeTrackingList<CustomLocationEnabledResourceTypeMetadata>()).ToList(), default),
+                clusterExtensionId is null && extensionType is null && typesMetadata is null ? default : new EnabledResourceTypeProperties(clusterExtensionId, extensionType, (typesMetadata ?? new ChangeTrackingList<EnabledResourceTypePropertiesTypesMetadataItem>()).ToList(), default),
                 default);
         }
 
@@ -128,10 +138,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="apiVersion"> Api Version of Resource Type. </param>
         /// <param name="resourceProviderNamespace"> Resource Provider Namespace of Resource Type. </param>
         /// <param name="resourceType"> Resource Type. </param>
-        /// <returns> A new <see cref="Models.CustomLocationEnabledResourceTypeMetadata"/> instance for mocking. </returns>
-        public static CustomLocationEnabledResourceTypeMetadata CustomLocationEnabledResourceTypeMetadata(string apiVersion = default, string resourceProviderNamespace = default, string resourceType = default)
+        /// <returns> A new <see cref="Models.EnabledResourceTypePropertiesTypesMetadataItem"/> instance for mocking. </returns>
+        public static EnabledResourceTypePropertiesTypesMetadataItem EnabledResourceTypePropertiesTypesMetadataItem(string apiVersion = default, string resourceProviderNamespace = default, string resourceType = default)
         {
-            return new CustomLocationEnabledResourceTypeMetadata(apiVersion, resourceProviderNamespace, resourceType, default);
+            return new EnabledResourceTypePropertiesTypesMetadataItem(apiVersion, resourceProviderNamespace, resourceType, default);
         }
 
         /// <summary> The Find Target Resource Group operation request. </summary>
@@ -183,24 +193,24 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="matchExpressions"> MatchExpressions is a list of resource selector requirements. Valid operators include In, NotIn, Exists, and DoesNotExist. The values set must be non-empty in the case of In and NotIn. The values set must be empty in the case of Exists and DoesNotExist. </param>
         /// <param name="matchLabels"> MatchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is 'key', the operator is 'In', and the values array contains only 'value'. </param>
         /// <returns> A new <see cref="Models.ResourceSyncRulePropertiesSelector"/> instance for mocking. </returns>
-        public static ResourceSyncRulePropertiesSelector ResourceSyncRulePropertiesSelector(IEnumerable<ResourceSyncRuleMatchExpression> matchExpressions = default, IDictionary<string, string> matchLabels = default)
+        public static ResourceSyncRulePropertiesSelector ResourceSyncRulePropertiesSelector(IEnumerable<MatchExpressionsProperties> matchExpressions = default, IDictionary<string, string> matchLabels = default)
         {
-            matchExpressions ??= new ChangeTrackingList<ResourceSyncRuleMatchExpression>();
+            matchExpressions ??= new ChangeTrackingList<MatchExpressionsProperties>();
             matchLabels ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ResourceSyncRulePropertiesSelector((matchExpressions ?? new ChangeTrackingList<ResourceSyncRuleMatchExpression>()).ToList(), matchLabels ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new ResourceSyncRulePropertiesSelector((matchExpressions ?? new ChangeTrackingList<MatchExpressionsProperties>()).ToList(), matchLabels ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Resource Sync Rules matchExpression property definition. </summary>
         /// <param name="key"> Key is the label key that the selector applies to. </param>
         /// <param name="operator"> The Operator field represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. </param>
         /// <param name="values"> The label value. </param>
-        /// <returns> A new <see cref="Models.ResourceSyncRuleMatchExpression"/> instance for mocking. </returns>
-        public static ResourceSyncRuleMatchExpression ResourceSyncRuleMatchExpression(string key = default, string @operator = default, IEnumerable<string> values = default)
+        /// <returns> A new <see cref="Models.MatchExpressionsProperties"/> instance for mocking. </returns>
+        public static MatchExpressionsProperties MatchExpressionsProperties(string key = default, string @operator = default, IEnumerable<string> values = default)
         {
             values ??= new ChangeTrackingList<string>();
 
-            return new ResourceSyncRuleMatchExpression(key, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new MatchExpressionsProperties(key, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <param name="priority"> Priority represents a priority of the Resource Sync Rule. </param>
@@ -208,12 +218,12 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="selector"> A label selector is composed of two parts, matchLabels and matchExpressions. The first part, matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is 'key', the operator is 'In', and the values array contains only 'value'. The second part, matchExpressions is a list of resource selector requirements. Valid operators include In, NotIn, Exists, and DoesNotExist. The values set must be non-empty in the case of In and NotIn. The values set must be empty in the case of Exists and DoesNotExist. All of the requirements, from both matchLabels and matchExpressions must all be satisfied in order to match. </param>
         /// <param name="targetResourceGroup"> For an unmapped custom resource, its labels will be used to find matching resource sync rules. If this resource sync rule is one of the matching rules with highest priority, then the unmapped custom resource will be projected to the target resource group associated with this resource sync rule. The user creating this resource sync rule should have write permissions on the target resource group and this write permission will be validated when creating the resource sync rule. </param>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.ResourceSyncRulePatch"/> instance for mocking. </returns>
-        public static ResourceSyncRulePatch ResourceSyncRulePatch(int? priority = default, string provisioningState = default, ResourceSyncRulePropertiesSelector selector = default, string targetResourceGroup = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.resourceSyncRulePatch"/> instance for mocking. </returns>
+        public static resourceSyncRulePatch resourceSyncRulePatch(int? priority = default, string provisioningState = default, ResourceSyncRulePropertiesSelector selector = default, string targetResourceGroup = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ResourceSyncRulePatch(priority is null && provisioningState is null && selector is null && targetResourceGroup is null ? default : new ResourceSyncRuleProperties(priority, provisioningState, selector, targetResourceGroup, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new resourceSyncRulePatch(priority is null && provisioningState is null && selector is null && targetResourceGroup is null ? default : new ResourceSyncRuleProperties(priority, provisioningState, selector, targetResourceGroup, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Custom Locations definition. </summary>
@@ -224,11 +234,11 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Identity for the resource. </param>
-        /// <param name="authentication"> This is optional input that contains the authentication that should be used to generate the namespace. </param>
-        /// <param name="clusterExtensionIds"> Contains the reference to the add-on that contains charts to deploy CRDs and operators. </param>
+        /// <param name="authentication"></param>
+        /// <param name="clusterExtensionIds"></param>
         /// <param name="displayName"> Display name for the Custom Locations location. </param>
-        /// <param name="hostResourceId"> Connected Cluster or AKS Cluster. The Custom Locations RP will perform a checkAccess API for listAdminCredentials permissions. </param>
-        /// <param name="hostType"> Type of host the Custom Locations is referencing (Kubernetes, etc...). </param>
+        /// <param name="hostResourceId"></param>
+        /// <param name="hostType"></param>
         /// <param name="namespace"> Kubernetes namespace that will be created on the specified cluster. </param>
         /// <param name="provisioningState"> Provisioning State for the Custom Location. </param>
         /// <returns> A new <see cref="ExtendedLocations.CustomLocationData"/> instance for mocking. </returns>
@@ -242,12 +252,12 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                authentication is null && clusterExtensionIds is null && displayName is null && hostResourceId is null && hostType is null && @namespace is null && provisioningState is null ? default : new CustomLocationProperties(
-                    authentication,
-                    (clusterExtensionIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                displayName is null && @namespace is null && provisioningState is null ? default : new CustomLocationProperties(
+                    default,
+                    default,
                     displayName,
-                    hostResourceId,
-                    hostType,
+                    default,
+                    default,
                     @namespace,
                     provisioningState,
                     default),

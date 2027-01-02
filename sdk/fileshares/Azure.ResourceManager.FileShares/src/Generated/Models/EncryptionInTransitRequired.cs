@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> State of NFS encryption in transit. </summary>
     public readonly partial struct EncryptionInTransitRequired : IEquatable<EncryptionInTransitRequired>

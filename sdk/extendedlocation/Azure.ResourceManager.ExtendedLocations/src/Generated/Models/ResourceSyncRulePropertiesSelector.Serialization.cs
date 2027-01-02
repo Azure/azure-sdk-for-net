@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             {
                 writer.WritePropertyName("matchExpressions"u8);
                 writer.WriteStartArray();
-                foreach (ResourceSyncRuleMatchExpression item in MatchExpressions)
+                foreach (MatchExpressionsProperties item in MatchExpressions)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             {
                 return null;
             }
-            IList<ResourceSyncRuleMatchExpression> matchExpressions = default;
+            IList<MatchExpressionsProperties> matchExpressions = default;
             IDictionary<string, string> matchLabels = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -153,10 +153,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                     {
                         continue;
                     }
-                    List<ResourceSyncRuleMatchExpression> array = new List<ResourceSyncRuleMatchExpression>();
+                    List<MatchExpressionsProperties> array = new List<MatchExpressionsProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResourceSyncRuleMatchExpression.DeserializeResourceSyncRuleMatchExpression(item, options));
+                        array.Add(MatchExpressionsProperties.DeserializeMatchExpressionsProperties(item, options));
                     }
                     matchExpressions = array;
                     continue;
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ResourceSyncRulePropertiesSelector(matchExpressions ?? new ChangeTrackingList<ResourceSyncRuleMatchExpression>(), matchLabels ?? new ChangeTrackingDictionary<string, string>(), additionalBinaryDataProperties);
+            return new ResourceSyncRulePropertiesSelector(matchExpressions ?? new ChangeTrackingList<MatchExpressionsProperties>(), matchLabels ?? new ChangeTrackingDictionary<string, string>(), additionalBinaryDataProperties);
         }
     }
 }

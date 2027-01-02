@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="configurationFilter"> Holds details about product hierarchy information and filterable property. </param>
         /// <param name="customerSubscriptionDetails"> Customer subscription properties. Clients can display available products to unregistered customers by explicitly passing subscription details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfigurationsContent(ConfigurationFilters configurationFilter, CustomerSubscriptionDetails customerSubscriptionDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfigurationsContent(Models.ConfigurationFilters configurationFilter, CustomerSubscriptionDetails customerSubscriptionDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConfigurationFilter = configurationFilter;
             CustomerSubscriptionDetails = customerSubscriptionDetails;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Holds details about product hierarchy information and filterable property. </summary>
-        public ConfigurationFilters ConfigurationFilter { get; set; }
+        public Models.ConfigurationFilters ConfigurationFilter { get; set; }
 
         /// <summary> Customer subscription properties. Clients can display available products to unregistered customers by explicitly passing subscription details. </summary>
         public CustomerSubscriptionDetails CustomerSubscriptionDetails { get; set; }

@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
@@ -22,7 +21,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="orderItemDetails"> Represents order item details. </param>
         /// <param name="orderId"> Id of the order to which order item belongs to. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="orderItemDetails"/> or <paramref name="orderId"/> is null. </exception>
-        public OrderItemProperties(EdgeOrderItemDetails orderItemDetails, ResourceIdentifier orderId)
+        public OrderItemProperties(OrderItemDetails orderItemDetails, string orderId)
         {
             Argument.AssertNotNull(orderItemDetails, nameof(orderItemDetails));
             Argument.AssertNotNull(orderId, nameof(orderId));
@@ -38,7 +37,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="orderId"> Id of the order to which order item belongs to. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OrderItemProperties(EdgeOrderItemDetails orderItemDetails, EdgeOrderItemAddressDetails addressDetails, DateTimeOffset? startsOn, ResourceIdentifier orderId, EdgeOrderProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OrderItemProperties(OrderItemDetails orderItemDetails, AddressDetails addressDetails, DateTimeOffset? startsOn, string orderId, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OrderItemDetails = orderItemDetails;
             AddressDetails = addressDetails;
@@ -49,18 +48,18 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Represents order item details. </summary>
-        public EdgeOrderItemDetails OrderItemDetails { get; set; }
+        public OrderItemDetails OrderItemDetails { get; set; }
 
         /// <summary> Represents shipping and return address for order item. </summary>
-        public EdgeOrderItemAddressDetails AddressDetails { get; set; }
+        public AddressDetails AddressDetails { get; set; }
 
         /// <summary> Start time of order item. </summary>
         public DateTimeOffset? StartsOn { get; }
 
         /// <summary> Id of the order to which order item belongs to. </summary>
-        public ResourceIdentifier OrderId { get; set; }
+        public string OrderId { get; set; }
 
         /// <summary> Provisioning state. </summary>
-        public EdgeOrderProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

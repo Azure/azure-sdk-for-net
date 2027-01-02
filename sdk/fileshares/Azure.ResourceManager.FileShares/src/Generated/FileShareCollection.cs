@@ -17,7 +17,7 @@ using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     /// <summary>
     /// A class representing a collection of <see cref="FileShareResource"/> and their operations.
@@ -26,8 +26,8 @@ namespace Azure.ResourceManager.FileShares
     /// </summary>
     public partial class FileShareCollection : ArmCollection, IEnumerable<FileShareResource>, IAsyncEnumerable<FileShareResource>
     {
-        private readonly ClientDiagnostics _fileSharesInterfaceClientDiagnostics;
-        private readonly FileSharesInterface _fileSharesInterfaceRestClient;
+        private readonly ClientDiagnostics _fileSharesClientDiagnostics;
+        private readonly FileShares _fileSharesRestClient;
 
         /// <summary> Initializes a new instance of FileShareCollection for mocking. </summary>
         protected FileShareCollection()
@@ -40,9 +40,9 @@ namespace Azure.ResourceManager.FileShares
         internal FileShareCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(FileShareResource.ResourceType, out string fileShareApiVersion);
-            _fileSharesInterfaceClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.FileShares", FileShareResource.ResourceType.Namespace, Diagnostics);
-            _fileSharesInterfaceRestClient = new FileSharesInterface(
-                _fileSharesInterfaceClientDiagnostics,
+            _fileSharesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._FileShares", FileShareResource.ResourceType.Namespace, Diagnostics);
+            _fileSharesRestClient = new FileShares(
+                _fileSharesClientDiagnostics,
                 Pipeline,
                 Diagnostics.ApplicationId,
                 Endpoint,
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.FileShares
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _fileSharesInterfaceClientDiagnostics.CreateScope("FileShareCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _fileSharesClientDiagnostics.CreateScope("FileShareCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -97,11 +97,11 @@ namespace Azure.ResourceManager.FileShares
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _fileSharesInterfaceRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, FileShareData.ToRequestContent(data), context);
+                HttpMessage message = _fileSharesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, FileShareData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 FileSharesArmOperation<FileShareResource> operation = new FileSharesArmOperation<FileShareResource>(
                     new FileShareResourceOperationSource(Client),
-                    _fileSharesInterfaceClientDiagnostics,
+                    _fileSharesClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.FileShares
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _fileSharesInterfaceClientDiagnostics.CreateScope("FileShareCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _fileSharesClientDiagnostics.CreateScope("FileShareCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -155,11 +155,11 @@ namespace Azure.ResourceManager.FileShares
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _fileSharesInterfaceRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, FileShareData.ToRequestContent(data), context);
+                HttpMessage message = _fileSharesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, FileShareData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 FileSharesArmOperation<FileShareResource> operation = new FileSharesArmOperation<FileShareResource>(
                     new FileShareResourceOperationSource(Client),
-                    _fileSharesInterfaceClientDiagnostics,
+                    _fileSharesClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.FileShares
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            using DiagnosticScope scope = _fileSharesInterfaceClientDiagnostics.CreateScope("FileShareCollection.Get");
+            using DiagnosticScope scope = _fileSharesClientDiagnostics.CreateScope("FileShareCollection.Get");
             scope.Start();
             try
             {
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.FileShares
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _fileSharesInterfaceRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
+                HttpMessage message = _fileSharesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<FileShareData> response = Response.FromValue(FileShareData.FromResponse(result), result);
                 if (response.Value == null)
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.FileShares
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            using DiagnosticScope scope = _fileSharesInterfaceClientDiagnostics.CreateScope("FileShareCollection.Get");
+            using DiagnosticScope scope = _fileSharesClientDiagnostics.CreateScope("FileShareCollection.Get");
             scope.Start();
             try
             {
@@ -259,7 +259,7 @@ namespace Azure.ResourceManager.FileShares
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _fileSharesInterfaceRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
+                HttpMessage message = _fileSharesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<FileShareData> response = Response.FromValue(FileShareData.FromResponse(result), result);
                 if (response.Value == null)
@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.FileShares
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileSharesInterface.GetByParentAsyncCollectionResultOfT(_fileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FileShareCollection.GetAll"), data => new FileShareResource(Client, data));
+            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileShares.GetByParentAsyncCollectionResultOfT(_fileSharesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FileShareCollection.GetAll"), data => new FileShareResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.FileShares
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FileShareData, FileShareResource>(new FileSharesInterface.GetByParentCollectionResultOfT(_fileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FileShareCollection.GetAll"), data => new FileShareResource(Client, data));
+            return new PageableWrapper<FileShareData, FileShareResource>(new FileShares.GetByParentCollectionResultOfT(_fileSharesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FileShareCollection.GetAll"), data => new FileShareResource(Client, data));
         }
 
         /// <summary>
@@ -356,7 +356,7 @@ namespace Azure.ResourceManager.FileShares
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            using DiagnosticScope scope = _fileSharesInterfaceClientDiagnostics.CreateScope("FileShareCollection.Exists");
+            using DiagnosticScope scope = _fileSharesClientDiagnostics.CreateScope("FileShareCollection.Exists");
             scope.Start();
             try
             {
@@ -364,7 +364,7 @@ namespace Azure.ResourceManager.FileShares
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _fileSharesInterfaceRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
+                HttpMessage message = _fileSharesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<FileShareData> response = default;
@@ -413,7 +413,7 @@ namespace Azure.ResourceManager.FileShares
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            using DiagnosticScope scope = _fileSharesInterfaceClientDiagnostics.CreateScope("FileShareCollection.Exists");
+            using DiagnosticScope scope = _fileSharesClientDiagnostics.CreateScope("FileShareCollection.Exists");
             scope.Start();
             try
             {
@@ -421,7 +421,7 @@ namespace Azure.ResourceManager.FileShares
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _fileSharesInterfaceRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
+                HttpMessage message = _fileSharesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<FileShareData> response = default;
@@ -470,7 +470,7 @@ namespace Azure.ResourceManager.FileShares
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            using DiagnosticScope scope = _fileSharesInterfaceClientDiagnostics.CreateScope("FileShareCollection.GetIfExists");
+            using DiagnosticScope scope = _fileSharesClientDiagnostics.CreateScope("FileShareCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.FileShares
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _fileSharesInterfaceRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
+                HttpMessage message = _fileSharesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<FileShareData> response = default;
@@ -531,7 +531,7 @@ namespace Azure.ResourceManager.FileShares
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            using DiagnosticScope scope = _fileSharesInterfaceClientDiagnostics.CreateScope("FileShareCollection.GetIfExists");
+            using DiagnosticScope scope = _fileSharesClientDiagnostics.CreateScope("FileShareCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -539,7 +539,7 @@ namespace Azure.ResourceManager.FileShares
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _fileSharesInterfaceRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
+                HttpMessage message = _fileSharesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, resourceName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<FileShareData> response = default;

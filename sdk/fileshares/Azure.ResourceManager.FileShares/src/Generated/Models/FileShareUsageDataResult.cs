@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> Response structure for file shares usage in the specified subscription/location. </summary>
     public partial class FileShareUsageDataResult
@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.FileShares.Models
 
         /// <summary> Initializes a new instance of <see cref="FileShareUsageDataResult"/>. </summary>
         /// <param name="properties"> The properties of the file share usage data. </param>
-        internal FileShareUsageDataResult(FileShareUsageDataProperties properties)
+        internal FileShareUsageDataResult(FileShareUsageDataOutput properties)
         {
             Properties = properties;
         }
@@ -26,14 +26,14 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <summary> Initializes a new instance of <see cref="FileShareUsageDataResult"/>. </summary>
         /// <param name="properties"> The properties of the file share usage data. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FileShareUsageDataResult(FileShareUsageDataProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FileShareUsageDataResult(FileShareUsageDataOutput properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties of the file share usage data. </summary>
-        internal FileShareUsageDataProperties Properties { get; }
+        internal FileShareUsageDataOutput Properties { get; }
 
         /// <summary> The number of active file shares. </summary>
         public int LiveSharesFileShareCount

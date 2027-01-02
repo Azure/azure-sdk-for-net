@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             if (Optional.IsDefined(ConfigurationFilter))
             {
                 writer.WritePropertyName("configurationFilter"u8);
-                writer.WriteObjectValue(ConfigurationFilter, options);
+                writer.WriteObjectValue<Models.ConfigurationFilters>(ConfigurationFilter, options);
             }
             if (Optional.IsDefined(CustomerSubscriptionDetails))
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            ConfigurationFilters configurationFilter = default;
+            Models.ConfigurationFilters configurationFilter = default;
             CustomerSubscriptionDetails customerSubscriptionDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())

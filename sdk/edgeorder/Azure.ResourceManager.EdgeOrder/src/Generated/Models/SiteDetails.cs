@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
@@ -18,21 +19,24 @@ namespace Azure.ResourceManager.EdgeOrder.Models
 
         /// <summary> Initializes a new instance of <see cref="SiteDetails"/>. </summary>
         /// <param name="siteId"> Unique Id, Identifying A Site. </param>
-        public SiteDetails(Guid siteId)
+        /// <exception cref="ArgumentNullException"> <paramref name="siteId"/> is null. </exception>
+        public SiteDetails(string siteId)
         {
+            Argument.AssertNotNull(siteId, nameof(siteId));
+
             SiteId = siteId;
         }
 
         /// <summary> Initializes a new instance of <see cref="SiteDetails"/>. </summary>
         /// <param name="siteId"> Unique Id, Identifying A Site. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteDetails(Guid siteId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SiteDetails(string siteId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SiteId = siteId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Unique Id, Identifying A Site. </summary>
-        public Guid SiteId { get; set; }
+        public string SiteId { get; set; }
     }
 }

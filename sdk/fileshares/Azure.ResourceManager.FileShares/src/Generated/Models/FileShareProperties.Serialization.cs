@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> File share properties. </summary>
     public partial class FileShareProperties : IJsonModel<FileShareProperties>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.FileShares.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerFileSharesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_FileSharesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(FileShareProperties)} does not support writing '{options.Format}' format.");
             }
@@ -99,35 +99,35 @@ namespace Azure.ResourceManager.FileShares.Models
                 writer.WritePropertyName("protocol"u8);
                 writer.WriteStringValue(Protocol.Value.ToString());
             }
-            if (Optional.IsDefined(ProvisionedStorageInGiB))
+            if (Optional.IsDefined(ProvisionedStorageGiB))
             {
                 writer.WritePropertyName("provisionedStorageGiB"u8);
-                writer.WriteNumberValue(ProvisionedStorageInGiB.Value);
+                writer.WriteNumberValue(ProvisionedStorageGiB.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(ProvisionedStorageNextAllowedDowngradeOn))
+            if (options.Format != "W" && Optional.IsDefined(ProvisionedStorageNextAllowedDowngrade))
             {
                 writer.WritePropertyName("provisionedStorageNextAllowedDowngrade"u8);
-                writer.WriteStringValue(ProvisionedStorageNextAllowedDowngradeOn.Value, "O");
+                writer.WriteStringValue(ProvisionedStorageNextAllowedDowngrade.Value, "O");
             }
             if (Optional.IsDefined(ProvisionedIOPerSec))
             {
                 writer.WritePropertyName("provisionedIOPerSec"u8);
                 writer.WriteNumberValue(ProvisionedIOPerSec.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(ProvisionedIOPerSecNextAllowedDowngradeOn))
+            if (options.Format != "W" && Optional.IsDefined(ProvisionedIOPerSecNextAllowedDowngrade))
             {
                 writer.WritePropertyName("provisionedIOPerSecNextAllowedDowngrade"u8);
-                writer.WriteStringValue(ProvisionedIOPerSecNextAllowedDowngradeOn.Value, "O");
+                writer.WriteStringValue(ProvisionedIOPerSecNextAllowedDowngrade.Value, "O");
             }
             if (Optional.IsDefined(ProvisionedThroughputMiBPerSec))
             {
                 writer.WritePropertyName("provisionedThroughputMiBPerSec"u8);
                 writer.WriteNumberValue(ProvisionedThroughputMiBPerSec.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(ProvisionedThroughputNextAllowedDowngradeOn))
+            if (options.Format != "W" && Optional.IsDefined(ProvisionedThroughputNextAllowedDowngrade))
             {
                 writer.WritePropertyName("provisionedThroughputNextAllowedDowngrade"u8);
-                writer.WriteStringValue(ProvisionedThroughputNextAllowedDowngradeOn.Value, "O");
+                writer.WriteStringValue(ProvisionedThroughputNextAllowedDowngrade.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(IncludedBurstIOPerSec))
             {
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.FileShares.Models
             {
                 writer.WritePropertyName("privateEndpointConnections"u8);
                 writer.WriteStartArray();
-                foreach (FileSharePrivateEndpointConnectionData item in PrivateEndpointConnections)
+                foreach (FileSharesPrivateEndpointConnectionData item in PrivateEndpointConnections)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -213,22 +213,22 @@ namespace Azure.ResourceManager.FileShares.Models
             }
             string mountName = default;
             string hostName = default;
-            FileShareMediaTier? mediaTier = default;
-            FileShareRedundancyLevel? redundancy = default;
-            FileShareProtocol? protocol = default;
-            int? provisionedStorageInGiB = default;
-            DateTimeOffset? provisionedStorageNextAllowedDowngradeOn = default;
+            MediaTier? mediaTier = default;
+            Redundancy? redundancy = default;
+            Protocol? protocol = default;
+            int? provisionedStorageGiB = default;
+            DateTimeOffset? provisionedStorageNextAllowedDowngrade = default;
             int? provisionedIOPerSec = default;
-            DateTimeOffset? provisionedIOPerSecNextAllowedDowngradeOn = default;
+            DateTimeOffset? provisionedIOPerSecNextAllowedDowngrade = default;
             int? provisionedThroughputMiBPerSec = default;
-            DateTimeOffset? provisionedThroughputNextAllowedDowngradeOn = default;
+            DateTimeOffset? provisionedThroughputNextAllowedDowngrade = default;
             int? includedBurstIOPerSec = default;
             long? maxBurstIOPerSecCredits = default;
             NfsProtocolProperties nfsProtocolProperties = default;
             PublicAccessProperties publicAccessProperties = default;
             FileShareProvisioningState? provisioningState = default;
-            FileSharePublicNetworkAccess? publicNetworkAccess = default;
-            IReadOnlyList<FileSharePrivateEndpointConnectionData> privateEndpointConnections = default;
+            PublicNetworkAccess? publicNetworkAccess = default;
+            IReadOnlyList<FileSharesPrivateEndpointConnectionData> privateEndpointConnections = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    mediaTier = new FileShareMediaTier(prop.Value.GetString());
+                    mediaTier = new MediaTier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("redundancy"u8))
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    redundancy = new FileShareRedundancyLevel(prop.Value.GetString());
+                    redundancy = new Redundancy(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("protocol"u8))
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    protocol = new FileShareProtocol(prop.Value.GetString());
+                    protocol = new Protocol(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("provisionedStorageGiB"u8))
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    provisionedStorageInGiB = prop.Value.GetInt32();
+                    provisionedStorageGiB = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("provisionedStorageNextAllowedDowngrade"u8))
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    provisionedStorageNextAllowedDowngradeOn = prop.Value.GetDateTimeOffset("O");
+                    provisionedStorageNextAllowedDowngrade = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("provisionedIOPerSec"u8))
@@ -302,7 +302,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    provisionedIOPerSecNextAllowedDowngradeOn = prop.Value.GetDateTimeOffset("O");
+                    provisionedIOPerSecNextAllowedDowngrade = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("provisionedThroughputMiBPerSec"u8))
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    provisionedThroughputNextAllowedDowngradeOn = prop.Value.GetDateTimeOffset("O");
+                    provisionedThroughputNextAllowedDowngrade = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("includedBurstIOPerSec"u8))
@@ -374,7 +374,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    publicNetworkAccess = new FileSharePublicNetworkAccess(prop.Value.GetString());
+                    publicNetworkAccess = new PublicNetworkAccess(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("privateEndpointConnections"u8))
@@ -383,10 +383,10 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    List<FileSharePrivateEndpointConnectionData> array = new List<FileSharePrivateEndpointConnectionData>();
+                    List<FileSharesPrivateEndpointConnectionData> array = new List<FileSharesPrivateEndpointConnectionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FileSharePrivateEndpointConnectionData.DeserializeFileSharePrivateEndpointConnectionData(item, options));
+                        array.Add(FileSharesPrivateEndpointConnectionData.DeserializeFileSharesPrivateEndpointConnectionData(item, options));
                     }
                     privateEndpointConnections = array;
                     continue;
@@ -402,19 +402,19 @@ namespace Azure.ResourceManager.FileShares.Models
                 mediaTier,
                 redundancy,
                 protocol,
-                provisionedStorageInGiB,
-                provisionedStorageNextAllowedDowngradeOn,
+                provisionedStorageGiB,
+                provisionedStorageNextAllowedDowngrade,
                 provisionedIOPerSec,
-                provisionedIOPerSecNextAllowedDowngradeOn,
+                provisionedIOPerSecNextAllowedDowngrade,
                 provisionedThroughputMiBPerSec,
-                provisionedThroughputNextAllowedDowngradeOn,
+                provisionedThroughputNextAllowedDowngrade,
                 includedBurstIOPerSec,
                 maxBurstIOPerSecCredits,
                 nfsProtocolProperties,
                 publicAccessProperties,
                 provisioningState,
                 publicNetworkAccess,
-                privateEndpointConnections ?? new ChangeTrackingList<FileSharePrivateEndpointConnectionData>(),
+                privateEndpointConnections ?? new ChangeTrackingList<FileSharesPrivateEndpointConnectionData>(),
                 additionalBinaryDataProperties);
         }
     }

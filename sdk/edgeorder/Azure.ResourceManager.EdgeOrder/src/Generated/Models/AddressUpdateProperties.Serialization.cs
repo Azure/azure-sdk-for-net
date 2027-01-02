@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            EdgeOrderShippingAddress shippingAddress = default;
-            EdgeOrderAddressContactDetails contactDetails = default;
+            ShippingAddress shippingAddress = default;
+            ContactDetails contactDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    shippingAddress = EdgeOrderShippingAddress.DeserializeEdgeOrderShippingAddress(prop.Value, options);
+                    shippingAddress = ShippingAddress.DeserializeShippingAddress(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("contactDetails"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    contactDetails = EdgeOrderAddressContactDetails.DeserializeEdgeOrderAddressContactDetails(prop.Value, options);
+                    contactDetails = ContactDetails.DeserializeContactDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

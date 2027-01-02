@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             if (Optional.IsDefined(DisplayInfo))
             {
                 writer.WritePropertyName("displayInfo"u8);
-                writer.WriteObjectValue(DisplayInfo, options);
+                writer.WriteObjectValue<ProductDisplayInfo>(DisplayInfo, options);
             }
             writer.WritePropertyName("hierarchyInformation"u8);
             writer.WriteObjectValue(HierarchyInformation, options);
@@ -99,12 +99,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             if (options.Format != "W" && Optional.IsDefined(ParentDeviceDetails))
             {
                 writer.WritePropertyName("parentDeviceDetails"u8);
-                writer.WriteObjectValue(ParentDeviceDetails, options);
+                writer.WriteObjectValue<EdgeOrderProductDeviceDetails>(ParentDeviceDetails, options);
             }
             if (Optional.IsDefined(ParentProvisioningDetails))
             {
                 writer.WritePropertyName("parentProvisioningDetails"u8);
-                writer.WriteObjectValue(ParentProvisioningDetails, options);
+                writer.WriteObjectValue<EdgeOrderProvisioningDetails>(ParentProvisioningDetails, options);
             }
             if (Optional.IsCollectionDefined(OptInAdditionalConfigurations))
             {
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 writer.WriteStartArray();
                 foreach (EdgeOrderAdditionalConfiguration item in OptInAdditionalConfigurations)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<EdgeOrderAdditionalConfiguration>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -122,14 +122,14 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 writer.WriteStartArray();
                 foreach (EdgeOrderConfigurationDeviceDetails item in ChildConfigurationDeviceDetails)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<EdgeOrderConfigurationDeviceDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (options.Format != "W" && Optional.IsDefined(TermCommitmentInformation))
             {
                 writer.WritePropertyName("termCommitmentInformation"u8);
-                writer.WriteObjectValue(TermCommitmentInformation, options);
+                writer.WriteObjectValue<EdgeOrderTermCommitmentInformation>(TermCommitmentInformation, options);
             }
             if (options.Format != "W" && Optional.IsDefined(Count))
             {

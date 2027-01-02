@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> Request structure for file share provisioning parameters recommendation API. </summary>
     public partial class FileShareProvisioningRecommendationContent : IJsonModel<FileShareProvisioningRecommendationContent>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.FileShares.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerFileSharesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_FileSharesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(FileShareProvisioningRecommendationContent)} does not support writing '{options.Format}' format.");
             }
@@ -134,13 +134,13 @@ namespace Azure.ResourceManager.FileShares.Models
             {
                 return null;
             }
-            FileShareProvisioningRecommendationInputProperties properties = default;
+            FileShareProvisioningRecommendationInput properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = FileShareProvisioningRecommendationInputProperties.DeserializeFileShareProvisioningRecommendationInputProperties(prop.Value, options);
+                    properties = FileShareProvisioningRecommendationInput.DeserializeFileShareProvisioningRecommendationInput(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

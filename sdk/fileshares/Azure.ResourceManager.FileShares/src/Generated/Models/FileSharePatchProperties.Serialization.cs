@@ -9,7 +9,8 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
+using Azure.ResourceManager._FileShares.Models;
 
 namespace Azure.ResourceManager.FileShares.Models
 {
@@ -40,7 +41,7 @@ namespace Azure.ResourceManager.FileShares.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerFileSharesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_FileSharesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(FileSharePatchProperties)} does not support writing '{options.Format}' format.");
             }
@@ -74,10 +75,10 @@ namespace Azure.ResourceManager.FileShares.Models
             {
                 throw new FormatException($"The model {nameof(FileSharePatchProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ProvisionedStorageInGiB))
+            if (Optional.IsDefined(ProvisionedStorageGiB))
             {
                 writer.WritePropertyName("provisionedStorageGiB"u8);
-                writer.WriteNumberValue(ProvisionedStorageInGiB.Value);
+                writer.WriteNumberValue(ProvisionedStorageGiB.Value);
             }
             if (Optional.IsDefined(ProvisionedIOPerSec))
             {
@@ -92,7 +93,7 @@ namespace Azure.ResourceManager.FileShares.Models
             if (Optional.IsDefined(NfsProtocolProperties))
             {
                 writer.WritePropertyName("nfsProtocolProperties"u8);
-                writer.WriteObjectValue(NfsProtocolProperties, options);
+                writer.WriteObjectValue<Models.NfsProtocolProperties>(NfsProtocolProperties, options);
             }
             if (Optional.IsDefined(PublicAccessProperties))
             {
@@ -146,10 +147,10 @@ namespace Azure.ResourceManager.FileShares.Models
             {
                 return null;
             }
-            int? provisionedStorageInGiB = default;
+            int? provisionedStorageGiB = default;
             int? provisionedIOPerSec = default;
             int? provisionedThroughputMiBPerSec = default;
-            NfsProtocolProperties nfsProtocolProperties = default;
+            Models.NfsProtocolProperties nfsProtocolProperties = default;
             PublicAccessProperties publicAccessProperties = default;
             FileSharePublicNetworkAccess? publicNetworkAccess = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -161,7 +162,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    provisionedStorageInGiB = prop.Value.GetInt32();
+                    provisionedStorageGiB = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("provisionedIOPerSec"u8))
@@ -188,7 +189,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     {
                         continue;
                     }
-                    nfsProtocolProperties = NfsProtocolProperties.DeserializeNfsProtocolProperties(prop.Value, options);
+                    nfsProtocolProperties = Models.NfsProtocolProperties.DeserializeNfsProtocolProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("publicAccessProperties"u8))
@@ -215,7 +216,7 @@ namespace Azure.ResourceManager.FileShares.Models
                 }
             }
             return new FileSharePatchProperties(
-                provisionedStorageInGiB,
+                provisionedStorageGiB,
                 provisionedIOPerSec,
                 provisionedThroughputMiBPerSec,
                 nfsProtocolProperties,

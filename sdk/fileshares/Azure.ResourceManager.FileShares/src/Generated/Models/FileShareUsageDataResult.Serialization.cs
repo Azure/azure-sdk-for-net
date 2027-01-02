@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> Response structure for file shares usage in the specified subscription/location. </summary>
     public partial class FileShareUsageDataResult : IJsonModel<FileShareUsageDataResult>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.FileShares.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerFileSharesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_FileSharesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(FileShareUsageDataResult)} does not support writing '{options.Format}' format.");
             }
@@ -131,13 +131,13 @@ namespace Azure.ResourceManager.FileShares.Models
             {
                 return null;
             }
-            FileShareUsageDataProperties properties = default;
+            FileShareUsageDataOutput properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = FileShareUsageDataProperties.DeserializeFileShareUsageDataProperties(prop.Value, options);
+                    properties = FileShareUsageDataOutput.DeserializeFileShareUsageDataOutput(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

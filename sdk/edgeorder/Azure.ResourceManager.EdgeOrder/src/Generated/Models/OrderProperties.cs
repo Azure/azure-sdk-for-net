@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
@@ -19,10 +18,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="OrderProperties"/>. </summary>
-        public OrderProperties()
+        internal OrderProperties()
         {
-            OrderItemIds = new ChangeTrackingList<ResourceIdentifier>();
-            OrderStageHistory = new ChangeTrackingList<EdgeOrderStageDetails>();
+            OrderItemIds = new ChangeTrackingList<string>();
+            OrderStageHistory = new ChangeTrackingList<StageDetails>();
         }
 
         /// <summary> Initializes a new instance of <see cref="OrderProperties"/>. </summary>
@@ -31,7 +30,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="orderStageHistory"> Order status history. </param>
         /// <param name="orderMode"> Order mode. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OrderProperties(IReadOnlyList<ResourceIdentifier> orderItemIds, EdgeOrderStageDetails currentStage, IReadOnlyList<EdgeOrderStageDetails> orderStageHistory, EdgeOrderOrderMode? orderMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OrderProperties(IReadOnlyList<string> orderItemIds, StageDetails currentStage, IReadOnlyList<StageDetails> orderStageHistory, OrderMode? orderMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OrderItemIds = orderItemIds;
             CurrentStage = currentStage;
@@ -41,15 +40,15 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> List of order item ARM Ids which are part of an order. </summary>
-        public IReadOnlyList<ResourceIdentifier> OrderItemIds { get; } = new ChangeTrackingList<ResourceIdentifier>();
+        public IReadOnlyList<string> OrderItemIds { get; } = new ChangeTrackingList<string>();
 
         /// <summary> Order current status. </summary>
-        public EdgeOrderStageDetails CurrentStage { get; }
+        public StageDetails CurrentStage { get; }
 
         /// <summary> Order status history. </summary>
-        public IReadOnlyList<EdgeOrderStageDetails> OrderStageHistory { get; } = new ChangeTrackingList<EdgeOrderStageDetails>();
+        public IReadOnlyList<StageDetails> OrderStageHistory { get; } = new ChangeTrackingList<StageDetails>();
 
         /// <summary> Order mode. </summary>
-        public EdgeOrderOrderMode? OrderMode { get; }
+        public OrderMode? OrderMode { get; }
     }
 }

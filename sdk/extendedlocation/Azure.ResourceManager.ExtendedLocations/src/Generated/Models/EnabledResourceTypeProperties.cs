@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.ExtendedLocations;
 
 namespace Azure.ResourceManager.ExtendedLocations.Models
@@ -19,9 +18,9 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="EnabledResourceTypeProperties"/>. </summary>
-        public EnabledResourceTypeProperties()
+        internal EnabledResourceTypeProperties()
         {
-            TypesMetadata = new ChangeTrackingList<CustomLocationEnabledResourceTypeMetadata>();
+            TypesMetadata = new ChangeTrackingList<EnabledResourceTypePropertiesTypesMetadataItem>();
         }
 
         /// <summary> Initializes a new instance of <see cref="EnabledResourceTypeProperties"/>. </summary>
@@ -29,7 +28,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="extensionType"> Cluster Extension Type. </param>
         /// <param name="typesMetadata"> Metadata of the Resource Type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EnabledResourceTypeProperties(ResourceIdentifier clusterExtensionId, string extensionType, IList<CustomLocationEnabledResourceTypeMetadata> typesMetadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EnabledResourceTypeProperties(string clusterExtensionId, string extensionType, IList<EnabledResourceTypePropertiesTypesMetadataItem> typesMetadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ClusterExtensionId = clusterExtensionId;
             ExtensionType = extensionType;
@@ -38,12 +37,12 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         }
 
         /// <summary> Cluster Extension ID. </summary>
-        public ResourceIdentifier ClusterExtensionId { get; set; }
+        public string ClusterExtensionId { get; }
 
         /// <summary> Cluster Extension Type. </summary>
-        public string ExtensionType { get; set; }
+        public string ExtensionType { get; }
 
         /// <summary> Metadata of the Resource Type. </summary>
-        public IList<CustomLocationEnabledResourceTypeMetadata> TypesMetadata { get; } = new ChangeTrackingList<CustomLocationEnabledResourceTypeMetadata>();
+        public IList<EnabledResourceTypePropertiesTypesMetadataItem> TypesMetadata { get; } = new ChangeTrackingList<EnabledResourceTypePropertiesTypesMetadataItem>();
     }
 }

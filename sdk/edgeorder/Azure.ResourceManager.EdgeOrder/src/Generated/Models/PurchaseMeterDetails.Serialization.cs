@@ -14,11 +14,11 @@ using Azure.ResourceManager.EdgeOrder;
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
     /// <summary> Billing type Purchase meter details. </summary>
-    public partial class PurchaseMeterDetails : EdgeOrderProductMeterDetails, IJsonModel<PurchaseMeterDetails>
+    public partial class PurchaseMeterDetails : MeterDetails, IJsonModel<PurchaseMeterDetails>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override EdgeOrderProductMeterDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override MeterDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<PurchaseMeterDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override EdgeOrderProductMeterDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override MeterDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<PurchaseMeterDetails>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             }
             BillingType billingType = default;
             double? multiplier = default;
-            EdgeOrderProductChargingType? chargingType = default;
+            ChargingType? chargingType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string productId = default;
             string skuId = default;
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    chargingType = new EdgeOrderProductChargingType(prop.Value.GetString());
+                    chargingType = new ChargingType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("productId"u8))

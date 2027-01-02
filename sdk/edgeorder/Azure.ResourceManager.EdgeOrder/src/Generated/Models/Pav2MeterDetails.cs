@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
     /// <summary> Billing type PAV2 meter details. </summary>
-    public partial class Pav2MeterDetails : EdgeOrderProductMeterDetails
+    public partial class Pav2MeterDetails : MeterDetails
     {
         /// <summary> Initializes a new instance of <see cref="Pav2MeterDetails"/>. </summary>
         internal Pav2MeterDetails() : base(BillingType.Pav2)
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="chargingType"> Charging type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="meterGuid"> Validation status of requested data center and transport. </param>
-        internal Pav2MeterDetails(BillingType billingType, double? multiplier, EdgeOrderProductChargingType? chargingType, IDictionary<string, BinaryData> additionalBinaryDataProperties, Guid? meterGuid) : base(billingType, multiplier, chargingType, additionalBinaryDataProperties)
+        internal Pav2MeterDetails(BillingType billingType, double? multiplier, ChargingType? chargingType, IDictionary<string, BinaryData> additionalBinaryDataProperties, Guid? meterGuid) : base(billingType, multiplier, chargingType, additionalBinaryDataProperties)
         {
             MeterGuid = meterGuid;
         }

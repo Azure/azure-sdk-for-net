@@ -12,17 +12,17 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.FileShares;
-using Azure.ResourceManager.FileShares.Models;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._FileShares;
+using Azure.ResourceManager._FileShares.Models;
 
-namespace Azure.ResourceManager.FileShares.Mocking
+namespace Azure.ResourceManager._FileShares.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableFileSharesSubscriptionResource : ArmResource
     {
-        private ClientDiagnostics _fileSharesInterfaceClientDiagnostics;
-        private FileSharesInterface _fileSharesInterfaceRestClient;
+        private ClientDiagnostics _fileSharesClientDiagnostics;
+        private FileShares _fileSharesRestClient;
         private ClientDiagnostics _informationalOperationsClientDiagnostics;
         private InformationalOperations _informationalOperationsRestClient;
 
@@ -38,17 +38,17 @@ namespace Azure.ResourceManager.FileShares.Mocking
         {
         }
 
-        private ClientDiagnostics FileSharesInterfaceClientDiagnostics => _fileSharesInterfaceClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.FileShares.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics FileSharesClientDiagnostics => _fileSharesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager._FileShares.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private FileSharesInterface FileSharesInterfaceRestClient => _fileSharesInterfaceRestClient ??= new FileSharesInterface(
-            FileSharesInterfaceClientDiagnostics,
+        private FileShares FileSharesRestClient => _fileSharesRestClient ??= new FileShares(
+            FileSharesClientDiagnostics,
             Pipeline,
             Diagnostics.ApplicationId,
             Endpoint,
             "2026-06-01",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
-        private ClientDiagnostics InformationalOperationsClientDiagnostics => _informationalOperationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.FileShares.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics InformationalOperationsClientDiagnostics => _informationalOperationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager._FileShares.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
         private InformationalOperations InformationalOperationsRestClient => _informationalOperationsRestClient ??= new InformationalOperations(InformationalOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-06-01");
 
@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.FileShares.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileSharesInterface.GetBySubscriptionAsyncCollectionResultOfT(FileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFileSharesSubscriptionResource.GetFileShares"), data => new FileShareResource(Client, data));
+            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileShares.GetBySubscriptionAsyncCollectionResultOfT(FileSharesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFileSharesSubscriptionResource.GetFileShares"), data => new FileShareResource(Client, data));
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.FileShares.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FileShareData, FileShareResource>(new FileSharesInterface.GetBySubscriptionCollectionResultOfT(FileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFileSharesSubscriptionResource.GetFileShares"), data => new FileShareResource(Client, data));
+            return new PageableWrapper<FileShareData, FileShareResource>(new FileShares.GetBySubscriptionCollectionResultOfT(FileSharesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFileSharesSubscriptionResource.GetFileShares"), data => new FileShareResource(Client, data));
         }
 
         /// <summary>
@@ -129,11 +129,11 @@ namespace Azure.ResourceManager.FileShares.Mocking
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<FileShareNameAvailabilityResult>> CheckFileShareNameAvailabilityAsync(AzureLocation location, FileShareNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(AzureLocation location, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = FileSharesInterfaceClientDiagnostics.CreateScope("MockableFileSharesSubscriptionResource.CheckFileShareNameAvailability");
+            using DiagnosticScope scope = FileSharesClientDiagnostics.CreateScope("MockableFileSharesSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -141,9 +141,9 @@ namespace Azure.ResourceManager.FileShares.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = FileSharesInterfaceRestClient.CreateCheckFileShareNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, FileShareNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = FileSharesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<FileShareNameAvailabilityResult> response = Response.FromValue(FileShareNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -178,11 +178,11 @@ namespace Azure.ResourceManager.FileShares.Mocking
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<FileShareNameAvailabilityResult> CheckFileShareNameAvailability(AzureLocation location, FileShareNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(AzureLocation location, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = FileSharesInterfaceClientDiagnostics.CreateScope("MockableFileSharesSubscriptionResource.CheckFileShareNameAvailability");
+            using DiagnosticScope scope = FileSharesClientDiagnostics.CreateScope("MockableFileSharesSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -190,9 +190,9 @@ namespace Azure.ResourceManager.FileShares.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = FileSharesInterfaceRestClient.CreateCheckFileShareNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, FileShareNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = FileSharesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<FileShareNameAvailabilityResult> response = Response.FromValue(FileShareNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

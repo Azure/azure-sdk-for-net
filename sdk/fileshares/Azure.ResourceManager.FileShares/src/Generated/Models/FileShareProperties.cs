@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> File share properties. </summary>
     public partial class FileShareProperties
@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <summary> Initializes a new instance of <see cref="FileShareProperties"/>. </summary>
         public FileShareProperties()
         {
-            PrivateEndpointConnections = new ChangeTrackingList<FileSharePrivateEndpointConnectionData>();
+            PrivateEndpointConnections = new ChangeTrackingList<FileSharesPrivateEndpointConnectionData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="FileShareProperties"/>. </summary>
@@ -29,12 +29,12 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="mediaTier"> The storage media tier of the file share. </param>
         /// <param name="redundancy"> The chosen redundancy level of the file share. </param>
         /// <param name="protocol"> The file sharing protocol for this file share. </param>
-        /// <param name="provisionedStorageInGiB"> The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file share's bill is the provisioned storage, regardless of the amount of used storage. </param>
-        /// <param name="provisionedStorageNextAllowedDowngradeOn"> A date/time value that specifies when the provisioned storage for the file share is permitted to be reduced. </param>
+        /// <param name="provisionedStorageGiB"> The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file share's bill is the provisioned storage, regardless of the amount of used storage. </param>
+        /// <param name="provisionedStorageNextAllowedDowngrade"> A date/time value that specifies when the provisioned storage for the file share is permitted to be reduced. </param>
         /// <param name="provisionedIOPerSec"> The provisioned IO / sec of the share. </param>
-        /// <param name="provisionedIOPerSecNextAllowedDowngradeOn"> A date/time value that specifies when the provisioned IOPS for the file share is permitted to be reduced. </param>
+        /// <param name="provisionedIOPerSecNextAllowedDowngrade"> A date/time value that specifies when the provisioned IOPS for the file share is permitted to be reduced. </param>
         /// <param name="provisionedThroughputMiBPerSec"> The provisioned throughput / sec of the share. </param>
-        /// <param name="provisionedThroughputNextAllowedDowngradeOn"> A date/time value that specifies when the provisioned throughput for the file share is permitted to be reduced. </param>
+        /// <param name="provisionedThroughputNextAllowedDowngrade"> A date/time value that specifies when the provisioned throughput for the file share is permitted to be reduced. </param>
         /// <param name="includedBurstIOPerSec"> Burst IOPS are extra buffer IOPS enabling you to consume more than your provisioned IOPS for a short period of time, depending on the burst credits available for your share. </param>
         /// <param name="maxBurstIOPerSecCredits"> Max burst IOPS credits shows the maximum number of burst credits the share can have at the current IOPS provisioning level. </param>
         /// <param name="nfsProtocolProperties"> Protocol settings specific NFS. </param>
@@ -43,19 +43,19 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="publicNetworkAccess"> Gets or sets allow or disallow public network access to azure managed file share. </param>
         /// <param name="privateEndpointConnections"> The list of associated private endpoint connections. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FileShareProperties(string mountName, string hostName, FileShareMediaTier? mediaTier, FileShareRedundancyLevel? redundancy, FileShareProtocol? protocol, int? provisionedStorageInGiB, DateTimeOffset? provisionedStorageNextAllowedDowngradeOn, int? provisionedIOPerSec, DateTimeOffset? provisionedIOPerSecNextAllowedDowngradeOn, int? provisionedThroughputMiBPerSec, DateTimeOffset? provisionedThroughputNextAllowedDowngradeOn, int? includedBurstIOPerSec, long? maxBurstIOPerSecCredits, NfsProtocolProperties nfsProtocolProperties, PublicAccessProperties publicAccessProperties, FileShareProvisioningState? provisioningState, FileSharePublicNetworkAccess? publicNetworkAccess, IReadOnlyList<FileSharePrivateEndpointConnectionData> privateEndpointConnections, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FileShareProperties(string mountName, string hostName, MediaTier? mediaTier, Redundancy? redundancy, Protocol? protocol, int? provisionedStorageGiB, DateTimeOffset? provisionedStorageNextAllowedDowngrade, int? provisionedIOPerSec, DateTimeOffset? provisionedIOPerSecNextAllowedDowngrade, int? provisionedThroughputMiBPerSec, DateTimeOffset? provisionedThroughputNextAllowedDowngrade, int? includedBurstIOPerSec, long? maxBurstIOPerSecCredits, NfsProtocolProperties nfsProtocolProperties, PublicAccessProperties publicAccessProperties, FileShareProvisioningState? provisioningState, PublicNetworkAccess? publicNetworkAccess, IReadOnlyList<FileSharesPrivateEndpointConnectionData> privateEndpointConnections, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MountName = mountName;
             HostName = hostName;
             MediaTier = mediaTier;
             Redundancy = redundancy;
             Protocol = protocol;
-            ProvisionedStorageInGiB = provisionedStorageInGiB;
-            ProvisionedStorageNextAllowedDowngradeOn = provisionedStorageNextAllowedDowngradeOn;
+            ProvisionedStorageGiB = provisionedStorageGiB;
+            ProvisionedStorageNextAllowedDowngrade = provisionedStorageNextAllowedDowngrade;
             ProvisionedIOPerSec = provisionedIOPerSec;
-            ProvisionedIOPerSecNextAllowedDowngradeOn = provisionedIOPerSecNextAllowedDowngradeOn;
+            ProvisionedIOPerSecNextAllowedDowngrade = provisionedIOPerSecNextAllowedDowngrade;
             ProvisionedThroughputMiBPerSec = provisionedThroughputMiBPerSec;
-            ProvisionedThroughputNextAllowedDowngradeOn = provisionedThroughputNextAllowedDowngradeOn;
+            ProvisionedThroughputNextAllowedDowngrade = provisionedThroughputNextAllowedDowngrade;
             IncludedBurstIOPerSec = includedBurstIOPerSec;
             MaxBurstIOPerSecCredits = maxBurstIOPerSecCredits;
             NfsProtocolProperties = nfsProtocolProperties;
@@ -73,31 +73,31 @@ namespace Azure.ResourceManager.FileShares.Models
         public string HostName { get; }
 
         /// <summary> The storage media tier of the file share. </summary>
-        public FileShareMediaTier? MediaTier { get; set; }
+        public MediaTier? MediaTier { get; set; }
 
         /// <summary> The chosen redundancy level of the file share. </summary>
-        public FileShareRedundancyLevel? Redundancy { get; set; }
+        public Redundancy? Redundancy { get; set; }
 
         /// <summary> The file sharing protocol for this file share. </summary>
-        public FileShareProtocol? Protocol { get; set; }
+        public Protocol? Protocol { get; set; }
 
         /// <summary> The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file share's bill is the provisioned storage, regardless of the amount of used storage. </summary>
-        public int? ProvisionedStorageInGiB { get; set; }
+        public int? ProvisionedStorageGiB { get; set; }
 
         /// <summary> A date/time value that specifies when the provisioned storage for the file share is permitted to be reduced. </summary>
-        public DateTimeOffset? ProvisionedStorageNextAllowedDowngradeOn { get; }
+        public DateTimeOffset? ProvisionedStorageNextAllowedDowngrade { get; }
 
         /// <summary> The provisioned IO / sec of the share. </summary>
         public int? ProvisionedIOPerSec { get; set; }
 
         /// <summary> A date/time value that specifies when the provisioned IOPS for the file share is permitted to be reduced. </summary>
-        public DateTimeOffset? ProvisionedIOPerSecNextAllowedDowngradeOn { get; }
+        public DateTimeOffset? ProvisionedIOPerSecNextAllowedDowngrade { get; }
 
         /// <summary> The provisioned throughput / sec of the share. </summary>
         public int? ProvisionedThroughputMiBPerSec { get; set; }
 
         /// <summary> A date/time value that specifies when the provisioned throughput for the file share is permitted to be reduced. </summary>
-        public DateTimeOffset? ProvisionedThroughputNextAllowedDowngradeOn { get; }
+        public DateTimeOffset? ProvisionedThroughputNextAllowedDowngrade { get; }
 
         /// <summary> Burst IOPS are extra buffer IOPS enabling you to consume more than your provisioned IOPS for a short period of time, depending on the burst credits available for your share. </summary>
         public int? IncludedBurstIOPerSec { get; }
@@ -115,10 +115,10 @@ namespace Azure.ResourceManager.FileShares.Models
         public FileShareProvisioningState? ProvisioningState { get; }
 
         /// <summary> Gets or sets allow or disallow public network access to azure managed file share. </summary>
-        public FileSharePublicNetworkAccess? PublicNetworkAccess { get; set; }
+        public PublicNetworkAccess? PublicNetworkAccess { get; set; }
 
         /// <summary> The list of associated private endpoint connections. </summary>
-        public IReadOnlyList<FileSharePrivateEndpointConnectionData> PrivateEndpointConnections { get; }
+        public IReadOnlyList<FileSharesPrivateEndpointConnectionData> PrivateEndpointConnections { get; }
 
         /// <summary> The allowed set of subnets when access is restricted. </summary>
         public IList<string> PublicAccessAllowedSubnets

@@ -21,7 +21,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
     [ModelReaderWriterBuildable(typeof(ReceiveResult))]
     [ModelReaderWriterBuildable(typeof(RejectResult))]
     [ModelReaderWriterBuildable(typeof(ReleaseResult))]
-    [ModelReaderWriterBuildable(typeof(RenewLocksResult))]
+    [ModelReaderWriterBuildable(typeof(RenewCloudEventLocksResult))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     public partial class AzureMessagingEventGridNamespacesContext : ModelReaderWriterContext
     {

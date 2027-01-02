@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="notificationEmailList"> Additional notification email list. </param>
         /// <param name="orderItemDetails"> Represents order item details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OrderItemUpdateProperties(EdgeOrderItemAddressProperties forwardAddress, OrderItemPreferences preferences, IList<string> notificationEmailList, EdgeOrderItemDetailsPatch orderItemDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OrderItemUpdateProperties(AddressProperties forwardAddress, Preferences preferences, IList<string> notificationEmailList, OrderItemDetailsUpdateParameter orderItemDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ForwardAddress = forwardAddress;
             Preferences = preferences;
@@ -39,15 +39,15 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Updates forward shipping address and contact details. </summary>
-        public EdgeOrderItemAddressProperties ForwardAddress { get; set; }
+        public AddressProperties ForwardAddress { get; set; }
 
         /// <summary> Customer preference. </summary>
-        public OrderItemPreferences Preferences { get; set; }
+        public Preferences Preferences { get; set; }
 
         /// <summary> Additional notification email list. </summary>
         public IList<string> NotificationEmailList { get; } = new ChangeTrackingList<string>();
 
         /// <summary> Represents order item details. </summary>
-        public EdgeOrderItemDetailsPatch OrderItemDetails { get; set; }
+        public OrderItemDetailsUpdateParameter OrderItemDetails { get; set; }
     }
 }

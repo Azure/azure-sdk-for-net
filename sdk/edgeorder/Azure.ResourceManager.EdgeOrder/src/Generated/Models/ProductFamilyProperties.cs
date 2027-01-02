@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         internal ProductFamilyProperties()
         {
             ProductLines = new ChangeTrackingList<ProductLine>();
-            ResourceProviderDetailsList = new ChangeTrackingList<ResourceProviderDetails>();
+            ResourceProviderDetails = new ChangeTrackingList<ResourceProviderDetails>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProductFamilyProperties"/>. </summary>
@@ -32,17 +32,17 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="filterableProperties"> List of filters supported for a product. </param>
         /// <param name="productLines"> List of product lines supported in the product family. </param>
-        /// <param name="resourceProviderDetailsList"> Contains details related to resource provider. </param>
-        internal ProductFamilyProperties(string displayName, ProductDescription description, IReadOnlyList<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, EdgeOrderFulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<FilterableProperty> filterableProperties, IReadOnlyList<ProductLine> productLines, IList<ResourceProviderDetails> resourceProviderDetailsList) : base(displayName, description, imageInformation, costInformation, availabilityInformation, hierarchyInformation, fulfilledBy, additionalBinaryDataProperties, filterableProperties)
+        /// <param name="resourceProviderDetails"> Contains details related to resource provider. </param>
+        internal ProductFamilyProperties(string displayName, Description description, IReadOnlyList<ImageInformation> imageInformation, CostInformation costInformation, AvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, FulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<FilterableProperty> filterableProperties, IReadOnlyList<ProductLine> productLines, IList<ResourceProviderDetails> resourceProviderDetails) : base(displayName, description, imageInformation, costInformation, availabilityInformation, hierarchyInformation, fulfilledBy, additionalBinaryDataProperties, filterableProperties)
         {
             ProductLines = productLines;
-            ResourceProviderDetailsList = resourceProviderDetailsList;
+            ResourceProviderDetails = resourceProviderDetails;
         }
 
         /// <summary> List of product lines supported in the product family. </summary>
         public IReadOnlyList<ProductLine> ProductLines { get; } = new ChangeTrackingList<ProductLine>();
 
         /// <summary> Contains details related to resource provider. </summary>
-        public IList<ResourceProviderDetails> ResourceProviderDetailsList { get; } = new ChangeTrackingList<ResourceProviderDetails>();
+        public IList<ResourceProviderDetails> ResourceProviderDetails { get; } = new ChangeTrackingList<ResourceProviderDetails>();
     }
 }

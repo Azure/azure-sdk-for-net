@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            EdgeOrderProvisioningDetails parentProvisioningDetails = default;
+            ProvisioningDetails parentProvisioningDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    parentProvisioningDetails = EdgeOrderProvisioningDetails.DeserializeEdgeOrderProvisioningDetails(prop.Value, options);
+                    parentProvisioningDetails = ProvisioningDetails.DeserializeProvisioningDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

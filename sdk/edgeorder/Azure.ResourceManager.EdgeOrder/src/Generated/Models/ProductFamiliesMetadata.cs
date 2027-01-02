@@ -7,10 +7,11 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
-    /// <summary> Product families metadata details. </summary>
+    /// <summary> Holds details about product family metadata. </summary>
     public partial class ProductFamiliesMetadata
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -19,108 +20,24 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Initializes a new instance of <see cref="ProductFamiliesMetadata"/>. </summary>
         internal ProductFamiliesMetadata()
         {
+            Value = new ChangeTrackingList<ProductFamiliesMetadataDetails>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProductFamiliesMetadata"/>. </summary>
-        /// <param name="properties"> Product family properties. </param>
+        /// <param name="value"> The ProductFamiliesMetadataDetails items on this page. </param>
+        /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProductFamiliesMetadata(ProductFamilyProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProductFamiliesMetadata(IReadOnlyList<ProductFamiliesMetadataDetails> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Properties = properties;
+            Value = value;
+            NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Product family properties. </summary>
-        internal ProductFamilyProperties Properties { get; }
+        /// <summary> The ProductFamiliesMetadataDetails items on this page. </summary>
+        public IReadOnlyList<ProductFamiliesMetadataDetails> Value { get; }
 
-        /// <summary> Display Name for the product system. </summary>
-        public string DisplayName
-        {
-            get
-            {
-                return Properties is null ? default : Properties.DisplayName;
-            }
-        }
-
-        /// <summary> Description related to the product system. </summary>
-        public ProductDescription Description
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Description;
-            }
-        }
-
-        /// <summary> Image information for the product system. </summary>
-        public IReadOnlyList<EdgeOrderProductImageInformation> ImageInformation
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ImageInformation;
-            }
-        }
-
-        /// <summary> Cost information for the product system. </summary>
-        public EdgeOrderProductCostInformation CostInformation
-        {
-            get
-            {
-                return Properties is null ? default : Properties.CostInformation;
-            }
-        }
-
-        /// <summary> Availability information of the product system. </summary>
-        public ProductAvailabilityInformation AvailabilityInformation
-        {
-            get
-            {
-                return Properties is null ? default : Properties.AvailabilityInformation;
-            }
-        }
-
-        /// <summary> Hierarchy information of a product. </summary>
-        public HierarchyInformation HierarchyInformation
-        {
-            get
-            {
-                return Properties is null ? default : Properties.HierarchyInformation;
-            }
-        }
-
-        /// <summary> The entity responsible for fulfillment of the item at the given hierarchy level. </summary>
-        public EdgeOrderFulfillmentType? FulfilledBy
-        {
-            get
-            {
-                return Properties is null ? default : Properties.FulfilledBy;
-            }
-        }
-
-        /// <summary> List of filters supported for a product. </summary>
-        public IReadOnlyList<FilterableProperty> FilterableProperties
-        {
-            get
-            {
-                return Properties is null ? default : Properties.FilterableProperties;
-            }
-        }
-
-        /// <summary> List of product lines supported in the product family. </summary>
-        public IReadOnlyList<ProductLine> ProductLines
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ProductLines;
-            }
-        }
-
-        /// <summary> Contains details related to resource provider. </summary>
-        public IList<ResourceProviderDetails> ResourceProviderDetailsList
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ResourceProviderDetailsList;
-            }
-        }
+        /// <summary> The link to the next page of items. </summary>
+        public Uri NextLink { get; }
     }
 }
