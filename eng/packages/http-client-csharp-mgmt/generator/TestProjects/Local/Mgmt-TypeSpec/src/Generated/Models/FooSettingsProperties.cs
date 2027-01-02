@@ -16,6 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FooSettingsPropertiesMetaData _flattenedMetaData;
+        private bool _hasFlattenedMetaData;
 
         /// <summary> Initializes a new instance of <see cref="FooSettingsProperties"/>. </summary>
         /// <param name="marketplace"> Marketplace details of the resource. </param>
@@ -63,9 +65,24 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         [WirePath("accessControlEnabled")]
         public bool? AccessControlEnabled { get; set; }
 
-        /// <summary> Gets the MetaData. </summary>
+        /// <summary> Gets or sets the MetaData. </summary>
         [WirePath("metaData")]
-        internal FooSettingsPropertiesMetaData MetaData { get; }
+        internal FooSettingsPropertiesMetaData MetaData
+        {
+            get
+            {
+                if (_hasFlattenedMetaData || _flattenedMetaData is not null && _flattenedMetaData.MetaDatas is not null && Optional.IsCollectionDefined(_flattenedMetaData.MetaDatas))
+                {
+                    return _flattenedMetaData;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedMetaData = value;
+                _hasFlattenedMetaData = value is not null;
+            }
+        }
 
         /// <summary> Gets the MetaDatas. </summary>
         [WirePath("metaData.metaDatas")]
@@ -73,7 +90,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                return MetaData is null ? default : MetaData.MetaDatas;
+                _flattenedMetaData ??= new FooSettingsPropertiesMetaData();
+                return _flattenedMetaData.MetaDatas;
             }
         }
     }

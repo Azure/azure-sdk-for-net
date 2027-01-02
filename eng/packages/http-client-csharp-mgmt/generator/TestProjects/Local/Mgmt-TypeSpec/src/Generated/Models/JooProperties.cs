@@ -16,6 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Prediction _flattenedPrediction;
+        private bool _hasFlattenedPrediction;
 
         /// <summary> Initializes a new instance of <see cref="JooProperties"/>. </summary>
         /// <param name="name"></param>
@@ -42,9 +44,24 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         [WirePath("name")]
         public string Name { get; set; }
 
-        /// <summary> Gets the Prediction. </summary>
+        /// <summary> Gets or sets the Prediction. </summary>
         [WirePath("prediction")]
-        internal Prediction Prediction { get; }
+        internal Prediction Prediction
+        {
+            get
+            {
+                if (_hasFlattenedPrediction || _flattenedPrediction is not null && _flattenedPrediction.PredictionInputHistoricalData is not null && Optional.IsCollectionDefined(_flattenedPrediction.PredictionInputHistoricalData))
+                {
+                    return _flattenedPrediction;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedPrediction = value;
+                _hasFlattenedPrediction = value is not null;
+            }
+        }
 
         /// <summary> Gets the HistoricalData. </summary>
         [WirePath("prediction.predictionInput.historicalData")]
@@ -52,7 +69,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                return Prediction is null ? default : Prediction.PredictionInputHistoricalData;
+                _flattenedPrediction ??= new Prediction();
+                return _flattenedPrediction.PredictionInputHistoricalData;
             }
         }
     }
