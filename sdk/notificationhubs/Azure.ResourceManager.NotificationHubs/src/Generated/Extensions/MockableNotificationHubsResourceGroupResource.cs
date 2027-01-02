@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
         {
         }
 
-        /// <summary> Gets a collection of NotificationHubNamespaces in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of NotificationHubNamespaces and their operations over a NotificationHubNamespaceResource. </returns>
-        public virtual NotificationHubNamespaceCollection GetNotificationHubNamespaces()
+        /// <summary> Gets a collection of NamespaceResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of NamespaceResources and their operations over a NamespaceResource. </returns>
+        public virtual NamespaceResourceCollection GetNamespaceResources()
         {
-            return GetCachedClient(client => new NotificationHubNamespaceCollection(client, Id));
+            return GetCachedClient(client => new NamespaceResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="namespaceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="namespaceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<NotificationHubNamespaceResource>> GetNotificationHubNamespaceAsync(string namespaceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NamespaceResource>> GetNamespaceResourceAsync(string namespaceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(namespaceName, nameof(namespaceName));
 
-            return await GetNotificationHubNamespaces().GetAsync(namespaceName, cancellationToken).ConfigureAwait(false);
+            return await GetNamespaceResources().GetAsync(namespaceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="namespaceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="namespaceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<NotificationHubNamespaceResource> GetNotificationHubNamespace(string namespaceName, CancellationToken cancellationToken = default)
+        public virtual Response<NamespaceResource> GetNamespaceResource(string namespaceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(namespaceName, nameof(namespaceName));
 
-            return GetNotificationHubNamespaces().Get(namespaceName, cancellationToken);
+            return GetNamespaceResources().Get(namespaceName, cancellationToken);
         }
     }
 }

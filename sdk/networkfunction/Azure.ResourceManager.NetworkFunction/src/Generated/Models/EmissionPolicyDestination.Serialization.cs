@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Emission policy destination properties. </summary>
     public partial class EmissionPolicyDestination : IJsonModel<EmissionPolicyDestination>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerNetworkFunctionContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_NetworkFunctionContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(EmissionPolicyDestination)} does not support writing '{options.Format}' format.");
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             {
                 return null;
             }
-            EmissionDestinationType? destinationType = default;
+            DestinationType? destinationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
                     {
                         continue;
                     }
-                    destinationType = new EmissionDestinationType(prop.Value.GetString());
+                    destinationType = new DestinationType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

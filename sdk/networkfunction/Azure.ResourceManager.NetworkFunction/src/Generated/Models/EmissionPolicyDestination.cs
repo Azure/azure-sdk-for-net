@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Emission policy destination properties. </summary>
     public partial class EmissionPolicyDestination
@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.NetworkFunction.Models
         /// <summary> Initializes a new instance of <see cref="EmissionPolicyDestination"/>. </summary>
         /// <param name="destinationType"> Emission destination type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EmissionPolicyDestination(EmissionDestinationType? destinationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EmissionPolicyDestination(DestinationType? destinationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DestinationType = destinationType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Emission destination type. </summary>
-        public EmissionDestinationType? DestinationType { get; set; }
+        public DestinationType? DestinationType { get; set; }
     }
 }

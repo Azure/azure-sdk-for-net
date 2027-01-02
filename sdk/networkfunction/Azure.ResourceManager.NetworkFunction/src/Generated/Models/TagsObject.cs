@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Tags object for patch operations. </summary>
     public partial class TagsObject

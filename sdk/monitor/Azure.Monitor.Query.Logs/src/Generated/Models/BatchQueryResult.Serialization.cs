@@ -14,7 +14,7 @@ using Azure.Monitor.Query.Logs;
 namespace Azure.Monitor.Query.Logs.Models
 {
     /// <summary> Contains the batch query response and the headers, id, and status of the request. </summary>
-    internal partial class BatchQueryResult : IJsonModel<BatchQueryResult>
+    public partial class BatchQueryResult : IJsonModel<BatchQueryResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -149,7 +149,7 @@ namespace Azure.Monitor.Query.Logs.Models
             }
             string id = default;
             int? status = default;
-            LogsBatchQueryResult body = default;
+            BatchQueryResults body = default;
             IDictionary<string, string> headers = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -174,7 +174,7 @@ namespace Azure.Monitor.Query.Logs.Models
                     {
                         continue;
                     }
-                    body = LogsBatchQueryResult.DeserializeLogsBatchQueryResult(prop.Value, options);
+                    body = BatchQueryResults.DeserializeBatchQueryResults(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("headers"u8))

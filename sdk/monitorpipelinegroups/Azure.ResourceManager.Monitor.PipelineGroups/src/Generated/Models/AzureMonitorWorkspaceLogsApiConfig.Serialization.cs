@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> Azure Monitor Workspace Logs Api configurations. </summary>
     public partial class AzureMonitorWorkspaceLogsApiConfig : IJsonModel<AzureMonitorWorkspaceLogsApiConfig>
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(AzureMonitorWorkspaceLogsApiConfig)} does not support writing '{options.Format}' format.");
             }
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             writer.WritePropertyName("stream"u8);
             writer.WriteStringValue(Stream);
             writer.WritePropertyName("dataCollectionRule"u8);
-            writer.WriteStringValue(DataCollectionRuleId);
+            writer.WriteStringValue(DataCollectionRule);
             writer.WritePropertyName("schema"u8);
             writer.WriteObjectValue(Schema, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
@@ -131,8 +131,8 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             }
             string dataCollectionEndpointUri = default;
             string stream = default;
-            string dataCollectionRuleId = default;
-            PipelineGroupSchemaMap schema = default;
+            string dataCollectionRule = default;
+            SchemaMap schema = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -148,12 +148,12 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                 }
                 if (prop.NameEquals("dataCollectionRule"u8))
                 {
-                    dataCollectionRuleId = prop.Value.GetString();
+                    dataCollectionRule = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("schema"u8))
                 {
-                    schema = PipelineGroupSchemaMap.DeserializePipelineGroupSchemaMap(prop.Value, options);
+                    schema = SchemaMap.DeserializeSchemaMap(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AzureMonitorWorkspaceLogsApiConfig(dataCollectionEndpointUri, stream, dataCollectionRuleId, schema, additionalBinaryDataProperties);
+            return new AzureMonitorWorkspaceLogsApiConfig(dataCollectionEndpointUri, stream, dataCollectionRule, schema, additionalBinaryDataProperties);
         }
     }
 }

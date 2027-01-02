@@ -8,7 +8,7 @@
 using System.Threading;
 using Azure;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     internal static partial class CancellationTokenExtensions
     {

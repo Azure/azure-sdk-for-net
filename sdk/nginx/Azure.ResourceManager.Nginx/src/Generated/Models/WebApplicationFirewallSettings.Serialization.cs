@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Nginx.Models
             {
                 return null;
             }
-            WebApplicationFirewallActivationState? activationState = default;
+            ActivationState? activationState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Nginx.Models
                     {
                         continue;
                     }
-                    activationState = new WebApplicationFirewallActivationState(prop.Value.GetString());
+                    activationState = new ActivationState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -8,7 +8,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     internal static partial class Optional
     {

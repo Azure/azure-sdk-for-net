@@ -9,7 +9,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     internal static partial class PipelineRequestHeadersExtensions
     {

@@ -9,7 +9,7 @@ using System;
 using Azure.Core;
 using Azure.Core.Pipeline;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     internal partial class NetworkFunctionClient
     {

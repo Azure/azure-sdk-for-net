@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <summary> Initializes a new instance of <see cref="WebApplicationFirewallSettings"/>. </summary>
         /// <param name="activationState"> The activation state of the WAF. Use 'Enabled' to enable the WAF and 'Disabled' to disable it. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebApplicationFirewallSettings(WebApplicationFirewallActivationState? activationState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebApplicationFirewallSettings(ActivationState? activationState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ActivationState = activationState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The activation state of the WAF. Use 'Enabled' to enable the WAF and 'Disabled' to disable it. </summary>
-        public WebApplicationFirewallActivationState? ActivationState { get; set; }
+        public ActivationState? ActivationState { get; set; }
     }
 }

@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.Nginx.Models
             if (Optional.IsDefined(CertificateError))
             {
                 writer.WritePropertyName("certificateError"u8);
-                writer.WriteObjectValue(CertificateError, options);
+                writer.WriteObjectValue<NginxCertificateError>(CertificateError, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {

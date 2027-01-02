@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> Azure Monitor Workspace Logs Api configurations. </summary>
     public partial class AzureMonitorWorkspaceLogsApiConfig
@@ -20,33 +20,33 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <summary> Initializes a new instance of <see cref="AzureMonitorWorkspaceLogsApiConfig"/>. </summary>
         /// <param name="dataCollectionEndpointUri"> Data collection endpoint ingestion url. </param>
         /// <param name="stream"> Stream name in destination. Azure Monitor stream is related to the destination table. </param>
-        /// <param name="dataCollectionRuleId"> Data Collection Rule (DCR) immutable id. </param>
+        /// <param name="dataCollectionRule"> Data Collection Rule (DCR) immutable id. </param>
         /// <param name="schema"> The schema mapping for incoming data. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="dataCollectionEndpointUri"/>, <paramref name="stream"/>, <paramref name="dataCollectionRuleId"/> or <paramref name="schema"/> is null. </exception>
-        public AzureMonitorWorkspaceLogsApiConfig(string dataCollectionEndpointUri, string stream, string dataCollectionRuleId, PipelineGroupSchemaMap schema)
+        /// <exception cref="ArgumentNullException"> <paramref name="dataCollectionEndpointUri"/>, <paramref name="stream"/>, <paramref name="dataCollectionRule"/> or <paramref name="schema"/> is null. </exception>
+        public AzureMonitorWorkspaceLogsApiConfig(string dataCollectionEndpointUri, string stream, string dataCollectionRule, SchemaMap schema)
         {
             Argument.AssertNotNull(dataCollectionEndpointUri, nameof(dataCollectionEndpointUri));
             Argument.AssertNotNull(stream, nameof(stream));
-            Argument.AssertNotNull(dataCollectionRuleId, nameof(dataCollectionRuleId));
+            Argument.AssertNotNull(dataCollectionRule, nameof(dataCollectionRule));
             Argument.AssertNotNull(schema, nameof(schema));
 
             DataCollectionEndpointUri = dataCollectionEndpointUri;
             Stream = stream;
-            DataCollectionRuleId = dataCollectionRuleId;
+            DataCollectionRule = dataCollectionRule;
             Schema = schema;
         }
 
         /// <summary> Initializes a new instance of <see cref="AzureMonitorWorkspaceLogsApiConfig"/>. </summary>
         /// <param name="dataCollectionEndpointUri"> Data collection endpoint ingestion url. </param>
         /// <param name="stream"> Stream name in destination. Azure Monitor stream is related to the destination table. </param>
-        /// <param name="dataCollectionRuleId"> Data Collection Rule (DCR) immutable id. </param>
+        /// <param name="dataCollectionRule"> Data Collection Rule (DCR) immutable id. </param>
         /// <param name="schema"> The schema mapping for incoming data. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AzureMonitorWorkspaceLogsApiConfig(string dataCollectionEndpointUri, string stream, string dataCollectionRuleId, PipelineGroupSchemaMap schema, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AzureMonitorWorkspaceLogsApiConfig(string dataCollectionEndpointUri, string stream, string dataCollectionRule, SchemaMap schema, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DataCollectionEndpointUri = dataCollectionEndpointUri;
             Stream = stream;
-            DataCollectionRuleId = dataCollectionRuleId;
+            DataCollectionRule = dataCollectionRule;
             Schema = schema;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -58,9 +58,9 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         public string Stream { get; set; }
 
         /// <summary> Data Collection Rule (DCR) immutable id. </summary>
-        public string DataCollectionRuleId { get; set; }
+        public string DataCollectionRule { get; set; }
 
         /// <summary> The schema mapping for incoming data. </summary>
-        public PipelineGroupSchemaMap Schema { get; set; }
+        public SchemaMap Schema { get; set; }
     }
 }

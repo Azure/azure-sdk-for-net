@@ -66,20 +66,20 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
         /// <param name="skipToken"> Skip token for subsequent requests. </param>
         /// <param name="top"> Maximum number of results to return. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="NotificationHubNamespaceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<NotificationHubNamespaceResource> GetNotificationHubNamespacesAsync(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NamespaceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<NamespaceResource> ListAllAsync(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NotificationHubNamespaceData, NotificationHubNamespaceResource>(new Namespaces.GetNotificationHubNamespacesAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NamespaceResourceData, NamespaceResource>(new Namespaces.ListAllAsyncCollectionResultOfT(
                 NamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 skipToken,
                 top,
                 context,
-                "MockableNotificationHubsSubscriptionResource.GetNotificationHubNamespaces"), data => new NotificationHubNamespaceResource(Client, data));
+                "MockableNotificationHubsSubscriptionResource.ListAll"), data => new NamespaceResource(Client, data));
         }
 
         /// <summary>
@@ -102,20 +102,20 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
         /// <param name="skipToken"> Skip token for subsequent requests. </param>
         /// <param name="top"> Maximum number of results to return. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="NotificationHubNamespaceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<NotificationHubNamespaceResource> GetNotificationHubNamespaces(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NamespaceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<NamespaceResource> ListAll(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NotificationHubNamespaceData, NotificationHubNamespaceResource>(new Namespaces.GetNotificationHubNamespacesCollectionResultOfT(
+            return new PageableWrapper<NamespaceResourceData, NamespaceResource>(new Namespaces.ListAllCollectionResultOfT(
                 NamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 skipToken,
                 top,
                 context,
-                "MockableNotificationHubsSubscriptionResource.GetNotificationHubNamespaces"), data => new NotificationHubNamespaceResource(Client, data));
+                "MockableNotificationHubsSubscriptionResource.ListAll"), data => new NamespaceResource(Client, data));
         }
 
         /// <summary>
@@ -138,11 +138,11 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<NotificationHubAvailabilityResult>> CheckNotificationHubNamespaceAvailabilityAsync(NotificationHubAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckAvailabilityResult>> CheckAvailabilityAsync(CheckAvailabilityParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = NamespacesClientDiagnostics.CreateScope("MockableNotificationHubsSubscriptionResource.CheckNotificationHubNamespaceAvailability");
+            using DiagnosticScope scope = NamespacesClientDiagnostics.CreateScope("MockableNotificationHubsSubscriptionResource.CheckAvailability");
             scope.Start();
             try
             {
@@ -150,9 +150,9 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = NamespacesRestClient.CreateCheckNotificationHubNamespaceAvailabilityRequest(Guid.Parse(Id.SubscriptionId), NotificationHubAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = NamespacesRestClient.CreateCheckAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CheckAvailabilityParameters.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationHubAvailabilityResult> response = Response.FromValue(NotificationHubAvailabilityResult.FromResponse(result), result);
+                Response<CheckAvailabilityResult> response = Response.FromValue(CheckAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -186,11 +186,11 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<NotificationHubAvailabilityResult> CheckNotificationHubNamespaceAvailability(NotificationHubAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckAvailabilityResult> CheckAvailability(CheckAvailabilityParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = NamespacesClientDiagnostics.CreateScope("MockableNotificationHubsSubscriptionResource.CheckNotificationHubNamespaceAvailability");
+            using DiagnosticScope scope = NamespacesClientDiagnostics.CreateScope("MockableNotificationHubsSubscriptionResource.CheckAvailability");
             scope.Start();
             try
             {
@@ -198,9 +198,9 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = NamespacesRestClient.CreateCheckNotificationHubNamespaceAvailabilityRequest(Guid.Parse(Id.SubscriptionId), NotificationHubAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = NamespacesRestClient.CreateCheckAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CheckAvailabilityParameters.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationHubAvailabilityResult> response = Response.FromValue(NotificationHubAvailabilityResult.FromResponse(result), result);
+                Response<CheckAvailabilityResult> response = Response.FromValue(CheckAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

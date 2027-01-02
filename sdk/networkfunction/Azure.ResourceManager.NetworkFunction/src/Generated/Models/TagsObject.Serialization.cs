@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Tags object for patch operations. </summary>
     public partial class TagsObject : IJsonModel<TagsObject>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerNetworkFunctionContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_NetworkFunctionContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(TagsObject)} does not support writing '{options.Format}' format.");
             }

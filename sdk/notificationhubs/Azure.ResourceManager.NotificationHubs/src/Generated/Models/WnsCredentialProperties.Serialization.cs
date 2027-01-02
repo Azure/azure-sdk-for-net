@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             if (Optional.IsDefined(WindowsLiveEndpoint))
             {
                 writer.WritePropertyName("windowsLiveEndpoint"u8);
-                writer.WriteStringValue(WindowsLiveEndpoint.AbsoluteUri);
+                writer.WriteStringValue(WindowsLiveEndpoint);
             }
             if (Optional.IsDefined(CertificateKey))
             {
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             }
             string packageSid = default;
             string secretKey = default;
-            Uri windowsLiveEndpoint = default;
+            string windowsLiveEndpoint = default;
             string certificateKey = default;
             string wnsCertificate = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -161,11 +161,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 }
                 if (prop.NameEquals("windowsLiveEndpoint"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    windowsLiveEndpoint = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    windowsLiveEndpoint = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("certificateKey"u8))

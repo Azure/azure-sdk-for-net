@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Nginx
 {
     internal partial class NginxConfigurationResponses
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<NginxConfigurationData>
+        internal partial class GetAllCollectionResultOfT : Pageable<NginxConfigurationResultData>
         {
             private readonly NginxConfigurationResponses _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Nginx
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<NginxConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<NginxConfigurationResultData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.Nginx
                     }
                     NginxConfigurationListResult result = NginxConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NginxConfigurationData>.FromValues((IReadOnlyList<NginxConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NginxConfigurationResultData>.FromValues((IReadOnlyList<NginxConfigurationResultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Nginx
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<NginxConfigurationData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<NginxConfigurationResultData>
         {
             private readonly NginxConfigurationResponses _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Nginx
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<NginxConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<NginxConfigurationResultData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Nginx
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<NginxConfigurationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<NginxConfigurationResultData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Nginx
                     }
                     NginxConfigurationListResult result = NginxConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NginxConfigurationData>.FromValues((IReadOnlyList<NginxConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NginxConfigurationResultData>.FromValues((IReadOnlyList<NginxConfigurationResultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

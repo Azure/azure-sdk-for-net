@@ -20,10 +20,10 @@ namespace Azure.Provisioning.MySql
         private BicepValue<string> _defaultValue;
         private BicepValue<string> _dataType;
         private BicepValue<string> _allowedValues;
-        private BicepValue<MySqlFlexibleServerConfigurationSource> _source;
-        private BicepValue<MySqlFlexibleServerConfigReadOnlyState> _isReadOnly;
-        private BicepValue<MySqlFlexibleServerConfigPendingRestartState> _isConfigPendingRestart;
-        private BicepValue<MySqlFlexibleServerConfigDynamicState> _isDynamicConfig;
+        private BicepValue<ConfigurationSource> _source;
+        private BicepValue<IsReadOnly> _isReadOnly;
+        private BicepValue<IsConfigPendingRestart> _isConfigPendingRestart;
+        private BicepValue<IsDynamicConfig> _isDynamicConfig;
 
         /// <summary> Creates a new ConfigurationProperties. </summary>
         public ConfigurationProperties()
@@ -111,7 +111,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the Source. </summary>
-        public BicepValue<MySqlFlexibleServerConfigurationSource> Source
+        public BicepValue<ConfigurationSource> Source
         {
             get
             {
@@ -126,7 +126,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the IsReadOnly. </summary>
-        public BicepValue<MySqlFlexibleServerConfigReadOnlyState> IsReadOnly
+        public BicepValue<IsReadOnly> IsReadOnly
         {
             get
             {
@@ -136,7 +136,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the IsConfigPendingRestart. </summary>
-        public BicepValue<MySqlFlexibleServerConfigPendingRestartState> IsConfigPendingRestart
+        public BicepValue<IsConfigPendingRestart> IsConfigPendingRestart
         {
             get
             {
@@ -146,7 +146,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the IsDynamicConfig. </summary>
-        public BicepValue<MySqlFlexibleServerConfigDynamicState> IsDynamicConfig
+        public BicepValue<IsDynamicConfig> IsDynamicConfig
         {
             get
             {
@@ -166,10 +166,10 @@ namespace Azure.Provisioning.MySql
             _defaultValue = DefineProperty<string>(nameof(DefaultValue), new string[] { "defaultValue" }, isOutput: true);
             _dataType = DefineProperty<string>(nameof(DataType), new string[] { "dataType" }, isOutput: true);
             _allowedValues = DefineProperty<string>(nameof(AllowedValues), new string[] { "allowedValues" }, isOutput: true);
-            _source = DefineProperty<MySqlFlexibleServerConfigurationSource>(nameof(Source), new string[] { "source" });
-            _isReadOnly = DefineProperty<MySqlFlexibleServerConfigReadOnlyState>(nameof(IsReadOnly), new string[] { "isReadOnly" }, isOutput: true);
-            _isConfigPendingRestart = DefineProperty<MySqlFlexibleServerConfigPendingRestartState>(nameof(IsConfigPendingRestart), new string[] { "isConfigPendingRestart" }, isOutput: true);
-            _isDynamicConfig = DefineProperty<MySqlFlexibleServerConfigDynamicState>(nameof(IsDynamicConfig), new string[] { "isDynamicConfig" }, isOutput: true);
+            _source = DefineProperty<ConfigurationSource>(nameof(Source), new string[] { "source" });
+            _isReadOnly = DefineProperty<IsReadOnly>(nameof(IsReadOnly), new string[] { "isReadOnly" }, isOutput: true);
+            _isConfigPendingRestart = DefineProperty<IsConfigPendingRestart>(nameof(IsConfigPendingRestart), new string[] { "isConfigPendingRestart" }, isOutput: true);
+            _isDynamicConfig = DefineProperty<IsDynamicConfig>(nameof(IsDynamicConfig), new string[] { "isDynamicConfig" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

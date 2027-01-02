@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Nginx.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (NginxConfigurationData item in Value)
+            foreach (NginxConfigurationResultData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Nginx.Models
             {
                 return null;
             }
-            IList<NginxConfigurationData> value = default;
+            IList<NginxConfigurationResultData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<NginxConfigurationData> array = new List<NginxConfigurationData>();
+                    List<NginxConfigurationResultData> array = new List<NginxConfigurationResultData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NginxConfigurationData.DeserializeNginxConfigurationData(item, options));
+                        array.Add(NginxConfigurationResultData.DeserializeNginxConfigurationResultData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Nginx.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NginxConfigurationListResult(value ?? new ChangeTrackingList<NginxConfigurationData>(), nextLink, additionalBinaryDataProperties);
+            return new NginxConfigurationListResult(value ?? new ChangeTrackingList<NginxConfigurationResultData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

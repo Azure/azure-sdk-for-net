@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="notificationHubName"> Gets or sets the NotificationHub name. </param>
+        /// <param name="name0"> Gets or sets the NotificationHub name. </param>
         /// <param name="registrationTtl"> Gets or sets the RegistrationTtl of the created NotificationHub. </param>
         /// <param name="authorizationRules"> Gets or sets the AuthorizationRules of the created NotificationHub. </param>
         /// <param name="apnsCredential"> Description of a NotificationHub ApnsCredential. </param>
@@ -39,20 +39,20 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="fcmV1Credential"> Description of a NotificationHub FcmV1Credential. </param>
         /// <param name="dailyMaxActiveDevices"> Gets the DailyMaxActiveDevices. </param>
         /// <param name="sku"> The Sku description for a namespace. </param>
-        /// <returns> A new <see cref="NotificationHubs.NotificationHubData"/> instance for mocking. </returns>
-        public static NotificationHubData NotificationHubData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string notificationHubName = default, TimeSpan? registrationTtl = default, IEnumerable<SharedAccessAuthorizationRuleProperties> authorizationRules = default, NotificationHubApnsCredential apnsCredential = default, NotificationHubWnsCredential wnsCredential = default, NotificationHubGcmCredential gcmCredential = default, NotificationHubMpnsCredential mpnsCredential = default, NotificationHubAdmCredential admCredential = default, NotificationHubBaiduCredential baiduCredential = default, BrowserCredential browserCredential = default, XiaomiCredential xiaomiCredential = default, FcmV1Credential fcmV1Credential = default, long? dailyMaxActiveDevices = default, NotificationHubSku sku = default)
+        /// <returns> A new <see cref="NotificationHubs.NotificationHubResourceData"/> instance for mocking. </returns>
+        public static NotificationHubResourceData NotificationHubResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string name0 = default, string registrationTtl = default, IEnumerable<SharedAccessAuthorizationRuleProperties> authorizationRules = default, ApnsCredential apnsCredential = default, WnsCredential wnsCredential = default, GcmCredential gcmCredential = default, MpnsCredential mpnsCredential = default, AdmCredential admCredential = default, BaiduCredential baiduCredential = default, BrowserCredential browserCredential = default, XiaomiCredential xiaomiCredential = default, FcmV1Credential fcmV1Credential = default, long? dailyMaxActiveDevices = default, NotificationHubsSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubData(
+            return new NotificationHubResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                notificationHubName is null && registrationTtl is null && authorizationRules is null && apnsCredential is null && wnsCredential is null && gcmCredential is null && mpnsCredential is null && admCredential is null && baiduCredential is null && browserCredential is null && xiaomiCredential is null && fcmV1Credential is null && dailyMaxActiveDevices is null ? default : new NotificationHubProperties(
-                    notificationHubName,
+                registrationTtl is null && authorizationRules is null && apnsCredential is null && wnsCredential is null && gcmCredential is null && mpnsCredential is null && admCredential is null && baiduCredential is null && browserCredential is null && xiaomiCredential is null && fcmV1Credential is null && dailyMaxActiveDevices is null ? default : new NotificationHubProperties(
+                    default,
                     registrationTtl,
                     (authorizationRules ?? new ChangeTrackingList<SharedAccessAuthorizationRuleProperties>()).ToList(),
                     apnsCredential,
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <summary> SharedAccessAuthorizationRule properties. </summary>
-        /// <param name="accessRights"> Gets or sets the rights associated with the rule. </param>
+        /// <param name="rights"> Gets or sets the rights associated with the rule. </param>
         /// <param name="primaryKey">
         /// Gets a base64-encoded 256-bit primary key for signing and
         /// validating the SAS token.
@@ -87,12 +87,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="claimValue"> Gets a string that describes the claim value. </param>
         /// <param name="revision"> Gets the revision number for the rule. </param>
         /// <returns> A new <see cref="Models.SharedAccessAuthorizationRuleProperties"/> instance for mocking. </returns>
-        public static SharedAccessAuthorizationRuleProperties SharedAccessAuthorizationRuleProperties(IEnumerable<AuthorizationRuleAccessRightExt> accessRights = default, string primaryKey = default, string secondaryKey = default, string keyName = default, DateTimeOffset? modifiedOn = default, DateTimeOffset? createdOn = default, string claimType = default, string claimValue = default, int? revision = default)
+        public static SharedAccessAuthorizationRuleProperties SharedAccessAuthorizationRuleProperties(IEnumerable<AuthorizationRuleAccessRight> rights = default, string primaryKey = default, string secondaryKey = default, string keyName = default, DateTimeOffset? modifiedOn = default, DateTimeOffset? createdOn = default, string claimType = default, string claimValue = default, int? revision = default)
         {
-            accessRights ??= new ChangeTrackingList<AuthorizationRuleAccessRightExt>();
+            rights ??= new ChangeTrackingList<AuthorizationRuleAccessRight>();
 
             return new SharedAccessAuthorizationRuleProperties(
-                (accessRights ?? new ChangeTrackingList<AuthorizationRuleAccessRightExt>()).ToList(),
+                (rights ?? new ChangeTrackingList<AuthorizationRuleAccessRight>()).ToList(),
                 primaryKey,
                 secondaryKey,
                 keyName,
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="apnsCertificate"> Gets or sets the APNS certificate. </param>
         /// <param name="certificateKey"> Gets or sets the certificate key. </param>
         /// <param name="endpoint"> Gets or sets the endpoint of this credential. </param>
-        /// <param name="thumbprintString"> Gets or sets the APNS certificate Thumbprint. </param>
+        /// <param name="thumbprint"> Gets or sets the APNS certificate Thumbprint. </param>
         /// <param name="keyId">
         /// Gets or sets a 10-character key identifier (kid) key, obtained from
         /// your developer account
@@ -122,14 +122,14 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// developer account
         /// </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> is null. </exception>
-        /// <returns> A new <see cref="Models.NotificationHubApnsCredential"/> instance for mocking. </returns>
-        public static NotificationHubApnsCredential NotificationHubApnsCredential(string apnsCertificate = default, string certificateKey = default, Uri endpoint = default, string thumbprintString = default, string keyId = default, string appName = default, string appId = default, string token = default)
+        /// <returns> A new <see cref="Models.ApnsCredential"/> instance for mocking. </returns>
+        public static ApnsCredential ApnsCredential(string apnsCertificate = default, string certificateKey = default, string endpoint = default, string thumbprint = default, string keyId = default, string appName = default, string appId = default, string token = default)
         {
-            return new NotificationHubApnsCredential(apnsCertificate is null && certificateKey is null && endpoint is null && thumbprintString is null && keyId is null && appName is null && appId is null && token is null ? default : new ApnsCredentialProperties(
+            return new ApnsCredential(apnsCertificate is null && certificateKey is null && endpoint is null && thumbprint is null && keyId is null && appName is null && appId is null && token is null ? default : new ApnsCredentialProperties(
                 apnsCertificate,
                 certificateKey,
                 endpoint,
-                thumbprintString,
+                thumbprint,
                 keyId,
                 appName,
                 appId,
@@ -142,10 +142,10 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="windowsLiveEndpoint"> Gets or sets the Windows Live endpoint. </param>
         /// <param name="certificateKey"> Ges or sets the WNS Certificate Key. </param>
         /// <param name="wnsCertificate"> Gets or sets the WNS Certificate. </param>
-        /// <returns> A new <see cref="Models.NotificationHubWnsCredential"/> instance for mocking. </returns>
-        public static NotificationHubWnsCredential NotificationHubWnsCredential(string packageSid = default, string secretKey = default, Uri windowsLiveEndpoint = default, string certificateKey = default, string wnsCertificate = default)
+        /// <returns> A new <see cref="Models.WnsCredential"/> instance for mocking. </returns>
+        public static WnsCredential WnsCredential(string packageSid = default, string secretKey = default, string windowsLiveEndpoint = default, string certificateKey = default, string wnsCertificate = default)
         {
-            return new NotificationHubWnsCredential(packageSid is null && secretKey is null && windowsLiveEndpoint is null && certificateKey is null && wnsCertificate is null ? default : new WnsCredentialProperties(
+            return new WnsCredential(packageSid is null && secretKey is null && windowsLiveEndpoint is null && certificateKey is null && wnsCertificate is null ? default : new WnsCredentialProperties(
                 packageSid,
                 secretKey,
                 windowsLiveEndpoint,
@@ -155,42 +155,42 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <param name="gcmEndpoint"> Gets or sets the GCM endpoint. </param>
-        /// <param name="gcmApiKey"> Gets or sets the Google API key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="gcmApiKey"/> is null. </exception>
-        /// <returns> A new <see cref="Models.NotificationHubGcmCredential"/> instance for mocking. </returns>
-        public static NotificationHubGcmCredential NotificationHubGcmCredential(Uri gcmEndpoint = default, string gcmApiKey = default)
+        /// <param name="googleApiKey"> Gets or sets the Google API key. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="googleApiKey"/> is null. </exception>
+        /// <returns> A new <see cref="Models.GcmCredential"/> instance for mocking. </returns>
+        public static GcmCredential GcmCredential(string gcmEndpoint = default, string googleApiKey = default)
         {
-            return new NotificationHubGcmCredential(gcmEndpoint is null && gcmApiKey is null ? default : new GcmCredentialProperties(gcmEndpoint, gcmApiKey, default), default);
+            return new GcmCredential(gcmEndpoint is null && googleApiKey is null ? default : new GcmCredentialProperties(gcmEndpoint, googleApiKey, default), default);
         }
 
         /// <param name="mpnsCertificate"> Gets or sets the MPNS certificate. </param>
         /// <param name="certificateKey"> Gets or sets the certificate key for this credential. </param>
-        /// <param name="thumbprintString"> Gets or sets the MPNS certificate Thumbprint. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="mpnsCertificate"/>, <paramref name="certificateKey"/> or <paramref name="thumbprintString"/> is null. </exception>
-        /// <returns> A new <see cref="Models.NotificationHubMpnsCredential"/> instance for mocking. </returns>
-        public static NotificationHubMpnsCredential NotificationHubMpnsCredential(string mpnsCertificate = default, string certificateKey = default, string thumbprintString = default)
+        /// <param name="thumbprint"> Gets or sets the MPNS certificate Thumbprint. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="mpnsCertificate"/>, <paramref name="certificateKey"/> or <paramref name="thumbprint"/> is null. </exception>
+        /// <returns> A new <see cref="Models.MpnsCredential"/> instance for mocking. </returns>
+        public static MpnsCredential MpnsCredential(string mpnsCertificate = default, string certificateKey = default, string thumbprint = default)
         {
-            return new NotificationHubMpnsCredential(mpnsCertificate is null && certificateKey is null && thumbprintString is null ? default : new MpnsCredentialProperties(mpnsCertificate, certificateKey, thumbprintString, default), default);
+            return new MpnsCredential(mpnsCertificate is null && certificateKey is null && thumbprint is null ? default : new MpnsCredentialProperties(mpnsCertificate, certificateKey, thumbprint, default), default);
         }
 
         /// <param name="clientId"> Gets or sets the client identifier. </param>
         /// <param name="clientSecret"> Gets or sets the credential secret access key. </param>
         /// <param name="authTokenUri"> Gets or sets the URL of the authorization token. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="clientId"/>, <paramref name="clientSecret"/> or <paramref name="authTokenUri"/> is null. </exception>
-        /// <returns> A new <see cref="Models.NotificationHubAdmCredential"/> instance for mocking. </returns>
-        public static NotificationHubAdmCredential NotificationHubAdmCredential(string clientId = default, string clientSecret = default, Uri authTokenUri = default)
+        /// <returns> A new <see cref="Models.AdmCredential"/> instance for mocking. </returns>
+        public static AdmCredential AdmCredential(string clientId = default, string clientSecret = default, string authTokenUri = default)
         {
-            return new NotificationHubAdmCredential(clientId is null && clientSecret is null && authTokenUri is null ? default : new AdmCredentialProperties(clientId, clientSecret, authTokenUri, default), default);
+            return new AdmCredential(clientId is null && clientSecret is null && authTokenUri is null ? default : new AdmCredentialProperties(clientId, clientSecret, authTokenUri, default), default);
         }
 
         /// <param name="baiduApiKey"> Gets or sets baidu Api Key. </param>
-        /// <param name="baiduEndpoint"> Gets or sets baidu Endpoint. </param>
+        /// <param name="baiduEndPoint"> Gets or sets baidu Endpoint. </param>
         /// <param name="baiduSecretKey"> Gets or sets baidu Secret Key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="baiduApiKey"/>, <paramref name="baiduEndpoint"/> or <paramref name="baiduSecretKey"/> is null. </exception>
-        /// <returns> A new <see cref="Models.NotificationHubBaiduCredential"/> instance for mocking. </returns>
-        public static NotificationHubBaiduCredential NotificationHubBaiduCredential(string baiduApiKey = default, Uri baiduEndpoint = default, string baiduSecretKey = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="baiduApiKey"/>, <paramref name="baiduEndPoint"/> or <paramref name="baiduSecretKey"/> is null. </exception>
+        /// <returns> A new <see cref="Models.BaiduCredential"/> instance for mocking. </returns>
+        public static BaiduCredential BaiduCredential(string baiduApiKey = default, string baiduEndPoint = default, string baiduSecretKey = default)
         {
-            return new NotificationHubBaiduCredential(baiduApiKey is null && baiduEndpoint is null && baiduSecretKey is null ? default : new BaiduCredentialProperties(baiduApiKey, baiduEndpoint, baiduSecretKey, default), default);
+            return new BaiduCredential(baiduApiKey is null && baiduEndPoint is null && baiduSecretKey is null ? default : new BaiduCredentialProperties(baiduApiKey, baiduEndPoint, baiduSecretKey, default), default);
         }
 
         /// <param name="subject"> Gets or sets web push subject. </param>
@@ -227,10 +227,10 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="size"> Gets or sets the Sku size. </param>
         /// <param name="family"> Gets or sets the Sku Family. </param>
         /// <param name="capacity"> Gets or sets the capacity of the resource. </param>
-        /// <returns> A new <see cref="Models.NotificationHubSku"/> instance for mocking. </returns>
-        public static NotificationHubSku NotificationHubSku(NotificationHubSkuName name = default, string tier = default, string size = default, string family = default, int? capacity = default)
+        /// <returns> A new <see cref="Models.NotificationHubsSku"/> instance for mocking. </returns>
+        public static NotificationHubsSku NotificationHubsSku(NotificationHubsSkuName name = default, string tier = default, string size = default, string family = default, int? capacity = default)
         {
-            return new NotificationHubSku(
+            return new NotificationHubsSku(
                 name,
                 tier,
                 size,
@@ -239,13 +239,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="notificationHubName"> Gets or sets the NotificationHub name. </param>
+        /// <param name="name"> Gets or sets the NotificationHub name. </param>
         /// <param name="registrationTtl"> Gets or sets the RegistrationTtl of the created NotificationHub. </param>
         /// <param name="authorizationRules"> Gets or sets the AuthorizationRules of the created NotificationHub. </param>
         /// <param name="apnsCredential"> Description of a NotificationHub ApnsCredential. </param>
@@ -259,59 +253,51 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="fcmV1Credential"> Description of a NotificationHub FcmV1Credential. </param>
         /// <param name="dailyMaxActiveDevices"> Gets the DailyMaxActiveDevices. </param>
         /// <param name="sku"> The Sku description for a namespace. </param>
-        /// <returns> A new <see cref="Models.NotificationHubPatch"/> instance for mocking. </returns>
-        public static NotificationHubPatch NotificationHubPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string notificationHubName = default, TimeSpan? registrationTtl = default, IEnumerable<SharedAccessAuthorizationRuleProperties> authorizationRules = default, NotificationHubApnsCredential apnsCredential = default, NotificationHubWnsCredential wnsCredential = default, NotificationHubGcmCredential gcmCredential = default, NotificationHubMpnsCredential mpnsCredential = default, NotificationHubAdmCredential admCredential = default, NotificationHubBaiduCredential baiduCredential = default, BrowserCredential browserCredential = default, XiaomiCredential xiaomiCredential = default, FcmV1Credential fcmV1Credential = default, long? dailyMaxActiveDevices = default, NotificationHubSku sku = default)
+        /// <param name="tags"> Dictionary of &lt;string&gt;. </param>
+        /// <returns> A new <see cref="Models.NotificationHubResourcePatch"/> instance for mocking. </returns>
+        public static NotificationHubResourcePatch NotificationHubResourcePatch(string name = default, string registrationTtl = default, IEnumerable<SharedAccessAuthorizationRuleProperties> authorizationRules = default, ApnsCredential apnsCredential = default, WnsCredential wnsCredential = default, GcmCredential gcmCredential = default, MpnsCredential mpnsCredential = default, AdmCredential admCredential = default, BaiduCredential baiduCredential = default, BrowserCredential browserCredential = default, XiaomiCredential xiaomiCredential = default, FcmV1Credential fcmV1Credential = default, long? dailyMaxActiveDevices = default, NotificationHubsSku sku = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubPatch(
-                id,
+            return new NotificationHubResourcePatch(name is null && registrationTtl is null && authorizationRules is null && apnsCredential is null && wnsCredential is null && gcmCredential is null && mpnsCredential is null && admCredential is null && baiduCredential is null && browserCredential is null && xiaomiCredential is null && fcmV1Credential is null && dailyMaxActiveDevices is null ? default : new NotificationHubProperties(
                 name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                notificationHubName is null && registrationTtl is null && authorizationRules is null && apnsCredential is null && wnsCredential is null && gcmCredential is null && mpnsCredential is null && admCredential is null && baiduCredential is null && browserCredential is null && xiaomiCredential is null && fcmV1Credential is null && dailyMaxActiveDevices is null ? default : new NotificationHubProperties(
-                    notificationHubName,
-                    registrationTtl,
-                    (authorizationRules ?? new ChangeTrackingList<SharedAccessAuthorizationRuleProperties>()).ToList(),
-                    apnsCredential,
-                    wnsCredential,
-                    gcmCredential,
-                    mpnsCredential,
-                    admCredential,
-                    baiduCredential,
-                    browserCredential,
-                    xiaomiCredential,
-                    fcmV1Credential,
-                    dailyMaxActiveDevices,
-                    default),
-                sku,
-                default);
+                registrationTtl,
+                (authorizationRules ?? new ChangeTrackingList<SharedAccessAuthorizationRuleProperties>()).ToList(),
+                apnsCredential,
+                wnsCredential,
+                gcmCredential,
+                mpnsCredential,
+                admCredential,
+                baiduCredential,
+                browserCredential,
+                xiaomiCredential,
+                fcmV1Credential,
+                dailyMaxActiveDevices,
+                default), sku, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="success"> Gets or sets successful send. </param>
         /// <param name="failure"> Gets or sets send failure. </param>
-        /// <param name="failureDescription"> Gets or sets actual failure description. </param>
-        /// <returns> A new <see cref="Models.NotificationHubTestSendResult"/> instance for mocking. </returns>
-        public static NotificationHubTestSendResult NotificationHubTestSendResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, long? success = default, long? failure = default, IEnumerable<NotificationHubPubRegistrationResult> failureDescription = default)
+        /// <param name="results"> Gets or sets actual failure description. </param>
+        /// <param name="location"> Deprecated - only for compatibility. </param>
+        /// <param name="tags"> Deprecated - only for compatibility. </param>
+        /// <returns> A new <see cref="Models.DebugSendResponse"/> instance for mocking. </returns>
+        public static DebugSendResponse DebugSendResponse(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, long? success = default, long? failure = default, IEnumerable<RegistrationResult> results = default, string location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubTestSendResult(
+            return new DebugSendResponse(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
+                success is null && failure is null && results is null ? default : new DebugSendResult(success, failure, (results ?? new ChangeTrackingList<RegistrationResult>()).ToList(), default),
                 location,
-                success is null && failure is null && failureDescription is null ? default : new DebugSendResult(success, failure, (failureDescription ?? new ChangeTrackingList<NotificationHubPubRegistrationResult>()).ToList(), default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
         }
 
@@ -320,18 +306,16 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="pnsHandle"> PNS handle. </param>
         /// <param name="registrationId"> Registration id. </param>
         /// <param name="outcome"> Notification outcome. </param>
-        /// <returns> A new <see cref="Models.NotificationHubPubRegistrationResult"/> instance for mocking. </returns>
-        public static NotificationHubPubRegistrationResult NotificationHubPubRegistrationResult(string applicationPlatform = default, string pnsHandle = default, string registrationId = default, string outcome = default)
+        /// <returns> A new <see cref="Models.RegistrationResult"/> instance for mocking. </returns>
+        public static RegistrationResult RegistrationResult(string applicationPlatform = default, string pnsHandle = default, string registrationId = default, string outcome = default)
         {
-            return new NotificationHubPubRegistrationResult(applicationPlatform, pnsHandle, registrationId, outcome, default);
+            return new RegistrationResult(applicationPlatform, pnsHandle, registrationId, outcome, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="admCredential"> Description of a NotificationHub AdmCredential. </param>
         /// <param name="apnsCredential"> Description of a NotificationHub ApnsCredential. </param>
         /// <param name="baiduCredential"> Description of a NotificationHub BaiduCredential. </param>
@@ -341,18 +325,18 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="wnsCredential"> Description of a NotificationHub WnsCredential. </param>
         /// <param name="xiaomiCredential"> Description of a NotificationHub XiaomiCredential. </param>
         /// <param name="fcmV1Credential"> Description of a NotificationHub FcmV1Credential. </param>
-        /// <returns> A new <see cref="Models.NotificationHubPnsCredentials"/> instance for mocking. </returns>
-        public static NotificationHubPnsCredentials NotificationHubPnsCredentials(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NotificationHubAdmCredential admCredential = default, NotificationHubApnsCredential apnsCredential = default, NotificationHubBaiduCredential baiduCredential = default, BrowserCredential browserCredential = default, NotificationHubGcmCredential gcmCredential = default, NotificationHubMpnsCredential mpnsCredential = default, NotificationHubWnsCredential wnsCredential = default, XiaomiCredential xiaomiCredential = default, FcmV1Credential fcmV1Credential = default)
+        /// <param name="location"> Deprecated - only for compatibility. </param>
+        /// <param name="tags"> Deprecated - only for compatibility. </param>
+        /// <returns> A new <see cref="Models.PnsCredentialsResource"/> instance for mocking. </returns>
+        public static PnsCredentialsResource PnsCredentialsResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AdmCredential admCredential = default, ApnsCredential apnsCredential = default, BaiduCredential baiduCredential = default, BrowserCredential browserCredential = default, GcmCredential gcmCredential = default, MpnsCredential mpnsCredential = default, WnsCredential wnsCredential = default, XiaomiCredential xiaomiCredential = default, FcmV1Credential fcmV1Credential = default, string location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubPnsCredentials(
+            return new PnsCredentialsResource(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 admCredential is null && apnsCredential is null && baiduCredential is null && browserCredential is null && gcmCredential is null && mpnsCredential is null && wnsCredential is null && xiaomiCredential is null && fcmV1Credential is null ? default : new PnsCredentials(
                     admCredential,
                     apnsCredential,
@@ -364,6 +348,8 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     xiaomiCredential,
                     fcmV1Credential,
                     default),
+                location,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
         }
 
@@ -378,7 +364,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="xiaomiCredential"> Description of a NotificationHub XiaomiCredential. </param>
         /// <param name="fcmV1Credential"> Description of a NotificationHub FcmV1Credential. </param>
         /// <returns> A new <see cref="Models.PnsCredentials"/> instance for mocking. </returns>
-        public static PnsCredentials PnsCredentials(NotificationHubAdmCredential admCredential = default, NotificationHubApnsCredential apnsCredential = default, NotificationHubBaiduCredential baiduCredential = default, BrowserCredential browserCredential = default, NotificationHubGcmCredential gcmCredential = default, NotificationHubMpnsCredential mpnsCredential = default, NotificationHubWnsCredential wnsCredential = default, XiaomiCredential xiaomiCredential = default, FcmV1Credential fcmV1Credential = default)
+        public static PnsCredentials PnsCredentials(AdmCredential admCredential = default, ApnsCredential apnsCredential = default, BaiduCredential baiduCredential = default, BrowserCredential browserCredential = default, GcmCredential gcmCredential = default, MpnsCredential mpnsCredential = default, WnsCredential wnsCredential = default, XiaomiCredential xiaomiCredential = default, FcmV1Credential fcmV1Credential = default)
         {
             return new PnsCredentials(
                 admCredential,
@@ -397,9 +383,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="accessRights"> Gets or sets the rights associated with the rule. </param>
+        /// <param name="rights"> Gets or sets the rights associated with the rule. </param>
         /// <param name="primaryKey">
         /// Gets a base64-encoded 256-bit primary key for signing and
         /// validating the SAS token.
@@ -414,20 +398,20 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="claimType"> Gets a string that describes the claim type. </param>
         /// <param name="claimValue"> Gets a string that describes the claim value. </param>
         /// <param name="revision"> Gets the revision number for the rule. </param>
-        /// <returns> A new <see cref="NotificationHubs.NotificationHubAuthorizationRuleData"/> instance for mocking. </returns>
-        public static NotificationHubAuthorizationRuleData NotificationHubAuthorizationRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<AuthorizationRuleAccessRightExt> accessRights = default, string primaryKey = default, string secondaryKey = default, string keyName = default, DateTimeOffset? modifiedOn = default, DateTimeOffset? createdOn = default, string claimType = default, string claimValue = default, int? revision = default)
+        /// <param name="location"></param>
+        /// <param name="tags"></param>
+        /// <returns> A new <see cref="NotificationHubs.SharedAccessAuthorizationRuleResourceData"/> instance for mocking. </returns>
+        public static SharedAccessAuthorizationRuleResourceData SharedAccessAuthorizationRuleResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<AuthorizationRuleAccessRight> rights = default, string primaryKey = default, string secondaryKey = default, string keyName = default, DateTimeOffset? modifiedOn = default, DateTimeOffset? createdOn = default, string claimType = default, string claimValue = default, int? revision = default, string location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubAuthorizationRuleData(
+            return new SharedAccessAuthorizationRuleResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                accessRights is null && primaryKey is null && secondaryKey is null && keyName is null && modifiedOn is null && createdOn is null && claimType is null && claimValue is null && revision is null ? default : new SharedAccessAuthorizationRuleProperties(
-                    (accessRights ?? new ChangeTrackingList<AuthorizationRuleAccessRightExt>()).ToList(),
+                rights is null && primaryKey is null && secondaryKey is null && keyName is null && modifiedOn is null && createdOn is null && claimType is null && claimValue is null && revision is null ? default : new SharedAccessAuthorizationRuleProperties(
+                    (rights ?? new ChangeTrackingList<AuthorizationRuleAccessRight>()).ToList(),
                     primaryKey,
                     secondaryKey,
                     keyName,
@@ -437,6 +421,8 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     claimValue,
                     revision,
                     default),
+                location,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
         }
 
@@ -449,10 +435,10 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="primaryKey"> Gets or sets primaryKey of the created AuthorizationRule. </param>
         /// <param name="secondaryKey"> Gets or sets secondaryKey of the created AuthorizationRule. </param>
         /// <param name="keyName"> Gets or sets keyName of the created AuthorizationRule. </param>
-        /// <returns> A new <see cref="Models.NotificationHubResourceKeys"/> instance for mocking. </returns>
-        public static NotificationHubResourceKeys NotificationHubResourceKeys(string primaryConnectionString = default, string secondaryConnectionString = default, string primaryKey = default, string secondaryKey = default, string keyName = default)
+        /// <returns> A new <see cref="Models.ResourceListKeys"/> instance for mocking. </returns>
+        public static ResourceListKeys ResourceListKeys(string primaryConnectionString = default, string secondaryConnectionString = default, string primaryKey = default, string secondaryKey = default, string keyName = default)
         {
-            return new NotificationHubResourceKeys(
+            return new ResourceListKeys(
                 primaryConnectionString,
                 secondaryConnectionString,
                 primaryKey,
@@ -463,10 +449,10 @@ namespace Azure.ResourceManager.NotificationHubs.Models
 
         /// <summary> Namespace / NotificationHub Regenerate Keys request. </summary>
         /// <param name="policyKey"> Type of Shared Access Policy Key (primary or secondary). </param>
-        /// <returns> A new <see cref="Models.NotificationHubPolicyKey"/> instance for mocking. </returns>
-        public static NotificationHubPolicyKey NotificationHubPolicyKey(string policyKey = default)
+        /// <returns> A new <see cref="Models.PolicyKeyResource"/> instance for mocking. </returns>
+        public static PolicyKeyResource PolicyKeyResource(PolicyKeyType policyKey = default)
         {
-            return new NotificationHubPolicyKey(policyKey, default);
+            return new PolicyKeyResource(policyKey, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -475,14 +461,14 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="namespaceName">
+        /// <param name="name0">
         /// Name of the Notification Hubs namespace. This is immutable property, set automatically
         /// by the service when the namespace is created.
         /// </param>
-        /// <param name="operationProvisioningState"> Defines values for OperationProvisioningState. </param>
-        /// <param name="namespaceStatus"> Namespace status. </param>
-        /// <param name="isEnabled"> Gets or sets whether or not the namespace is currently enabled. </param>
-        /// <param name="isCritical"> Gets or sets whether or not the namespace is set as Critical. </param>
+        /// <param name="provisioningState"> Defines values for OperationProvisioningState. </param>
+        /// <param name="status"> Namespace status. </param>
+        /// <param name="enabled"> Gets or sets whether or not the namespace is currently enabled. </param>
+        /// <param name="critical"> Gets or sets whether or not the namespace is set as Critical. </param>
         /// <param name="subscriptionId"> Namespace subscription id. </param>
         /// <param name="region">
         /// Region. The value is always set to the same value as Namespace.Location, so we are deprecating
@@ -491,7 +477,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="metricId"> Azure Insights Metrics id. </param>
         /// <param name="createdOn"> Time when the namespace was created. </param>
         /// <param name="updatedOn"> Time when the namespace was updated. </param>
-        /// <param name="hubNamespaceType"> Defines values for NamespaceType. </param>
+        /// <param name="namespaceType"> Defines values for NamespaceType. </param>
         /// <param name="replicationRegion"> Allowed replication region. </param>
         /// <param name="zoneRedundancy"> Namespace SKU name. </param>
         /// <param name="networkAcls"> A collection of network authorization rules. </param>
@@ -505,36 +491,36 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="dataCenter"> Deprecated. </param>
         /// <param name="publicNetworkAccess"> Type of public network access. </param>
         /// <param name="sku"> The Sku description for a namespace. </param>
-        /// <returns> A new <see cref="NotificationHubs.NotificationHubNamespaceData"/> instance for mocking. </returns>
-        public static NotificationHubNamespaceData NotificationHubNamespaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string namespaceName = default, OperationProvisioningState? operationProvisioningState = default, NotificationHubNamespaceStatus? namespaceStatus = default, bool? isEnabled = default, bool? isCritical = default, string subscriptionId = default, string region = default, string metricId = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, NotificationHubNamespaceTypeExt? hubNamespaceType = default, AllowedReplicationRegion? replicationRegion = default, ZoneRedundancyPreference? zoneRedundancy = default, NotificationHubNetworkAcls networkAcls = default, PnsCredentials pnsCredentials = default, Uri serviceBusEndpoint = default, IEnumerable<NotificationHubPrivateEndpointConnectionData> privateEndpointConnections = default, string scaleUnit = default, string dataCenter = default, NotificationHubPublicNetworkAccess? publicNetworkAccess = default, NotificationHubSku sku = default)
+        /// <returns> A new <see cref="NotificationHubs.NamespaceResourceData"/> instance for mocking. </returns>
+        public static NamespaceResourceData NamespaceResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string name0 = default, OperationProvisioningState? provisioningState = default, NamespaceStatus? status = default, bool? enabled = default, bool? critical = default, string subscriptionId = default, string region = default, string metricId = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, NamespaceType? namespaceType = default, ReplicationRegion? replicationRegion = default, ZoneRedundancyPreference? zoneRedundancy = default, NetworkAcls networkAcls = default, PnsCredentials pnsCredentials = default, string serviceBusEndpoint = default, IEnumerable<PrivateEndpointConnectionResourceData> privateEndpointConnections = default, string scaleUnit = default, string dataCenter = default, PublicNetworkAccess? publicNetworkAccess = default, NotificationHubsSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubNamespaceData(
+            return new NamespaceResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                namespaceName is null && operationProvisioningState is null && namespaceStatus is null && isEnabled is null && isCritical is null && subscriptionId is null && region is null && metricId is null && createdOn is null && updatedOn is null && hubNamespaceType is null && replicationRegion is null && zoneRedundancy is null && networkAcls is null && pnsCredentials is null && serviceBusEndpoint is null && privateEndpointConnections is null && scaleUnit is null && dataCenter is null && publicNetworkAccess is null ? default : new NotificationHubNamespaceProperties(
-                    namespaceName,
-                    operationProvisioningState,
-                    namespaceStatus,
-                    isEnabled,
-                    isCritical,
+                provisioningState is null && status is null && enabled is null && critical is null && subscriptionId is null && region is null && metricId is null && createdOn is null && updatedOn is null && namespaceType is null && replicationRegion is null && zoneRedundancy is null && networkAcls is null && pnsCredentials is null && serviceBusEndpoint is null && privateEndpointConnections is null && scaleUnit is null && dataCenter is null && publicNetworkAccess is null ? default : new NamespaceProperties(
+                    default,
+                    provisioningState,
+                    status,
+                    enabled,
+                    critical,
                     subscriptionId,
                     region,
                     metricId,
                     createdOn,
                     updatedOn,
-                    hubNamespaceType,
+                    namespaceType,
                     replicationRegion,
                     zoneRedundancy,
                     networkAcls,
                     pnsCredentials,
                     serviceBusEndpoint,
-                    (privateEndpointConnections ?? new ChangeTrackingList<NotificationHubPrivateEndpointConnectionData>()).ToList(),
+                    (privateEndpointConnections ?? new ChangeTrackingList<PrivateEndpointConnectionResourceData>()).ToList(),
                     scaleUnit,
                     dataCenter,
                     publicNetworkAccess,
@@ -544,14 +530,14 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <summary> Represents namespace properties. </summary>
-        /// <param name="namespaceName">
+        /// <param name="name">
         /// Name of the Notification Hubs namespace. This is immutable property, set automatically
         /// by the service when the namespace is created.
         /// </param>
-        /// <param name="operationProvisioningState"> Defines values for OperationProvisioningState. </param>
-        /// <param name="namespaceStatus"> Namespace status. </param>
-        /// <param name="isEnabled"> Gets or sets whether or not the namespace is currently enabled. </param>
-        /// <param name="isCritical"> Gets or sets whether or not the namespace is set as Critical. </param>
+        /// <param name="provisioningState"> Defines values for OperationProvisioningState. </param>
+        /// <param name="status"> Namespace status. </param>
+        /// <param name="enabled"> Gets or sets whether or not the namespace is currently enabled. </param>
+        /// <param name="critical"> Gets or sets whether or not the namespace is set as Critical. </param>
         /// <param name="subscriptionId"> Namespace subscription id. </param>
         /// <param name="region">
         /// Region. The value is always set to the same value as Namespace.Location, so we are deprecating
@@ -560,7 +546,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="metricId"> Azure Insights Metrics id. </param>
         /// <param name="createdOn"> Time when the namespace was created. </param>
         /// <param name="updatedOn"> Time when the namespace was updated. </param>
-        /// <param name="hubNamespaceType"> Defines values for NamespaceType. </param>
+        /// <param name="namespaceType"> Defines values for NamespaceType. </param>
         /// <param name="replicationRegion"> Allowed replication region. </param>
         /// <param name="zoneRedundancy"> Namespace SKU name. </param>
         /// <param name="networkAcls"> A collection of network authorization rules. </param>
@@ -573,29 +559,29 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="scaleUnit"> Gets or sets scaleUnit where the namespace gets created. </param>
         /// <param name="dataCenter"> Deprecated. </param>
         /// <param name="publicNetworkAccess"> Type of public network access. </param>
-        /// <returns> A new <see cref="Models.NotificationHubNamespaceProperties"/> instance for mocking. </returns>
-        public static NotificationHubNamespaceProperties NotificationHubNamespaceProperties(string namespaceName = default, OperationProvisioningState? operationProvisioningState = default, NotificationHubNamespaceStatus? namespaceStatus = default, bool? isEnabled = default, bool? isCritical = default, string subscriptionId = default, string region = default, string metricId = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, NotificationHubNamespaceTypeExt? hubNamespaceType = default, AllowedReplicationRegion? replicationRegion = default, ZoneRedundancyPreference? zoneRedundancy = default, NotificationHubNetworkAcls networkAcls = default, PnsCredentials pnsCredentials = default, Uri serviceBusEndpoint = default, IEnumerable<NotificationHubPrivateEndpointConnectionData> privateEndpointConnections = default, string scaleUnit = default, string dataCenter = default, NotificationHubPublicNetworkAccess? publicNetworkAccess = default)
+        /// <returns> A new <see cref="Models.NamespaceProperties"/> instance for mocking. </returns>
+        public static NamespaceProperties NamespaceProperties(string name = default, OperationProvisioningState? provisioningState = default, NamespaceStatus? status = default, bool? enabled = default, bool? critical = default, string subscriptionId = default, string region = default, string metricId = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, NamespaceType? namespaceType = default, ReplicationRegion? replicationRegion = default, ZoneRedundancyPreference? zoneRedundancy = default, NetworkAcls networkAcls = default, PnsCredentials pnsCredentials = default, string serviceBusEndpoint = default, IEnumerable<PrivateEndpointConnectionResourceData> privateEndpointConnections = default, string scaleUnit = default, string dataCenter = default, PublicNetworkAccess? publicNetworkAccess = default)
         {
-            privateEndpointConnections ??= new ChangeTrackingList<NotificationHubPrivateEndpointConnectionData>();
+            privateEndpointConnections ??= new ChangeTrackingList<PrivateEndpointConnectionResourceData>();
 
-            return new NotificationHubNamespaceProperties(
-                namespaceName,
-                operationProvisioningState,
-                namespaceStatus,
-                isEnabled,
-                isCritical,
+            return new NamespaceProperties(
+                name,
+                provisioningState,
+                status,
+                enabled,
+                critical,
                 subscriptionId,
                 region,
                 metricId,
                 createdOn,
                 updatedOn,
-                hubNamespaceType,
+                namespaceType,
                 replicationRegion,
                 zoneRedundancy,
                 networkAcls,
                 pnsCredentials,
                 serviceBusEndpoint,
-                (privateEndpointConnections ?? new ChangeTrackingList<NotificationHubPrivateEndpointConnectionData>()).ToList(),
+                (privateEndpointConnections ?? new ChangeTrackingList<PrivateEndpointConnectionResourceData>()).ToList(),
                 scaleUnit,
                 dataCenter,
                 publicNetworkAccess,
@@ -603,24 +589,24 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <param name="ipRules"> List of IP rules. </param>
-        /// <param name="publicNetworkRuleAccessRights"> List of access rights. </param>
-        /// <returns> A new <see cref="Models.NotificationHubNetworkAcls"/> instance for mocking. </returns>
-        public static NotificationHubNetworkAcls NotificationHubNetworkAcls(IEnumerable<NotificationHubIPRule> ipRules = default, IEnumerable<AuthorizationRuleAccessRightExt> publicNetworkRuleAccessRights = default)
+        /// <param name="publicNetworkRuleRights"> List of access rights. </param>
+        /// <returns> A new <see cref="Models.NetworkAcls"/> instance for mocking. </returns>
+        public static NetworkAcls NetworkAcls(IEnumerable<IPRule> ipRules = default, IEnumerable<AccessRights> publicNetworkRuleRights = default)
         {
-            ipRules ??= new ChangeTrackingList<NotificationHubIPRule>();
+            ipRules ??= new ChangeTrackingList<IPRule>();
 
-            return new NotificationHubNetworkAcls((ipRules ?? new ChangeTrackingList<NotificationHubIPRule>()).ToList(), publicNetworkRuleAccessRights is null ? default : new PublicInternetAuthorizationRule((publicNetworkRuleAccessRights ?? new ChangeTrackingList<AuthorizationRuleAccessRightExt>()).ToList(), default), default);
+            return new NetworkAcls((ipRules ?? new ChangeTrackingList<IPRule>()).ToList(), publicNetworkRuleRights is null ? default : new PublicInternetAuthorizationRule((publicNetworkRuleRights ?? new ChangeTrackingList<AccessRights>()).ToList(), default), default);
         }
 
         /// <summary> A network authorization rule that filters traffic based on IP address. </summary>
         /// <param name="ipMask"> IP mask. </param>
-        /// <param name="accessRights"> List of access rights. </param>
-        /// <returns> A new <see cref="Models.NotificationHubIPRule"/> instance for mocking. </returns>
-        public static NotificationHubIPRule NotificationHubIPRule(string ipMask = default, IEnumerable<AuthorizationRuleAccessRightExt> accessRights = default)
+        /// <param name="rights"> List of access rights. </param>
+        /// <returns> A new <see cref="Models.IPRule"/> instance for mocking. </returns>
+        public static IPRule IPRule(string ipMask = default, IEnumerable<AccessRights> rights = default)
         {
-            accessRights ??= new ChangeTrackingList<AuthorizationRuleAccessRightExt>();
+            rights ??= new ChangeTrackingList<AccessRights>();
 
-            return new NotificationHubIPRule(ipMask, (accessRights ?? new ChangeTrackingList<AuthorizationRuleAccessRightExt>()).ToList(), default);
+            return new IPRule(ipMask, (rights ?? new ChangeTrackingList<AccessRights>()).ToList(), default);
         }
 
         /// <summary> Represents a Private Endpoint Connection ARM resource - a sub-resource of Notification Hubs namespace. </summary>
@@ -629,10 +615,10 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Private Endpoint Connection properties. </param>
-        /// <returns> A new <see cref="NotificationHubs.NotificationHubPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static NotificationHubPrivateEndpointConnectionData NotificationHubPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NotificationHubPrivateEndpointConnectionProperties properties = default)
+        /// <returns> A new <see cref="NotificationHubs.PrivateEndpointConnectionResourceData"/> instance for mocking. </returns>
+        public static PrivateEndpointConnectionResourceData PrivateEndpointConnectionResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PrivateEndpointConnectionProperties properties = default)
         {
-            return new NotificationHubPrivateEndpointConnectionData(
+            return new PrivateEndpointConnectionResourceData(
                 id,
                 name,
                 resourceType,
@@ -645,12 +631,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="privateEndpointId"> ARM resource ID of the Private Endpoint. This may belong to different subscription and resource group than a Notification Hubs namespace. </param>
         /// <param name="groupIds"> List of group ids. For Notification Hubs, it always contains a single "namespace" element. </param>
         /// <param name="privateLinkServiceConnectionState"> State of the Private Link Service connection. </param>
-        /// <returns> A new <see cref="Models.NotificationHubPrivateEndpointConnectionProperties"/> instance for mocking. </returns>
-        public static NotificationHubPrivateEndpointConnectionProperties NotificationHubPrivateEndpointConnectionProperties(NotificationHubsPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, IEnumerable<string> groupIds = default, RemotePrivateLinkServiceConnectionState privateLinkServiceConnectionState = default)
+        /// <returns> A new <see cref="Models.PrivateEndpointConnectionProperties"/> instance for mocking. </returns>
+        public static PrivateEndpointConnectionProperties PrivateEndpointConnectionProperties(NotificationHubsPrivateEndpointConnectionProvisioningState? provisioningState = default, string privateEndpointId = default, IEnumerable<string> groupIds = default, RemotePrivateLinkServiceConnectionState privateLinkServiceConnectionState = default)
         {
             groupIds ??= new ChangeTrackingList<string>();
 
-            return new NotificationHubPrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new RemotePrivateEndpointConnection(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), privateLinkServiceConnectionState, default);
+            return new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new RemotePrivateEndpointConnection(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), privateLinkServiceConnectionState, default);
         }
 
         /// <summary> State of the Private Link Service connection. </summary>
@@ -658,7 +644,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="description"> Human-friendly description. </param>
         /// <param name="actionsRequired"> Human-friendly description of required actions. </param>
         /// <returns> A new <see cref="Models.RemotePrivateLinkServiceConnectionState"/> instance for mocking. </returns>
-        public static RemotePrivateLinkServiceConnectionState RemotePrivateLinkServiceConnectionState(NotificationHubPrivateLinkConnectionStatus? status = default, string description = default, string actionsRequired = default)
+        public static RemotePrivateLinkServiceConnectionState RemotePrivateLinkServiceConnectionState(PrivateLinkConnectionStatus? status = default, string description = default, string actionsRequired = default)
         {
             return new RemotePrivateLinkServiceConnectionState(status, description, actionsRequired, default);
         }
@@ -667,38 +653,36 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="sku"> The Sku description for a namespace. </param>
         /// <param name="properties"> Represents namespace properties. </param>
         /// <param name="tags"> Dictionary of &lt;string&gt;. </param>
-        /// <returns> A new <see cref="Models.NotificationHubNamespacePatch"/> instance for mocking. </returns>
-        public static NotificationHubNamespacePatch NotificationHubNamespacePatch(NotificationHubSku sku = default, NotificationHubNamespaceProperties properties = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.NamespaceResourcePatch"/> instance for mocking. </returns>
+        public static NamespaceResourcePatch NamespaceResourcePatch(NotificationHubsSku sku = default, NamespaceProperties properties = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubNamespacePatch(sku, properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new NamespaceResourcePatch(sku, properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary>
         /// Parameters supplied to the Check Name Availability for Namespace and
         /// NotificationHubs.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="id"> Gets resource Id. </param>
+        /// <param name="name"> Gets or sets resource name. </param>
+        /// <param name="type"> Gets resource type. </param>
+        /// <param name="location"> Gets or sets resource location. </param>
+        /// <param name="tags"> Gets or sets resource tags. </param>
         /// <param name="isAvailiable"> Not used and deprecated since API version 2023-01-01-preview. </param>
         /// <param name="sku"> The Sku description for a namespace. </param>
-        /// <returns> A new <see cref="Models.NotificationHubAvailabilityContent"/> instance for mocking. </returns>
-        public static NotificationHubAvailabilityContent NotificationHubAvailabilityContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, bool? isAvailiable = default, NotificationHubSku sku = default)
+        /// <returns> A new <see cref="Models.CheckAvailabilityParameters"/> instance for mocking. </returns>
+        public static CheckAvailabilityParameters CheckAvailabilityParameters(string id = default, string name = default, string @type = default, string location = default, IDictionary<string, string> tags = default, bool? isAvailiable = default, NotificationHubsSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubAvailabilityContent(
+            return new CheckAvailabilityParameters(
                 id,
                 name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
+                @type,
                 location,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 isAvailiable,
                 sku,
                 default);
@@ -709,26 +693,26 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="isAvailiable">
         /// Gets or sets true if the name is available and can be used to
         /// create new Namespace/NotificationHub. Otherwise false.
         /// </param>
+        /// <param name="location"> Deprecated - only for compatibility. </param>
+        /// <param name="tags"> Deprecated - only for compatibility. </param>
         /// <param name="sku"> The Sku description for a namespace. </param>
-        /// <returns> A new <see cref="Models.NotificationHubAvailabilityResult"/> instance for mocking. </returns>
-        public static NotificationHubAvailabilityResult NotificationHubAvailabilityResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, bool? isAvailiable = default, NotificationHubSku sku = default)
+        /// <returns> A new <see cref="Models.CheckAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckAvailabilityResult CheckAvailabilityResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isAvailiable = default, string location = default, IDictionary<string, string> tags = default, NotificationHubsSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NotificationHubAvailabilityResult(
+            return new CheckAvailabilityResult(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 isAvailiable,
+                location,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 sku,
                 default);
         }
@@ -764,76 +748,8 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             return new NotificationHubsPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <summary> Notification Hubs Namespace Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="namespaceName">
-        /// Name of the Notification Hubs namespace. This is immutable property, set automatically
-        /// by the service when the namespace is created.
-        /// </param>
-        /// <param name="provisioningState"></param>
-        /// <param name="region">
-        /// Region. The value is always set to the same value as Namespace.Location, so we are deprecating
-        /// this property.
-        /// </param>
-        /// <param name="metricId"> Azure Insights Metrics id. </param>
-        /// <param name="status"></param>
-        /// <param name="createdOn"> Time when the namespace was created. </param>
-        /// <param name="updatedOn"> Time when the namespace was updated. </param>
-        /// <param name="serviceBusEndpoint">
-        /// Gets or sets endpoint you can use to perform NotificationHub
-        /// operations.
-        /// </param>
-        /// <param name="subscriptionId"> Namespace subscription id. </param>
-        /// <param name="scaleUnit"> Gets or sets scaleUnit where the namespace gets created. </param>
-        /// <param name="isEnabled"> Gets or sets whether or not the namespace is currently enabled. </param>
-        /// <param name="isCritical"> Gets or sets whether or not the namespace is set as Critical. </param>
-        /// <param name="dataCenter"> Deprecated. </param>
-        /// <param name="namespaceType"></param>
-        /// <param name="sku"> The Sku description for a namespace. </param>
-        /// <returns> A new <see cref="NotificationHubs.NotificationHubNamespaceData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NotificationHubNamespaceData NotificationHubNamespaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string namespaceName, string provisioningState, string region, string metricId, string status, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, Uri serviceBusEndpoint, string subscriptionId, string scaleUnit, bool? isEnabled, bool? isCritical, string dataCenter, NotificationHubNamespaceType? namespaceType, NotificationHubSku sku)
-        {
-            return new NotificationHubNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                namespaceName is null && isEnabled is null && isCritical is null && subscriptionId is null && region is null && metricId is null && createdOn is null && updatedOn is null && serviceBusEndpoint is null && scaleUnit is null && dataCenter is null ? default : new NotificationHubNamespaceProperties(
-                    namespaceName,
-                    default,
-                    default,
-                    isEnabled,
-                    isCritical,
-                    subscriptionId,
-                    region,
-                    metricId,
-                    createdOn,
-                    updatedOn,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    serviceBusEndpoint,
-                    default,
-                    scaleUnit,
-                    dataCenter,
-                    default,
-                    default),
-                sku,
-                default);
-        }
-
         /// <summary> SharedAccessAuthorizationRule properties. </summary>
-        /// <param name="rights"></param>
+        /// <param name="rights"> Gets or sets the rights associated with the rule. </param>
         /// <param name="primaryKey">
         /// Gets a base64-encoded 256-bit primary key for signing and
         /// validating the SAS token.
@@ -853,7 +769,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         public static SharedAccessAuthorizationRuleProperties SharedAccessAuthorizationRuleProperties(IEnumerable<AuthorizationRuleAccessRight> rights, string primaryKey, string secondaryKey, string keyName, string claimType, string claimValue, DateTimeOffset? modifiedOn, DateTimeOffset? createdOn, int? revision)
         {
             return new SharedAccessAuthorizationRuleProperties(
-                new ChangeTrackingList<AuthorizationRuleAccessRightExt>(),
+                (rights ?? new ChangeTrackingList<AuthorizationRuleAccessRight>()).ToList(),
                 primaryKey,
                 secondaryKey,
                 keyName,
@@ -862,216 +778,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 claimType,
                 claimValue,
                 revision,
-                default);
-        }
-
-        /// <summary> Response for POST requests that return single SharedAccessAuthorizationRule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="rights"></param>
-        /// <param name="primaryKey">
-        /// Gets a base64-encoded 256-bit primary key for signing and
-        /// validating the SAS token.
-        /// </param>
-        /// <param name="secondaryKey">
-        /// Gets a base64-encoded 256-bit primary key for signing and
-        /// validating the SAS token.
-        /// </param>
-        /// <param name="keyName"> Gets a string that describes the authorization rule. </param>
-        /// <param name="claimType"> Gets a string that describes the claim type. </param>
-        /// <param name="claimValue"> Gets a string that describes the claim value. </param>
-        /// <param name="modifiedOn"> Gets the last modified time for this rule. </param>
-        /// <param name="createdOn"> Gets the created time for this rule. </param>
-        /// <param name="revision"> Gets the revision number for the rule. </param>
-        /// <param name="sku"></param>
-        /// <returns> A new <see cref="NotificationHubs.NotificationHubAuthorizationRuleData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NotificationHubAuthorizationRuleData NotificationHubAuthorizationRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, IEnumerable<AuthorizationRuleAccessRight> rights, string primaryKey, string secondaryKey, string keyName, string claimType, string claimValue, DateTimeOffset? modifiedOn, DateTimeOffset? createdOn, int? revision, NotificationHubSku sku)
-        {
-            return new NotificationHubAuthorizationRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                primaryKey is null && secondaryKey is null && keyName is null && modifiedOn is null && createdOn is null && claimType is null && claimValue is null && revision is null ? default : new SharedAccessAuthorizationRuleProperties(
-                    default,
-                    primaryKey,
-                    secondaryKey,
-                    keyName,
-                    modifiedOn,
-                    createdOn,
-                    claimType,
-                    claimValue,
-                    revision,
-                    default),
-                default);
-        }
-
-        /// <summary> Notification Hub Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="notificationHubName"> Gets or sets the NotificationHub name. </param>
-        /// <param name="registrationTtl"> Gets or sets the RegistrationTtl of the created NotificationHub. </param>
-        /// <param name="authorizationRules"> Gets or sets the AuthorizationRules of the created NotificationHub. </param>
-        /// <param name="apnsCredential"> Description of a NotificationHub ApnsCredential. </param>
-        /// <param name="wnsCredential"> Description of a NotificationHub WnsCredential. </param>
-        /// <param name="gcmCredential"> Description of a NotificationHub GcmCredential. </param>
-        /// <param name="mpnsCredential"> Description of a NotificationHub MpnsCredential. </param>
-        /// <param name="admCredential"> Description of a NotificationHub AdmCredential. </param>
-        /// <param name="baiduCredential"> Description of a NotificationHub BaiduCredential. </param>
-        /// <param name="sku"> The Sku description for a namespace. </param>
-        /// <returns> A new <see cref="NotificationHubs.NotificationHubData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NotificationHubData NotificationHubData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string notificationHubName, TimeSpan? registrationTtl, IEnumerable<SharedAccessAuthorizationRuleProperties> authorizationRules, NotificationHubApnsCredential apnsCredential, NotificationHubWnsCredential wnsCredential, NotificationHubGcmCredential gcmCredential, NotificationHubMpnsCredential mpnsCredential, NotificationHubAdmCredential admCredential, NotificationHubBaiduCredential baiduCredential, NotificationHubSku sku)
-        {
-            return new NotificationHubData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                notificationHubName is null && registrationTtl is null && authorizationRules is null && apnsCredential is null && wnsCredential is null && gcmCredential is null && mpnsCredential is null && admCredential is null && baiduCredential is null ? default : new NotificationHubProperties(
-                    notificationHubName,
-                    registrationTtl,
-                    (authorizationRules ?? new ChangeTrackingList<SharedAccessAuthorizationRuleProperties>()).ToList(),
-                    apnsCredential,
-                    wnsCredential,
-                    gcmCredential,
-                    mpnsCredential,
-                    admCredential,
-                    baiduCredential,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                sku,
-                default);
-        }
-
-        /// <summary> Patch parameter for NamespaceResource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="notificationHubName"> Gets or sets the NotificationHub name. </param>
-        /// <param name="registrationTtl"> Gets or sets the RegistrationTtl of the created NotificationHub. </param>
-        /// <param name="authorizationRules"> Gets or sets the AuthorizationRules of the created NotificationHub. </param>
-        /// <param name="apnsCredential"> Description of a NotificationHub ApnsCredential. </param>
-        /// <param name="wnsCredential"> Description of a NotificationHub WnsCredential. </param>
-        /// <param name="gcmCredential"> Description of a NotificationHub GcmCredential. </param>
-        /// <param name="mpnsCredential"> Description of a NotificationHub MpnsCredential. </param>
-        /// <param name="admCredential"> Description of a NotificationHub AdmCredential. </param>
-        /// <param name="baiduCredential"> Description of a NotificationHub BaiduCredential. </param>
-        /// <param name="sku"> The Sku description for a namespace. </param>
-        /// <returns> A new <see cref="Models.NotificationHubPatch"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NotificationHubPatch NotificationHubPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string notificationHubName, TimeSpan? registrationTtl, IEnumerable<SharedAccessAuthorizationRuleProperties> authorizationRules, NotificationHubApnsCredential apnsCredential, NotificationHubWnsCredential wnsCredential, NotificationHubGcmCredential gcmCredential, NotificationHubMpnsCredential mpnsCredential, NotificationHubAdmCredential admCredential, NotificationHubBaiduCredential baiduCredential, NotificationHubSku sku)
-        {
-            return new NotificationHubPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                notificationHubName is null && registrationTtl is null && authorizationRules is null && apnsCredential is null && wnsCredential is null && gcmCredential is null && mpnsCredential is null && admCredential is null && baiduCredential is null ? default : new NotificationHubProperties(
-                    notificationHubName,
-                    registrationTtl,
-                    (authorizationRules ?? new ChangeTrackingList<SharedAccessAuthorizationRuleProperties>()).ToList(),
-                    apnsCredential,
-                    wnsCredential,
-                    gcmCredential,
-                    mpnsCredential,
-                    admCredential,
-                    baiduCredential,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                sku,
-                default);
-        }
-
-        /// <summary> Description of a NotificationHub Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="success"></param>
-        /// <param name="failure"></param>
-        /// <param name="results"></param>
-        /// <param name="sku"></param>
-        /// <returns> A new <see cref="Models.NotificationHubTestSendResult"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NotificationHubTestSendResult NotificationHubTestSendResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, int? success, int? failure, BinaryData results, NotificationHubSku sku)
-        {
-            return new NotificationHubTestSendResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                default,
-                default);
-        }
-
-        /// <summary>
-        /// Description of a NotificationHub PNS Credentials. This is a response of the POST requests that return namespace or hubs
-        /// PNS credentials.
-        /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="apnsCredential"> Description of a NotificationHub ApnsCredential. </param>
-        /// <param name="wnsCredential"> Description of a NotificationHub WnsCredential. </param>
-        /// <param name="gcmCredential"> Description of a NotificationHub GcmCredential. </param>
-        /// <param name="mpnsCredential"> Description of a NotificationHub MpnsCredential. </param>
-        /// <param name="admCredential"> Description of a NotificationHub AdmCredential. </param>
-        /// <param name="baiduCredential"> Description of a NotificationHub BaiduCredential. </param>
-        /// <param name="sku"></param>
-        /// <returns> A new <see cref="Models.NotificationHubPnsCredentials"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NotificationHubPnsCredentials NotificationHubPnsCredentials(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NotificationHubApnsCredential apnsCredential, NotificationHubWnsCredential wnsCredential, NotificationHubGcmCredential gcmCredential, NotificationHubMpnsCredential mpnsCredential, NotificationHubAdmCredential admCredential, NotificationHubBaiduCredential baiduCredential, NotificationHubSku sku)
-        {
-            return new NotificationHubPnsCredentials(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                admCredential is null && apnsCredential is null && baiduCredential is null && gcmCredential is null && mpnsCredential is null && wnsCredential is null ? default : new PnsCredentials(
-                    admCredential,
-                    apnsCredential,
-                    baiduCredential,
-                    default,
-                    gcmCredential,
-                    mpnsCredential,
-                    wnsCredential,
-                    default,
-                    default,
-                    default),
                 default);
         }
     }

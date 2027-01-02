@@ -16,7 +16,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     internal static partial class ModelSerializationExtensions
     {

@@ -18,21 +18,21 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="DebugSendResult"/>. </summary>
-        public DebugSendResult()
+        internal DebugSendResult()
         {
-            FailureDescription = new ChangeTrackingList<NotificationHubPubRegistrationResult>();
+            Results = new ChangeTrackingList<RegistrationResult>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DebugSendResult"/>. </summary>
         /// <param name="success"> Gets or sets successful send. </param>
         /// <param name="failure"> Gets or sets send failure. </param>
-        /// <param name="failureDescription"> Gets or sets actual failure description. </param>
+        /// <param name="results"> Gets or sets actual failure description. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DebugSendResult(long? success, long? failure, IReadOnlyList<NotificationHubPubRegistrationResult> failureDescription, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DebugSendResult(long? success, long? failure, IReadOnlyList<RegistrationResult> results, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Success = success;
             Failure = failure;
-            FailureDescription = failureDescription;
+            Results = results;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         public long? Failure { get; }
 
         /// <summary> Gets or sets actual failure description. </summary>
-        public IReadOnlyList<NotificationHubPubRegistrationResult> FailureDescription { get; } = new ChangeTrackingList<NotificationHubPubRegistrationResult>();
+        public IReadOnlyList<RegistrationResult> Results { get; } = new ChangeTrackingList<RegistrationResult>();
     }
 }

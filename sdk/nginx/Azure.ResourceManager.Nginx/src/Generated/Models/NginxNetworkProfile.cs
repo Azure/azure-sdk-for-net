@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.Nginx.Models
 {
@@ -40,7 +39,7 @@ namespace Azure.ResourceManager.Nginx.Models
         internal NginxNetworkInterfaceConfiguration NetworkInterfaceConfiguration { get; set; }
 
         /// <summary> Gets or sets the SubnetId. </summary>
-        public ResourceIdentifier NetworkInterfaceSubnetId
+        public string NetworkInterfaceSubnetId
         {
             get
             {

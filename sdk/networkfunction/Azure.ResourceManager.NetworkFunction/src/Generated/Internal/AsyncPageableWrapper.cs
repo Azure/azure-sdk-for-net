@@ -12,7 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     internal partial class AsyncPageableWrapper<T, U> : AsyncPageable<U>
     {

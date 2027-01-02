@@ -7,7 +7,7 @@
 
 using Azure.Core.Pipeline;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     internal static partial class ProviderConstants
     {

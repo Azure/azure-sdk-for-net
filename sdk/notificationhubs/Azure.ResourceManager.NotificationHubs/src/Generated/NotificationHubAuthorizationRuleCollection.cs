@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="authorizationRuleName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="authorizationRuleName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<NotificationHubAuthorizationRuleResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string authorizationRuleName, NotificationHubAuthorizationRuleData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<NotificationHubAuthorizationRuleResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string authorizationRuleName, SharedAccessAuthorizationRuleResourceData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(authorizationRuleName, nameof(authorizationRuleName));
             Argument.AssertNotNull(data, nameof(data));
@@ -90,9 +90,9 @@ namespace Azure.ResourceManager.NotificationHubs
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateCreateOrUpdateAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, NotificationHubAuthorizationRuleData.ToRequestContent(data), context);
+                HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateCreateOrUpdateAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, SharedAccessAuthorizationRuleResourceData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationHubAuthorizationRuleData> response = Response.FromValue(NotificationHubAuthorizationRuleData.FromResponse(result), result);
+                Response<SharedAccessAuthorizationRuleResourceData> response = Response.FromValue(SharedAccessAuthorizationRuleResourceData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 NotificationHubsArmOperation<NotificationHubAuthorizationRuleResource> operation = new NotificationHubsArmOperation<NotificationHubAuthorizationRuleResource>(Response.FromValue(new NotificationHubAuthorizationRuleResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="authorizationRuleName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="authorizationRuleName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<NotificationHubAuthorizationRuleResource> CreateOrUpdate(WaitUntil waitUntil, string authorizationRuleName, NotificationHubAuthorizationRuleData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<NotificationHubAuthorizationRuleResource> CreateOrUpdate(WaitUntil waitUntil, string authorizationRuleName, SharedAccessAuthorizationRuleResourceData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(authorizationRuleName, nameof(authorizationRuleName));
             Argument.AssertNotNull(data, nameof(data));
@@ -145,9 +145,9 @@ namespace Azure.ResourceManager.NotificationHubs
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateCreateOrUpdateAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, NotificationHubAuthorizationRuleData.ToRequestContent(data), context);
+                HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateCreateOrUpdateAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, SharedAccessAuthorizationRuleResourceData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationHubAuthorizationRuleData> response = Response.FromValue(NotificationHubAuthorizationRuleData.FromResponse(result), result);
+                Response<SharedAccessAuthorizationRuleResourceData> response = Response.FromValue(SharedAccessAuthorizationRuleResourceData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 NotificationHubsArmOperation<NotificationHubAuthorizationRuleResource> operation = new NotificationHubsArmOperation<NotificationHubAuthorizationRuleResource>(Response.FromValue(new NotificationHubAuthorizationRuleResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.NotificationHubs
                 };
                 HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateGetAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationHubAuthorizationRuleData> response = Response.FromValue(NotificationHubAuthorizationRuleData.FromResponse(result), result);
+                Response<SharedAccessAuthorizationRuleResourceData> response = Response.FromValue(SharedAccessAuthorizationRuleResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.NotificationHubs
                 };
                 HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateGetAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationHubAuthorizationRuleData> response = Response.FromValue(NotificationHubAuthorizationRuleData.FromResponse(result), result);
+                Response<SharedAccessAuthorizationRuleResourceData> response = Response.FromValue(SharedAccessAuthorizationRuleResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.NotificationHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NotificationHubAuthorizationRuleData, NotificationHubAuthorizationRuleResource>(new SharedAccessAuthorizationRuleResources.GetAuthorizationRulesAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SharedAccessAuthorizationRuleResourceData, NotificationHubAuthorizationRuleResource>(new SharedAccessAuthorizationRuleResources.GetAuthorizationRulesAsyncCollectionResultOfT(
                 _sharedAccessAuthorizationRuleResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.NotificationHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NotificationHubAuthorizationRuleData, NotificationHubAuthorizationRuleResource>(new SharedAccessAuthorizationRuleResources.GetAuthorizationRulesCollectionResultOfT(
+            return new PageableWrapper<SharedAccessAuthorizationRuleResourceData, NotificationHubAuthorizationRuleResource>(new SharedAccessAuthorizationRuleResources.GetAuthorizationRulesCollectionResultOfT(
                 _sharedAccessAuthorizationRuleResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -368,14 +368,14 @@ namespace Azure.ResourceManager.NotificationHubs
                 HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateGetAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<NotificationHubAuthorizationRuleData> response = default;
+                Response<SharedAccessAuthorizationRuleResourceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NotificationHubAuthorizationRuleData.FromResponse(result), result);
+                        response = Response.FromValue(SharedAccessAuthorizationRuleResourceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NotificationHubAuthorizationRuleData)null, result);
+                        response = Response.FromValue((SharedAccessAuthorizationRuleResourceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -425,14 +425,14 @@ namespace Azure.ResourceManager.NotificationHubs
                 HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateGetAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<NotificationHubAuthorizationRuleData> response = default;
+                Response<SharedAccessAuthorizationRuleResourceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NotificationHubAuthorizationRuleData.FromResponse(result), result);
+                        response = Response.FromValue(SharedAccessAuthorizationRuleResourceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NotificationHubAuthorizationRuleData)null, result);
+                        response = Response.FromValue((SharedAccessAuthorizationRuleResourceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -482,14 +482,14 @@ namespace Azure.ResourceManager.NotificationHubs
                 HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateGetAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<NotificationHubAuthorizationRuleData> response = default;
+                Response<SharedAccessAuthorizationRuleResourceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NotificationHubAuthorizationRuleData.FromResponse(result), result);
+                        response = Response.FromValue(SharedAccessAuthorizationRuleResourceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NotificationHubAuthorizationRuleData)null, result);
+                        response = Response.FromValue((SharedAccessAuthorizationRuleResourceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -543,14 +543,14 @@ namespace Azure.ResourceManager.NotificationHubs
                 HttpMessage message = _sharedAccessAuthorizationRuleResourcesRestClient.CreateGetAuthorizationRuleRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, authorizationRuleName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<NotificationHubAuthorizationRuleData> response = default;
+                Response<SharedAccessAuthorizationRuleResourceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NotificationHubAuthorizationRuleData.FromResponse(result), result);
+                        response = Response.FromValue(SharedAccessAuthorizationRuleResourceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NotificationHubAuthorizationRuleData)null, result);
+                        response = Response.FromValue((SharedAccessAuthorizationRuleResourceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

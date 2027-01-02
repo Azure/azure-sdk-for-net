@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.Net;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -14,8 +13,8 @@ namespace Azure.Provisioning.MySql
     /// <summary> The properties of a server firewall rule. </summary>
     internal partial class FirewallRuleProperties : ProvisionableConstruct
     {
-        private BicepValue<IPAddress> _startIPAddress;
-        private BicepValue<IPAddress> _endIPAddress;
+        private BicepValue<string> _startIPAddress;
+        private BicepValue<string> _endIPAddress;
 
         /// <summary> Creates a new FirewallRuleProperties. </summary>
         public FirewallRuleProperties()
@@ -23,7 +22,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the StartIPAddress. </summary>
-        public BicepValue<IPAddress> StartIPAddress
+        public BicepValue<string> StartIPAddress
         {
             get
             {
@@ -38,7 +37,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the EndIPAddress. </summary>
-        public BicepValue<IPAddress> EndIPAddress
+        public BicepValue<string> EndIPAddress
         {
             get
             {
@@ -56,8 +55,8 @@ namespace Azure.Provisioning.MySql
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _startIPAddress = DefineProperty<IPAddress>(nameof(StartIPAddress), new string[] { "startIpAddress" }, isRequired: true);
-            _endIPAddress = DefineProperty<IPAddress>(nameof(EndIPAddress), new string[] { "endIpAddress" }, isRequired: true);
+            _startIPAddress = DefineProperty<string>(nameof(StartIPAddress), new string[] { "startIpAddress" }, isRequired: true);
+            _endIPAddress = DefineProperty<string>(nameof(EndIPAddress), new string[] { "endIpAddress" }, isRequired: true);
             DefineAdditionalProperties();
         }
 

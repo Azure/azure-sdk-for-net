@@ -8,7 +8,7 @@
 using System.Threading;
 using Azure;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     internal static partial class CancellationTokenExtensions
     {

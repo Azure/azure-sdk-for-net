@@ -16,7 +16,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     /// <summary>
     /// A class representing a collection of <see cref="CollectorPolicyResource"/> and their operations.
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.NetworkFunction
         internal CollectorPolicyCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(CollectorPolicyResource.ResourceType, out string collectorPolicyApiVersion);
-            _collectorPoliciesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetworkFunction", CollectorPolicyResource.ResourceType.Namespace, Diagnostics);
+            _collectorPoliciesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._NetworkFunction", CollectorPolicyResource.ResourceType.Namespace, Diagnostics);
             _collectorPoliciesRestClient = new CollectorPolicies(_collectorPoliciesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, collectorPolicyApiVersion ?? "2022-11-01");
             ValidateResourceId(id);
         }

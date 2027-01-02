@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (NotificationHubData item in Value)
+                foreach (NotificationHubResourceData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 return null;
             }
-            IReadOnlyList<NotificationHubData> value = default;
+            IReadOnlyList<NotificationHubResourceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<NotificationHubData> array = new List<NotificationHubData>();
+                    List<NotificationHubResourceData> array = new List<NotificationHubResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NotificationHubData.DeserializeNotificationHubData(item, options));
+                        array.Add(NotificationHubResourceData.DeserializeNotificationHubResourceData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NotificationHubListResult(value ?? new ChangeTrackingList<NotificationHubData>(), nextLink, additionalBinaryDataProperties);
+            return new NotificationHubListResult(value ?? new ChangeTrackingList<NotificationHubResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

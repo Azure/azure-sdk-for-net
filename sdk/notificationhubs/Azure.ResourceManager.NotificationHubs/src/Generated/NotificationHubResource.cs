@@ -21,15 +21,15 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.NotificationHubs
 {
     /// <summary>
-    /// A class representing a NotificationHub along with the instance operations that can be performed on it.
+    /// A class representing a NotificationHubResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="NotificationHubResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="NotificationHubNamespaceResource"/> using the GetNotificationHubs method.
+    /// Otherwise you can get one from its parent resource <see cref="NamespaceResource"/> using the GetNotificationHubResources method.
     /// </summary>
     public partial class NotificationHubResource : ArmResource
     {
         private readonly ClientDiagnostics _notificationHubResourcesClientDiagnostics;
         private readonly NotificationHubResources _notificationHubResourcesRestClient;
-        private readonly NotificationHubData _data;
+        private readonly NotificationHubResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.NotificationHubs/namespaces/notificationHubs";
 
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// <summary> Initializes a new instance of <see cref="NotificationHubResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal NotificationHubResource(ArmClient client, NotificationHubData data) : this(client, data.Id)
+        internal NotificationHubResource(ArmClient client, NotificationHubResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -52,9 +52,9 @@ namespace Azure.ResourceManager.NotificationHubs
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal NotificationHubResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string notificationHubApiVersion);
+            TryGetApiVersion(ResourceType, out string notificationHubResourceApiVersion);
             _notificationHubResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NotificationHubs", ResourceType.Namespace, Diagnostics);
-            _notificationHubResourcesRestClient = new NotificationHubResources(_notificationHubResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, notificationHubApiVersion ?? "2023-10-01-preview");
+            _notificationHubResourcesRestClient = new NotificationHubResources(_notificationHubResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, notificationHubResourceApiVersion ?? "2023-10-01-preview");
             ValidateResourceId(id);
         }
 
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.NotificationHubs
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual NotificationHubData Data
+        public virtual NotificationHubResourceData Data
         {
             get
             {
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.NotificationHubs
                 };
                 HttpMessage message = _notificationHubResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.NotificationHubs
                 };
                 HttpMessage message = _notificationHubResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// <param name="patch"> Request content. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<NotificationHubResource>> UpdateAsync(NotificationHubPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NotificationHubResource>> UpdateAsync(NotificationHubResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -227,9 +227,9 @@ namespace Azure.ResourceManager.NotificationHubs
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _notificationHubResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, NotificationHubPatch.ToRequestContent(patch), context);
+                HttpMessage message = _notificationHubResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, NotificationHubResourcePatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -267,7 +267,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// <param name="patch"> Request content. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<NotificationHubResource> Update(NotificationHubPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<NotificationHubResource> Update(NotificationHubResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -279,9 +279,9 @@ namespace Azure.ResourceManager.NotificationHubs
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _notificationHubResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, NotificationHubPatch.ToRequestContent(patch), context);
+                HttpMessage message = _notificationHubResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, NotificationHubResourcePatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -419,7 +419,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<NotificationHubTestSendResult>> DebugSendAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DebugSendResponse>> DebugSendAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _notificationHubResourcesClientDiagnostics.CreateScope("NotificationHubResource.DebugSend");
             scope.Start();
@@ -431,7 +431,7 @@ namespace Azure.ResourceManager.NotificationHubs
                 };
                 HttpMessage message = _notificationHubResourcesRestClient.CreateDebugSendRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationHubTestSendResult> response = Response.FromValue(NotificationHubTestSendResult.FromResponse(result), result);
+                Response<DebugSendResponse> response = Response.FromValue(DebugSendResponse.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<NotificationHubTestSendResult> DebugSend(CancellationToken cancellationToken = default)
+        public virtual Response<DebugSendResponse> DebugSend(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _notificationHubResourcesClientDiagnostics.CreateScope("NotificationHubResource.DebugSend");
             scope.Start();
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.NotificationHubs
                 };
                 HttpMessage message = _notificationHubResourcesRestClient.CreateDebugSendRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationHubTestSendResult> response = Response.FromValue(NotificationHubTestSendResult.FromResponse(result), result);
+                Response<DebugSendResponse> response = Response.FromValue(DebugSendResponse.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -515,7 +515,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<NotificationHubPnsCredentials>> GetPnsCredentialsAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PnsCredentialsResource>> GetPnsCredentialsAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _notificationHubResourcesClientDiagnostics.CreateScope("NotificationHubResource.GetPnsCredentials");
             scope.Start();
@@ -527,7 +527,7 @@ namespace Azure.ResourceManager.NotificationHubs
                 };
                 HttpMessage message = _notificationHubResourcesRestClient.CreateGetPnsCredentialsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationHubPnsCredentials> response = Response.FromValue(NotificationHubPnsCredentials.FromResponse(result), result);
+                Response<PnsCredentialsResource> response = Response.FromValue(PnsCredentialsResource.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -563,7 +563,7 @@ namespace Azure.ResourceManager.NotificationHubs
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<NotificationHubPnsCredentials> GetPnsCredentials(CancellationToken cancellationToken = default)
+        public virtual Response<PnsCredentialsResource> GetPnsCredentials(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _notificationHubResourcesClientDiagnostics.CreateScope("NotificationHubResource.GetPnsCredentials");
             scope.Start();
@@ -575,7 +575,7 @@ namespace Azure.ResourceManager.NotificationHubs
                 };
                 HttpMessage message = _notificationHubResourcesRestClient.CreateGetPnsCredentialsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationHubPnsCredentials> response = Response.FromValue(NotificationHubPnsCredentials.FromResponse(result), result);
+                Response<PnsCredentialsResource> response = Response.FromValue(PnsCredentialsResource.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -614,13 +614,13 @@ namespace Azure.ResourceManager.NotificationHubs
                     };
                     HttpMessage message = _notificationHubResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                    Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                     return Response.FromValue(new NotificationHubResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    NotificationHubData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    NotificationHubPatch patch = new NotificationHubPatch(current.Location);
+                    NotificationHubResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    NotificationHubResourcePatch patch = new NotificationHubResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -662,13 +662,13 @@ namespace Azure.ResourceManager.NotificationHubs
                     };
                     HttpMessage message = _notificationHubResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                    Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                     return Response.FromValue(new NotificationHubResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    NotificationHubData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    NotificationHubPatch patch = new NotificationHubPatch(current.Location);
+                    NotificationHubResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    NotificationHubResourcePatch patch = new NotificationHubResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -708,13 +708,13 @@ namespace Azure.ResourceManager.NotificationHubs
                     };
                     HttpMessage message = _notificationHubResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                    Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                     return Response.FromValue(new NotificationHubResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    NotificationHubData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    NotificationHubPatch patch = new NotificationHubPatch(current.Location);
+                    NotificationHubResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    NotificationHubResourcePatch patch = new NotificationHubResourcePatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<NotificationHubResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -750,13 +750,13 @@ namespace Azure.ResourceManager.NotificationHubs
                     };
                     HttpMessage message = _notificationHubResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                    Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                     return Response.FromValue(new NotificationHubResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    NotificationHubData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    NotificationHubPatch patch = new NotificationHubPatch(current.Location);
+                    NotificationHubResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    NotificationHubResourcePatch patch = new NotificationHubResourcePatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<NotificationHubResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -792,13 +792,13 @@ namespace Azure.ResourceManager.NotificationHubs
                     };
                     HttpMessage message = _notificationHubResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                    Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                     return Response.FromValue(new NotificationHubResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    NotificationHubData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    NotificationHubPatch patch = new NotificationHubPatch(current.Location);
+                    NotificationHubResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    NotificationHubResourcePatch patch = new NotificationHubResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -838,13 +838,13 @@ namespace Azure.ResourceManager.NotificationHubs
                     };
                     HttpMessage message = _notificationHubResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<NotificationHubData> response = Response.FromValue(NotificationHubData.FromResponse(result), result);
+                    Response<NotificationHubResourceData> response = Response.FromValue(NotificationHubResourceData.FromResponse(result), result);
                     return Response.FromValue(new NotificationHubResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    NotificationHubData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    NotificationHubPatch patch = new NotificationHubPatch(current.Location);
+                    NotificationHubResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    NotificationHubResourcePatch patch = new NotificationHubResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);

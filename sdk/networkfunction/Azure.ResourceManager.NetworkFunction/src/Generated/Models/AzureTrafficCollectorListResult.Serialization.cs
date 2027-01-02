@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> The response of a AzureTrafficCollector list operation. </summary>
     internal partial class AzureTrafficCollectorListResult : IJsonModel<AzureTrafficCollectorListResult>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerNetworkFunctionContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_NetworkFunctionContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(AzureTrafficCollectorListResult)} does not support writing '{options.Format}' format.");
             }

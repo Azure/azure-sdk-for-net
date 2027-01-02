@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Nginx.Models
 
         /// <summary> Initializes a new instance of <see cref="NginxDeploymentApiKeyListResult"/>. </summary>
         /// <param name="value"> The NginxDeploymentApiKeyResponse items on this page. </param>
-        internal NginxDeploymentApiKeyListResult(IEnumerable<NginxDeploymentApiKeyData> value)
+        internal NginxDeploymentApiKeyListResult(IEnumerable<NginxDeploymentApiKeyResultData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="value"> The NginxDeploymentApiKeyResponse items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NginxDeploymentApiKeyListResult(IList<NginxDeploymentApiKeyData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NginxDeploymentApiKeyListResult(IList<NginxDeploymentApiKeyResultData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Nginx.Models
         }
 
         /// <summary> The NginxDeploymentApiKeyResponse items on this page. </summary>
-        public IList<NginxDeploymentApiKeyData> Value { get; }
+        public IList<NginxDeploymentApiKeyResultData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

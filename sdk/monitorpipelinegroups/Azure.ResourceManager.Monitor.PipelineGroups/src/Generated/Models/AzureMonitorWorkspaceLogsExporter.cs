@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> Azure Monitor Workspace Logs specific configurations. </summary>
     public partial class AzureMonitorWorkspaceLogsExporter
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <param name="api"> API configurations for Azure Monitor workspace exporter. </param>
         /// <param name="persistence"> Persistence options for the exporter. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AzureMonitorWorkspaceLogsExporter(AzureMonitorWorkspaceLogsApiConfig api, PipelineGroupExporterPersistenceConfiguration persistence, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AzureMonitorWorkspaceLogsExporter(AzureMonitorWorkspaceLogsApiConfig api, ExporterPersistenceConfiguration persistence, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Api = api;
             Persistence = persistence;
@@ -42,6 +42,6 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         public AzureMonitorWorkspaceLogsApiConfig Api { get; set; }
 
         /// <summary> Persistence options for the exporter. </summary>
-        public PipelineGroupExporterPersistenceConfiguration Persistence { get; set; }
+        public ExporterPersistenceConfiguration Persistence { get; set; }
     }
 }

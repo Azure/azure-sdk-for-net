@@ -14,11 +14,11 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.NetworkFunction.Models;
 using Azure.ResourceManager.Resources;
 using Azure.ResourceManager.Resources.Models;
+using Azure.ResourceManager._NetworkFunction.Models;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     /// <summary>
     /// A class representing a AzureTrafficCollector along with the instance operations that can be performed on it.
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.NetworkFunction
         internal AzureTrafficCollectorResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string azureTrafficCollectorApiVersion);
-            _azureTrafficCollectorsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetworkFunction", ResourceType.Namespace, Diagnostics);
+            _azureTrafficCollectorsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._NetworkFunction", ResourceType.Namespace, Diagnostics);
             _azureTrafficCollectorsRestClient = new AzureTrafficCollectors(_azureTrafficCollectorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, azureTrafficCollectorApiVersion ?? "2022-11-01");
             ValidateResourceId(id);
         }

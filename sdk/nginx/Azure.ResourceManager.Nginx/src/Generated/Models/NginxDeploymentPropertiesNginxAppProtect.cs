@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Nginx.Models
         public WebApplicationFirewallStatus WebApplicationFirewallStatus { get; }
 
         /// <summary> The activation state of the WAF. Use 'Enabled' to enable the WAF and 'Disabled' to disable it. </summary>
-        public WebApplicationFirewallActivationState? WebApplicationFirewallActivationState
+        public ActivationState? WebApplicationFirewallActivationState
         {
             get
             {

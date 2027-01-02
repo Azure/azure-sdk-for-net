@@ -12,7 +12,7 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     /// <summary></summary>
     internal partial class PipelineGroupResourceOperationSource : IOperationSource<PipelineGroupResource>

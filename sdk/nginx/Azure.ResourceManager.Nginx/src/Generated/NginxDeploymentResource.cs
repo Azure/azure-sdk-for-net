@@ -421,9 +421,9 @@ namespace Azure.ResourceManager.Nginx
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<NginxDeploymentDefaultWafPolicyListResult>> GetDefaultWafPoliciesAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NginxDeploymentDefaultWafPolicyListResult>> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _nginxDeploymentsClientDiagnostics.CreateScope("NginxDeploymentResource.GetDefaultWafPolicies");
+            using DiagnosticScope scope = _nginxDeploymentsClientDiagnostics.CreateScope("NginxDeploymentResource.GetAll");
             scope.Start();
             try
             {
@@ -431,7 +431,7 @@ namespace Azure.ResourceManager.Nginx
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nginxDeploymentsRestClient.CreateGetDefaultWafPoliciesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _nginxDeploymentsRestClient.CreateGetAllRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<NginxDeploymentDefaultWafPolicyListResult> response = Response.FromValue(NginxDeploymentDefaultWafPolicyListResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -469,9 +469,9 @@ namespace Azure.ResourceManager.Nginx
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<NginxDeploymentDefaultWafPolicyListResult> GetDefaultWafPolicies(CancellationToken cancellationToken = default)
+        public virtual Response<NginxDeploymentDefaultWafPolicyListResult> GetAll(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _nginxDeploymentsClientDiagnostics.CreateScope("NginxDeploymentResource.GetDefaultWafPolicies");
+            using DiagnosticScope scope = _nginxDeploymentsClientDiagnostics.CreateScope("NginxDeploymentResource.GetAll");
             scope.Start();
             try
             {
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.Nginx
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nginxDeploymentsRestClient.CreateGetDefaultWafPoliciesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _nginxDeploymentsRestClient.CreateGetAllRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<NginxDeploymentDefaultWafPolicyListResult> response = Response.FromValue(NginxDeploymentDefaultWafPolicyListResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -518,19 +518,19 @@ namespace Azure.ResourceManager.Nginx
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="NginxDeploymentWafPolicyMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<NginxDeploymentWafPolicyMetadata> GetWafPoliciesAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<NginxDeploymentWafPolicyMetadata> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new NginxDeployments.GetWafPoliciesAsyncCollectionResultOfT(
+            return new NginxDeployments.GetAllAsyncCollectionResultOfT2(
                 _nginxDeploymentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "NginxDeploymentResource.GetWafPolicies");
+                "NginxDeploymentResource.GetAll");
         }
 
         /// <summary>
@@ -556,19 +556,19 @@ namespace Azure.ResourceManager.Nginx
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="NginxDeploymentWafPolicyMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<NginxDeploymentWafPolicyMetadata> GetWafPolicies(CancellationToken cancellationToken = default)
+        public virtual Pageable<NginxDeploymentWafPolicyMetadata> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new NginxDeployments.GetWafPoliciesCollectionResultOfT(
+            return new NginxDeployments.GetAllCollectionResultOfT2(
                 _nginxDeploymentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "NginxDeploymentResource.GetWafPolicies");
+                "NginxDeploymentResource.GetAll");
         }
 
         /// <summary> Add a tag to the current resource. </summary>
@@ -843,11 +843,11 @@ namespace Azure.ResourceManager.Nginx
             }
         }
 
-        /// <summary> Gets a collection of NginxDeploymentApiKeys in the <see cref="NginxDeploymentResource"/>. </summary>
-        /// <returns> An object representing collection of NginxDeploymentApiKeys and their operations over a NginxDeploymentApiKeyResource. </returns>
-        public virtual NginxDeploymentApiKeyCollection GetNginxDeploymentApiKeys()
+        /// <summary> Gets a collection of NginxDeploymentApiKeyResponses in the <see cref="NginxDeploymentResource"/>. </summary>
+        /// <returns> An object representing collection of NginxDeploymentApiKeyResponses and their operations over a NginxDeploymentApiKeyResponseResource. </returns>
+        public virtual NginxDeploymentApiKeyResponseCollection GetNginxDeploymentApiKeyResponses()
         {
-            return GetCachedClient(client => new NginxDeploymentApiKeyCollection(client, Id));
+            return GetCachedClient(client => new NginxDeploymentApiKeyResponseCollection(client, Id));
         }
 
         /// <summary> Get the specified API Key of the given Nginx deployment. </summary>
@@ -856,11 +856,11 @@ namespace Azure.ResourceManager.Nginx
         /// <exception cref="ArgumentNullException"> <paramref name="apiKeyName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="apiKeyName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<NginxDeploymentApiKeyResource>> GetNginxDeploymentApiKeyAsync(string apiKeyName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NginxDeploymentApiKeyResponseResource>> GetNginxDeploymentApiKeyResponseAsync(string apiKeyName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(apiKeyName, nameof(apiKeyName));
 
-            return await GetNginxDeploymentApiKeys().GetAsync(apiKeyName, cancellationToken).ConfigureAwait(false);
+            return await GetNginxDeploymentApiKeyResponses().GetAsync(apiKeyName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get the specified API Key of the given Nginx deployment. </summary>
@@ -869,11 +869,11 @@ namespace Azure.ResourceManager.Nginx
         /// <exception cref="ArgumentNullException"> <paramref name="apiKeyName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="apiKeyName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<NginxDeploymentApiKeyResource> GetNginxDeploymentApiKey(string apiKeyName, CancellationToken cancellationToken = default)
+        public virtual Response<NginxDeploymentApiKeyResponseResource> GetNginxDeploymentApiKeyResponse(string apiKeyName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(apiKeyName, nameof(apiKeyName));
 
-            return GetNginxDeploymentApiKeys().Get(apiKeyName, cancellationToken);
+            return GetNginxDeploymentApiKeyResponses().Get(apiKeyName, cancellationToken);
         }
 
         /// <summary> Gets a collection of NginxCertificates in the <see cref="NginxDeploymentResource"/>. </summary>
@@ -909,11 +909,11 @@ namespace Azure.ResourceManager.Nginx
             return GetNginxCertificates().Get(certificateName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of NginxConfigurations in the <see cref="NginxDeploymentResource"/>. </summary>
-        /// <returns> An object representing collection of NginxConfigurations and their operations over a NginxConfigurationResource. </returns>
-        public virtual NginxConfigurationCollection GetNginxConfigurations()
+        /// <summary> Gets a collection of NginxConfigurationResponses in the <see cref="NginxDeploymentResource"/>. </summary>
+        /// <returns> An object representing collection of NginxConfigurationResponses and their operations over a NginxConfigurationResponseResource. </returns>
+        public virtual NginxConfigurationResponseCollection GetNginxConfigurationResponses()
         {
-            return GetCachedClient(client => new NginxConfigurationCollection(client, Id));
+            return GetCachedClient(client => new NginxConfigurationResponseCollection(client, Id));
         }
 
         /// <summary> Get the NGINX configuration of given NGINX deployment. </summary>
@@ -922,11 +922,11 @@ namespace Azure.ResourceManager.Nginx
         /// <exception cref="ArgumentNullException"> <paramref name="configurationName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="configurationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<NginxConfigurationResource>> GetNginxConfigurationAsync(string configurationName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NginxConfigurationResponseResource>> GetNginxConfigurationResponseAsync(string configurationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(configurationName, nameof(configurationName));
 
-            return await GetNginxConfigurations().GetAsync(configurationName, cancellationToken).ConfigureAwait(false);
+            return await GetNginxConfigurationResponses().GetAsync(configurationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get the NGINX configuration of given NGINX deployment. </summary>
@@ -935,11 +935,11 @@ namespace Azure.ResourceManager.Nginx
         /// <exception cref="ArgumentNullException"> <paramref name="configurationName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="configurationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<NginxConfigurationResource> GetNginxConfiguration(string configurationName, CancellationToken cancellationToken = default)
+        public virtual Response<NginxConfigurationResponseResource> GetNginxConfigurationResponse(string configurationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(configurationName, nameof(configurationName));
 
-            return GetNginxConfigurations().Get(configurationName, cancellationToken);
+            return GetNginxConfigurationResponses().Get(configurationName, cancellationToken);
         }
 
         /// <summary> Gets a collection of NginxDeploymentWafPolicies in the <see cref="NginxDeploymentResource"/>. </summary>

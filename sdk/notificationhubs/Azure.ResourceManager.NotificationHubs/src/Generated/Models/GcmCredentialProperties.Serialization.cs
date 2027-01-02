@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             if (Optional.IsDefined(GcmEndpoint))
             {
                 writer.WritePropertyName("gcmEndpoint"u8);
-                writer.WriteStringValue(GcmEndpoint.AbsoluteUri);
+                writer.WriteStringValue(GcmEndpoint);
             }
             writer.WritePropertyName("googleApiKey"u8);
-            writer.WriteStringValue(GcmApiKey);
+            writer.WriteStringValue(GoogleApiKey);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -128,23 +128,19 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 return null;
             }
-            Uri gcmEndpoint = default;
-            string gcmApiKey = default;
+            string gcmEndpoint = default;
+            string googleApiKey = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("gcmEndpoint"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    gcmEndpoint = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    gcmEndpoint = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("googleApiKey"u8))
                 {
-                    gcmApiKey = prop.Value.GetString();
+                    googleApiKey = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -152,7 +148,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new GcmCredentialProperties(gcmEndpoint, gcmApiKey, additionalBinaryDataProperties);
+            return new GcmCredentialProperties(gcmEndpoint, googleApiKey, additionalBinaryDataProperties);
         }
     }
 }

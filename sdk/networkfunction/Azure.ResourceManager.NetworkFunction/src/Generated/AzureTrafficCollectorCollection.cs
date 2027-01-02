@@ -17,7 +17,7 @@ using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     /// <summary>
     /// A class representing a collection of <see cref="AzureTrafficCollectorResource"/> and their operations.
@@ -42,9 +42,9 @@ namespace Azure.ResourceManager.NetworkFunction
         internal AzureTrafficCollectorCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(AzureTrafficCollectorResource.ResourceType, out string azureTrafficCollectorApiVersion);
-            _azureTrafficCollectorsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetworkFunction", AzureTrafficCollectorResource.ResourceType.Namespace, Diagnostics);
+            _azureTrafficCollectorsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._NetworkFunction", AzureTrafficCollectorResource.ResourceType.Namespace, Diagnostics);
             _azureTrafficCollectorsRestClient = new AzureTrafficCollectors(_azureTrafficCollectorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, azureTrafficCollectorApiVersion ?? "2022-11-01");
-            _azureTrafficCollectorsByResourceGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetworkFunction", AzureTrafficCollectorResource.ResourceType.Namespace, Diagnostics);
+            _azureTrafficCollectorsByResourceGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._NetworkFunction", AzureTrafficCollectorResource.ResourceType.Namespace, Diagnostics);
             _azureTrafficCollectorsByResourceGroupRestClient = new AzureTrafficCollectorsByResourceGroup(_azureTrafficCollectorsByResourceGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, azureTrafficCollectorApiVersion ?? "2022-11-01");
             ValidateResourceId(id);
         }

@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="xiaomiCredential"> Description of a NotificationHub XiaomiCredential. </param>
         /// <param name="fcmV1Credential"> Description of a NotificationHub FcmV1Credential. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PnsCredentials(NotificationHubAdmCredential admCredential, NotificationHubApnsCredential apnsCredential, NotificationHubBaiduCredential baiduCredential, BrowserCredential browserCredential, NotificationHubGcmCredential gcmCredential, NotificationHubMpnsCredential mpnsCredential, NotificationHubWnsCredential wnsCredential, XiaomiCredential xiaomiCredential, FcmV1Credential fcmV1Credential, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PnsCredentials(AdmCredential admCredential, ApnsCredential apnsCredential, BaiduCredential baiduCredential, BrowserCredential browserCredential, GcmCredential gcmCredential, MpnsCredential mpnsCredential, WnsCredential wnsCredential, XiaomiCredential xiaomiCredential, FcmV1Credential fcmV1Credential, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AdmCredential = admCredential;
             ApnsCredential = apnsCredential;
@@ -47,25 +47,25 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <summary> Description of a NotificationHub AdmCredential. </summary>
-        public NotificationHubAdmCredential AdmCredential { get; set; }
+        public AdmCredential AdmCredential { get; set; }
 
         /// <summary> Description of a NotificationHub ApnsCredential. </summary>
-        public NotificationHubApnsCredential ApnsCredential { get; set; }
+        public ApnsCredential ApnsCredential { get; set; }
 
         /// <summary> Description of a NotificationHub BaiduCredential. </summary>
-        public NotificationHubBaiduCredential BaiduCredential { get; set; }
+        public BaiduCredential BaiduCredential { get; set; }
 
         /// <summary> Description of a NotificationHub BrowserCredential. </summary>
         public BrowserCredential BrowserCredential { get; set; }
 
         /// <summary> Description of a NotificationHub GcmCredential. </summary>
-        public NotificationHubGcmCredential GcmCredential { get; set; }
+        public GcmCredential GcmCredential { get; set; }
 
         /// <summary> Description of a NotificationHub MpnsCredential. </summary>
-        public NotificationHubMpnsCredential MpnsCredential { get; set; }
+        public MpnsCredential MpnsCredential { get; set; }
 
         /// <summary> Description of a NotificationHub WnsCredential. </summary>
-        public NotificationHubWnsCredential WnsCredential { get; set; }
+        public WnsCredential WnsCredential { get; set; }
 
         /// <summary> Description of a NotificationHub XiaomiCredential. </summary>
         public XiaomiCredential XiaomiCredential { get; set; }

@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.Nginx.Models
 {
@@ -25,13 +24,13 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <summary> Initializes a new instance of <see cref="NginxNetworkInterfaceConfiguration"/>. </summary>
         /// <param name="subnetId"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NginxNetworkInterfaceConfiguration(ResourceIdentifier subnetId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NginxNetworkInterfaceConfiguration(string subnetId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SubnetId = subnetId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets or sets the SubnetId. </summary>
-        public ResourceIdentifier SubnetId { get; set; }
+        public string SubnetId { get; set; }
     }
 }

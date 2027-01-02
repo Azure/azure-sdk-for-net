@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="clientSecret"> Gets or sets the credential secret access key. </param>
         /// <param name="authTokenUri"> Gets or sets the URL of the authorization token. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="clientId"/>, <paramref name="clientSecret"/> or <paramref name="authTokenUri"/> is null. </exception>
-        public AdmCredentialProperties(string clientId, string clientSecret, Uri authTokenUri)
+        public AdmCredentialProperties(string clientId, string clientSecret, string authTokenUri)
         {
             Argument.AssertNotNull(clientId, nameof(clientId));
             Argument.AssertNotNull(clientSecret, nameof(clientSecret));
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="clientSecret"> Gets or sets the credential secret access key. </param>
         /// <param name="authTokenUri"> Gets or sets the URL of the authorization token. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AdmCredentialProperties(string clientId, string clientSecret, Uri authTokenUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AdmCredentialProperties(string clientId, string clientSecret, string authTokenUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ClientId = clientId;
             ClientSecret = clientSecret;
@@ -53,6 +53,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         public string ClientSecret { get; set; }
 
         /// <summary> Gets or sets the URL of the authorization token. </summary>
-        public Uri AuthTokenUri { get; set; }
+        public string AuthTokenUri { get; set; }
     }
 }

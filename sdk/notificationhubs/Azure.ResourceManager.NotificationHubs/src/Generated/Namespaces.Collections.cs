@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NotificationHubs
 {
     internal partial class Namespaces
     {
-        internal partial class GetAuthorizationRulesCollectionResultOfT : Pageable<NotificationHubAuthorizationRuleData>
+        internal partial class GetAuthorizationRulesCollectionResultOfT : Pageable<SharedAccessAuthorizationRuleResourceData>
         {
             private readonly Namespaces _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAuthorizationRulesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<NotificationHubAuthorizationRuleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SharedAccessAuthorizationRuleResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.NotificationHubs
                     }
                     SharedAccessAuthorizationRuleListResult result = SharedAccessAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NotificationHubAuthorizationRuleData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SharedAccessAuthorizationRuleResourceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.NotificationHubs
             }
         }
 
-        internal partial class GetAuthorizationRulesAsyncCollectionResultOfT : AsyncPageable<NotificationHubAuthorizationRuleData>
+        internal partial class GetAuthorizationRulesAsyncCollectionResultOfT : AsyncPageable<SharedAccessAuthorizationRuleResourceData>
         {
             private readonly Namespaces _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAuthorizationRulesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<NotificationHubAuthorizationRuleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SharedAccessAuthorizationRuleResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<NotificationHubAuthorizationRuleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SharedAccessAuthorizationRuleResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.NotificationHubs
                     }
                     SharedAccessAuthorizationRuleListResult result = SharedAccessAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NotificationHubAuthorizationRuleData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SharedAccessAuthorizationRuleResourceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.NotificationHubs
             }
         }
 
-        internal partial class GetAllCollectionResultOfT : Pageable<NotificationHubNamespaceData>
+        internal partial class ListCollectionResultOfT : Pageable<NamespaceResourceData>
         {
             private readonly Namespaces _client;
             private readonly Guid _subscriptionId;
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.NotificationHubs
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ListCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Namespaces client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="top"> Maximum number of results to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResultOfT(Namespaces client, Guid subscriptionId, string resourceGroupName, string skipToken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ListCollectionResultOfT(Namespaces client, Guid subscriptionId, string resourceGroupName, string skipToken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -205,11 +205,11 @@ namespace Azure.ResourceManager.NotificationHubs
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ListCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<NotificationHubNamespaceData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of ListCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<NamespaceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -219,9 +219,9 @@ namespace Azure.ResourceManager.NotificationHubs
                     {
                         yield break;
                     }
-                    NotificationHubNamespaceListResult result = NotificationHubNamespaceListResult.FromResponse(response);
+                    NamespaceListResult result = NamespaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NotificationHubNamespaceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NamespaceResourceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _skipToken, _top, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _skipToken, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextListRequest(nextLink, _subscriptionId, _resourceGroupName, _skipToken, _top, _context) : _client.CreateListRequest(_subscriptionId, _resourceGroupName, _skipToken, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.NotificationHubs
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<NotificationHubNamespaceData>
+        internal partial class ListAsyncCollectionResultOfT : AsyncPageable<NamespaceResourceData>
         {
             private readonly Namespaces _client;
             private readonly Guid _subscriptionId;
@@ -259,7 +259,7 @@ namespace Azure.ResourceManager.NotificationHubs
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ListAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Namespaces client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -267,7 +267,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="top"> Maximum number of results to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResultOfT(Namespaces client, Guid subscriptionId, string resourceGroupName, string skipToken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ListAsyncCollectionResultOfT(Namespaces client, Guid subscriptionId, string resourceGroupName, string skipToken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -278,11 +278,11 @@ namespace Azure.ResourceManager.NotificationHubs
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ListAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<NotificationHubNamespaceData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of ListAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<NamespaceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<NotificationHubNamespaceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<NamespaceResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -300,9 +300,9 @@ namespace Azure.ResourceManager.NotificationHubs
                     {
                         yield break;
                     }
-                    NotificationHubNamespaceListResult result = NotificationHubNamespaceListResult.FromResponse(response);
+                    NamespaceListResult result = NamespaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NotificationHubNamespaceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NamespaceResourceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _skipToken, _top, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _skipToken, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextListRequest(nextLink, _subscriptionId, _resourceGroupName, _skipToken, _top, _context) : _client.CreateListRequest(_subscriptionId, _resourceGroupName, _skipToken, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -339,7 +339,7 @@ namespace Azure.ResourceManager.NotificationHubs
             }
         }
 
-        internal partial class GetNotificationHubNamespacesCollectionResultOfT : Pageable<NotificationHubNamespaceData>
+        internal partial class ListAllCollectionResultOfT : Pageable<NamespaceResourceData>
         {
             private readonly Namespaces _client;
             private readonly Guid _subscriptionId;
@@ -348,14 +348,14 @@ namespace Azure.ResourceManager.NotificationHubs
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetNotificationHubNamespacesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ListAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Namespaces client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="skipToken"> Skip token for subsequent requests. </param>
             /// <param name="top"> Maximum number of results to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNotificationHubNamespacesCollectionResultOfT(Namespaces client, Guid subscriptionId, string skipToken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ListAllCollectionResultOfT(Namespaces client, Guid subscriptionId, string skipToken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -365,11 +365,11 @@ namespace Azure.ResourceManager.NotificationHubs
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetNotificationHubNamespacesCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ListAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetNotificationHubNamespacesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<NotificationHubNamespaceData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of ListAllCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<NamespaceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -379,9 +379,9 @@ namespace Azure.ResourceManager.NotificationHubs
                     {
                         yield break;
                     }
-                    NotificationHubNamespaceListResult result = NotificationHubNamespaceListResult.FromResponse(response);
+                    NamespaceListResult result = NamespaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NotificationHubNamespaceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NamespaceResourceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -394,7 +394,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNotificationHubNamespacesRequest(nextLink, _subscriptionId, _skipToken, _top, _context) : _client.CreateGetNotificationHubNamespacesRequest(_subscriptionId, _skipToken, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextListAllRequest(nextLink, _subscriptionId, _skipToken, _top, _context) : _client.CreateListAllRequest(_subscriptionId, _skipToken, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -409,7 +409,7 @@ namespace Azure.ResourceManager.NotificationHubs
             }
         }
 
-        internal partial class GetNotificationHubNamespacesAsyncCollectionResultOfT : AsyncPageable<NotificationHubNamespaceData>
+        internal partial class ListAllAsyncCollectionResultOfT : AsyncPageable<NamespaceResourceData>
         {
             private readonly Namespaces _client;
             private readonly Guid _subscriptionId;
@@ -418,14 +418,14 @@ namespace Azure.ResourceManager.NotificationHubs
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetNotificationHubNamespacesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ListAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Namespaces client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="skipToken"> Skip token for subsequent requests. </param>
             /// <param name="top"> Maximum number of results to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNotificationHubNamespacesAsyncCollectionResultOfT(Namespaces client, Guid subscriptionId, string skipToken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ListAllAsyncCollectionResultOfT(Namespaces client, Guid subscriptionId, string skipToken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -435,11 +435,11 @@ namespace Azure.ResourceManager.NotificationHubs
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetNotificationHubNamespacesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ListAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetNotificationHubNamespacesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<NotificationHubNamespaceData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of ListAllAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<NamespaceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -447,7 +447,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<NotificationHubNamespaceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<NamespaceResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -457,9 +457,9 @@ namespace Azure.ResourceManager.NotificationHubs
                     {
                         yield break;
                     }
-                    NotificationHubNamespaceListResult result = NotificationHubNamespaceListResult.FromResponse(response);
+                    NamespaceListResult result = NamespaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NotificationHubNamespaceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NamespaceResourceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -473,7 +473,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNotificationHubNamespacesRequest(nextLink, _subscriptionId, _skipToken, _top, _context) : _client.CreateGetNotificationHubNamespacesRequest(_subscriptionId, _skipToken, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextListAllRequest(nextLink, _subscriptionId, _skipToken, _top, _context) : _client.CreateListAllRequest(_subscriptionId, _skipToken, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

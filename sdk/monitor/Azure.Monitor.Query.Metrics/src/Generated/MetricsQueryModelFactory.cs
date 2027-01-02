@@ -17,18 +17,18 @@ namespace Azure.Monitor.Query.Metrics.Models
     {
         /// <summary> The metrics result for a resource. </summary>
         /// <param name="values"> The collection of metric data responses per resource, per metric. </param>
-        /// <returns> A new <see cref="Models.MetricsQueryResourcesResult"/> instance for mocking. </returns>
-        public static MetricsQueryResourcesResult MetricsQueryResourcesResult(IEnumerable<MetricsQueryResult> values = default)
+        /// <returns> A new <see cref="Models.MetricResultsResult"/> instance for mocking. </returns>
+        public static MetricResultsResult MetricResultsResult(IEnumerable<MetricResultsResponseValuesItem> values = default)
         {
-            values ??= new ChangeTrackingList<MetricsQueryResult>();
+            values ??= new ChangeTrackingList<MetricResultsResponseValuesItem>();
 
-            return new MetricsQueryResourcesResult(values.ToList(), additionalBinaryDataProperties: null);
+            return new MetricResultsResult(values.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The metric data response for a resource. </summary>
-        /// <param name="startTime"> The start time, in datetime format, for which the data was retrieved. </param>
-        /// <param name="endTime"> The end time, in datetime format, for which the data was retrieved. </param>
-        /// <param name="granularity">
+        /// <param name="starttime"> The start time, in datetime format, for which the data was retrieved. </param>
+        /// <param name="endtime"> The end time, in datetime format, for which the data was retrieved. </param>
+        /// <param name="interval">
         /// The interval (window size) for which the metric data was returned in ISO 8601
         /// duration format with a special case for 'FULL' value that returns single
         /// datapoint for entire time span requested (<i>Examples: PT15M, PT1H, P1D, FULL</i>).
@@ -36,23 +36,85 @@ namespace Azure.Monitor.Query.Metrics.Models
         /// AutoAdjustTimegrain=true is specified.
         /// </param>
         /// <param name="namespace"> The namespace of the metrics been queried. </param>
-        /// <param name="resourceRegion"> The region of the resource been queried for metrics. </param>
-        /// <param name="resourceId"> The resource that has been queried for metrics. </param>
-        /// <param name="metrics"> The value of the collection. </param>
-        /// <returns> A new <see cref="Models.MetricsQueryResult"/> instance for mocking. </returns>
-        public static MetricsQueryResult MetricsQueryResult(string startTime = default, string endTime = default, string granularity = default, string @namespace = default, string resourceRegion = default, string resourceId = default, IEnumerable<MetricResult> metrics = default)
+        /// <param name="resourceregion"> The region of the resource been queried for metrics. </param>
+        /// <param name="resourceid"> The resource that has been queried for metrics. </param>
+        /// <param name="value"> The value of the collection. </param>
+        /// <returns> A new <see cref="Models.MetricResultsResponseValuesItem"/> instance for mocking. </returns>
+        public static MetricResultsResponseValuesItem MetricResultsResponseValuesItem(string starttime = default, string endtime = default, string interval = default, string @namespace = default, string resourceregion = default, string resourceid = default, IEnumerable<Metric> value = default)
         {
-            metrics ??= new ChangeTrackingList<MetricResult>();
+            value ??= new ChangeTrackingList<Metric>();
 
-            return new MetricsQueryResult(
-                startTime,
-                endTime,
-                granularity,
+            return new MetricResultsResponseValuesItem(
+                starttime,
+                endtime,
+                interval,
                 @namespace,
-                resourceRegion,
-                resourceId,
-                metrics.ToList(),
+                resourceregion,
+                resourceid,
+                value.ToList(),
                 additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The result data of a query. </summary>
+        /// <param name="id"> The metric Id. </param>
+        /// <param name="type"> The resource type of the metric resource. </param>
+        /// <param name="name"> The name and the display name of the metric, i.e. it is localizable string. </param>
+        /// <param name="displayDescription"> Detailed description of this metric. </param>
+        /// <param name="errorCode"> 'Success' or the error details on query failures for this metric. </param>
+        /// <param name="errorMessage"> Error message encountered querying this specific metric. </param>
+        /// <param name="unit"> The unit of the metric. </param>
+        /// <param name="timeseries"> The time series returned when a data query is performed. </param>
+        /// <returns> A new <see cref="Models.Metric"/> instance for mocking. </returns>
+        public static Metric Metric(string id = default, string @type = default, LocalizableString name = default, string displayDescription = default, string errorCode = default, string errorMessage = default, MetricUnit unit = default, IEnumerable<TimeSeriesElement> timeseries = default)
+        {
+            timeseries ??= new ChangeTrackingList<TimeSeriesElement>();
+
+            return new Metric(
+                id,
+                @type,
+                name,
+                displayDescription,
+                errorCode,
+                errorMessage,
+                unit,
+                timeseries.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The localizable string class. </summary>
+        /// <param name="value"> The invariant value. </param>
+        /// <param name="localizedValue"> The display name. </param>
+        /// <returns> A new <see cref="Models.LocalizableString"/> instance for mocking. </returns>
+        public static LocalizableString LocalizableString(string value = default, string localizedValue = default)
+        {
+            return new LocalizableString(value, localizedValue, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// A time series result type. The discriminator value is always TimeSeries in this
+        /// case.
+        /// </summary>
+        /// <param name="metadatavalues"> The metadata values returned if $filter was specified in the call. </param>
+        /// <param name="data">
+        /// An array of data points representing the metric values.  This is only returned
+        /// if a result type of data is specified.
+        /// </param>
+        /// <returns> A new <see cref="Models.TimeSeriesElement"/> instance for mocking. </returns>
+        public static TimeSeriesElement TimeSeriesElement(IEnumerable<MetadataValue> metadatavalues = default, IEnumerable<MetricValue> data = default)
+        {
+            metadatavalues ??= new ChangeTrackingList<MetadataValue>();
+            data ??= new ChangeTrackingList<MetricValue>();
+
+            return new TimeSeriesElement(metadatavalues.ToList(), data.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents a metric metadata value. </summary>
+        /// <param name="name"> The name of the metadata. </param>
+        /// <param name="value"> The value of the metadata. </param>
+        /// <returns> A new <see cref="Models.MetadataValue"/> instance for mocking. </returns>
+        public static MetadataValue MetadataValue(LocalizableString name = default, string value = default)
+        {
+            return new MetadataValue(name, value, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a metric value. </summary>

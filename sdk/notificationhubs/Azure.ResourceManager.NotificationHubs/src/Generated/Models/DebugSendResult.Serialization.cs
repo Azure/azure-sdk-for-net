@@ -84,11 +84,11 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 writer.WritePropertyName("failure"u8);
                 writer.WriteNumberValue(Failure.Value);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(FailureDescription))
+            if (options.Format != "W" && Optional.IsCollectionDefined(Results))
             {
                 writer.WritePropertyName("results"u8);
                 writer.WriteStartArray();
-                foreach (NotificationHubPubRegistrationResult item in FailureDescription)
+                foreach (RegistrationResult item in Results)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             }
             long? success = default;
             long? failure = default;
-            IReadOnlyList<NotificationHubPubRegistrationResult> failureDescription = default;
+            IReadOnlyList<RegistrationResult> results = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -166,12 +166,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    List<NotificationHubPubRegistrationResult> array = new List<NotificationHubPubRegistrationResult>();
+                    List<RegistrationResult> array = new List<RegistrationResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NotificationHubPubRegistrationResult.DeserializeNotificationHubPubRegistrationResult(item, options));
+                        array.Add(RegistrationResult.DeserializeRegistrationResult(item, options));
                     }
-                    failureDescription = array;
+                    results = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DebugSendResult(success, failure, failureDescription ?? new ChangeTrackingList<NotificationHubPubRegistrationResult>(), additionalBinaryDataProperties);
+            return new DebugSendResult(success, failure, results ?? new ChangeTrackingList<RegistrationResult>(), additionalBinaryDataProperties);
         }
     }
 }

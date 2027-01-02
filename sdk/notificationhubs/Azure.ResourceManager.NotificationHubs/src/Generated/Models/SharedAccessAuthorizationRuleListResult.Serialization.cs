@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (NotificationHubAuthorizationRuleData item in Value)
+                foreach (SharedAccessAuthorizationRuleResourceData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 return null;
             }
-            IReadOnlyList<NotificationHubAuthorizationRuleData> value = default;
+            IReadOnlyList<SharedAccessAuthorizationRuleResourceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<NotificationHubAuthorizationRuleData> array = new List<NotificationHubAuthorizationRuleData>();
+                    List<SharedAccessAuthorizationRuleResourceData> array = new List<SharedAccessAuthorizationRuleResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NotificationHubAuthorizationRuleData.DeserializeNotificationHubAuthorizationRuleData(item, options));
+                        array.Add(SharedAccessAuthorizationRuleResourceData.DeserializeSharedAccessAuthorizationRuleResourceData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SharedAccessAuthorizationRuleListResult(value ?? new ChangeTrackingList<NotificationHubAuthorizationRuleData>(), nextLink, additionalBinaryDataProperties);
+            return new SharedAccessAuthorizationRuleListResult(value ?? new ChangeTrackingList<SharedAccessAuthorizationRuleResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -16,7 +16,7 @@ namespace Azure.Provisioning.MySql
         private BicepList<string> _supportedGeoBackupRegions;
         private BicepList<ServerEditionCapabilityV2> _supportedFlexibleServerEditions;
         private BicepList<ServerVersionCapabilityV2> _supportedServerVersions;
-        private BicepList<MySqlFlexibleServerFeatureProperty> _supportedFeatures;
+        private BicepList<FeatureProperty> _supportedFeatures;
 
         /// <summary> Creates a new CapabilityPropertiesV2. </summary>
         public CapabilityPropertiesV2()
@@ -54,7 +54,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the SupportedFeatures. </summary>
-        public BicepList<MySqlFlexibleServerFeatureProperty> SupportedFeatures
+        public BicepList<FeatureProperty> SupportedFeatures
         {
             get
             {
@@ -70,7 +70,7 @@ namespace Azure.Provisioning.MySql
             _supportedGeoBackupRegions = DefineListProperty<string>(nameof(SupportedGeoBackupRegions), new string[] { "supportedGeoBackupRegions" }, isOutput: true);
             _supportedFlexibleServerEditions = DefineListProperty<ServerEditionCapabilityV2>(nameof(SupportedFlexibleServerEditions), new string[] { "supportedFlexibleServerEditions" }, isOutput: true);
             _supportedServerVersions = DefineListProperty<ServerVersionCapabilityV2>(nameof(SupportedServerVersions), new string[] { "supportedServerVersions" }, isOutput: true);
-            _supportedFeatures = DefineListProperty<MySqlFlexibleServerFeatureProperty>(nameof(SupportedFeatures), new string[] { "supportedFeatures" }, isOutput: true);
+            _supportedFeatures = DefineListProperty<FeatureProperty>(nameof(SupportedFeatures), new string[] { "supportedFeatures" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

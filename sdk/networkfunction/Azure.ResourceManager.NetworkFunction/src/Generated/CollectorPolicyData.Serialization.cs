@@ -13,12 +13,12 @@ using System.Text.Json;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.NetworkFunction.Models;
+using Azure.ResourceManager._NetworkFunction.Models;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     /// <summary> Collector policy resource. </summary>
-    public partial class CollectorPolicyData : TrackedResourceData, IJsonModel<CollectorPolicyData>
+    public partial class CollectorPolicyData : ResourceData, IJsonModel<CollectorPolicyData>
     {
         /// <summary> Initializes a new instance of <see cref="CollectorPolicyData"/> for deserialization. </summary>
         internal CollectorPolicyData()
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.NetworkFunction
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerNetworkFunctionContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_NetworkFunctionContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(CollectorPolicyData)} does not support writing '{options.Format}' format.");
             }
@@ -106,10 +106,28 @@ namespace Azure.ResourceManager.NetworkFunction
                 writer.WritePropertyName("properties"u8);
                 writer.WriteObjectValue(Properties, options);
             }
+            writer.WritePropertyName("location"u8);
+            writer.WriteStringValue(Location);
+            if (Optional.IsCollectionDefined(Tags))
+            {
+                writer.WritePropertyName("tags"u8);
+                writer.WriteStartObject();
+                foreach (var item in Tags)
+                {
+                    writer.WritePropertyName(item.Key);
+                    if (item.Value == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item.Value);
+                }
+                writer.WriteEndObject();
+            }
             if (options.Format != "W" && Optional.IsDefined(ETag))
             {
                 writer.WritePropertyName("etag"u8);
-                writer.WriteStringValue(ETag.Value.ToString());
+                writer.WriteStringValue(ETag);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -157,10 +175,10 @@ namespace Azure.ResourceManager.NetworkFunction
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            IDictionary<string, string> tags = default;
-            AzureLocation location = default;
             CollectorPolicyPropertiesFormat properties = default;
-            ETag? eTag = default;
+            string location = default;
+            IDictionary<string, string> tags = default;
+            string eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -193,7 +211,21 @@ namespace Azure.ResourceManager.NetworkFunction
                     {
                         continue;
                     }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerNetworkFunctionContext.Default);
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManager_NetworkFunctionContext.Default);
+                    continue;
+                }
+                if (prop.NameEquals("properties"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    properties = CollectorPolicyPropertiesFormat.DeserializeCollectorPolicyPropertiesFormat(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("location"u8))
+                {
+                    location = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))
@@ -217,27 +249,9 @@ namespace Azure.ResourceManager.NetworkFunction
                     tags = dictionary;
                     continue;
                 }
-                if (prop.NameEquals("location"u8))
-                {
-                    location = new AzureLocation(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("properties"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    properties = CollectorPolicyPropertiesFormat.DeserializeCollectorPolicyPropertiesFormat(prop.Value, options);
-                    continue;
-                }
                 if (prop.NameEquals("etag"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    eTag = new ETag(prop.Value.GetString());
+                    eTag = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -250,9 +264,9 @@ namespace Azure.ResourceManager.NetworkFunction
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 properties,
+                location,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 eTag,
                 additionalBinaryDataProperties);
         }

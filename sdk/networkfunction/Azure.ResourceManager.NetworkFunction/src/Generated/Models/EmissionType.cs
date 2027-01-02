@@ -7,16 +7,16 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Emission format type. </summary>
     public readonly partial struct EmissionType : IEquatable<EmissionType>
     {
         private readonly string _value;
         /// <summary> IPFIX. </summary>
-        private const string IpfixValue = "IPFIX";
+        private const string IPFIXValue = "IPFIX";
 
         /// <summary> Initializes a new instance of <see cref="EmissionType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
         }
 
         /// <summary> IPFIX. </summary>
-        public static EmissionType Ipfix { get; } = new EmissionType(IpfixValue);
+        public static EmissionType IPFIX { get; } = new EmissionType(IPFIXValue);
 
         /// <summary> Determines if two <see cref="EmissionType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.NotificationHubs
 {
     /// <summary></summary>
-    public partial class NotificationHubResource : IJsonModel<NotificationHubData>
+    public partial class NotificationHubResource : IJsonModel<NotificationHubResourceData>
     {
-        private static IJsonModel<NotificationHubData> s_dataDeserializationInstance;
+        private static IJsonModel<NotificationHubResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<NotificationHubData> DataDeserializationInstance => s_dataDeserializationInstance ??= new NotificationHubData();
+        private static IJsonModel<NotificationHubResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new NotificationHubResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<NotificationHubData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<NotificationHubData>)Data).Write(writer, options);
+        void IJsonModel<NotificationHubResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<NotificationHubResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NotificationHubData IJsonModel<NotificationHubData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        NotificationHubResourceData IJsonModel<NotificationHubResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<NotificationHubData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<NotificationHubData>(Data, options, AzureResourceManagerNotificationHubsContext.Default);
+        BinaryData IPersistableModel<NotificationHubResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<NotificationHubResourceData>(Data, options, AzureResourceManagerNotificationHubsContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NotificationHubData IPersistableModel<NotificationHubData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<NotificationHubData>(data, options, AzureResourceManagerNotificationHubsContext.Default);
+        NotificationHubResourceData IPersistableModel<NotificationHubResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<NotificationHubResourceData>(data, options, AzureResourceManagerNotificationHubsContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<NotificationHubData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<NotificationHubResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

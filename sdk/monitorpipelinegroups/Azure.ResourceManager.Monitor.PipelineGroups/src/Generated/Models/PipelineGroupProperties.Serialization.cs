@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> Properties that need to be specified to create a new pipeline group instance. </summary>
     public partial class PipelineGroupProperties : IJsonModel<PipelineGroupProperties>
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(PipelineGroupProperties)} does not support writing '{options.Format}' format.");
             }
@@ -86,21 +86,21 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             }
             writer.WritePropertyName("receivers"u8);
             writer.WriteStartArray();
-            foreach (PipelineGroupReceiver item in Receivers)
+            foreach (Receiver item in Receivers)
             {
                 writer.WriteObjectValue(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("processors"u8);
             writer.WriteStartArray();
-            foreach (PipelineGroupProcessor item in Processors)
+            foreach (Processor item in Processors)
             {
                 writer.WriteObjectValue(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("exporters"u8);
             writer.WriteStartArray();
-            foreach (PipelineGroupExporter item in Exporters)
+            foreach (Exporter item in Exporters)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             {
                 writer.WritePropertyName("tlsConfigurations"u8);
                 writer.WriteStartArray();
-                foreach (PipelineGroupTlsConfiguration item in TlsConfigurations)
+                foreach (TlsConfiguration item in TlsConfigurations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -170,13 +170,13 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                 return null;
             }
             int? replicas = default;
-            IList<PipelineGroupReceiver> receivers = default;
-            IList<PipelineGroupProcessor> processors = default;
-            IList<PipelineGroupExporter> exporters = default;
-            PipelineGroupService service = default;
-            PipelineGroupExecutionPlacement executionPlacement = default;
-            IList<PipelineGroupTlsConfiguration> tlsConfigurations = default;
-            MonitorPipelineGroupProvisioningState? provisioningState = default;
+            IList<Receiver> receivers = default;
+            IList<Processor> processors = default;
+            IList<Exporter> exporters = default;
+            Service service = default;
+            ExecutionPlacement executionPlacement = default;
+            IList<TlsConfiguration> tlsConfigurations = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -191,37 +191,37 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                 }
                 if (prop.NameEquals("receivers"u8))
                 {
-                    List<PipelineGroupReceiver> array = new List<PipelineGroupReceiver>();
+                    List<Receiver> array = new List<Receiver>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PipelineGroupReceiver.DeserializePipelineGroupReceiver(item, options));
+                        array.Add(Receiver.DeserializeReceiver(item, options));
                     }
                     receivers = array;
                     continue;
                 }
                 if (prop.NameEquals("processors"u8))
                 {
-                    List<PipelineGroupProcessor> array = new List<PipelineGroupProcessor>();
+                    List<Processor> array = new List<Processor>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PipelineGroupProcessor.DeserializePipelineGroupProcessor(item, options));
+                        array.Add(Processor.DeserializeProcessor(item, options));
                     }
                     processors = array;
                     continue;
                 }
                 if (prop.NameEquals("exporters"u8))
                 {
-                    List<PipelineGroupExporter> array = new List<PipelineGroupExporter>();
+                    List<Exporter> array = new List<Exporter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PipelineGroupExporter.DeserializePipelineGroupExporter(item, options));
+                        array.Add(Exporter.DeserializeExporter(item, options));
                     }
                     exporters = array;
                     continue;
                 }
                 if (prop.NameEquals("service"u8))
                 {
-                    service = PipelineGroupService.DeserializePipelineGroupService(prop.Value, options);
+                    service = Service.DeserializeService(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("executionPlacement"u8))
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                     {
                         continue;
                     }
-                    executionPlacement = PipelineGroupExecutionPlacement.DeserializePipelineGroupExecutionPlacement(prop.Value, options);
+                    executionPlacement = ExecutionPlacement.DeserializeExecutionPlacement(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tlsConfigurations"u8))
@@ -239,10 +239,10 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                     {
                         continue;
                     }
-                    List<PipelineGroupTlsConfiguration> array = new List<PipelineGroupTlsConfiguration>();
+                    List<TlsConfiguration> array = new List<TlsConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PipelineGroupTlsConfiguration.DeserializePipelineGroupTlsConfiguration(item, options));
+                        array.Add(TlsConfiguration.DeserializeTlsConfiguration(item, options));
                     }
                     tlsConfigurations = array;
                     continue;
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                     {
                         continue;
                     }
-                    provisioningState = new MonitorPipelineGroupProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -263,12 +263,12 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             }
             return new PipelineGroupProperties(
                 replicas,
-                receivers ?? new ChangeTrackingList<PipelineGroupReceiver>(),
-                processors ?? new ChangeTrackingList<PipelineGroupProcessor>(),
-                exporters ?? new ChangeTrackingList<PipelineGroupExporter>(),
+                receivers ?? new ChangeTrackingList<Receiver>(),
+                processors ?? new ChangeTrackingList<Processor>(),
+                exporters ?? new ChangeTrackingList<Exporter>(),
                 service,
                 executionPlacement,
-                tlsConfigurations ?? new ChangeTrackingList<PipelineGroupTlsConfiguration>(),
+                tlsConfigurations ?? new ChangeTrackingList<TlsConfiguration>(),
                 provisioningState,
                 additionalBinaryDataProperties);
         }

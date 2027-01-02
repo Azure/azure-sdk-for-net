@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
-using Azure;
 using Azure.Monitor.Query.Metrics.Models;
 
 namespace Azure.Monitor.Query.Metrics
@@ -17,13 +16,15 @@ namespace Azure.Monitor.Query.Metrics
     /// </summary>
     [ModelReaderWriterBuildable(typeof(LocalizableString))]
     [ModelReaderWriterBuildable(typeof(MetadataValue))]
+    [ModelReaderWriterBuildable(typeof(Metric))]
     [ModelReaderWriterBuildable(typeof(MetricResult))]
-    [ModelReaderWriterBuildable(typeof(MetricsQueryResourcesResult))]
+    [ModelReaderWriterBuildable(typeof(MetricResultsResponseValuesItem))]
+    [ModelReaderWriterBuildable(typeof(MetricResultsResult))]
     [ModelReaderWriterBuildable(typeof(MetricsQueryResult))]
     [ModelReaderWriterBuildable(typeof(MetricTimeSeriesElement))]
     [ModelReaderWriterBuildable(typeof(MetricValue))]
     [ModelReaderWriterBuildable(typeof(ResourceIdList))]
-    [ModelReaderWriterBuildable(typeof(ResponseError))]
+    [ModelReaderWriterBuildable(typeof(TimeSeriesElement))]
     public partial class AzureMonitorQueryMetricsContext : ModelReaderWriterContext
     {
     }

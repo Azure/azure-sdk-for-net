@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Ingestion policy properties. </summary>
     public partial class IngestionSourcesPropertiesFormat
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
         /// <param name="sourceType"> Ingestion source type. </param>
         /// <param name="resourceId"> Resource ID. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal IngestionSourcesPropertiesFormat(IngestionSourceType? sourceType, string resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal IngestionSourcesPropertiesFormat(SourceType? sourceType, string resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceType = sourceType;
             ResourceId = resourceId;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
         }
 
         /// <summary> Ingestion source type. </summary>
-        public IngestionSourceType? SourceType { get; set; }
+        public SourceType? SourceType { get; set; }
 
         /// <summary> Resource ID. </summary>
         public string ResourceId { get; set; }

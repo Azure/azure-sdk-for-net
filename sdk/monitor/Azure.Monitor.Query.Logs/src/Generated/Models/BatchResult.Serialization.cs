@@ -15,7 +15,7 @@ using Azure.Monitor.Query.Logs;
 namespace Azure.Monitor.Query.Logs.Models
 {
     /// <summary> Response to a batch query. </summary>
-    internal partial class BatchResult : IJsonModel<BatchResult>
+    public partial class BatchResult : IJsonModel<BatchResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

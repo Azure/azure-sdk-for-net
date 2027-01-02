@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> The response of a PipelineGroup list operation. </summary>
     internal partial class PipelineGroupListResult : IJsonModel<PipelineGroupListResult>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(PipelineGroupListResult)} does not support writing '{options.Format}' format.");
             }

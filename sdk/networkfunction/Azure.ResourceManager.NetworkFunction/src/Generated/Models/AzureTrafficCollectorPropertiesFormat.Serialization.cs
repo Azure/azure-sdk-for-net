@@ -8,12 +8,10 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
-using Azure.ResourceManager.NetworkFunction;
-using Azure.ResourceManager.Resources.Models;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Azure Traffic Collector resource properties. </summary>
     internal partial class AzureTrafficCollectorPropertiesFormat : IJsonModel<AzureTrafficCollectorPropertiesFormat>
@@ -42,7 +40,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerNetworkFunctionContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_NetworkFunctionContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(AzureTrafficCollectorPropertiesFormat)} does not support writing '{options.Format}' format.");
             }
@@ -80,14 +78,9 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             {
                 writer.WritePropertyName("collectorPolicies"u8);
                 writer.WriteStartArray();
-                foreach (SubResource item in CollectorPolicies)
+                foreach (ResourceReference item in CollectorPolicies)
                 {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    ((IJsonModel<SubResource>)item).Write(writer, options);
+                    writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -143,9 +136,9 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             {
                 return null;
             }
-            IReadOnlyList<SubResource> collectorPolicies = default;
+            IReadOnlyList<ResourceReference> collectorPolicies = default;
             ResourceReference virtualHub = default;
-            CollectorProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -155,17 +148,10 @@ namespace Azure.ResourceManager.NetworkFunction.Models
                     {
                         continue;
                     }
-                    List<SubResource> array = new List<SubResource>();
+                    List<ResourceReference> array = new List<ResourceReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(ModelReaderWriter.Read<SubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerNetworkFunctionContext.Default));
-                        }
+                        array.Add(ResourceReference.DeserializeResourceReference(item, options));
                     }
                     collectorPolicies = array;
                     continue;
@@ -185,7 +171,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
                     {
                         continue;
                     }
-                    provisioningState = new CollectorProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -193,7 +179,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AzureTrafficCollectorPropertiesFormat(collectorPolicies ?? new ChangeTrackingList<SubResource>(), virtualHub, provisioningState, additionalBinaryDataProperties);
+            return new AzureTrafficCollectorPropertiesFormat(collectorPolicies ?? new ChangeTrackingList<ResourceReference>(), virtualHub, provisioningState, additionalBinaryDataProperties);
         }
     }
 }

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.NotificationHubs
             return message;
         }
 
-        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string resourceGroupName, string skipToken, int? top, RequestContext context)
+        internal HttpMessage CreateListRequest(Guid subscriptionId, string resourceGroupName, string skipToken, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -314,7 +314,7 @@ namespace Azure.ResourceManager.NotificationHubs
             return message;
         }
 
-        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string skipToken, int? top, RequestContext context)
+        internal HttpMessage CreateNextListRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string skipToken, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.NotificationHubs
             return message;
         }
 
-        internal HttpMessage CreateGetNotificationHubNamespacesRequest(Guid subscriptionId, string skipToken, int? top, RequestContext context)
+        internal HttpMessage CreateListAllRequest(Guid subscriptionId, string skipToken, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -360,7 +360,7 @@ namespace Azure.ResourceManager.NotificationHubs
             return message;
         }
 
-        internal HttpMessage CreateNextGetNotificationHubNamespacesRequest(Uri nextPage, Guid subscriptionId, string skipToken, int? top, RequestContext context)
+        internal HttpMessage CreateNextListAllRequest(Uri nextPage, Guid subscriptionId, string skipToken, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -402,7 +402,7 @@ namespace Azure.ResourceManager.NotificationHubs
             return message;
         }
 
-        internal HttpMessage CreateCheckNotificationHubNamespaceAvailabilityRequest(Guid subscriptionId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCheckAvailabilityRequest(Guid subscriptionId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

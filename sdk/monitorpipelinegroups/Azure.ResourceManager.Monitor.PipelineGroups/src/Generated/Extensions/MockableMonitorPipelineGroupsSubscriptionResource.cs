@@ -11,16 +11,16 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Mocking
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableMonitorPipelineGroupsSubscriptionResource : ArmResource
     {
-        private ClientDiagnostics _pipelineGroupOperationsClientDiagnostics;
-        private PipelineGroupOperations _pipelineGroupOperationsRestClient;
+        private ClientDiagnostics _pipelineGroupsClientDiagnostics;
+        private PipelineGroups _pipelineGroupsRestClient;
 
         /// <summary> Initializes a new instance of MockableMonitorPipelineGroupsSubscriptionResource for mocking. </summary>
         protected MockableMonitorPipelineGroupsSubscriptionResource()
@@ -34,9 +34,9 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Mocking
         {
         }
 
-        private ClientDiagnostics PipelineGroupOperationsClientDiagnostics => _pipelineGroupOperationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Monitor.PipelineGroups.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics PipelineGroupsClientDiagnostics => _pipelineGroupsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Monitor._PipelineGroups.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PipelineGroupOperations PipelineGroupOperationsRestClient => _pipelineGroupOperationsRestClient ??= new PipelineGroupOperations(PipelineGroupOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Monitor/pipelineGroups", out string apiVersion) ? apiVersion : "2026-04-01");
+        private PipelineGroups PipelineGroupsRestClient => _pipelineGroupsRestClient ??= new PipelineGroups(PipelineGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Monitor/pipelineGroups", out string apiVersion) ? apiVersion : "2026-04-01");
 
         /// <summary>
         /// Lists all workspaces in the specified subscription
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroupOperations.GetBySubscriptionAsyncCollectionResultOfT(PipelineGroupOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMonitorPipelineGroupsSubscriptionResource.GetPipelineGroups"), data => new PipelineGroupResource(Client, data));
+            return new AsyncPageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroups.GetBySubscriptionAsyncCollectionResultOfT(PipelineGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMonitorPipelineGroupsSubscriptionResource.GetPipelineGroups"), data => new PipelineGroupResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroupOperations.GetBySubscriptionCollectionResultOfT(PipelineGroupOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMonitorPipelineGroupsSubscriptionResource.GetPipelineGroups"), data => new PipelineGroupResource(Client, data));
+            return new PageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroups.GetBySubscriptionCollectionResultOfT(PipelineGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMonitorPipelineGroupsSubscriptionResource.GetPipelineGroups"), data => new PipelineGroupResource(Client, data));
         }
     }
 }

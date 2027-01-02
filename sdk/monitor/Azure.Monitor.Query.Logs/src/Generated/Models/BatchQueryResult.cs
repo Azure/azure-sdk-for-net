@@ -12,7 +12,7 @@ using Azure.Monitor.Query.Logs;
 namespace Azure.Monitor.Query.Logs.Models
 {
     /// <summary> Contains the batch query response and the headers, id, and status of the request. </summary>
-    internal partial class BatchQueryResult
+    public partial class BatchQueryResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -29,7 +29,7 @@ namespace Azure.Monitor.Query.Logs.Models
         /// <param name="body"> Contains the tables, columns &amp; rows resulting from a query. </param>
         /// <param name="headers"> Dictionary of &lt;string&gt;. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BatchQueryResult(string id, int? status, LogsBatchQueryResult body, IDictionary<string, string> headers, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BatchQueryResult(string id, int? status, BatchQueryResults body, IDictionary<string, string> headers, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Status = status;
@@ -45,7 +45,7 @@ namespace Azure.Monitor.Query.Logs.Models
         public int? Status { get; }
 
         /// <summary> Contains the tables, columns &amp; rows resulting from a query. </summary>
-        public LogsBatchQueryResult Body { get; }
+        public BatchQueryResults Body { get; }
 
         /// <summary> Dictionary of &lt;string&gt;. </summary>
         public IDictionary<string, string> Headers { get; }

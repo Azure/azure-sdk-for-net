@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.Nginx
             if (Optional.IsDefined(Identity))
             {
                 writer.WritePropertyName("identity"u8);
-                ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
+                ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options);
             }
             if (Optional.IsDefined(Sku))
             {
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Nginx
             AzureLocation location = default;
             NginxDeploymentProperties properties = default;
             ManagedServiceIdentity identity = default;
-            NginxResourceSku sku = default;
+            ResourceSku sku = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.Nginx
                     {
                         continue;
                     }
-                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerNginxContext.Default);
+                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerNginxContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.Nginx
                     {
                         continue;
                     }
-                    sku = NginxResourceSku.DeserializeNginxResourceSku(prop.Value, options);
+                    sku = ResourceSku.DeserializeResourceSku(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

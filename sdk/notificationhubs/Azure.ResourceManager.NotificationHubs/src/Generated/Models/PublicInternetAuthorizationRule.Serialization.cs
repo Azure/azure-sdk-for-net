@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             }
             writer.WritePropertyName("rights"u8);
             writer.WriteStartArray();
-            foreach (AuthorizationRuleAccessRightExt item in AccessRights)
+            foreach (AccessRights item in Rights)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -128,18 +128,18 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 return null;
             }
-            IList<AuthorizationRuleAccessRightExt> accessRights = default;
+            IList<AccessRights> rights = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("rights"u8))
                 {
-                    List<AuthorizationRuleAccessRightExt> array = new List<AuthorizationRuleAccessRightExt>();
+                    List<AccessRights> array = new List<AccessRights>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AuthorizationRuleAccessRightExt(item.GetString()));
+                        array.Add(new AccessRights(item.GetString()));
                     }
-                    accessRights = array;
+                    rights = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PublicInternetAuthorizationRule(accessRights ?? new ChangeTrackingList<AuthorizationRuleAccessRightExt>(), additionalBinaryDataProperties);
+            return new PublicInternetAuthorizationRule(rights ?? new ChangeTrackingList<AccessRights>(), additionalBinaryDataProperties);
         }
     }
 }

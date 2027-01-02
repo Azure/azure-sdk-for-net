@@ -9,10 +9,10 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Monitor.PipelineGroups.Models;
+using Azure.ResourceManager.Monitor._PipelineGroups.Models;
 using Azure.ResourceManager.Resources.Models;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     /// <summary> A pipeline group definition. </summary>
     public partial class PipelineGroupData : TrackedResourceData

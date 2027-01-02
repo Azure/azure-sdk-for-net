@@ -7,16 +7,16 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> The ingestion type. </summary>
     public readonly partial struct IngestionType : IEquatable<IngestionType>
     {
         private readonly string _value;
         /// <summary> IPFIX. </summary>
-        private const string IpfixValue = "IPFIX";
+        private const string IPFIXValue = "IPFIX";
 
         /// <summary> Initializes a new instance of <see cref="IngestionType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
         }
 
         /// <summary> IPFIX. </summary>
-        public static IngestionType Ipfix { get; } = new IngestionType(IpfixValue);
+        public static IngestionType IPFIX { get; } = new IngestionType(IPFIXValue);
 
         /// <summary> Determines if two <see cref="IngestionType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
