@@ -15,6 +15,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
 {
     /// <summary> A resource introduced in preview and retained in the following stable API version. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class PreviewRetainedResource : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
@@ -163,7 +164,6 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         public static partial class ResourceVersions
         {
             /// <summary> API version "2024-03-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2024_03_01_PREVIEW = "2024-03-01-preview";
         }
     }
