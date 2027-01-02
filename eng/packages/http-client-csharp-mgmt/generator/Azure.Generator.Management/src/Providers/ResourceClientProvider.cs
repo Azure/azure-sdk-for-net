@@ -11,6 +11,8 @@ using Azure.Generator.Management.Utilities;
 using Azure.ResourceManager;
 using Humanizer;
 using Microsoft.CodeAnalysis;
+using Microsoft.TypeSpec.Generator.ClientModel.Providers;
+using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Input.Extensions;
@@ -21,6 +23,7 @@ using Microsoft.TypeSpec.Generator.Statements;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -494,8 +497,11 @@ namespace Azure.Generator.Management.Providers
                         ? inputParameter.Name
                         : SynthesizedParameterNameHelper.GetExistingParameterName(this, "CreateResourceIdentifier", parameterTypes, parameters.Count)
                             ?? SynthesizedParameterNameHelper.GetPathParameterName(variableName, _readMethod.InputMethod);
+                    var serializationFormat = inputParameter is not null
+                        ? ManagementClientGenerator.Instance.TypeFactory.GetSerializationFormat(inputParameter.Type)
+                        : SerializationFormat.Default;
                     var parameter = SynthesizedParameterNameHelper.PreserveName(new ParameterProvider(parameterName, $"The {parameterName}", parameterTypes[parameters.Count],
-                        wireInfo: new WireInformation(SerializationFormat.Default, variableName),
+                        wireInfo: new WireInformation(serializationFormat, variableName),
                         inputParameter: inputParameter));
                     parameters.Add(parameter);
                     formatBuilder.Append($"{{{refCount++}}}");
@@ -510,13 +516,74 @@ namespace Azure.Generator.Management.Providers
                 null,
                 parameters);
 
-            var bodyStatements = new MethodBodyStatement[]
+            var bodyStatements = new List<MethodBodyStatement>();
+            var formatArguments = new List<ValueExpression>(parameters.Count);
+            foreach (var parameter in parameters)
             {
-                Declare("resourceId", typeof(string), new FormattableStringExpression(formatBuilder.ToString(), parameters.Select(p => p.AsArgument()).ToArray()), out var resourceIdVar),
-                Return(New.Instance(typeof(ResourceIdentifier), resourceIdVar))
-            };
+                if (TryFormatTemporalArgument(parameter, out var temporalExpression))
+                {
+                    bodyStatements.Add(Declare($"{parameter.Name}Value", typeof(string), temporalExpression, out var formattedVar));
+                    formatArguments.Add(formattedVar);
+                }
+                else
+                {
+                    formatArguments.Add(FormatCreateResourceIdentifierArgument(parameter));
+                }
+            }
 
-            return new MethodProvider(signature, bodyStatements, this);
+            bodyStatements.Add(Declare("resourceId", typeof(string), new FormattableStringExpression(formatBuilder.ToString(), formatArguments.ToArray()), out var resourceIdVar));
+            bodyStatements.Add(Return(New.Instance(typeof(ResourceIdentifier), resourceIdVar)));
+
+            return new MethodProvider(signature, bodyStatements.ToArray(), this);
+
+            static bool TryFormatTemporalArgument(ParameterProvider parameter, out ValueExpression expression)
+            {
+                if (parameter.Type.IsFrameworkType)
+                {
+                    var frameworkType = parameter.Type.FrameworkType;
+                    if (frameworkType == typeof(DateTimeOffset))
+                    {
+                        var format = parameter.WireInfo.SerializationFormat == SerializationFormat.Default
+                            ? SerializationFormat.DateTime_RFC3339
+                            : parameter.WireInfo.SerializationFormat;
+                        var serializationFormatType = new SerializationFormatDefinition().Type;
+                        expression = parameter.ConvertToString(new MemberExpression(serializationFormatType, format.ToString()));
+                        return true;
+                    }
+
+                    if (frameworkType == typeof(TimeSpan))
+                    {
+                        var format = parameter.WireInfo.SerializationFormat == SerializationFormat.Default
+                            ? SerializationFormat.Duration_ISO8601
+                            : parameter.WireInfo.SerializationFormat;
+                        var serializationFormatType = new SerializationFormatDefinition().Type;
+                        expression = parameter.ConvertToString(new MemberExpression(serializationFormatType, format.ToString()));
+                        return true;
+                    }
+                }
+
+                expression = null!;
+                return false;
+            }
+
+            static ValueExpression FormatCreateResourceIdentifierArgument(ParameterProvider parameter)
+            {
+                if (parameter.Type.IsEnum && !parameter.Type.IsStruct)
+                {
+                    var underlyingType = parameter.Type.UnderlyingEnumType;
+                    var serialized = ParameterContextRegistry.SerializeEnum(parameter, parameter.Type, underlyingType);
+                    return ParameterContextRegistry.IsNumericType(underlyingType)
+                        ? serialized.Invoke(nameof(object.ToString), Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture)))
+                        : serialized;
+                }
+
+                if (parameter.Type.IsFrameworkType && ParameterContextRegistry.IsNumericType(parameter.Type.FrameworkType))
+                {
+                    return parameter.Invoke(nameof(object.ToString), Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture)));
+                }
+
+                return parameter.AsArgument();
+            }
 
             static string EscapeFormatLiteral(string value)
                 => value.Replace("{", "{{{{").Replace("}", "}}}}");

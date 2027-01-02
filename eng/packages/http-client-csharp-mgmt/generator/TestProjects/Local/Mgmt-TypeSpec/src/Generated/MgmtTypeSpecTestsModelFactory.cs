@@ -2221,5 +2221,89 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 properties,
                 default);
         }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="numericJobDescription"> The description of the job. </param>
+        /// <returns> A new <see cref="Tests.NumericJobData"/> instance for mocking. </returns>
+        public static NumericJobData NumericJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string numericJobDescription = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new NumericJobData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                numericJobDescription is null ? default : new NumericJobProperties(numericJobDescription, default),
+                default);
+        }
+
+        /// <summary> A child resource whose path key parameter is int32 rather than string. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <returns> A new <see cref="Tests.NumericJobVersionData"/> instance for mocking. </returns>
+        public static NumericJobVersionData NumericJobVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        {
+            return new NumericJobVersionData(id, name, resourceType, systemData, default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="stepId"> The step id. </param>
+        /// <returns> A new <see cref="Tests.NumericJobVersionStepData"/> instance for mocking. </returns>
+        public static NumericJobVersionStepData NumericJobVersionStepData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? stepId = default)
+        {
+            return new NumericJobVersionStepData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                stepId is null ? default : new NumericJobVersionStepProperties(stepId, default),
+                default);
+        }
+
+        /// <summary> A child resource whose path key parameter is a fixed integer enum. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <returns> A new <see cref="Tests.NumericJobSlotData"/> instance for mocking. </returns>
+        public static NumericJobSlotData NumericJobSlotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        {
+            return new NumericJobSlotData(id, name, resourceType, systemData, default);
+        }
+
+        /// <summary> A child resource whose path key parameter is an ISO-8601 duration. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <returns> A new <see cref="Tests.NumericJobWindowData"/> instance for mocking. </returns>
+        public static NumericJobWindowData NumericJobWindowData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        {
+            return new NumericJobWindowData(id, name, resourceType, systemData, default);
+        }
+
+        /// <summary> A child resource whose path key parameter is a Unix timestamp. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <returns> A new <see cref="Tests.NumericJobSnapshotData"/> instance for mocking. </returns>
+        public static NumericJobSnapshotData NumericJobSnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        {
+            return new NumericJobSnapshotData(id, name, resourceType, systemData, default);
+        }
     }
 }
