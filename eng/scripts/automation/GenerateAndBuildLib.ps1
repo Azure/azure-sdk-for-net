@@ -179,43 +179,212 @@ function Update-CIYmlFile() {
     }
 }
 
-function RegisterMgmtSDKToMgmtCoreClient () {
+function Test-MgmtTriggerPathCovered {
     param(
-        [string]$packagesPath
+        [object]$pattern,
+        [string]$packagePath
     )
-    $track2MgmtDirs = Get-ChildItem -Path "$packagesPath" -Directory -Recurse -Depth 1 | Where-Object { $_.Name -match "(Azure.ResourceManager.)" -and $(Test-Path("$($_.FullName)/src")) } | Sort-Object -Property { (Split-Path $_.FullName -Parent) }
-    Write-Host "Updating mgmt core client ci.mgmt.yml"
-    #add path for each mgmt library into Azure.ResourceManager
-    $armCiFile = "$packagesPath/resourcemanager/ci.mgmt.yml"
-    $armLines = Get-Content $armCiFile
-    $newLines = [System.Collections.ArrayList]::new()
-    $startIndex = $track2MgmtDirs[0].FullName.Replace('\', '/').IndexOf(("/sdk/")) + 1
-    $shouldRemove = $false
-    foreach($line in $armLines) {
-        if($line.StartsWith("  paths:")) {
-            $newLines.Add($line) | Out-Null
-            $newLines.Add("    include:") | Out-Null
-            $newLines.Add("    - sdk/resourcemanager") | Out-Null
-            $newLines.Add("    - common/ManagementTestShared") | Out-Null
-            $newLines.Add("    - common/ManagementCoreShared") | Out-Null
-            foreach($dir in $track2MgmtDirs) {
-                $newLine = "    - $($dir.FullName.Replace('\', '/').Substring($startIndex, $dir.FullName.Length - $startIndex))"
-                $newLines.Add($newLine) | Out-Null
-            }
-            $shouldRemove = $true
-            Continue
-        }
 
-        if($shouldRemove) {
-            if($line.StartsWith(" ")) {
-                Continue
-            }
-            $shouldRemove = $false
-        }
-
-        $newLines.Add($line) | Out-Null
+    if ($pattern -isnot [string] -or [string]::IsNullOrWhiteSpace($pattern) -or
+        $pattern -cne $pattern.Trim() -or $pattern.Contains('\') -or
+        $pattern.Contains('//') -or $pattern.StartsWith('!')) {
+        return $false
     }
-    Set-Content -Path $armCiFile $newLines
+
+    $normalized = $pattern.TrimStart('/')
+    if ($normalized -cmatch '(^|/)\.\.?(/|$)') {
+        return $false
+    }
+    if ($normalized.IndexOfAny([char[]]@('*', '?', '[')) -lt 0) {
+        $clean = $normalized.TrimEnd('/')
+        return $clean -ceq '' -or $clean -ceq $packagePath -or
+            $packagePath.StartsWith("$clean/", [StringComparison]::Ordinal)
+    }
+
+    # Only trailing '*' / '**' wildcards can provably cover the entire package subtree.
+    $stem = $normalized.TrimEnd('*')
+    if ($stem.IndexOfAny([char[]]@('*', '?', '[')) -ge 0) {
+        return $false
+    }
+    if ($stem -ceq '') {
+        return $true
+    }
+    if ($stem.EndsWith('/')) {
+        $dir = $stem.TrimEnd('/')
+        return $dir -ceq '' -or $dir -ceq $packagePath -or
+            $packagePath.StartsWith("$dir/", [StringComparison]::Ordinal)
+    }
+
+    return "$packagePath/".StartsWith($stem, [StringComparison]::Ordinal)
+}
+
+function Test-MgmtTriggerPathExcludeAffectsPackage {
+    param(
+        [object]$pattern,
+        [string]$packagePath
+    )
+
+    if ($pattern -isnot [string] -or [string]::IsNullOrWhiteSpace($pattern) -or
+        $pattern -cne $pattern.Trim() -or $pattern.Contains('\') -or
+        $pattern.Contains('//') -or $pattern.StartsWith('!')) {
+        return $true
+    }
+
+    $normalized = $pattern.TrimStart('/')
+    if ($normalized -cmatch '(^|/)\.\.?(/|$)') {
+        return $true
+    }
+    $wildcardIndex = $normalized.IndexOfAny([char[]]@('*', '?', '['))
+    if ($wildcardIndex -lt 0) {
+        $clean = $normalized.TrimEnd('/')
+        if ($clean -ceq '') {
+            return $true
+        }
+        return $clean -ceq $packagePath -or
+            $packagePath.StartsWith("$clean/", [StringComparison]::Ordinal) -or
+            $clean.StartsWith("$packagePath/", [StringComparison]::Ordinal)
+    }
+
+    $prefix = $normalized.Substring(0, $wildcardIndex)
+    $packagePrefix = "$packagePath/"
+    $compareLength = [Math]::Min($prefix.Length, $packagePrefix.Length)
+    return $prefix.Substring(0, $compareLength) -ceq $packagePrefix.Substring(0, $compareLength)
+}
+
+function Update-MgmtCIYmlFile {
+    param(
+        [string]$ciFilePath,
+        [string]$artifact,
+        [string]$service
+    )
+
+    Import-Module powershell-yaml -MinimumVersion 0.4.1 -ErrorAction Stop
+    if ($artifact -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$' -or $service -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') {
+        throw "Invalid package or service name for $ciFilePath."
+    }
+
+    $content = Get-Content -Path $ciFilePath -Raw -ErrorAction Stop
+    $pipeline = ConvertFrom-Yaml $content -ErrorAction Stop
+    $parameters = $pipeline.extends.parameters
+    if (-not $parameters -or $parameters.ServiceDirectory -cne $service -or $parameters.Artifacts -isnot [System.Collections.IList]) {
+        throw "Cannot update ${ciFilePath}: expected artifacts and ServiceDirectory '$service'."
+    }
+
+    $packagePath = "sdk/$service/$artifact"
+    $newline = if ($content.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $trigger = $pipeline.trigger
+    if ($trigger -is [string] -and $trigger -ceq 'none') {
+        # Do not enable the previously disabled pipeline for existing packages.
+        $disabled = [regex]::Match($content, '(?m)^trigger:[ \t]*none[ \t]*(?<comment>#[^\r\n]*)?(?=\r?$)')
+        if (-not $disabled.Success) {
+            throw "Cannot update the disabled trigger in $ciFilePath; update it manually."
+        }
+        $comment = if ($disabled.Groups['comment'].Success) { " $($disabled.Groups['comment'].Value)" } else { '' }
+        $replacement = @(
+            "trigger:$comment"
+            '  branches:'
+            '    include:'
+            '    - main'
+            '    - hotfix/*'
+            '    - release/*'
+            '  paths:'
+            '    include:'
+            "    - $packagePath"
+        ) -join $newline
+        $content = $content.Remove($disabled.Index, $disabled.Length).Insert($disabled.Index, $replacement)
+    }
+    elseif ($trigger -is [System.Collections.IDictionary]) {
+        if ($trigger.batch -eq $true) {
+            throw "Cannot enable auto-release for $artifact in ${ciFilePath}: the trigger is batched."
+        }
+        $branches = $trigger.branches
+        if ($branches -and $branches -isnot [System.Collections.IDictionary]) {
+            throw "Cannot inspect branch filters in $ciFilePath; update the trigger manually."
+        }
+        if (($branches -and $branches.Contains('include') -and
+             -not @($branches.include | Where-Object { 'main' -like $_ }).Count) -or
+            ($branches.exclude -and @($branches.exclude | Where-Object { 'main' -like $_ }).Count)) {
+            throw "Cannot enable auto-release for $artifact in ${ciFilePath}: the trigger excludes main."
+        }
+
+        $paths = $trigger.paths
+        if ($null -ne $paths) {
+            if ($paths -isnot [System.Collections.IDictionary] -or
+                @($paths.Keys | Where-Object { $_ -cnotin @('include', 'exclude') }).Count -gt 0) {
+                throw "Cannot safely update path filters in $ciFilePath; update the trigger manually."
+            }
+            if ($paths.Contains('exclude') -and $null -ne $paths.exclude) {
+                if ($paths.exclude -isnot [System.Collections.IList]) {
+                    throw "Cannot safely update path filters in $ciFilePath; update the trigger manually."
+                }
+                foreach ($excludePattern in $paths.exclude) {
+                    if (Test-MgmtTriggerPathExcludeAffectsPackage -pattern $excludePattern -packagePath $packagePath) {
+                        throw "Cannot safely update path filters in $ciFilePath; update the trigger manually."
+                    }
+                }
+            }
+            if ($paths.Contains('include')) {
+                if ($paths.include -isnot [System.Collections.IList] -or
+                    @($paths.include | Where-Object { $_ -isnot [string] -or [string]::IsNullOrWhiteSpace($_) }).Count -gt 0) {
+                    throw "Cannot safely update path includes in $ciFilePath; update the trigger manually."
+                }
+                $isCovered = [bool]@($paths.include | Where-Object { Test-MgmtTriggerPathCovered -pattern $_ -packagePath $packagePath }).Count
+                if (-not $isCovered) {
+                    # Preserve existing YAML comments and formatting rather than reserializing the pipeline.
+                    $triggerBlock = [regex]::Match($content, '(?m)^trigger:[ \t]*(?:#[^\r\n]*)?\r?\n(?<body>(?:(?:[ \t]+[^\r\n]*|[ \t]*#[^\r\n]*|[ \t]*)\r?\n)*)')
+                    $pathsBlock = [regex]::Match($triggerBlock.Groups['body'].Value, '(?m)^  paths:[ \t]*(?:#[^\r\n]*)?\r?\n(?<body>(?:(?: {4,}[^\r\n]*| {2,}#[^\r\n]*|[ \t]*)\r?\n)*)')
+                    $include = [regex]::Match($pathsBlock.Groups['body'].Value, '(?m)^    include:[ \t]*(?:#[^\r\n]*)?(?=\r?$)')
+                    if (-not $triggerBlock.Success -or -not $pathsBlock.Success -or -not $include.Success) {
+                        throw "Cannot safely update path includes in $ciFilePath; update the trigger manually."
+                    }
+                    $following = $pathsBlock.Groups['body'].Value.Substring($include.Index + $include.Length)
+                    $firstPath = [regex]::Match($following, '\A(?:\r?\n[ \t]*(?:#[^\r\n]*)?)*\r?\n(?<indent> {4,})-[ \t]+')
+                    if (-not $firstPath.Success) {
+                        throw "Cannot safely update path includes in $ciFilePath; update the trigger manually."
+                    }
+                    $indent = $firstPath.Groups['indent'].Value
+                    $position = $triggerBlock.Groups['body'].Index + $pathsBlock.Groups['body'].Index + $include.Index + $include.Length
+                    $content = $content.Insert($position, "$newline$indent- $packagePath")
+                }
+            }
+        }
+    }
+    elseif ($trigger -is [System.Collections.IList]) {
+        if (-not @($trigger | Where-Object { 'main' -like $_ }).Count) {
+            throw "Cannot enable auto-release for $artifact in ${ciFilePath}: the trigger excludes main."
+        }
+    }
+    elseif ($null -ne $trigger -or $pipeline.Contains('trigger')) {
+        throw "Cannot inspect the trigger in $ciFilePath; update it manually."
+    }
+
+    $artifacts = @($parameters.Artifacts | ForEach-Object { $_.name })
+    if ($artifact -cnotin $artifacts) {
+        $artifactsLine = [regex]::Match($content, '(?m)^    Artifacts:[ \t]*(?:#[^\r\n]*)?(?=\r?$)')
+        if (-not $artifactsLine.Success) {
+            throw "Cannot safely update artifacts in $ciFilePath; update them manually."
+        }
+        $following = $content.Substring($artifactsLine.Index + $artifactsLine.Length)
+        $firstArtifact = [regex]::Match($following, '\A(?:\r?\n[ \t]*(?:#[^\r\n]*)?)*\r?\n(?<indent> {4,})-[ \t]+name:')
+        if (-not $firstArtifact.Success) {
+            throw "Cannot safely update artifacts in $ciFilePath; update them manually."
+        }
+        $indent = $firstArtifact.Groups['indent'].Value
+        $safeName = $artifact.Replace('.', '')
+        $content = $content.Insert($artifactsLine.Index + $artifactsLine.Length, "$newline$indent- name: $artifact$newline$indent  safeName: $safeName")
+    }
+
+    $updated = ConvertFrom-Yaml $content -ErrorAction Stop
+    if ($artifact -cnotin @($updated.extends.parameters.Artifacts | ForEach-Object { $_.name })) {
+        throw "Failed to add $artifact to $ciFilePath."
+    }
+    if ($updated.trigger -is [System.Collections.IDictionary] -and
+        $null -ne $updated.trigger.paths -and
+        $updated.trigger.paths.Contains('include') -and
+        -not @($updated.trigger.paths.include | Where-Object { Test-MgmtTriggerPathCovered -pattern $_ -packagePath $packagePath }).Count) {
+        throw "Failed to add $packagePath to $ciFilePath."
+    }
+    Set-Content -Path $ciFilePath -Value $content -NoNewline -ErrorAction Stop
 }
 <#
 .SYNOPSIS
@@ -805,7 +974,7 @@ function New-MgmtPackageScaffolding()
         }
     } else {
         Write-Host "ci.mgmt.yml already exists, updating to include $packageName"
-        Update-CIYmlFile -ciFilePath $ciMgmtPath -artifact $packageName
+        Update-MgmtCIYmlFile -ciFilePath $ciMgmtPath -artifact $packageName -service $lowercaseProviderShortName
     }
 
     # --- Directory.Build.props ---
