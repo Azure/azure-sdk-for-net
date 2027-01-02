@@ -80,7 +80,7 @@ namespace Azure.AI.Agents.Persistent
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("text"u8);
-            writer.WriteObjectValue(InternalDetails, options);
+            writer.WriteStringValue(Text);
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -110,7 +110,7 @@ namespace Azure.AI.Agents.Persistent
             }
             string @type = "text";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            InternalMessageTextDetails internalDetails = default;
+            string text = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("text"u8))
                 {
-                    internalDetails = InternalMessageTextDetails.DeserializeInternalMessageTextDetails(prop.Value, options);
+                    text = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -128,7 +128,7 @@ namespace Azure.AI.Agents.Persistent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MessageTextContent(@type, additionalBinaryDataProperties, internalDetails);
+            return new MessageTextContent(@type, additionalBinaryDataProperties, text);
         }
     }
 }

@@ -119,7 +119,7 @@ namespace Azure.AI.Agents.Persistent
             return message;
         }
 
-        internal HttpMessage CreateInternalDeleteMessageRequest(string threadId, string messageId, RequestContext context)
+        internal HttpMessage CreateDeleteRequest(string threadId, string messageId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

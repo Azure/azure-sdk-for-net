@@ -11,12 +11,12 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.AlertProcessingRules.Mocking;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._AlertProcessingRules.Mocking;
 
-namespace Azure.ResourceManager.AlertProcessingRules
+namespace Azure.ResourceManager._AlertProcessingRules
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.AlertProcessingRules. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager._AlertProcessingRules. </summary>
     public static partial class AlertProcessingRulesExtensions
     {
         /// <param name="client"></param>

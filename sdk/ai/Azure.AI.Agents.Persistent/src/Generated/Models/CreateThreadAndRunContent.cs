@@ -30,7 +30,7 @@ namespace Azure.AI.Agents.Persistent
         private bool _maxPromptTokensIsDefined;
         private int? _maxCompletionTokens;
         private bool _maxCompletionTokensIsDefined;
-        private Truncation _truncationStrategy;
+        private TruncationObject _truncationStrategy;
         private bool _truncationStrategyIsDefined;
         private BinaryData _toolChoice;
         private bool _toolChoiceIsDefined;
@@ -83,7 +83,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="parallelToolCalls"> If `true` functions will run in parallel during tool use. </param>
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreateThreadAndRunContent(string assistantId, PersistentAgentThreadCreationOptions thread, string overrideModelName, string overrideInstructions, IList<ToolDefinition> overrideTools, ToolResources toolResources, bool? stream, float? temperature, float? topP, int? maxPromptTokens, int? maxCompletionTokens, Truncation truncationStrategy, BinaryData toolChoice, BinaryData responseFormat, bool? parallelToolCalls, IDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreateThreadAndRunContent(string assistantId, AgentThreadCreationOptions thread, string overrideModelName, string overrideInstructions, IList<ToolDefinition> overrideTools, ToolResources toolResources, bool? stream, float? temperature, float? topP, int? maxPromptTokens, int? maxCompletionTokens, TruncationObject truncationStrategy, BinaryData toolChoice, BinaryData responseFormat, bool? parallelToolCalls, IDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AssistantId = assistantId;
             Thread = thread;
@@ -108,7 +108,7 @@ namespace Azure.AI.Agents.Persistent
         public string AssistantId { get; }
 
         /// <summary> The details used to create the new thread. If no thread is provided, an empty one will be created. </summary>
-        public PersistentAgentThreadCreationOptions Thread { get; }
+        public AgentThreadCreationOptions Thread { get; }
 
         /// <summary> The overridden model that the agent should use to run the thread. </summary>
         public string OverrideModelName
@@ -199,7 +199,7 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <summary> The strategy to use for dropping messages as the context windows moves forward. </summary>
-        public Truncation TruncationStrategy
+        public TruncationObject TruncationStrategy
         {
             get
             {
@@ -219,10 +219,10 @@ namespace Azure.AI.Agents.Persistent
         /// <description> <see cref="string"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="PersistentAgentsToolChoiceOptionMode"/>. </description>
+        /// <description> <see cref="AgentsToolChoiceOptionMode"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="PersistentAgentsNamedToolChoice"/>. </description>
+        /// <description> <see cref="AgentsNamedToolChoice"/>. </description>
         /// </item>
         /// </list>
         /// </remarks>
@@ -269,10 +269,10 @@ namespace Azure.AI.Agents.Persistent
         /// <description> <see cref="string"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="PersistentAgentsResponseFormatMode"/>. </description>
+        /// <description> <see cref="AgentsResponseFormatMode"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="InternalPersistentAgentsResponseFormat"/>. </description>
+        /// <description> <see cref="AgentsResponseFormat"/>. </description>
         /// </item>
         /// <item>
         /// <description> <see cref="ResponseFormatJsonSchemaType"/>. </description>

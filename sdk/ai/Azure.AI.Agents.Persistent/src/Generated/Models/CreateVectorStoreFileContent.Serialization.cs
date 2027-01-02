@@ -143,7 +143,7 @@ namespace Azure.AI.Agents.Persistent
             }
             string fileId = default;
             VectorStoreDataSource dataSource = default;
-            VectorStoreChunkingStrategy chunkingStrategy = default;
+            VectorStoreChunkingStrategyContent chunkingStrategy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -167,7 +167,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    chunkingStrategy = VectorStoreChunkingStrategy.DeserializeVectorStoreChunkingStrategy(prop.Value, options);
+                    chunkingStrategy = VectorStoreChunkingStrategyContent.DeserializeVectorStoreChunkingStrategyContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

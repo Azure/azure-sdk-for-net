@@ -9,16 +9,16 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.AlertProcessingRules;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> Daily recurrence object. </summary>
-    public partial class DailyRecurrence : AlertProcessingRuleRecurrence, IJsonModel<DailyRecurrence>
+    public partial class DailyRecurrence : Recurrence, IJsonModel<DailyRecurrence>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override AlertProcessingRuleRecurrence PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override Recurrence PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DailyRecurrence>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerAlertProcessingRulesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_AlertProcessingRulesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DailyRecurrence)} does not support writing '{options.Format}' format.");
             }
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override AlertProcessingRuleRecurrence JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override Recurrence JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DailyRecurrence>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -103,8 +103,8 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                 return null;
             }
             RecurrenceType recurrenceType = default;
-            TimeSpan? startOn = default;
-            TimeSpan? endOn = default;
+            string startTime = default;
+            string endTime = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -115,20 +115,12 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                 }
                 if (prop.NameEquals("startTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    startOn = prop.Value.GetTimeSpan("T");
+                    startTime = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("endTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    endOn = prop.Value.GetTimeSpan("T");
+                    endTime = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -136,7 +128,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DailyRecurrence(recurrenceType, startOn, endOn, additionalBinaryDataProperties);
+            return new DailyRecurrence(recurrenceType, startTime, endTime, additionalBinaryDataProperties);
         }
     }
 }

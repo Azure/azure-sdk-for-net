@@ -26,7 +26,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="dataSource"> Azure asset ID. </param>
         /// <param name="chunkingStrategy"> The chunking strategy used to chunk the file. If not set, uses the auto strategy. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreateVectorStoreFileContent(string fileId, VectorStoreDataSource dataSource, VectorStoreChunkingStrategy chunkingStrategy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreateVectorStoreFileContent(string fileId, VectorStoreDataSource dataSource, VectorStoreChunkingStrategyContent chunkingStrategy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FileId = fileId;
             DataSource = dataSource;
@@ -41,6 +41,6 @@ namespace Azure.AI.Agents.Persistent
         public VectorStoreDataSource DataSource { get; }
 
         /// <summary> The chunking strategy used to chunk the file. If not set, uses the auto strategy. </summary>
-        public VectorStoreChunkingStrategy ChunkingStrategy { get; }
+        public VectorStoreChunkingStrategyContent ChunkingStrategy { get; }
     }
 }

@@ -113,6 +113,42 @@ namespace Azure.AI.AnomalyDetector
         }
 
         /// <summary>
+        /// This operation generates a model with an entire series. Each point is detected
+        /// with the same model. With this method, points before and after a certain point
+        /// are used to determine whether it's an anomaly. The entire detection can give the
+        /// user an overall status of the time series.
+        /// </summary>
+        /// <param name="options"> Method of univariate anomaly detection. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="options"/> is null. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Response<UnivariateEntireDetectionResult> DetectUnivariateEntireSeries(UnivariateDetectionOptions options, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(options, nameof(options));
+
+            Response result = DetectUnivariateEntireSeries(options, cancellationToken.ToRequestContext());
+            return Response.FromValue((UnivariateEntireDetectionResult)result, result);
+        }
+
+        /// <summary>
+        /// This operation generates a model with an entire series. Each point is detected
+        /// with the same model. With this method, points before and after a certain point
+        /// are used to determine whether it's an anomaly. The entire detection can give the
+        /// user an overall status of the time series.
+        /// </summary>
+        /// <param name="options"> Method of univariate anomaly detection. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="options"/> is null. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual async Task<Response<UnivariateEntireDetectionResult>> DetectUnivariateEntireSeriesAsync(UnivariateDetectionOptions options, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(options, nameof(options));
+
+            Response result = await DetectUnivariateEntireSeriesAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((UnivariateEntireDetectionResult)result, result);
+        }
+
+        /// <summary>
         /// [Protocol Method] This operation generates a model by using the points that you sent in to the API
         /// and based on all data to determine whether the last point is anomalous.
         /// <list type="bullet">

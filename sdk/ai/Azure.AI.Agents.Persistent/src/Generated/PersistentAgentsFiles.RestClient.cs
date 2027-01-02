@@ -17,7 +17,7 @@ namespace Azure.AI.Agents.Persistent
 
         private static ResponseClassifier PipelineMessageClassifier200 => _pipelineMessageClassifier200 ??= new StatusCodeClassifier(stackalloc ushort[] { 200 });
 
-        internal HttpMessage CreateInternalListFilesRequest(string purpose, RequestContext context)
+        internal HttpMessage CreateGetFilesRequest(string purpose, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -57,7 +57,7 @@ namespace Azure.AI.Agents.Persistent
             return message;
         }
 
-        internal HttpMessage CreateInternalDeleteFileRequest(string fileId, RequestContext context)
+        internal HttpMessage CreateDeleteFileRequest(string fileId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

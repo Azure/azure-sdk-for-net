@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.AlertProcessingRules;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> Action that should be applied. </summary>
     internal readonly partial struct ActionType : IEquatable<ActionType>

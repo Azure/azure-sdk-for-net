@@ -80,7 +80,7 @@ namespace Azure.AI.Agents.Persistent
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("azure_function"u8);
-            writer.WriteObjectValue(InternalAzureFunction, options);
+            writer.WriteObjectValue(AzureFunction, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -110,7 +110,7 @@ namespace Azure.AI.Agents.Persistent
             }
             string @type = "azure_function";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            InternalAzureFunctionDefinition internalAzureFunction = default;
+            AzureFunctionDefinition azureFunction = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("azure_function"u8))
                 {
-                    internalAzureFunction = InternalAzureFunctionDefinition.DeserializeInternalAzureFunctionDefinition(prop.Value, options);
+                    azureFunction = AzureFunctionDefinition.DeserializeAzureFunctionDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -128,7 +128,7 @@ namespace Azure.AI.Agents.Persistent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AzureFunctionToolDefinition(@type, additionalBinaryDataProperties, internalAzureFunction);
+            return new AzureFunctionToolDefinition(@type, additionalBinaryDataProperties, azureFunction);
         }
     }
 }

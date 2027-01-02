@@ -8,7 +8,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.AlertProcessingRules
+namespace Azure.ResourceManager._AlertProcessingRules
 {
     internal static partial class Optional
     {

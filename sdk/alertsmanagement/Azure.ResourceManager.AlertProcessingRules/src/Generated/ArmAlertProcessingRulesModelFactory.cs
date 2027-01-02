@@ -9,10 +9,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
-using Azure.ResourceManager.AlertProcessingRules;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmAlertProcessingRulesModelFactory
@@ -25,8 +25,8 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Alert processing rule properties. </param>
-        /// <returns> A new <see cref="AlertProcessingRules.AlertProcessingRuleData"/> instance for mocking. </returns>
-        public static AlertProcessingRuleData AlertProcessingRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AlertProcessingRuleProperties properties = default)
+        /// <returns> A new <see cref="_AlertProcessingRules.AlertProcessingRuleData"/> instance for mocking. </returns>
+        public static AlertProcessingRuleData AlertProcessingRuleData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AlertProcessingRuleProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -47,21 +47,21 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         /// <param name="schedule"> Scheduling for alert processing rule. </param>
         /// <param name="actions"> Actions to be applied. </param>
         /// <param name="description"> Actions to be applied.Description of alert processing rule. </param>
-        /// <param name="isEnabled"> Indicates if the given alert processing rule is enabled or disabled. </param>
+        /// <param name="enabled"> Indicates if the given alert processing rule is enabled or disabled. </param>
         /// <returns> A new <see cref="Models.AlertProcessingRuleProperties"/> instance for mocking. </returns>
-        public static AlertProcessingRuleProperties AlertProcessingRuleProperties(IEnumerable<string> scopes = default, IEnumerable<AlertProcessingRuleCondition> conditions = default, AlertProcessingRuleSchedule schedule = default, IEnumerable<AlertProcessingRuleAction> actions = default, string description = default, bool? isEnabled = default)
+        public static AlertProcessingRuleProperties AlertProcessingRuleProperties(IEnumerable<string> scopes = default, IEnumerable<Condition> conditions = default, Schedule schedule = default, IEnumerable<Action> actions = default, string description = default, bool? enabled = default)
         {
             scopes ??= new ChangeTrackingList<string>();
-            conditions ??= new ChangeTrackingList<AlertProcessingRuleCondition>();
-            actions ??= new ChangeTrackingList<AlertProcessingRuleAction>();
+            conditions ??= new ChangeTrackingList<Condition>();
+            actions ??= new ChangeTrackingList<Action>();
 
             return new AlertProcessingRuleProperties(
                 (scopes ?? new ChangeTrackingList<string>()).ToList(),
-                (conditions ?? new ChangeTrackingList<AlertProcessingRuleCondition>()).ToList(),
+                (conditions ?? new ChangeTrackingList<Condition>()).ToList(),
                 schedule,
-                (actions ?? new ChangeTrackingList<AlertProcessingRuleAction>()).ToList(),
+                (actions ?? new ChangeTrackingList<Action>()).ToList(),
                 description,
-                isEnabled,
+                enabled,
                 default);
         }
 
@@ -69,12 +69,12 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         /// <param name="field"> Field for a given condition. </param>
         /// <param name="operator"> Operator for a given condition. </param>
         /// <param name="values"> List of values to match for a given condition. </param>
-        /// <returns> A new <see cref="Models.AlertProcessingRuleCondition"/> instance for mocking. </returns>
-        public static AlertProcessingRuleCondition AlertProcessingRuleCondition(AlertProcessingRuleField? @field = default, AlertProcessingRuleOperator? @operator = default, IEnumerable<string> values = default)
+        /// <returns> A new <see cref="Models.Condition"/> instance for mocking. </returns>
+        public static Condition Condition(Field? @field = default, Operator? @operator = default, IEnumerable<string> values = default)
         {
             values ??= new ChangeTrackingList<string>();
 
-            return new AlertProcessingRuleCondition(@field, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new Condition(@field, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Scheduling configuration for a given alert processing rule. </summary>
@@ -82,96 +82,96 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         /// <param name="effectiveUntil"> Scheduling effective until time. Date-Time in ISO-8601 format without timezone suffix. </param>
         /// <param name="timeZone"> Scheduling time zone. </param>
         /// <param name="recurrences"> List of recurrences. </param>
-        /// <returns> A new <see cref="Models.AlertProcessingRuleSchedule"/> instance for mocking. </returns>
-        public static AlertProcessingRuleSchedule AlertProcessingRuleSchedule(DateTimeOffset? effectiveFrom = default, DateTimeOffset? effectiveUntil = default, string timeZone = default, IEnumerable<AlertProcessingRuleRecurrence> recurrences = default)
+        /// <returns> A new <see cref="Models.Schedule"/> instance for mocking. </returns>
+        public static Schedule Schedule(string effectiveFrom = default, string effectiveUntil = default, string timeZone = default, IEnumerable<Recurrence> recurrences = default)
         {
-            recurrences ??= new ChangeTrackingList<AlertProcessingRuleRecurrence>();
+            recurrences ??= new ChangeTrackingList<Recurrence>();
 
-            return new AlertProcessingRuleSchedule(effectiveFrom, effectiveUntil, timeZone, (recurrences ?? new ChangeTrackingList<AlertProcessingRuleRecurrence>()).ToList(), default);
+            return new Schedule(effectiveFrom, effectiveUntil, timeZone, (recurrences ?? new ChangeTrackingList<Recurrence>()).ToList(), default);
         }
 
         /// <summary>
         /// Recurrence object.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AlertProcessingRuleMonthlyRecurrence"/>, <see cref="Models.AlertProcessingRuleWeeklyRecurrence"/>, and <see cref="Models.DailyRecurrence"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DailyRecurrence"/>, <see cref="Models.MonthlyRecurrence"/>, and <see cref="Models.WeeklyRecurrence"/>.
         /// </summary>
         /// <param name="recurrenceType"> Specifies when the recurrence should be applied. </param>
-        /// <param name="startOn"> Start time for recurrence. </param>
-        /// <param name="endOn"> End time for recurrence. </param>
-        /// <returns> A new <see cref="Models.AlertProcessingRuleRecurrence"/> instance for mocking. </returns>
-        public static AlertProcessingRuleRecurrence AlertProcessingRuleRecurrence(string recurrenceType = default, TimeSpan? startOn = default, TimeSpan? endOn = default)
+        /// <param name="startTime"> Start time for recurrence. </param>
+        /// <param name="endTime"> End time for recurrence. </param>
+        /// <returns> A new <see cref="Models.Recurrence"/> instance for mocking. </returns>
+        public static Recurrence Recurrence(string recurrenceType = default, string startTime = default, string endTime = default)
         {
-            return new UnknownAlertProcessingRuleRecurrence(recurrenceType is null ? default : new RecurrenceType(recurrenceType), startOn, endOn, default);
+            return new UnknownRecurrence(recurrenceType is null ? default : new RecurrenceType(recurrenceType), startTime, endTime, default);
         }
 
         /// <summary> Daily recurrence object. </summary>
-        /// <param name="startOn"> Start time for recurrence. </param>
-        /// <param name="endOn"> End time for recurrence. </param>
+        /// <param name="startTime"> Start time for recurrence. </param>
+        /// <param name="endTime"> End time for recurrence. </param>
         /// <returns> A new <see cref="Models.DailyRecurrence"/> instance for mocking. </returns>
-        public static DailyRecurrence DailyRecurrence(TimeSpan? startOn = default, TimeSpan? endOn = default)
+        public static DailyRecurrence DailyRecurrence(string startTime = default, string endTime = default)
         {
-            return new DailyRecurrence(RecurrenceType.Daily, startOn, endOn, default);
+            return new DailyRecurrence(RecurrenceType.Daily, startTime, endTime, default);
         }
 
         /// <summary> Weekly recurrence object. </summary>
-        /// <param name="startOn"> Start time for recurrence. </param>
-        /// <param name="endOn"> End time for recurrence. </param>
+        /// <param name="startTime"> Start time for recurrence. </param>
+        /// <param name="endTime"> End time for recurrence. </param>
         /// <param name="daysOfWeek"> Specifies the values for weekly recurrence pattern. </param>
-        /// <returns> A new <see cref="Models.AlertProcessingRuleWeeklyRecurrence"/> instance for mocking. </returns>
-        public static AlertProcessingRuleWeeklyRecurrence AlertProcessingRuleWeeklyRecurrence(TimeSpan? startOn = default, TimeSpan? endOn = default, IEnumerable<AlertsManagementDayOfWeek> daysOfWeek = default)
+        /// <returns> A new <see cref="Models.WeeklyRecurrence"/> instance for mocking. </returns>
+        public static WeeklyRecurrence WeeklyRecurrence(string startTime = default, string endTime = default, IEnumerable<DaysOfWeek> daysOfWeek = default)
         {
-            daysOfWeek ??= new ChangeTrackingList<AlertsManagementDayOfWeek>();
+            daysOfWeek ??= new ChangeTrackingList<DaysOfWeek>();
 
-            return new AlertProcessingRuleWeeklyRecurrence(RecurrenceType.Weekly, startOn, endOn, default, (daysOfWeek ?? new ChangeTrackingList<AlertsManagementDayOfWeek>()).ToList());
+            return new WeeklyRecurrence(RecurrenceType.Weekly, startTime, endTime, default, (daysOfWeek ?? new ChangeTrackingList<DaysOfWeek>()).ToList());
         }
 
         /// <summary> Monthly recurrence object. </summary>
-        /// <param name="startOn"> Start time for recurrence. </param>
-        /// <param name="endOn"> End time for recurrence. </param>
+        /// <param name="startTime"> Start time for recurrence. </param>
+        /// <param name="endTime"> End time for recurrence. </param>
         /// <param name="daysOfMonth"> Specifies the values for monthly recurrence pattern. </param>
-        /// <returns> A new <see cref="Models.AlertProcessingRuleMonthlyRecurrence"/> instance for mocking. </returns>
-        public static AlertProcessingRuleMonthlyRecurrence AlertProcessingRuleMonthlyRecurrence(TimeSpan? startOn = default, TimeSpan? endOn = default, IEnumerable<int> daysOfMonth = default)
+        /// <returns> A new <see cref="Models.MonthlyRecurrence"/> instance for mocking. </returns>
+        public static MonthlyRecurrence MonthlyRecurrence(string startTime = default, string endTime = default, IEnumerable<int> daysOfMonth = default)
         {
             daysOfMonth ??= new ChangeTrackingList<int>();
 
-            return new AlertProcessingRuleMonthlyRecurrence(RecurrenceType.Monthly, startOn, endOn, default, (daysOfMonth ?? new ChangeTrackingList<int>()).ToList());
+            return new MonthlyRecurrence(RecurrenceType.Monthly, startTime, endTime, default, (daysOfMonth ?? new ChangeTrackingList<int>()).ToList());
         }
 
         /// <summary>
         /// Action to be applied.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AlertProcessingRuleAddGroupsAction"/> and <see cref="Models.AlertProcessingRuleRemoveAllGroupsAction"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AddActionGroups"/> and <see cref="Models.RemoveAllActionGroups"/>.
         /// </summary>
         /// <param name="actionType"> Action that should be applied. </param>
-        /// <returns> A new <see cref="Models.AlertProcessingRuleAction"/> instance for mocking. </returns>
-        public static AlertProcessingRuleAction AlertProcessingRuleAction(string actionType = default)
+        /// <returns> A new <see cref="Models.Action"/> instance for mocking. </returns>
+        public static Action Action(string actionType = default)
         {
-            return new UnknownAlertProcessingRuleAction(actionType is null ? default : new ActionType(actionType), default);
+            return new UnknownAction(actionType is null ? default : new ActionType(actionType), default);
         }
 
         /// <summary> Add action groups to alert processing rule. </summary>
         /// <param name="actionGroupIds"> List of action group Ids to add to alert processing rule. </param>
-        /// <returns> A new <see cref="Models.AlertProcessingRuleAddGroupsAction"/> instance for mocking. </returns>
-        public static AlertProcessingRuleAddGroupsAction AlertProcessingRuleAddGroupsAction(IEnumerable<ResourceIdentifier> actionGroupIds = default)
+        /// <returns> A new <see cref="Models.AddActionGroups"/> instance for mocking. </returns>
+        public static AddActionGroups AddActionGroups(IEnumerable<string> actionGroupIds = default)
         {
-            actionGroupIds ??= new ChangeTrackingList<ResourceIdentifier>();
+            actionGroupIds ??= new ChangeTrackingList<string>();
 
-            return new AlertProcessingRuleAddGroupsAction(ActionType.AddActionGroups, default, (actionGroupIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList());
+            return new AddActionGroups(ActionType.AddActionGroups, default, (actionGroupIds ?? new ChangeTrackingList<string>()).ToList());
         }
 
         /// <summary> Indicates if all action groups should be removed. </summary>
-        /// <returns> A new <see cref="Models.AlertProcessingRuleRemoveAllGroupsAction"/> instance for mocking. </returns>
-        public static AlertProcessingRuleRemoveAllGroupsAction AlertProcessingRuleRemoveAllGroupsAction()
+        /// <returns> A new <see cref="Models.RemoveAllActionGroups"/> instance for mocking. </returns>
+        public static RemoveAllActionGroups RemoveAllActionGroups()
         {
-            return new AlertProcessingRuleRemoveAllGroupsAction(ActionType.RemoveAllActionGroups, default);
+            return new RemoveAllActionGroups(ActionType.RemoveAllActionGroups, default);
         }
 
-        /// <param name="isEnabled"> Indicates if the given alert processing rule is enabled or disabled. </param>
+        /// <param name="enabled"> Indicates if the given alert processing rule is enabled or disabled. </param>
         /// <param name="tags"> Tags to be updated. </param>
         /// <returns> A new <see cref="Models.AlertProcessingRulePatch"/> instance for mocking. </returns>
-        public static AlertProcessingRulePatch AlertProcessingRulePatch(bool? isEnabled = default, IDictionary<string, string> tags = default)
+        public static AlertProcessingRulePatch AlertProcessingRulePatch(bool? enabled = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AlertProcessingRulePatch(isEnabled is null ? default : new PatchProperties(isEnabled, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new AlertProcessingRulePatch(enabled is null ? default : new PatchProperties(enabled, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
     }
 }

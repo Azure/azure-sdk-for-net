@@ -108,7 +108,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="chunkingStrategy"> The chunking strategy used to chunk the file. If not set, uses the auto strategy. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<VectorStoreFile> CreateVectorStoreFile(string vectorStoreId, string fileId = default, VectorStoreDataSource dataSource = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
+        public virtual Response<VectorStoreFile> CreateVectorStoreFile(string vectorStoreId, string fileId = default, VectorStoreDataSource dataSource = default, VectorStoreChunkingStrategyContent chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreFileContent spreadModel = new CreateVectorStoreFileContent(fileId, dataSource, chunkingStrategy, default);
             Response result = CreateVectorStoreFile(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
@@ -122,7 +122,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="chunkingStrategy"> The chunking strategy used to chunk the file. If not set, uses the auto strategy. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<VectorStoreFile>> CreateVectorStoreFileAsync(string vectorStoreId, string fileId = default, VectorStoreDataSource dataSource = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<VectorStoreFile>> CreateVectorStoreFileAsync(string vectorStoreId, string fileId = default, VectorStoreDataSource dataSource = default, VectorStoreChunkingStrategyContent chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreFileContent spreadModel = new CreateVectorStoreFileContent(fileId, dataSource, chunkingStrategy, default);
             Response result = await CreateVectorStoreFileAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
@@ -222,13 +222,13 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response InternalDeleteVectorStoreFile(string vectorStoreId, string fileId, RequestContext context)
+        public virtual Response DeleteVectorStoreFile(string vectorStoreId, string fileId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VectorStoreFiles.InternalDeleteVectorStoreFile");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VectorStoreFiles.DeleteVectorStoreFile");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteVectorStoreFileRequest(vectorStoreId, fileId, context);
+                using HttpMessage message = CreateDeleteVectorStoreFileRequest(vectorStoreId, fileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -251,13 +251,13 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> InternalDeleteVectorStoreFileAsync(string vectorStoreId, string fileId, RequestContext context)
+        public virtual async Task<Response> DeleteVectorStoreFileAsync(string vectorStoreId, string fileId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VectorStoreFiles.InternalDeleteVectorStoreFile");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VectorStoreFiles.DeleteVectorStoreFile");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteVectorStoreFileRequest(vectorStoreId, fileId, context);
+                using HttpMessage message = CreateDeleteVectorStoreFileRequest(vectorStoreId, fileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -265,28 +265,6 @@ namespace Azure.AI.Agents.Persistent
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        /// <summary> Deletes a vector store file. This removes the file‐to‐store link (does not delete the file itself). </summary>
-        /// <param name="vectorStoreId"> Identifier of the vector store. </param>
-        /// <param name="fileId"> Identifier of the file. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<InternalVectorStoreFileDeletionStatus> InternalDeleteVectorStoreFile(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
-        {
-            Response result = InternalDeleteVectorStoreFile(vectorStoreId, fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalVectorStoreFileDeletionStatus)result, result);
-        }
-
-        /// <summary> Deletes a vector store file. This removes the file‐to‐store link (does not delete the file itself). </summary>
-        /// <param name="vectorStoreId"> Identifier of the vector store. </param>
-        /// <param name="fileId"> Identifier of the file. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<InternalVectorStoreFileDeletionStatus>> InternalDeleteVectorStoreFileAsync(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
-        {
-            Response result = await InternalDeleteVectorStoreFileAsync(vectorStoreId, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalVectorStoreFileDeletionStatus)result, result);
         }
     }
 }

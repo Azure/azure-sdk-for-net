@@ -11,10 +11,10 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.AlertProcessingRules;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Mocking
+namespace Azure.ResourceManager._AlertProcessingRules.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ResourceGroupResource"/>. </summary>
     public partial class MockableAlertProcessingRulesResourceGroupResource : ArmResource

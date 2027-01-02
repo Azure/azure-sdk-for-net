@@ -10,16 +10,16 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.AlertProcessingRules;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Mocking
+namespace Azure.ResourceManager._AlertProcessingRules.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableAlertProcessingRulesSubscriptionResource : ArmResource
     {
-        private ClientDiagnostics _alertProcessingRulesOperationGroupClientDiagnostics;
-        private AlertProcessingRulesOperationGroup _alertProcessingRulesOperationGroupRestClient;
+        private ClientDiagnostics _alertProcessingRulesClientDiagnostics;
+        private AlertProcessingRules _alertProcessingRulesRestClient;
 
         /// <summary> Initializes a new instance of MockableAlertProcessingRulesSubscriptionResource for mocking. </summary>
         protected MockableAlertProcessingRulesSubscriptionResource()
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.AlertProcessingRules.Mocking
         {
         }
 
-        private ClientDiagnostics AlertProcessingRulesOperationGroupClientDiagnostics => _alertProcessingRulesOperationGroupClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AlertProcessingRules.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics AlertProcessingRulesClientDiagnostics => _alertProcessingRulesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager._AlertProcessingRules.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AlertProcessingRulesOperationGroup AlertProcessingRulesOperationGroupRestClient => _alertProcessingRulesOperationGroupRestClient ??= new AlertProcessingRulesOperationGroup(AlertProcessingRulesOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AlertsManagement/actionRules", out string apiVersion) ? apiVersion : "2021-08-08");
+        private AlertProcessingRules AlertProcessingRulesRestClient => _alertProcessingRulesRestClient ??= new AlertProcessingRules(AlertProcessingRulesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AlertsManagement/actionRules", out string apiVersion) ? apiVersion : "2021-08-08");
 
         /// <summary>
         /// List all alert processing rules in a subscription.
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRulesOperationGroup.GetBySubscriptionAsyncCollectionResultOfT(AlertProcessingRulesOperationGroupRestClient, Id.SubscriptionId, context, "MockableAlertProcessingRulesSubscriptionResource.GetAlertProcessingRules"), data => new AlertProcessingRuleResource(Client, data));
+            return new AsyncPageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRules.GetBySubscriptionAsyncCollectionResultOfT(AlertProcessingRulesRestClient, Id.SubscriptionId, context, "MockableAlertProcessingRulesSubscriptionResource.GetAlertProcessingRules"), data => new AlertProcessingRuleResource(Client, data));
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRulesOperationGroup.GetBySubscriptionCollectionResultOfT(AlertProcessingRulesOperationGroupRestClient, Id.SubscriptionId, context, "MockableAlertProcessingRulesSubscriptionResource.GetAlertProcessingRules"), data => new AlertProcessingRuleResource(Client, data));
+            return new PageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRules.GetBySubscriptionCollectionResultOfT(AlertProcessingRulesRestClient, Id.SubscriptionId, context, "MockableAlertProcessingRulesSubscriptionResource.GetAlertProcessingRules"), data => new AlertProcessingRuleResource(Client, data));
         }
     }
 }

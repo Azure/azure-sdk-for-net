@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.AlertProcessingRules
+namespace Azure.ResourceManager._AlertProcessingRules
 {
     internal partial class ErrorResult<T> : Response<T>
     {

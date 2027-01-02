@@ -56,13 +56,13 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response InternalListFiles(string purpose, RequestContext context)
+        public virtual Response GetFiles(string purpose, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("PersistentAgentsFiles.InternalListFiles");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("PersistentAgentsFiles.GetFiles");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalListFilesRequest(purpose, context);
+                using HttpMessage message = CreateGetFilesRequest(purpose, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -84,13 +84,13 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> InternalListFilesAsync(string purpose, RequestContext context)
+        public virtual async Task<Response> GetFilesAsync(string purpose, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("PersistentAgentsFiles.InternalListFiles");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("PersistentAgentsFiles.GetFiles");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalListFilesRequest(purpose, context);
+                using HttpMessage message = CreateGetFilesRequest(purpose, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -98,26 +98,6 @@ namespace Azure.AI.Agents.Persistent
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        /// <summary> Gets a list of previously uploaded files. </summary>
-        /// <param name="purpose"> The purpose of the file. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<InternalFileListResult> InternalListFiles(PersistentAgentFilePurpose? purpose = default, CancellationToken cancellationToken = default)
-        {
-            Response result = InternalListFiles(purpose?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalFileListResult)result, result);
-        }
-
-        /// <summary> Gets a list of previously uploaded files. </summary>
-        /// <param name="purpose"> The purpose of the file. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<InternalFileListResult>> InternalListFilesAsync(PersistentAgentFilePurpose? purpose = default, CancellationToken cancellationToken = default)
-        {
-            Response result = await InternalListFilesAsync(purpose?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalFileListResult)result, result);
         }
 
         /// <summary>
@@ -198,15 +178,19 @@ namespace Azure.AI.Agents.Persistent
         /// </summary>
         /// <param name="fileId"> The ID of the file to delete. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="fileId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response InternalDeleteFile(string fileId, RequestContext context)
+        public virtual Response DeleteFile(string fileId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("PersistentAgentsFiles.InternalDeleteFile");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("PersistentAgentsFiles.DeleteFile");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteFileRequest(fileId, context);
+                Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
+
+                using HttpMessage message = CreateDeleteFileRequest(fileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -226,15 +210,19 @@ namespace Azure.AI.Agents.Persistent
         /// </summary>
         /// <param name="fileId"> The ID of the file to delete. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="fileId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> InternalDeleteFileAsync(string fileId, RequestContext context)
+        public virtual async Task<Response> DeleteFileAsync(string fileId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("PersistentAgentsFiles.InternalDeleteFile");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("PersistentAgentsFiles.DeleteFile");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteFileRequest(fileId, context);
+                Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
+
+                using HttpMessage message = CreateDeleteFileRequest(fileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -242,26 +230,6 @@ namespace Azure.AI.Agents.Persistent
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        /// <summary> Delete a previously uploaded file. </summary>
-        /// <param name="fileId"> The ID of the file to delete. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<InternalFileDeletionStatus> InternalDeleteFile(string fileId, CancellationToken cancellationToken = default)
-        {
-            Response result = InternalDeleteFile(fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalFileDeletionStatus)result, result);
-        }
-
-        /// <summary> Delete a previously uploaded file. </summary>
-        /// <param name="fileId"> The ID of the file to delete. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<InternalFileDeletionStatus>> InternalDeleteFileAsync(string fileId, CancellationToken cancellationToken = default)
-        {
-            Response result = await InternalDeleteFileAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalFileDeletionStatus)result, result);
         }
 
         /// <summary>
@@ -334,12 +302,12 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="fileId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentAgentFileInfo> GetFile(string fileId, CancellationToken cancellationToken = default)
+        public virtual Response<FileInfo> GetFile(string fileId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
             Response result = GetFile(fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentFileInfo)result, result);
+            return Response.FromValue((FileInfo)result, result);
         }
 
         /// <summary> Returns information about a specific file. Does not retrieve file content. </summary>
@@ -348,12 +316,12 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="fileId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentAgentFileInfo>> GetFileAsync(string fileId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<FileInfo>> GetFileAsync(string fileId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
             Response result = await GetFileAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentFileInfo)result, result);
+            return Response.FromValue((FileInfo)result, result);
         }
 
         /// <summary>

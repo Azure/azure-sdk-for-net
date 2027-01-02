@@ -66,14 +66,14 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentThreadMessage> CreateMessage(string threadId, MessageRole role, BinaryData content, IEnumerable<MessageAttachment> attachments = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual Response<ThreadMessage> CreateMessage(string threadId, MessageRole role, BinaryData content, IEnumerable<MessageAttachment> attachments = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNull(content, nameof(content));
 
             CreateMessageContent spreadModel = new CreateMessageContent(role, content, attachments?.ToList() as IList<MessageAttachment> ?? new ChangeTrackingList<MessageAttachment>(), metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = CreateMessage(threadId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            return Response.FromValue((ThreadMessage)result, result);
         }
 
         /// <summary> Creates a new message on a specified thread. </summary>
@@ -96,14 +96,14 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentThreadMessage>> CreateMessageAsync(string threadId, MessageRole role, BinaryData content, IEnumerable<MessageAttachment> attachments = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ThreadMessage>> CreateMessageAsync(string threadId, MessageRole role, BinaryData content, IEnumerable<MessageAttachment> attachments = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNull(content, nameof(content));
 
             CreateMessageContent spreadModel = new CreateMessageContent(role, content, attachments?.ToList() as IList<MessageAttachment> ?? new ChangeTrackingList<MessageAttachment>(), metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = await CreateMessageAsync(threadId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            return Response.FromValue((ThreadMessage)result, result);
         }
 
         /// <summary>
@@ -181,13 +181,13 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="messageId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="messageId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentThreadMessage> GetMessage(string threadId, string messageId, CancellationToken cancellationToken = default)
+        public virtual Response<ThreadMessage> GetMessage(string threadId, string messageId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
             Response result = GetMessage(threadId, messageId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            return Response.FromValue((ThreadMessage)result, result);
         }
 
         /// <summary> Retrieves an existing message. </summary>
@@ -197,13 +197,13 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="messageId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="messageId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentThreadMessage>> GetMessageAsync(string threadId, string messageId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ThreadMessage>> GetMessageAsync(string threadId, string messageId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
             Response result = await GetMessageAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            return Response.FromValue((ThreadMessage)result, result);
         }
 
         /// <summary>
@@ -286,14 +286,14 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="messageId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="messageId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentThreadMessage> UpdateMessage(string threadId, string messageId, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual Response<ThreadMessage> UpdateMessage(string threadId, string messageId, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
             UpdateMessageContent spreadModel = new UpdateMessageContent(metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = UpdateMessage(threadId, messageId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            return Response.FromValue((ThreadMessage)result, result);
         }
 
         /// <summary> Modifies an existing message on an existing thread. </summary>
@@ -304,14 +304,14 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="messageId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="messageId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentThreadMessage>> UpdateMessageAsync(string threadId, string messageId, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ThreadMessage>> UpdateMessageAsync(string threadId, string messageId, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
             UpdateMessageContent spreadModel = new UpdateMessageContent(metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = await UpdateMessageAsync(threadId, messageId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            return Response.FromValue((ThreadMessage)result, result);
         }
 
         /// <summary>
@@ -325,15 +325,20 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="threadId"> Identifier of the thread. </param>
         /// <param name="messageId"> Identifier of the message. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="messageId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="messageId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response InternalDeleteMessage(string threadId, string messageId, RequestContext context)
+        public virtual Response Delete(string threadId, string messageId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ThreadMessages.InternalDeleteMessage");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ThreadMessages.Delete");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteMessageRequest(threadId, messageId, context);
+                Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
+                Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
+
+                using HttpMessage message = CreateDeleteRequest(threadId, messageId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -354,15 +359,20 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="threadId"> Identifier of the thread. </param>
         /// <param name="messageId"> Identifier of the message. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="messageId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="messageId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> InternalDeleteMessageAsync(string threadId, string messageId, RequestContext context)
+        public virtual async Task<Response> DeleteAsync(string threadId, string messageId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ThreadMessages.InternalDeleteMessage");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ThreadMessages.Delete");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteMessageRequest(threadId, messageId, context);
+                Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
+                Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
+
+                using HttpMessage message = CreateDeleteRequest(threadId, messageId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -376,10 +386,15 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="threadId"> Identifier of the thread. </param>
         /// <param name="messageId"> Identifier of the message. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="messageId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="messageId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<MessageDeletionStatus> InternalDeleteMessage(string threadId, string messageId, CancellationToken cancellationToken = default)
+        public virtual Response<MessageDeletionStatus> Delete(string threadId, string messageId, CancellationToken cancellationToken = default)
         {
-            Response result = InternalDeleteMessage(threadId, messageId, cancellationToken.ToRequestContext());
+            Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
+            Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
+
+            Response result = Delete(threadId, messageId, cancellationToken.ToRequestContext());
             return Response.FromValue((MessageDeletionStatus)result, result);
         }
 
@@ -387,10 +402,15 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="threadId"> Identifier of the thread. </param>
         /// <param name="messageId"> Identifier of the message. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="messageId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="messageId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<MessageDeletionStatus>> InternalDeleteMessageAsync(string threadId, string messageId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MessageDeletionStatus>> DeleteAsync(string threadId, string messageId, CancellationToken cancellationToken = default)
         {
-            Response result = await InternalDeleteMessageAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
+            Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
+
+            Response result = await DeleteAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((MessageDeletionStatus)result, result);
         }
     }

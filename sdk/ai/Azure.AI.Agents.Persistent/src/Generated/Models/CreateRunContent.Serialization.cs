@@ -91,24 +91,24 @@ namespace Azure.AI.Agents.Persistent
             }
             writer.WritePropertyName("assistant_id"u8);
             writer.WriteStringValue(AssistantId);
-            if (Optional.IsDefined(OverrideModelName, _overrideModelNameIsDefined))
+            if (Optional.IsDefined(Model, _modelIsDefined))
             {
-                if (OverrideModelName != null)
+                if (Model != null)
                 {
                     writer.WritePropertyName("model"u8);
-                    writer.WriteStringValue(OverrideModelName);
+                    writer.WriteStringValue(Model);
                 }
                 else
                 {
                     writer.WriteNull("model"u8);
                 }
             }
-            if (Optional.IsDefined(OverrideInstructions, _overrideInstructionsIsDefined))
+            if (Optional.IsDefined(Instructions, _instructionsIsDefined))
             {
-                if (OverrideInstructions != null)
+                if (Instructions != null)
                 {
                     writer.WritePropertyName("instructions"u8);
-                    writer.WriteStringValue(OverrideInstructions);
+                    writer.WriteStringValue(Instructions);
                 }
                 else
                 {
@@ -144,13 +144,13 @@ namespace Azure.AI.Agents.Persistent
                     writer.WriteNull("additional_messages"u8);
                 }
             }
-            if (Optional.IsCollectionDefined(OverrideTools))
+            if (Optional.IsCollectionDefined(Tools))
             {
-                if (OverrideTools != null)
+                if (Tools != null)
                 {
                     writer.WritePropertyName("tools"u8);
                     writer.WriteStartArray();
-                    foreach (ToolDefinition item in OverrideTools)
+                    foreach (ToolDefinition item in Tools)
                     {
                         writer.WriteObjectValue(item, options);
                     }
@@ -347,14 +347,14 @@ namespace Azure.AI.Agents.Persistent
                 return null;
             }
             string assistantId = default;
-            bool overrideModelNameIsDefined = false;
-            string overrideModelName = default;
-            bool overrideInstructionsIsDefined = false;
-            string overrideInstructions = default;
+            bool modelIsDefined = false;
+            string model = default;
+            bool instructionsIsDefined = false;
+            string instructions = default;
             bool additionalInstructionsIsDefined = false;
             string additionalInstructions = default;
             IList<ThreadMessageOptions> additionalMessages = new ChangeTrackingList<ThreadMessageOptions>();
-            IList<ToolDefinition> overrideTools = new ChangeTrackingList<ToolDefinition>();
+            IList<ToolDefinition> tools = new ChangeTrackingList<ToolDefinition>();
             bool toolResourcesIsDefined = false;
             ToolResources toolResources = default;
             bool? stream = default;
@@ -367,7 +367,7 @@ namespace Azure.AI.Agents.Persistent
             bool maxCompletionTokensIsDefined = false;
             int? maxCompletionTokens = default;
             bool truncationStrategyIsDefined = false;
-            Truncation truncationStrategy = default;
+            TruncationObject truncationStrategy = default;
             bool toolChoiceIsDefined = false;
             BinaryData toolChoice = default;
             bool responseFormatIsDefined = false;
@@ -384,24 +384,24 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("model"u8))
                 {
-                    overrideModelNameIsDefined = true;
+                    modelIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        overrideModelName = null;
+                        model = null;
                         continue;
                     }
-                    overrideModelName = prop.Value.GetString();
+                    model = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("instructions"u8))
                 {
-                    overrideInstructionsIsDefined = true;
+                    instructionsIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        overrideInstructions = null;
+                        instructions = null;
                         continue;
                     }
-                    overrideInstructions = prop.Value.GetString();
+                    instructions = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("additional_instructions"u8))
@@ -434,7 +434,7 @@ namespace Azure.AI.Agents.Persistent
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        overrideTools = null;
+                        tools = null;
                         continue;
                     }
                     List<ToolDefinition> array = new List<ToolDefinition>();
@@ -442,7 +442,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         array.Add(ToolDefinition.DeserializeToolDefinition(item, options));
                     }
-                    overrideTools = array;
+                    tools = array;
                     continue;
                 }
                 if (prop.NameEquals("tool_resources"u8))
@@ -517,7 +517,7 @@ namespace Azure.AI.Agents.Persistent
                         truncationStrategy = null;
                         continue;
                     }
-                    truncationStrategy = Truncation.DeserializeTruncation(prop.Value, options);
+                    truncationStrategy = TruncationObject.DeserializeTruncationObject(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tool_choice"u8))
@@ -580,11 +580,11 @@ namespace Azure.AI.Agents.Persistent
             }
             return new CreateRunContent(
                 assistantId,
-                overrideModelName,
-                overrideInstructions,
+                model,
+                instructions,
                 additionalInstructions,
                 additionalMessages,
-                overrideTools,
+                tools,
                 toolResources,
                 stream,
                 temperature,
@@ -598,8 +598,8 @@ namespace Azure.AI.Agents.Persistent
                 metadata,
                 additionalBinaryDataProperties)
             {
-                _overrideModelNameIsDefined = overrideModelNameIsDefined,
-                _overrideInstructionsIsDefined = overrideInstructionsIsDefined,
+                _modelIsDefined = modelIsDefined,
+                _instructionsIsDefined = instructionsIsDefined,
                 _additionalInstructionsIsDefined = additionalInstructionsIsDefined,
                 _toolResourcesIsDefined = toolResourcesIsDefined,
                 _temperatureIsDefined = temperatureIsDefined,

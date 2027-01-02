@@ -80,7 +80,7 @@ namespace Azure.AI.Agents.Persistent
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("file_citation"u8);
-            writer.WriteObjectValue(InternalDetails, options);
+            writer.WriteObjectValue(FileCitation, options);
             if (Optional.IsDefined(StartIndex))
             {
                 writer.WritePropertyName("start_index"u8);
@@ -121,7 +121,7 @@ namespace Azure.AI.Agents.Persistent
             string @type = "file_citation";
             string text = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            InternalMessageTextFileCitationDetails internalDetails = default;
+            MessageTextFileCitationDetails fileCitation = default;
             int? startIndex = default;
             int? endIndex = default;
             foreach (var prop in element.EnumerateObject())
@@ -138,7 +138,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("file_citation"u8))
                 {
-                    internalDetails = InternalMessageTextFileCitationDetails.DeserializeInternalMessageTextFileCitationDetails(prop.Value, options);
+                    fileCitation = MessageTextFileCitationDetails.DeserializeMessageTextFileCitationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("start_index"u8))
@@ -168,7 +168,7 @@ namespace Azure.AI.Agents.Persistent
                 @type,
                 text,
                 additionalBinaryDataProperties,
-                internalDetails,
+                fileCitation,
                 startIndex,
                 endIndex);
         }

@@ -80,7 +80,7 @@ namespace Azure.AI.Agents.Persistent
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("submit_tool_outputs"u8);
-            writer.WriteObjectValue(InternalDetails, options);
+            writer.WriteObjectValue(SubmitToolOutputs, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -110,7 +110,7 @@ namespace Azure.AI.Agents.Persistent
             }
             string @type = "submit_tool_outputs";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            InternalSubmitToolOutputsDetails internalDetails = default;
+            SubmitToolOutputsDetails submitToolOutputs = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("submit_tool_outputs"u8))
                 {
-                    internalDetails = InternalSubmitToolOutputsDetails.DeserializeInternalSubmitToolOutputsDetails(prop.Value, options);
+                    submitToolOutputs = SubmitToolOutputsDetails.DeserializeSubmitToolOutputsDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -128,7 +128,7 @@ namespace Azure.AI.Agents.Persistent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SubmitToolOutputsAction(@type, additionalBinaryDataProperties, internalDetails);
+            return new SubmitToolOutputsAction(@type, additionalBinaryDataProperties, submitToolOutputs);
         }
     }
 }

@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> Alert processing rule properties supported by patch. </summary>
     internal partial class PatchProperties
@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="PatchProperties"/>. </summary>
-        /// <param name="isEnabled"> Indicates if the given alert processing rule is enabled or disabled. </param>
+        /// <param name="enabled"> Indicates if the given alert processing rule is enabled or disabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PatchProperties(bool? isEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PatchProperties(bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsEnabled = isEnabled;
+            Enabled = enabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Indicates if the given alert processing rule is enabled or disabled. </summary>
-        public bool? IsEnabled { get; set; }
+        public bool? Enabled { get; set; }
     }
 }

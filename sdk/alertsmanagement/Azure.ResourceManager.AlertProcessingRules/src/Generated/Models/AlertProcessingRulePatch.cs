@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.AlertProcessingRules;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> Data contract for patch. </summary>
     public partial class AlertProcessingRulePatch
@@ -41,11 +41,11 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Indicates if the given alert processing rule is enabled or disabled. </summary>
-        public bool? IsEnabled
+        public bool? Enabled
         {
             get
             {
-                return Properties is null ? default : Properties.IsEnabled;
+                return Properties is null ? default : Properties.Enabled;
             }
             set
             {
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                 {
                     Properties = new PatchProperties();
                 }
-                Properties.IsEnabled = value;
+                Properties.Enabled = value;
             }
         }
     }

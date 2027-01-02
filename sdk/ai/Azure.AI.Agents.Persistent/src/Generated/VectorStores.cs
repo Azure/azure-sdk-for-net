@@ -117,7 +117,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentAgentsVectorStore> CreateVectorStore(IEnumerable<string> fileIds = default, string name = default, VectorStoreConfiguration storeConfiguration = default, VectorStoreExpirationPolicy expiresAfter = default, VectorStoreChunkingStrategy chunkingStrategy = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual Response<VectorStore> CreateVectorStore(IEnumerable<string> fileIds = default, string name = default, VectorStoreConfiguration storeConfiguration = default, VectorStoreExpirationPolicy expiresAfter = default, VectorStoreChunkingStrategyContent chunkingStrategy = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreContent spreadModel = new CreateVectorStoreContent(
                 fileIds?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
@@ -128,7 +128,7 @@ namespace Azure.AI.Agents.Persistent
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
             Response result = CreateVectorStore(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            return Response.FromValue((VectorStore)result, result);
         }
 
         /// <summary> Creates a vector store. </summary>
@@ -140,7 +140,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentAgentsVectorStore>> CreateVectorStoreAsync(IEnumerable<string> fileIds = default, string name = default, VectorStoreConfiguration storeConfiguration = default, VectorStoreExpirationPolicy expiresAfter = default, VectorStoreChunkingStrategy chunkingStrategy = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<VectorStore>> CreateVectorStoreAsync(IEnumerable<string> fileIds = default, string name = default, VectorStoreConfiguration storeConfiguration = default, VectorStoreExpirationPolicy expiresAfter = default, VectorStoreChunkingStrategyContent chunkingStrategy = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreContent spreadModel = new CreateVectorStoreContent(
                 fileIds?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
@@ -151,7 +151,7 @@ namespace Azure.AI.Agents.Persistent
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
             Response result = await CreateVectorStoreAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            return Response.FromValue((VectorStore)result, result);
         }
 
         /// <summary>
@@ -224,12 +224,12 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="vectorStoreId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="vectorStoreId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentAgentsVectorStore> GetVectorStore(string vectorStoreId, CancellationToken cancellationToken = default)
+        public virtual Response<VectorStore> GetVectorStore(string vectorStoreId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
 
             Response result = GetVectorStore(vectorStoreId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            return Response.FromValue((VectorStore)result, result);
         }
 
         /// <summary> Returns the vector store object matching the specified ID. </summary>
@@ -238,12 +238,12 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="vectorStoreId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="vectorStoreId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentAgentsVectorStore>> GetVectorStoreAsync(string vectorStoreId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<VectorStore>> GetVectorStoreAsync(string vectorStoreId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
 
             Response result = await GetVectorStoreAsync(vectorStoreId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            return Response.FromValue((VectorStore)result, result);
         }
 
         /// <summary>
@@ -323,13 +323,13 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="vectorStoreId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="vectorStoreId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentAgentsVectorStore> ModifyVectorStore(string vectorStoreId, string name = default, VectorStoreExpirationPolicy expiresAfter = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual Response<VectorStore> ModifyVectorStore(string vectorStoreId, string name = default, VectorStoreExpirationPolicy expiresAfter = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
 
             ModifyVectorStoreContent spreadModel = new ModifyVectorStoreContent(name, expiresAfter, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = ModifyVectorStore(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            return Response.FromValue((VectorStore)result, result);
         }
 
         /// <summary> Modifies an existing vector store. </summary>
@@ -341,13 +341,13 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="vectorStoreId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="vectorStoreId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentAgentsVectorStore>> ModifyVectorStoreAsync(string vectorStoreId, string name = default, VectorStoreExpirationPolicy expiresAfter = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<VectorStore>> ModifyVectorStoreAsync(string vectorStoreId, string name = default, VectorStoreExpirationPolicy expiresAfter = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
 
             ModifyVectorStoreContent spreadModel = new ModifyVectorStoreContent(name, expiresAfter, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = await ModifyVectorStoreAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            return Response.FromValue((VectorStore)result, result);
         }
 
         /// <summary>
@@ -360,15 +360,19 @@ namespace Azure.AI.Agents.Persistent
         /// </summary>
         /// <param name="vectorStoreId"> Identifier of the vector store. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="vectorStoreId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="vectorStoreId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response InternalDeleteVectorStore(string vectorStoreId, RequestContext context)
+        public virtual Response DeleteVectorStore(string vectorStoreId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VectorStores.InternalDeleteVectorStore");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VectorStores.DeleteVectorStore");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteVectorStoreRequest(vectorStoreId, context);
+                Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
+
+                using HttpMessage message = CreateDeleteVectorStoreRequest(vectorStoreId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -388,15 +392,19 @@ namespace Azure.AI.Agents.Persistent
         /// </summary>
         /// <param name="vectorStoreId"> Identifier of the vector store. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="vectorStoreId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="vectorStoreId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> InternalDeleteVectorStoreAsync(string vectorStoreId, RequestContext context)
+        public virtual async Task<Response> DeleteVectorStoreAsync(string vectorStoreId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VectorStores.InternalDeleteVectorStore");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VectorStores.DeleteVectorStore");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteVectorStoreRequest(vectorStoreId, context);
+                Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
+
+                using HttpMessage message = CreateDeleteVectorStoreRequest(vectorStoreId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -404,26 +412,6 @@ namespace Azure.AI.Agents.Persistent
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        /// <summary> Deletes the vector store object matching the specified ID. </summary>
-        /// <param name="vectorStoreId"> Identifier of the vector store. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<InternalVectorStoreDeletionStatus> InternalDeleteVectorStore(string vectorStoreId, CancellationToken cancellationToken = default)
-        {
-            Response result = InternalDeleteVectorStore(vectorStoreId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalVectorStoreDeletionStatus)result, result);
-        }
-
-        /// <summary> Deletes the vector store object matching the specified ID. </summary>
-        /// <param name="vectorStoreId"> Identifier of the vector store. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<InternalVectorStoreDeletionStatus>> InternalDeleteVectorStoreAsync(string vectorStoreId, CancellationToken cancellationToken = default)
-        {
-            Response result = await InternalDeleteVectorStoreAsync(vectorStoreId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalVectorStoreDeletionStatus)result, result);
         }
     }
 }

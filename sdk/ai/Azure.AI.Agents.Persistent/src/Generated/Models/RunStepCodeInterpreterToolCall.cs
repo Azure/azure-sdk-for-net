@@ -18,20 +18,23 @@ namespace Azure.AI.Agents.Persistent
     {
         /// <summary> Initializes a new instance of <see cref="RunStepCodeInterpreterToolCall"/>. </summary>
         /// <param name="id"> The ID of the tool call. This ID must be referenced when you submit tool outputs. </param>
-        /// <param name="internalDetails"> The details of the tool call to the code interpreter tool. </param>
-        internal RunStepCodeInterpreterToolCall(string id, InternalCodeInterpreterToolCallDetails internalDetails) : base("code_interpreter", id)
+        /// <param name="codeInterpreter"> The details of the tool call to the code interpreter tool. </param>
+        internal RunStepCodeInterpreterToolCall(string id, RunStepCodeInterpreterToolCallDetails codeInterpreter) : base("code_interpreter", id)
         {
-            InternalDetails = internalDetails;
+            CodeInterpreter = codeInterpreter;
         }
 
         /// <summary> Initializes a new instance of <see cref="RunStepCodeInterpreterToolCall"/>. </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="id"> The ID of the tool call. This ID must be referenced when you submit tool outputs. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="internalDetails"> The details of the tool call to the code interpreter tool. </param>
-        internal RunStepCodeInterpreterToolCall(string @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, InternalCodeInterpreterToolCallDetails internalDetails) : base(@type, id, additionalBinaryDataProperties)
+        /// <param name="codeInterpreter"> The details of the tool call to the code interpreter tool. </param>
+        internal RunStepCodeInterpreterToolCall(string @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, RunStepCodeInterpreterToolCallDetails codeInterpreter) : base(@type, id, additionalBinaryDataProperties)
         {
-            InternalDetails = internalDetails;
+            CodeInterpreter = codeInterpreter;
         }
+
+        /// <summary> The details of the tool call to the code interpreter tool. </summary>
+        public RunStepCodeInterpreterToolCallDetails CodeInterpreter { get; }
     }
 }

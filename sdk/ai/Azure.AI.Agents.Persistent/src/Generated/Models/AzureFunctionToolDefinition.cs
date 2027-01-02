@@ -14,12 +14,25 @@ namespace Azure.AI.Agents.Persistent
     public partial class AzureFunctionToolDefinition : ToolDefinition
     {
         /// <summary> Initializes a new instance of <see cref="AzureFunctionToolDefinition"/>. </summary>
+        /// <param name="azureFunction"> The definition of the concrete function that the function tool should call. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="azureFunction"/> is null. </exception>
+        public AzureFunctionToolDefinition(AzureFunctionDefinition azureFunction) : base("azure_function")
+        {
+            Argument.AssertNotNull(azureFunction, nameof(azureFunction));
+
+            AzureFunction = azureFunction;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="AzureFunctionToolDefinition"/>. </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="internalAzureFunction"> The definition of the concrete function that the function tool should call. </param>
-        internal AzureFunctionToolDefinition(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, InternalAzureFunctionDefinition internalAzureFunction) : base(@type, additionalBinaryDataProperties)
+        /// <param name="azureFunction"> The definition of the concrete function that the function tool should call. </param>
+        internal AzureFunctionToolDefinition(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, AzureFunctionDefinition azureFunction) : base(@type, additionalBinaryDataProperties)
         {
-            InternalAzureFunction = internalAzureFunction;
+            AzureFunction = azureFunction;
         }
+
+        /// <summary> The definition of the concrete function that the function tool should call. </summary>
+        public AzureFunctionDefinition AzureFunction { get; set; }
     }
 }

@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.AlertProcessingRules;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> Alert processing rule properties defining scopes, conditions and scheduling logic for alert processing rule. </summary>
     public partial class AlertProcessingRuleProperties : IJsonModel<AlertProcessingRuleProperties>
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerAlertProcessingRulesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_AlertProcessingRulesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(AlertProcessingRuleProperties)} does not support writing '{options.Format}' format.");
             }
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             {
                 writer.WritePropertyName("conditions"u8);
                 writer.WriteStartArray();
-                foreach (AlertProcessingRuleCondition item in Conditions)
+                foreach (Condition item in Conditions)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             }
             writer.WritePropertyName("actions"u8);
             writer.WriteStartArray();
-            foreach (AlertProcessingRuleAction item in Actions)
+            foreach (Action item in Actions)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,10 +118,10 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (Optional.IsDefined(IsEnabled))
+            if (Optional.IsDefined(Enabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(IsEnabled.Value);
+                writer.WriteBooleanValue(Enabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -166,11 +166,11 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                 return null;
             }
             IList<string> scopes = default;
-            IList<AlertProcessingRuleCondition> conditions = default;
-            AlertProcessingRuleSchedule schedule = default;
-            IList<AlertProcessingRuleAction> actions = default;
+            IList<Condition> conditions = default;
+            Schedule schedule = default;
+            IList<Action> actions = default;
             string description = default;
-            bool? isEnabled = default;
+            bool? enabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,10 +197,10 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                     {
                         continue;
                     }
-                    List<AlertProcessingRuleCondition> array = new List<AlertProcessingRuleCondition>();
+                    List<Condition> array = new List<Condition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AlertProcessingRuleCondition.DeserializeAlertProcessingRuleCondition(item, options));
+                        array.Add(Condition.DeserializeCondition(item, options));
                     }
                     conditions = array;
                     continue;
@@ -211,15 +211,15 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                     {
                         continue;
                     }
-                    schedule = AlertProcessingRuleSchedule.DeserializeAlertProcessingRuleSchedule(prop.Value, options);
+                    schedule = Schedule.DeserializeSchedule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("actions"u8))
                 {
-                    List<AlertProcessingRuleAction> array = new List<AlertProcessingRuleAction>();
+                    List<Action> array = new List<Action>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AlertProcessingRuleAction.DeserializeAlertProcessingRuleAction(item, options));
+                        array.Add(Action.DeserializeAction(item, options));
                     }
                     actions = array;
                     continue;
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                     {
                         continue;
                     }
-                    isEnabled = prop.Value.GetBoolean();
+                    enabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -245,11 +245,11 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             }
             return new AlertProcessingRuleProperties(
                 scopes ?? new ChangeTrackingList<string>(),
-                conditions ?? new ChangeTrackingList<AlertProcessingRuleCondition>(),
+                conditions ?? new ChangeTrackingList<Condition>(),
                 schedule,
-                actions ?? new ChangeTrackingList<AlertProcessingRuleAction>(),
+                actions ?? new ChangeTrackingList<Action>(),
                 description,
-                isEnabled,
+                enabled,
                 additionalBinaryDataProperties);
         }
     }
