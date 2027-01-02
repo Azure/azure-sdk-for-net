@@ -89,15 +89,15 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("vCores"u8);
                 writer.WriteNumberValue(VCores.Value);
             }
-            if (Optional.IsDefined(IsHAEnabled))
+            if (Optional.IsDefined(EnableHa))
             {
                 writer.WritePropertyName("enableHa"u8);
-                writer.WriteBooleanValue(IsHAEnabled.Value);
+                writer.WriteBooleanValue(EnableHa.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(IsPublicIPAccessEnabled))
+            if (options.Format != "W" && Optional.IsDefined(EnablePublicIPAccess))
             {
                 writer.WritePropertyName("enablePublicIpAccess"u8);
-                writer.WriteBooleanValue(IsPublicIPAccessEnabled.Value);
+                writer.WriteBooleanValue(EnablePublicIPAccess.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(IsReadOnly))
             {
@@ -154,8 +154,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             string serverEdition = default;
             int? storageQuotaInMb = default;
             int? vCores = default;
-            bool? isHAEnabled = default;
-            bool? isPublicIPAccessEnabled = default;
+            bool? enableHa = default;
+            bool? enablePublicIPAccess = default;
             bool? isReadOnly = default;
             string administratorLogin = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isHAEnabled = prop.Value.GetBoolean();
+                    enableHa = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("enablePublicIpAccess"u8))
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isPublicIPAccessEnabled = prop.Value.GetBoolean();
+                    enablePublicIPAccess = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("isReadOnly"u8))
@@ -225,8 +225,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 serverEdition,
                 storageQuotaInMb,
                 vCores,
-                isHAEnabled,
-                isPublicIPAccessEnabled,
+                enableHa,
+                enablePublicIPAccess,
                 isReadOnly,
                 administratorLogin,
                 additionalBinaryDataProperties);

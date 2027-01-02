@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServerProperties"/>. </summary>
-        public ServerProperties()
+        internal ServerProperties()
         {
         }
 
@@ -25,37 +25,37 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="serverEdition"> The edition of a server. </param>
         /// <param name="storageQuotaInMb"> The storage of a server in MB. </param>
         /// <param name="vCores"> The vCores count of a server. </param>
-        /// <param name="isHAEnabled"> If high availability (HA) is enabled or not for the server. </param>
-        /// <param name="isPublicIPAccessEnabled"> If public access is enabled on server. </param>
+        /// <param name="enableHa"> If high availability (HA) is enabled or not for the server. </param>
+        /// <param name="enablePublicIPAccess"> If public access is enabled on server. </param>
         /// <param name="isReadOnly"> If server database is set to read-only by system maintenance depending on high disk space usage. </param>
         /// <param name="administratorLogin"> The administrator's login name of the servers in the cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServerProperties(string serverEdition, int? storageQuotaInMb, int? vCores, bool? isHAEnabled, bool? isPublicIPAccessEnabled, bool? isReadOnly, string administratorLogin, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServerProperties(string serverEdition, int? storageQuotaInMb, int? vCores, bool? enableHa, bool? enablePublicIPAccess, bool? isReadOnly, string administratorLogin, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ServerEdition = serverEdition;
             StorageQuotaInMb = storageQuotaInMb;
             VCores = vCores;
-            IsHAEnabled = isHAEnabled;
-            IsPublicIPAccessEnabled = isPublicIPAccessEnabled;
+            EnableHa = enableHa;
+            EnablePublicIPAccess = enablePublicIPAccess;
             IsReadOnly = isReadOnly;
             AdministratorLogin = administratorLogin;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The edition of a server. </summary>
-        public string ServerEdition { get; set; }
+        public string ServerEdition { get; }
 
         /// <summary> The storage of a server in MB. </summary>
-        public int? StorageQuotaInMb { get; set; }
+        public int? StorageQuotaInMb { get; }
 
         /// <summary> The vCores count of a server. </summary>
-        public int? VCores { get; set; }
+        public int? VCores { get; }
 
         /// <summary> If high availability (HA) is enabled or not for the server. </summary>
-        public bool? IsHAEnabled { get; set; }
+        public bool? EnableHa { get; }
 
         /// <summary> If public access is enabled on server. </summary>
-        public bool? IsPublicIPAccessEnabled { get; }
+        public bool? EnablePublicIPAccess { get; }
 
         /// <summary> If server database is set to read-only by system maintenance depending on high disk space usage. </summary>
         public bool? IsReadOnly { get; }

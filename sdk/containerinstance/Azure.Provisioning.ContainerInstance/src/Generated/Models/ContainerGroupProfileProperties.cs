@@ -15,21 +15,21 @@ namespace Azure.Provisioning.ContainerInstance
     internal partial class ContainerGroupProfileProperties : ProvisionableConstruct
     {
         private BicepValue<ContainerGroupSku> _sku;
-        private ContainerGroupEncryptionProperties _encryptionProperties;
-        private BicepList<ContainerInstanceContainer> _containers;
-        private BicepList<InitContainerDefinitionContent> _initContainers;
+        private EncryptionProperties _encryptionProperties;
+        private BicepList<Container> _containers;
+        private BicepList<InitContainerDefinition> _initContainers;
         private BicepList<DeploymentExtensionSpec> _extensions;
-        private BicepList<ContainerGroupImageRegistryCredential> _imageRegistryCredentials;
+        private BicepList<ImageRegistryCredential> _imageRegistryCredentials;
         private BicepValue<ContainerGroupRestartPolicy> _restartPolicy;
         private BicepValue<DateTimeOffset> _shutdownGracePeriod;
-        private ContainerGroupIPAddress _ipAddress;
+        private IPAddress _ipAddress;
         private BicepValue<DateTimeOffset> _timeToLive;
-        private BicepValue<ContainerInstanceOperatingSystemType> _osType;
-        private BicepList<ContainerVolume> _volumes;
+        private BicepValue<OperatingSystemTypes> _osType;
+        private BicepList<Volume> _volumes;
         private ContainerGroupDiagnostics _diagnostics;
         private BicepValue<ContainerGroupPriority> _priority;
         private ConfidentialComputeProperties _confidentialComputeProperties;
-        private ContainerSecurityContextDefinition _securityContext;
+        private SecurityContextDefinition _securityContext;
         private BicepValue<int> _revision;
         private BicepList<int> _registeredRevisions;
         private BicepValue<bool> _useKrypton;
@@ -55,7 +55,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the EncryptionProperties. </summary>
-        public ContainerGroupEncryptionProperties EncryptionProperties
+        public EncryptionProperties EncryptionProperties
         {
             get
             {
@@ -70,7 +70,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Containers. </summary>
-        public BicepList<ContainerInstanceContainer> Containers
+        public BicepList<Container> Containers
         {
             get
             {
@@ -85,7 +85,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the InitContainers. </summary>
-        public BicepList<InitContainerDefinitionContent> InitContainers
+        public BicepList<InitContainerDefinition> InitContainers
         {
             get
             {
@@ -115,7 +115,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the ImageRegistryCredentials. </summary>
-        public BicepList<ContainerGroupImageRegistryCredential> ImageRegistryCredentials
+        public BicepList<ImageRegistryCredential> ImageRegistryCredentials
         {
             get
             {
@@ -160,7 +160,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the IPAddress. </summary>
-        public ContainerGroupIPAddress IPAddress
+        public IPAddress IPAddress
         {
             get
             {
@@ -190,7 +190,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the OSType. </summary>
-        public BicepValue<ContainerInstanceOperatingSystemType> OSType
+        public BicepValue<OperatingSystemTypes> OSType
         {
             get
             {
@@ -205,7 +205,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Volumes. </summary>
-        public BicepList<ContainerVolume> Volumes
+        public BicepList<Volume> Volumes
         {
             get
             {
@@ -265,7 +265,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the SecurityContext. </summary>
-        public ContainerSecurityContextDefinition SecurityContext
+        public SecurityContextDefinition SecurityContext
         {
             get
             {
@@ -315,7 +315,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the LogAnalytics. </summary>
-        public ContainerGroupLogAnalytics DiagnosticsLogAnalytics
+        public LogAnalytics DiagnosticsLogAnalytics
         {
             get
             {
@@ -353,21 +353,21 @@ namespace Azure.Provisioning.ContainerInstance
         {
             base.DefineProvisionableProperties();
             _sku = DefineProperty<ContainerGroupSku>(nameof(Sku), new string[] { "sku" });
-            _encryptionProperties = DefineModelProperty<ContainerGroupEncryptionProperties>(nameof(EncryptionProperties), new string[] { "encryptionProperties" });
-            _containers = DefineListProperty<ContainerInstanceContainer>(nameof(Containers), new string[] { "containers" }, isRequired: true);
-            _initContainers = DefineListProperty<InitContainerDefinitionContent>(nameof(InitContainers), new string[] { "initContainers" });
+            _encryptionProperties = DefineModelProperty<EncryptionProperties>(nameof(EncryptionProperties), new string[] { "encryptionProperties" });
+            _containers = DefineListProperty<Container>(nameof(Containers), new string[] { "containers" }, isRequired: true);
+            _initContainers = DefineListProperty<InitContainerDefinition>(nameof(InitContainers), new string[] { "initContainers" });
             _extensions = DefineListProperty<DeploymentExtensionSpec>(nameof(Extensions), new string[] { "extensions" });
-            _imageRegistryCredentials = DefineListProperty<ContainerGroupImageRegistryCredential>(nameof(ImageRegistryCredentials), new string[] { "imageRegistryCredentials" });
+            _imageRegistryCredentials = DefineListProperty<ImageRegistryCredential>(nameof(ImageRegistryCredentials), new string[] { "imageRegistryCredentials" });
             _restartPolicy = DefineProperty<ContainerGroupRestartPolicy>(nameof(RestartPolicy), new string[] { "restartPolicy" });
             _shutdownGracePeriod = DefineProperty<DateTimeOffset>(nameof(ShutdownGracePeriod), new string[] { "shutdownGracePeriod" }, format: "O");
-            _ipAddress = DefineModelProperty<ContainerGroupIPAddress>(nameof(IPAddress), new string[] { "ipAddress" });
+            _ipAddress = DefineModelProperty<IPAddress>(nameof(IPAddress), new string[] { "ipAddress" });
             _timeToLive = DefineProperty<DateTimeOffset>(nameof(TimeToLive), new string[] { "timeToLive" }, format: "O");
-            _osType = DefineProperty<ContainerInstanceOperatingSystemType>(nameof(OSType), new string[] { "osType" }, isRequired: true);
-            _volumes = DefineListProperty<ContainerVolume>(nameof(Volumes), new string[] { "volumes" });
+            _osType = DefineProperty<OperatingSystemTypes>(nameof(OSType), new string[] { "osType" }, isRequired: true);
+            _volumes = DefineListProperty<Volume>(nameof(Volumes), new string[] { "volumes" });
             _diagnostics = DefineModelProperty<ContainerGroupDiagnostics>(nameof(Diagnostics), new string[] { "diagnostics" });
             _priority = DefineProperty<ContainerGroupPriority>(nameof(Priority), new string[] { "priority" });
             _confidentialComputeProperties = DefineModelProperty<ConfidentialComputeProperties>(nameof(ConfidentialComputeProperties), new string[] { "confidentialComputeProperties" });
-            _securityContext = DefineModelProperty<ContainerSecurityContextDefinition>(nameof(SecurityContext), new string[] { "securityContext" });
+            _securityContext = DefineModelProperty<SecurityContextDefinition>(nameof(SecurityContext), new string[] { "securityContext" });
             _revision = DefineProperty<int>(nameof(Revision), new string[] { "revision" }, isOutput: true);
             _registeredRevisions = DefineListProperty<int>(nameof(RegisteredRevisions), new string[] { "registeredRevisions" }, isOutput: true);
             _useKrypton = DefineProperty<bool>(nameof(UseKrypton), new string[] { "useKrypton" });

@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -14,25 +13,25 @@ namespace Azure.Provisioning.ContainerInstance
     /// <summary> The API entity reference. </summary>
     internal partial class ApiEntityReference : ProvisionableConstruct
     {
-        private BicepValue<ResourceIdentifier> _resourceId;
+        private BicepValue<string> _id;
 
         /// <summary> Creates a new ApiEntityReference. </summary>
         public ApiEntityReference()
         {
         }
 
-        /// <summary> Gets or sets the ResourceId. </summary>
-        public BicepValue<ResourceIdentifier> ResourceId
+        /// <summary> Gets or sets the Id. </summary>
+        public BicepValue<string> Id
         {
             get
             {
                 Initialize();
-                return _resourceId;
+                return _id;
             }
             set
             {
                 Initialize();
-                _resourceId.Assign(value);
+                _id.Assign(value);
             }
         }
 
@@ -40,7 +39,7 @@ namespace Azure.Provisioning.ContainerInstance
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _resourceId = DefineProperty<ResourceIdentifier>(nameof(ResourceId), new string[] { "id" });
+            _id = DefineProperty<string>(nameof(Id), new string[] { "id" });
             DefineAdditionalProperties();
         }
 

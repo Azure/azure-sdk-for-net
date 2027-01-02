@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
 {
@@ -18,20 +17,20 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateEndpointProperty"/>. </summary>
-        public PrivateEndpointProperty()
+        internal PrivateEndpointProperty()
         {
         }
 
         /// <summary> Initializes a new instance of <see cref="PrivateEndpointProperty"/>. </summary>
         /// <param name="id"> Resource id of the private endpoint. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateEndpointProperty(ResourceIdentifier id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PrivateEndpointProperty(string id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Resource id of the private endpoint. </summary>
-        public ResourceIdentifier Id { get; set; }
+        public string Id { get; }
     }
 }

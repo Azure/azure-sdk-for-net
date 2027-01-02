@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
         {
         }
 
-        /// <summary> Gets a collection of CosmosDBForPostgreSqlClusters in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of CosmosDBForPostgreSqlClusters and their operations over a CosmosDBForPostgreSqlClusterResource. </returns>
-        public virtual CosmosDBForPostgreSqlClusterCollection GetCosmosDBForPostgreSqlClusters()
+        /// <summary> Gets a collection of Clusters in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of Clusters and their operations over a ClusterResource. </returns>
+        public virtual ClusterCollection GetClusters()
         {
-            return GetCachedClient(client => new CosmosDBForPostgreSqlClusterCollection(client, Id));
+            return GetCachedClient(client => new ClusterCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="clusterName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="clusterName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CosmosDBForPostgreSqlClusterResource>> GetCosmosDBForPostgreSqlClusterAsync(string clusterName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ClusterResource>> GetClusterAsync(string clusterName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(clusterName, nameof(clusterName));
 
-            return await GetCosmosDBForPostgreSqlClusters().GetAsync(clusterName, cancellationToken).ConfigureAwait(false);
+            return await GetClusters().GetAsync(clusterName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="clusterName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="clusterName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<CosmosDBForPostgreSqlClusterResource> GetCosmosDBForPostgreSqlCluster(string clusterName, CancellationToken cancellationToken = default)
+        public virtual Response<ClusterResource> GetCluster(string clusterName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(clusterName, nameof(clusterName));
 
-            return GetCosmosDBForPostgreSqlClusters().Get(clusterName, cancellationToken);
+            return GetClusters().Get(clusterName, cancellationToken);
         }
     }
 }

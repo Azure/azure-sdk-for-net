@@ -34,10 +34,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="defaultValue"> Default value of the configuration. </param>
         /// <param name="dataType"> Data type of the configuration. </param>
         /// <param name="allowedValues"> Allowed values of the configuration. </param>
-        /// <param name="isRestartRequired"> If configuration change requires restart. </param>
+        /// <param name="requiresRestart"> If configuration change requires restart. </param>
         /// <param name="provisioningState"> Provisioning state of the configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServerConfigurationProperties(string value, string source, string description, string defaultValue, CosmosDBForPostgreSqlConfigurationDataType? dataType, string allowedValues, bool? isRestartRequired, CosmosDBForPostgreSqlProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServerConfigurationProperties(string value, string source, string description, string defaultValue, ConfigurationDataType? dataType, string allowedValues, bool? requiresRestart, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             Source = source;
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             DefaultValue = defaultValue;
             DataType = dataType;
             AllowedValues = allowedValues;
-            IsRestartRequired = isRestartRequired;
+            RequiresRestart = requiresRestart;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -63,15 +63,15 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public string DefaultValue { get; }
 
         /// <summary> Data type of the configuration. </summary>
-        public CosmosDBForPostgreSqlConfigurationDataType? DataType { get; }
+        public ConfigurationDataType? DataType { get; }
 
         /// <summary> Allowed values of the configuration. </summary>
         public string AllowedValues { get; }
 
         /// <summary> If configuration change requires restart. </summary>
-        public bool? IsRestartRequired { get; }
+        public bool? RequiresRestart { get; }
 
         /// <summary> Provisioning state of the configuration. </summary>
-        public CosmosDBForPostgreSqlProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

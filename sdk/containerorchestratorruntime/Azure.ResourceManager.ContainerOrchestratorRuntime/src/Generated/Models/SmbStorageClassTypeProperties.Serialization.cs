@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
             {
                 return null;
             }
-            StorageClassType @type = default;
+            SCType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string source = default;
             string subDir = default;
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new StorageClassType(prop.Value.GetString());
+                    @type = new SCType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("source"u8))

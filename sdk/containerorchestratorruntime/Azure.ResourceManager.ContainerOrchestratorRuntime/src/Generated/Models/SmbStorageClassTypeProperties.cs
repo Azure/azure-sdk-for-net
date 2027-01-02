@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <summary> Initializes a new instance of <see cref="SmbStorageClassTypeProperties"/>. </summary>
         /// <param name="source"> SMB Source. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="source"/> is null. </exception>
-        public SmbStorageClassTypeProperties(string source) : base(StorageClassType.Smb)
+        public SmbStorageClassTypeProperties(string source) : base(SCType.SMB)
         {
             Argument.AssertNotNull(source, nameof(source));
 
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="username"> Server username. </param>
         /// <param name="password"> Server password. </param>
         /// <param name="domain"> Server domain. </param>
-        internal SmbStorageClassTypeProperties(StorageClassType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string source, string subDir, string username, string password, string domain) : base(@type, additionalBinaryDataProperties)
+        internal SmbStorageClassTypeProperties(SCType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string source, string subDir, string username, string password, string domain) : base(@type, additionalBinaryDataProperties)
         {
             Source = source;
             SubDir = subDir;

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
 {
     internal partial class Services
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<ConnectedClusterServiceData>
+        internal partial class GetAllCollectionResultOfT : Pageable<ServiceResourceData>
         {
             private readonly Services _client;
             private readonly string _resourceUri;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ConnectedClusterServiceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ServiceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -53,9 +53,9 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
                     {
                         yield break;
                     }
-                    ConnectedClusterServiceListResult result = ConnectedClusterServiceListResult.FromResponse(response);
+                    ServiceResourceListResult result = ServiceResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ConnectedClusterServiceData>.FromValues((IReadOnlyList<ConnectedClusterServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ServiceResourceData>.FromValues((IReadOnlyList<ServiceResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<ConnectedClusterServiceData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<ServiceResourceData>
         {
             private readonly Services _client;
             private readonly string _resourceUri;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ConnectedClusterServiceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ServiceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ConnectedClusterServiceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ServiceResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -125,9 +125,9 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
                     {
                         yield break;
                     }
-                    ConnectedClusterServiceListResult result = ConnectedClusterServiceListResult.FromResponse(response);
+                    ServiceResourceListResult result = ServiceResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ConnectedClusterServiceData>.FromValues((IReadOnlyList<ConnectedClusterServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ServiceResourceData>.FromValues((IReadOnlyList<ServiceResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
 {
     internal partial class BgpPeers
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<ConnectedClusterBgpPeerData>
+        internal partial class GetAllCollectionResultOfT : Pageable<BgpPeerData>
         {
             private readonly BgpPeers _client;
             private readonly string _resourceUri;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ConnectedClusterBgpPeerData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<BgpPeerData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -53,9 +53,9 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
                     {
                         yield break;
                     }
-                    ConnectedClusterBgpPeerListResult result = ConnectedClusterBgpPeerListResult.FromResponse(response);
+                    BgpPeerListResult result = BgpPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ConnectedClusterBgpPeerData>.FromValues((IReadOnlyList<ConnectedClusterBgpPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<BgpPeerData>.FromValues((IReadOnlyList<BgpPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<ConnectedClusterBgpPeerData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<BgpPeerData>
         {
             private readonly BgpPeers _client;
             private readonly string _resourceUri;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ConnectedClusterBgpPeerData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<BgpPeerData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ConnectedClusterBgpPeerData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BgpPeerData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -125,9 +125,9 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
                     {
                         yield break;
                     }
-                    ConnectedClusterBgpPeerListResult result = ConnectedClusterBgpPeerListResult.FromResponse(response);
+                    BgpPeerListResult result = BgpPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ConnectedClusterBgpPeerData>.FromValues((IReadOnlyList<ConnectedClusterBgpPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<BgpPeerData>.FromValues((IReadOnlyList<BgpPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

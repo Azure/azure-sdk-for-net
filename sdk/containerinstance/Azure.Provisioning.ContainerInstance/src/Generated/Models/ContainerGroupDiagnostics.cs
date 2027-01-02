@@ -12,7 +12,7 @@ namespace Azure.Provisioning.ContainerInstance
     /// <summary> Container group diagnostic information. </summary>
     internal partial class ContainerGroupDiagnostics : ProvisionableConstruct
     {
-        private ContainerGroupLogAnalytics _logAnalytics;
+        private LogAnalytics _logAnalytics;
 
         /// <summary> Creates a new ContainerGroupDiagnostics. </summary>
         public ContainerGroupDiagnostics()
@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the LogAnalytics. </summary>
-        public ContainerGroupLogAnalytics LogAnalytics
+        public LogAnalytics LogAnalytics
         {
             get
             {
@@ -38,7 +38,7 @@ namespace Azure.Provisioning.ContainerInstance
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _logAnalytics = DefineModelProperty<ContainerGroupLogAnalytics>(nameof(LogAnalytics), new string[] { "logAnalytics" });
+            _logAnalytics = DefineModelProperty<LogAnalytics>(nameof(LogAnalytics), new string[] { "logAnalytics" });
             DefineAdditionalProperties();
         }
 

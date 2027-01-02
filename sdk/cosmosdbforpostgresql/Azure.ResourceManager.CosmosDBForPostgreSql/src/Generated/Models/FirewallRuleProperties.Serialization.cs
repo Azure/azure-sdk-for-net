@@ -8,7 +8,6 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Net;
 using System.Text.Json;
 using Azure.ResourceManager.CosmosDBForPostgreSql;
 
@@ -81,9 +80,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 throw new FormatException($"The model {nameof(FirewallRuleProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("startIpAddress"u8);
-            writer.WriteStringValue(StartIPAddress.ToString());
+            writer.WriteStringValue(StartIPAddress);
             writer.WritePropertyName("endIpAddress"u8);
-            writer.WriteStringValue(EndIPAddress.ToString());
+            writer.WriteStringValue(EndIPAddress);
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
                 writer.WritePropertyName("provisioningState"u8);
@@ -131,20 +130,20 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             {
                 return null;
             }
-            IPAddress startIPAddress = default;
-            IPAddress endIPAddress = default;
-            CosmosDBForPostgreSqlProvisioningState? provisioningState = default;
+            string startIPAddress = default;
+            string endIPAddress = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("startIpAddress"u8))
                 {
-                    startIPAddress = IPAddress.Parse(prop.Value.GetString());
+                    startIPAddress = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("endIpAddress"u8))
                 {
-                    endIPAddress = IPAddress.Parse(prop.Value.GetString());
+                    endIPAddress = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -153,7 +152,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    provisioningState = new CosmosDBForPostgreSqlProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

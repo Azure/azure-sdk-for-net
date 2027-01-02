@@ -5,18 +5,14 @@
 
 #nullable disable
 
-using System.Runtime.Serialization;
-
 namespace Azure.Provisioning.ContainerInstance
 {
     /// <summary> The protocol associated with the port. </summary>
     public enum ContainerNetworkProtocol
     {
         /// <summary> TCP. </summary>
-        [DataMember(Name = "TCP")]
-        Tcp = 0,
+        TCP = 0,
         /// <summary> UDP. </summary>
-        [DataMember(Name = "UDP")]
-        Udp = 1
+        UDP = 1
     }
 }

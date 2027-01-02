@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.CosmosDBForPostgreSql;
 
 namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
@@ -21,9 +20,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <summary> Initializes a new instance of <see cref="ClusterProperties"/>. </summary>
         public ClusterProperties()
         {
-            ServerNames = new ChangeTrackingList<CosmosDBForPostgreSqlServerNameItem>();
+            ServerNames = new ChangeTrackingList<ServerNameItem>();
             ReadReplicas = new ChangeTrackingList<string>();
-            PrivateEndpointConnections = new ChangeTrackingList<CosmosDBForPostgreSqlSimplePrivateEndpointConnection>();
+            PrivateEndpointConnections = new ChangeTrackingList<SimplePrivateEndpointConnection>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ClusterProperties"/>. </summary>
@@ -37,17 +36,17 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="citusVersion"> The Citus extension version on all cluster servers. </param>
         /// <param name="maintenanceWindow"> Maintenance window of a cluster. </param>
         /// <param name="preferredPrimaryZone"> Preferred primary availability zone (AZ) for all cluster servers. </param>
-        /// <param name="isShardsOnCoordinatorEnabled"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
-        /// <param name="isHAEnabled"> If high availability (HA) is enabled or not for the cluster. </param>
+        /// <param name="enableShardsOnCoordinator"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
+        /// <param name="enableHa"> If high availability (HA) is enabled or not for the cluster. </param>
         /// <param name="coordinatorServerEdition"> The edition of a coordinator server (default: GeneralPurpose). Required for creation. </param>
         /// <param name="coordinatorStorageQuotaInMb"> The storage of a server in MB. Required for creation. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
         /// <param name="coordinatorVCores"> The vCores count of a server (max: 96). Required for creation. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
-        /// <param name="isCoordinatorPublicIPAccessEnabled"> If public access is enabled on coordinator. </param>
+        /// <param name="coordinatorEnablePublicIPAccess"> If public access is enabled on coordinator. </param>
         /// <param name="nodeServerEdition"> The edition of a node server (default: MemoryOptimized). </param>
         /// <param name="nodeCount"> Worker node count of the cluster. When node count is 0, it represents a single node configuration with the ability to create distributed tables on that node. 2 or more worker nodes represent multi-node configuration. Node count value cannot be 1. Required for creation. </param>
         /// <param name="nodeStorageQuotaInMb"> The storage in MB on each worker node. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
         /// <param name="nodeVCores"> The compute in vCores on each worker node (max: 104). See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
-        /// <param name="isNodePublicIPAccessEnabled"> If public access is enabled on worker nodes. </param>
+        /// <param name="nodeEnablePublicIPAccess"> If public access is enabled on worker nodes. </param>
         /// <param name="serverNames"> The list of server names in the cluster. </param>
         /// <param name="sourceResourceId"> The resource id of source cluster for read replica clusters. </param>
         /// <param name="sourceLocation"> The Azure region of source cluster for read replica clusters. </param>
@@ -60,7 +59,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="enableGeoBackup"> If cluster backup is stored in another Azure region in addition to the copy of the backup stored in the cluster's region. Enabled only at the time of cluster creation. </param>
         /// <param name="authConfig"> Authentication configuration of a cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ClusterProperties(AadEnabledEnum? aadAuthEnabled, string administratorLogin, string administratorLoginPassword, DataEncryption dataEncryption, string provisioningState, string state, string postgresqlVersion, string citusVersion, CosmosDBForPostgreSqlMaintenanceWindow maintenanceWindow, string preferredPrimaryZone, bool? isShardsOnCoordinatorEnabled, bool? isHAEnabled, string coordinatorServerEdition, int? coordinatorStorageQuotaInMb, int? coordinatorVCores, bool? isCoordinatorPublicIPAccessEnabled, string nodeServerEdition, int? nodeCount, int? nodeStorageQuotaInMb, int? nodeVCores, bool? isNodePublicIPAccessEnabled, IReadOnlyList<CosmosDBForPostgreSqlServerNameItem> serverNames, ResourceIdentifier sourceResourceId, AzureLocation? sourceLocation, PasswordEnabledEnum? passwordEnabled, DateTimeOffset? pointInTimeUTC, IReadOnlyList<string> readReplicas, DateTimeOffset? earliestRestoreOn, IReadOnlyList<CosmosDBForPostgreSqlSimplePrivateEndpointConnection> privateEndpointConnections, string databaseName, bool? enableGeoBackup, AuthConfig authConfig, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ClusterProperties(AadEnabledEnum? aadAuthEnabled, string administratorLogin, string administratorLoginPassword, DataEncryption dataEncryption, string provisioningState, string state, string postgresqlVersion, string citusVersion, MaintenanceWindow maintenanceWindow, string preferredPrimaryZone, bool? enableShardsOnCoordinator, bool? enableHa, string coordinatorServerEdition, int? coordinatorStorageQuotaInMb, int? coordinatorVCores, bool? coordinatorEnablePublicIPAccess, string nodeServerEdition, int? nodeCount, int? nodeStorageQuotaInMb, int? nodeVCores, bool? nodeEnablePublicIPAccess, IReadOnlyList<ServerNameItem> serverNames, string sourceResourceId, string sourceLocation, PasswordEnabledEnum? passwordEnabled, DateTimeOffset? pointInTimeUTC, IReadOnlyList<string> readReplicas, DateTimeOffset? earliestRestoreOn, IReadOnlyList<SimplePrivateEndpointConnection> privateEndpointConnections, string databaseName, bool? enableGeoBackup, AuthConfig authConfig, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AadAuthEnabled = aadAuthEnabled;
             AdministratorLogin = administratorLogin;
@@ -72,17 +71,17 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             CitusVersion = citusVersion;
             MaintenanceWindow = maintenanceWindow;
             PreferredPrimaryZone = preferredPrimaryZone;
-            IsShardsOnCoordinatorEnabled = isShardsOnCoordinatorEnabled;
-            IsHAEnabled = isHAEnabled;
+            EnableShardsOnCoordinator = enableShardsOnCoordinator;
+            EnableHa = enableHa;
             CoordinatorServerEdition = coordinatorServerEdition;
             CoordinatorStorageQuotaInMb = coordinatorStorageQuotaInMb;
             CoordinatorVCores = coordinatorVCores;
-            IsCoordinatorPublicIPAccessEnabled = isCoordinatorPublicIPAccessEnabled;
+            CoordinatorEnablePublicIPAccess = coordinatorEnablePublicIPAccess;
             NodeServerEdition = nodeServerEdition;
             NodeCount = nodeCount;
             NodeStorageQuotaInMb = nodeStorageQuotaInMb;
             NodeVCores = nodeVCores;
-            IsNodePublicIPAccessEnabled = isNodePublicIPAccessEnabled;
+            NodeEnablePublicIPAccess = nodeEnablePublicIPAccess;
             ServerNames = serverNames;
             SourceResourceId = sourceResourceId;
             SourceLocation = sourceLocation;
@@ -122,16 +121,16 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public string CitusVersion { get; set; }
 
         /// <summary> Maintenance window of a cluster. </summary>
-        public CosmosDBForPostgreSqlMaintenanceWindow MaintenanceWindow { get; set; }
+        public MaintenanceWindow MaintenanceWindow { get; set; }
 
         /// <summary> Preferred primary availability zone (AZ) for all cluster servers. </summary>
         public string PreferredPrimaryZone { get; set; }
 
         /// <summary> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </summary>
-        public bool? IsShardsOnCoordinatorEnabled { get; set; }
+        public bool? EnableShardsOnCoordinator { get; set; }
 
         /// <summary> If high availability (HA) is enabled or not for the cluster. </summary>
-        public bool? IsHAEnabled { get; set; }
+        public bool? EnableHa { get; set; }
 
         /// <summary> The edition of a coordinator server (default: GeneralPurpose). Required for creation. </summary>
         public string CoordinatorServerEdition { get; set; }
@@ -143,7 +142,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public int? CoordinatorVCores { get; set; }
 
         /// <summary> If public access is enabled on coordinator. </summary>
-        public bool? IsCoordinatorPublicIPAccessEnabled { get; set; }
+        public bool? CoordinatorEnablePublicIPAccess { get; set; }
 
         /// <summary> The edition of a node server (default: MemoryOptimized). </summary>
         public string NodeServerEdition { get; set; }
@@ -158,16 +157,16 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public int? NodeVCores { get; set; }
 
         /// <summary> If public access is enabled on worker nodes. </summary>
-        public bool? IsNodePublicIPAccessEnabled { get; set; }
+        public bool? NodeEnablePublicIPAccess { get; set; }
 
         /// <summary> The list of server names in the cluster. </summary>
-        public IReadOnlyList<CosmosDBForPostgreSqlServerNameItem> ServerNames { get; } = new ChangeTrackingList<CosmosDBForPostgreSqlServerNameItem>();
+        public IReadOnlyList<ServerNameItem> ServerNames { get; } = new ChangeTrackingList<ServerNameItem>();
 
         /// <summary> The resource id of source cluster for read replica clusters. </summary>
-        public ResourceIdentifier SourceResourceId { get; set; }
+        public string SourceResourceId { get; set; }
 
         /// <summary> The Azure region of source cluster for read replica clusters. </summary>
-        public AzureLocation? SourceLocation { get; set; }
+        public string SourceLocation { get; set; }
 
         /// <summary> Indicates whether the cluster was created with a password or using AAD authentication. </summary>
         public PasswordEnabledEnum? PasswordEnabled { get; }
@@ -182,7 +181,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public DateTimeOffset? EarliestRestoreOn { get; }
 
         /// <summary> The private endpoint connections for a cluster. </summary>
-        public IReadOnlyList<CosmosDBForPostgreSqlSimplePrivateEndpointConnection> PrivateEndpointConnections { get; } = new ChangeTrackingList<CosmosDBForPostgreSqlSimplePrivateEndpointConnection>();
+        public IReadOnlyList<SimplePrivateEndpointConnection> PrivateEndpointConnections { get; } = new ChangeTrackingList<SimplePrivateEndpointConnection>();
 
         /// <summary> The database name of the cluster. Only one database per cluster is supported. </summary>
         public string DatabaseName { get; set; }

@@ -30,20 +30,20 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="ConnectedClusterStorageClassResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="StorageClassResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ConnectedClusterStorageClassResource"/> object. </returns>
-        public virtual ConnectedClusterStorageClassResource GetConnectedClusterStorageClassResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="StorageClassResource"/> object. </returns>
+        public virtual StorageClassResource GetStorageClassResource(ResourceIdentifier id)
         {
-            return new ConnectedClusterStorageClassResource(Client, id);
+            return new StorageClassResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="ConnectedClusterStorageClassCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="StorageClassResourceCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="ConnectedClusterStorageClassResource"/> objects. </returns>
-        public virtual ConnectedClusterStorageClassCollection GetConnectedClusterStorageClasses(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="StorageClassResource"/> objects. </returns>
+        public virtual StorageClassResourceCollection GetStorageClassResources(ResourceIdentifier scope)
         {
-            return new ConnectedClusterStorageClassCollection(Client, scope);
+            return new StorageClassResourceCollection(Client, scope);
         }
 
         /// <summary> Get a StorageClassResource. </summary>
@@ -53,11 +53,11 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="storageClassName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="storageClassName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ConnectedClusterStorageClassResource> GetConnectedClusterStorageClass(ResourceIdentifier scope, string storageClassName, CancellationToken cancellationToken = default)
+        public virtual Response<StorageClassResource> GetStorageClassResource(ResourceIdentifier scope, string storageClassName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(storageClassName, nameof(storageClassName));
 
-            return GetConnectedClusterStorageClasses(scope).Get(storageClassName, cancellationToken);
+            return GetStorageClassResources(scope).Get(storageClassName, cancellationToken);
         }
 
         /// <summary> Get a StorageClassResource. </summary>
@@ -67,27 +67,27 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="storageClassName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="storageClassName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ConnectedClusterStorageClassResource>> GetConnectedClusterStorageClassAsync(ResourceIdentifier scope, string storageClassName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StorageClassResource>> GetStorageClassResourceAsync(ResourceIdentifier scope, string storageClassName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(storageClassName, nameof(storageClassName));
 
-            return await GetConnectedClusterStorageClasses(scope).GetAsync(storageClassName, cancellationToken).ConfigureAwait(false);
+            return await GetStorageClassResources(scope).GetAsync(storageClassName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="ConnectedClusterLoadBalancerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="LoadBalancerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ConnectedClusterLoadBalancerResource"/> object. </returns>
-        public virtual ConnectedClusterLoadBalancerResource GetConnectedClusterLoadBalancerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="LoadBalancerResource"/> object. </returns>
+        public virtual LoadBalancerResource GetLoadBalancerResource(ResourceIdentifier id)
         {
-            return new ConnectedClusterLoadBalancerResource(Client, id);
+            return new LoadBalancerResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="ConnectedClusterLoadBalancerCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="LoadBalancerCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="ConnectedClusterLoadBalancerResource"/> objects. </returns>
-        public virtual ConnectedClusterLoadBalancerCollection GetConnectedClusterLoadBalancers(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="LoadBalancerResource"/> objects. </returns>
+        public virtual LoadBalancerCollection GetLoadBalancers(ResourceIdentifier scope)
         {
-            return new ConnectedClusterLoadBalancerCollection(Client, scope);
+            return new LoadBalancerCollection(Client, scope);
         }
 
         /// <summary> Get a LoadBalancer. </summary>
@@ -97,11 +97,11 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="loadBalancerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="loadBalancerName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ConnectedClusterLoadBalancerResource> GetConnectedClusterLoadBalancer(ResourceIdentifier scope, string loadBalancerName, CancellationToken cancellationToken = default)
+        public virtual Response<LoadBalancerResource> GetLoadBalancer(ResourceIdentifier scope, string loadBalancerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(loadBalancerName, nameof(loadBalancerName));
 
-            return GetConnectedClusterLoadBalancers(scope).Get(loadBalancerName, cancellationToken);
+            return GetLoadBalancers(scope).Get(loadBalancerName, cancellationToken);
         }
 
         /// <summary> Get a LoadBalancer. </summary>
@@ -111,27 +111,27 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="loadBalancerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="loadBalancerName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ConnectedClusterLoadBalancerResource>> GetConnectedClusterLoadBalancerAsync(ResourceIdentifier scope, string loadBalancerName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<LoadBalancerResource>> GetLoadBalancerAsync(ResourceIdentifier scope, string loadBalancerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(loadBalancerName, nameof(loadBalancerName));
 
-            return await GetConnectedClusterLoadBalancers(scope).GetAsync(loadBalancerName, cancellationToken).ConfigureAwait(false);
+            return await GetLoadBalancers(scope).GetAsync(loadBalancerName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="ConnectedClusterBgpPeerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="BgpPeerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ConnectedClusterBgpPeerResource"/> object. </returns>
-        public virtual ConnectedClusterBgpPeerResource GetConnectedClusterBgpPeerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="BgpPeerResource"/> object. </returns>
+        public virtual BgpPeerResource GetBgpPeerResource(ResourceIdentifier id)
         {
-            return new ConnectedClusterBgpPeerResource(Client, id);
+            return new BgpPeerResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="ConnectedClusterBgpPeerCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="BgpPeerCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="ConnectedClusterBgpPeerResource"/> objects. </returns>
-        public virtual ConnectedClusterBgpPeerCollection GetConnectedClusterBgpPeers(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="BgpPeerResource"/> objects. </returns>
+        public virtual BgpPeerCollection GetBgpPeers(ResourceIdentifier scope)
         {
-            return new ConnectedClusterBgpPeerCollection(Client, scope);
+            return new BgpPeerCollection(Client, scope);
         }
 
         /// <summary> Get a BgpPeer. </summary>
@@ -141,11 +141,11 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="bgpPeerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="bgpPeerName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ConnectedClusterBgpPeerResource> GetConnectedClusterBgpPeer(ResourceIdentifier scope, string bgpPeerName, CancellationToken cancellationToken = default)
+        public virtual Response<BgpPeerResource> GetBgpPeer(ResourceIdentifier scope, string bgpPeerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(bgpPeerName, nameof(bgpPeerName));
 
-            return GetConnectedClusterBgpPeers(scope).Get(bgpPeerName, cancellationToken);
+            return GetBgpPeers(scope).Get(bgpPeerName, cancellationToken);
         }
 
         /// <summary> Get a BgpPeer. </summary>
@@ -155,41 +155,27 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="bgpPeerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="bgpPeerName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ConnectedClusterBgpPeerResource>> GetConnectedClusterBgpPeerAsync(ResourceIdentifier scope, string bgpPeerName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<BgpPeerResource>> GetBgpPeerAsync(ResourceIdentifier scope, string bgpPeerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(bgpPeerName, nameof(bgpPeerName));
 
-            return await GetConnectedClusterBgpPeers(scope).GetAsync(bgpPeerName, cancellationToken).ConfigureAwait(false);
+            return await GetBgpPeers(scope).GetAsync(bgpPeerName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="ConnectedClusterServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ConnectedClusterServiceResource"/> object. </returns>
-        public virtual ConnectedClusterServiceResource GetConnectedClusterServiceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ServiceResource"/> object. </returns>
+        public virtual ServiceResource GetServiceResource(ResourceIdentifier id)
         {
-            return new ConnectedClusterServiceResource(Client, id);
+            return new ServiceResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="ConnectedClusterServiceCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="ServiceResourceCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="ConnectedClusterServiceResource"/> objects. </returns>
-        public virtual ConnectedClusterServiceCollection GetConnectedClusterServices(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="ServiceResource"/> objects. </returns>
+        public virtual ServiceResourceCollection GetServiceResources(ResourceIdentifier scope)
         {
-            return new ConnectedClusterServiceCollection(Client, scope);
-        }
-
-        /// <summary> Get a ServiceResource. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="serviceName"> The name of the the service. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<ConnectedClusterServiceResource> GetConnectedClusterService(ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
-
-            return GetConnectedClusterServices(scope).Get(serviceName, cancellationToken);
+            return new ServiceResourceCollection(Client, scope);
         }
 
         /// <summary> Get a ServiceResource. </summary>
@@ -199,11 +185,25 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ConnectedClusterServiceResource>> GetConnectedClusterServiceAsync(ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
+        public virtual Response<ServiceResource> GetServiceResource(ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
 
-            return await GetConnectedClusterServices(scope).GetAsync(serviceName, cancellationToken).ConfigureAwait(false);
+            return GetServiceResources(scope).Get(serviceName, cancellationToken);
+        }
+
+        /// <summary> Get a ServiceResource. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="serviceName"> The name of the the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ServiceResource>> GetServiceResourceAsync(ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
+
+            return await GetServiceResources(scope).GetAsync(serviceName, cancellationToken).ConfigureAwait(false);
         }
     }
 }

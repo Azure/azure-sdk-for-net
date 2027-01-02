@@ -106,10 +106,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("allowedValues"u8);
                 writer.WriteStringValue(AllowedValues);
             }
-            if (options.Format != "W" && Optional.IsDefined(IsRestartRequired))
+            if (options.Format != "W" && Optional.IsDefined(RequiresRestart))
             {
                 writer.WritePropertyName("requiresRestart"u8);
-                writer.WriteBooleanValue(IsRestartRequired.Value);
+                writer.WriteBooleanValue(RequiresRestart.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -162,10 +162,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             string source = default;
             string description = default;
             string defaultValue = default;
-            CosmosDBForPostgreSqlConfigurationDataType? dataType = default;
+            ConfigurationDataType? dataType = default;
             string allowedValues = default;
-            bool? isRestartRequired = default;
-            CosmosDBForPostgreSqlProvisioningState? provisioningState = default;
+            bool? requiresRestart = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    dataType = new CosmosDBForPostgreSqlConfigurationDataType(prop.Value.GetString());
+                    dataType = new ConfigurationDataType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("allowedValues"u8))
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isRestartRequired = prop.Value.GetBoolean();
+                    requiresRestart = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    provisioningState = new CosmosDBForPostgreSqlProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 defaultValue,
                 dataType,
                 allowedValues,
-                isRestartRequired,
+                requiresRestart,
                 provisioningState,
                 additionalBinaryDataProperties);
         }

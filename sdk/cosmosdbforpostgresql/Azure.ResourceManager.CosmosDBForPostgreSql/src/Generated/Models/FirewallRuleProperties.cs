@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Net;
 using Azure.ResourceManager.CosmosDBForPostgreSql;
 
 namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
@@ -22,7 +21,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="startIPAddress"> The start IP address of the cluster firewall rule. Must be IPv4 format. </param>
         /// <param name="endIPAddress"> The end IP address of the cluster firewall rule. Must be IPv4 format. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="startIPAddress"/> or <paramref name="endIPAddress"/> is null. </exception>
-        public FirewallRuleProperties(IPAddress startIPAddress, IPAddress endIPAddress)
+        public FirewallRuleProperties(string startIPAddress, string endIPAddress)
         {
             Argument.AssertNotNull(startIPAddress, nameof(startIPAddress));
             Argument.AssertNotNull(endIPAddress, nameof(endIPAddress));
@@ -36,7 +35,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="endIPAddress"> The end IP address of the cluster firewall rule. Must be IPv4 format. </param>
         /// <param name="provisioningState"> Provisioning state of the firewall rule. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FirewallRuleProperties(IPAddress startIPAddress, IPAddress endIPAddress, CosmosDBForPostgreSqlProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FirewallRuleProperties(string startIPAddress, string endIPAddress, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             StartIPAddress = startIPAddress;
             EndIPAddress = endIPAddress;
@@ -45,12 +44,12 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         }
 
         /// <summary> The start IP address of the cluster firewall rule. Must be IPv4 format. </summary>
-        public IPAddress StartIPAddress { get; set; }
+        public string StartIPAddress { get; set; }
 
         /// <summary> The end IP address of the cluster firewall rule. Must be IPv4 format. </summary>
-        public IPAddress EndIPAddress { get; set; }
+        public string EndIPAddress { get; set; }
 
         /// <summary> Provisioning state of the firewall rule. </summary>
-        public CosmosDBForPostgreSqlProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

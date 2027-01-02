@@ -19,11 +19,11 @@ namespace Azure.Provisioning.ContainerInstance
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
+        private NGroupProperties _properties;
         private BicepDictionary<string> _tags;
         private BicepValue<AzureLocation> _location;
-        private NGroupProperties _properties;
         private BicepList<string> _zones;
-        private ManagedServiceIdentity _identity;
+        private NGroupIdentity _identity;
 
         /// <summary> Creates a new NGroup. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
@@ -67,6 +67,21 @@ namespace Azure.Provisioning.ContainerInstance
             }
         }
 
+        /// <summary> Gets or sets the Properties. </summary>
+        internal NGroupProperties Properties
+        {
+            get
+            {
+                Initialize();
+                return _properties;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _properties, value);
+            }
+        }
+
         /// <summary> Gets or sets the Tags. </summary>
         public BicepDictionary<string> Tags
         {
@@ -97,21 +112,6 @@ namespace Azure.Provisioning.ContainerInstance
             }
         }
 
-        /// <summary> Gets or sets the Properties. </summary>
-        internal NGroupProperties Properties
-        {
-            get
-            {
-                Initialize();
-                return _properties;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _properties, value);
-            }
-        }
-
         /// <summary> Gets or sets the Zones. </summary>
         public BicepList<string> Zones
         {
@@ -128,7 +128,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Identity. </summary>
-        public ManagedServiceIdentity Identity
+        public NGroupIdentity Identity
         {
             get
             {
@@ -143,7 +143,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the ElasticProfile. </summary>
-        public ContainerGroupElasticProfile ElasticProfile
+        public ElasticProfile ElasticProfile
         {
             get
             {
@@ -190,7 +190,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the UpdateProfile. </summary>
-        public NGroupUpdateProfile UpdateProfile
+        public UpdateProfile UpdateProfile
         {
             get
             {
@@ -230,11 +230,11 @@ namespace Azure.Provisioning.ContainerInstance
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
-            _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isRequired: true);
             _properties = DefineModelProperty<NGroupProperties>(nameof(Properties), new string[] { "properties" });
+            _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
+            _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" });
             _zones = DefineListProperty<string>(nameof(Zones), new string[] { "zones" });
-            _identity = DefineModelProperty<ManagedServiceIdentity>(nameof(Identity), new string[] { "identity" });
+            _identity = DefineModelProperty<NGroupIdentity>(nameof(Identity), new string[] { "identity" });
             DefineAdditionalProperties();
         }
 

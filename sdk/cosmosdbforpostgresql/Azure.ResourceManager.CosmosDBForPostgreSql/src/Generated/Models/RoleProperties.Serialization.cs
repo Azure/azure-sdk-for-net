@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             RoleType? roleType = default;
             string password = default;
             RolePropertiesExternalIdentity externalIdentity = default;
-            CosmosDBForPostgreSqlProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    provisioningState = new CosmosDBForPostgreSqlProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
 {
     internal partial class FirewallRules
     {
-        internal partial class GetByClusterCollectionResultOfT : Pageable<CosmosDBForPostgreSqlFirewallRuleData>
+        internal partial class GetByClusterCollectionResultOfT : Pageable<FirewallRuleData>
         {
             private readonly FirewallRules _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByClusterCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CosmosDBForPostgreSqlFirewallRuleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<FirewallRuleData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    CosmosDBForPostgreSqlFirewallRuleListResult result = CosmosDBForPostgreSqlFirewallRuleListResult.FromResponse(response);
+                    FirewallRuleListResult result = FirewallRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CosmosDBForPostgreSqlFirewallRuleData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlFirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FirewallRuleData>.FromValues((IReadOnlyList<FirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
         }
 
-        internal partial class GetByClusterAsyncCollectionResultOfT : AsyncPageable<CosmosDBForPostgreSqlFirewallRuleData>
+        internal partial class GetByClusterAsyncCollectionResultOfT : AsyncPageable<FirewallRuleData>
         {
             private readonly FirewallRules _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByClusterAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CosmosDBForPostgreSqlFirewallRuleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<FirewallRuleData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CosmosDBForPostgreSqlFirewallRuleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<FirewallRuleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    CosmosDBForPostgreSqlFirewallRuleListResult result = CosmosDBForPostgreSqlFirewallRuleListResult.FromResponse(response);
+                    FirewallRuleListResult result = FirewallRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CosmosDBForPostgreSqlFirewallRuleData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlFirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FirewallRuleData>.FromValues((IReadOnlyList<FirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

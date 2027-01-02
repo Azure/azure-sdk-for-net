@@ -25,37 +25,37 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="administratorLoginPassword"> The password of the administrator login. Each cluster is created with pre-defined administrative role called ‘citus’. </param>
         /// <param name="postgresqlVersion"> The major PostgreSQL version on all cluster servers. </param>
         /// <param name="citusVersion"> The Citus extension version on all cluster servers. </param>
-        /// <param name="isShardsOnCoordinatorEnabled"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
-        /// <param name="isHAEnabled"> If high availability (HA) is enabled or not for the cluster. </param>
+        /// <param name="enableShardsOnCoordinator"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
+        /// <param name="enableHa"> If high availability (HA) is enabled or not for the cluster. </param>
         /// <param name="preferredPrimaryZone"> Preferred primary availability zone (AZ) for all cluster servers. </param>
         /// <param name="coordinatorServerEdition"> The edition of the coordinator (default: GeneralPurpose). </param>
         /// <param name="coordinatorStorageQuotaInMb"> The storage of the coordinator in MB. </param>
         /// <param name="coordinatorVCores"> The vCores count of the coordinator (max: 96). </param>
-        /// <param name="isCoordinatorPublicIPAccessEnabled"> If public access is enabled on coordinator. </param>
+        /// <param name="coordinatorEnablePublicIPAccess"> If public access is enabled on coordinator. </param>
         /// <param name="nodeServerEdition"> The edition of a node (default: MemoryOptimized). </param>
         /// <param name="nodeCount"> Worker node count of the cluster. When node count is 0, it represents a single node configuration with the ability to create distributed tables on that node. 2 or more worker nodes represent multi-node configuration. Node count value cannot be 1. </param>
         /// <param name="nodeStorageQuotaInMb"> The storage in MB on each worker node. </param>
         /// <param name="nodeVCores"> The compute in vCores on each worker node (max: 104). </param>
-        /// <param name="isNodePublicIPAccessEnabled"> If public access is enabled on worker nodes. </param>
+        /// <param name="nodeEnablePublicIPAccess"> If public access is enabled on worker nodes. </param>
         /// <param name="maintenanceWindow"> Maintenance window of a cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ClusterPropertiesForUpdate(string administratorLoginPassword, string postgresqlVersion, string citusVersion, bool? isShardsOnCoordinatorEnabled, bool? isHAEnabled, string preferredPrimaryZone, string coordinatorServerEdition, int? coordinatorStorageQuotaInMb, int? coordinatorVCores, bool? isCoordinatorPublicIPAccessEnabled, string nodeServerEdition, int? nodeCount, int? nodeStorageQuotaInMb, int? nodeVCores, bool? isNodePublicIPAccessEnabled, CosmosDBForPostgreSqlMaintenanceWindow maintenanceWindow, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ClusterPropertiesForUpdate(string administratorLoginPassword, string postgresqlVersion, string citusVersion, bool? enableShardsOnCoordinator, bool? enableHa, string preferredPrimaryZone, string coordinatorServerEdition, int? coordinatorStorageQuotaInMb, int? coordinatorVCores, bool? coordinatorEnablePublicIPAccess, string nodeServerEdition, int? nodeCount, int? nodeStorageQuotaInMb, int? nodeVCores, bool? nodeEnablePublicIPAccess, MaintenanceWindow maintenanceWindow, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AdministratorLoginPassword = administratorLoginPassword;
             PostgresqlVersion = postgresqlVersion;
             CitusVersion = citusVersion;
-            IsShardsOnCoordinatorEnabled = isShardsOnCoordinatorEnabled;
-            IsHAEnabled = isHAEnabled;
+            EnableShardsOnCoordinator = enableShardsOnCoordinator;
+            EnableHa = enableHa;
             PreferredPrimaryZone = preferredPrimaryZone;
             CoordinatorServerEdition = coordinatorServerEdition;
             CoordinatorStorageQuotaInMb = coordinatorStorageQuotaInMb;
             CoordinatorVCores = coordinatorVCores;
-            IsCoordinatorPublicIPAccessEnabled = isCoordinatorPublicIPAccessEnabled;
+            CoordinatorEnablePublicIPAccess = coordinatorEnablePublicIPAccess;
             NodeServerEdition = nodeServerEdition;
             NodeCount = nodeCount;
             NodeStorageQuotaInMb = nodeStorageQuotaInMb;
             NodeVCores = nodeVCores;
-            IsNodePublicIPAccessEnabled = isNodePublicIPAccessEnabled;
+            NodeEnablePublicIPAccess = nodeEnablePublicIPAccess;
             MaintenanceWindow = maintenanceWindow;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -70,10 +70,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public string CitusVersion { get; set; }
 
         /// <summary> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </summary>
-        public bool? IsShardsOnCoordinatorEnabled { get; set; }
+        public bool? EnableShardsOnCoordinator { get; set; }
 
         /// <summary> If high availability (HA) is enabled or not for the cluster. </summary>
-        public bool? IsHAEnabled { get; set; }
+        public bool? EnableHa { get; set; }
 
         /// <summary> Preferred primary availability zone (AZ) for all cluster servers. </summary>
         public string PreferredPrimaryZone { get; set; }
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public int? CoordinatorVCores { get; set; }
 
         /// <summary> If public access is enabled on coordinator. </summary>
-        public bool? IsCoordinatorPublicIPAccessEnabled { get; set; }
+        public bool? CoordinatorEnablePublicIPAccess { get; set; }
 
         /// <summary> The edition of a node (default: MemoryOptimized). </summary>
         public string NodeServerEdition { get; set; }
@@ -103,9 +103,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public int? NodeVCores { get; set; }
 
         /// <summary> If public access is enabled on worker nodes. </summary>
-        public bool? IsNodePublicIPAccessEnabled { get; }
+        public bool? NodeEnablePublicIPAccess { get; }
 
         /// <summary> Maintenance window of a cluster. </summary>
-        public CosmosDBForPostgreSqlMaintenanceWindow MaintenanceWindow { get; set; }
+        public MaintenanceWindow MaintenanceWindow { get; set; }
     }
 }

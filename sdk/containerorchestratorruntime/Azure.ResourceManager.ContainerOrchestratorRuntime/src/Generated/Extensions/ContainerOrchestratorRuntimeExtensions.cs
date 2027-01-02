@@ -25,46 +25,46 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ConnectedClusterStorageClassResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="StorageClassResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterStorageClassResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetStorageClassResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ConnectedClusterStorageClassResource"/> object. </returns>
-        public static ConnectedClusterStorageClassResource GetConnectedClusterStorageClassResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="StorageClassResource"/> object. </returns>
+        public static StorageClassResource GetStorageClassResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterStorageClassResource(id);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetStorageClassResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="ConnectedClusterStorageClassCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="StorageClassResourceCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterStorageClasses(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetStorageClassResources(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="ConnectedClusterStorageClassResource"/> objects. </returns>
-        public static ConnectedClusterStorageClassCollection GetConnectedClusterStorageClasses(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="StorageClassResource"/> objects. </returns>
+        public static StorageClassResourceCollection GetStorageClassResources(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterStorageClasses(scope);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetStorageClassResources(scope);
         }
 
         /// <summary>
         /// Get a StorageClassResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterStorageClass(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetStorageClassResource(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -73,18 +73,18 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ConnectedClusterStorageClassResource> GetConnectedClusterStorageClass(this ArmClient client, ResourceIdentifier scope, string storageClassName, CancellationToken cancellationToken = default)
+        public static Response<StorageClassResource> GetStorageClassResource(this ArmClient client, ResourceIdentifier scope, string storageClassName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterStorageClass(scope, storageClassName, cancellationToken);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetStorageClassResource(scope, storageClassName, cancellationToken);
         }
 
         /// <summary>
         /// Get a StorageClassResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterStorageClassAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetStorageClassResourceAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -93,54 +93,54 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ConnectedClusterStorageClassResource>> GetConnectedClusterStorageClassAsync(this ArmClient client, ResourceIdentifier scope, string storageClassName, CancellationToken cancellationToken = default)
+        public static async Task<Response<StorageClassResource>> GetStorageClassResourceAsync(this ArmClient client, ResourceIdentifier scope, string storageClassName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterStorageClassAsync(scope, storageClassName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableContainerOrchestratorRuntimeArmClient(client).GetStorageClassResourceAsync(scope, storageClassName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ConnectedClusterLoadBalancerResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="LoadBalancerResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterLoadBalancerResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetLoadBalancerResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ConnectedClusterLoadBalancerResource"/> object. </returns>
-        public static ConnectedClusterLoadBalancerResource GetConnectedClusterLoadBalancerResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="LoadBalancerResource"/> object. </returns>
+        public static LoadBalancerResource GetLoadBalancerResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterLoadBalancerResource(id);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetLoadBalancerResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="ConnectedClusterLoadBalancerCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="LoadBalancerCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterLoadBalancers(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetLoadBalancers(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="ConnectedClusterLoadBalancerResource"/> objects. </returns>
-        public static ConnectedClusterLoadBalancerCollection GetConnectedClusterLoadBalancers(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="LoadBalancerResource"/> objects. </returns>
+        public static LoadBalancerCollection GetLoadBalancers(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterLoadBalancers(scope);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetLoadBalancers(scope);
         }
 
         /// <summary>
         /// Get a LoadBalancer
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterLoadBalancer(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetLoadBalancer(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -149,18 +149,18 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ConnectedClusterLoadBalancerResource> GetConnectedClusterLoadBalancer(this ArmClient client, ResourceIdentifier scope, string loadBalancerName, CancellationToken cancellationToken = default)
+        public static Response<LoadBalancerResource> GetLoadBalancer(this ArmClient client, ResourceIdentifier scope, string loadBalancerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterLoadBalancer(scope, loadBalancerName, cancellationToken);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetLoadBalancer(scope, loadBalancerName, cancellationToken);
         }
 
         /// <summary>
         /// Get a LoadBalancer
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterLoadBalancerAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetLoadBalancerAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -169,54 +169,54 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ConnectedClusterLoadBalancerResource>> GetConnectedClusterLoadBalancerAsync(this ArmClient client, ResourceIdentifier scope, string loadBalancerName, CancellationToken cancellationToken = default)
+        public static async Task<Response<LoadBalancerResource>> GetLoadBalancerAsync(this ArmClient client, ResourceIdentifier scope, string loadBalancerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterLoadBalancerAsync(scope, loadBalancerName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableContainerOrchestratorRuntimeArmClient(client).GetLoadBalancerAsync(scope, loadBalancerName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ConnectedClusterBgpPeerResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="BgpPeerResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterBgpPeerResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetBgpPeerResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ConnectedClusterBgpPeerResource"/> object. </returns>
-        public static ConnectedClusterBgpPeerResource GetConnectedClusterBgpPeerResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="BgpPeerResource"/> object. </returns>
+        public static BgpPeerResource GetBgpPeerResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterBgpPeerResource(id);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetBgpPeerResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="ConnectedClusterBgpPeerCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="BgpPeerCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterBgpPeers(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetBgpPeers(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="ConnectedClusterBgpPeerResource"/> objects. </returns>
-        public static ConnectedClusterBgpPeerCollection GetConnectedClusterBgpPeers(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="BgpPeerResource"/> objects. </returns>
+        public static BgpPeerCollection GetBgpPeers(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterBgpPeers(scope);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetBgpPeers(scope);
         }
 
         /// <summary>
         /// Get a BgpPeer
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterBgpPeer(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetBgpPeer(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -225,18 +225,18 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ConnectedClusterBgpPeerResource> GetConnectedClusterBgpPeer(this ArmClient client, ResourceIdentifier scope, string bgpPeerName, CancellationToken cancellationToken = default)
+        public static Response<BgpPeerResource> GetBgpPeer(this ArmClient client, ResourceIdentifier scope, string bgpPeerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterBgpPeer(scope, bgpPeerName, cancellationToken);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetBgpPeer(scope, bgpPeerName, cancellationToken);
         }
 
         /// <summary>
         /// Get a BgpPeer
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterBgpPeerAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetBgpPeerAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -245,54 +245,54 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ConnectedClusterBgpPeerResource>> GetConnectedClusterBgpPeerAsync(this ArmClient client, ResourceIdentifier scope, string bgpPeerName, CancellationToken cancellationToken = default)
+        public static async Task<Response<BgpPeerResource>> GetBgpPeerAsync(this ArmClient client, ResourceIdentifier scope, string bgpPeerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterBgpPeerAsync(scope, bgpPeerName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableContainerOrchestratorRuntimeArmClient(client).GetBgpPeerAsync(scope, bgpPeerName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ConnectedClusterServiceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ServiceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterServiceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetServiceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ConnectedClusterServiceResource"/> object. </returns>
-        public static ConnectedClusterServiceResource GetConnectedClusterServiceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ServiceResource"/> object. </returns>
+        public static ServiceResource GetServiceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterServiceResource(id);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetServiceResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="ConnectedClusterServiceCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="ServiceResourceCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterServices(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetServiceResources(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="ConnectedClusterServiceResource"/> objects. </returns>
-        public static ConnectedClusterServiceCollection GetConnectedClusterServices(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="ServiceResource"/> objects. </returns>
+        public static ServiceResourceCollection GetServiceResources(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterServices(scope);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetServiceResources(scope);
         }
 
         /// <summary>
         /// Get a ServiceResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterService(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetServiceResource(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -301,18 +301,18 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ConnectedClusterServiceResource> GetConnectedClusterService(this ArmClient client, ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
+        public static Response<ServiceResource> GetServiceResource(this ArmClient client, ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterService(scope, serviceName, cancellationToken);
+            return GetMockableContainerOrchestratorRuntimeArmClient(client).GetServiceResource(scope, serviceName, cancellationToken);
         }
 
         /// <summary>
         /// Get a ServiceResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetConnectedClusterServiceAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableContainerOrchestratorRuntimeArmClient.GetServiceResourceAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -321,11 +321,11 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ConnectedClusterServiceResource>> GetConnectedClusterServiceAsync(this ArmClient client, ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
+        public static async Task<Response<ServiceResource>> GetServiceResourceAsync(this ArmClient client, ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableContainerOrchestratorRuntimeArmClient(client).GetConnectedClusterServiceAsync(scope, serviceName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableContainerOrchestratorRuntimeArmClient(client).GetServiceResourceAsync(scope, serviceName, cancellationToken).ConfigureAwait(false);
         }
     }
 }

@@ -16,13 +16,13 @@ namespace Azure.Provisioning.ContainerInstance
         private BicepValue<string> _image;
         private BicepList<string> _command;
         private BicepList<ContainerPort> _ports;
-        private BicepList<ContainerEnvironmentVariable> _environmentVariables;
-        private ContainerInstanceView _instanceView;
-        private ContainerResourceRequirements _resources;
-        private BicepList<ContainerVolumeMount> _volumeMounts;
+        private BicepList<EnvironmentVariable> _environmentVariables;
+        private ContainerPropertiesInstanceView _instanceView;
+        private ResourceRequirements _resources;
+        private BicepList<VolumeMount> _volumeMounts;
         private ContainerProbe _livenessProbe;
         private ContainerProbe _readinessProbe;
-        private ContainerSecurityContextDefinition _securityContext;
+        private SecurityContextDefinition _securityContext;
         private ConfigMap _configMap;
 
         /// <summary> Creates a new ContainerProperties. </summary>
@@ -76,7 +76,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the EnvironmentVariables. </summary>
-        public BicepList<ContainerEnvironmentVariable> EnvironmentVariables
+        public BicepList<EnvironmentVariable> EnvironmentVariables
         {
             get
             {
@@ -91,7 +91,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets the InstanceView. </summary>
-        public ContainerInstanceView InstanceView
+        public ContainerPropertiesInstanceView InstanceView
         {
             get
             {
@@ -101,7 +101,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Resources. </summary>
-        public ContainerResourceRequirements Resources
+        public ResourceRequirements Resources
         {
             get
             {
@@ -116,7 +116,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the VolumeMounts. </summary>
-        public BicepList<ContainerVolumeMount> VolumeMounts
+        public BicepList<VolumeMount> VolumeMounts
         {
             get
             {
@@ -161,7 +161,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the SecurityContext. </summary>
-        public ContainerSecurityContextDefinition SecurityContext
+        public SecurityContextDefinition SecurityContext
         {
             get
             {
@@ -214,13 +214,13 @@ namespace Azure.Provisioning.ContainerInstance
             _image = DefineProperty<string>(nameof(Image), new string[] { "image" });
             _command = DefineListProperty<string>(nameof(Command), new string[] { "command" });
             _ports = DefineListProperty<ContainerPort>(nameof(Ports), new string[] { "ports" });
-            _environmentVariables = DefineListProperty<ContainerEnvironmentVariable>(nameof(EnvironmentVariables), new string[] { "environmentVariables" });
-            _instanceView = DefineModelProperty<ContainerInstanceView>(nameof(InstanceView), new string[] { "instanceView" }, isOutput: true);
-            _resources = DefineModelProperty<ContainerResourceRequirements>(nameof(Resources), new string[] { "resources" });
-            _volumeMounts = DefineListProperty<ContainerVolumeMount>(nameof(VolumeMounts), new string[] { "volumeMounts" });
+            _environmentVariables = DefineListProperty<EnvironmentVariable>(nameof(EnvironmentVariables), new string[] { "environmentVariables" });
+            _instanceView = DefineModelProperty<ContainerPropertiesInstanceView>(nameof(InstanceView), new string[] { "instanceView" }, isOutput: true);
+            _resources = DefineModelProperty<ResourceRequirements>(nameof(Resources), new string[] { "resources" });
+            _volumeMounts = DefineListProperty<VolumeMount>(nameof(VolumeMounts), new string[] { "volumeMounts" });
             _livenessProbe = DefineModelProperty<ContainerProbe>(nameof(LivenessProbe), new string[] { "livenessProbe" });
             _readinessProbe = DefineModelProperty<ContainerProbe>(nameof(ReadinessProbe), new string[] { "readinessProbe" });
-            _securityContext = DefineModelProperty<ContainerSecurityContextDefinition>(nameof(SecurityContext), new string[] { "securityContext" });
+            _securityContext = DefineModelProperty<SecurityContextDefinition>(nameof(SecurityContext), new string[] { "securityContext" });
             _configMap = DefineModelProperty<ConfigMap>(nameof(ConfigMap), new string[] { "configMap" });
             DefineAdditionalProperties();
         }

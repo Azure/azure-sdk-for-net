@@ -15,8 +15,8 @@ namespace Azure.Provisioning.ContainerInstance
     {
         private BicepValue<string> _path;
         private BicepValue<int> _port;
-        private BicepValue<ContainerHttpGetScheme> _scheme;
-        private BicepList<ContainerHttpHeader> _httpHeaders;
+        private BicepValue<Scheme> _scheme;
+        private BicepList<HttpHeader> _httpHeaders;
 
         /// <summary> Creates a new ContainerHttpGet. </summary>
         public ContainerHttpGet()
@@ -54,7 +54,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Scheme. </summary>
-        public BicepValue<ContainerHttpGetScheme> Scheme
+        public BicepValue<Scheme> Scheme
         {
             get
             {
@@ -69,7 +69,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the HttpHeaders. </summary>
-        public BicepList<ContainerHttpHeader> HttpHeaders
+        public BicepList<HttpHeader> HttpHeaders
         {
             get
             {
@@ -89,8 +89,8 @@ namespace Azure.Provisioning.ContainerInstance
             base.DefineProvisionableProperties();
             _path = DefineProperty<string>(nameof(Path), new string[] { "path" });
             _port = DefineProperty<int>(nameof(Port), new string[] { "port" }, isRequired: true);
-            _scheme = DefineProperty<ContainerHttpGetScheme>(nameof(Scheme), new string[] { "scheme" });
-            _httpHeaders = DefineListProperty<ContainerHttpHeader>(nameof(HttpHeaders), new string[] { "httpHeaders" });
+            _scheme = DefineProperty<Scheme>(nameof(Scheme), new string[] { "scheme" });
+            _httpHeaders = DefineListProperty<HttpHeader>(nameof(HttpHeaders), new string[] { "httpHeaders" });
             DefineAdditionalProperties();
         }
 

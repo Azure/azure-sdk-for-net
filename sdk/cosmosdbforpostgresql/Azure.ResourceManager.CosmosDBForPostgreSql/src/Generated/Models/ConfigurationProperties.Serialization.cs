@@ -94,14 +94,14 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("allowedValues"u8);
                 writer.WriteStringValue(AllowedValues);
             }
-            if (Optional.IsDefined(IsRestartRequired))
+            if (Optional.IsDefined(RequiresRestart))
             {
                 writer.WritePropertyName("requiresRestart"u8);
-                writer.WriteBooleanValue(IsRestartRequired.Value);
+                writer.WriteBooleanValue(RequiresRestart.Value);
             }
             writer.WritePropertyName("serverRoleGroupConfigurations"u8);
             writer.WriteStartArray();
-            foreach (CosmosDBForPostgreSqlServerRoleGroupConfiguration item in ServerRoleGroupConfigurations)
+            foreach (ServerRoleGroupConfiguration item in ServerRoleGroupConfigurations)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -154,11 +154,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 return null;
             }
             string description = default;
-            CosmosDBForPostgreSqlConfigurationDataType? dataType = default;
+            ConfigurationDataType? dataType = default;
             string allowedValues = default;
-            bool? isRestartRequired = default;
-            IList<CosmosDBForPostgreSqlServerRoleGroupConfiguration> serverRoleGroupConfigurations = default;
-            CosmosDBForPostgreSqlProvisioningState? provisioningState = default;
+            bool? requiresRestart = default;
+            IList<ServerRoleGroupConfiguration> serverRoleGroupConfigurations = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    dataType = new CosmosDBForPostgreSqlConfigurationDataType(prop.Value.GetString());
+                    dataType = new ConfigurationDataType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("allowedValues"u8))
@@ -187,15 +187,15 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isRestartRequired = prop.Value.GetBoolean();
+                    requiresRestart = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("serverRoleGroupConfigurations"u8))
                 {
-                    List<CosmosDBForPostgreSqlServerRoleGroupConfiguration> array = new List<CosmosDBForPostgreSqlServerRoleGroupConfiguration>();
+                    List<ServerRoleGroupConfiguration> array = new List<ServerRoleGroupConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CosmosDBForPostgreSqlServerRoleGroupConfiguration.DeserializeCosmosDBForPostgreSqlServerRoleGroupConfiguration(item, options));
+                        array.Add(ServerRoleGroupConfiguration.DeserializeServerRoleGroupConfiguration(item, options));
                     }
                     serverRoleGroupConfigurations = array;
                     continue;
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    provisioningState = new CosmosDBForPostgreSqlProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -218,8 +218,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 description,
                 dataType,
                 allowedValues,
-                isRestartRequired,
-                serverRoleGroupConfigurations ?? new ChangeTrackingList<CosmosDBForPostgreSqlServerRoleGroupConfiguration>(),
+                requiresRestart,
+                serverRoleGroupConfigurations ?? new ChangeTrackingList<ServerRoleGroupConfiguration>(),
                 provisioningState,
                 additionalBinaryDataProperties);
         }

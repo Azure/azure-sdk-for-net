@@ -16,9 +16,9 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
     {
         private readonly string _value;
         /// <summary> ARP advertise mode. </summary>
-        private const string ArpValue = "ARP";
+        private const string ARPValue = "ARP";
         /// <summary> BGP advertise mode. </summary>
-        private const string BgpValue = "BGP";
+        private const string BGPValue = "BGP";
         /// <summary> both ARP and BGP advertise mode. </summary>
         private const string BothValue = "Both";
 
@@ -33,10 +33,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         }
 
         /// <summary> ARP advertise mode. </summary>
-        public static AdvertiseMode Arp { get; } = new AdvertiseMode(ArpValue);
+        public static AdvertiseMode ARP { get; } = new AdvertiseMode(ARPValue);
 
         /// <summary> BGP advertise mode. </summary>
-        public static AdvertiseMode Bgp { get; } = new AdvertiseMode(BgpValue);
+        public static AdvertiseMode BGP { get; } = new AdvertiseMode(BGPValue);
 
         /// <summary> both ARP and BGP advertise mode. </summary>
         public static AdvertiseMode Both { get; } = new AdvertiseMode(BothValue);

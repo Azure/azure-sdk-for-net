@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="externalIdentity"></param>
         /// <param name="provisioningState"> Provisioning state of the role. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RoleProperties(RoleType? roleType, string password, RolePropertiesExternalIdentity externalIdentity, CosmosDBForPostgreSqlProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RoleProperties(RoleType? roleType, string password, RolePropertiesExternalIdentity externalIdentity, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RoleType = roleType;
             Password = password;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         internal RolePropertiesExternalIdentity ExternalIdentity { get; set; }
 
         /// <summary> Provisioning state of the role. </summary>
-        public CosmosDBForPostgreSqlProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> A type definition that refers the id to an Azure Resource Manager resource. </summary>
         public ResourceIdentifier ObjectId

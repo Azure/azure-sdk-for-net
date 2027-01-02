@@ -89,15 +89,15 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("citusVersion"u8);
                 writer.WriteStringValue(CitusVersion);
             }
-            if (Optional.IsDefined(IsShardsOnCoordinatorEnabled))
+            if (Optional.IsDefined(EnableShardsOnCoordinator))
             {
                 writer.WritePropertyName("enableShardsOnCoordinator"u8);
-                writer.WriteBooleanValue(IsShardsOnCoordinatorEnabled.Value);
+                writer.WriteBooleanValue(EnableShardsOnCoordinator.Value);
             }
-            if (Optional.IsDefined(IsHAEnabled))
+            if (Optional.IsDefined(EnableHa))
             {
                 writer.WritePropertyName("enableHa"u8);
-                writer.WriteBooleanValue(IsHAEnabled.Value);
+                writer.WriteBooleanValue(EnableHa.Value);
             }
             if (Optional.IsDefined(PreferredPrimaryZone))
             {
@@ -119,10 +119,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("coordinatorVCores"u8);
                 writer.WriteNumberValue(CoordinatorVCores.Value);
             }
-            if (Optional.IsDefined(IsCoordinatorPublicIPAccessEnabled))
+            if (Optional.IsDefined(CoordinatorEnablePublicIPAccess))
             {
                 writer.WritePropertyName("coordinatorEnablePublicIpAccess"u8);
-                writer.WriteBooleanValue(IsCoordinatorPublicIPAccessEnabled.Value);
+                writer.WriteBooleanValue(CoordinatorEnablePublicIPAccess.Value);
             }
             if (Optional.IsDefined(NodeServerEdition))
             {
@@ -144,10 +144,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("nodeVCores"u8);
                 writer.WriteNumberValue(NodeVCores.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(IsNodePublicIPAccessEnabled))
+            if (options.Format != "W" && Optional.IsDefined(NodeEnablePublicIPAccess))
             {
                 writer.WritePropertyName("nodeEnablePublicIpAccess"u8);
-                writer.WriteBooleanValue(IsNodePublicIPAccessEnabled.Value);
+                writer.WriteBooleanValue(NodeEnablePublicIPAccess.Value);
             }
             if (Optional.IsDefined(MaintenanceWindow))
             {
@@ -199,19 +199,19 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             string administratorLoginPassword = default;
             string postgresqlVersion = default;
             string citusVersion = default;
-            bool? isShardsOnCoordinatorEnabled = default;
-            bool? isHAEnabled = default;
+            bool? enableShardsOnCoordinator = default;
+            bool? enableHa = default;
             string preferredPrimaryZone = default;
             string coordinatorServerEdition = default;
             int? coordinatorStorageQuotaInMb = default;
             int? coordinatorVCores = default;
-            bool? isCoordinatorPublicIPAccessEnabled = default;
+            bool? coordinatorEnablePublicIPAccess = default;
             string nodeServerEdition = default;
             int? nodeCount = default;
             int? nodeStorageQuotaInMb = default;
             int? nodeVCores = default;
-            bool? isNodePublicIPAccessEnabled = default;
-            CosmosDBForPostgreSqlMaintenanceWindow maintenanceWindow = default;
+            bool? nodeEnablePublicIPAccess = default;
+            MaintenanceWindow maintenanceWindow = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -236,7 +236,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isShardsOnCoordinatorEnabled = prop.Value.GetBoolean();
+                    enableShardsOnCoordinator = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("enableHa"u8))
@@ -245,7 +245,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isHAEnabled = prop.Value.GetBoolean();
+                    enableHa = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("preferredPrimaryZone"u8))
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isCoordinatorPublicIPAccessEnabled = prop.Value.GetBoolean();
+                    coordinatorEnablePublicIPAccess = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("nodeServerEdition"u8))
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isNodePublicIPAccessEnabled = prop.Value.GetBoolean();
+                    nodeEnablePublicIPAccess = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("maintenanceWindow"u8))
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    maintenanceWindow = CosmosDBForPostgreSqlMaintenanceWindow.DeserializeCosmosDBForPostgreSqlMaintenanceWindow(prop.Value, options);
+                    maintenanceWindow = MaintenanceWindow.DeserializeMaintenanceWindow(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -344,18 +344,18 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 administratorLoginPassword,
                 postgresqlVersion,
                 citusVersion,
-                isShardsOnCoordinatorEnabled,
-                isHAEnabled,
+                enableShardsOnCoordinator,
+                enableHa,
                 preferredPrimaryZone,
                 coordinatorServerEdition,
                 coordinatorStorageQuotaInMb,
                 coordinatorVCores,
-                isCoordinatorPublicIPAccessEnabled,
+                coordinatorEnablePublicIPAccess,
                 nodeServerEdition,
                 nodeCount,
                 nodeStorageQuotaInMb,
                 nodeVCores,
-                isNodePublicIPAccessEnabled,
+                nodeEnablePublicIPAccess,
                 maintenanceWindow,
                 additionalBinaryDataProperties);
         }

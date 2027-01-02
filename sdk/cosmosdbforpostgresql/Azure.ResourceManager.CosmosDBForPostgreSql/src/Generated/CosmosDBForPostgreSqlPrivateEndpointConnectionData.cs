@@ -54,11 +54,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
-        public CosmosDBForPostgreSqlPrivateLinkServiceConnectionState ConnectionState
+        public CosmosDBForPostgreSqlPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState
         {
             get
             {
-                return Properties is null ? default : Properties.ConnectionState;
+                return Properties is null ? default : Properties.PrivateLinkServiceConnectionState;
             }
             set
             {
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                 {
                     Properties = new PrivateEndpointConnectionProperties();
                 }
-                Properties.ConnectionState = value;
+                Properties.PrivateLinkServiceConnectionState = value;
             }
         }
 
