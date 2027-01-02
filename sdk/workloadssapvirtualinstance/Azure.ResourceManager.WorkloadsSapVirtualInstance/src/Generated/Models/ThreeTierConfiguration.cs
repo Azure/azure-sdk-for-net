@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="applicationServer"> The application server configuration. </param>
         /// <param name="databaseServer"> The database configuration. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="appResourceGroup"/>, <paramref name="centralServer"/>, <paramref name="applicationServer"/> or <paramref name="databaseServer"/> is null. </exception>
-        public ThreeTierConfiguration(string appResourceGroup, CentralServerConfiguration centralServer, ApplicationServerConfiguration applicationServer, DatabaseConfiguration databaseServer) : base(appResourceGroup, SapDeploymentType.ThreeTier)
+        public ThreeTierConfiguration(string appResourceGroup, CentralServerConfiguration centralServer, ApplicationServerConfiguration applicationServer, DatabaseConfiguration databaseServer) : base(appResourceGroup, SAPDeploymentType.ThreeTier)
         {
             Argument.AssertNotNull(appResourceGroup, nameof(appResourceGroup));
             Argument.AssertNotNull(centralServer, nameof(centralServer));
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="highAvailabilityConfig"> The high availability configuration. </param>
         /// <param name="storageConfiguration"> The storage configuration. </param>
         /// <param name="customResourceNames"> The set of custom names to be used for underlying azure resources that are part of the SAP system. </param>
-        internal ThreeTierConfiguration(string appResourceGroup, SapDeploymentType deploymentType, IDictionary<string, BinaryData> additionalBinaryDataProperties, NetworkConfiguration networkConfiguration, CentralServerConfiguration centralServer, ApplicationServerConfiguration applicationServer, DatabaseConfiguration databaseServer, HighAvailabilityConfiguration highAvailabilityConfig, SapStorageConfiguration storageConfiguration, ThreeTierCustomResourceNames customResourceNames) : base(appResourceGroup, deploymentType, additionalBinaryDataProperties)
+        internal ThreeTierConfiguration(string appResourceGroup, SAPDeploymentType deploymentType, IDictionary<string, BinaryData> additionalBinaryDataProperties, NetworkConfiguration networkConfiguration, CentralServerConfiguration centralServer, ApplicationServerConfiguration applicationServer, DatabaseConfiguration databaseServer, HighAvailabilityConfiguration highAvailabilityConfig, StorageConfiguration storageConfiguration, ThreeTierCustomResourceNames customResourceNames) : base(appResourceGroup, deploymentType, additionalBinaryDataProperties)
         {
             NetworkConfiguration = networkConfiguration;
             CentralServer = centralServer;
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         internal HighAvailabilityConfiguration HighAvailabilityConfig { get; set; }
 
         /// <summary> The storage configuration. </summary>
-        internal SapStorageConfiguration StorageConfiguration { get; set; }
+        internal StorageConfiguration StorageConfiguration { get; set; }
 
         /// <summary> The set of custom names to be used for underlying azure resources that are part of the SAP system. </summary>
         public ThreeTierCustomResourceNames CustomResourceNames { get; set; }
@@ -93,11 +93,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> The high availability type. </summary>
-        public SapHighAvailabilityType? HighAvailabilityType
+        public SAPHighAvailabilityType? HighAvailabilityType
         {
             get
             {
-                return HighAvailabilityConfig is null ? (SapHighAvailabilityType?)default : HighAvailabilityConfig.HighAvailabilityType;
+                return HighAvailabilityConfig is null ? (SAPHighAvailabilityType?)default : HighAvailabilityConfig.HighAvailabilityType;
             }
             set
             {
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 if (StorageConfiguration is null)
                 {
-                    StorageConfiguration = new SapStorageConfiguration();
+                    StorageConfiguration = new StorageConfiguration();
                 }
                 StorageConfiguration.TransportFileShareConfiguration = value;
             }

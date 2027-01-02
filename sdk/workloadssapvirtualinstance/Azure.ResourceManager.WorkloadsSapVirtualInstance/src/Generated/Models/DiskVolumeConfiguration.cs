@@ -23,13 +23,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <summary> Initializes a new instance of <see cref="DiskVolumeConfiguration"/>. </summary>
         /// <param name="count"> The total number of disks required for the concerned volume. </param>
-        /// <param name="sizeInGB"> The disk size in GB. </param>
+        /// <param name="sizeGB"> The disk size in GB. </param>
         /// <param name="sku"> The disk SKU details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DiskVolumeConfiguration(long? count, long? sizeInGB, SapDiskSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DiskVolumeConfiguration(long? count, long? sizeGB, DiskSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Count = count;
-            SizeInGB = sizeInGB;
+            SizeGB = sizeGB;
             Sku = sku;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -38,13 +38,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public long? Count { get; set; }
 
         /// <summary> The disk size in GB. </summary>
-        public long? SizeInGB { get; set; }
+        public long? SizeGB { get; set; }
 
         /// <summary> The disk SKU details. </summary>
-        internal SapDiskSku Sku { get; set; }
+        internal DiskSku Sku { get; set; }
 
         /// <summary> Defines the disk sku name. </summary>
-        public DiskDetailsDiskSkuName? SkuName
+        public DiskSkuName? SkuName
         {
             get
             {
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 if (Sku is null)
                 {
-                    Sku = new SapDiskSku();
+                    Sku = new DiskSku();
                 }
                 Sku.Name = value;
             }

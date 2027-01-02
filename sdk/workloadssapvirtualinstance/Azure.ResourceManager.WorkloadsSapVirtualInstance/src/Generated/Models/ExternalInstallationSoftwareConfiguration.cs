@@ -12,10 +12,10 @@ using Azure.Core;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The SAP Software configuration Input when the software is installed externally outside the service. </summary>
-    public partial class ExternalInstallationSoftwareConfiguration : SapSoftwareConfiguration
+    public partial class ExternalInstallationSoftwareConfiguration : SoftwareConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="ExternalInstallationSoftwareConfiguration"/>. </summary>
-        public ExternalInstallationSoftwareConfiguration() : base(SapSoftwareInstallationType.External)
+        public ExternalInstallationSoftwareConfiguration() : base(SAPSoftwareInstallationType.External)
         {
         }
 
@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="softwareInstallationType"> The SAP software installation type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="centralServerVmId"> The resource ID of the virtual machine containing the central server instance. </param>
-        internal ExternalInstallationSoftwareConfiguration(SapSoftwareInstallationType softwareInstallationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier centralServerVmId) : base(softwareInstallationType, additionalBinaryDataProperties)
+        internal ExternalInstallationSoftwareConfiguration(SAPSoftwareInstallationType softwareInstallationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier centralServerVmId) : base(softwareInstallationType, additionalBinaryDataProperties)
         {
             CentralServerVmId = centralServerVmId;
         }

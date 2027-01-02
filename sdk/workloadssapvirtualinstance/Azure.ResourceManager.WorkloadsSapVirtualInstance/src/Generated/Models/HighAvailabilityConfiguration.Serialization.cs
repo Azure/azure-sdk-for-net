@@ -123,13 +123,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            SapHighAvailabilityType highAvailabilityType = default;
+            SAPHighAvailabilityType highAvailabilityType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("highAvailabilityType"u8))
                 {
-                    highAvailabilityType = new SapHighAvailabilityType(prop.Value.GetString());
+                    highAvailabilityType = new SAPHighAvailabilityType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

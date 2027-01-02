@@ -15,11 +15,11 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> Deployment along with OS Configuration. </summary>
-    public partial class DeploymentWithOSConfiguration : SapConfiguration, IJsonModel<DeploymentWithOSConfiguration>
+    public partial class DeploymentWithOSConfiguration : SAPConfiguration, IJsonModel<DeploymentWithOSConfiguration>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override SapConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override SAPConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DeploymentWithOSConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             if (Optional.IsDefined(SoftwareConfiguration))
             {
                 writer.WritePropertyName("softwareConfiguration"u8);
-                writer.WriteObjectValue(SoftwareConfiguration, options);
+                writer.WriteObjectValue<SapSoftwareConfiguration>(SoftwareConfiguration, options);
             }
             if (Optional.IsDefined(OSSapConfiguration))
             {
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override SapConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override SAPConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DeploymentWithOSConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            SapConfigurationType configurationType = default;
+            SAPConfigurationType configurationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             AzureLocation? appLocation = default;
             InfrastructureConfiguration infrastructureConfiguration = default;
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 if (prop.NameEquals("configurationType"u8))
                 {
-                    configurationType = new SapConfigurationType(prop.Value.GetString());
+                    configurationType = new SAPConfigurationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("appLocation"u8))

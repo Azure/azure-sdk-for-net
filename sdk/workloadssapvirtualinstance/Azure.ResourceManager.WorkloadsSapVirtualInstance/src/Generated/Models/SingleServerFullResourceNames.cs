@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
     public partial class SingleServerFullResourceNames : SingleServerCustomResourceNames
     {
         /// <summary> Initializes a new instance of <see cref="SingleServerFullResourceNames"/>. </summary>
-        public SingleServerFullResourceNames() : base(SapNamingPatternType.FullResourceName)
+        public SingleServerFullResourceNames() : base(NamingPatternType.FullResourceName)
         {
         }
 
@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="namingPatternType"> The naming pattern type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="virtualMachine"> The resource names object for virtual machine and related resources. </param>
-        internal SingleServerFullResourceNames(SapNamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties, VirtualMachineResourceNames virtualMachine) : base(namingPatternType, additionalBinaryDataProperties)
+        internal SingleServerFullResourceNames(NamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties, VirtualMachineResourceNames virtualMachine) : base(namingPatternType, additionalBinaryDataProperties)
         {
             VirtualMachine = virtualMachine;
         }

@@ -85,7 +85,7 @@ namespace Azure.AI.Translation.Text
             writer.WritePropertyName("nativeName"u8);
             writer.WriteStringValue(NativeName);
             writer.WritePropertyName("dir"u8);
-            writer.WriteStringValue(Directionality.ToSerialString());
+            writer.WriteStringValue(Dir.ToSerialString());
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -131,7 +131,7 @@ namespace Azure.AI.Translation.Text
             string code = default;
             string name = default;
             string nativeName = default;
-            LanguageDirectionality directionality = default;
+            LanguageDirectionality dir = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -152,7 +152,7 @@ namespace Azure.AI.Translation.Text
                 }
                 if (prop.NameEquals("dir"u8))
                 {
-                    directionality = prop.Value.GetString().ToLanguageDirectionality();
+                    dir = prop.Value.GetString().ToLanguageDirectionality();
                     continue;
                 }
                 if (options.Format != "W")
@@ -160,7 +160,7 @@ namespace Azure.AI.Translation.Text
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LanguageScript(code, name, nativeName, directionality, additionalBinaryDataProperties);
+            return new LanguageScript(code, name, nativeName, dir, additionalBinaryDataProperties);
         }
     }
 }

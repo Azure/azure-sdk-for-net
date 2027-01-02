@@ -12,7 +12,7 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The SAP Software configuration Input when the software is to be installed by service. </summary>
-    public partial class ServiceInitiatedSoftwareConfiguration : SapSoftwareConfiguration
+    public partial class ServiceInitiatedSoftwareConfiguration : SoftwareConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="ServiceInitiatedSoftwareConfiguration"/>. </summary>
         /// <param name="bomUri"> The URL to the SAP Build of Materials(BOM) file. </param>
@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="sapFqdn"> The FQDN to set for the SAP system during install. </param>
         /// <param name="sshPrivateKey"> The SSH private key. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="bomUri"/>, <paramref name="softwareVersion"/>, <paramref name="sapBitsStorageAccountId"/>, <paramref name="sapFqdn"/> or <paramref name="sshPrivateKey"/> is null. </exception>
-        public ServiceInitiatedSoftwareConfiguration(Uri bomUri, string softwareVersion, string sapBitsStorageAccountId, string sapFqdn, string sshPrivateKey) : base(SapSoftwareInstallationType.ServiceInitiated)
+        public ServiceInitiatedSoftwareConfiguration(Uri bomUri, string softwareVersion, string sapBitsStorageAccountId, string sapFqdn, string sshPrivateKey) : base(SAPSoftwareInstallationType.ServiceInitiated)
         {
             Argument.AssertNotNull(bomUri, nameof(bomUri));
             Argument.AssertNotNull(softwareVersion, nameof(softwareVersion));
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="sapFqdn"> The FQDN to set for the SAP system during install. </param>
         /// <param name="sshPrivateKey"> The SSH private key. </param>
         /// <param name="highAvailabilitySoftwareConfiguration"> Gets or sets the HA software configuration. </param>
-        internal ServiceInitiatedSoftwareConfiguration(SapSoftwareInstallationType softwareInstallationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri bomUri, string softwareVersion, string sapBitsStorageAccountId, string sapFqdn, string sshPrivateKey, HighAvailabilitySoftwareConfiguration highAvailabilitySoftwareConfiguration) : base(softwareInstallationType, additionalBinaryDataProperties)
+        internal ServiceInitiatedSoftwareConfiguration(SAPSoftwareInstallationType softwareInstallationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri bomUri, string softwareVersion, string sapBitsStorageAccountId, string sapFqdn, string sshPrivateKey, HighAvailabilitySoftwareConfiguration highAvailabilitySoftwareConfiguration) : base(softwareInstallationType, additionalBinaryDataProperties)
         {
             BomUri = bomUri;
             SoftwareVersion = softwareVersion;

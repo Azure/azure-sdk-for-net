@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="appResourceGroup"> The application resource group where SAP system resources will be deployed. </param>
         /// <param name="deploymentType"> The SAP deployment type. Eg: SingleServer/ThreeTier. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownInfrastructureConfiguration(string appResourceGroup, SapDeploymentType deploymentType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(appResourceGroup, deploymentType != default ? deploymentType : "unknown", additionalBinaryDataProperties)
+        internal UnknownInfrastructureConfiguration(string appResourceGroup, SAPDeploymentType deploymentType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(appResourceGroup, deploymentType != default ? deploymentType : "unknown", additionalBinaryDataProperties)
         {
         }
     }

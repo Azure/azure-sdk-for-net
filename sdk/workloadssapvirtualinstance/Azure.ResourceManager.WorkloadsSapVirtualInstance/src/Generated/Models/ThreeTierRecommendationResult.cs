@@ -11,10 +11,10 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The recommended configuration for a three tier SAP system. </summary>
-    public partial class ThreeTierRecommendationResult : SapSizingRecommendationResult
+    public partial class ThreeTierRecommendationResult : SAPSizingRecommendationResult
     {
         /// <summary> Initializes a new instance of <see cref="ThreeTierRecommendationResult"/>. </summary>
-        internal ThreeTierRecommendationResult() : base(SapDeploymentType.ThreeTier)
+        internal ThreeTierRecommendationResult() : base(SAPDeploymentType.ThreeTier)
         {
         }
 
@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="centralServerInstanceCount"> The central server instance count. </param>
         /// <param name="applicationServerVmSku"> The application server VM SKU. </param>
         /// <param name="applicationServerInstanceCount"> The application server instance count. </param>
-        internal ThreeTierRecommendationResult(SapDeploymentType deploymentType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string dbVmSku, long? databaseInstanceCount, string centralServerVmSku, long? centralServerInstanceCount, string applicationServerVmSku, long? applicationServerInstanceCount) : base(deploymentType, additionalBinaryDataProperties)
+        internal ThreeTierRecommendationResult(SAPDeploymentType deploymentType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string dbVmSku, long? databaseInstanceCount, string centralServerVmSku, long? centralServerInstanceCount, string applicationServerVmSku, long? applicationServerInstanceCount) : base(deploymentType, additionalBinaryDataProperties)
         {
             DBVmSku = dbVmSku;
             DatabaseInstanceCount = databaseInstanceCount;

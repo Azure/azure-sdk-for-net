@@ -116,7 +116,7 @@ namespace Azure.AI.Translation.Text
             string code = default;
             string name = default;
             string nativeName = default;
-            LanguageDirectionality directionality = default;
+            LanguageDirectionality dir = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IList<LanguageScript> toScripts = default;
             foreach (var prop in element.EnumerateObject())
@@ -138,7 +138,7 @@ namespace Azure.AI.Translation.Text
                 }
                 if (prop.NameEquals("dir"u8))
                 {
-                    directionality = prop.Value.GetString().ToLanguageDirectionality();
+                    dir = prop.Value.GetString().ToLanguageDirectionality();
                     continue;
                 }
                 if (prop.NameEquals("toScripts"u8))
@@ -160,7 +160,7 @@ namespace Azure.AI.Translation.Text
                 code,
                 name,
                 nativeName,
-                directionality,
+                dir,
                 additionalBinaryDataProperties,
                 toScripts ?? new ChangeTrackingList<LanguageScript>());
         }

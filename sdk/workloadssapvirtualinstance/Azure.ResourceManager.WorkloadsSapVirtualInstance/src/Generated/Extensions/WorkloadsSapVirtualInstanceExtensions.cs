@@ -39,99 +39,99 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="SapVirtualInstanceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SAPVirtualInstanceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceArmClient.GetSapVirtualInstanceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceArmClient.GetSAPVirtualInstanceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="SapVirtualInstanceResource"/> object. </returns>
-        public static SapVirtualInstanceResource GetSapVirtualInstanceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SAPVirtualInstanceResource"/> object. </returns>
+        public static SAPVirtualInstanceResource GetSAPVirtualInstanceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableWorkloadsSapVirtualInstanceArmClient(client).GetSapVirtualInstanceResource(id);
+            return GetMockableWorkloadsSapVirtualInstanceArmClient(client).GetSAPVirtualInstanceResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="SapCentralServerInstanceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SAPCentralServerInstanceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceArmClient.GetSapCentralServerInstanceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceArmClient.GetSAPCentralServerInstanceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="SapCentralServerInstanceResource"/> object. </returns>
-        public static SapCentralServerInstanceResource GetSapCentralServerInstanceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SAPCentralServerInstanceResource"/> object. </returns>
+        public static SAPCentralServerInstanceResource GetSAPCentralServerInstanceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableWorkloadsSapVirtualInstanceArmClient(client).GetSapCentralServerInstanceResource(id);
+            return GetMockableWorkloadsSapVirtualInstanceArmClient(client).GetSAPCentralServerInstanceResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="SapDatabaseInstanceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SAPDatabaseInstanceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceArmClient.GetSapDatabaseInstanceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceArmClient.GetSAPDatabaseInstanceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="SapDatabaseInstanceResource"/> object. </returns>
-        public static SapDatabaseInstanceResource GetSapDatabaseInstanceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SAPDatabaseInstanceResource"/> object. </returns>
+        public static SAPDatabaseInstanceResource GetSAPDatabaseInstanceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableWorkloadsSapVirtualInstanceArmClient(client).GetSapDatabaseInstanceResource(id);
+            return GetMockableWorkloadsSapVirtualInstanceArmClient(client).GetSAPDatabaseInstanceResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="SapApplicationServerInstanceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SAPApplicationServerInstanceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceArmClient.GetSapApplicationServerInstanceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceArmClient.GetSAPApplicationServerInstanceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="SapApplicationServerInstanceResource"/> object. </returns>
-        public static SapApplicationServerInstanceResource GetSapApplicationServerInstanceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SAPApplicationServerInstanceResource"/> object. </returns>
+        public static SAPApplicationServerInstanceResource GetSAPApplicationServerInstanceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableWorkloadsSapVirtualInstanceArmClient(client).GetSapApplicationServerInstanceResource(id);
+            return GetMockableWorkloadsSapVirtualInstanceArmClient(client).GetSAPApplicationServerInstanceResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of SapVirtualInstances in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of SAPVirtualInstances in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceResourceGroupResource.GetSapVirtualInstances()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceResourceGroupResource.GetSAPVirtualInstances()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of SapVirtualInstances and their operations over a SapVirtualInstanceResource. </returns>
-        public static SapVirtualInstanceCollection GetSapVirtualInstances(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of SAPVirtualInstances and their operations over a SAPVirtualInstanceResource. </returns>
+        public static SAPVirtualInstanceCollection GetSAPVirtualInstances(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableWorkloadsSapVirtualInstanceResourceGroupResource(resourceGroupResource).GetSapVirtualInstances();
+            return GetMockableWorkloadsSapVirtualInstanceResourceGroupResource(resourceGroupResource).GetSAPVirtualInstances();
         }
 
         /// <summary>
         /// Gets a Virtual Instance for SAP solutions resource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceResourceGroupResource.GetSapVirtualInstanceAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceResourceGroupResource.GetSAPVirtualInstanceAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -139,18 +139,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<SapVirtualInstanceResource>> GetSapVirtualInstanceAsync(this ResourceGroupResource resourceGroupResource, string sapVirtualInstanceName, CancellationToken cancellationToken = default)
+        public static async Task<Response<SAPVirtualInstanceResource>> GetSAPVirtualInstanceAsync(this ResourceGroupResource resourceGroupResource, string sapVirtualInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableWorkloadsSapVirtualInstanceResourceGroupResource(resourceGroupResource).GetSapVirtualInstanceAsync(sapVirtualInstanceName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableWorkloadsSapVirtualInstanceResourceGroupResource(resourceGroupResource).GetSAPVirtualInstanceAsync(sapVirtualInstanceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Gets a Virtual Instance for SAP solutions resource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceResourceGroupResource.GetSapVirtualInstance(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceResourceGroupResource.GetSAPVirtualInstance(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -158,54 +158,54 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<SapVirtualInstanceResource> GetSapVirtualInstance(this ResourceGroupResource resourceGroupResource, string sapVirtualInstanceName, CancellationToken cancellationToken = default)
+        public static Response<SAPVirtualInstanceResource> GetSAPVirtualInstance(this ResourceGroupResource resourceGroupResource, string sapVirtualInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableWorkloadsSapVirtualInstanceResourceGroupResource(resourceGroupResource).GetSapVirtualInstance(sapVirtualInstanceName, cancellationToken);
+            return GetMockableWorkloadsSapVirtualInstanceResourceGroupResource(resourceGroupResource).GetSAPVirtualInstance(sapVirtualInstanceName, cancellationToken);
         }
 
         /// <summary>
         /// Gets all Virtual Instances for SAP solutions resources in a Subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapVirtualInstancesAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSAPVirtualInstancesAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="SapVirtualInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<SapVirtualInstanceResource> GetSapVirtualInstancesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SAPVirtualInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<SAPVirtualInstanceResource> GetSAPVirtualInstancesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSapVirtualInstancesAsync(cancellationToken);
+            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSAPVirtualInstancesAsync(cancellationToken);
         }
 
         /// <summary>
         /// Gets all Virtual Instances for SAP solutions resources in a Subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapVirtualInstances(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSAPVirtualInstances(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="SapVirtualInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<SapVirtualInstanceResource> GetSapVirtualInstances(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SAPVirtualInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<SAPVirtualInstanceResource> GetSAPVirtualInstances(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSapVirtualInstances(cancellationToken);
+            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSAPVirtualInstances(cancellationToken);
         }
 
         /// <summary>
         /// Gets the sizing recommendations.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSizingRecommendationsSapVirtualInstanceAsync(AzureLocation, SapSizingRecommendationContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSizingRecommendationsAsync(AzureLocation, SAPSizingRecommendationContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -213,18 +213,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<SapSizingRecommendationResult>> GetSizingRecommendationsSapVirtualInstanceAsync(this SubscriptionResource subscriptionResource, AzureLocation location, SapSizingRecommendationContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<SAPSizingRecommendationResult>> GetSizingRecommendationsAsync(this SubscriptionResource subscriptionResource, AzureLocation location, SAPSizingRecommendationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSizingRecommendationsSapVirtualInstanceAsync(location, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSizingRecommendationsAsync(location, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Gets the sizing recommendations.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSizingRecommendationsSapVirtualInstance(AzureLocation, SapSizingRecommendationContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSizingRecommendations(AzureLocation, SAPSizingRecommendationContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -232,18 +232,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<SapSizingRecommendationResult> GetSizingRecommendationsSapVirtualInstance(this SubscriptionResource subscriptionResource, AzureLocation location, SapSizingRecommendationContent content, CancellationToken cancellationToken = default)
+        public static Response<SAPSizingRecommendationResult> GetSizingRecommendations(this SubscriptionResource subscriptionResource, AzureLocation location, SAPSizingRecommendationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSizingRecommendationsSapVirtualInstance(location, content, cancellationToken);
+            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSizingRecommendations(location, content, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of SAP supported SKUs for ASCS, Application and Database tier.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapSupportedSkuSapVirtualInstanceAsync(AzureLocation, SapSupportedSkusContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapSupportedSkuAsync(AzureLocation, SAPSupportedSkusContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -251,18 +251,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<SapSupportedResourceSkusResult>> GetSapSupportedSkuSapVirtualInstanceAsync(this SubscriptionResource subscriptionResource, AzureLocation location, SapSupportedSkusContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<SAPSupportedResourceSkusResult>> GetSapSupportedSkuAsync(this SubscriptionResource subscriptionResource, AzureLocation location, SAPSupportedSkusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSapSupportedSkuSapVirtualInstanceAsync(location, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSapSupportedSkuAsync(location, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a list of SAP supported SKUs for ASCS, Application and Database tier.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapSupportedSkuSapVirtualInstance(AzureLocation, SapSupportedSkusContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapSupportedSku(AzureLocation, SAPSupportedSkusContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -270,18 +270,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<SapSupportedResourceSkusResult> GetSapSupportedSkuSapVirtualInstance(this SubscriptionResource subscriptionResource, AzureLocation location, SapSupportedSkusContent content, CancellationToken cancellationToken = default)
+        public static Response<SAPSupportedResourceSkusResult> GetSapSupportedSku(this SubscriptionResource subscriptionResource, AzureLocation location, SAPSupportedSkusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSapSupportedSkuSapVirtualInstance(location, content, cancellationToken);
+            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetSapSupportedSku(location, content, cancellationToken);
         }
 
         /// <summary>
         /// Get the SAP Disk Configuration Layout prod/non-prod SAP System.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetDiskConfigurationsSapVirtualInstanceAsync(AzureLocation, SapDiskConfigurationsContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetDiskConfigurationsAsync(AzureLocation, SAPDiskConfigurationsContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -289,18 +289,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<SapDiskConfigurationsResult>> GetDiskConfigurationsSapVirtualInstanceAsync(this SubscriptionResource subscriptionResource, AzureLocation location, SapDiskConfigurationsContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<SAPDiskConfigurationsResult>> GetDiskConfigurationsAsync(this SubscriptionResource subscriptionResource, AzureLocation location, SAPDiskConfigurationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetDiskConfigurationsSapVirtualInstanceAsync(location, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetDiskConfigurationsAsync(location, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get the SAP Disk Configuration Layout prod/non-prod SAP System.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetDiskConfigurationsSapVirtualInstance(AzureLocation, SapDiskConfigurationsContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetDiskConfigurations(AzureLocation, SAPDiskConfigurationsContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -308,18 +308,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<SapDiskConfigurationsResult> GetDiskConfigurationsSapVirtualInstance(this SubscriptionResource subscriptionResource, AzureLocation location, SapDiskConfigurationsContent content, CancellationToken cancellationToken = default)
+        public static Response<SAPDiskConfigurationsResult> GetDiskConfigurations(this SubscriptionResource subscriptionResource, AzureLocation location, SAPDiskConfigurationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetDiskConfigurationsSapVirtualInstance(location, content, cancellationToken);
+            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetDiskConfigurations(location, content, cancellationToken);
         }
 
         /// <summary>
         /// Get the recommended SAP Availability Zone Pair Details for your region.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetAvailabilityZoneDetailsSapVirtualInstanceAsync(AzureLocation, SapAvailabilityZoneDetailsContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetAvailabilityZoneDetailsAsync(AzureLocation, SAPAvailabilityZoneDetailsContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -327,18 +327,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<SapAvailabilityZoneDetailsResult>> GetAvailabilityZoneDetailsSapVirtualInstanceAsync(this SubscriptionResource subscriptionResource, AzureLocation location, SapAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<SAPAvailabilityZoneDetailsResult>> GetAvailabilityZoneDetailsAsync(this SubscriptionResource subscriptionResource, AzureLocation location, SAPAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetAvailabilityZoneDetailsSapVirtualInstanceAsync(location, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetAvailabilityZoneDetailsAsync(location, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get the recommended SAP Availability Zone Pair Details for your region.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetAvailabilityZoneDetailsSapVirtualInstance(AzureLocation, SapAvailabilityZoneDetailsContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetAvailabilityZoneDetails(AzureLocation, SAPAvailabilityZoneDetailsContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -346,11 +346,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<SapAvailabilityZoneDetailsResult> GetAvailabilityZoneDetailsSapVirtualInstance(this SubscriptionResource subscriptionResource, AzureLocation location, SapAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
+        public static Response<SAPAvailabilityZoneDetailsResult> GetAvailabilityZoneDetails(this SubscriptionResource subscriptionResource, AzureLocation location, SAPAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetAvailabilityZoneDetailsSapVirtualInstance(location, content, cancellationToken);
+            return GetMockableWorkloadsSapVirtualInstanceSubscriptionResource(subscriptionResource).GetAvailabilityZoneDetails(location, content, cancellationToken);
         }
     }
 }

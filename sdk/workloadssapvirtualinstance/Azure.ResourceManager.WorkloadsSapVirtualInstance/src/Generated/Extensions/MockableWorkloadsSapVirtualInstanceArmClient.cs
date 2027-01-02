@@ -26,36 +26,36 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="SapVirtualInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SAPVirtualInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SapVirtualInstanceResource"/> object. </returns>
-        public virtual SapVirtualInstanceResource GetSapVirtualInstanceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SAPVirtualInstanceResource"/> object. </returns>
+        public virtual SAPVirtualInstanceResource GetSAPVirtualInstanceResource(ResourceIdentifier id)
         {
-            return new SapVirtualInstanceResource(Client, id);
+            return new SAPVirtualInstanceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SapCentralServerInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SAPCentralServerInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SapCentralServerInstanceResource"/> object. </returns>
-        public virtual SapCentralServerInstanceResource GetSapCentralServerInstanceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SAPCentralServerInstanceResource"/> object. </returns>
+        public virtual SAPCentralServerInstanceResource GetSAPCentralServerInstanceResource(ResourceIdentifier id)
         {
-            return new SapCentralServerInstanceResource(Client, id);
+            return new SAPCentralServerInstanceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SapDatabaseInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SAPDatabaseInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SapDatabaseInstanceResource"/> object. </returns>
-        public virtual SapDatabaseInstanceResource GetSapDatabaseInstanceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SAPDatabaseInstanceResource"/> object. </returns>
+        public virtual SAPDatabaseInstanceResource GetSAPDatabaseInstanceResource(ResourceIdentifier id)
         {
-            return new SapDatabaseInstanceResource(Client, id);
+            return new SAPDatabaseInstanceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SapApplicationServerInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SAPApplicationServerInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SapApplicationServerInstanceResource"/> object. </returns>
-        public virtual SapApplicationServerInstanceResource GetSapApplicationServerInstanceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SAPApplicationServerInstanceResource"/> object. </returns>
+        public virtual SAPApplicationServerInstanceResource GetSAPApplicationServerInstanceResource(ResourceIdentifier id)
         {
-            return new SapApplicationServerInstanceResource(Client, id);
+            return new SAPApplicationServerInstanceResource(Client, id);
         }
     }
 }

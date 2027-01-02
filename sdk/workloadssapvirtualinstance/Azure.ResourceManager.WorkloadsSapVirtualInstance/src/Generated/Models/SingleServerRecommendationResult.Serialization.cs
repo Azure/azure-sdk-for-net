@@ -14,11 +14,11 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The recommended configuration for a single server SAP system. </summary>
-    public partial class SingleServerRecommendationResult : SapSizingRecommendationResult, IJsonModel<SingleServerRecommendationResult>
+    public partial class SingleServerRecommendationResult : SAPSizingRecommendationResult, IJsonModel<SingleServerRecommendationResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override SapSizingRecommendationResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override SAPSizingRecommendationResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<SingleServerRecommendationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override SapSizingRecommendationResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override SAPSizingRecommendationResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<SingleServerRecommendationResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -107,14 +107,14 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            SapDeploymentType deploymentType = default;
+            SAPDeploymentType deploymentType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string vmSku = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("deploymentType"u8))
                 {
-                    deploymentType = new SapDeploymentType(prop.Value.GetString());
+                    deploymentType = new SAPDeploymentType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("vmSku"u8))

@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             writer.WritePropertyName("subnetId"u8);
             writer.WriteStringValue(SubnetId);
             writer.WritePropertyName("virtualMachineConfiguration"u8);
-            writer.WriteObjectValue(VirtualMachineConfiguration, options);
+            writer.WriteObjectValue<SapVirtualMachineConfiguration>(VirtualMachineConfiguration, options);
             if (Optional.IsDefined(DBDiskConfiguration))
             {
                 writer.WritePropertyName("dbDiskConfiguration"u8);
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 return null;
             }
             string appResourceGroup = default;
-            SapDeploymentType deploymentType = default;
+            SAPDeploymentType deploymentType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             NetworkConfiguration networkConfiguration = default;
             SapDatabaseType? databaseType = default;
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 }
                 if (prop.NameEquals("deploymentType"u8))
                 {
-                    deploymentType = new SapDeploymentType(prop.Value.GetString());
+                    deploymentType = new SAPDeploymentType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("networkConfiguration"u8))

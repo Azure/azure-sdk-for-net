@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            SapNamingPatternType namingPatternType = default;
+            NamingPatternType namingPatternType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             CentralServerFullResourceNames centralServer = default;
             ApplicationServerFullResourceNames applicationServer = default;
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 if (prop.NameEquals("namingPatternType"u8))
                 {
-                    namingPatternType = new SapNamingPatternType(prop.Value.GetString());
+                    namingPatternType = new NamingPatternType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("centralServer"u8))

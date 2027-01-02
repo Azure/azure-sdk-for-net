@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
@@ -25,13 +24,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <summary> Initializes a new instance of <see cref="LoadBalancerDetails"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the load balancer. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LoadBalancerDetails(ResourceIdentifier id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LoadBalancerDetails(string id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Fully qualified resource ID for the load balancer. </summary>
-        public ResourceIdentifier Id { get; }
+        public string Id { get; }
     }
 }

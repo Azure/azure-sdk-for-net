@@ -22,18 +22,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="DeployerVmPackages"/>. </summary>
-        /// <param name="packageUri"> The URL to the deployer VM packages file. </param>
+        /// <param name="uri"> The URL to the deployer VM packages file. </param>
         /// <param name="storageAccountId"> The deployer VM packages storage account id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeployerVmPackages(Uri packageUri, string storageAccountId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeployerVmPackages(string uri, string storageAccountId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            PackageUri = packageUri;
+            Uri = uri;
             StorageAccountId = storageAccountId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The URL to the deployer VM packages file. </summary>
-        public Uri PackageUri { get; set; }
+        public string Uri { get; set; }
 
         /// <summary> The deployer VM packages storage account id. </summary>
         public string StorageAccountId { get; set; }

@@ -27,7 +27,7 @@ namespace Azure.AI.Translation.Text
             Argument.AssertNotNull(translationTargets, nameof(translationTargets));
 
             Text = text;
-            TranslationTargets = translationTargets.ToList();
+            Targets = translationTargets.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="TranslateInputItem"/>. </summary>
@@ -44,15 +44,15 @@ namespace Azure.AI.Translation.Text
         /// Defines whether the text being translated is plain text or HTML text. Any HTML needs to be a well-formed, 
         /// complete element. Possible values are: plain (default) or html.
         /// </param>
-        /// <param name="translationTargets"> Translation target parameters. </param>
+        /// <param name="targets"> Translation target parameters. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TranslateInputItem(string text, string script, string language, TextType? textType, IList<TranslationTarget> translationTargets, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TranslateInputItem(string text, string script, string language, TextType? textType, IList<TranslationTarget> targets, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Text = text;
             Script = script;
             Language = language;
             TextType = textType;
-            TranslationTargets = translationTargets;
+            Targets = targets;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -78,6 +78,6 @@ namespace Azure.AI.Translation.Text
         public TextType? TextType { get; set; }
 
         /// <summary> Translation target parameters. </summary>
-        public IList<TranslationTarget> TranslationTargets { get; }
+        public IList<TranslationTarget> Targets { get; }
     }
 }

@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 return null;
             }
             string appResourceGroup = default;
-            SapDeploymentType deploymentType = default;
+            SAPDeploymentType deploymentType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 }
                 if (prop.NameEquals("deploymentType"u8))
                 {
-                    deploymentType = new SapDeploymentType(prop.Value.GetString());
+                    deploymentType = new SAPDeploymentType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

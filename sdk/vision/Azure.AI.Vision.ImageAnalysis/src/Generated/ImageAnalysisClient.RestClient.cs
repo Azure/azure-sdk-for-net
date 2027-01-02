@@ -18,7 +18,7 @@ namespace Azure.AI.Vision.ImageAnalysis
 
         private static ResponseClassifier PipelineMessageClassifier200 => _pipelineMessageClassifier200 ??= new StatusCodeClassifier(stackalloc ushort[] { 200 });
 
-        internal HttpMessage CreateAnalyzeFromImageDataRequest(IEnumerable<VisualFeaturesImpl> visualFeatures, RequestContent content, string language, bool? genderNeutralCaption, IEnumerable<float> smartCropsAspectRatios, string modelVersion, RequestContext context)
+        internal HttpMessage CreateAnalyzeFromImageDataRequest(IEnumerable<VisualFeatures> visualFeatures, RequestContent content, string language, bool? genderNeutralCaption, IEnumerable<float> smartCropsAspectRatios, string modelVersion, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -28,7 +28,7 @@ namespace Azure.AI.Vision.ImageAnalysis
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (visualFeatures != null && !(visualFeatures is ChangeTrackingList<VisualFeaturesImpl> changeTrackingList && changeTrackingList.IsUndefined))
+            if (visualFeatures != null && !(visualFeatures is ChangeTrackingList<VisualFeatures> changeTrackingList && changeTrackingList.IsUndefined))
             {
                 uri.AppendQueryDelimited("features", visualFeatures, ",", escape: true);
             }
@@ -58,7 +58,7 @@ namespace Azure.AI.Vision.ImageAnalysis
             return message;
         }
 
-        internal HttpMessage CreateAnalyzeFromUrlRequest(IEnumerable<VisualFeaturesImpl> visualFeatures, RequestContent content, string language, bool? genderNeutralCaption, IEnumerable<float> smartCropsAspectRatios, string modelVersion, RequestContext context)
+        internal HttpMessage CreateAnalyzeFromUrlRequest(IEnumerable<VisualFeatures> visualFeatures, RequestContent content, string language, bool? genderNeutralCaption, IEnumerable<float> smartCropsAspectRatios, string modelVersion, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -68,7 +68,7 @@ namespace Azure.AI.Vision.ImageAnalysis
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (visualFeatures != null && !(visualFeatures is ChangeTrackingList<VisualFeaturesImpl> changeTrackingList && changeTrackingList.IsUndefined))
+            if (visualFeatures != null && !(visualFeatures is ChangeTrackingList<VisualFeatures> changeTrackingList && changeTrackingList.IsUndefined))
             {
                 uri.AppendQueryDelimited("features", visualFeatures, ",", escape: true);
             }

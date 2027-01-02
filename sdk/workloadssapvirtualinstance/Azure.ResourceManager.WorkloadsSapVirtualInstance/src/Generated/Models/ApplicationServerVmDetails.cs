@@ -26,20 +26,20 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ApplicationServerVmDetails"/>. </summary>
-        /// <param name="virtualMachineType"> Defines the type of application server VM. </param>
+        /// <param name="type"> Defines the type of application server VM. </param>
         /// <param name="virtualMachineId"> The virtual machine id. </param>
         /// <param name="storageDetails"> Storage details of all the Storage Accounts attached to the App Virtual Machine. For e.g. NFS on AFS Shared Storage. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationServerVmDetails(ApplicationServerVirtualMachineType? virtualMachineType, ResourceIdentifier virtualMachineId, IReadOnlyList<SubResource> storageDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationServerVmDetails(ApplicationServerVirtualMachineType? @type, ResourceIdentifier virtualMachineId, IReadOnlyList<SubResource> storageDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            VirtualMachineType = virtualMachineType;
+            Type = @type;
             VirtualMachineId = virtualMachineId;
             StorageDetails = storageDetails;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Defines the type of application server VM. </summary>
-        public ApplicationServerVirtualMachineType? VirtualMachineType { get; }
+        public ApplicationServerVirtualMachineType? Type { get; }
 
         /// <summary> The virtual machine id. </summary>
         public ResourceIdentifier VirtualMachineId { get; }

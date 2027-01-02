@@ -11,10 +11,10 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The recommended configuration for a single server SAP system. </summary>
-    public partial class SingleServerRecommendationResult : SapSizingRecommendationResult
+    public partial class SingleServerRecommendationResult : SAPSizingRecommendationResult
     {
         /// <summary> Initializes a new instance of <see cref="SingleServerRecommendationResult"/>. </summary>
-        internal SingleServerRecommendationResult() : base(SapDeploymentType.SingleServer)
+        internal SingleServerRecommendationResult() : base(SAPDeploymentType.SingleServer)
         {
         }
 
@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="deploymentType"> The deployment type. Eg: SingleServer/ThreeTier. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="vmSku"> The recommended VM SKU for single server. </param>
-        internal SingleServerRecommendationResult(SapDeploymentType deploymentType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string vmSku) : base(deploymentType, additionalBinaryDataProperties)
+        internal SingleServerRecommendationResult(SAPDeploymentType deploymentType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string vmSku) : base(deploymentType, additionalBinaryDataProperties)
         {
             VmSku = vmSku;
         }
