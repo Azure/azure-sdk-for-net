@@ -42,6 +42,12 @@ namespace Azure.Generator.Management
         private CodeGenTagPatchHookAttributeDefinition? _codeGenTagPatchHookAttributeProvider;
         internal CustomCodeAttributeDefinition CodeGenTagPatchHookAttributeDefinition => _codeGenTagPatchHookAttributeProvider ??= new CodeGenTagPatchHookAttributeDefinition();
 
+        private CodeGenExcludeFromSafeFlattenAttributeDefinition? _codeGenExcludeFromSafeFlattenAttributeProvider;
+        /// <summary>
+        /// Gets the custom code attribute definition used to exclude a custom non-wire property from safe-flatten property counting.
+        /// </summary>
+        protected internal CustomCodeAttributeDefinition CodeGenExcludeFromSafeFlattenAttributeDefinition => _codeGenExcludeFromSafeFlattenAttributeProvider ??= new CodeGenExcludeFromSafeFlattenAttributeDefinition();
+
         private ManagementModelReaderWriterContextDefinition? _modelReaderWriterContext;
         internal ManagementModelReaderWriterContextDefinition ModelReaderWriterContext => _modelReaderWriterContext ??= new ManagementModelReaderWriterContextDefinition();
 

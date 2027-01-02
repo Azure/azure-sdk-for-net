@@ -89,6 +89,7 @@ namespace Azure.Generator.Management
         {
             AddCustomCodeAttributeProvider(OutputLibrary.CodeGenResourceDataAttributeDefinition);
             AddCustomCodeAttributeProvider(OutputLibrary.CodeGenTagPatchHookAttributeDefinition);
+            AddCustomCodeAttributeProvider(OutputLibrary.CodeGenExcludeFromSafeFlattenAttributeDefinition);
             base.Configure();
             // Include Azure.ResourceManager
             AddMetadataReference(MetadataReference.CreateFromFile(typeof(ArmClient).Assembly.Location));
