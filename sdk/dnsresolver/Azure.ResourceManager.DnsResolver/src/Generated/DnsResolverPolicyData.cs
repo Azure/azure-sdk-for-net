@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.DnsResolver
         public ETag? ETag { get; }
 
         /// <summary> The current provisioning state of the DNS resolver policy. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> The resourceGuid property of the DNS resolver policy resource. </summary>
-        public Guid? ResourceGuid
+        public string ResourceGuid
         {
             get
             {

@@ -27,36 +27,36 @@ namespace Azure.ResourceManager.DeviceRegistry.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistryAssetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AssetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistryAssetResource"/> object. </returns>
-        public virtual DeviceRegistryAssetResource GetDeviceRegistryAssetResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AssetResource"/> object. </returns>
+        public virtual AssetResource GetAssetResource(ResourceIdentifier id)
         {
-            return new DeviceRegistryAssetResource(Client, id);
+            return new AssetResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistryAssetEndpointProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AssetEndpointProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistryAssetEndpointProfileResource"/> object. </returns>
-        public virtual DeviceRegistryAssetEndpointProfileResource GetDeviceRegistryAssetEndpointProfileResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AssetEndpointProfileResource"/> object. </returns>
+        public virtual AssetEndpointProfileResource GetAssetEndpointProfileResource(ResourceIdentifier id)
         {
-            return new DeviceRegistryAssetEndpointProfileResource(Client, id);
+            return new AssetEndpointProfileResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistryBillingContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="BillingContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistryBillingContainerResource"/> object. </returns>
-        public virtual DeviceRegistryBillingContainerResource GetDeviceRegistryBillingContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="BillingContainerResource"/> object. </returns>
+        public virtual BillingContainerResource GetBillingContainerResource(ResourceIdentifier id)
         {
-            return new DeviceRegistryBillingContainerResource(Client, id);
+            return new BillingContainerResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistryNamespaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NamespaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistryNamespaceResource"/> object. </returns>
-        public virtual DeviceRegistryNamespaceResource GetDeviceRegistryNamespaceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NamespaceResource"/> object. </returns>
+        public virtual NamespaceResource GetNamespaceResource(ResourceIdentifier id)
         {
-            return new DeviceRegistryNamespaceResource(Client, id);
+            return new NamespaceResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CredentialResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -82,60 +82,60 @@ namespace Azure.ResourceManager.DeviceRegistry.Mocking
             return new PolicyResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistryNamespaceAssetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NamespaceAssetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistryNamespaceAssetResource"/> object. </returns>
-        public virtual DeviceRegistryNamespaceAssetResource GetDeviceRegistryNamespaceAssetResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NamespaceAssetResource"/> object. </returns>
+        public virtual NamespaceAssetResource GetNamespaceAssetResource(ResourceIdentifier id)
         {
-            return new DeviceRegistryNamespaceAssetResource(Client, id);
+            return new NamespaceAssetResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistryNamespaceDeviceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NamespaceDeviceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistryNamespaceDeviceResource"/> object. </returns>
-        public virtual DeviceRegistryNamespaceDeviceResource GetDeviceRegistryNamespaceDeviceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NamespaceDeviceResource"/> object. </returns>
+        public virtual NamespaceDeviceResource GetNamespaceDeviceResource(ResourceIdentifier id)
         {
-            return new DeviceRegistryNamespaceDeviceResource(Client, id);
+            return new NamespaceDeviceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistryNamespaceDiscoveredAssetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NamespaceDiscoveredAssetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistryNamespaceDiscoveredAssetResource"/> object. </returns>
-        public virtual DeviceRegistryNamespaceDiscoveredAssetResource GetDeviceRegistryNamespaceDiscoveredAssetResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NamespaceDiscoveredAssetResource"/> object. </returns>
+        public virtual NamespaceDiscoveredAssetResource GetNamespaceDiscoveredAssetResource(ResourceIdentifier id)
         {
-            return new DeviceRegistryNamespaceDiscoveredAssetResource(Client, id);
+            return new NamespaceDiscoveredAssetResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistryNamespaceDiscoveredDeviceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NamespaceDiscoveredDeviceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistryNamespaceDiscoveredDeviceResource"/> object. </returns>
-        public virtual DeviceRegistryNamespaceDiscoveredDeviceResource GetDeviceRegistryNamespaceDiscoveredDeviceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NamespaceDiscoveredDeviceResource"/> object. </returns>
+        public virtual NamespaceDiscoveredDeviceResource GetNamespaceDiscoveredDeviceResource(ResourceIdentifier id)
         {
-            return new DeviceRegistryNamespaceDiscoveredDeviceResource(Client, id);
+            return new NamespaceDiscoveredDeviceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistrySchemaRegistryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SchemaRegistryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistrySchemaRegistryResource"/> object. </returns>
-        public virtual DeviceRegistrySchemaRegistryResource GetDeviceRegistrySchemaRegistryResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SchemaRegistryResource"/> object. </returns>
+        public virtual SchemaRegistryResource GetSchemaRegistryResource(ResourceIdentifier id)
         {
-            return new DeviceRegistrySchemaRegistryResource(Client, id);
+            return new SchemaRegistryResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistrySchemaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SchemaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistrySchemaResource"/> object. </returns>
-        public virtual DeviceRegistrySchemaResource GetDeviceRegistrySchemaResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SchemaResource"/> object. </returns>
+        public virtual SchemaResource GetSchemaResource(ResourceIdentifier id)
         {
-            return new DeviceRegistrySchemaResource(Client, id);
+            return new SchemaResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeviceRegistrySchemaVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SchemaVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeviceRegistrySchemaVersionResource"/> object. </returns>
-        public virtual DeviceRegistrySchemaVersionResource GetDeviceRegistrySchemaVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SchemaVersionResource"/> object. </returns>
+        public virtual SchemaVersionResource GetSchemaVersionResource(ResourceIdentifier id)
         {
-            return new DeviceRegistrySchemaVersionResource(Client, id);
+            return new SchemaVersionResource(Client, id);
         }
     }
 }

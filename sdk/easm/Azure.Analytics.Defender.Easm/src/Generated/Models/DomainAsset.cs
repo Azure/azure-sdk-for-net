@@ -34,7 +34,7 @@ namespace Azure.Analytics.Defender.Easm
             RegistrarExpiresAt = new ChangeTrackingList<ObservedLong>();
             SoaRecords = new ChangeTrackingList<SoaRecord>();
             RegistrarNames = new ChangeTrackingList<ObservedString>();
-            Sources = new ChangeTrackingList<SourceDetails>();
+            Sources = new ChangeTrackingList<Source>();
             ParkedDomain = new ChangeTrackingList<ObservedBoolean>();
             RegistrantNames = new ChangeTrackingList<ObservedString>();
             AdminNames = new ChangeTrackingList<ObservedString>();
@@ -79,7 +79,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="adminPhones"></param>
         /// <param name="technicalPhones"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DomainAsset(string domain, long? whoisId, IList<ObservedInteger> registrarIanaIds, IList<ObservedString> registrantContacts, IList<ObservedString> registrantOrgs, IList<ObservedString> adminContacts, IList<ObservedString> technicalContacts, IList<AlexaInfo> alexaInfos, IList<ObservedString> nameServers, IList<ObservedString> mailServers, IList<ObservedString> whoisServers, IList<ObservedString> domainStatuses, IList<ObservedLong> registrarCreatedAt, IList<ObservedLong> registrarUpdatedAt, IList<ObservedLong> registrarExpiresAt, IList<SoaRecord> soaRecords, DateTimeOffset? detailedFromWhoisOn, IList<ObservedString> registrarNames, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<ObservedBoolean> parkedDomain, IList<ObservedString> registrantNames, IList<ObservedString> adminNames, IList<ObservedString> technicalNames, IList<ObservedString> adminOrgs, IList<ObservedString> technicalOrgs, IList<ObservedString> registrantPhones, IList<ObservedString> adminPhones, IList<ObservedString> technicalPhones, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DomainAsset(string domain, long? whoisId, IList<ObservedInteger> registrarIanaIds, IList<ObservedString> registrantContacts, IList<ObservedString> registrantOrgs, IList<ObservedString> adminContacts, IList<ObservedString> technicalContacts, IList<AlexaInfo> alexaInfos, IList<ObservedString> nameServers, IList<ObservedString> mailServers, IList<ObservedString> whoisServers, IList<ObservedString> domainStatuses, IList<ObservedLong> registrarCreatedAt, IList<ObservedLong> registrarUpdatedAt, IList<ObservedLong> registrarExpiresAt, IList<SoaRecord> soaRecords, DateTimeOffset? detailedFromWhoisOn, IList<ObservedString> registrarNames, IList<Source> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<ObservedBoolean> parkedDomain, IList<ObservedString> registrantNames, IList<ObservedString> adminNames, IList<ObservedString> technicalNames, IList<ObservedString> adminOrgs, IList<ObservedString> technicalOrgs, IList<ObservedString> registrantPhones, IList<ObservedString> adminPhones, IList<ObservedString> technicalPhones, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Domain = domain;
             WhoisId = whoisId;
@@ -170,7 +170,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedString> RegistrarNames { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
 
         /// <summary> Gets the FirstSeen. </summary>
         public DateTimeOffset? FirstSeen { get; }

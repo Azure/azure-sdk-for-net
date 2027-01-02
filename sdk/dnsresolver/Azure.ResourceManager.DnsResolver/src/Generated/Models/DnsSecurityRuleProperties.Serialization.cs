@@ -8,10 +8,8 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
 using Azure.ResourceManager.DnsResolver;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -89,14 +87,9 @@ namespace Azure.ResourceManager.DnsResolver.Models
             {
                 writer.WritePropertyName("dnsResolverDomainLists"u8);
                 writer.WriteStartArray();
-                foreach (WritableSubResource item in DnsResolverDomainLists)
+                foreach (SubResource item in DnsResolverDomainLists)
                 {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    ((IJsonModel<WritableSubResource>)item).Write(writer, options);
+                    writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -164,10 +157,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             int priority = default;
             DnsSecurityRuleAction action = default;
-            IList<WritableSubResource> dnsResolverDomainLists = default;
+            IList<SubResource> dnsResolverDomainLists = default;
             IList<ManagedDomainList> managedDomainLists = default;
             DnsSecurityRuleState? dnsSecurityRuleState = default;
-            DnsResolverProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -187,17 +180,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    List<WritableSubResource> array = new List<WritableSubResource>();
+                    List<SubResource> array = new List<SubResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(ModelReaderWriter.Read<WritableSubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerDnsResolverContext.Default));
-                        }
+                        array.Add(SubResource.DeserializeSubResource(item, options));
                     }
                     dnsResolverDomainLists = array;
                     continue;
@@ -231,7 +217,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    provisioningState = new DnsResolverProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -242,7 +228,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
             return new DnsSecurityRuleProperties(
                 priority,
                 action,
-                dnsResolverDomainLists ?? new ChangeTrackingList<WritableSubResource>(),
+                dnsResolverDomainLists ?? new ChangeTrackingList<SubResource>(),
                 managedDomainLists ?? new ChangeTrackingList<ManagedDomainList>(),
                 dnsSecurityRuleState,
                 provisioningState,

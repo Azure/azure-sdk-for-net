@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="certificate"> The certificate configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PolicyProperties(DeviceRegistryProvisioningState? provisioningState, CertificateConfiguration certificate, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PolicyProperties(ProvisioningState? provisioningState, CertificateConfiguration certificate, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Certificate = certificate;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> The status of the last operation. </summary>
-        public DeviceRegistryProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The certificate configuration. </summary>
         public CertificateConfiguration Certificate { get; set; }

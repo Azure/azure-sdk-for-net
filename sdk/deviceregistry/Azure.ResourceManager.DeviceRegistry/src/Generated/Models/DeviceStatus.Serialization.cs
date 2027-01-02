@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             {
                 return null;
             }
-            DeviceRegistryStatusConfig config = default;
+            StatusConfig config = default;
             DeviceStatusEndpoints endpoints = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    config = DeviceRegistryStatusConfig.DeserializeDeviceRegistryStatusConfig(prop.Value, options);
+                    config = StatusConfig.DeserializeStatusConfig(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("endpoints"u8))

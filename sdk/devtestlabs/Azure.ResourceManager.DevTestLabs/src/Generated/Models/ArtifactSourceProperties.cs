@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArtifactSourceProperties(string displayName, Uri uri, DevTestLabSourceControlType? sourceType, string folderPath, string armTemplateFolderPath, string branchRef, string securityToken, DevTestLabEnableStatus? status, DateTimeOffset? createdOn, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ArtifactSourceProperties(string displayName, string uri, SourceControlType? sourceType, string folderPath, string armTemplateFolderPath, string branchRef, string securityToken, EnableStatus? status, DateTimeOffset? createdOn, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             Uri = uri;
@@ -54,10 +54,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string DisplayName { get; set; }
 
         /// <summary> The artifact source's URI. </summary>
-        public Uri Uri { get; set; }
+        public string Uri { get; set; }
 
         /// <summary> The artifact source's type. </summary>
-        public DevTestLabSourceControlType? SourceType { get; set; }
+        public SourceControlType? SourceType { get; set; }
 
         /// <summary> The folder containing artifacts. </summary>
         public string FolderPath { get; set; }
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string SecurityToken { get; set; }
 
         /// <summary> Indicates if the artifact source is enabled (values: Enabled, Disabled). </summary>
-        public DevTestLabEnableStatus? Status { get; set; }
+        public EnableStatus? Status { get; set; }
 
         /// <summary> The artifact source's creation date. </summary>
         public DateTimeOffset? CreatedOn { get; }
@@ -81,6 +81,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }

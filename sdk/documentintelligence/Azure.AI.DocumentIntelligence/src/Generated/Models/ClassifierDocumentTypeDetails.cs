@@ -18,26 +18,40 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Initializes a new instance of <see cref="ClassifierDocumentTypeDetails"/>. </summary>
         /// <param name="sourceKind"> Type of training data source. </param>
-        /// <param name="blobSource">
+        /// <param name="azureBlobSource">
         /// Azure Blob Storage location containing the training data for a classifier
         /// document type.  Either azureBlobSource or azureBlobFileListSource must be
         /// specified.
         /// </param>
-        /// <param name="blobFileListSource">
+        /// <param name="azureBlobFileListSource">
         /// Azure Blob Storage file list specifying the training data for a classifier
         /// document type.  Either azureBlobSource or azureBlobFileListSource must be
         /// specified.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ClassifierDocumentTypeDetails(ContentSourceKind? sourceKind, BlobContentSource blobSource, BlobFileListContentSource blobFileListSource, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ClassifierDocumentTypeDetails(ContentSourceKind? sourceKind, AzureBlobContentSource azureBlobSource, AzureBlobFileListContentSource azureBlobFileListSource, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceKind = sourceKind;
-            BlobSource = blobSource;
-            BlobFileListSource = blobFileListSource;
+            AzureBlobSource = azureBlobSource;
+            AzureBlobFileListSource = azureBlobFileListSource;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Type of training data source. </summary>
         public ContentSourceKind? SourceKind { get; set; }
+
+        /// <summary>
+        /// Azure Blob Storage location containing the training data for a classifier
+        /// document type.  Either azureBlobSource or azureBlobFileListSource must be
+        /// specified.
+        /// </summary>
+        public AzureBlobContentSource AzureBlobSource { get; set; }
+
+        /// <summary>
+        /// Azure Blob Storage file list specifying the training data for a classifier
+        /// document type.  Either azureBlobSource or azureBlobFileListSource must be
+        /// specified.
+        /// </summary>
+        public AzureBlobFileListContentSource AzureBlobFileListSource { get; set; }
     }
 }

@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         internal VirtualNetworkLinkSubResourceProperties Properties { get; }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier VirtualNetworkLinkId
+        public string VirtualNetworkLinkId
         {
             get
             {

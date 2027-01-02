@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The request to update subscriptions needed to be monitored by the Dynatrace monitor resource. </param>
-        /// <returns> A new <see cref="Dynatrace.DynatraceMonitoredSubscriptionData"/> instance for mocking. </returns>
-        public static DynatraceMonitoredSubscriptionData DynatraceMonitoredSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DynatraceMonitoredSubscriptionProperties properties = default)
+        /// <returns> A new <see cref="Dynatrace.MonitoredSubscriptionPropertiesData"/> instance for mocking. </returns>
+        public static MonitoredSubscriptionPropertiesData MonitoredSubscriptionPropertiesData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SubscriptionList properties = default)
         {
-            return new DynatraceMonitoredSubscriptionData(
+            return new MonitoredSubscriptionPropertiesData(
                 id,
                 name,
                 resourceType,
@@ -40,12 +40,12 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="operation"> The operation for the patch on the resource. </param>
         /// <param name="monitoredSubscriptionList"> List of subscriptions and the state of the monitoring. </param>
         /// <param name="provisioningState"> Provisioning State of the resource. </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitoredSubscriptionProperties"/> instance for mocking. </returns>
-        public static DynatraceMonitoredSubscriptionProperties DynatraceMonitoredSubscriptionProperties(DynatraceMonitoredSubscriptionOperation? operation = default, IEnumerable<DynatraceMonitoredSubscriptionStatus> monitoredSubscriptionList = default, DynatraceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.SubscriptionList"/> instance for mocking. </returns>
+        public static SubscriptionList SubscriptionList(SubscriptionListOperation? operation = default, IEnumerable<MonitoredSubscription> monitoredSubscriptionList = default, ProvisioningState? provisioningState = default)
         {
-            monitoredSubscriptionList ??= new ChangeTrackingList<DynatraceMonitoredSubscriptionStatus>();
+            monitoredSubscriptionList ??= new ChangeTrackingList<MonitoredSubscription>();
 
-            return new DynatraceMonitoredSubscriptionProperties(operation, (monitoredSubscriptionList ?? new ChangeTrackingList<DynatraceMonitoredSubscriptionStatus>()).ToList(), provisioningState, default);
+            return new SubscriptionList(operation, (monitoredSubscriptionList ?? new ChangeTrackingList<MonitoredSubscription>()).ToList(), provisioningState, default);
         }
 
         /// <summary> The list of subscriptions and it's monitoring status by current Dynatrace monitor. </summary>
@@ -53,20 +53,20 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="status"> The state of monitoring. </param>
         /// <param name="error"> The reason of not monitoring the subscription. </param>
         /// <param name="tagRules"> Properties for the Tag rules resource of a Monitor account. </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitoredSubscriptionStatus"/> instance for mocking. </returns>
-        public static DynatraceMonitoredSubscriptionStatus DynatraceMonitoredSubscriptionStatus(Guid subscriptionId = default, DynatraceMonitoringState? status = default, string error = default, DynatraceTagRuleProperties tagRules = default)
+        /// <returns> A new <see cref="Models.MonitoredSubscription"/> instance for mocking. </returns>
+        public static MonitoredSubscription MonitoredSubscription(string subscriptionId = default, Status? status = default, string error = default, MonitoringTagRulesProperties tagRules = default)
         {
-            return new DynatraceMonitoredSubscriptionStatus(subscriptionId, status, error, tagRules, default);
+            return new MonitoredSubscription(subscriptionId, status, error, tagRules, default);
         }
 
         /// <summary> Properties for the Tag rules resource of a Monitor account. </summary>
         /// <param name="logRules"> Set of rules for sending logs for the Monitor resource. </param>
         /// <param name="metricRules"> Set of rules for sending metrics for the Monitor resource. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <returns> A new <see cref="Models.DynatraceTagRuleProperties"/> instance for mocking. </returns>
-        public static DynatraceTagRuleProperties DynatraceTagRuleProperties(DynatraceMonitorResourceLogRules logRules = default, DynatraceMonitorResourceMetricRules metricRules = default, DynatraceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.MonitoringTagRulesProperties"/> instance for mocking. </returns>
+        public static MonitoringTagRulesProperties MonitoringTagRulesProperties(LogRules logRules = default, MetricRules metricRules = default, ProvisioningState? provisioningState = default)
         {
-            return new DynatraceTagRuleProperties(logRules, metricRules, provisioningState, default);
+            return new MonitoringTagRulesProperties(logRules, metricRules, provisioningState, default);
         }
 
         /// <summary> Set of rules for sending logs for the Monitor resource. </summary>
@@ -77,33 +77,33 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// List of filtering tags to be used for capturing logs. This only takes effect if SendActivityLogs flag is enabled. If empty, all resources will be captured.
         /// If only Exclude action is specified, the rules will apply to the list of all available resources. If Include actions are specified, the rules will only include resources with the associated tags.
         /// </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitorResourceLogRules"/> instance for mocking. </returns>
-        public static DynatraceMonitorResourceLogRules DynatraceMonitorResourceLogRules(AadLogsSendingStatus? sendAadLogs = default, SubscriptionLogsSendingStatus? sendSubscriptionLogs = default, ActivityLogsSendingStatus? sendActivityLogs = default, IEnumerable<DynatraceMonitorResourceFilteringTag> filteringTags = default)
+        /// <returns> A new <see cref="Models.LogRules"/> instance for mocking. </returns>
+        public static LogRules LogRules(SendAadLogsStatus? sendAadLogs = default, SendSubscriptionLogsStatus? sendSubscriptionLogs = default, SendActivityLogsStatus? sendActivityLogs = default, IEnumerable<FilteringTag> filteringTags = default)
         {
-            filteringTags ??= new ChangeTrackingList<DynatraceMonitorResourceFilteringTag>();
+            filteringTags ??= new ChangeTrackingList<FilteringTag>();
 
-            return new DynatraceMonitorResourceLogRules(sendAadLogs, sendSubscriptionLogs, sendActivityLogs, (filteringTags ?? new ChangeTrackingList<DynatraceMonitorResourceFilteringTag>()).ToList(), default);
+            return new LogRules(sendAadLogs, sendSubscriptionLogs, sendActivityLogs, (filteringTags ?? new ChangeTrackingList<FilteringTag>()).ToList(), default);
         }
 
         /// <summary> The definition of a filtering tag. Filtering tags are used for capturing resources and include/exclude them from being monitored. </summary>
         /// <param name="name"> The name (also known as the key) of the tag. </param>
         /// <param name="value"> The value of the tag. </param>
         /// <param name="action"> Valid actions for a filtering tag. Exclusion takes priority over inclusion. </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitorResourceFilteringTag"/> instance for mocking. </returns>
-        public static DynatraceMonitorResourceFilteringTag DynatraceMonitorResourceFilteringTag(string name = default, string value = default, DynatraceMonitorResourceTagAction? action = default)
+        /// <returns> A new <see cref="Models.FilteringTag"/> instance for mocking. </returns>
+        public static FilteringTag FilteringTag(string name = default, string value = default, TagAction? action = default)
         {
-            return new DynatraceMonitorResourceFilteringTag(name, value, action, default);
+            return new FilteringTag(name, value, action, default);
         }
 
         /// <summary> Set of rules for sending metrics for the Monitor resource. </summary>
         /// <param name="sendingMetrics"> Flag specifying if metrics from Azure resources should be sent for the Monitor resource. </param>
         /// <param name="filteringTags"> List of filtering tags to be used for capturing metrics. If empty, all resources will be captured. If only Exclude action is specified, the rules will apply to the list of all available resources. If Include actions are specified, the rules will only include resources with the associated tags. </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitorResourceMetricRules"/> instance for mocking. </returns>
-        public static DynatraceMonitorResourceMetricRules DynatraceMonitorResourceMetricRules(MetricsSendingStatus? sendingMetrics = default, IEnumerable<DynatraceMonitorResourceFilteringTag> filteringTags = default)
+        /// <returns> A new <see cref="Models.MetricRules"/> instance for mocking. </returns>
+        public static MetricRules MetricRules(SendingMetricsStatus? sendingMetrics = default, IEnumerable<FilteringTag> filteringTags = default)
         {
-            filteringTags ??= new ChangeTrackingList<DynatraceMonitorResourceFilteringTag>();
+            filteringTags ??= new ChangeTrackingList<FilteringTag>();
 
-            return new DynatraceMonitorResourceMetricRules(sendingMetrics, (filteringTags ?? new ChangeTrackingList<DynatraceMonitorResourceFilteringTag>()).ToList(), default);
+            return new MetricRules(sendingMetrics, (filteringTags ?? new ChangeTrackingList<FilteringTag>()).ToList(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -113,15 +113,15 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="logRules"> Set of rules for sending logs for the Monitor resource. </param>
         /// <param name="metricRules"> Set of rules for sending metrics for the Monitor resource. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <returns> A new <see cref="Dynatrace.DynatraceTagRuleData"/> instance for mocking. </returns>
-        public static DynatraceTagRuleData DynatraceTagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DynatraceMonitorResourceLogRules logRules = default, DynatraceMonitorResourceMetricRules metricRules = default, DynatraceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Dynatrace.TagRuleData"/> instance for mocking. </returns>
+        public static TagRuleData TagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LogRules logRules = default, MetricRules metricRules = default, ProvisioningState? provisioningState = default)
         {
-            return new DynatraceTagRuleData(
+            return new TagRuleData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                logRules is null && metricRules is null && provisioningState is null ? default : new DynatraceTagRuleProperties(logRules, metricRules, provisioningState, default),
+                logRules is null && metricRules is null && provisioningState is null ? default : new MonitoringTagRulesProperties(logRules, metricRules, provisioningState, default),
                 default);
         }
 
@@ -141,19 +141,19 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="liftrResourcePreference"> The priority of the resource. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="Dynatrace.DynatraceMonitorData"/> instance for mocking. </returns>
-        public static DynatraceMonitorData DynatraceMonitorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DynatraceMonitoringStatus? monitoringStatus = default, DynatraceMonitorMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, MarketplaceSaasAutoRenew? marketplaceSaasAutoRenew = default, DynatraceEnvironmentProperties dynatraceEnvironmentProperties = default, DynatraceMonitorUserInfo userInfo = default, DynatraceBillingPlanInfo planData = default, LiftrResourceCategory? liftrResourceCategory = default, int? liftrResourcePreference = default, DynatraceProvisioningState? provisioningState = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="Dynatrace.MonitorResourceData"/> instance for mocking. </returns>
+        public static MonitorResourceData MonitorResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, MonitoringStatus? monitoringStatus = default, MarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, MarketplaceSaasAutoRenew? marketplaceSaasAutoRenew = default, DynatraceEnvironmentProperties dynatraceEnvironmentProperties = default, UserInfo userInfo = default, PlanData planData = default, LiftrResourceCategories? liftrResourceCategory = default, int? liftrResourcePreference = default, ProvisioningState? provisioningState = default, IdentityProperties identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DynatraceMonitorData(
+            return new MonitorResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                monitoringStatus is null && marketplaceSubscriptionStatus is null && marketplaceSaasAutoRenew is null && dynatraceEnvironmentProperties is null && userInfo is null && planData is null && liftrResourceCategory is null && liftrResourcePreference is null && provisioningState is null ? default : new DynatraceMonitorProperties(
+                monitoringStatus is null && marketplaceSubscriptionStatus is null && marketplaceSaasAutoRenew is null && dynatraceEnvironmentProperties is null && userInfo is null && planData is null && liftrResourceCategory is null && liftrResourcePreference is null && provisioningState is null ? default : new MonitorProperties(
                     monitoringStatus,
                     marketplaceSubscriptionStatus,
                     marketplaceSaasAutoRenew,
@@ -177,27 +177,6 @@ namespace Azure.ResourceManager.Dynatrace.Models
         public static DynatraceEnvironmentProperties DynatraceEnvironmentProperties(string userId = default, DynatraceAccountInfo accountInfo = default, DynatraceEnvironmentInfo environmentInfo = default, DynatraceSingleSignOnProperties singleSignOnProperties = default)
         {
             return new DynatraceEnvironmentProperties(userId, accountInfo, environmentInfo, singleSignOnProperties, default);
-        }
-
-        /// <summary> Dynatrace Account Information. </summary>
-        /// <param name="accountId"> Account Id of the account this environment is linked to. </param>
-        /// <param name="regionId"> Region in which the account is created. </param>
-        /// <param name="companyName"> Name of the customer account / company. </param>
-        /// <returns> A new <see cref="Models.DynatraceAccountInfo"/> instance for mocking. </returns>
-        public static DynatraceAccountInfo DynatraceAccountInfo(string accountId = default, string regionId = default, string companyName = default)
-        {
-            return new DynatraceAccountInfo(accountId, regionId, companyName, default);
-        }
-
-        /// <summary> Dynatrace Environment Information. </summary>
-        /// <param name="environmentId"> Id of the environment created. </param>
-        /// <param name="ingestionKey"> Ingestion key of the environment. </param>
-        /// <param name="logsIngestionEndpoint"> Ingestion endpoint used for sending logs. </param>
-        /// <param name="landingUri"> Landing URL for Dynatrace environment. </param>
-        /// <returns> A new <see cref="Models.DynatraceEnvironmentInfo"/> instance for mocking. </returns>
-        public static DynatraceEnvironmentInfo DynatraceEnvironmentInfo(string environmentId = default, string ingestionKey = default, Uri logsIngestionEndpoint = default, Uri landingUri = default)
-        {
-            return new DynatraceEnvironmentInfo(environmentId, ingestionKey, logsIngestionEndpoint, landingUri, default);
         }
 
         /// <summary> The details of a Dynatrace single sign-on. </summary>
@@ -226,10 +205,10 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="emailAddress"> Email of the user used by Dynatrace for contacting them if needed. </param>
         /// <param name="phoneNumber"> Phone number of the user used by Dynatrace for contacting them if needed. </param>
         /// <param name="country"> Country of the user. </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitorUserInfo"/> instance for mocking. </returns>
-        public static DynatraceMonitorUserInfo DynatraceMonitorUserInfo(string firstName = default, string lastName = default, string emailAddress = default, string phoneNumber = default, string country = default)
+        /// <returns> A new <see cref="Models.UserInfo"/> instance for mocking. </returns>
+        public static UserInfo UserInfo(string firstName = default, string lastName = default, string emailAddress = default, string phoneNumber = default, string country = default)
         {
-            return new DynatraceMonitorUserInfo(
+            return new UserInfo(
                 firstName,
                 lastName,
                 emailAddress,
@@ -243,47 +222,60 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="billingCycle"> different billing cycles like MONTHLY/WEEKLY. this could be enum. </param>
         /// <param name="planDetails"> plan id as published by Dynatrace. </param>
         /// <param name="effectiveOn"> date when plan was applied. </param>
-        /// <returns> A new <see cref="Models.DynatraceBillingPlanInfo"/> instance for mocking. </returns>
-        public static DynatraceBillingPlanInfo DynatraceBillingPlanInfo(string usageType = default, string billingCycle = default, string planDetails = default, DateTimeOffset? effectiveOn = default)
+        /// <returns> A new <see cref="Models.PlanData"/> instance for mocking. </returns>
+        public static PlanData PlanData(string usageType = default, string billingCycle = default, string planDetails = default, DateTimeOffset? effectiveOn = default)
         {
-            return new DynatraceBillingPlanInfo(usageType, billingCycle, planDetails, effectiveOn, default);
+            return new PlanData(usageType, billingCycle, planDetails, effectiveOn, default);
+        }
+
+        /// <summary> The properties of the managed service identities assigned to this resource. </summary>
+        /// <param name="tenantId"> The Active Directory tenant id of the principal. </param>
+        /// <param name="principalId"> The active directory identifier of this principal. </param>
+        /// <param name="type"> The type of managed identity assigned to this resource. </param>
+        /// <param name="userAssignedIdentities"> The identities assigned to this resource by the user. </param>
+        /// <returns> A new <see cref="Models.IdentityProperties"/> instance for mocking. </returns>
+        public static IdentityProperties IdentityProperties(string tenantId = default, string principalId = default, ManagedIdentityType @type = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
+        {
+            userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentity>();
+
+            return new IdentityProperties(tenantId, principalId, @type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
         }
 
         /// <param name="tags"> Resource tags. </param>
         /// <param name="monitorUpdatePlanData"> The new Billing plan information. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitorPatch"/> instance for mocking. </returns>
-        public static DynatraceMonitorPatch DynatraceMonitorPatch(IDictionary<string, string> tags = default, DynatraceBillingPlanInfo monitorUpdatePlanData = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="Models.MonitorResourcePatch"/> instance for mocking. </returns>
+        public static MonitorResourcePatch MonitorResourcePatch(IDictionary<string, string> tags = default, PlanData monitorUpdatePlanData = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DynatraceMonitorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), monitorUpdatePlanData is null ? default : new MonitorUpdateProperties(monitorUpdatePlanData, default), identity, default);
+            return new MonitorResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), monitorUpdatePlanData is null ? default : new MonitorUpdateProperties(monitorUpdatePlanData, default), identity, default);
         }
 
         /// <summary> Request for getting log status for given monitored resource Ids. </summary>
         /// <param name="monitoredResourceIds"> List of azure resource Id of monitored resources for which we get the log status. </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitoredResourceContent"/> instance for mocking. </returns>
-        public static DynatraceMonitoredResourceContent DynatraceMonitoredResourceContent(IEnumerable<string> monitoredResourceIds = default)
+        /// <returns> A new <see cref="Models.LogStatusContent"/> instance for mocking. </returns>
+        public static LogStatusContent LogStatusContent(IEnumerable<string> monitoredResourceIds = default)
         {
             monitoredResourceIds ??= new ChangeTrackingList<string>();
 
-            return new DynatraceMonitoredResourceContent((monitoredResourceIds ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new LogStatusContent((monitoredResourceIds ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Details of resource being monitored by Dynatrace monitor resource. </summary>
         /// <param name="id"> The ARM id of the resource. </param>
-        /// <param name="sendingMetricsStatus"> Flag indicating if resource is sending metrics to Dynatrace. </param>
+        /// <param name="sendingMetrics"> Flag indicating if resource is sending metrics to Dynatrace. </param>
         /// <param name="reasonForMetricsStatus"> Reason for why the resource is sending metrics (or why it is not sending). </param>
-        /// <param name="sendingLogsStatus"> Flag indicating if resource is sending logs to Dynatrace. </param>
+        /// <param name="sendingLogs"> Flag indicating if resource is sending logs to Dynatrace. </param>
         /// <param name="reasonForLogsStatus"> Reason for why the resource is sending logs (or why it is not sending). </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitoredResourceDetails"/> instance for mocking. </returns>
-        public static DynatraceMonitoredResourceDetails DynatraceMonitoredResourceDetails(ResourceIdentifier id = default, MetricsSendingStatus? sendingMetricsStatus = default, string reasonForMetricsStatus = default, LogsSendingStatus? sendingLogsStatus = default, string reasonForLogsStatus = default)
+        /// <returns> A new <see cref="Models.MonitoredResource"/> instance for mocking. </returns>
+        public static MonitoredResource MonitoredResource(string id = default, SendingMetricsStatus? sendingMetrics = default, string reasonForMetricsStatus = default, SendingLogsStatus? sendingLogs = default, string reasonForLogsStatus = default)
         {
-            return new DynatraceMonitoredResourceDetails(
+            return new MonitoredResource(
                 id,
-                sendingMetricsStatus,
+                sendingMetrics,
                 reasonForMetricsStatus,
-                sendingLogsStatus,
+                sendingLogs,
                 reasonForLogsStatus,
                 default);
         }
@@ -291,10 +283,10 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <summary> Response of payload to be passed while installing VM agent. </summary>
         /// <param name="ingestionKey"> Ingestion key of the environment. </param>
         /// <param name="environmentId"> Id of the environment created. </param>
-        /// <returns> A new <see cref="Models.DynatraceVmExtensionPayload"/> instance for mocking. </returns>
-        public static DynatraceVmExtensionPayload DynatraceVmExtensionPayload(string ingestionKey = default, string environmentId = default)
+        /// <returns> A new <see cref="Models.VMExtensionPayload"/> instance for mocking. </returns>
+        public static VMExtensionPayload VMExtensionPayload(string ingestionKey = default, string environmentId = default)
         {
-            return new DynatraceVmExtensionPayload(ingestionKey, environmentId, default);
+            return new VMExtensionPayload(ingestionKey, environmentId, default);
         }
 
         /// <summary> Request for performing Dynatrace agent install/uninstall action through the Azure Dynatrace resource on the provided list of agent resources. </summary>
@@ -308,14 +300,6 @@ namespace Azure.ResourceManager.Dynatrace.Models
             return new ManageAgentInstallationContent((manageAgentInstallationList ?? new ChangeTrackingList<DynatraceManageAgentDetails>()).ToList(), action, default);
         }
 
-        /// <summary> Details of resource that has Dynatrace agent installed through the Azure Dynatrace resource. </summary>
-        /// <param name="id"> The ARM id of the resource to install/uninstall agent. </param>
-        /// <returns> A new <see cref="Models.DynatraceManageAgentDetails"/> instance for mocking. </returns>
-        public static DynatraceManageAgentDetails DynatraceManageAgentDetails(ResourceIdentifier id = default)
-        {
-            return new DynatraceManageAgentDetails(id, default);
-        }
-
         /// <summary> Details of VM Resource having Dynatrace OneAgent installed. </summary>
         /// <param name="resourceId"> Azure VM resource ID. </param>
         /// <param name="version"> Version of the Dynatrace agent installed on the VM. </param>
@@ -326,10 +310,10 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="logModule"> Tells whether log modules are enabled or not. </param>
         /// <param name="hostGroup"> The name of the host group. </param>
         /// <param name="hostName"> The name of the host. </param>
-        /// <returns> A new <see cref="Models.DynatraceMonitorVmInfo"/> instance for mocking. </returns>
-        public static DynatraceMonitorVmInfo DynatraceMonitorVmInfo(ResourceIdentifier resourceId = default, string version = default, DynatraceOneAgentMonitoringType? monitoringType = default, DynatraceOneAgentAutoUpdateSetting? autoUpdateSetting = default, DynatraceOneAgentUpdateStatus? updateStatus = default, DynatraceOneAgentAvailabilityState? availabilityState = default, DynatraceLogModuleState? logModule = default, string hostGroup = default, string hostName = default)
+        /// <returns> A new <see cref="Models.VMInfo"/> instance for mocking. </returns>
+        public static VMInfo VMInfo(string resourceId = default, string version = default, MonitoringType? monitoringType = default, AutoUpdateSetting? autoUpdateSetting = default, UpdateStatus? updateStatus = default, AvailabilityState? availabilityState = default, LogModule? logModule = default, string hostGroup = default, string hostName = default)
         {
-            return new DynatraceMonitorVmInfo(
+            return new VMInfo(
                 resourceId,
                 version,
                 monitoringType,
@@ -344,22 +328,22 @@ namespace Azure.ResourceManager.Dynatrace.Models
 
         /// <summary> Request for getting metric status for given monitored resource Ids. </summary>
         /// <param name="monitoredResourceIds"> List of azure resource Id of monitored resources for which we get the metric status. </param>
-        /// <returns> A new <see cref="Models.DynatraceMetricStatusContent"/> instance for mocking. </returns>
-        public static DynatraceMetricStatusContent DynatraceMetricStatusContent(IEnumerable<string> monitoredResourceIds = default)
+        /// <returns> A new <see cref="Models.MetricStatusContent"/> instance for mocking. </returns>
+        public static MetricStatusContent MetricStatusContent(IEnumerable<string> monitoredResourceIds = default)
         {
             monitoredResourceIds ??= new ChangeTrackingList<string>();
 
-            return new DynatraceMetricStatusContent((monitoredResourceIds ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new MetricStatusContent((monitoredResourceIds ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Response of get metrics status operation. </summary>
         /// <param name="azureResourceIds"> Azure resource IDs. </param>
-        /// <returns> A new <see cref="Models.DynatraceMetricsStatusResult"/> instance for mocking. </returns>
-        public static DynatraceMetricsStatusResult DynatraceMetricsStatusResult(IEnumerable<ResourceIdentifier> azureResourceIds = default)
+        /// <returns> A new <see cref="Models.MetricsStatusResult"/> instance for mocking. </returns>
+        public static MetricsStatusResult MetricsStatusResult(IEnumerable<string> azureResourceIds = default)
         {
-            azureResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
+            azureResourceIds ??= new ChangeTrackingList<string>();
 
-            return new DynatraceMetricsStatusResult((azureResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
+            return new MetricsStatusResult((azureResourceIds ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Details of App Services having Dynatrace OneAgent installed. </summary>
@@ -372,10 +356,10 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="logModule"> Tells whether log modules are enabled or not. </param>
         /// <param name="hostGroup"> The name of the host group. </param>
         /// <param name="hostName"> The name of the host. </param>
-        /// <returns> A new <see cref="Models.DynatraceOneAgentEnabledAppServiceInfo"/> instance for mocking. </returns>
-        public static DynatraceOneAgentEnabledAppServiceInfo DynatraceOneAgentEnabledAppServiceInfo(ResourceIdentifier resourceId = default, string version = default, DynatraceOneAgentMonitoringType? monitoringType = default, DynatraceOneAgentAutoUpdateSetting? autoUpdateSetting = default, DynatraceOneAgentUpdateStatus? updateStatus = default, DynatraceOneAgentAvailabilityState? availabilityState = default, DynatraceLogModuleState? logModule = default, string hostGroup = default, string hostName = default)
+        /// <returns> A new <see cref="Models.AppServiceInfo"/> instance for mocking. </returns>
+        public static AppServiceInfo AppServiceInfo(string resourceId = default, string version = default, MonitoringType? monitoringType = default, AutoUpdateSetting? autoUpdateSetting = default, UpdateStatus? updateStatus = default, AvailabilityState? availabilityState = default, LogModule? logModule = default, string hostGroup = default, string hostName = default)
         {
-            return new DynatraceOneAgentEnabledAppServiceInfo(
+            return new AppServiceInfo(
                 resourceId,
                 version,
                 monitoringType,
@@ -390,18 +374,18 @@ namespace Azure.ResourceManager.Dynatrace.Models
 
         /// <summary> The billing plan properties for the upgrade plan call. </summary>
         /// <param name="planData"> The new Billing plan information. </param>
-        /// <returns> A new <see cref="Models.DynatraceUpgradePlanContent"/> instance for mocking. </returns>
-        public static DynatraceUpgradePlanContent DynatraceUpgradePlanContent(DynatraceBillingPlanInfo planData = default)
+        /// <returns> A new <see cref="Models.UpgradePlanContent"/> instance for mocking. </returns>
+        public static UpgradePlanContent UpgradePlanContent(PlanData planData = default)
         {
-            return new DynatraceUpgradePlanContent(planData, default);
+            return new UpgradePlanContent(planData, default);
         }
 
         /// <summary> Request for getting sso details for a user. </summary>
         /// <param name="userPrincipal"> user principal id of the user. </param>
-        /// <returns> A new <see cref="Models.DynatraceSsoDetailsContent"/> instance for mocking. </returns>
-        public static DynatraceSsoDetailsContent DynatraceSsoDetailsContent(string userPrincipal = default)
+        /// <returns> A new <see cref="Models.SSODetailsContent"/> instance for mocking. </returns>
+        public static SSODetailsContent SSODetailsContent(string userPrincipal = default)
         {
-            return new DynatraceSsoDetailsContent(userPrincipal, default);
+            return new SSODetailsContent(userPrincipal, default);
         }
 
         /// <summary> SSO details from the Dynatrace partner. </summary>
@@ -410,13 +394,13 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="singleSignOnUri"> The login URL specific to this Dynatrace Environment. </param>
         /// <param name="aadDomains"> array of Aad(azure active directory) domains. </param>
         /// <param name="adminUsers"> Array of admin user emails. </param>
-        /// <returns> A new <see cref="Models.DynatraceSsoDetailsResult"/> instance for mocking. </returns>
-        public static DynatraceSsoDetailsResult DynatraceSsoDetailsResult(DynatraceSsoStatus? isSsoEnabled = default, Uri metadataUri = default, Uri singleSignOnUri = default, IEnumerable<string> aadDomains = default, IEnumerable<string> adminUsers = default)
+        /// <returns> A new <see cref="Models.SSODetailsResult"/> instance for mocking. </returns>
+        public static SSODetailsResult SSODetailsResult(SSOStatus? isSsoEnabled = default, string metadataUri = default, string singleSignOnUri = default, IEnumerable<string> aadDomains = default, IEnumerable<string> adminUsers = default)
         {
             aadDomains ??= new ChangeTrackingList<string>();
             adminUsers ??= new ChangeTrackingList<string>();
 
-            return new DynatraceSsoDetailsResult(
+            return new SSODetailsResult(
                 isSsoEnabled,
                 metadataUri,
                 singleSignOnUri,
@@ -443,6 +427,22 @@ namespace Azure.ResourceManager.Dynatrace.Models
         public static LinkableEnvironmentResult LinkableEnvironmentResult(string environmentId = default, string environmentName = default, DynatraceBillingPlanInfo planData = default)
         {
             return new LinkableEnvironmentResult(environmentId, environmentName, planData, default);
+        }
+
+        /// <summary> Request for getting connected resources count for a Marketplace Subscription Id. </summary>
+        /// <param name="marketplaceSubscriptionId"> Marketplace Subscription Id. </param>
+        /// <returns> A new <see cref="Models.MarketplaceSubscriptionIdContent"/> instance for mocking. </returns>
+        public static MarketplaceSubscriptionIdContent MarketplaceSubscriptionIdContent(string marketplaceSubscriptionId = default)
+        {
+            return new MarketplaceSubscriptionIdContent(marketplaceSubscriptionId, default);
+        }
+
+        /// <summary> Response for getting Connected resources for a MP SaaS Resource. </summary>
+        /// <param name="connectedResourcesCount"> Count of the connected resources. </param>
+        /// <returns> A new <see cref="Models.ConnectedResourcesCountResult"/> instance for mocking. </returns>
+        public static ConnectedResourcesCountResult ConnectedResourcesCountResult(long? connectedResourcesCount = default)
+        {
+            return new ConnectedResourcesCountResult(connectedResourcesCount, default);
         }
 
         /// <summary> Request for getting Marketplace SaaS resource details for a tenant Id. </summary>
@@ -473,10 +473,10 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="singleSignOnUri"> The login URL specific to this Dynatrace Environment. </param>
         /// <param name="aadDomains"> array of Aad(azure active directory) domains. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <returns> A new <see cref="Dynatrace.DynatraceSingleSignOnData"/> instance for mocking. </returns>
-        public static DynatraceSingleSignOnData DynatraceSingleSignOnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DynatraceSingleSignOnState? singleSignOnState = default, Guid? enterpriseAppId = default, Uri singleSignOnUri = default, IEnumerable<string> aadDomains = default, DynatraceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Dynatrace.DynatraceSingleSignOnResourceData"/> instance for mocking. </returns>
+        public static DynatraceSingleSignOnResourceData DynatraceSingleSignOnResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DynatraceSingleSignOnState? singleSignOnState = default, Guid? enterpriseAppId = default, Uri singleSignOnUri = default, IEnumerable<string> aadDomains = default, DynatraceProvisioningState? provisioningState = default)
         {
-            return new DynatraceSingleSignOnData(
+            return new DynatraceSingleSignOnResourceData(
                 id,
                 name,
                 resourceType,
@@ -489,6 +489,26 @@ namespace Azure.ResourceManager.Dynatrace.Models
                     provisioningState,
                     default),
                 default);
+        }
+
+        /// <summary> Dynatrace resource can be created or not. </summary>
+        /// <param name="value"> Represents the properties of the resource. </param>
+        /// <param name="nextLink"> The link to the next page of items. </param>
+        /// <returns> A new <see cref="Models.CreateResourceSupportedResult"/> instance for mocking. </returns>
+        public static CreateResourceSupportedResult CreateResourceSupportedResult(IEnumerable<CreateResourceSupportedProperties> value = default, string nextLink = default)
+        {
+            value ??= new ChangeTrackingList<CreateResourceSupportedProperties>();
+
+            return new CreateResourceSupportedResult((value ?? new ChangeTrackingList<CreateResourceSupportedProperties>()).ToList(), nextLink, default);
+        }
+
+        /// <summary> Properties related to the support for creating Dynatrace resources. </summary>
+        /// <param name="name"> The ARM id of the subscription. </param>
+        /// <param name="creationSupported"> Indicates if selected subscription supports Dynatrace resource creation, if not it is already being monitored for the selected organization via multi subscription feature. </param>
+        /// <returns> A new <see cref="Models.CreateResourceSupportedProperties"/> instance for mocking. </returns>
+        public static CreateResourceSupportedProperties CreateResourceSupportedProperties(string name = default, bool? creationSupported = default)
+        {
+            return new CreateResourceSupportedProperties(name, creationSupported, default);
         }
     }
 }

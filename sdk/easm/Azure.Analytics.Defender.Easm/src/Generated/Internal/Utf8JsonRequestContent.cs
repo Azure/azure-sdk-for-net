@@ -30,7 +30,7 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <param name="stream"> The stream containing the data to be written. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public override async Task WriteToAsync(Stream stream, CancellationToken cancellationToken = default)
+        public override async System.Threading.Tasks.Task WriteToAsync(Stream stream, CancellationToken cancellationToken = default)
         {
             await JsonWriter.FlushAsync().ConfigureAwait(false);
             await _content.WriteToAsync(stream, cancellationToken).ConfigureAwait(false);

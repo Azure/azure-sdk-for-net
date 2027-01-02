@@ -21,7 +21,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             TlsVersions = new ChangeTrackingList<string>();
             CipherSuites = new ChangeTrackingList<string>();
-            Sources = new ChangeTrackingList<SourceDetails>();
+            Sources = new ChangeTrackingList<Source>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SslServerConfig"/>. </summary>
@@ -32,7 +32,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="count"></param>
         /// <param name="sources"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SslServerConfig(IList<string> tlsVersions, IList<string> cipherSuites, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<SourceDetails> sources, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SslServerConfig(IList<string> tlsVersions, IList<string> cipherSuites, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<Source> sources, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TlsVersions = tlsVersions;
             CipherSuites = cipherSuites;
@@ -59,6 +59,6 @@ namespace Azure.Analytics.Defender.Easm
         public long? Count { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
     }
 }

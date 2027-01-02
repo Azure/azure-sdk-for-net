@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DevTestLabCustomImageData item in Value)
+            foreach (CustomImageData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabCustomImageData> value = default;
+            IList<CustomImageData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevTestLabCustomImageData> array = new List<DevTestLabCustomImageData>();
+                    List<CustomImageData> array = new List<CustomImageData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabCustomImageData.DeserializeDevTestLabCustomImageData(item, options));
+                        array.Add(CustomImageData.DeserializeCustomImageData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CustomImageList(value ?? new ChangeTrackingList<DevTestLabCustomImageData>(), nextLink, additionalBinaryDataProperties);
+            return new CustomImageList(value ?? new ChangeTrackingList<CustomImageData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

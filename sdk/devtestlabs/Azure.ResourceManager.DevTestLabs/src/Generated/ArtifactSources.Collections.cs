@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevTestLabs
 {
     internal partial class ArtifactSources
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<DevTestLabArtifactSourceData>
+        internal partial class GetAllCollectionResultOfT : Pageable<ArtifactSourceData>
         {
             private readonly ArtifactSources _client;
             private readonly string _subscriptionId;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevTestLabArtifactSourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ArtifactSourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -73,7 +73,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     ArtifactSourceList result = ArtifactSourceList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabArtifactSourceData>.FromValues((IReadOnlyList<DevTestLabArtifactSourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ArtifactSourceData>.FromValues((IReadOnlyList<ArtifactSourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<DevTestLabArtifactSourceData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<ArtifactSourceData>
         {
             private readonly ArtifactSources _client;
             private readonly string _subscriptionId;
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevTestLabArtifactSourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ArtifactSourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevTestLabArtifactSourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ArtifactSourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     ArtifactSourceList result = ArtifactSourceList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabArtifactSourceData>.FromValues((IReadOnlyList<DevTestLabArtifactSourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ArtifactSourceData>.FromValues((IReadOnlyList<ArtifactSourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -141,11 +141,11 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            DevTestLabUserIdentity identity = default;
-            DevTestLabUserSecretStore secretStore = default;
+            UserIdentity identity = default;
+            UserSecretStore secretStore = default;
             DateTimeOffset? createdOn = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    identity = DevTestLabUserIdentity.DeserializeDevTestLabUserIdentity(prop.Value, options);
+                    identity = UserIdentity.DeserializeUserIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("secretStore"u8))
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    secretStore = DevTestLabUserSecretStore.DeserializeDevTestLabUserSecretStore(prop.Value, options);
+                    secretStore = UserSecretStore.DeserializeUserSecretStore(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdDate"u8))
@@ -183,11 +183,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

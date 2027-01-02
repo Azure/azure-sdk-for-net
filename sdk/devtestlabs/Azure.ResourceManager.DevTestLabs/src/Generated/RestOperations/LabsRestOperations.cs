@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.DevTestLabs
             return message;
         }
 
-        internal HttpMessage CreateImportVmRequest(string subscriptionId, string resourceGroupName, string name, RequestContent content, RequestContext context)
+        internal HttpMessage CreateImportVirtualMachineRequest(string subscriptionId, string resourceGroupName, string name, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -350,7 +350,7 @@ namespace Azure.ResourceManager.DevTestLabs
             return message;
         }
 
-        internal HttpMessage CreateGetDevTestLabVhdsRequest(string subscriptionId, string resourceGroupName, string name, RequestContext context)
+        internal HttpMessage CreateGetVhdsRequest(string subscriptionId, string resourceGroupName, string name, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -371,7 +371,7 @@ namespace Azure.ResourceManager.DevTestLabs
             return message;
         }
 
-        internal HttpMessage CreateNextGetDevTestLabVhdsRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string name, RequestContext context)
+        internal HttpMessage CreateNextGetVhdsRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string name, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

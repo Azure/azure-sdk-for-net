@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Dynatrace
 {
     internal partial class Monitors
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<DynatraceMonitorData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<MonitorResourceData>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DynatraceMonitorData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<MonitorResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -56,9 +56,9 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    DynatraceMonitorListResult result = DynatraceMonitorListResult.FromResponse(response);
+                    MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceMonitorData>.FromValues((IReadOnlyList<DynatraceMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<MonitorResourceData>.FromValues((IReadOnlyList<MonitorResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<DynatraceMonitorData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<MonitorResourceData>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DynatraceMonitorData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<MonitorResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DynatraceMonitorData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<MonitorResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    DynatraceMonitorListResult result = DynatraceMonitorListResult.FromResponse(response);
+                    MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceMonitorData>.FromValues((IReadOnlyList<DynatraceMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<MonitorResourceData>.FromValues((IReadOnlyList<MonitorResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetBySubscriptionIdCollectionResultOfT : Pageable<DynatraceMonitorData>
+        internal partial class GetBySubscriptionIdCollectionResultOfT : Pageable<MonitorResourceData>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionIdCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DynatraceMonitorData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<MonitorResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -204,9 +204,9 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    DynatraceMonitorListResult result = DynatraceMonitorListResult.FromResponse(response);
+                    MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceMonitorData>.FromValues((IReadOnlyList<DynatraceMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<MonitorResourceData>.FromValues((IReadOnlyList<MonitorResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetBySubscriptionIdAsyncCollectionResultOfT : AsyncPageable<DynatraceMonitorData>
+        internal partial class GetBySubscriptionIdAsyncCollectionResultOfT : AsyncPageable<MonitorResourceData>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionIdAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DynatraceMonitorData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<MonitorResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DynatraceMonitorData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<MonitorResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -276,9 +276,9 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    DynatraceMonitorListResult result = DynatraceMonitorListResult.FromResponse(response);
+                    MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceMonitorData>.FromValues((IReadOnlyList<DynatraceMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<MonitorResourceData>.FromValues((IReadOnlyList<MonitorResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetMonitoredResourcesCollectionResultOfT : Pageable<DynatraceMonitoredResourceDetails>
+        internal partial class GetMonitoredResourcesCollectionResultOfT : Pageable<MonitoredResource>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -348,7 +348,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetMonitoredResourcesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DynatraceMonitoredResourceDetails>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<MonitoredResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -360,7 +360,7 @@ namespace Azure.ResourceManager.Dynatrace
                     }
                     MonitoredResourceListResult result = MonitoredResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceMonitoredResourceDetails>.FromValues((IReadOnlyList<DynatraceMonitoredResourceDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<MonitoredResource>.FromValues((IReadOnlyList<MonitoredResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -388,7 +388,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetMonitoredResourcesAsyncCollectionResultOfT : AsyncPageable<DynatraceMonitoredResourceDetails>
+        internal partial class GetMonitoredResourcesAsyncCollectionResultOfT : AsyncPageable<MonitoredResource>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -421,7 +421,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetMonitoredResourcesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DynatraceMonitoredResourceDetails>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<MonitoredResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -429,7 +429,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DynatraceMonitoredResourceDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<MonitoredResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.Dynatrace
                     }
                     MonitoredResourceListResult result = MonitoredResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceMonitoredResourceDetails>.FromValues((IReadOnlyList<DynatraceMonitoredResourceDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<MonitoredResource>.FromValues((IReadOnlyList<MonitoredResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetHostsCollectionResultOfT : Pageable<DynatraceMonitorVmInfo>
+        internal partial class GetHostsCollectionResultOfT : Pageable<VMInfo>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -508,7 +508,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetHostsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DynatraceMonitorVmInfo>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<VMInfo>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -518,9 +518,9 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    VmHostsListResult result = VmHostsListResult.FromResponse(response);
+                    VMHostsListResult result = VMHostsListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceMonitorVmInfo>.FromValues((IReadOnlyList<DynatraceMonitorVmInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<VMInfo>.FromValues((IReadOnlyList<VMInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -548,7 +548,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetHostsAsyncCollectionResultOfT : AsyncPageable<DynatraceMonitorVmInfo>
+        internal partial class GetHostsAsyncCollectionResultOfT : AsyncPageable<VMInfo>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -578,7 +578,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetHostsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DynatraceMonitorVmInfo>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<VMInfo>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -586,7 +586,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DynatraceMonitorVmInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<VMInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -596,9 +596,9 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    VmHostsListResult result = VmHostsListResult.FromResponse(response);
+                    VMHostsListResult result = VMHostsListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceMonitorVmInfo>.FromValues((IReadOnlyList<DynatraceMonitorVmInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<VMInfo>.FromValues((IReadOnlyList<VMInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -635,7 +635,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetAppServicesCollectionResultOfT : Pageable<DynatraceOneAgentEnabledAppServiceInfo>
+        internal partial class GetAppServicesCollectionResultOfT : Pageable<AppServiceInfo>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -665,7 +665,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAppServicesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DynatraceOneAgentEnabledAppServiceInfo>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<AppServiceInfo>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -677,7 +677,7 @@ namespace Azure.ResourceManager.Dynatrace
                     }
                     AppServiceListResult result = AppServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceOneAgentEnabledAppServiceInfo>.FromValues((IReadOnlyList<DynatraceOneAgentEnabledAppServiceInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AppServiceInfo>.FromValues((IReadOnlyList<AppServiceInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -705,7 +705,7 @@ namespace Azure.ResourceManager.Dynatrace
             }
         }
 
-        internal partial class GetAppServicesAsyncCollectionResultOfT : AsyncPageable<DynatraceOneAgentEnabledAppServiceInfo>
+        internal partial class GetAppServicesAsyncCollectionResultOfT : AsyncPageable<AppServiceInfo>
         {
             private readonly Monitors _client;
             private readonly Guid _subscriptionId;
@@ -735,7 +735,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAppServicesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DynatraceOneAgentEnabledAppServiceInfo>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<AppServiceInfo>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -743,7 +743,7 @@ namespace Azure.ResourceManager.Dynatrace
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DynatraceOneAgentEnabledAppServiceInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<AppServiceInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -755,7 +755,7 @@ namespace Azure.ResourceManager.Dynatrace
                     }
                     AppServiceListResult result = AppServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DynatraceOneAgentEnabledAppServiceInfo>.FromValues((IReadOnlyList<DynatraceOneAgentEnabledAppServiceInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AppServiceInfo>.FromValues((IReadOnlyList<AppServiceInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

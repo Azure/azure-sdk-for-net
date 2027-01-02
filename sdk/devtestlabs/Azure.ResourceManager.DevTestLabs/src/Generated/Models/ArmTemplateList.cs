@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary> Initializes a new instance of <see cref="ArmTemplateList"/>. </summary>
         /// <param name="value"> The ArmTemplate items on this page. </param>
-        internal ArmTemplateList(IEnumerable<DevTestLabArmTemplateData> value)
+        internal ArmTemplateList(IEnumerable<ArmTemplateData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="value"> The ArmTemplate items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArmTemplateList(IList<DevTestLabArmTemplateData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ArmTemplateList(IList<ArmTemplateData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The ArmTemplate items on this page. </summary>
-        public IList<DevTestLabArmTemplateData> Value { get; }
+        public IList<ArmTemplateData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

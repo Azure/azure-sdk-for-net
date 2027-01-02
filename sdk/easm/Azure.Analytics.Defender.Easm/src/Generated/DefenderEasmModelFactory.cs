@@ -143,14 +143,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="technicalPhones"></param>
         /// <param name="detailedFromWhoisOn"></param>
         /// <returns> A new <see cref="Easm.AsAsset"/> instance for mocking. </returns>
-        public static AsAsset AsAsset(long? asn = default, IEnumerable<ObservedString> asNames = default, IEnumerable<ObservedString> orgNames = default, IEnumerable<ObservedString> orgIds = default, IEnumerable<ObservedString> countries = default, IEnumerable<ObservedString> registries = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ObservedLong> registrarCreatedAt = default, IEnumerable<ObservedLong> registrarUpdatedAt = default, IEnumerable<ObservedString> registrantContacts = default, IEnumerable<ObservedString> adminContacts = default, IEnumerable<ObservedString> technicalContacts = default, IEnumerable<ObservedString> registrarNames = default, IEnumerable<ObservedString> registrantNames = default, IEnumerable<ObservedString> adminNames = default, IEnumerable<ObservedString> technicalNames = default, IEnumerable<ObservedString> adminOrgs = default, IEnumerable<ObservedString> technicalOrgs = default, IEnumerable<ObservedString> registrantPhones = default, IEnumerable<ObservedString> adminPhones = default, IEnumerable<ObservedString> technicalPhones = default, DateTimeOffset? detailedFromWhoisOn = default)
+        public static AsAsset AsAsset(long? asn = default, IEnumerable<ObservedString> asNames = default, IEnumerable<ObservedString> orgNames = default, IEnumerable<ObservedString> orgIds = default, IEnumerable<ObservedString> countries = default, IEnumerable<ObservedString> registries = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ObservedLong> registrarCreatedAt = default, IEnumerable<ObservedLong> registrarUpdatedAt = default, IEnumerable<ObservedString> registrantContacts = default, IEnumerable<ObservedString> adminContacts = default, IEnumerable<ObservedString> technicalContacts = default, IEnumerable<ObservedString> registrarNames = default, IEnumerable<ObservedString> registrantNames = default, IEnumerable<ObservedString> adminNames = default, IEnumerable<ObservedString> technicalNames = default, IEnumerable<ObservedString> adminOrgs = default, IEnumerable<ObservedString> technicalOrgs = default, IEnumerable<ObservedString> registrantPhones = default, IEnumerable<ObservedString> adminPhones = default, IEnumerable<ObservedString> technicalPhones = default, DateTimeOffset? detailedFromWhoisOn = default)
         {
             asNames ??= new ChangeTrackingList<ObservedString>();
             orgNames ??= new ChangeTrackingList<ObservedString>();
             orgIds ??= new ChangeTrackingList<ObservedString>();
             countries ??= new ChangeTrackingList<ObservedString>();
             registries ??= new ChangeTrackingList<ObservedString>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
             registrarCreatedAt ??= new ChangeTrackingList<ObservedLong>();
             registrarUpdatedAt ??= new ChangeTrackingList<ObservedLong>();
             registrantContacts ??= new ChangeTrackingList<ObservedString>();
@@ -203,9 +203,9 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="value"></param>
         /// <param name="sources"></param>
         /// <returns> A new <see cref="Easm.ObservedString"/> instance for mocking. </returns>
-        public static ObservedString ObservedString(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, string value = default, IEnumerable<SourceDetails> sources = default)
+        public static ObservedString ObservedString(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, string value = default, IEnumerable<Source> sources = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new ObservedString(
                 firstSeen,
@@ -217,17 +217,17 @@ namespace Azure.Analytics.Defender.Easm
                 sources.ToList());
         }
 
-        /// <summary> The SourceDetails. </summary>
-        /// <param name="sourceName"></param>
+        /// <summary> The Source. </summary>
+        /// <param name="sourceProperty"></param>
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
         /// <param name="reason"></param>
-        /// <returns> A new <see cref="Easm.SourceDetails"/> instance for mocking. </returns>
-        public static SourceDetails SourceDetails(string sourceName = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, string reason = default)
+        /// <returns> A new <see cref="Easm.Source"/> instance for mocking. </returns>
+        public static Source Source(string sourceProperty = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, string reason = default)
         {
-            return new SourceDetails(
-                sourceName,
+            return new Source(
+                sourceProperty,
                 firstSeen,
                 lastSeen,
                 count,
@@ -254,9 +254,9 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="value"></param>
         /// <param name="sources"></param>
         /// <returns> A new <see cref="Easm.ObservedLong"/> instance for mocking. </returns>
-        public static ObservedLong ObservedLong(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, long? value = default, IEnumerable<SourceDetails> sources = default)
+        public static ObservedLong ObservedLong(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, long? value = default, IEnumerable<Source> sources = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new ObservedLong(
                 firstSeen,
@@ -324,11 +324,11 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
         /// <returns> A new <see cref="Easm.ContactAsset"/> instance for mocking. </returns>
-        public static ContactAsset ContactAsset(string email = default, IEnumerable<ObservedString> names = default, IEnumerable<ObservedString> organizations = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default)
+        public static ContactAsset ContactAsset(string email = default, IEnumerable<ObservedString> names = default, IEnumerable<ObservedString> organizations = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default)
         {
             names ??= new ChangeTrackingList<ObservedString>();
             organizations ??= new ChangeTrackingList<ObservedString>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new ContactAsset(
                 additionalBinaryDataProperties: null,
@@ -414,7 +414,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="adminPhones"></param>
         /// <param name="technicalPhones"></param>
         /// <returns> A new <see cref="Easm.DomainAsset"/> instance for mocking. </returns>
-        public static DomainAsset DomainAsset(string domain = default, long? whoisId = default, IEnumerable<ObservedInteger> registrarIanaIds = default, IEnumerable<ObservedString> registrantContacts = default, IEnumerable<ObservedString> registrantOrgs = default, IEnumerable<ObservedString> adminContacts = default, IEnumerable<ObservedString> technicalContacts = default, IEnumerable<AlexaInfo> alexaInfos = default, IEnumerable<ObservedString> nameServers = default, IEnumerable<ObservedString> mailServers = default, IEnumerable<ObservedString> whoisServers = default, IEnumerable<ObservedString> domainStatuses = default, IEnumerable<ObservedLong> registrarCreatedAt = default, IEnumerable<ObservedLong> registrarUpdatedAt = default, IEnumerable<ObservedLong> registrarExpiresAt = default, IEnumerable<SoaRecord> soaRecords = default, DateTimeOffset? detailedFromWhoisOn = default, IEnumerable<ObservedString> registrarNames = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ObservedBoolean> parkedDomain = default, IEnumerable<ObservedString> registrantNames = default, IEnumerable<ObservedString> adminNames = default, IEnumerable<ObservedString> technicalNames = default, IEnumerable<ObservedString> adminOrgs = default, IEnumerable<ObservedString> technicalOrgs = default, IEnumerable<ObservedString> registrantPhones = default, IEnumerable<ObservedString> adminPhones = default, IEnumerable<ObservedString> technicalPhones = default)
+        public static DomainAsset DomainAsset(string domain = default, long? whoisId = default, IEnumerable<ObservedInteger> registrarIanaIds = default, IEnumerable<ObservedString> registrantContacts = default, IEnumerable<ObservedString> registrantOrgs = default, IEnumerable<ObservedString> adminContacts = default, IEnumerable<ObservedString> technicalContacts = default, IEnumerable<AlexaInfo> alexaInfos = default, IEnumerable<ObservedString> nameServers = default, IEnumerable<ObservedString> mailServers = default, IEnumerable<ObservedString> whoisServers = default, IEnumerable<ObservedString> domainStatuses = default, IEnumerable<ObservedLong> registrarCreatedAt = default, IEnumerable<ObservedLong> registrarUpdatedAt = default, IEnumerable<ObservedLong> registrarExpiresAt = default, IEnumerable<SoaRecord> soaRecords = default, DateTimeOffset? detailedFromWhoisOn = default, IEnumerable<ObservedString> registrarNames = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ObservedBoolean> parkedDomain = default, IEnumerable<ObservedString> registrantNames = default, IEnumerable<ObservedString> adminNames = default, IEnumerable<ObservedString> technicalNames = default, IEnumerable<ObservedString> adminOrgs = default, IEnumerable<ObservedString> technicalOrgs = default, IEnumerable<ObservedString> registrantPhones = default, IEnumerable<ObservedString> adminPhones = default, IEnumerable<ObservedString> technicalPhones = default)
         {
             registrarIanaIds ??= new ChangeTrackingList<ObservedInteger>();
             registrantContacts ??= new ChangeTrackingList<ObservedString>();
@@ -431,7 +431,7 @@ namespace Azure.Analytics.Defender.Easm
             registrarExpiresAt ??= new ChangeTrackingList<ObservedLong>();
             soaRecords ??= new ChangeTrackingList<SoaRecord>();
             registrarNames ??= new ChangeTrackingList<ObservedString>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
             parkedDomain ??= new ChangeTrackingList<ObservedBoolean>();
             registrantNames ??= new ChangeTrackingList<ObservedString>();
             adminNames ??= new ChangeTrackingList<ObservedString>();
@@ -485,9 +485,9 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="value"></param>
         /// <param name="sources"></param>
         /// <returns> A new <see cref="Easm.ObservedInteger"/> instance for mocking. </returns>
-        public static ObservedInteger ObservedInteger(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, int? value = default, IEnumerable<SourceDetails> sources = default)
+        public static ObservedInteger ObservedInteger(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, int? value = default, IEnumerable<Source> sources = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new ObservedInteger(
                 firstSeen,
@@ -549,9 +549,9 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="value"></param>
         /// <param name="sources"></param>
         /// <returns> A new <see cref="Easm.ObservedBoolean"/> instance for mocking. </returns>
-        public static ObservedBoolean ObservedBoolean(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, bool? value = default, IEnumerable<SourceDetails> sources = default)
+        public static ObservedBoolean ObservedBoolean(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, bool? value = default, IEnumerable<Source> sources = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new ObservedBoolean(
                 firstSeen,
@@ -638,20 +638,20 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
         /// <returns> A new <see cref="Easm.HostAsset"/> instance for mocking. </returns>
-        public static HostAsset HostAsset(string host = default, string domain = default, IEnumerable<ObservedString> ipAddresses = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<ObservedHeader> headers = default, IEnumerable<AttributeDetails> attributes = default, IEnumerable<CookieDetails> cookies = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<ObservedString> parentHosts = default, IEnumerable<ObservedString> childHosts = default, HostCore hostCore = default, IEnumerable<AssetService> services = default, IEnumerable<ObservedString> cnames = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ResourceUri> resourceUrls = default, IEnumerable<ScanMetadata> scanMetadata = default, IEnumerable<ObservedLong> asns = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<ObservedString> responseBodies = default, DomainAsset domainAsset = default, IEnumerable<ObservedBoolean> nsRecord = default, IEnumerable<ObservedBoolean> mxRecord = default, IEnumerable<ObservedBoolean> webserver = default, IEnumerable<ObservedLocation> location = default, IEnumerable<ObservedBoolean> nxdomain = default, IEnumerable<SslServerConfig> sslServerConfig = default, IEnumerable<ObservedBoolean> isWildcard = default, IEnumerable<BannerDetails> banners = default, IEnumerable<ObservedBoolean> ipv4 = default, IEnumerable<ObservedBoolean> ipv6 = default)
+        public static HostAsset HostAsset(string host = default, string domain = default, IEnumerable<ObservedString> ipAddresses = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<ObservedHeader> headers = default, IEnumerable<Attribute> attributes = default, IEnumerable<Cookie> cookies = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<ObservedString> parentHosts = default, IEnumerable<ObservedString> childHosts = default, HostCore hostCore = default, IEnumerable<Service> services = default, IEnumerable<ObservedString> cnames = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ResourceUrl> resourceUrls = default, IEnumerable<ScanMetadata> scanMetadata = default, IEnumerable<ObservedLong> asns = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<ObservedString> responseBodies = default, DomainAsset domainAsset = default, IEnumerable<ObservedBoolean> nsRecord = default, IEnumerable<ObservedBoolean> mxRecord = default, IEnumerable<ObservedBoolean> webserver = default, IEnumerable<ObservedLocation> location = default, IEnumerable<ObservedBoolean> nxdomain = default, IEnumerable<SslServerConfig> sslServerConfig = default, IEnumerable<ObservedBoolean> isWildcard = default, IEnumerable<Banner> banners = default, IEnumerable<ObservedBoolean> ipv4 = default, IEnumerable<ObservedBoolean> ipv6 = default)
         {
             ipAddresses ??= new ChangeTrackingList<ObservedString>();
             webComponents ??= new ChangeTrackingList<WebComponent>();
             headers ??= new ChangeTrackingList<ObservedHeader>();
-            attributes ??= new ChangeTrackingList<AttributeDetails>();
-            cookies ??= new ChangeTrackingList<CookieDetails>();
+            attributes ??= new ChangeTrackingList<Attribute>();
+            cookies ??= new ChangeTrackingList<Cookie>();
             sslCerts ??= new ChangeTrackingList<SslCertAsset>();
             parentHosts ??= new ChangeTrackingList<ObservedString>();
             childHosts ??= new ChangeTrackingList<ObservedString>();
-            services ??= new ChangeTrackingList<AssetService>();
+            services ??= new ChangeTrackingList<Service>();
             cnames ??= new ChangeTrackingList<ObservedString>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
-            resourceUrls ??= new ChangeTrackingList<ResourceUri>();
+            sources ??= new ChangeTrackingList<Source>();
+            resourceUrls ??= new ChangeTrackingList<ResourceUrl>();
             scanMetadata ??= new ChangeTrackingList<ScanMetadata>();
             asns ??= new ChangeTrackingList<ObservedLong>();
             ipBlocks ??= new ChangeTrackingList<IPBlock>();
@@ -663,7 +663,7 @@ namespace Azure.Analytics.Defender.Easm
             nxdomain ??= new ChangeTrackingList<ObservedBoolean>();
             sslServerConfig ??= new ChangeTrackingList<SslServerConfig>();
             isWildcard ??= new ChangeTrackingList<ObservedBoolean>();
-            banners ??= new ChangeTrackingList<BannerDetails>();
+            banners ??= new ChangeTrackingList<Banner>();
             ipv4 ??= new ChangeTrackingList<ObservedBoolean>();
             ipv6 ??= new ChangeTrackingList<ObservedBoolean>();
 
@@ -719,12 +719,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="sources"></param>
         /// <param name="service"></param>
         /// <returns> A new <see cref="Easm.WebComponent"/> instance for mocking. </returns>
-        public static WebComponent WebComponent(string name = default, string @type = default, string version = default, IEnumerable<string> ruleId = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<CveDetails> cve = default, long? endOfLife = default, bool? recent = default, IEnumerable<PortDetails> ports = default, IEnumerable<SourceDetails> sources = default, string service = default)
+        public static WebComponent WebComponent(string name = default, string @type = default, string version = default, IEnumerable<string> ruleId = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<Cve> cve = default, long? endOfLife = default, bool? recent = default, IEnumerable<Port> ports = default, IEnumerable<Source> sources = default, string service = default)
         {
             ruleId ??= new ChangeTrackingList<string>();
-            cve ??= new ChangeTrackingList<CveDetails>();
-            ports ??= new ChangeTrackingList<PortDetails>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            cve ??= new ChangeTrackingList<Cve>();
+            ports ??= new ChangeTrackingList<Port>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new WebComponent(
                 name,
@@ -743,15 +743,15 @@ namespace Azure.Analytics.Defender.Easm
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The CveDetails. </summary>
+        /// <summary> The Cve. </summary>
         /// <param name="name"></param>
         /// <param name="cweId"></param>
         /// <param name="cvssScore"></param>
         /// <param name="cvss3Summary"></param>
-        /// <returns> A new <see cref="Easm.CveDetails"/> instance for mocking. </returns>
-        public static CveDetails CveDetails(string name = default, string cweId = default, float? cvssScore = default, Cvss3Summary cvss3Summary = default)
+        /// <returns> A new <see cref="Easm.Cve"/> instance for mocking. </returns>
+        public static Cve Cve(string name = default, string cweId = default, float? cvssScore = default, Cvss3Summary cvss3Summary = default)
         {
-            return new CveDetails(name, cweId, cvssScore, cvss3Summary, additionalBinaryDataProperties: null);
+            return new Cve(name, cweId, cvssScore, cvss3Summary, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The Cvss3Summary. </summary>
@@ -796,15 +796,15 @@ namespace Azure.Analytics.Defender.Easm
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The PortDetails. </summary>
-        /// <param name="portName"></param>
+        /// <summary> The Port. </summary>
+        /// <param name="portProperty"></param>
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
-        /// <returns> A new <see cref="Easm.PortDetails"/> instance for mocking. </returns>
-        public static PortDetails PortDetails(int? portName = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default)
+        /// <returns> A new <see cref="Easm.Port"/> instance for mocking. </returns>
+        public static Port Port(int? portProperty = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default)
         {
-            return new PortDetails(portName, firstSeen, lastSeen, count, additionalBinaryDataProperties: null);
+            return new Port(portProperty, firstSeen, lastSeen, count, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The ObservedHeader. </summary>
@@ -827,7 +827,7 @@ namespace Azure.Analytics.Defender.Easm
                 headerValue);
         }
 
-        /// <summary> The AttributeDetails. </summary>
+        /// <summary> The Attribute. </summary>
         /// <param name="attributeType"></param>
         /// <param name="attributeValue"></param>
         /// <param name="sources"></param>
@@ -835,12 +835,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
         /// <param name="recent"></param>
-        /// <returns> A new <see cref="Easm.AttributeDetails"/> instance for mocking. </returns>
-        public static AttributeDetails AttributeDetails(string attributeType = default, string attributeValue = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default)
+        /// <returns> A new <see cref="Easm.Attribute"/> instance for mocking. </returns>
+        public static Attribute Attribute(string attributeType = default, string attributeValue = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
-            return new AttributeDetails(
+            return new Attribute(
                 attributeType,
                 attributeValue,
                 sources.ToList(),
@@ -851,7 +851,7 @@ namespace Azure.Analytics.Defender.Easm
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The CookieDetails. </summary>
+        /// <summary> The Cookie. </summary>
         /// <param name="cookieName"></param>
         /// <param name="cookieDomain"></param>
         /// <param name="firstSeen"></param>
@@ -859,10 +859,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="count"></param>
         /// <param name="recent"></param>
         /// <param name="cookieExpiryOn"></param>
-        /// <returns> A new <see cref="Easm.CookieDetails"/> instance for mocking. </returns>
-        public static CookieDetails CookieDetails(string cookieName = default, string cookieDomain = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, DateTimeOffset? cookieExpiryOn = default)
+        /// <returns> A new <see cref="Easm.Cookie"/> instance for mocking. </returns>
+        public static Cookie Cookie(string cookieName = default, string cookieDomain = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, DateTimeOffset? cookieExpiryOn = default)
         {
-            return new CookieDetails(
+            return new Cookie(
                 cookieName,
                 cookieDomain,
                 firstSeen,
@@ -908,7 +908,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="recent"></param>
         /// <param name="validationType"></param>
         /// <returns> A new <see cref="Easm.SslCertAsset"/> instance for mocking. </returns>
-        public static SslCertAsset SslCertAsset(string sha1 = default, IEnumerable<string> subjectCommonNames = default, IEnumerable<string> organizations = default, IEnumerable<string> organizationalUnits = default, IEnumerable<string> issuerCommonNames = default, string sigAlgName = default, DateTimeOffset? invalidAfter = default, string serialNumber = default, IEnumerable<string> subjectAlternativeNames = default, IEnumerable<string> issuerAlternativeNames = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, DateTimeOffset? invalidBefore = default, int? keySize = default, string keyAlgorithm = default, IEnumerable<string> subjectLocality = default, IEnumerable<string> subjectState = default, IEnumerable<string> subjectCountry = default, IEnumerable<string> issuerLocality = default, IEnumerable<string> issuerState = default, IEnumerable<string> issuerCountry = default, IEnumerable<string> subjectOrganizations = default, IEnumerable<string> subjectOrganizationalUnits = default, IEnumerable<string> issuerOrganizations = default, IEnumerable<string> issuerOrganizationalUnits = default, int? version = default, bool? certificateAuthority = default, bool? selfSigned = default, string sigAlgOid = default, bool? recent = default, SslCertAssetValidationType? validationType = default)
+        public static SslCertAsset SslCertAsset(string sha1 = default, IEnumerable<string> subjectCommonNames = default, IEnumerable<string> organizations = default, IEnumerable<string> organizationalUnits = default, IEnumerable<string> issuerCommonNames = default, string sigAlgName = default, DateTimeOffset? invalidAfter = default, string serialNumber = default, IEnumerable<string> subjectAlternativeNames = default, IEnumerable<string> issuerAlternativeNames = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, DateTimeOffset? invalidBefore = default, int? keySize = default, string keyAlgorithm = default, IEnumerable<string> subjectLocality = default, IEnumerable<string> subjectState = default, IEnumerable<string> subjectCountry = default, IEnumerable<string> issuerLocality = default, IEnumerable<string> issuerState = default, IEnumerable<string> issuerCountry = default, IEnumerable<string> subjectOrganizations = default, IEnumerable<string> subjectOrganizationalUnits = default, IEnumerable<string> issuerOrganizations = default, IEnumerable<string> issuerOrganizationalUnits = default, int? version = default, bool? certificateAuthority = default, bool? selfSigned = default, string sigAlgOid = default, bool? recent = default, SslCertAssetValidationType? validationType = default)
         {
             subjectCommonNames ??= new ChangeTrackingList<string>();
             organizations ??= new ChangeTrackingList<string>();
@@ -916,7 +916,7 @@ namespace Azure.Analytics.Defender.Easm
             issuerCommonNames ??= new ChangeTrackingList<string>();
             subjectAlternativeNames ??= new ChangeTrackingList<string>();
             issuerAlternativeNames ??= new ChangeTrackingList<string>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
             subjectLocality ??= new ChangeTrackingList<string>();
             subjectState ??= new ChangeTrackingList<string>();
             subjectCountry ??= new ChangeTrackingList<string>();
@@ -1049,7 +1049,7 @@ namespace Azure.Analytics.Defender.Easm
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The AssetService. </summary>
+        /// <summary> The Service. </summary>
         /// <param name="scheme"></param>
         /// <param name="port"></param>
         /// <param name="webComponents"></param>
@@ -1061,16 +1061,16 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="count"></param>
         /// <param name="recent"></param>
         /// <param name="portStates"></param>
-        /// <returns> A new <see cref="Easm.AssetService"/> instance for mocking. </returns>
-        public static AssetService AssetService(string scheme = default, int? port = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<ObservedString> exceptions = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, IEnumerable<ObservedPortState> portStates = default)
+        /// <returns> A new <see cref="Easm.Service"/> instance for mocking. </returns>
+        public static Service Service(string scheme = default, int? port = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<ObservedString> exceptions = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, IEnumerable<ObservedPortState> portStates = default)
         {
             webComponents ??= new ChangeTrackingList<WebComponent>();
             sslCerts ??= new ChangeTrackingList<SslCertAsset>();
             exceptions ??= new ChangeTrackingList<ObservedString>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
             portStates ??= new ChangeTrackingList<ObservedPortState>();
 
-            return new AssetService(
+            return new Service(
                 scheme,
                 port,
                 webComponents.ToList(),
@@ -1105,19 +1105,19 @@ namespace Azure.Analytics.Defender.Easm
                 port);
         }
 
-        /// <summary> The ResourceUri. </summary>
+        /// <summary> The ResourceUrl. </summary>
         /// <param name="url"></param>
         /// <param name="resources"></param>
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
         /// <param name="recent"></param>
-        /// <returns> A new <see cref="Easm.ResourceUri"/> instance for mocking. </returns>
-        public static ResourceUri ResourceUri(Uri url = default, IEnumerable<DependentResource> resources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default)
+        /// <returns> A new <see cref="Easm.ResourceUrl"/> instance for mocking. </returns>
+        public static ResourceUrl ResourceUrl(Uri url = default, IEnumerable<DependentResource> resources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default)
         {
             resources ??= new ChangeTrackingList<DependentResource>();
 
-            return new ResourceUri(
+            return new ResourceUrl(
                 url,
                 resources.ToList(),
                 firstSeen,
@@ -1224,19 +1224,19 @@ namespace Azure.Analytics.Defender.Easm
         }
 
         /// <summary> The IPBlock. </summary>
-        /// <param name="ipBlockName"></param>
+        /// <param name="ipBlockProperty"></param>
         /// <param name="sources"></param>
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
         /// <param name="recent"></param>
         /// <returns> A new <see cref="Easm.IPBlock"/> instance for mocking. </returns>
-        public static IPBlock IPBlock(string ipBlockName = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default)
+        public static IPBlock IPBlock(string ipBlockProperty = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new IPBlock(
-                ipBlockName,
+                ipBlockProperty,
                 sources.ToList(),
                 firstSeen,
                 lastSeen,
@@ -1253,9 +1253,9 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="value"></param>
         /// <param name="sources"></param>
         /// <returns> A new <see cref="Easm.ObservedLocation"/> instance for mocking. </returns>
-        public static ObservedLocation ObservedLocation(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, ObservedLocationDetails value = default, IEnumerable<SourceDetails> sources = default)
+        public static ObservedLocation ObservedLocation(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, Location value = default, IEnumerable<Source> sources = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new ObservedLocation(
                 firstSeen,
@@ -1267,7 +1267,7 @@ namespace Azure.Analytics.Defender.Easm
                 sources.ToList());
         }
 
-        /// <summary> The ObservedLocationDetails. </summary>
+        /// <summary> The Location. </summary>
         /// <param name="countryCode"></param>
         /// <param name="countryName"></param>
         /// <param name="region"></param>
@@ -1279,10 +1279,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="longitude"></param>
         /// <param name="dmaCode"></param>
         /// <param name="metroCodeId"></param>
-        /// <returns> A new <see cref="Easm.ObservedLocationDetails"/> instance for mocking. </returns>
-        public static ObservedLocationDetails ObservedLocationDetails(string countryCode = default, string countryName = default, string region = default, string regionName = default, string city = default, int? areaCode = default, string postalCode = default, float? latitude = default, float? longitude = default, int? dmaCode = default, int? metroCodeId = default)
+        /// <returns> A new <see cref="Easm.Location"/> instance for mocking. </returns>
+        public static Location Location(string countryCode = default, string countryName = default, string region = default, string regionName = default, string city = default, int? areaCode = default, string postalCode = default, float? latitude = default, float? longitude = default, int? dmaCode = default, int? metroCodeId = default)
         {
-            return new ObservedLocationDetails(
+            return new Location(
                 countryCode,
                 countryName,
                 region,
@@ -1305,11 +1305,11 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="count"></param>
         /// <param name="sources"></param>
         /// <returns> A new <see cref="Easm.SslServerConfig"/> instance for mocking. </returns>
-        public static SslServerConfig SslServerConfig(IEnumerable<string> tlsVersions = default, IEnumerable<string> cipherSuites = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<SourceDetails> sources = default)
+        public static SslServerConfig SslServerConfig(IEnumerable<string> tlsVersions = default, IEnumerable<string> cipherSuites = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<Source> sources = default)
         {
             tlsVersions ??= new ChangeTrackingList<string>();
             cipherSuites ??= new ChangeTrackingList<string>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new SslServerConfig(
                 tlsVersions.ToList(),
@@ -1321,9 +1321,9 @@ namespace Azure.Analytics.Defender.Easm
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The BannerDetails. </summary>
+        /// <summary> The Banner. </summary>
         /// <param name="port"></param>
-        /// <param name="bannerName"></param>
+        /// <param name="bannerProperty"></param>
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
@@ -1332,14 +1332,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="recent"></param>
         /// <param name="sha256"></param>
         /// <param name="sources"></param>
-        /// <returns> A new <see cref="Easm.BannerDetails"/> instance for mocking. </returns>
-        public static BannerDetails BannerDetails(int? port = default, string bannerName = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, string scanType = default, string bannerMetadata = default, bool? recent = default, string sha256 = default, IEnumerable<SourceDetails> sources = default)
+        /// <returns> A new <see cref="Easm.Banner"/> instance for mocking. </returns>
+        public static Banner Banner(int? port = default, string bannerProperty = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, string scanType = default, string bannerMetadata = default, bool? recent = default, string sha256 = default, IEnumerable<Source> sources = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
-            return new BannerDetails(
+            return new Banner(
                 port,
-                bannerName,
+                bannerProperty,
                 firstSeen,
                 lastSeen,
                 count,
@@ -1418,20 +1418,20 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
         /// <returns> A new <see cref="Easm.IPAddressAsset"/> instance for mocking. </returns>
-        public static IPAddressAsset IPAddressAsset(string ipAddress = default, IEnumerable<ObservedLong> asns = default, IEnumerable<ReputationDetails> reputations = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<ObservedString> netRanges = default, IEnumerable<ObservedHeader> headers = default, IEnumerable<AttributeDetails> attributes = default, IEnumerable<CookieDetails> cookies = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<AssetService> services = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<BannerDetails> banners = default, IEnumerable<ScanMetadata> scanMetadata = default, IEnumerable<ObservedBoolean> nsRecord = default, IEnumerable<ObservedBoolean> mxRecord = default, IEnumerable<ObservedLocation> location = default, IEnumerable<ObservedString> hosts = default, IEnumerable<ObservedBoolean> nxdomain = default, IEnumerable<SslServerConfig> sslServerConfig = default, bool? ipv4 = default, bool? ipv6 = default)
+        public static IPAddressAsset IPAddressAsset(string ipAddress = default, IEnumerable<ObservedLong> asns = default, IEnumerable<Reputation> reputations = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<ObservedString> netRanges = default, IEnumerable<ObservedHeader> headers = default, IEnumerable<Attribute> attributes = default, IEnumerable<Cookie> cookies = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<Service> services = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<Banner> banners = default, IEnumerable<ScanMetadata> scanMetadata = default, IEnumerable<ObservedBoolean> nsRecord = default, IEnumerable<ObservedBoolean> mxRecord = default, IEnumerable<ObservedLocation> location = default, IEnumerable<ObservedString> hosts = default, IEnumerable<ObservedBoolean> nxdomain = default, IEnumerable<SslServerConfig> sslServerConfig = default, bool? ipv4 = default, bool? ipv6 = default)
         {
             asns ??= new ChangeTrackingList<ObservedLong>();
-            reputations ??= new ChangeTrackingList<ReputationDetails>();
+            reputations ??= new ChangeTrackingList<Reputation>();
             webComponents ??= new ChangeTrackingList<WebComponent>();
             netRanges ??= new ChangeTrackingList<ObservedString>();
             headers ??= new ChangeTrackingList<ObservedHeader>();
-            attributes ??= new ChangeTrackingList<AttributeDetails>();
-            cookies ??= new ChangeTrackingList<CookieDetails>();
+            attributes ??= new ChangeTrackingList<Attribute>();
+            cookies ??= new ChangeTrackingList<Cookie>();
             sslCerts ??= new ChangeTrackingList<SslCertAsset>();
-            services ??= new ChangeTrackingList<AssetService>();
+            services ??= new ChangeTrackingList<Service>();
             ipBlocks ??= new ChangeTrackingList<IPBlock>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
-            banners ??= new ChangeTrackingList<BannerDetails>();
+            sources ??= new ChangeTrackingList<Source>();
+            banners ??= new ChangeTrackingList<Banner>();
             scanMetadata ??= new ChangeTrackingList<ScanMetadata>();
             nsRecord ??= new ChangeTrackingList<ObservedBoolean>();
             mxRecord ??= new ChangeTrackingList<ObservedBoolean>();
@@ -1469,7 +1469,7 @@ namespace Azure.Analytics.Defender.Easm
                 ipv6);
         }
 
-        /// <summary> The ReputationDetails. </summary>
+        /// <summary> The Reputation. </summary>
         /// <param name="listName"></param>
         /// <param name="threatType"></param>
         /// <param name="trusted"></param>
@@ -1478,10 +1478,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="lastSeen"></param>
         /// <param name="listUpdatedOn"></param>
         /// <param name="recent"></param>
-        /// <returns> A new <see cref="Easm.ReputationDetails"/> instance for mocking. </returns>
-        public static ReputationDetails ReputationDetails(string listName = default, string threatType = default, bool? trusted = default, string cidr = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, DateTimeOffset? listUpdatedOn = default, bool? recent = default)
+        /// <returns> A new <see cref="Easm.Reputation"/> instance for mocking. </returns>
+        public static Reputation Reputation(string listName = default, string threatType = default, bool? trusted = default, string cidr = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, DateTimeOffset? listUpdatedOn = default, bool? recent = default)
         {
-            return new ReputationDetails(
+            return new Reputation(
                 listName,
                 threatType,
                 trusted,
@@ -1566,7 +1566,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
         /// <returns> A new <see cref="Easm.IPBlockAsset"/> instance for mocking. </returns>
-        public static IPBlockAsset IPBlockAsset(string ipBlock = default, IEnumerable<ObservedLong> asns = default, IEnumerable<ObservedString> bgpPrefixes = default, IEnumerable<ObservedString> netNames = default, IEnumerable<ObservedString> registrantContacts = default, IEnumerable<ObservedString> registrantOrgs = default, IEnumerable<ObservedString> adminContacts = default, IEnumerable<ObservedString> technicalContacts = default, IEnumerable<ObservedLong> registrarCreatedAt = default, IEnumerable<ObservedLong> registrarUpdatedAt = default, IEnumerable<ObservedString> netRanges = default, string startIP = default, string endIP = default, IEnumerable<ReputationDetails> reputations = default, DateTimeOffset? detailedFromWhoisOn = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ObservedLocation> location = default, IEnumerable<ObservedLong> registrarExpiresAt = default, IEnumerable<ObservedString> registrantNames = default, IEnumerable<ObservedString> adminNames = default, IEnumerable<ObservedString> technicalNames = default, IEnumerable<ObservedString> adminOrgs = default, IEnumerable<ObservedString> technicalOrgs = default, IEnumerable<ObservedString> registrantPhones = default, IEnumerable<ObservedString> adminPhones = default, IEnumerable<ObservedString> technicalPhones = default, bool? ipv4 = default, bool? ipv6 = default)
+        public static IPBlockAsset IPBlockAsset(string ipBlock = default, IEnumerable<ObservedLong> asns = default, IEnumerable<ObservedString> bgpPrefixes = default, IEnumerable<ObservedString> netNames = default, IEnumerable<ObservedString> registrantContacts = default, IEnumerable<ObservedString> registrantOrgs = default, IEnumerable<ObservedString> adminContacts = default, IEnumerable<ObservedString> technicalContacts = default, IEnumerable<ObservedLong> registrarCreatedAt = default, IEnumerable<ObservedLong> registrarUpdatedAt = default, IEnumerable<ObservedString> netRanges = default, string startIP = default, string endIP = default, IEnumerable<Reputation> reputations = default, DateTimeOffset? detailedFromWhoisOn = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, IEnumerable<ObservedLocation> location = default, IEnumerable<ObservedLong> registrarExpiresAt = default, IEnumerable<ObservedString> registrantNames = default, IEnumerable<ObservedString> adminNames = default, IEnumerable<ObservedString> technicalNames = default, IEnumerable<ObservedString> adminOrgs = default, IEnumerable<ObservedString> technicalOrgs = default, IEnumerable<ObservedString> registrantPhones = default, IEnumerable<ObservedString> adminPhones = default, IEnumerable<ObservedString> technicalPhones = default, bool? ipv4 = default, bool? ipv6 = default)
         {
             asns ??= new ChangeTrackingList<ObservedLong>();
             bgpPrefixes ??= new ChangeTrackingList<ObservedString>();
@@ -1578,8 +1578,8 @@ namespace Azure.Analytics.Defender.Easm
             registrarCreatedAt ??= new ChangeTrackingList<ObservedLong>();
             registrarUpdatedAt ??= new ChangeTrackingList<ObservedLong>();
             netRanges ??= new ChangeTrackingList<ObservedString>();
-            reputations ??= new ChangeTrackingList<ReputationDetails>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            reputations ??= new ChangeTrackingList<Reputation>();
+            sources ??= new ChangeTrackingList<Source>();
             location ??= new ChangeTrackingList<ObservedLocation>();
             registrarExpiresAt ??= new ChangeTrackingList<ObservedLong>();
             registrantNames ??= new ChangeTrackingList<ObservedString>();
@@ -1729,7 +1729,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
         /// <returns> A new <see cref="Easm.PageAsset"/> instance for mocking. </returns>
-        public static PageAsset PageAsset(Uri url = default, string httpMethod = default, string service = default, IEnumerable<ObservedString> ipAddresses = default, IEnumerable<ObservedBoolean> successful = default, IEnumerable<ObservedInteger> httpResponseCodes = default, IEnumerable<ObservedString> httpResponseMessages = default, IEnumerable<ObservedLong> responseTimes = default, IEnumerable<ObservedBoolean> frames = default, IEnumerable<ObservedBoolean> windows = default, IEnumerable<ObservedBoolean> nonHtmlFrames = default, IEnumerable<ObservedBoolean> undirectedContent = default, IEnumerable<ObservedString> contentTypes = default, IEnumerable<ObservedLong> contentLengths = default, IEnumerable<ObservedString> windowNames = default, IEnumerable<ObservedString> charsets = default, IEnumerable<ObservedString> titles = default, IEnumerable<ObservedString> languages = default, IEnumerable<ObservedHeader> responseHeaders = default, IEnumerable<CookieDetails> cookies = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<AttributeDetails> attributes = default, IEnumerable<AssetSecurityPolicy> assetSecurityPolicies = default, IEnumerable<ObservedIntegers> responseBodyMinhashSignatures = default, IEnumerable<ObservedIntegers> fullDomMinhashSignatures = default, IEnumerable<ObservedString> responseBodyHashSignatures = default, IEnumerable<ObservedString> errors = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<SourceDetails> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, PageCause cause = default, string referrer = default, IEnumerable<ObservedString> redirectUrls = default, PageAssetRedirectType? redirectType = default, IEnumerable<ObservedString> finalUrls = default, IEnumerable<ObservedInteger> finalResponseCodes = default, IEnumerable<ObservedBoolean> parkedPage = default, IEnumerable<ResourceUri> resourceUrls = default, IEnumerable<GuidPair> guids = default, IEnumerable<ObservedString> finalIPAddresses = default, IEnumerable<ObservedLong> asns = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<ObservedLong> finalAsns = default, IEnumerable<IPBlock> finalIPBlocks = default, IEnumerable<ObservedString> responseBodies = default, DomainAsset domainAsset = default, ObservedBoolean rootUrl = default, bool? isRootUrl = default, IEnumerable<ObservedLocation> location = default, IEnumerable<AssetService> services = default, string siteStatus = default, IEnumerable<ObservedString> cnames = default, IEnumerable<ObservedString> cdns = default, string host = default, string domain = default, IEnumerable<SslServerConfig> sslServerConfig = default, IEnumerable<AssetSecurityPolicy> gdprAssetSecurityPolicies = default, IEnumerable<ObservedBoolean> ipv4 = default, IEnumerable<ObservedBoolean> ipv6 = default)
+        public static PageAsset PageAsset(Uri url = default, string httpMethod = default, string service = default, IEnumerable<ObservedString> ipAddresses = default, IEnumerable<ObservedBoolean> successful = default, IEnumerable<ObservedInteger> httpResponseCodes = default, IEnumerable<ObservedString> httpResponseMessages = default, IEnumerable<ObservedLong> responseTimes = default, IEnumerable<ObservedBoolean> frames = default, IEnumerable<ObservedBoolean> windows = default, IEnumerable<ObservedBoolean> nonHtmlFrames = default, IEnumerable<ObservedBoolean> undirectedContent = default, IEnumerable<ObservedString> contentTypes = default, IEnumerable<ObservedLong> contentLengths = default, IEnumerable<ObservedString> windowNames = default, IEnumerable<ObservedString> charsets = default, IEnumerable<ObservedString> titles = default, IEnumerable<ObservedString> languages = default, IEnumerable<ObservedHeader> responseHeaders = default, IEnumerable<Cookie> cookies = default, IEnumerable<WebComponent> webComponents = default, IEnumerable<Attribute> attributes = default, IEnumerable<AssetSecurityPolicy> assetSecurityPolicies = default, IEnumerable<ObservedIntegers> responseBodyMinhashSignatures = default, IEnumerable<ObservedIntegers> fullDomMinhashSignatures = default, IEnumerable<ObservedString> responseBodyHashSignatures = default, IEnumerable<ObservedString> errors = default, IEnumerable<SslCertAsset> sslCerts = default, IEnumerable<Source> sources = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, PageCause cause = default, string referrer = default, IEnumerable<ObservedString> redirectUrls = default, PageAssetRedirectType? redirectType = default, IEnumerable<ObservedString> finalUrls = default, IEnumerable<ObservedInteger> finalResponseCodes = default, IEnumerable<ObservedBoolean> parkedPage = default, IEnumerable<ResourceUrl> resourceUrls = default, IEnumerable<GuidPair> guids = default, IEnumerable<ObservedString> finalIPAddresses = default, IEnumerable<ObservedLong> asns = default, IEnumerable<IPBlock> ipBlocks = default, IEnumerable<ObservedLong> finalAsns = default, IEnumerable<IPBlock> finalIPBlocks = default, IEnumerable<ObservedString> responseBodies = default, DomainAsset domainAsset = default, ObservedBoolean rootUrl = default, bool? isRootUrl = default, IEnumerable<ObservedLocation> location = default, IEnumerable<Service> services = default, string siteStatus = default, IEnumerable<ObservedString> cnames = default, IEnumerable<ObservedString> cdns = default, string host = default, string domain = default, IEnumerable<SslServerConfig> sslServerConfig = default, IEnumerable<AssetSecurityPolicy> gdprAssetSecurityPolicies = default, IEnumerable<ObservedBoolean> ipv4 = default, IEnumerable<ObservedBoolean> ipv6 = default)
         {
             ipAddresses ??= new ChangeTrackingList<ObservedString>();
             successful ??= new ChangeTrackingList<ObservedBoolean>();
@@ -1747,21 +1747,21 @@ namespace Azure.Analytics.Defender.Easm
             titles ??= new ChangeTrackingList<ObservedString>();
             languages ??= new ChangeTrackingList<ObservedString>();
             responseHeaders ??= new ChangeTrackingList<ObservedHeader>();
-            cookies ??= new ChangeTrackingList<CookieDetails>();
+            cookies ??= new ChangeTrackingList<Cookie>();
             webComponents ??= new ChangeTrackingList<WebComponent>();
-            attributes ??= new ChangeTrackingList<AttributeDetails>();
+            attributes ??= new ChangeTrackingList<Attribute>();
             assetSecurityPolicies ??= new ChangeTrackingList<AssetSecurityPolicy>();
             responseBodyMinhashSignatures ??= new ChangeTrackingList<ObservedIntegers>();
             fullDomMinhashSignatures ??= new ChangeTrackingList<ObservedIntegers>();
             responseBodyHashSignatures ??= new ChangeTrackingList<ObservedString>();
             errors ??= new ChangeTrackingList<ObservedString>();
             sslCerts ??= new ChangeTrackingList<SslCertAsset>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
             redirectUrls ??= new ChangeTrackingList<ObservedString>();
             finalUrls ??= new ChangeTrackingList<ObservedString>();
             finalResponseCodes ??= new ChangeTrackingList<ObservedInteger>();
             parkedPage ??= new ChangeTrackingList<ObservedBoolean>();
-            resourceUrls ??= new ChangeTrackingList<ResourceUri>();
+            resourceUrls ??= new ChangeTrackingList<ResourceUrl>();
             guids ??= new ChangeTrackingList<GuidPair>();
             finalIPAddresses ??= new ChangeTrackingList<ObservedString>();
             asns ??= new ChangeTrackingList<ObservedLong>();
@@ -1770,7 +1770,7 @@ namespace Azure.Analytics.Defender.Easm
             finalIPBlocks ??= new ChangeTrackingList<IPBlock>();
             responseBodies ??= new ChangeTrackingList<ObservedString>();
             location ??= new ChangeTrackingList<ObservedLocation>();
-            services ??= new ChangeTrackingList<AssetService>();
+            services ??= new ChangeTrackingList<Service>();
             cnames ??= new ChangeTrackingList<ObservedString>();
             cdns ??= new ChangeTrackingList<ObservedString>();
             sslServerConfig ??= new ChangeTrackingList<SslServerConfig>();
@@ -1853,9 +1853,9 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="recent"></param>
         /// <param name="sources"></param>
         /// <returns> A new <see cref="Easm.AssetSecurityPolicy"/> instance for mocking. </returns>
-        public static AssetSecurityPolicy AssetSecurityPolicy(string policyName = default, bool? isAffected = default, string description = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, IEnumerable<SourceDetails> sources = default)
+        public static AssetSecurityPolicy AssetSecurityPolicy(string policyName = default, bool? isAffected = default, string description = default, DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, IEnumerable<Source> sources = default)
         {
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new AssetSecurityPolicy(
                 policyName,
@@ -1877,10 +1877,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="values"></param>
         /// <param name="sources"></param>
         /// <returns> A new <see cref="Easm.ObservedIntegers"/> instance for mocking. </returns>
-        public static ObservedIntegers ObservedIntegers(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, IEnumerable<int> values = default, IEnumerable<SourceDetails> sources = default)
+        public static ObservedIntegers ObservedIntegers(DateTimeOffset? firstSeen = default, DateTimeOffset? lastSeen = default, long? count = default, bool? recent = default, IEnumerable<int> values = default, IEnumerable<Source> sources = default)
         {
             values ??= new ChangeTrackingList<int>();
-            sources ??= new ChangeTrackingList<SourceDetails>();
+            sources ??= new ChangeTrackingList<Source>();
 
             return new ObservedIntegers(
                 firstSeen,
@@ -1980,13 +1980,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="labels"> Any Labels to update the asset with. </param>
         /// <param name="transfers"> A list of asset types to cascade the updates to. </param>
         /// <param name="remediations"> A list of observation remediations to apply to the asset. </param>
-        /// <returns> A new <see cref="Easm.AssetUpdatePayload"/> instance for mocking. </returns>
-        public static AssetUpdatePayload AssetUpdatePayload(AssetUpdateState? state = default, string externalId = default, IDictionary<string, bool> labels = default, AssetUpdateTransfers? transfers = default, IEnumerable<ObservationRemediationItem> remediations = default)
+        /// <returns> A new <see cref="Easm.AssetUpdateData"/> instance for mocking. </returns>
+        public static AssetUpdateData AssetUpdateData(AssetUpdateState? state = default, string externalId = default, IDictionary<string, bool> labels = default, AssetUpdateTransfers? transfers = default, IEnumerable<ObservationRemediationItem> remediations = default)
         {
             labels ??= new ChangeTrackingDictionary<string, bool>();
             remediations ??= new ChangeTrackingList<ObservationRemediationItem>();
 
-            return new AssetUpdatePayload(
+            return new AssetUpdateData(
                 state,
                 externalId,
                 labels,
@@ -2005,7 +2005,7 @@ namespace Azure.Analytics.Defender.Easm
             return new ObservationRemediationItem(kind, name, state, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The TaskResource. </summary>
+        /// <summary> The Task. </summary>
         /// <param name="id"> The unique identifier of the task. </param>
         /// <param name="startedOn"> The time the task started. </param>
         /// <param name="completedOn"> The time the task completed. </param>
@@ -2014,12 +2014,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="phase"> The phase the task is in. </param>
         /// <param name="reason"> The reason the task was moved into its current state, if the task wasn't completed. </param>
         /// <param name="metadata"> Attributes unique to the task.  This differs by task type. </param>
-        /// <returns> A new <see cref="Easm.TaskResource"/> instance for mocking. </returns>
-        public static TaskResource TaskResource(string id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, DateTimeOffset? lastPolledOn = default, TaskResourceState? state = default, TaskResourcePhase? phase = default, string reason = default, IDictionary<string, BinaryData> metadata = default)
+        /// <returns> A new <see cref="Easm.Task"/> instance for mocking. </returns>
+        public static Task Task(string id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, DateTimeOffset? lastPolledOn = default, TaskState? state = default, TaskPhase? phase = default, string reason = default, IDictionary<string, BinaryData> metadata = default)
         {
             metadata ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new TaskResource(
+            return new Task(
                 id,
                 startedOn,
                 completedOn,
@@ -2034,12 +2034,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> A request body used to export an asset. </summary>
         /// <param name="fileName"> The name of the file to export. </param>
         /// <param name="columns"> The columns to export. </param>
-        /// <returns> A new <see cref="Easm.AssetsExportRequestContent"/> instance for mocking. </returns>
-        public static AssetsExportRequestContent AssetsExportRequestContent(string fileName = default, IEnumerable<string> columns = default)
+        /// <returns> A new <see cref="Easm.AssetsExportContent"/> instance for mocking. </returns>
+        public static AssetsExportContent AssetsExportContent(string fileName = default, IEnumerable<string> columns = default)
         {
             columns ??= new ChangeTrackingList<string>();
 
-            return new AssetsExportRequestContent(fileName, columns.ToList(), additionalBinaryDataProperties: null);
+            return new AssetsExportContent(fileName, columns.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The page result response for the observation. </summary>
@@ -2084,10 +2084,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="priorDays"> The number of days prior to retrieve deltas for. </param>
         /// <param name="kind"> The type of asset. </param>
         /// <param name="date"> expected format to be: yyyy-MM-dd. </param>
-        /// <returns> A new <see cref="Easm.DeltaDetailsRequestContent"/> instance for mocking. </returns>
-        public static DeltaDetailsRequestContent DeltaDetailsRequestContent(DeltaDetailType deltaDetailType = default, int? priorDays = default, GlobalAssetType kind = default, string date = default)
+        /// <returns> A new <see cref="Easm.DeltaDetailsContent"/> instance for mocking. </returns>
+        public static DeltaDetailsContent DeltaDetailsContent(DeltaDetailType deltaDetailType = default, int? priorDays = default, GlobalAssetType kind = default, string date = default)
         {
-            return new DeltaDetailsRequestContent(deltaDetailType, priorDays, kind, date, additionalBinaryDataProperties: null);
+            return new DeltaDetailsContent(deltaDetailType, priorDays, kind, date, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Result for each of the delta detail response. </summary>
@@ -2111,10 +2111,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> A request body used to retrieve a delta summary. </summary>
         /// <param name="priorDays"> The number of days prior to retrieve deltas for. </param>
         /// <param name="date"> expected format to be: yyyy-MM-dd. </param>
-        /// <returns> A new <see cref="Easm.DeltaSummaryRequestContent"/> instance for mocking. </returns>
-        public static DeltaSummaryRequestContent DeltaSummaryRequestContent(int? priorDays = default, string date = default)
+        /// <returns> A new <see cref="Easm.DeltaSummaryContent"/> instance for mocking. </returns>
+        public static DeltaSummaryContent DeltaSummaryContent(int? priorDays = default, string date = default)
         {
-            return new DeltaSummaryRequestContent(priorDays, date, additionalBinaryDataProperties: null);
+            return new DeltaSummaryContent(priorDays, date, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Define response body for getting delta summary. </summary>
@@ -2316,18 +2316,18 @@ namespace Azure.Analytics.Defender.Easm
         }
 
         /// <summary>
-        /// The DataConnectionPayload.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Easm.AzureDataExplorerDataConnectionPayload"/> and <see cref="Easm.LogAnalyticsDataConnectionPayload"/>.
+        /// The DataConnectionData.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Easm.AzureDataExplorerDataConnectionData"/> and <see cref="Easm.LogAnalyticsDataConnectionData"/>.
         /// </summary>
         /// <param name="kind"> Discriminator property for DataConnectionData. </param>
         /// <param name="name"> The name of data connection. </param>
         /// <param name="content"> The type of data the data connection will transfer. </param>
         /// <param name="frequency"> The rate at which the data connection will receive updates. </param>
         /// <param name="frequencyOffset"> The day to update the data connection on. (1-7 for weekly, 1-31 for monthly). </param>
-        /// <returns> A new <see cref="Easm.DataConnectionPayload"/> instance for mocking. </returns>
-        public static DataConnectionPayload DataConnectionPayload(string kind = default, string name = default, DataConnectionContent? content = default, DataConnectionFrequency? frequency = default, int? frequencyOffset = default)
+        /// <returns> A new <see cref="Easm.DataConnectionData"/> instance for mocking. </returns>
+        public static DataConnectionData DataConnectionData(string kind = default, string name = default, DataConnectionContent? content = default, DataConnectionFrequency? frequency = default, int? frequencyOffset = default)
         {
-            return new UnknownDataConnectionPayload(
+            return new UnknownDataConnectionData(
                 kind,
                 name,
                 content,
@@ -2336,16 +2336,16 @@ namespace Azure.Analytics.Defender.Easm
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The LogAnalyticsDataConnectionPayload. </summary>
+        /// <summary> The LogAnalyticsDataConnectionData. </summary>
         /// <param name="name"> The name of data connection. </param>
         /// <param name="content"> The type of data the data connection will transfer. </param>
         /// <param name="frequency"> The rate at which the data connection will receive updates. </param>
         /// <param name="frequencyOffset"> The day to update the data connection on. (1-7 for weekly, 1-31 for monthly). </param>
         /// <param name="properties"> properties. </param>
-        /// <returns> A new <see cref="Easm.LogAnalyticsDataConnectionPayload"/> instance for mocking. </returns>
-        public static LogAnalyticsDataConnectionPayload LogAnalyticsDataConnectionPayload(string name = default, DataConnectionContent? content = default, DataConnectionFrequency? frequency = default, int? frequencyOffset = default, LogAnalyticsDataConnectionProperties properties = default)
+        /// <returns> A new <see cref="Easm.LogAnalyticsDataConnectionData"/> instance for mocking. </returns>
+        public static LogAnalyticsDataConnectionData LogAnalyticsDataConnectionData(string name = default, DataConnectionContent? content = default, DataConnectionFrequency? frequency = default, int? frequencyOffset = default, LogAnalyticsDataConnectionProperties properties = default)
         {
-            return new LogAnalyticsDataConnectionPayload(
+            return new LogAnalyticsDataConnectionData(
                 "logAnalytics",
                 name,
                 content,
@@ -2355,16 +2355,16 @@ namespace Azure.Analytics.Defender.Easm
                 properties);
         }
 
-        /// <summary> The AzureDataExplorerDataConnectionPayload. </summary>
+        /// <summary> The AzureDataExplorerDataConnectionData. </summary>
         /// <param name="name"> The name of data connection. </param>
         /// <param name="content"> The type of data the data connection will transfer. </param>
         /// <param name="frequency"> The rate at which the data connection will receive updates. </param>
         /// <param name="frequencyOffset"> The day to update the data connection on. (1-7 for weekly, 1-31 for monthly). </param>
         /// <param name="properties"> properties. </param>
-        /// <returns> A new <see cref="Easm.AzureDataExplorerDataConnectionPayload"/> instance for mocking. </returns>
-        public static AzureDataExplorerDataConnectionPayload AzureDataExplorerDataConnectionPayload(string name = default, DataConnectionContent? content = default, DataConnectionFrequency? frequency = default, int? frequencyOffset = default, AzureDataExplorerDataConnectionProperties properties = default)
+        /// <returns> A new <see cref="Easm.AzureDataExplorerDataConnectionData"/> instance for mocking. </returns>
+        public static AzureDataExplorerDataConnectionData AzureDataExplorerDataConnectionData(string name = default, DataConnectionContent? content = default, DataConnectionFrequency? frequency = default, int? frequencyOffset = default, AzureDataExplorerDataConnectionProperties properties = default)
         {
-            return new AzureDataExplorerDataConnectionPayload(
+            return new AzureDataExplorerDataConnectionData(
                 "azureDataExplorer",
                 name,
                 content,
@@ -2389,7 +2389,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="details"> This is an array of details about specific errors that led to this reported error. </param>
         /// <param name="innererror"> This is an object containing more specific information than the current object about the error. </param>
         /// <returns> A new <see cref="Easm.ErrorDetail"/> instance for mocking. </returns>
-        public static ErrorDetail ErrorDetail(string code = default, string message = default, string target = default, IEnumerable<ErrorDetail> details = default, InnerError innererror = default)
+        public static ErrorDetail ErrorDetail(string code = default, string message = default, string target = default, IEnumerable<ErrorDetail> details = default, InnerError1 innererror = default)
         {
             details ??= new ChangeTrackingList<ErrorDetail>();
 
@@ -2405,13 +2405,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> This is an object containing more specific information than the current object about the error. </summary>
         /// <param name="code"> This is a more specific error code than was provided by the containing error. </param>
         /// <param name="value"> This is an additional field representing the value that caused the error to help with debugging. </param>
-        /// <returns> A new <see cref="Easm.InnerError"/> instance for mocking. </returns>
-        public static InnerError InnerError(string code = default, BinaryData value = default)
+        /// <returns> A new <see cref="Easm.InnerError1"/> instance for mocking. </returns>
+        public static InnerError1 InnerError1(string code = default, BinaryData value = default)
         {
-            return new InnerError(code, value, additionalBinaryDataProperties: null);
+            return new InnerError1(code, value, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The DiscoveryGroup. </summary>
+        /// <summary> The DiscoGroup. </summary>
         /// <param name="id"> This is typically the same as the name but might be different for different models. </param>
         /// <param name="name"> The caller provided unique name for the resource. </param>
         /// <param name="displayName"> The name that can be used for display purposes. </param>
@@ -2424,14 +2424,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="latestRun"> The latest run of this disco group with some limited information, null if the group has never been run. </param>
         /// <param name="createdOn"> The date for the disco group was created. </param>
         /// <param name="templateId"> The unique identifier for the disco template used for the disco group creation. </param>
-        /// <returns> A new <see cref="Easm.DiscoveryGroup"/> instance for mocking. </returns>
-        public static DiscoveryGroup DiscoveryGroup(string id = default, string name = default, string displayName = default, string description = default, string tier = default, long? frequencyMilliseconds = default, IEnumerable<DiscoverySource> seeds = default, IEnumerable<string> names = default, IEnumerable<DiscoverySource> excludes = default, DiscoveryRunResult latestRun = default, DateTimeOffset? createdOn = default, string templateId = default)
+        /// <returns> A new <see cref="Easm.DiscoGroup"/> instance for mocking. </returns>
+        public static DiscoGroup DiscoGroup(string id = default, string name = default, string displayName = default, string description = default, string tier = default, long? frequencyMilliseconds = default, IEnumerable<DiscoSource> seeds = default, IEnumerable<string> names = default, IEnumerable<DiscoSource> excludes = default, DiscoRunResult latestRun = default, DateTimeOffset? createdOn = default, string templateId = default)
         {
-            seeds ??= new ChangeTrackingList<DiscoverySource>();
+            seeds ??= new ChangeTrackingList<DiscoSource>();
             names ??= new ChangeTrackingList<string>();
-            excludes ??= new ChangeTrackingList<DiscoverySource>();
+            excludes ??= new ChangeTrackingList<DiscoSource>();
 
-            return new DiscoveryGroup(
+            return new DiscoGroup(
                 id,
                 name,
                 displayName,
@@ -2450,10 +2450,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Source entity used to drive discovery. </summary>
         /// <param name="kind"> The kind of disco source. </param>
         /// <param name="name"> The name for the disco source. </param>
-        /// <returns> A new <see cref="Easm.DiscoverySource"/> instance for mocking. </returns>
-        public static DiscoverySource DiscoverySource(DiscoverySourceKind? kind = default, string name = default)
+        /// <returns> A new <see cref="Easm.DiscoSource"/> instance for mocking. </returns>
+        public static DiscoSource DiscoSource(DiscoSourceKind? kind = default, string name = default)
         {
-            return new DiscoverySource(kind, name, additionalBinaryDataProperties: null);
+            return new DiscoSource(kind, name, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The latest run of this disco group with some limited information, null if the group has never been run. </summary>
@@ -2466,14 +2466,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="seeds"> The list of seeds used for the disco run. </param>
         /// <param name="excludes"> The list of excludes used for the disco run, aka assets to exclude from the discovery algorithm. </param>
         /// <param name="names"> The list of names used for the disco run. </param>
-        /// <returns> A new <see cref="Easm.DiscoveryRunResult"/> instance for mocking. </returns>
-        public static DiscoveryRunResult DiscoveryRunResult(DateTimeOffset? submittedOn = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, string tier = default, DiscoRunState? state = default, long? totalAssetsFoundCount = default, IEnumerable<DiscoverySource> seeds = default, IEnumerable<DiscoverySource> excludes = default, IEnumerable<string> names = default)
+        /// <returns> A new <see cref="Easm.DiscoRunResult"/> instance for mocking. </returns>
+        public static DiscoRunResult DiscoRunResult(DateTimeOffset? submittedOn = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, string tier = default, DiscoRunState? state = default, long? totalAssetsFoundCount = default, IEnumerable<DiscoSource> seeds = default, IEnumerable<DiscoSource> excludes = default, IEnumerable<string> names = default)
         {
-            seeds ??= new ChangeTrackingList<DiscoverySource>();
-            excludes ??= new ChangeTrackingList<DiscoverySource>();
+            seeds ??= new ChangeTrackingList<DiscoSource>();
+            excludes ??= new ChangeTrackingList<DiscoSource>();
             names ??= new ChangeTrackingList<string>();
 
-            return new DiscoveryRunResult(
+            return new DiscoRunResult(
                 submittedOn,
                 startedOn,
                 completedOn,
@@ -2495,14 +2495,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="names"> The list of names used for the disco group runs. </param>
         /// <param name="excludes"> The list of excludes used for the disco group runs, aka assets to exclude from the discovery algorithm. </param>
         /// <param name="templateId"> The unique identifier for the disco template used for the disco group creation. </param>
-        /// <returns> A new <see cref="Easm.DiscoveryGroupPayload"/> instance for mocking. </returns>
-        public static DiscoveryGroupPayload DiscoveryGroupPayload(string name = default, string description = default, string tier = default, long? frequencyMilliseconds = default, IEnumerable<DiscoverySource> seeds = default, IEnumerable<string> names = default, IEnumerable<DiscoverySource> excludes = default, string templateId = default)
+        /// <returns> A new <see cref="Easm.DiscoGroupData"/> instance for mocking. </returns>
+        public static DiscoGroupData DiscoGroupData(string name = default, string description = default, string tier = default, long? frequencyMilliseconds = default, IEnumerable<DiscoSource> seeds = default, IEnumerable<string> names = default, IEnumerable<DiscoSource> excludes = default, string templateId = default)
         {
-            seeds ??= new ChangeTrackingList<DiscoverySource>();
+            seeds ??= new ChangeTrackingList<DiscoSource>();
             names ??= new ChangeTrackingList<string>();
-            excludes ??= new ChangeTrackingList<DiscoverySource>();
+            excludes ??= new ChangeTrackingList<DiscoSource>();
 
-            return new DiscoveryGroupPayload(
+            return new DiscoGroupData(
                 name,
                 description,
                 tier,
@@ -2517,12 +2517,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> AssetChainRequest containing information needed for the retrieval of the asset chain summary. </summary>
         /// <param name="assetChainSource"> Asset chain source. </param>
         /// <param name="sourceIds"> A collection of asset chain source ids. </param>
-        /// <returns> A new <see cref="Easm.AssetChainRequestContent"/> instance for mocking. </returns>
-        public static AssetChainRequestContent AssetChainRequestContent(AssetChainSource assetChainSource = default, IEnumerable<string> sourceIds = default)
+        /// <returns> A new <see cref="Easm.AssetChainContent"/> instance for mocking. </returns>
+        public static AssetChainContent AssetChainContent(AssetChainSource assetChainSource = default, IEnumerable<string> sourceIds = default)
         {
             sourceIds ??= new ChangeTrackingList<string>();
 
-            return new AssetChainRequestContent(assetChainSource, sourceIds.ToList(), additionalBinaryDataProperties: null);
+            return new AssetChainContent(assetChainSource, sourceIds.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Response for the asset chain summary. </summary>
@@ -2530,10 +2530,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="affectedGroupsSummary"> A list of disco group summaries. </param>
         /// <param name="errors"> The list of exceptions. </param>
         /// <returns> A new <see cref="Easm.AssetChainSummaryResult"/> instance for mocking. </returns>
-        public static AssetChainSummaryResult AssetChainSummaryResult(IEnumerable<AssetChainKindSummaryResult> affectedAssetsSummary = default, IEnumerable<DiscoveryGroupSummaryResult> affectedGroupsSummary = default, IEnumerable<ErrorResult> errors = default)
+        public static AssetChainSummaryResult AssetChainSummaryResult(IEnumerable<AssetChainKindSummaryResult> affectedAssetsSummary = default, IEnumerable<DiscoGroupSummaryResult> affectedGroupsSummary = default, IEnumerable<ErrorResult> errors = default)
         {
             affectedAssetsSummary ??= new ChangeTrackingList<AssetChainKindSummaryResult>();
-            affectedGroupsSummary ??= new ChangeTrackingList<DiscoveryGroupSummaryResult>();
+            affectedGroupsSummary ??= new ChangeTrackingList<DiscoGroupSummaryResult>();
             errors ??= new ChangeTrackingList<ErrorResult>();
 
             return new AssetChainSummaryResult(affectedAssetsSummary.ToList(), affectedGroupsSummary.ToList(), errors.ToList(), additionalBinaryDataProperties: null);
@@ -2552,10 +2552,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="id"> The system generated unique id for the resource. </param>
         /// <param name="name"> The caller provided unique name for the resource. </param>
         /// <param name="displayName"> The name that can be used for display purposes. </param>
-        /// <returns> A new <see cref="Easm.DiscoveryGroupSummaryResult"/> instance for mocking. </returns>
-        public static DiscoveryGroupSummaryResult DiscoveryGroupSummaryResult(string id = default, string name = default, string displayName = default)
+        /// <returns> A new <see cref="Easm.DiscoGroupSummaryResult"/> instance for mocking. </returns>
+        public static DiscoGroupSummaryResult DiscoGroupSummaryResult(string id = default, string name = default, string displayName = default)
         {
-            return new DiscoveryGroupSummaryResult(id, name, displayName, additionalBinaryDataProperties: null);
+            return new DiscoGroupSummaryResult(id, name, displayName, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The items in the current page of results. </summary>
@@ -2569,13 +2569,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="city"> The name of the city. </param>
         /// <param name="seeds"> The list of disco template seeds. </param>
         /// <param name="names"> The list of disco template names. </param>
-        /// <returns> A new <see cref="Easm.DiscoveryTemplate"/> instance for mocking. </returns>
-        public static DiscoveryTemplate DiscoveryTemplate(string id = default, string name = default, string displayName = default, string industry = default, string region = default, string countryCode = default, string stateCode = default, string city = default, IEnumerable<DiscoverySource> seeds = default, IEnumerable<string> names = default)
+        /// <returns> A new <see cref="Easm.DiscoTemplate"/> instance for mocking. </returns>
+        public static DiscoTemplate DiscoTemplate(string id = default, string name = default, string displayName = default, string industry = default, string region = default, string countryCode = default, string stateCode = default, string city = default, IEnumerable<DiscoSource> seeds = default, IEnumerable<string> names = default)
         {
-            seeds ??= new ChangeTrackingList<DiscoverySource>();
+            seeds ??= new ChangeTrackingList<DiscoSource>();
             names ??= new ChangeTrackingList<string>();
 
-            return new DiscoveryTemplate(
+            return new DiscoTemplate(
                 id,
                 name,
                 displayName,
@@ -2625,10 +2625,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="labelName"> The name of the label to retrieve a snapshot for. </param>
         /// <param name="size"> The number of assets per page. </param>
         /// <param name="page"> The page to retrieve. </param>
-        /// <returns> A new <see cref="Easm.ReportAssetSnapshotPayload"/> instance for mocking. </returns>
-        public static ReportAssetSnapshotPayload ReportAssetSnapshotPayload(string metric = default, string labelName = default, int? size = default, int? page = default)
+        /// <returns> A new <see cref="Easm.ReportAssetSnapshotContent"/> instance for mocking. </returns>
+        public static ReportAssetSnapshotContent ReportAssetSnapshotContent(string metric = default, string labelName = default, int? size = default, int? page = default)
         {
-            return new ReportAssetSnapshotPayload(metric, labelName, size, page, additionalBinaryDataProperties: null);
+            return new ReportAssetSnapshotContent(metric, labelName, size, page, additionalBinaryDataProperties: null);
         }
 
         /// <summary> A snapshot of assets captured daily for the provided metric.  Asset details only contain primary properties.  Detailed asset data can be retrieved from the asset endpoints. </summary>
@@ -2671,14 +2671,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="groupBy"> A parameter to group the assets by (first level facet field), only used when the chosen summary identifier is filters. </param>
         /// <param name="segmentBy"> A parameter to segment the assets by (second level facet field), only used when the chosen summary identifier is filters. </param>
         /// <param name="labelName"> Currently unused. </param>
-        /// <returns> A new <see cref="Easm.ReportAssetSummaryPayload"/> instance for mocking. </returns>
-        public static ReportAssetSummaryPayload ReportAssetSummaryPayload(IEnumerable<string> metricCategories = default, IEnumerable<string> metrics = default, IEnumerable<string> filters = default, string groupBy = default, string segmentBy = default, string labelName = default)
+        /// <returns> A new <see cref="Easm.ReportAssetSummaryContent"/> instance for mocking. </returns>
+        public static ReportAssetSummaryContent ReportAssetSummaryContent(IEnumerable<string> metricCategories = default, IEnumerable<string> metrics = default, IEnumerable<string> filters = default, string groupBy = default, string segmentBy = default, string labelName = default)
         {
             metricCategories ??= new ChangeTrackingList<string>();
             metrics ??= new ChangeTrackingList<string>();
             filters ??= new ChangeTrackingList<string>();
 
-            return new ReportAssetSummaryPayload(
+            return new ReportAssetSummaryContent(
                 metricCategories.ToList(),
                 metrics.ToList(),
                 filters.ToList(),
@@ -2732,12 +2732,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="metric"> The metric to retrieve a snapshot for. </param>
         /// <param name="fileName"> The filename of the exported file. </param>
         /// <param name="columns"> The columns to include in the export. </param>
-        /// <returns> A new <see cref="Easm.ReportAssetSnapshotExportPayload"/> instance for mocking. </returns>
-        public static ReportAssetSnapshotExportPayload ReportAssetSnapshotExportPayload(string metric = default, string fileName = default, IEnumerable<string> columns = default)
+        /// <returns> A new <see cref="Easm.ReportAssetSnapshotExportContent"/> instance for mocking. </returns>
+        public static ReportAssetSnapshotExportContent ReportAssetSnapshotExportContent(string metric = default, string fileName = default, IEnumerable<string> columns = default)
         {
             columns ??= new ChangeTrackingList<string>();
 
-            return new ReportAssetSnapshotExportPayload(metric, fileName, columns.ToList(), additionalBinaryDataProperties: null);
+            return new ReportAssetSnapshotExportContent(metric, fileName, columns.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The SavedFilter. </summary>
@@ -2761,10 +2761,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> A request body used to create a saved filter. </summary>
         /// <param name="filter"> An expression on the resource type that selects the resources to be returned. </param>
         /// <param name="description"> A human readable description of the saved filter. </param>
-        /// <returns> A new <see cref="Easm.SavedFilterPayload"/> instance for mocking. </returns>
-        public static SavedFilterPayload SavedFilterPayload(string filter = default, string description = default)
+        /// <returns> A new <see cref="Easm.SavedFilterData"/> instance for mocking. </returns>
+        public static SavedFilterData SavedFilterData(string filter = default, string description = default)
         {
-            return new SavedFilterPayload(filter, description, additionalBinaryDataProperties: null);
+            return new SavedFilterData(filter, description, additionalBinaryDataProperties: null);
         }
 
         /// <summary> cisa cve in a given workspace. </summary>
@@ -2809,10 +2809,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="createdOn"> The date this policy was created, in RFC3339 format. </param>
         /// <param name="updatedOn"> The date this policy was last updated, in RFC3339 format. </param>
         /// <param name="actionParameters"> Additional parameters needed to perform the policy action. </param>
-        /// <returns> A new <see cref="Easm.EasmPolicy"/> instance for mocking. </returns>
-        public static EasmPolicy EasmPolicy(string id = default, string name = default, string displayName = default, string description = default, string filterName = default, PolicyAction action = default, long? updatedAssetsCount = default, string user = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, ActionParametersContent actionParameters = default)
+        /// <returns> A new <see cref="Easm.Policy"/> instance for mocking. </returns>
+        public static Policy Policy(string id = default, string name = default, string displayName = default, string description = default, string filterName = default, PolicyAction action = default, long? updatedAssetsCount = default, string user = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, ActionParameters actionParameters = default)
         {
-            return new EasmPolicy(
+            return new Policy(
                 id,
                 name,
                 displayName,
@@ -2833,10 +2833,10 @@ namespace Azure.Analytics.Defender.Easm
         /// for further information please refer to documentation here:
         /// https://learn.microsoft.com/en-us/azure/external-attack-surface-management/policy-engine
         /// </param>
-        /// <returns> A new <see cref="Easm.ActionParametersContent"/> instance for mocking. </returns>
-        public static ActionParametersContent ActionParametersContent(string value = default)
+        /// <returns> A new <see cref="Easm.ActionParameters"/> instance for mocking. </returns>
+        public static ActionParameters ActionParameters(string value = default)
         {
-            return new ActionParametersContent(value, additionalBinaryDataProperties: null);
+            return new ActionParameters(value, additionalBinaryDataProperties: null);
         }
     }
 }

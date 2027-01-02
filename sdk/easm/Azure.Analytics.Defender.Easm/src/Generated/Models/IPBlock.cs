@@ -19,20 +19,20 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Initializes a new instance of <see cref="IPBlock"/>. </summary>
         internal IPBlock()
         {
-            Sources = new ChangeTrackingList<SourceDetails>();
+            Sources = new ChangeTrackingList<Source>();
         }
 
         /// <summary> Initializes a new instance of <see cref="IPBlock"/>. </summary>
-        /// <param name="ipBlockName"></param>
+        /// <param name="ipBlockProperty"></param>
         /// <param name="sources"></param>
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
         /// <param name="recent"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal IPBlock(string ipBlockName, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, bool? recent, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal IPBlock(string ipBlockProperty, IList<Source> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, bool? recent, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IPBlockName = ipBlockName;
+            IPBlockProperty = ipBlockProperty;
             Sources = sources;
             FirstSeen = firstSeen;
             LastSeen = lastSeen;
@@ -41,11 +41,11 @@ namespace Azure.Analytics.Defender.Easm
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets the IPBlockName. </summary>
-        public string IPBlockName { get; }
+        /// <summary> Gets the IPBlockProperty. </summary>
+        public string IPBlockProperty { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
 
         /// <summary> Gets the FirstSeen. </summary>
         public DateTimeOffset? FirstSeen { get; }

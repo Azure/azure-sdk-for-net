@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary> Initializes a new instance of <see cref="FormulaList"/>. </summary>
         /// <param name="value"> The Formula items on this page. </param>
-        internal FormulaList(IEnumerable<DevTestLabFormulaData> value)
+        internal FormulaList(IEnumerable<FormulaData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="value"> The Formula items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FormulaList(IList<DevTestLabFormulaData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FormulaList(IList<FormulaData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The Formula items on this page. </summary>
-        public IList<DevTestLabFormulaData> Value { get; }
+        public IList<FormulaData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

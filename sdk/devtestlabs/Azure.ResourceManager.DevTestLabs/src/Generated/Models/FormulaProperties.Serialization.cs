@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -160,10 +160,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             string author = default;
             string osType = default;
             DateTimeOffset? createdOn = default;
-            DevTestLabVmCreationContent formulaContent = default;
+            LabVirtualMachineCreationParameter formulaContent = default;
             FormulaPropertiesFromVm vm = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    formulaContent = DevTestLabVmCreationContent.DeserializeDevTestLabVmCreationContent(prop.Value, options);
+                    formulaContent = LabVirtualMachineCreationParameter.DeserializeLabVirtualMachineCreationParameter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vm"u8))
@@ -216,11 +216,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

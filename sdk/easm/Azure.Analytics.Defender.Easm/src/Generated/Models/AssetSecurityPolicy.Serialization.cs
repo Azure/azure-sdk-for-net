@@ -112,7 +112,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("sources"u8);
                 writer.WriteStartArray();
-                foreach (SourceDetails item in Sources)
+                foreach (Source item in Sources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -167,7 +167,7 @@ namespace Azure.Analytics.Defender.Easm
             DateTimeOffset? lastSeen = default;
             long? count = default;
             bool? recent = default;
-            IList<SourceDetails> sources = default;
+            IList<Source> sources = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -232,10 +232,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<SourceDetails> array = new List<SourceDetails>();
+                    List<Source> array = new List<Source>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        array.Add(Source.DeserializeSource(item, options));
                     }
                     sources = array;
                     continue;
@@ -253,7 +253,7 @@ namespace Azure.Analytics.Defender.Easm
                 lastSeen,
                 count,
                 recent,
-                sources ?? new ChangeTrackingList<SourceDetails>(),
+                sources ?? new ChangeTrackingList<Source>(),
                 additionalBinaryDataProperties);
         }
     }

@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevTestLabs;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
@@ -98,7 +97,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (Optional.IsDefined(DiskUri))
             {
                 writer.WritePropertyName("diskUri"u8);
-                writer.WriteStringValue(DiskUri.AbsoluteUri);
+                writer.WriteStringValue(DiskUri);
             }
             if (Optional.IsDefined(StorageAccountId))
             {
@@ -128,7 +127,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -172,17 +171,17 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            DevTestLabStorageType? diskType = default;
+            StorageType? diskType = default;
             int? diskSizeGiB = default;
-            ResourceIdentifier leasedByLabVmId = default;
+            string leasedByLabVmId = default;
             string diskBlobName = default;
-            Uri diskUri = default;
+            string diskUri = default;
             string storageAccountId = default;
             DateTimeOffset? createdOn = default;
             string hostCaching = default;
-            ResourceIdentifier managedDiskId = default;
+            string managedDiskId = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -192,7 +191,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    diskType = new DevTestLabStorageType(prop.Value.GetString());
+                    diskType = new StorageType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("diskSizeGiB"u8))
@@ -206,11 +205,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("leasedByLabVmId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    leasedByLabVmId = new ResourceIdentifier(prop.Value.GetString());
+                    leasedByLabVmId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("diskBlobName"u8))
@@ -220,11 +215,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("diskUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    diskUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    diskUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("storageAccountId"u8))
@@ -248,11 +239,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("managedDiskId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    managedDiskId = new ResourceIdentifier(prop.Value.GetString());
+                    managedDiskId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -262,11 +249,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

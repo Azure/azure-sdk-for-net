@@ -12,7 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     internal partial class AsyncPageableWrapper<T, U> : AsyncPageable<U>
     {

@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.ResourceManager.DevTestLabs;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
 {
@@ -20,6 +21,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Initializes a new instance of <see cref="ArtifactProperties"/>. </summary>
         internal ArtifactProperties()
         {
+            Parameters = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ArtifactProperties"/>. </summary>
@@ -32,7 +34,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="parameters"> The artifact's parameters. </param>
         /// <param name="createdOn"> The artifact's creation date. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArtifactProperties(string title, string description, string publisher, string filePath, string icon, string targetOSType, BinaryData parameters, DateTimeOffset? createdOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ArtifactProperties(string title, string description, string publisher, string filePath, string icon, string targetOSType, IReadOnlyDictionary<string, BinaryData> parameters, DateTimeOffset? createdOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Title = title;
             Description = description;
@@ -65,7 +67,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary>
         /// The artifact's parameters.
-        /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
+        /// <para> To assign an object to the value of this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
         /// <para> To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>. </para>
         /// <para>
         /// Examples:
@@ -89,7 +91,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// </list>
         /// </para>
         /// </summary>
-        public BinaryData Parameters { get; }
+        public IReadOnlyDictionary<string, BinaryData> Parameters { get; } = new ChangeTrackingDictionary<string, BinaryData>();
 
         /// <summary> The artifact's creation date. </summary>
         public DateTimeOffset? CreatedOn { get; }

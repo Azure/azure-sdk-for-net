@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="virtualNetworkId"> Resource ID. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DnsResolver.DnsResolverData"/> instance for mocking. </returns>
-        public static DnsResolverData DnsResolverData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DnsResolverState? dnsResolverState, DnsResolverProvisioningState? provisioningState, Guid? resourceGuid, ResourceIdentifier virtualNetworkId, ETag? eTag)
+        public static DnsResolverData DnsResolverData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DnsResolverState? dnsResolverState, ProvisioningState? provisioningState, string resourceGuid, string virtualNetworkId, ETag? eTag)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -47,6 +47,14 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 virtualNetworkId is null && dnsResolverState is null && provisioningState is null && resourceGuid is null ? default : new DnsResolverProperties(new SubResource(virtualNetworkId, default), dnsResolverState, provisioningState, resourceGuid, default),
                 eTag,
                 default);
+        }
+
+        /// <summary> Reference to another ARM resource. </summary>
+        /// <param name="id"> Resource ID. </param>
+        /// <returns> A new <see cref="Models.SubResource"/> instance for mocking. </returns>
+        public static SubResource SubResource(string id = default)
+        {
+            return new SubResource(id, default);
         }
 
         /// <summary> Describes a DNS resolver for PATCH operation. </summary>
@@ -69,19 +77,19 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="provisioningState"> The current provisioning state of the inbound endpoint. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="resourceGuid"> The resourceGuid property of the inbound endpoint resource. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
-        /// <returns> A new <see cref="DnsResolver.DnsResolverInboundEndpointData"/> instance for mocking. </returns>
-        public static DnsResolverInboundEndpointData DnsResolverInboundEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<InboundEndpointIPConfiguration> ipConfigurations = default, DnsResolverProvisioningState? provisioningState = default, Guid? resourceGuid = default, ETag? eTag = default)
+        /// <returns> A new <see cref="DnsResolver.InboundEndpointData"/> instance for mocking. </returns>
+        public static InboundEndpointData InboundEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<IPConfiguration> ipConfigurations = default, ProvisioningState? provisioningState = default, string resourceGuid = default, string eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DnsResolverInboundEndpointData(
+            return new InboundEndpointData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                ipConfigurations is null && provisioningState is null && resourceGuid is null ? default : new InboundEndpointProperties((ipConfigurations ?? new ChangeTrackingList<InboundEndpointIPConfiguration>()).ToList(), provisioningState, resourceGuid, default),
+                ipConfigurations is null && provisioningState is null && resourceGuid is null ? default : new InboundEndpointProperties((ipConfigurations ?? new ChangeTrackingList<IPConfiguration>()).ToList(), provisioningState, resourceGuid, default),
                 eTag,
                 default);
         }
@@ -90,20 +98,20 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="privateIPAddress"> Private IP address of the IP configuration. </param>
         /// <param name="privateIPAllocationMethod"> Private IP address allocation method. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subnetId"/> is null. </exception>
-        /// <returns> A new <see cref="Models.InboundEndpointIPConfiguration"/> instance for mocking. </returns>
-        public static InboundEndpointIPConfiguration InboundEndpointIPConfiguration(ResourceIdentifier subnetId = default, IPAddress privateIPAddress = default, InboundEndpointIPAllocationMethod? privateIPAllocationMethod = default)
+        /// <returns> A new <see cref="Models.IPConfiguration"/> instance for mocking. </returns>
+        public static IPConfiguration IPConfiguration(string subnetId = default, string privateIPAddress = default, IPAllocationMethod? privateIPAllocationMethod = default)
         {
-            return new InboundEndpointIPConfiguration(subnetId is null ? default : new SubResource(subnetId, default), privateIPAddress, privateIPAllocationMethod, default);
+            return new IPConfiguration(subnetId is null ? default : new SubResource(subnetId, default), privateIPAddress, privateIPAllocationMethod, default);
         }
 
         /// <summary> Describes an inbound endpoint for a DNS resolver for PATCH operation. </summary>
         /// <param name="tags"> Tags for inbound endpoint. </param>
-        /// <returns> A new <see cref="Models.DnsResolverInboundEndpointPatch"/> instance for mocking. </returns>
-        public static DnsResolverInboundEndpointPatch DnsResolverInboundEndpointPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.InboundEndpointPatch"/> instance for mocking. </returns>
+        public static InboundEndpointPatch InboundEndpointPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DnsResolverInboundEndpointPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new InboundEndpointPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -116,12 +124,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="resourceGuid"> The resourceGuid property of the outbound endpoint resource. </param>
         /// <param name="subnetId"> Resource ID. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
-        /// <returns> A new <see cref="DnsResolver.DnsResolverOutboundEndpointData"/> instance for mocking. </returns>
-        public static DnsResolverOutboundEndpointData DnsResolverOutboundEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DnsResolverProvisioningState? provisioningState, Guid? resourceGuid, ResourceIdentifier subnetId, ETag? eTag)
+        /// <returns> A new <see cref="DnsResolver.OutboundEndpointData"/> instance for mocking. </returns>
+        public static OutboundEndpointData OutboundEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ProvisioningState? provisioningState = default, string resourceGuid = default, string subnetId = default, string eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DnsResolverOutboundEndpointData(
+            return new OutboundEndpointData(
                 id,
                 name,
                 resourceType,
@@ -135,12 +143,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
 
         /// <summary> Describes an outbound endpoint for a DNS resolver for PATCH operation. </summary>
         /// <param name="tags"> Tags for outbound endpoint. </param>
-        /// <returns> A new <see cref="Models.DnsResolverOutboundEndpointPatch"/> instance for mocking. </returns>
-        public static DnsResolverOutboundEndpointPatch DnsResolverOutboundEndpointPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.OutboundEndpointPatch"/> instance for mocking. </returns>
+        public static OutboundEndpointPatch OutboundEndpointPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DnsResolverOutboundEndpointPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new OutboundEndpointPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -154,7 +162,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="resourceGuid"> The resourceGuid for the DNS forwarding ruleset. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DnsResolver.DnsForwardingRulesetData"/> instance for mocking. </returns>
-        public static DnsForwardingRulesetData DnsForwardingRulesetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<WritableSubResource> dnsResolverOutboundEndpoints = default, DnsResolverProvisioningState? provisioningState = default, Guid? resourceGuid = default, ETag? eTag = default)
+        public static DnsForwardingRulesetData DnsForwardingRulesetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<SubResource> dnsResolverOutboundEndpoints = default, ProvisioningState? provisioningState = default, string resourceGuid = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -165,7 +173,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                dnsResolverOutboundEndpoints is null && provisioningState is null && resourceGuid is null ? default : new DnsForwardingRulesetProperties((dnsResolverOutboundEndpoints ?? new ChangeTrackingList<WritableSubResource>()).ToList(), provisioningState, resourceGuid, default),
+                dnsResolverOutboundEndpoints is null && provisioningState is null && resourceGuid is null ? default : new DnsForwardingRulesetProperties((dnsResolverOutboundEndpoints ?? new ChangeTrackingList<SubResource>()).ToList(), provisioningState, resourceGuid, default),
                 eTag,
                 default);
         }
@@ -185,7 +193,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="id"> DNS Forwarding Ruleset Resource ID. </param>
         /// <param name="virtualNetworkLinkId"> Resource ID. </param>
         /// <returns> A new <see cref="Models.VirtualNetworkDnsForwardingRuleset"/> instance for mocking. </returns>
-        public static VirtualNetworkDnsForwardingRuleset VirtualNetworkDnsForwardingRuleset(ResourceIdentifier id = default, ResourceIdentifier virtualNetworkLinkId = default)
+        public static VirtualNetworkDnsForwardingRuleset VirtualNetworkDnsForwardingRuleset(ResourceIdentifier id = default, string virtualNetworkLinkId = default)
         {
             return new VirtualNetworkDnsForwardingRuleset(id, virtualNetworkLinkId is null ? default : new VirtualNetworkLinkSubResourceProperties(virtualNetworkLinkId is null ? default : new SubResource(virtualNetworkLinkId, default), default), default);
         }
@@ -197,22 +205,22 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="domainName"> The domain name for the forwarding rule. </param>
         /// <param name="targetDnsServers"> DNS servers to forward the DNS query to. </param>
         /// <param name="metadata"> Metadata attached to the forwarding rule. </param>
-        /// <param name="dnsForwardingRuleState"> The state of forwarding rule. </param>
+        /// <param name="forwardingRuleState"> The state of forwarding rule. </param>
         /// <param name="provisioningState"> The current provisioning state of the forwarding rule. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
-        /// <returns> A new <see cref="DnsResolver.DnsForwardingRuleData"/> instance for mocking. </returns>
-        public static DnsForwardingRuleData DnsForwardingRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string domainName = default, IEnumerable<TargetDnsServer> targetDnsServers = default, IDictionary<string, string> metadata = default, DnsForwardingRuleState? dnsForwardingRuleState = default, DnsResolverProvisioningState? provisioningState = default, ETag? eTag = default)
+        /// <returns> A new <see cref="DnsResolver.ForwardingRuleData"/> instance for mocking. </returns>
+        public static ForwardingRuleData ForwardingRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string domainName = default, IEnumerable<TargetDnsServer> targetDnsServers = default, IDictionary<string, string> metadata = default, ForwardingRuleState? forwardingRuleState = default, ProvisioningState? provisioningState = default, string eTag = default)
         {
-            return new DnsForwardingRuleData(
+            return new ForwardingRuleData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                domainName is null && targetDnsServers is null && metadata is null && dnsForwardingRuleState is null && provisioningState is null ? default : new ForwardingRuleProperties(
+                domainName is null && targetDnsServers is null && metadata is null && forwardingRuleState is null && provisioningState is null ? default : new ForwardingRuleProperties(
                     domainName,
                     (targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>()).ToList(),
                     metadata ?? new ChangeTrackingDictionary<string, string>(),
-                    dnsForwardingRuleState,
+                    forwardingRuleState,
                     provisioningState,
                     default),
                 eTag,
@@ -230,11 +238,11 @@ namespace Azure.ResourceManager.DnsResolver.Models
 
         /// <param name="targetDnsServers"> DNS servers to forward the DNS query to. </param>
         /// <param name="metadata"> Metadata attached to the forwarding rule. </param>
-        /// <param name="dnsForwardingRuleState"> The state of forwarding rule. </param>
-        /// <returns> A new <see cref="Models.DnsForwardingRulePatch"/> instance for mocking. </returns>
-        public static DnsForwardingRulePatch DnsForwardingRulePatch(IEnumerable<TargetDnsServer> targetDnsServers = default, IDictionary<string, string> metadata = default, DnsForwardingRuleState? dnsForwardingRuleState = default)
+        /// <param name="forwardingRuleState"> The state of forwarding rule. </param>
+        /// <returns> A new <see cref="Models.ForwardingRulePatch"/> instance for mocking. </returns>
+        public static ForwardingRulePatch ForwardingRulePatch(IEnumerable<TargetDnsServer> targetDnsServers = default, IDictionary<string, string> metadata = default, ForwardingRuleState? forwardingRuleState = default)
         {
-            return new DnsForwardingRulePatch(targetDnsServers is null && metadata is null && dnsForwardingRuleState is null ? default : new ForwardingRulePatchProperties((targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>()).ToList(), metadata ?? new ChangeTrackingDictionary<string, string>(), dnsForwardingRuleState, default), default);
+            return new ForwardingRulePatch(targetDnsServers is null && metadata is null && forwardingRuleState is null ? default : new ForwardingRulePatchProperties((targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>()).ToList(), metadata ?? new ChangeTrackingDictionary<string, string>(), forwardingRuleState, default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -245,10 +253,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="provisioningState"> The current provisioning state of the virtual network link. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="virtualNetworkId"> Resource ID. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
-        /// <returns> A new <see cref="DnsResolver.DnsForwardingRulesetVirtualNetworkLinkData"/> instance for mocking. </returns>
-        public static DnsForwardingRulesetVirtualNetworkLinkData DnsForwardingRulesetVirtualNetworkLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> metadata = default, DnsResolverProvisioningState? provisioningState = default, ResourceIdentifier virtualNetworkId = default, ETag? eTag = default)
+        /// <returns> A new <see cref="DnsResolver.VirtualNetworkLinkData"/> instance for mocking. </returns>
+        public static VirtualNetworkLinkData VirtualNetworkLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> metadata = default, ProvisioningState? provisioningState = default, string virtualNetworkId = default, string eTag = default)
         {
-            return new DnsForwardingRulesetVirtualNetworkLinkData(
+            return new VirtualNetworkLinkData(
                 id,
                 name,
                 resourceType,
@@ -259,10 +267,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <param name="metadata"> Metadata attached to the virtual network link. </param>
-        /// <returns> A new <see cref="Models.DnsForwardingRulesetVirtualNetworkLinkPatch"/> instance for mocking. </returns>
-        public static DnsForwardingRulesetVirtualNetworkLinkPatch DnsForwardingRulesetVirtualNetworkLinkPatch(IDictionary<string, string> metadata = default)
+        /// <returns> A new <see cref="Models.VirtualNetworkLinkPatch"/> instance for mocking. </returns>
+        public static VirtualNetworkLinkPatch VirtualNetworkLinkPatch(IDictionary<string, string> metadata = default)
         {
-            return new DnsForwardingRulesetVirtualNetworkLinkPatch(metadata is null ? default : new VirtualNetworkLinkPatchProperties(metadata ?? new ChangeTrackingDictionary<string, string>(), default), default);
+            return new VirtualNetworkLinkPatch(metadata is null ? default : new VirtualNetworkLinkPatchProperties(metadata ?? new ChangeTrackingDictionary<string, string>(), default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -275,7 +283,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="resourceGuid"> The resourceGuid property of the DNS resolver policy resource. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DnsResolver.DnsResolverPolicyData"/> instance for mocking. </returns>
-        public static DnsResolverPolicyData DnsResolverPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DnsResolverProvisioningState? provisioningState = default, Guid? resourceGuid = default, ETag? eTag = default)
+        public static DnsResolverPolicyData DnsResolverPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ProvisioningState? provisioningState = default, string resourceGuid = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -315,7 +323,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="actionType"> The type of action to take. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DnsResolver.DnsSecurityRuleData"/> instance for mocking. </returns>
-        public static DnsSecurityRuleData DnsSecurityRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, int priority = default, IEnumerable<WritableSubResource> dnsResolverDomainLists = default, IEnumerable<ManagedDomainList> managedDomainLists = default, DnsSecurityRuleState? dnsSecurityRuleState = default, DnsResolverProvisioningState? provisioningState = default, DnsSecurityRuleActionType? actionType = default, ETag? eTag = default)
+        public static DnsSecurityRuleData DnsSecurityRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, int priority = default, IEnumerable<SubResource> dnsResolverDomainLists = default, IEnumerable<ManagedDomainList> managedDomainLists = default, DnsSecurityRuleState? dnsSecurityRuleState = default, ProvisioningState? provisioningState = default, DnsSecurityRuleActionType? actionType = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -329,7 +337,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 new DnsSecurityRuleProperties(
                     priority,
                     new DnsSecurityRuleAction(actionType, default),
-                    (dnsResolverDomainLists ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                    (dnsResolverDomainLists ?? new ChangeTrackingList<SubResource>()).ToList(),
                     (managedDomainLists ?? new ChangeTrackingList<ManagedDomainList>()).ToList(),
                     dnsSecurityRuleState,
                     provisioningState,
@@ -353,13 +361,13 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="actionType"> The type of action to take. </param>
         /// <param name="tags"> Tags for DNS security rule. </param>
         /// <returns> A new <see cref="Models.DnsSecurityRulePatch"/> instance for mocking. </returns>
-        public static DnsSecurityRulePatch DnsSecurityRulePatch(IEnumerable<WritableSubResource> dnsResolverDomainLists = default, IEnumerable<ManagedDomainList> managedDomainLists = default, DnsSecurityRuleState? dnsSecurityRuleState = default, int? priority = default, DnsSecurityRuleActionType? actionType = default, IDictionary<string, string> tags = default)
+        public static DnsSecurityRulePatch DnsSecurityRulePatch(IEnumerable<SubResource> dnsResolverDomainLists = default, IEnumerable<ManagedDomainList> managedDomainLists = default, DnsSecurityRuleState? dnsSecurityRuleState = default, int? priority = default, DnsSecurityRuleActionType? actionType = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DnsSecurityRulePatch(actionType is null && dnsResolverDomainLists is null && managedDomainLists is null && dnsSecurityRuleState is null && priority is null ? default : new DnsSecurityRulePatchProperties(
                 actionType is null ? default : new DnsSecurityRuleAction(actionType, default),
-                (dnsResolverDomainLists ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                (dnsResolverDomainLists ?? new ChangeTrackingList<SubResource>()).ToList(),
                 (managedDomainLists ?? new ChangeTrackingList<ManagedDomainList>()).ToList(),
                 dnsSecurityRuleState,
                 priority,
@@ -376,7 +384,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="virtualNetworkId"> Resource ID. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DnsResolver.DnsResolverPolicyVirtualNetworkLinkData"/> instance for mocking. </returns>
-        public static DnsResolverPolicyVirtualNetworkLinkData DnsResolverPolicyVirtualNetworkLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DnsResolverProvisioningState? provisioningState, ResourceIdentifier virtualNetworkId, ETag? eTag)
+        public static DnsResolverPolicyVirtualNetworkLinkData DnsResolverPolicyVirtualNetworkLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ProvisioningState? provisioningState, string virtualNetworkId, ETag? eTag)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -414,7 +422,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="resourceGuid"> The resourceGuid property of the DNS resolver domain list resource. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DnsResolver.DnsResolverDomainListData"/> instance for mocking. </returns>
-        public static DnsResolverDomainListData DnsResolverDomainListData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<string> domains = default, Uri domainsUri = default, DnsResolverProvisioningState? provisioningState = default, Guid? resourceGuid = default, ETag? eTag = default)
+        public static DnsResolverDomainListData DnsResolverDomainListData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<string> domains = default, string domainsUri = default, ProvisioningState? provisioningState = default, string resourceGuid = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -443,32 +451,19 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="storageUri"> The storage account blob file URL to be used in the bulk upload or download request of DNS resolver domain list. </param>
         /// <param name="action"> The action to take in the request, Upload or Download. </param>
         /// <returns> A new <see cref="Models.DnsResolverDomainListBulk"/> instance for mocking. </returns>
-        public static DnsResolverDomainListBulk DnsResolverDomainListBulk(Uri storageUri = default, DnsResolverDomainListBulkAction action = default)
+        public static DnsResolverDomainListBulk DnsResolverDomainListBulk(string storageUri = default, Action action = default)
         {
             return new DnsResolverDomainListBulk(new DnsResolverDomainListBulkProperties(storageUri, action, default), default);
         }
 
-        /// <summary> Describes a virtual network link. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
-        /// <param name="virtualNetworkId"> Resource ID. </param>
-        /// <param name="metadata"> Metadata attached to the virtual network link. </param>
-        /// <param name="provisioningState"> The current provisioning state of the virtual network link. This is a read-only property and any attempt to set this value will be ignored. </param>
-        /// <returns> A new <see cref="DnsResolver.DnsForwardingRulesetVirtualNetworkLinkData"/> instance for mocking. </returns>
+        /// <summary> Reference to DNS forwarding ruleset and associated virtual network link. </summary>
+        /// <param name="id"> DNS Forwarding Ruleset Resource ID. </param>
+        /// <param name="virtualNetworkLinkId"></param>
+        /// <returns> A new <see cref="Models.VirtualNetworkDnsForwardingRuleset"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DnsForwardingRulesetVirtualNetworkLinkData DnsForwardingRulesetVirtualNetworkLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, ResourceIdentifier virtualNetworkId, IDictionary<string, string> metadata, DnsResolverProvisioningState? provisioningState)
+        public static VirtualNetworkDnsForwardingRuleset VirtualNetworkDnsForwardingRuleset(ResourceIdentifier id, ResourceIdentifier virtualNetworkLinkId)
         {
-            return new DnsForwardingRulesetVirtualNetworkLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                virtualNetworkId is null && metadata is null && provisioningState is null ? default : new VirtualNetworkLinkProperties(new SubResource(virtualNetworkId, default), metadata ?? new ChangeTrackingDictionary<string, string>(), provisioningState, default),
-                etag,
-                default);
+            return new VirtualNetworkDnsForwardingRuleset(id, default, default);
         }
     }
 }

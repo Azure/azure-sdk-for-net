@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DevTestLabs;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
@@ -21,9 +20,9 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Initializes a new instance of <see cref="LabVirtualMachineCreationParameterProperties"/>. </summary>
         public LabVirtualMachineCreationParameterProperties()
         {
-            Artifacts = new ChangeTrackingList<DevTestLabArtifactInstallInfo>();
-            DataDiskParameters = new ChangeTrackingList<DevTestLabDataDiskProperties>();
-            ScheduleParameters = new ChangeTrackingList<DevTestLabScheduleCreationParameter>();
+            Artifacts = new ChangeTrackingList<ArtifactInstallProperties>();
+            DataDiskParameters = new ChangeTrackingList<DataDiskProperties>();
+            ScheduleParameters = new ChangeTrackingList<ScheduleCreationParameter>();
         }
 
         /// <summary> Initializes a new instance of <see cref="LabVirtualMachineCreationParameterProperties"/>. </summary>
@@ -52,7 +51,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="dataDiskParameters"> New or existing data disks to attach to the virtual machine after creation. </param>
         /// <param name="scheduleParameters"> Virtual Machine schedules to be created. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LabVirtualMachineCreationParameterProperties(BulkCreationParameters bulkCreationParameters, string notes, string ownerObjectId, string ownerUserPrincipalName, DateTimeOffset? createdOn, string customImageId, string size, string userName, string password, string sshKey, bool? isAuthenticationWithSshKey, string labSubnetName, ResourceIdentifier labVirtualNetworkId, bool? disallowPublicIPAddress, IList<DevTestLabArtifactInstallInfo> artifacts, DevTestLabGalleryImageReference galleryImageReference, string planId, DevTestLabNetworkInterface networkInterface, DateTimeOffset? expiresOn, bool? allowClaim, string storageType, string environmentId, IList<DevTestLabDataDiskProperties> dataDiskParameters, IList<DevTestLabScheduleCreationParameter> scheduleParameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LabVirtualMachineCreationParameterProperties(BulkCreationParameters bulkCreationParameters, string notes, string ownerObjectId, string ownerUserPrincipalName, DateTimeOffset? createdOn, string customImageId, string size, string userName, string password, string sshKey, bool? isAuthenticationWithSshKey, string labSubnetName, string labVirtualNetworkId, bool? disallowPublicIPAddress, IList<ArtifactInstallProperties> artifacts, GalleryImageReference galleryImageReference, string planId, NetworkInterfaceProperties networkInterface, DateTimeOffset? expiresOn, bool? allowClaim, string storageType, string environmentId, IList<DataDiskProperties> dataDiskParameters, IList<ScheduleCreationParameter> scheduleParameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             BulkCreationParameters = bulkCreationParameters;
             Notes = notes;
@@ -118,22 +117,22 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string LabSubnetName { get; set; }
 
         /// <summary> The lab virtual network identifier of the virtual machine. </summary>
-        public ResourceIdentifier LabVirtualNetworkId { get; set; }
+        public string LabVirtualNetworkId { get; set; }
 
         /// <summary> Indicates whether the virtual machine is to be created without a public IP address. </summary>
         public bool? DisallowPublicIPAddress { get; set; }
 
         /// <summary> The artifacts to be installed on the virtual machine. </summary>
-        public IList<DevTestLabArtifactInstallInfo> Artifacts { get; } = new ChangeTrackingList<DevTestLabArtifactInstallInfo>();
+        public IList<ArtifactInstallProperties> Artifacts { get; } = new ChangeTrackingList<ArtifactInstallProperties>();
 
         /// <summary> The Microsoft Azure Marketplace image reference of the virtual machine. </summary>
-        public DevTestLabGalleryImageReference GalleryImageReference { get; set; }
+        public GalleryImageReference GalleryImageReference { get; set; }
 
         /// <summary> The id of the plan associated with the virtual machine image. </summary>
         public string PlanId { get; set; }
 
         /// <summary> The network interface properties. </summary>
-        public DevTestLabNetworkInterface NetworkInterface { get; set; }
+        public NetworkInterfaceProperties NetworkInterface { get; set; }
 
         /// <summary> The expiration date for VM. </summary>
         public DateTimeOffset? ExpiresOn { get; set; }
@@ -148,10 +147,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string EnvironmentId { get; set; }
 
         /// <summary> New or existing data disks to attach to the virtual machine after creation. </summary>
-        public IList<DevTestLabDataDiskProperties> DataDiskParameters { get; } = new ChangeTrackingList<DevTestLabDataDiskProperties>();
+        public IList<DataDiskProperties> DataDiskParameters { get; } = new ChangeTrackingList<DataDiskProperties>();
 
         /// <summary> Virtual Machine schedules to be created. </summary>
-        public IList<DevTestLabScheduleCreationParameter> ScheduleParameters { get; } = new ChangeTrackingList<DevTestLabScheduleCreationParameter>();
+        public IList<ScheduleCreationParameter> ScheduleParameters { get; } = new ChangeTrackingList<ScheduleCreationParameter>();
 
         /// <summary> The number of virtual machine instances to create. </summary>
         public int? BulkCreationParametersInstanceCount

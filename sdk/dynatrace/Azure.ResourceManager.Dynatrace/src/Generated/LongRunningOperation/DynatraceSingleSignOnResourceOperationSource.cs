@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Dynatrace
         DynatraceSingleSignOnResource IOperationSource<DynatraceSingleSignOnResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            DynatraceSingleSignOnData data = DynatraceSingleSignOnData.DeserializeDynatraceSingleSignOnData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            DynatraceSingleSignOnResourceData data = DynatraceSingleSignOnResourceData.DeserializeDynatraceSingleSignOnResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new DynatraceSingleSignOnResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Dynatrace
         async ValueTask<DynatraceSingleSignOnResource> IOperationSource<DynatraceSingleSignOnResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            DynatraceSingleSignOnData data = DynatraceSingleSignOnData.DeserializeDynatraceSingleSignOnData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            DynatraceSingleSignOnResourceData data = DynatraceSingleSignOnResourceData.DeserializeDynatraceSingleSignOnResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new DynatraceSingleSignOnResource(_client, data);
         }
     }

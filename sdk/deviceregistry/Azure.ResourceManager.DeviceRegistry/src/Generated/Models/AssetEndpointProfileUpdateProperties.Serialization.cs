@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             if (Optional.IsDefined(Authentication))
             {
                 writer.WritePropertyName("authentication"u8);
-                writer.WriteObjectValue(Authentication, options);
+                writer.WriteObjectValue<DeviceRegistryAuthentication>(Authentication, options);
             }
             if (Optional.IsDefined(AdditionalConfiguration))
             {

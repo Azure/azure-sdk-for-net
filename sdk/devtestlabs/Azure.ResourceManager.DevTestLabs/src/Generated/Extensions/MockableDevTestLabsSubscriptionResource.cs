@@ -5,12 +5,15 @@
 
 #nullable disable
 
+using System;
 using System.Threading;
+using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.DevTestLabs;
+using Azure.ResourceManager.DevTestLabs.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.DevTestLabs.Mocking
@@ -20,8 +23,10 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
     {
         private ClientDiagnostics _labsClientDiagnostics;
         private Labs _labsRestClient;
-        private ClientDiagnostics _devTestLabGlobalSchedulesClientDiagnostics;
-        private DevTestLabGlobalSchedules _devTestLabGlobalSchedulesRestClient;
+        private ClientDiagnostics _globalSchedulesClientDiagnostics;
+        private GlobalSchedules _globalSchedulesRestClient;
+        private ClientDiagnostics _operationsClientDiagnostics;
+        private Operations _operationsRestClient;
 
         /// <summary> Initializes a new instance of MockableDevTestLabsSubscriptionResource for mocking. </summary>
         protected MockableDevTestLabsSubscriptionResource()
@@ -39,9 +44,13 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
 
         private Labs LabsRestClient => _labsRestClient ??= new Labs(LabsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DevTestLab/labs", out string apiVersion) ? apiVersion : "2018-09-15");
 
-        private ClientDiagnostics DevTestLabGlobalSchedulesClientDiagnostics => _devTestLabGlobalSchedulesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DevTestLabs.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics GlobalSchedulesClientDiagnostics => _globalSchedulesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DevTestLabs.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private DevTestLabGlobalSchedules DevTestLabGlobalSchedulesRestClient => _devTestLabGlobalSchedulesRestClient ??= new DevTestLabGlobalSchedules(DevTestLabGlobalSchedulesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DevTestLab/schedules", out string apiVersion0) ? apiVersion0 : "2018-09-15");
+        private GlobalSchedules GlobalSchedulesRestClient => _globalSchedulesRestClient ??= new GlobalSchedules(GlobalSchedulesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DevTestLab/schedules", out string apiVersion0) ? apiVersion0 : "2018-09-15");
+
+        private ClientDiagnostics OperationsClientDiagnostics => _operationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DevTestLabs.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Operations OperationsRestClient => _operationsRestClient ??= new Operations(OperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2018-09-15");
 
         /// <summary>
         /// List labs in a subscription.
@@ -65,14 +74,14 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="orderby"> The ordering expression for the results, using OData notation. Example: '$orderby=name desc'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevTestLabResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DevTestLabResource> GetDevTestLabsAsync(string expand = default, string filter = default, int? top = default, string @orderby = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LabResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<LabResource> GetLabsAsync(string expand = default, string filter = default, int? top = default, string @orderby = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevTestLabData, DevTestLabResource>(new Labs.GetBySubscriptionAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LabData, LabResource>(new Labs.GetBySubscriptionAsyncCollectionResultOfT(
                 LabsRestClient,
                 Id.SubscriptionId,
                 expand,
@@ -80,7 +89,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
                 top,
                 @orderby,
                 context,
-                "MockableDevTestLabsSubscriptionResource.GetDevTestLabs"), data => new DevTestLabResource(Client, data));
+                "MockableDevTestLabsSubscriptionResource.GetLabs"), data => new LabResource(Client, data));
         }
 
         /// <summary>
@@ -105,14 +114,14 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="orderby"> The ordering expression for the results, using OData notation. Example: '$orderby=name desc'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevTestLabResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DevTestLabResource> GetDevTestLabs(string expand = default, string filter = default, int? top = default, string @orderby = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LabResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<LabResource> GetLabs(string expand = default, string filter = default, int? top = default, string @orderby = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevTestLabData, DevTestLabResource>(new Labs.GetBySubscriptionCollectionResultOfT(
+            return new PageableWrapper<LabData, LabResource>(new Labs.GetBySubscriptionCollectionResultOfT(
                 LabsRestClient,
                 Id.SubscriptionId,
                 expand,
@@ -120,7 +129,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
                 top,
                 @orderby,
                 context,
-                "MockableDevTestLabsSubscriptionResource.GetDevTestLabs"), data => new DevTestLabResource(Client, data));
+                "MockableDevTestLabsSubscriptionResource.GetLabs"), data => new LabResource(Client, data));
         }
 
         /// <summary>
@@ -145,22 +154,22 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="orderby"> The ordering expression for the results, using OData notation. Example: '$orderby=name desc'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevTestLabGlobalScheduleResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DevTestLabGlobalScheduleResource> GetDevTestLabGlobalSchedulesAsync(string expand = default, string filter = default, int? top = default, string @orderby = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="GlobalScheduleResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<GlobalScheduleResource> GetGlobalSchedulesAsync(string expand = default, string filter = default, int? top = default, string @orderby = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabGlobalSchedules.GetBySubscriptionAsyncCollectionResultOfT(
-                DevTestLabGlobalSchedulesRestClient,
+            return new AsyncPageableWrapper<ScheduleData, GlobalScheduleResource>(new GlobalSchedules.GetBySubscriptionAsyncCollectionResultOfT(
+                GlobalSchedulesRestClient,
                 Id.SubscriptionId,
                 expand,
                 filter,
                 top,
                 @orderby,
                 context,
-                "MockableDevTestLabsSubscriptionResource.GetDevTestLabGlobalSchedules"), data => new DevTestLabGlobalScheduleResource(Client, data));
+                "MockableDevTestLabsSubscriptionResource.GetGlobalSchedules"), data => new GlobalScheduleResource(Client, data));
         }
 
         /// <summary>
@@ -185,22 +194,124 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="orderby"> The ordering expression for the results, using OData notation. Example: '$orderby=name desc'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevTestLabGlobalScheduleResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DevTestLabGlobalScheduleResource> GetDevTestLabGlobalSchedules(string expand = default, string filter = default, int? top = default, string @orderby = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="GlobalScheduleResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<GlobalScheduleResource> GetGlobalSchedules(string expand = default, string filter = default, int? top = default, string @orderby = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabGlobalSchedules.GetBySubscriptionCollectionResultOfT(
-                DevTestLabGlobalSchedulesRestClient,
+            return new PageableWrapper<ScheduleData, GlobalScheduleResource>(new GlobalSchedules.GetBySubscriptionCollectionResultOfT(
+                GlobalSchedulesRestClient,
                 Id.SubscriptionId,
                 expand,
                 filter,
                 top,
                 @orderby,
                 context,
-                "MockableDevTestLabsSubscriptionResource.GetDevTestLabGlobalSchedules"), data => new DevTestLabGlobalScheduleResource(Client, data));
+                "MockableDevTestLabsSubscriptionResource.GetGlobalSchedules"), data => new GlobalScheduleResource(Client, data));
+        }
+
+        /// <summary>
+        /// Get operation.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.DevTestLab/locations/{locationName}/operations/{name}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Operations_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2018-09-15. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="locationName"> The name of the location. </param>
+        /// <param name="name"> The name of the operation. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="locationName"/> or <paramref name="name"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="locationName"/> or <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<OperationResult>> GetAsync(string locationName, string name, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(locationName, nameof(locationName));
+            Argument.AssertNotNullOrEmpty(name, nameof(name));
+
+            using DiagnosticScope scope = OperationsClientDiagnostics.CreateScope("MockableDevTestLabsSubscriptionResource.Get");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = OperationsRestClient.CreateGetRequest(Id.SubscriptionId, locationName, name, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<OperationResult> response = Response.FromValue(OperationResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Get operation.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.DevTestLab/locations/{locationName}/operations/{name}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Operations_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2018-09-15. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="locationName"> The name of the location. </param>
+        /// <param name="name"> The name of the operation. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="locationName"/> or <paramref name="name"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="locationName"/> or <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<OperationResult> Get(string locationName, string name, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(locationName, nameof(locationName));
+            Argument.AssertNotNullOrEmpty(name, nameof(name));
+
+            using DiagnosticScope scope = OperationsClientDiagnostics.CreateScope("MockableDevTestLabsSubscriptionResource.Get");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = OperationsRestClient.CreateGetRequest(Id.SubscriptionId, locationName, name, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<OperationResult> response = Response.FromValue(OperationResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
     }
 }

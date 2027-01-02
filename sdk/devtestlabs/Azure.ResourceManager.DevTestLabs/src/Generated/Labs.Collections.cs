@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevTestLabs
 {
     internal partial class Labs
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<DevTestLabData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<LabData>
         {
             private readonly Labs _client;
             private readonly string _subscriptionId;
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevTestLabData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<LabData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     LabList result = LabList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabData>.FromValues((IReadOnlyList<DevTestLabData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LabData>.FromValues((IReadOnlyList<LabData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<DevTestLabData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<LabData>
         {
             private readonly Labs _client;
             private readonly string _subscriptionId;
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevTestLabData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<LabData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevTestLabData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LabData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     LabList result = LabList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabData>.FromValues((IReadOnlyList<DevTestLabData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LabData>.FromValues((IReadOnlyList<LabData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<DevTestLabData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<LabData>
         {
             private readonly Labs _client;
             private readonly string _subscriptionId;
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevTestLabData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<LabData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -242,7 +242,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     LabList result = LabList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabData>.FromValues((IReadOnlyList<DevTestLabData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LabData>.FromValues((IReadOnlyList<LabData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -270,7 +270,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<DevTestLabData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<LabData>
         {
             private readonly Labs _client;
             private readonly string _subscriptionId;
@@ -306,7 +306,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevTestLabData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<LabData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -314,7 +314,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevTestLabData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LabData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     LabList result = LabList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabData>.FromValues((IReadOnlyList<DevTestLabData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LabData>.FromValues((IReadOnlyList<LabData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -363,7 +363,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetDevTestLabVhdsCollectionResultOfT : Pageable<DevTestLabVhd>
+        internal partial class GetVhdsCollectionResultOfT : Pageable<LabVhd>
         {
             private readonly Labs _client;
             private readonly string _subscriptionId;
@@ -372,14 +372,14 @@ namespace Azure.ResourceManager.DevTestLabs
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDevTestLabVhdsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetVhdsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Labs client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="name"> The name of the lab. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevTestLabVhdsCollectionResultOfT(Labs client, string subscriptionId, string resourceGroupName, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVhdsCollectionResultOfT(Labs client, string subscriptionId, string resourceGroupName, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -389,11 +389,11 @@ namespace Azure.ResourceManager.DevTestLabs
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDevTestLabVhdsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetVhdsCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDevTestLabVhdsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevTestLabVhd>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetVhdsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<LabVhd>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -405,7 +405,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     LabVhdList result = LabVhdList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabVhd>.FromValues((IReadOnlyList<DevTestLabVhd>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LabVhd>.FromValues((IReadOnlyList<LabVhd>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -418,7 +418,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevTestLabVhdsRequest(nextLink, _subscriptionId, _resourceGroupName, _name, _context) : _client.CreateGetDevTestLabVhdsRequest(_subscriptionId, _resourceGroupName, _name, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetVhdsRequest(nextLink, _subscriptionId, _resourceGroupName, _name, _context) : _client.CreateGetVhdsRequest(_subscriptionId, _resourceGroupName, _name, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetDevTestLabVhdsAsyncCollectionResultOfT : AsyncPageable<DevTestLabVhd>
+        internal partial class GetVhdsAsyncCollectionResultOfT : AsyncPageable<LabVhd>
         {
             private readonly Labs _client;
             private readonly string _subscriptionId;
@@ -442,14 +442,14 @@ namespace Azure.ResourceManager.DevTestLabs
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDevTestLabVhdsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetVhdsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Labs client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="name"> The name of the lab. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevTestLabVhdsAsyncCollectionResultOfT(Labs client, string subscriptionId, string resourceGroupName, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVhdsAsyncCollectionResultOfT(Labs client, string subscriptionId, string resourceGroupName, string name, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -459,11 +459,11 @@ namespace Azure.ResourceManager.DevTestLabs
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDevTestLabVhdsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetVhdsAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDevTestLabVhdsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevTestLabVhd>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetVhdsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<LabVhd>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -471,7 +471,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevTestLabVhd>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LabVhd>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -483,7 +483,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     LabVhdList result = LabVhdList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabVhd>.FromValues((IReadOnlyList<DevTestLabVhd>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LabVhd>.FromValues((IReadOnlyList<LabVhd>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -497,7 +497,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevTestLabVhdsRequest(nextLink, _subscriptionId, _resourceGroupName, _name, _context) : _client.CreateGetDevTestLabVhdsRequest(_subscriptionId, _resourceGroupName, _name, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetVhdsRequest(nextLink, _subscriptionId, _resourceGroupName, _name, _context) : _client.CreateGetVhdsRequest(_subscriptionId, _resourceGroupName, _name, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

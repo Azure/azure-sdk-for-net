@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceFabricProperties(string externalServiceFabricId, string environmentId, DevTestLabApplicableSchedule applicableSchedule, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricProperties(string externalServiceFabricId, string environmentId, ApplicableSchedule applicableSchedule, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ExternalServiceFabricId = externalServiceFabricId;
             EnvironmentId = environmentId;
@@ -45,12 +45,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string EnvironmentId { get; set; }
 
         /// <summary> The applicable schedule for the virtual machine. </summary>
-        public DevTestLabApplicableSchedule ApplicableSchedule { get; }
+        public ApplicableSchedule ApplicableSchedule { get; }
 
         /// <summary> The provisioning status of the resource. </summary>
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }

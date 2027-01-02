@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("allowedSubnets"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabSubnet item in AllowedSubnets)
+                foreach (Subnet item in AllowedSubnets)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("externalSubnets"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabExternalSubnet item in ExternalSubnets)
+                foreach (ExternalSubnet item in ExternalSubnets)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("subnetOverrides"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabSubnetOverride item in SubnetOverrides)
+                foreach (SubnetOverride item in SubnetOverrides)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -171,14 +171,14 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabSubnet> allowedSubnets = default;
+            IList<Subnet> allowedSubnets = default;
             string description = default;
             string externalProviderResourceId = default;
-            IReadOnlyList<DevTestLabExternalSubnet> externalSubnets = default;
-            IList<DevTestLabSubnetOverride> subnetOverrides = default;
+            IReadOnlyList<ExternalSubnet> externalSubnets = default;
+            IList<SubnetOverride> subnetOverrides = default;
             DateTimeOffset? createdOn = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -188,10 +188,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabSubnet> array = new List<DevTestLabSubnet>();
+                    List<Subnet> array = new List<Subnet>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabSubnet.DeserializeDevTestLabSubnet(item, options));
+                        array.Add(Subnet.DeserializeSubnet(item, options));
                     }
                     allowedSubnets = array;
                     continue;
@@ -212,10 +212,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabExternalSubnet> array = new List<DevTestLabExternalSubnet>();
+                    List<ExternalSubnet> array = new List<ExternalSubnet>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabExternalSubnet.DeserializeDevTestLabExternalSubnet(item, options));
+                        array.Add(ExternalSubnet.DeserializeExternalSubnet(item, options));
                     }
                     externalSubnets = array;
                     continue;
@@ -226,10 +226,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabSubnetOverride> array = new List<DevTestLabSubnetOverride>();
+                    List<SubnetOverride> array = new List<SubnetOverride>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabSubnetOverride.DeserializeDevTestLabSubnetOverride(item, options));
+                        array.Add(SubnetOverride.DeserializeSubnetOverride(item, options));
                     }
                     subnetOverrides = array;
                     continue;
@@ -250,11 +250,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -263,11 +259,11 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
             }
             return new VirtualNetworkProperties(
-                allowedSubnets ?? new ChangeTrackingList<DevTestLabSubnet>(),
+                allowedSubnets ?? new ChangeTrackingList<Subnet>(),
                 description,
                 externalProviderResourceId,
-                externalSubnets ?? new ChangeTrackingList<DevTestLabExternalSubnet>(),
-                subnetOverrides ?? new ChangeTrackingList<DevTestLabSubnetOverride>(),
+                externalSubnets ?? new ChangeTrackingList<ExternalSubnet>(),
+                subnetOverrides ?? new ChangeTrackingList<SubnetOverride>(),
                 createdOn,
                 provisioningState,
                 uniqueIdentifier,

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DevTestLabNotificationChannelData item in Value)
+            foreach (NotificationChannelData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabNotificationChannelData> value = default;
+            IList<NotificationChannelData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevTestLabNotificationChannelData> array = new List<DevTestLabNotificationChannelData>();
+                    List<NotificationChannelData> array = new List<NotificationChannelData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabNotificationChannelData.DeserializeDevTestLabNotificationChannelData(item, options));
+                        array.Add(NotificationChannelData.DeserializeNotificationChannelData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NotificationChannelList(value ?? new ChangeTrackingList<DevTestLabNotificationChannelData>(), nextLink, additionalBinaryDataProperties);
+            return new NotificationChannelList(value ?? new ChangeTrackingList<NotificationChannelData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

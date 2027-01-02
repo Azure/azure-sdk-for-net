@@ -18,7 +18,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Names = new ChangeTrackingList<ObservedString>();
             Organizations = new ChangeTrackingList<ObservedString>();
-            Sources = new ChangeTrackingList<SourceDetails>();
+            Sources = new ChangeTrackingList<Source>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ContactAsset"/>. </summary>
@@ -30,7 +30,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="firstSeen"></param>
         /// <param name="lastSeen"></param>
         /// <param name="count"></param>
-        internal ContactAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, string email, IList<ObservedString> names, IList<ObservedString> organizations, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count) : base(additionalBinaryDataProperties)
+        internal ContactAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, string email, IList<ObservedString> names, IList<ObservedString> organizations, IList<Source> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count) : base(additionalBinaryDataProperties)
         {
             Email = email;
             Names = names;
@@ -51,7 +51,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedString> Organizations { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
 
         /// <summary> Gets the FirstSeen. </summary>
         public DateTimeOffset? FirstSeen { get; }

@@ -16,7 +16,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Initializes a new instance of <see cref="ObservedInteger"/>. </summary>
         internal ObservedInteger()
         {
-            Sources = new ChangeTrackingList<SourceDetails>();
+            Sources = new ChangeTrackingList<Source>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ObservedInteger"/>. </summary>
@@ -27,7 +27,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="value"></param>
         /// <param name="sources"></param>
-        internal ObservedInteger(DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, bool? recent, IDictionary<string, BinaryData> additionalBinaryDataProperties, int? value, IList<SourceDetails> sources) : base(firstSeen, lastSeen, count, recent, additionalBinaryDataProperties)
+        internal ObservedInteger(DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, bool? recent, IDictionary<string, BinaryData> additionalBinaryDataProperties, int? value, IList<Source> sources) : base(firstSeen, lastSeen, count, recent, additionalBinaryDataProperties)
         {
             Value = value;
             Sources = sources;
@@ -37,6 +37,6 @@ namespace Azure.Analytics.Defender.Easm
         public int? Value { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
     }
 }

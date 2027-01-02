@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     internal partial class ErrorResult<T> : Response<T>
     {

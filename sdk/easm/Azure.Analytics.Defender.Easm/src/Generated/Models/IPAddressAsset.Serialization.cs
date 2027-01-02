@@ -93,7 +93,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("reputations"u8);
                 writer.WriteStartArray();
-                foreach (ReputationDetails item in Reputations)
+                foreach (Reputation item in Reputations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -133,7 +133,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("attributes"u8);
                 writer.WriteStartArray();
-                foreach (AttributeDetails item in Attributes)
+                foreach (Attribute item in Attributes)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -143,7 +143,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("cookies"u8);
                 writer.WriteStartArray();
-                foreach (CookieDetails item in Cookies)
+                foreach (Cookie item in Cookies)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -163,7 +163,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("services"u8);
                 writer.WriteStartArray();
-                foreach (AssetService item in Services)
+                foreach (Service item in Services)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -183,7 +183,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("sources"u8);
                 writer.WriteStartArray();
-                foreach (SourceDetails item in Sources)
+                foreach (Source item in Sources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -208,7 +208,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("banners"u8);
                 writer.WriteStartArray();
-                foreach (BannerDetails item in Banners)
+                foreach (Banner item in Banners)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -324,20 +324,20 @@ namespace Azure.Analytics.Defender.Easm
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string ipAddress = default;
             IList<ObservedLong> asns = default;
-            IList<ReputationDetails> reputations = default;
+            IList<Reputation> reputations = default;
             IList<WebComponent> webComponents = default;
             IList<ObservedString> netRanges = default;
             IList<ObservedHeader> headers = default;
-            IList<AttributeDetails> attributes = default;
-            IList<CookieDetails> cookies = default;
+            IList<Attribute> attributes = default;
+            IList<Cookie> cookies = default;
             IList<SslCertAsset> sslCerts = default;
-            IList<AssetService> services = default;
+            IList<Service> services = default;
             IList<IPBlock> ipBlocks = default;
-            IList<SourceDetails> sources = default;
+            IList<Source> sources = default;
             DateTimeOffset? firstSeen = default;
             DateTimeOffset? lastSeen = default;
             long? count = default;
-            IList<BannerDetails> banners = default;
+            IList<Banner> banners = default;
             IList<ScanMetadata> scanMetadata = default;
             IList<ObservedBoolean> nsRecord = default;
             IList<ObservedBoolean> mxRecord = default;
@@ -374,10 +374,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<ReputationDetails> array = new List<ReputationDetails>();
+                    List<Reputation> array = new List<Reputation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReputationDetails.DeserializeReputationDetails(item, options));
+                        array.Add(Reputation.DeserializeReputation(item, options));
                     }
                     reputations = array;
                     continue;
@@ -430,10 +430,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<AttributeDetails> array = new List<AttributeDetails>();
+                    List<Attribute> array = new List<Attribute>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AttributeDetails.DeserializeAttributeDetails(item, options));
+                        array.Add(Attribute.DeserializeAttribute(item, options));
                     }
                     attributes = array;
                     continue;
@@ -444,10 +444,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<CookieDetails> array = new List<CookieDetails>();
+                    List<Cookie> array = new List<Cookie>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CookieDetails.DeserializeCookieDetails(item, options));
+                        array.Add(Cookie.DeserializeCookie(item, options));
                     }
                     cookies = array;
                     continue;
@@ -472,10 +472,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<AssetService> array = new List<AssetService>();
+                    List<Service> array = new List<Service>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AssetService.DeserializeAssetService(item, options));
+                        array.Add(Service.DeserializeService(item, options));
                     }
                     services = array;
                     continue;
@@ -500,10 +500,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<SourceDetails> array = new List<SourceDetails>();
+                    List<Source> array = new List<Source>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        array.Add(Source.DeserializeSource(item, options));
                     }
                     sources = array;
                     continue;
@@ -541,10 +541,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<BannerDetails> array = new List<BannerDetails>();
+                    List<Banner> array = new List<Banner>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BannerDetails.DeserializeBannerDetails(item, options));
+                        array.Add(Banner.DeserializeBanner(item, options));
                     }
                     banners = array;
                     continue;
@@ -674,20 +674,20 @@ namespace Azure.Analytics.Defender.Easm
                 additionalBinaryDataProperties,
                 ipAddress,
                 asns ?? new ChangeTrackingList<ObservedLong>(),
-                reputations ?? new ChangeTrackingList<ReputationDetails>(),
+                reputations ?? new ChangeTrackingList<Reputation>(),
                 webComponents ?? new ChangeTrackingList<WebComponent>(),
                 netRanges ?? new ChangeTrackingList<ObservedString>(),
                 headers ?? new ChangeTrackingList<ObservedHeader>(),
-                attributes ?? new ChangeTrackingList<AttributeDetails>(),
-                cookies ?? new ChangeTrackingList<CookieDetails>(),
+                attributes ?? new ChangeTrackingList<Attribute>(),
+                cookies ?? new ChangeTrackingList<Cookie>(),
                 sslCerts ?? new ChangeTrackingList<SslCertAsset>(),
-                services ?? new ChangeTrackingList<AssetService>(),
+                services ?? new ChangeTrackingList<Service>(),
                 ipBlocks ?? new ChangeTrackingList<IPBlock>(),
-                sources ?? new ChangeTrackingList<SourceDetails>(),
+                sources ?? new ChangeTrackingList<Source>(),
                 firstSeen,
                 lastSeen,
                 count,
-                banners ?? new ChangeTrackingList<BannerDetails>(),
+                banners ?? new ChangeTrackingList<Banner>(),
                 scanMetadata ?? new ChangeTrackingList<ScanMetadata>(),
                 nsRecord ?? new ChangeTrackingList<ObservedBoolean>(),
                 mxRecord ?? new ChangeTrackingList<ObservedBoolean>(),

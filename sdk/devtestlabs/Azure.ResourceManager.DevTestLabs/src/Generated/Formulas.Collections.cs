@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevTestLabs
 {
     internal partial class Formulas
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<DevTestLabFormulaData>
+        internal partial class GetAllCollectionResultOfT : Pageable<FormulaData>
         {
             private readonly Formulas _client;
             private readonly string _subscriptionId;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevTestLabFormulaData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<FormulaData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -73,7 +73,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     FormulaList result = FormulaList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabFormulaData>.FromValues((IReadOnlyList<DevTestLabFormulaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FormulaData>.FromValues((IReadOnlyList<FormulaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<DevTestLabFormulaData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<FormulaData>
         {
             private readonly Formulas _client;
             private readonly string _subscriptionId;
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevTestLabFormulaData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<FormulaData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevTestLabFormulaData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<FormulaData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     FormulaList result = FormulaList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabFormulaData>.FromValues((IReadOnlyList<DevTestLabFormulaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FormulaData>.FromValues((IReadOnlyList<FormulaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

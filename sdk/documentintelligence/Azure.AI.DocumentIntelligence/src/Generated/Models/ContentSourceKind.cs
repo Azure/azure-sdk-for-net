@@ -17,10 +17,13 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Content at a specific URL. </summary>
         private const string UriValue = "url";
         /// <summary> Content represented via Base64 encoding. </summary>
-        private const string BytesValue = "base64";
+        private const string Base64Value = "base64";
         /// <summary> Files in a path within an Azure Blob Storage container. </summary>
-        private const string BlobValue = "azureBlob";
+        private const string AzureBlobValue = "azureBlob";
         /// <summary> A file list specifying individual files in an Azure Blob Storage container. </summary>
+        private const string AzureBlobFileListValue = "azureBlobFileList";
+        private const string BytesValue = "base64";
+        private const string BlobValue = "azureBlob";
         private const string BlobFileListValue = "azureBlobFileList";
 
         /// <summary> Initializes a new instance of <see cref="ContentSourceKind"/>. </summary>
@@ -37,12 +40,21 @@ namespace Azure.AI.DocumentIntelligence
         public static ContentSourceKind Uri { get; } = new ContentSourceKind(UriValue);
 
         /// <summary> Content represented via Base64 encoding. </summary>
-        public static ContentSourceKind Bytes { get; } = new ContentSourceKind(BytesValue);
+        public static ContentSourceKind Base64 { get; } = new ContentSourceKind(Base64Value);
 
         /// <summary> Files in a path within an Azure Blob Storage container. </summary>
-        public static ContentSourceKind Blob { get; } = new ContentSourceKind(BlobValue);
+        public static ContentSourceKind AzureBlob { get; } = new ContentSourceKind(AzureBlobValue);
 
         /// <summary> A file list specifying individual files in an Azure Blob Storage container. </summary>
+        public static ContentSourceKind AzureBlobFileList { get; } = new ContentSourceKind(AzureBlobFileListValue);
+
+        /// <summary> Gets the Bytes. </summary>
+        public static ContentSourceKind Bytes { get; } = new ContentSourceKind(BytesValue);
+
+        /// <summary> Gets the Blob. </summary>
+        public static ContentSourceKind Blob { get; } = new ContentSourceKind(BlobValue);
+
+        /// <summary> Gets the BlobFileList. </summary>
         public static ContentSourceKind BlobFileList { get; } = new ContentSourceKind(BlobFileListValue);
 
         /// <summary> Determines if two <see cref="ContentSourceKind"/> values are the same. </summary>

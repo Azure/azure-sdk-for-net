@@ -242,7 +242,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("sources"u8);
                 writer.WriteStartArray();
-                foreach (SourceDetails item in Sources)
+                foreach (Source item in Sources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -413,7 +413,7 @@ namespace Azure.Analytics.Defender.Easm
             IList<SoaRecord> soaRecords = default;
             DateTimeOffset? detailedFromWhoisOn = default;
             IList<ObservedString> registrarNames = default;
-            IList<SourceDetails> sources = default;
+            IList<Source> sources = default;
             DateTimeOffset? firstSeen = default;
             DateTimeOffset? lastSeen = default;
             long? count = default;
@@ -668,10 +668,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<SourceDetails> array = new List<SourceDetails>();
+                    List<Source> array = new List<Source>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        array.Add(Source.DeserializeSource(item, options));
                     }
                     sources = array;
                     continue;
@@ -853,7 +853,7 @@ namespace Azure.Analytics.Defender.Easm
                 soaRecords ?? new ChangeTrackingList<SoaRecord>(),
                 detailedFromWhoisOn,
                 registrarNames ?? new ChangeTrackingList<ObservedString>(),
-                sources ?? new ChangeTrackingList<SourceDetails>(),
+                sources ?? new ChangeTrackingList<Source>(),
                 firstSeen,
                 lastSeen,
                 count,

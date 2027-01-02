@@ -118,7 +118,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("attributes"u8);
                 writer.WriteStartArray();
-                foreach (AttributeDetails item in Attributes)
+                foreach (Attribute item in Attributes)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -128,7 +128,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("cookies"u8);
                 writer.WriteStartArray();
-                foreach (CookieDetails item in Cookies)
+                foreach (Cookie item in Cookies)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -173,7 +173,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("services"u8);
                 writer.WriteStartArray();
-                foreach (AssetService item in Services)
+                foreach (Service item in Services)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -193,7 +193,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("sources"u8);
                 writer.WriteStartArray();
-                foreach (SourceDetails item in Sources)
+                foreach (Source item in Sources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -218,7 +218,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("resourceUrls"u8);
                 writer.WriteStartArray();
-                foreach (ResourceUri item in ResourceUrls)
+                foreach (ResourceUrl item in ResourceUrls)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -343,7 +343,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("banners"u8);
                 writer.WriteStartArray();
-                foreach (BannerDetails item in Banners)
+                foreach (Banner item in Banners)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -402,19 +402,19 @@ namespace Azure.Analytics.Defender.Easm
             IList<ObservedString> ipAddresses = default;
             IList<WebComponent> webComponents = default;
             IList<ObservedHeader> headers = default;
-            IList<AttributeDetails> attributes = default;
-            IList<CookieDetails> cookies = default;
+            IList<Attribute> attributes = default;
+            IList<Cookie> cookies = default;
             IList<SslCertAsset> sslCerts = default;
             IList<ObservedString> parentHosts = default;
             IList<ObservedString> childHosts = default;
             HostCore hostCore = default;
-            IList<AssetService> services = default;
+            IList<Service> services = default;
             IList<ObservedString> cnames = default;
-            IList<SourceDetails> sources = default;
+            IList<Source> sources = default;
             DateTimeOffset? firstSeen = default;
             DateTimeOffset? lastSeen = default;
             long? count = default;
-            IList<ResourceUri> resourceUrls = default;
+            IList<ResourceUrl> resourceUrls = default;
             IList<ScanMetadata> scanMetadata = default;
             IList<ObservedLong> asns = default;
             IList<IPBlock> ipBlocks = default;
@@ -427,7 +427,7 @@ namespace Azure.Analytics.Defender.Easm
             IList<ObservedBoolean> nxdomain = default;
             IList<SslServerConfig> sslServerConfig = default;
             IList<ObservedBoolean> isWildcard = default;
-            IList<BannerDetails> banners = default;
+            IList<Banner> banners = default;
             IList<ObservedBoolean> ipv4 = default;
             IList<ObservedBoolean> ipv6 = default;
             foreach (var prop in element.EnumerateObject())
@@ -490,10 +490,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<AttributeDetails> array = new List<AttributeDetails>();
+                    List<Attribute> array = new List<Attribute>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AttributeDetails.DeserializeAttributeDetails(item, options));
+                        array.Add(Attribute.DeserializeAttribute(item, options));
                     }
                     attributes = array;
                     continue;
@@ -504,10 +504,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<CookieDetails> array = new List<CookieDetails>();
+                    List<Cookie> array = new List<Cookie>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CookieDetails.DeserializeCookieDetails(item, options));
+                        array.Add(Cookie.DeserializeCookie(item, options));
                     }
                     cookies = array;
                     continue;
@@ -569,10 +569,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<AssetService> array = new List<AssetService>();
+                    List<Service> array = new List<Service>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AssetService.DeserializeAssetService(item, options));
+                        array.Add(Service.DeserializeService(item, options));
                     }
                     services = array;
                     continue;
@@ -597,10 +597,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<SourceDetails> array = new List<SourceDetails>();
+                    List<Source> array = new List<Source>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        array.Add(Source.DeserializeSource(item, options));
                     }
                     sources = array;
                     continue;
@@ -638,10 +638,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<ResourceUri> array = new List<ResourceUri>();
+                    List<ResourceUrl> array = new List<ResourceUrl>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResourceUri.DeserializeResourceUri(item, options));
+                        array.Add(ResourceUrl.DeserializeResourceUrl(item, options));
                     }
                     resourceUrls = array;
                     continue;
@@ -815,10 +815,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<BannerDetails> array = new List<BannerDetails>();
+                    List<Banner> array = new List<Banner>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BannerDetails.DeserializeBannerDetails(item, options));
+                        array.Add(Banner.DeserializeBanner(item, options));
                     }
                     banners = array;
                     continue;
@@ -863,19 +863,19 @@ namespace Azure.Analytics.Defender.Easm
                 ipAddresses ?? new ChangeTrackingList<ObservedString>(),
                 webComponents ?? new ChangeTrackingList<WebComponent>(),
                 headers ?? new ChangeTrackingList<ObservedHeader>(),
-                attributes ?? new ChangeTrackingList<AttributeDetails>(),
-                cookies ?? new ChangeTrackingList<CookieDetails>(),
+                attributes ?? new ChangeTrackingList<Attribute>(),
+                cookies ?? new ChangeTrackingList<Cookie>(),
                 sslCerts ?? new ChangeTrackingList<SslCertAsset>(),
                 parentHosts ?? new ChangeTrackingList<ObservedString>(),
                 childHosts ?? new ChangeTrackingList<ObservedString>(),
                 hostCore,
-                services ?? new ChangeTrackingList<AssetService>(),
+                services ?? new ChangeTrackingList<Service>(),
                 cnames ?? new ChangeTrackingList<ObservedString>(),
-                sources ?? new ChangeTrackingList<SourceDetails>(),
+                sources ?? new ChangeTrackingList<Source>(),
                 firstSeen,
                 lastSeen,
                 count,
-                resourceUrls ?? new ChangeTrackingList<ResourceUri>(),
+                resourceUrls ?? new ChangeTrackingList<ResourceUrl>(),
                 scanMetadata ?? new ChangeTrackingList<ScanMetadata>(),
                 asns ?? new ChangeTrackingList<ObservedLong>(),
                 ipBlocks ?? new ChangeTrackingList<IPBlock>(),
@@ -888,7 +888,7 @@ namespace Azure.Analytics.Defender.Easm
                 nxdomain ?? new ChangeTrackingList<ObservedBoolean>(),
                 sslServerConfig ?? new ChangeTrackingList<SslServerConfig>(),
                 isWildcard ?? new ChangeTrackingList<ObservedBoolean>(),
-                banners ?? new ChangeTrackingList<BannerDetails>(),
+                banners ?? new ChangeTrackingList<Banner>(),
                 ipv4 ?? new ChangeTrackingList<ObservedBoolean>(),
                 ipv6 ?? new ChangeTrackingList<ObservedBoolean>());
         }

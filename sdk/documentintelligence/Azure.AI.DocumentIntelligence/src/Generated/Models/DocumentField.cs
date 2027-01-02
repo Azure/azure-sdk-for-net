@@ -17,11 +17,11 @@ namespace Azure.AI.DocumentIntelligence
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="DocumentField"/>. </summary>
-        /// <param name="fieldType"> Data type of the field value. </param>
-        internal DocumentField(DocumentFieldType fieldType)
+        /// <param name="type"> Data type of the field value. </param>
+        internal DocumentField(DocumentFieldType @type)
         {
-            FieldType = fieldType;
-            ValueList = new ChangeTrackingList<DocumentField>();
+            Type = @type;
+            ValueArray = new ChangeTrackingList<DocumentField>();
             ValueObject = new ChangeTrackingDictionary<string, DocumentField>();
             ValueSelectionGroup = new ChangeTrackingList<string>();
             BoundingRegions = new ChangeTrackingList<BoundingRegion>();
@@ -29,17 +29,17 @@ namespace Azure.AI.DocumentIntelligence
         }
 
         /// <summary> Initializes a new instance of <see cref="DocumentField"/>. </summary>
-        /// <param name="fieldType"> Data type of the field value. </param>
+        /// <param name="type"> Data type of the field value. </param>
         /// <param name="valueString"> String value. </param>
         /// <param name="valueDate"> Date value in YYYY-MM-DD format (ISO 8601). </param>
         /// <param name="valueTime"> Time value in hh:mm:ss format (ISO 8601). </param>
         /// <param name="valuePhoneNumber"> Phone number value in E.164 format (ex. +19876543210). </param>
-        /// <param name="valueDouble"> Floating point value. </param>
-        /// <param name="valueInt64"> Integer value. </param>
+        /// <param name="valueNumber"> Floating point value. </param>
+        /// <param name="valueInteger"> Integer value. </param>
         /// <param name="valueSelectionMark"> Selection mark value. </param>
         /// <param name="valueSignature"> Presence of signature. </param>
         /// <param name="valueCountryRegion"> 3-letter country code value (ISO 3166-1 alpha-3). </param>
-        /// <param name="valueList"> Array of field values. </param>
+        /// <param name="valueArray"> Array of field values. </param>
         /// <param name="valueObject"> Dictionary of named field values. </param>
         /// <param name="valueCurrency"> Currency value. </param>
         /// <param name="valueAddress"> Address value. </param>
@@ -50,19 +50,19 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="spans"> Location of the field in the reading order concatenated content. </param>
         /// <param name="confidence"> Confidence of correctly extracting the field. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DocumentField(DocumentFieldType fieldType, string valueString, DateTimeOffset? valueDate, TimeSpan? valueTime, string valuePhoneNumber, double? valueDouble, long? valueInt64, DocumentSelectionMarkState? valueSelectionMark, DocumentSignatureType? valueSignature, string valueCountryRegion, IReadOnlyList<DocumentField> valueList, IReadOnlyDictionary<string, DocumentField> valueObject, CurrencyValue valueCurrency, AddressValue valueAddress, bool? valueBoolean, IReadOnlyList<string> valueSelectionGroup, string content, IReadOnlyList<BoundingRegion> boundingRegions, IReadOnlyList<DocumentSpan> spans, float? confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DocumentField(DocumentFieldType @type, string valueString, DateTimeOffset? valueDate, TimeSpan? valueTime, string valuePhoneNumber, double? valueNumber, long? valueInteger, DocumentSelectionMarkState? valueSelectionMark, DocumentSignatureType? valueSignature, string valueCountryRegion, IList<DocumentField> valueArray, IReadOnlyDictionary<string, DocumentField> valueObject, CurrencyValue valueCurrency, AddressValue valueAddress, bool? valueBoolean, IReadOnlyList<string> valueSelectionGroup, string content, IReadOnlyList<BoundingRegion> boundingRegions, IReadOnlyList<DocumentSpan> spans, float? confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            FieldType = fieldType;
+            Type = @type;
             ValueString = valueString;
             ValueDate = valueDate;
             ValueTime = valueTime;
             ValuePhoneNumber = valuePhoneNumber;
-            ValueDouble = valueDouble;
-            ValueInt64 = valueInt64;
+            ValueNumber = valueNumber;
+            ValueInteger = valueInteger;
             ValueSelectionMark = valueSelectionMark;
             ValueSignature = valueSignature;
             ValueCountryRegion = valueCountryRegion;
-            ValueList = valueList;
+            ValueArray = valueArray;
             ValueObject = valueObject;
             ValueCurrency = valueCurrency;
             ValueAddress = valueAddress;
@@ -76,7 +76,7 @@ namespace Azure.AI.DocumentIntelligence
         }
 
         /// <summary> Data type of the field value. </summary>
-        public DocumentFieldType FieldType { get; }
+        public DocumentFieldType Type { get; }
 
         /// <summary> String value. </summary>
         public string ValueString { get; }
@@ -91,10 +91,10 @@ namespace Azure.AI.DocumentIntelligence
         public string ValuePhoneNumber { get; }
 
         /// <summary> Floating point value. </summary>
-        public double? ValueDouble { get; }
+        public double? ValueNumber { get; }
 
         /// <summary> Integer value. </summary>
-        public long? ValueInt64 { get; }
+        public long? ValueInteger { get; }
 
         /// <summary> Selection mark value. </summary>
         public DocumentSelectionMarkState? ValueSelectionMark { get; }
@@ -106,7 +106,7 @@ namespace Azure.AI.DocumentIntelligence
         public string ValueCountryRegion { get; }
 
         /// <summary> Array of field values. </summary>
-        public IReadOnlyList<DocumentField> ValueList { get; }
+        public IList<DocumentField> ValueArray { get; }
 
         /// <summary> Currency value. </summary>
         public CurrencyValue ValueCurrency { get; }

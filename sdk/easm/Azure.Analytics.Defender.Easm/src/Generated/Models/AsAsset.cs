@@ -21,7 +21,7 @@ namespace Azure.Analytics.Defender.Easm
             OrgIds = new ChangeTrackingList<ObservedString>();
             Countries = new ChangeTrackingList<ObservedString>();
             Registries = new ChangeTrackingList<ObservedString>();
-            Sources = new ChangeTrackingList<SourceDetails>();
+            Sources = new ChangeTrackingList<Source>();
             RegistrarCreatedAt = new ChangeTrackingList<ObservedLong>();
             RegistrarUpdatedAt = new ChangeTrackingList<ObservedLong>();
             RegistrantContacts = new ChangeTrackingList<ObservedString>();
@@ -65,7 +65,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="adminPhones"></param>
         /// <param name="technicalPhones"></param>
         /// <param name="detailedFromWhoisOn"></param>
-        internal AsAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, long? asn, IList<ObservedString> asNames, IList<ObservedString> orgNames, IList<ObservedString> orgIds, IList<ObservedString> countries, IList<ObservedString> registries, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<ObservedLong> registrarCreatedAt, IList<ObservedLong> registrarUpdatedAt, IList<ObservedString> registrantContacts, IList<ObservedString> adminContacts, IList<ObservedString> technicalContacts, IList<ObservedString> registrarNames, IList<ObservedString> registrantNames, IList<ObservedString> adminNames, IList<ObservedString> technicalNames, IList<ObservedString> adminOrgs, IList<ObservedString> technicalOrgs, IList<ObservedString> registrantPhones, IList<ObservedString> adminPhones, IList<ObservedString> technicalPhones, DateTimeOffset? detailedFromWhoisOn) : base(additionalBinaryDataProperties)
+        internal AsAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, long? asn, IList<ObservedString> asNames, IList<ObservedString> orgNames, IList<ObservedString> orgIds, IList<ObservedString> countries, IList<ObservedString> registries, IList<Source> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<ObservedLong> registrarCreatedAt, IList<ObservedLong> registrarUpdatedAt, IList<ObservedString> registrantContacts, IList<ObservedString> adminContacts, IList<ObservedString> technicalContacts, IList<ObservedString> registrarNames, IList<ObservedString> registrantNames, IList<ObservedString> adminNames, IList<ObservedString> technicalNames, IList<ObservedString> adminOrgs, IList<ObservedString> technicalOrgs, IList<ObservedString> registrantPhones, IList<ObservedString> adminPhones, IList<ObservedString> technicalPhones, DateTimeOffset? detailedFromWhoisOn) : base(additionalBinaryDataProperties)
         {
             Asn = asn;
             AsNames = asNames;
@@ -113,7 +113,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedString> Registries { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
 
         /// <summary> Gets the FirstSeen. </summary>
         public DateTimeOffset? FirstSeen { get; }

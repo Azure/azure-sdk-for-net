@@ -679,11 +679,11 @@ namespace Azure.ResourceManager.DnsResolver
             }
         }
 
-        /// <summary> Gets a collection of DnsForwardingRules in the <see cref="DnsForwardingRulesetResource"/>. </summary>
-        /// <returns> An object representing collection of DnsForwardingRules and their operations over a DnsForwardingRuleResource. </returns>
-        public virtual DnsForwardingRuleCollection GetDnsForwardingRules()
+        /// <summary> Gets a collection of ForwardingRules in the <see cref="DnsForwardingRulesetResource"/>. </summary>
+        /// <returns> An object representing collection of ForwardingRules and their operations over a ForwardingRuleResource. </returns>
+        public virtual ForwardingRuleCollection GetForwardingRules()
         {
-            return GetCachedClient(client => new DnsForwardingRuleCollection(client, Id));
+            return GetCachedClient(client => new ForwardingRuleCollection(client, Id));
         }
 
         /// <summary> Gets properties of a forwarding rule in a DNS forwarding ruleset. </summary>
@@ -692,11 +692,11 @@ namespace Azure.ResourceManager.DnsResolver
         /// <exception cref="ArgumentNullException"> <paramref name="forwardingRuleName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="forwardingRuleName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DnsForwardingRuleResource>> GetDnsForwardingRuleAsync(string forwardingRuleName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ForwardingRuleResource>> GetForwardingRuleAsync(string forwardingRuleName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(forwardingRuleName, nameof(forwardingRuleName));
 
-            return await GetDnsForwardingRules().GetAsync(forwardingRuleName, cancellationToken).ConfigureAwait(false);
+            return await GetForwardingRules().GetAsync(forwardingRuleName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets properties of a forwarding rule in a DNS forwarding ruleset. </summary>
@@ -705,31 +705,18 @@ namespace Azure.ResourceManager.DnsResolver
         /// <exception cref="ArgumentNullException"> <paramref name="forwardingRuleName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="forwardingRuleName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DnsForwardingRuleResource> GetDnsForwardingRule(string forwardingRuleName, CancellationToken cancellationToken = default)
+        public virtual Response<ForwardingRuleResource> GetForwardingRule(string forwardingRuleName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(forwardingRuleName, nameof(forwardingRuleName));
 
-            return GetDnsForwardingRules().Get(forwardingRuleName, cancellationToken);
+            return GetForwardingRules().Get(forwardingRuleName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of DnsForwardingRulesetVirtualNetworkLinks in the <see cref="DnsForwardingRulesetResource"/>. </summary>
-        /// <returns> An object representing collection of DnsForwardingRulesetVirtualNetworkLinks and their operations over a DnsForwardingRulesetVirtualNetworkLinkResource. </returns>
-        public virtual DnsForwardingRulesetVirtualNetworkLinkCollection GetDnsForwardingRulesetVirtualNetworkLinks()
+        /// <summary> Gets a collection of VirtualNetworkLinks in the <see cref="DnsForwardingRulesetResource"/>. </summary>
+        /// <returns> An object representing collection of VirtualNetworkLinks and their operations over a VirtualNetworkLinkResource. </returns>
+        public virtual VirtualNetworkLinkCollection GetVirtualNetworkLinks()
         {
-            return GetCachedClient(client => new DnsForwardingRulesetVirtualNetworkLinkCollection(client, Id));
-        }
-
-        /// <summary> Gets properties of a virtual network link to a DNS forwarding ruleset. </summary>
-        /// <param name="virtualNetworkLinkName"> The name of the virtual network link. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="virtualNetworkLinkName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="virtualNetworkLinkName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<DnsForwardingRulesetVirtualNetworkLinkResource>> GetDnsForwardingRulesetVirtualNetworkLinkAsync(string virtualNetworkLinkName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(virtualNetworkLinkName, nameof(virtualNetworkLinkName));
-
-            return await GetDnsForwardingRulesetVirtualNetworkLinks().GetAsync(virtualNetworkLinkName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new VirtualNetworkLinkCollection(client, Id));
         }
 
         /// <summary> Gets properties of a virtual network link to a DNS forwarding ruleset. </summary>
@@ -738,11 +725,24 @@ namespace Azure.ResourceManager.DnsResolver
         /// <exception cref="ArgumentNullException"> <paramref name="virtualNetworkLinkName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="virtualNetworkLinkName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DnsForwardingRulesetVirtualNetworkLinkResource> GetDnsForwardingRulesetVirtualNetworkLink(string virtualNetworkLinkName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<VirtualNetworkLinkResource>> GetVirtualNetworkLinkAsync(string virtualNetworkLinkName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(virtualNetworkLinkName, nameof(virtualNetworkLinkName));
 
-            return GetDnsForwardingRulesetVirtualNetworkLinks().Get(virtualNetworkLinkName, cancellationToken);
+            return await GetVirtualNetworkLinks().GetAsync(virtualNetworkLinkName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets properties of a virtual network link to a DNS forwarding ruleset. </summary>
+        /// <param name="virtualNetworkLinkName"> The name of the virtual network link. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="virtualNetworkLinkName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="virtualNetworkLinkName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualNetworkLinkResource> GetVirtualNetworkLink(string virtualNetworkLinkName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(virtualNetworkLinkName, nameof(virtualNetworkLinkName));
+
+            return GetVirtualNetworkLinks().Get(virtualNetworkLinkName, cancellationToken);
         }
 
         /// <summary>

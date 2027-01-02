@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("labCostDetails"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabCostDetails item in LabCostDetails)
+                foreach (LabCostDetailsProperties item in LabCostDetails)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("resourceCosts"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabResourceCost item in ResourceCosts)
+                foreach (LabResourceCostProperties item in ResourceCosts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -176,16 +176,16 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            DevTestLabTargetCost targetCost = default;
+            TargetCostProperties targetCost = default;
             LabCostSummaryProperties labCostSummary = default;
-            IReadOnlyList<DevTestLabCostDetails> labCostDetails = default;
-            IReadOnlyList<DevTestLabResourceCost> resourceCosts = default;
+            IReadOnlyList<LabCostDetailsProperties> labCostDetails = default;
+            IReadOnlyList<LabResourceCostProperties> resourceCosts = default;
             string currencyCode = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
             DateTimeOffset? createdOn = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    targetCost = DevTestLabTargetCost.DeserializeDevTestLabTargetCost(prop.Value, options);
+                    targetCost = TargetCostProperties.DeserializeTargetCostProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("labCostSummary"u8))
@@ -213,10 +213,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabCostDetails> array = new List<DevTestLabCostDetails>();
+                    List<LabCostDetailsProperties> array = new List<LabCostDetailsProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabCostDetails.DeserializeDevTestLabCostDetails(item, options));
+                        array.Add(LabCostDetailsProperties.DeserializeLabCostDetailsProperties(item, options));
                     }
                     labCostDetails = array;
                     continue;
@@ -227,10 +227,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabResourceCost> array = new List<DevTestLabResourceCost>();
+                    List<LabResourceCostProperties> array = new List<LabResourceCostProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabResourceCost.DeserializeDevTestLabResourceCost(item, options));
+                        array.Add(LabResourceCostProperties.DeserializeLabResourceCostProperties(item, options));
                     }
                     resourceCosts = array;
                     continue;
@@ -274,11 +274,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -289,8 +285,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             return new LabCostProperties(
                 targetCost,
                 labCostSummary,
-                labCostDetails ?? new ChangeTrackingList<DevTestLabCostDetails>(),
-                resourceCosts ?? new ChangeTrackingList<DevTestLabResourceCost>(),
+                labCostDetails ?? new ChangeTrackingList<LabCostDetailsProperties>(),
+                resourceCosts ?? new ChangeTrackingList<LabResourceCostProperties>(),
                 currencyCode,
                 startsOn,
                 endsOn,

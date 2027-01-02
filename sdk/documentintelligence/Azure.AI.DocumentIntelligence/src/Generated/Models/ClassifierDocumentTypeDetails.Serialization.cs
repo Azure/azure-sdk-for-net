@@ -78,15 +78,15 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WritePropertyName("sourceKind"u8);
                 writer.WriteStringValue(SourceKind.Value.ToString());
             }
-            if (Optional.IsDefined(BlobSource))
+            if (Optional.IsDefined(AzureBlobSource))
             {
                 writer.WritePropertyName("azureBlobSource"u8);
-                writer.WriteObjectValue(BlobSource, options);
+                writer.WriteObjectValue(AzureBlobSource, options);
             }
-            if (Optional.IsDefined(BlobFileListSource))
+            if (Optional.IsDefined(AzureBlobFileListSource))
             {
                 writer.WritePropertyName("azureBlobFileListSource"u8);
-                writer.WriteObjectValue(BlobFileListSource, options);
+                writer.WriteObjectValue(AzureBlobFileListSource, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -131,8 +131,8 @@ namespace Azure.AI.DocumentIntelligence
                 return null;
             }
             ContentSourceKind? sourceKind = default;
-            BlobContentSource blobSource = default;
-            BlobFileListContentSource blobFileListSource = default;
+            AzureBlobContentSource azureBlobSource = default;
+            AzureBlobFileListContentSource azureBlobFileListSource = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -151,7 +151,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobSource = BlobContentSource.DeserializeBlobContentSource(prop.Value, options);
+                    azureBlobSource = AzureBlobContentSource.DeserializeAzureBlobContentSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azureBlobFileListSource"u8))
@@ -160,7 +160,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobFileListSource = BlobFileListContentSource.DeserializeBlobFileListContentSource(prop.Value, options);
+                    azureBlobFileListSource = AzureBlobFileListContentSource.DeserializeAzureBlobFileListContentSource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -168,7 +168,7 @@ namespace Azure.AI.DocumentIntelligence
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ClassifierDocumentTypeDetails(sourceKind, blobSource, blobFileListSource, additionalBinaryDataProperties);
+            return new ClassifierDocumentTypeDetails(sourceKind, azureBlobSource, azureBlobFileListSource, additionalBinaryDataProperties);
         }
     }
 }

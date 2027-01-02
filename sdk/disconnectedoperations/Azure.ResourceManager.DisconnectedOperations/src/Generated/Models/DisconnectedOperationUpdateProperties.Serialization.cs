@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.DisconnectedOperations;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> The updatable properties of the DisconnectedOperation. </summary>
     public partial class DisconnectedOperationUpdateProperties : IJsonModel<DisconnectedOperationUpdateProperties>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerDisconnectedOperationsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_DisconnectedOperationsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DisconnectedOperationUpdateProperties)} does not support writing '{options.Format}' format.");
             }
@@ -141,11 +141,11 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
             {
                 return null;
             }
-            DisconnectedOperationsConnectionIntent? connectionIntent = default;
-            DisconnectedOperationsRegistrationStatus? registrationStatus = default;
+            ConnectionIntent? connectionIntent = default;
+            RegistrationStatus? registrationStatus = default;
             string deviceVersion = default;
-            DisconnectedOperationsBillingConfiguration billingConfiguration = default;
-            DisconnectedOperationsBenefitPlans benefitPlans = default;
+            BillingConfiguration billingConfiguration = default;
+            BenefitPlans benefitPlans = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    connectionIntent = new DisconnectedOperationsConnectionIntent(prop.Value.GetString());
+                    connectionIntent = new ConnectionIntent(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("registrationStatus"u8))
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    registrationStatus = new DisconnectedOperationsRegistrationStatus(prop.Value.GetString());
+                    registrationStatus = new RegistrationStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("deviceVersion"u8))
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    billingConfiguration = DisconnectedOperationsBillingConfiguration.DeserializeDisconnectedOperationsBillingConfiguration(prop.Value, options);
+                    billingConfiguration = BillingConfiguration.DeserializeBillingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("benefitPlans"u8))
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    benefitPlans = DisconnectedOperationsBenefitPlans.DeserializeDisconnectedOperationsBenefitPlans(prop.Value, options);
+                    benefitPlans = BenefitPlans.DeserializeBenefitPlans(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

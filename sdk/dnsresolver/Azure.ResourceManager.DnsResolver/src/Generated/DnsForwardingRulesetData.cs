@@ -11,7 +11,6 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager.DnsResolver.Models;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver
 {
@@ -20,6 +19,17 @@ namespace Azure.ResourceManager.DnsResolver
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="DnsForwardingRulesetData"/>. </summary>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="dnsResolverOutboundEndpoints"> The reference to the DNS resolver outbound endpoints that are used to route DNS queries matching the forwarding rules in the ruleset to the target DNS servers. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="dnsResolverOutboundEndpoints"/> is null. </exception>
+        public DnsForwardingRulesetData(AzureLocation location, IEnumerable<SubResource> dnsResolverOutboundEndpoints) : base(location)
+        {
+            Argument.AssertNotNull(dnsResolverOutboundEndpoints, nameof(dnsResolverOutboundEndpoints));
+
+            Properties = new DnsForwardingRulesetProperties(dnsResolverOutboundEndpoints);
+        }
 
         /// <summary> Initializes a new instance of <see cref="DnsForwardingRulesetData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -45,7 +55,7 @@ namespace Azure.ResourceManager.DnsResolver
         public ETag? ETag { get; }
 
         /// <summary> The reference to the DNS resolver outbound endpoints that are used to route DNS queries matching the forwarding rules in the ruleset to the target DNS servers. </summary>
-        public IList<WritableSubResource> DnsResolverOutboundEndpoints
+        public IList<SubResource> DnsResolverOutboundEndpoints
         {
             get
             {
@@ -58,7 +68,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> The current provisioning state of the DNS forwarding ruleset. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -67,7 +77,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> The resourceGuid for the DNS forwarding ruleset. </summary>
-        public Guid? ResourceGuid
+        public string ResourceGuid
         {
             get
             {

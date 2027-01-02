@@ -122,7 +122,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("cve"u8);
                 writer.WriteStartArray();
-                foreach (CveDetails item in Cve)
+                foreach (Cve item in Cve)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -142,7 +142,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("ports"u8);
                 writer.WriteStartArray();
-                foreach (PortDetails item in Ports)
+                foreach (Port item in Ports)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -152,7 +152,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("sources"u8);
                 writer.WriteStartArray();
-                foreach (SourceDetails item in Sources)
+                foreach (Source item in Sources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -212,11 +212,11 @@ namespace Azure.Analytics.Defender.Easm
             DateTimeOffset? firstSeen = default;
             DateTimeOffset? lastSeen = default;
             long? count = default;
-            IList<CveDetails> cve = default;
+            IList<Cve> cve = default;
             long? endOfLife = default;
             bool? recent = default;
-            IList<PortDetails> ports = default;
-            IList<SourceDetails> sources = default;
+            IList<Port> ports = default;
+            IList<Source> sources = default;
             string service = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -290,10 +290,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<CveDetails> array = new List<CveDetails>();
+                    List<Cve> array = new List<Cve>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CveDetails.DeserializeCveDetails(item, options));
+                        array.Add(Easm.Cve.DeserializeCve(item, options));
                     }
                     cve = array;
                     continue;
@@ -322,10 +322,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<PortDetails> array = new List<PortDetails>();
+                    List<Port> array = new List<Port>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PortDetails.DeserializePortDetails(item, options));
+                        array.Add(Port.DeserializePort(item, options));
                     }
                     ports = array;
                     continue;
@@ -336,10 +336,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<SourceDetails> array = new List<SourceDetails>();
+                    List<Source> array = new List<Source>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        array.Add(Source.DeserializeSource(item, options));
                     }
                     sources = array;
                     continue;
@@ -362,11 +362,11 @@ namespace Azure.Analytics.Defender.Easm
                 firstSeen,
                 lastSeen,
                 count,
-                cve ?? new ChangeTrackingList<CveDetails>(),
+                cve ?? new ChangeTrackingList<Cve>(),
                 endOfLife,
                 recent,
-                ports ?? new ChangeTrackingList<PortDetails>(),
-                sources ?? new ChangeTrackingList<SourceDetails>(),
+                ports ?? new ChangeTrackingList<Port>(),
+                sources ?? new ChangeTrackingList<Source>(),
                 service,
                 additionalBinaryDataProperties);
         }

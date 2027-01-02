@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevTestLabs
 {
     internal partial class Disks
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<DevTestLabDiskData>
+        internal partial class GetAllCollectionResultOfT : Pageable<DiskData>
         {
             private readonly Disks _client;
             private readonly string _subscriptionId;
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevTestLabDiskData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<DiskData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     DiskList result = DiskList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabDiskData>.FromValues((IReadOnlyList<DevTestLabDiskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DiskData>.FromValues((IReadOnlyList<DiskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<DevTestLabDiskData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<DiskData>
         {
             private readonly Disks _client;
             private readonly string _subscriptionId;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevTestLabDiskData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<DiskData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevTestLabDiskData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DiskData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     DiskList result = DiskList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabDiskData>.FromValues((IReadOnlyList<DevTestLabDiskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DiskData>.FromValues((IReadOnlyList<DiskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

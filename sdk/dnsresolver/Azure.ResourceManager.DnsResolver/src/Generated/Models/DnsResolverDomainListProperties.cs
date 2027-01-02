@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="provisioningState"> The current provisioning state of the DNS resolver domain list. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="resourceGuid"> The resourceGuid property of the DNS resolver domain list resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DnsResolverDomainListProperties(IList<string> domains, Uri domainsUri, DnsResolverProvisioningState? provisioningState, Guid? resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DnsResolverDomainListProperties(IList<string> domains, string domainsUri, ProvisioningState? provisioningState, string resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Domains = domains;
             DomainsUri = domainsUri;
@@ -42,12 +42,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
         public IList<string> Domains { get; } = new ChangeTrackingList<string>();
 
         /// <summary> The URL for bulk upload or download for domain lists containing larger set of domains. This will be populated if domains is empty or null. </summary>
-        public Uri DomainsUri { get; }
+        public string DomainsUri { get; }
 
         /// <summary> The current provisioning state of the DNS resolver domain list. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The resourceGuid property of the DNS resolver domain list resource. </summary>
-        public Guid? ResourceGuid { get; }
+        public string ResourceGuid { get; }
     }
 }

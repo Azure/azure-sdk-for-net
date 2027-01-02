@@ -8,11 +8,9 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.ResourceManager.DnsResolver;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -91,14 +89,9 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (WritableSubResource item in Value)
+            foreach (SubResource item in Value)
             {
-                if (item == null)
-                {
-                    writer.WriteNullValue();
-                    continue;
-                }
-                ((IJsonModel<WritableSubResource>)item).Write(writer, options);
+                writer.WriteObjectValue(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(NextLink))
@@ -148,24 +141,17 @@ namespace Azure.ResourceManager.DnsResolver.Models
             {
                 return null;
             }
-            IList<WritableSubResource> value = default;
+            IList<SubResource> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<WritableSubResource> array = new List<WritableSubResource>();
+                    List<SubResource> array = new List<SubResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(ModelReaderWriter.Read<WritableSubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerDnsResolverContext.Default));
-                        }
+                        array.Add(SubResource.DeserializeSubResource(item, options));
                     }
                     value = array;
                     continue;
@@ -184,7 +170,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SubResourceListResult(value ?? new ChangeTrackingList<WritableSubResource>(), nextLink, additionalBinaryDataProperties);
+            return new SubResourceListResult(value ?? new ChangeTrackingList<SubResource>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

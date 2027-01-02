@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary> Initializes a new instance of <see cref="GalleryImageList"/>. </summary>
         /// <param name="value"> The GalleryImage items on this page. </param>
-        internal GalleryImageList(IEnumerable<DevTestLabGalleryImage> value)
+        internal GalleryImageList(IEnumerable<GalleryImage> value)
         {
             Value = value.ToList();
         }
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="value"> The GalleryImage items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GalleryImageList(IList<DevTestLabGalleryImage> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GalleryImageList(IList<GalleryImage> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The GalleryImage items on this page. </summary>
-        public IList<DevTestLabGalleryImage> Value { get; }
+        public IList<GalleryImage> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

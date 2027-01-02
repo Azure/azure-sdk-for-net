@@ -20,7 +20,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Initializes a new instance of <see cref="AssetChainSummaryResult"/>. </summary>
         /// <param name="affectedAssetsSummary"> A list of asset chain summaries per asset kind. </param>
         /// <param name="affectedGroupsSummary"> A list of disco group summaries. </param>
-        internal AssetChainSummaryResult(IEnumerable<AssetChainKindSummaryResult> affectedAssetsSummary, IEnumerable<DiscoveryGroupSummaryResult> affectedGroupsSummary)
+        internal AssetChainSummaryResult(IEnumerable<AssetChainKindSummaryResult> affectedAssetsSummary, IEnumerable<DiscoGroupSummaryResult> affectedGroupsSummary)
         {
             AffectedAssetsSummary = affectedAssetsSummary.ToList();
             AffectedGroupsSummary = affectedGroupsSummary.ToList();
@@ -32,7 +32,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="affectedGroupsSummary"> A list of disco group summaries. </param>
         /// <param name="errors"> The list of exceptions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AssetChainSummaryResult(IList<AssetChainKindSummaryResult> affectedAssetsSummary, IList<DiscoveryGroupSummaryResult> affectedGroupsSummary, IList<ErrorResult> errors, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AssetChainSummaryResult(IList<AssetChainKindSummaryResult> affectedAssetsSummary, IList<DiscoGroupSummaryResult> affectedGroupsSummary, IList<ErrorResult> errors, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AffectedAssetsSummary = affectedAssetsSummary;
             AffectedGroupsSummary = affectedGroupsSummary;
@@ -44,7 +44,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<AssetChainKindSummaryResult> AffectedAssetsSummary { get; }
 
         /// <summary> A list of disco group summaries. </summary>
-        public IList<DiscoveryGroupSummaryResult> AffectedGroupsSummary { get; }
+        public IList<DiscoGroupSummaryResult> AffectedGroupsSummary { get; }
 
         /// <summary> The list of exceptions. </summary>
         public IList<ErrorResult> Errors { get; }

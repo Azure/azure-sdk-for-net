@@ -14,7 +14,6 @@ using Azure.ResourceManager;
 using Azure.ResourceManager.DnsResolver.Mocking;
 using Azure.ResourceManager.DnsResolver.Models;
 using Azure.ResourceManager.Resources;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver
 {
@@ -58,39 +57,39 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DnsResolverInboundEndpointResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="InboundEndpointResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverArmClient.GetDnsResolverInboundEndpointResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverArmClient.GetInboundEndpointResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DnsResolverInboundEndpointResource"/> object. </returns>
-        public static DnsResolverInboundEndpointResource GetDnsResolverInboundEndpointResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="InboundEndpointResource"/> object. </returns>
+        public static InboundEndpointResource GetInboundEndpointResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDnsResolverArmClient(client).GetDnsResolverInboundEndpointResource(id);
+            return GetMockableDnsResolverArmClient(client).GetInboundEndpointResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DnsResolverOutboundEndpointResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="OutboundEndpointResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverArmClient.GetDnsResolverOutboundEndpointResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverArmClient.GetOutboundEndpointResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DnsResolverOutboundEndpointResource"/> object. </returns>
-        public static DnsResolverOutboundEndpointResource GetDnsResolverOutboundEndpointResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OutboundEndpointResource"/> object. </returns>
+        public static OutboundEndpointResource GetOutboundEndpointResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDnsResolverArmClient(client).GetDnsResolverOutboundEndpointResource(id);
+            return GetMockableDnsResolverArmClient(client).GetOutboundEndpointResource(id);
         }
 
         /// <summary>
@@ -112,39 +111,39 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DnsForwardingRuleResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ForwardingRuleResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverArmClient.GetDnsForwardingRuleResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverArmClient.GetForwardingRuleResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DnsForwardingRuleResource"/> object. </returns>
-        public static DnsForwardingRuleResource GetDnsForwardingRuleResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ForwardingRuleResource"/> object. </returns>
+        public static ForwardingRuleResource GetForwardingRuleResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDnsResolverArmClient(client).GetDnsForwardingRuleResource(id);
+            return GetMockableDnsResolverArmClient(client).GetForwardingRuleResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DnsForwardingRulesetVirtualNetworkLinkResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="VirtualNetworkLinkResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverArmClient.GetDnsForwardingRulesetVirtualNetworkLinkResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverArmClient.GetVirtualNetworkLinkResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DnsForwardingRulesetVirtualNetworkLinkResource"/> object. </returns>
-        public static DnsForwardingRulesetVirtualNetworkLinkResource GetDnsForwardingRulesetVirtualNetworkLinkResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="VirtualNetworkLinkResource"/> object. </returns>
+        public static VirtualNetworkLinkResource GetVirtualNetworkLinkResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDnsResolverArmClient(client).GetDnsForwardingRulesetVirtualNetworkLinkResource(id);
+            return GetMockableDnsResolverArmClient(client).GetVirtualNetworkLinkResource(id);
         }
 
         /// <summary>
@@ -443,7 +442,7 @@ namespace Azure.ResourceManager.DnsResolver
         /// Lists DNS resolver resource IDs linked to a virtual network.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetDnsResolversByVirtualNetworkAsync(string, int?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetByVirtualNetworkAsync(string, int?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -451,19 +450,19 @@ namespace Azure.ResourceManager.DnsResolver
         /// <param name="top"> The maximum number of results to return. If not specified, returns up to 100 results. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="WritableSubResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<WritableSubResource> GetDnsResolversByVirtualNetworkAsync(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SubResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<SubResource> GetByVirtualNetworkAsync(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetDnsResolversByVirtualNetworkAsync(virtualNetworkName, top, cancellationToken);
+            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetByVirtualNetworkAsync(virtualNetworkName, top, cancellationToken);
         }
 
         /// <summary>
         /// Lists DNS resolver resource IDs linked to a virtual network.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetDnsResolversByVirtualNetwork(string, int?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetByVirtualNetwork(string, int?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -471,19 +470,19 @@ namespace Azure.ResourceManager.DnsResolver
         /// <param name="top"> The maximum number of results to return. If not specified, returns up to 100 results. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="WritableSubResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<WritableSubResource> GetDnsResolversByVirtualNetwork(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SubResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<SubResource> GetByVirtualNetwork(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetDnsResolversByVirtualNetwork(virtualNetworkName, top, cancellationToken);
+            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetByVirtualNetwork(virtualNetworkName, top, cancellationToken);
         }
 
         /// <summary>
         /// Lists DNS forwarding ruleset resource IDs attached to a virtual network.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetDnsForwardingRulesetsByVirtualNetworkAsync(string, int?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetByVirtualNetworkAsync(string, int?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -492,18 +491,18 @@ namespace Azure.ResourceManager.DnsResolver
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         /// <returns> A collection of <see cref="VirtualNetworkDnsForwardingRuleset"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<VirtualNetworkDnsForwardingRuleset> GetDnsForwardingRulesetsByVirtualNetworkAsync(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, int? top = default, CancellationToken cancellationToken = default)
+        public static AsyncPageable<VirtualNetworkDnsForwardingRuleset> GetByVirtualNetworkAsync(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetDnsForwardingRulesetsByVirtualNetworkAsync(virtualNetworkName, top, cancellationToken);
+            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetByVirtualNetworkAsync(virtualNetworkName, top, cancellationToken);
         }
 
         /// <summary>
         /// Lists DNS forwarding ruleset resource IDs attached to a virtual network.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetDnsForwardingRulesetsByVirtualNetwork(string, int?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetByVirtualNetwork(string, int?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -512,49 +511,49 @@ namespace Azure.ResourceManager.DnsResolver
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         /// <returns> A collection of <see cref="VirtualNetworkDnsForwardingRuleset"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<VirtualNetworkDnsForwardingRuleset> GetDnsForwardingRulesetsByVirtualNetwork(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, int? top = default, CancellationToken cancellationToken = default)
+        public static Pageable<VirtualNetworkDnsForwardingRuleset> GetByVirtualNetwork(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetDnsForwardingRulesetsByVirtualNetwork(virtualNetworkName, top, cancellationToken);
+            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetByVirtualNetwork(virtualNetworkName, top, cancellationToken);
         }
 
         /// <summary>
         /// Lists DNS resolver policy resource IDs linked to a virtual network.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetDnsResolverPoliciesByVirtualNetworkAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetByVirtualNetworkAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <param name="virtualNetworkName"> The name of the VirtualNetwork. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="WritableSubResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<WritableSubResource> GetDnsResolverPoliciesByVirtualNetworkAsync(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SubResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<SubResource> GetByVirtualNetworkAsync(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetDnsResolverPoliciesByVirtualNetworkAsync(virtualNetworkName, cancellationToken);
+            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetByVirtualNetworkAsync(virtualNetworkName, cancellationToken);
         }
 
         /// <summary>
         /// Lists DNS resolver policy resource IDs linked to a virtual network.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetDnsResolverPoliciesByVirtualNetwork(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDnsResolverResourceGroupResource.GetByVirtualNetwork(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <param name="virtualNetworkName"> The name of the VirtualNetwork. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="WritableSubResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<WritableSubResource> GetDnsResolverPoliciesByVirtualNetwork(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SubResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<SubResource> GetByVirtualNetwork(this ResourceGroupResource resourceGroupResource, string virtualNetworkName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetDnsResolverPoliciesByVirtualNetwork(virtualNetworkName, cancellationToken);
+            return GetMockableDnsResolverResourceGroupResource(resourceGroupResource).GetByVirtualNetwork(virtualNetworkName, cancellationToken);
         }
 
         /// <summary>

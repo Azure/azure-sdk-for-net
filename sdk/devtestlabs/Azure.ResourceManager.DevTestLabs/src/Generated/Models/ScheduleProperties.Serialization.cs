@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -171,17 +171,17 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            DevTestLabEnableStatus? status = default;
+            EnableStatus? status = default;
             string taskType = default;
-            DevTestLabWeekDetails weeklyRecurrence = default;
+            WeekDetails weeklyRecurrence = default;
             DayDetails dailyRecurrence = default;
             HourDetails hourlyRecurrence = default;
             string timeZoneId = default;
-            DevTestLabNotificationSettings notificationSettings = default;
+            NotificationSettings notificationSettings = default;
             DateTimeOffset? createdOn = default;
             string targetResourceId = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    status = new DevTestLabEnableStatus(prop.Value.GetString());
+                    status = new EnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("taskType"u8))
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    weeklyRecurrence = DevTestLabWeekDetails.DeserializeDevTestLabWeekDetails(prop.Value, options);
+                    weeklyRecurrence = WeekDetails.DeserializeWeekDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dailyRecurrence"u8))
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    notificationSettings = DevTestLabNotificationSettings.DeserializeDevTestLabNotificationSettings(prop.Value, options);
+                    notificationSettings = NotificationSettings.DeserializeNotificationSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdDate"u8))
@@ -261,11 +261,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

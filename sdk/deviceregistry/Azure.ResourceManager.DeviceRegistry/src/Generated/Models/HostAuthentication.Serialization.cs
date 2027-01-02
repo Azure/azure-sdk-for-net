@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 return null;
             }
             AuthenticationMethod @method = default;
-            DeviceRegistryUsernamePasswordCredentials usernamePasswordCredentials = default;
+            UsernamePasswordCredentials usernamePasswordCredentials = default;
             X509CertificateCredentials x509Credentials = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    usernamePasswordCredentials = DeviceRegistryUsernamePasswordCredentials.DeserializeDeviceRegistryUsernamePasswordCredentials(prop.Value, options);
+                    usernamePasswordCredentials = UsernamePasswordCredentials.DeserializeUsernamePasswordCredentials(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("x509Credentials"u8))

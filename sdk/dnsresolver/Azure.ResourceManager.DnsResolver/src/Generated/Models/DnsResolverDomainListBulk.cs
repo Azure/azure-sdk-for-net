@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="storageUri"> The storage account blob file URL to be used in the bulk upload or download request of DNS resolver domain list. </param>
         /// <param name="action"> The action to take in the request, Upload or Download. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="storageUri"/> is null. </exception>
-        public DnsResolverDomainListBulk(Uri storageUri, DnsResolverDomainListBulkAction action)
+        public DnsResolverDomainListBulk(string storageUri, Action action)
         {
             Argument.AssertNotNull(storageUri, nameof(storageUri));
 
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         internal DnsResolverDomainListBulkProperties Properties { get; }
 
         /// <summary> The storage account blob file URL to be used in the bulk upload or download request of DNS resolver domain list. </summary>
-        public Uri StorageUri
+        public string StorageUri
         {
             get
             {
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> The action to take in the request, Upload or Download. </summary>
-        public DnsResolverDomainListBulkAction Action
+        public Action Action
         {
             get
             {

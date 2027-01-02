@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             writer.WritePropertyName("ipConfigurations"u8);
             writer.WriteStartArray();
-            foreach (InboundEndpointIPConfiguration item in IPConfigurations)
+            foreach (IPConfiguration item in IPConfigurations)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
             if (options.Format != "W" && Optional.IsDefined(ResourceGuid))
             {
                 writer.WritePropertyName("resourceGuid"u8);
-                writer.WriteStringValue(ResourceGuid.Value);
+                writer.WriteStringValue(ResourceGuid);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -138,18 +138,18 @@ namespace Azure.ResourceManager.DnsResolver.Models
             {
                 return null;
             }
-            IList<InboundEndpointIPConfiguration> ipConfigurations = default;
-            DnsResolverProvisioningState? provisioningState = default;
-            Guid? resourceGuid = default;
+            IList<IPConfiguration> ipConfigurations = default;
+            ProvisioningState? provisioningState = default;
+            string resourceGuid = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("ipConfigurations"u8))
                 {
-                    List<InboundEndpointIPConfiguration> array = new List<InboundEndpointIPConfiguration>();
+                    List<IPConfiguration> array = new List<IPConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InboundEndpointIPConfiguration.DeserializeInboundEndpointIPConfiguration(item, options));
+                        array.Add(IPConfiguration.DeserializeIPConfiguration(item, options));
                     }
                     ipConfigurations = array;
                     continue;
@@ -160,16 +160,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    provisioningState = new DnsResolverProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("resourceGuid"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    resourceGuid = new Guid(prop.Value.GetString());
+                    resourceGuid = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -177,7 +173,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new InboundEndpointProperties(ipConfigurations ?? new ChangeTrackingList<InboundEndpointIPConfiguration>(), provisioningState, resourceGuid, additionalBinaryDataProperties);
+            return new InboundEndpointProperties(ipConfigurations ?? new ChangeTrackingList<IPConfiguration>(), provisioningState, resourceGuid, additionalBinaryDataProperties);
         }
     }
 }

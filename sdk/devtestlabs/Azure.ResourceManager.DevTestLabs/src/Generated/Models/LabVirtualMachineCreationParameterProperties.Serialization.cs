@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevTestLabs;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
@@ -149,7 +148,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("artifacts"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabArtifactInstallInfo item in Artifacts)
+                foreach (ArtifactInstallProperties item in Artifacts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -194,7 +193,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("dataDiskParameters"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabDataDiskProperties item in DataDiskParameters)
+                foreach (DataDiskProperties item in DataDiskParameters)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -204,7 +203,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("scheduleParameters"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabScheduleCreationParameter item in ScheduleParameters)
+                foreach (ScheduleCreationParameter item in ScheduleParameters)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -264,18 +263,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             string sshKey = default;
             bool? isAuthenticationWithSshKey = default;
             string labSubnetName = default;
-            ResourceIdentifier labVirtualNetworkId = default;
+            string labVirtualNetworkId = default;
             bool? disallowPublicIPAddress = default;
-            IList<DevTestLabArtifactInstallInfo> artifacts = default;
-            DevTestLabGalleryImageReference galleryImageReference = default;
+            IList<ArtifactInstallProperties> artifacts = default;
+            GalleryImageReference galleryImageReference = default;
             string planId = default;
-            DevTestLabNetworkInterface networkInterface = default;
+            NetworkInterfaceProperties networkInterface = default;
             DateTimeOffset? expiresOn = default;
             bool? allowClaim = default;
             string storageType = default;
             string environmentId = default;
-            IList<DevTestLabDataDiskProperties> dataDiskParameters = default;
-            IList<DevTestLabScheduleCreationParameter> scheduleParameters = default;
+            IList<DataDiskProperties> dataDiskParameters = default;
+            IList<ScheduleCreationParameter> scheduleParameters = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -353,11 +352,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("labVirtualNetworkId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    labVirtualNetworkId = new ResourceIdentifier(prop.Value.GetString());
+                    labVirtualNetworkId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("disallowPublicIpAddress"u8))
@@ -375,10 +370,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabArtifactInstallInfo> array = new List<DevTestLabArtifactInstallInfo>();
+                    List<ArtifactInstallProperties> array = new List<ArtifactInstallProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabArtifactInstallInfo.DeserializeDevTestLabArtifactInstallInfo(item, options));
+                        array.Add(ArtifactInstallProperties.DeserializeArtifactInstallProperties(item, options));
                     }
                     artifacts = array;
                     continue;
@@ -389,7 +384,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    galleryImageReference = DevTestLabGalleryImageReference.DeserializeDevTestLabGalleryImageReference(prop.Value, options);
+                    galleryImageReference = GalleryImageReference.DeserializeGalleryImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("planId"u8))
@@ -403,7 +398,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    networkInterface = DevTestLabNetworkInterface.DeserializeDevTestLabNetworkInterface(prop.Value, options);
+                    networkInterface = NetworkInterfaceProperties.DeserializeNetworkInterfaceProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("expirationDate"u8))
@@ -440,10 +435,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabDataDiskProperties> array = new List<DevTestLabDataDiskProperties>();
+                    List<DataDiskProperties> array = new List<DataDiskProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabDataDiskProperties.DeserializeDevTestLabDataDiskProperties(item, options));
+                        array.Add(DataDiskProperties.DeserializeDataDiskProperties(item, options));
                     }
                     dataDiskParameters = array;
                     continue;
@@ -454,10 +449,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabScheduleCreationParameter> array = new List<DevTestLabScheduleCreationParameter>();
+                    List<ScheduleCreationParameter> array = new List<ScheduleCreationParameter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabScheduleCreationParameter.DeserializeDevTestLabScheduleCreationParameter(item, options));
+                        array.Add(ScheduleCreationParameter.DeserializeScheduleCreationParameter(item, options));
                     }
                     scheduleParameters = array;
                     continue;
@@ -482,7 +477,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 labSubnetName,
                 labVirtualNetworkId,
                 disallowPublicIPAddress,
-                artifacts ?? new ChangeTrackingList<DevTestLabArtifactInstallInfo>(),
+                artifacts ?? new ChangeTrackingList<ArtifactInstallProperties>(),
                 galleryImageReference,
                 planId,
                 networkInterface,
@@ -490,8 +485,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 allowClaim,
                 storageType,
                 environmentId,
-                dataDiskParameters ?? new ChangeTrackingList<DevTestLabDataDiskProperties>(),
-                scheduleParameters ?? new ChangeTrackingList<DevTestLabScheduleCreationParameter>(),
+                dataDiskParameters ?? new ChangeTrackingList<DataDiskProperties>(),
+                scheduleParameters ?? new ChangeTrackingList<ScheduleCreationParameter>(),
                 additionalBinaryDataProperties);
         }
     }

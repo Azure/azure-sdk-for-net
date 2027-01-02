@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FormulaProperties(string description, string author, string osType, DateTimeOffset? createdOn, DevTestLabVmCreationContent formulaContent, FormulaPropertiesFromVm vm, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FormulaProperties(string description, string author, string osType, DateTimeOffset? createdOn, LabVirtualMachineCreationParameter formulaContent, FormulaPropertiesFromVm vm, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
             Author = author;
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public DateTimeOffset? CreatedOn { get; }
 
         /// <summary> The content of the formula. </summary>
-        public DevTestLabVmCreationContent FormulaContent { get; set; }
+        public LabVirtualMachineCreationParameter FormulaContent { get; set; }
 
         /// <summary> Information about a VM from which a formula is to be created. </summary>
         internal FormulaPropertiesFromVm Vm { get; set; }
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
 
         /// <summary> The identifier of the VM from which a formula is to be created. </summary>
         public string LabVmId

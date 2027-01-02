@@ -8,10 +8,8 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
 using Azure.ResourceManager.DnsResolver;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -83,14 +81,9 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             writer.WritePropertyName("dnsResolverOutboundEndpoints"u8);
             writer.WriteStartArray();
-            foreach (WritableSubResource item in DnsResolverOutboundEndpoints)
+            foreach (SubResource item in DnsResolverOutboundEndpoints)
             {
-                if (item == null)
-                {
-                    writer.WriteNullValue();
-                    continue;
-                }
-                ((IJsonModel<WritableSubResource>)item).Write(writer, options);
+                writer.WriteObjectValue(item, options);
             }
             writer.WriteEndArray();
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
@@ -101,7 +94,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
             if (options.Format != "W" && Optional.IsDefined(ResourceGuid))
             {
                 writer.WritePropertyName("resourceGuid"u8);
-                writer.WriteStringValue(ResourceGuid.Value);
+                writer.WriteStringValue(ResourceGuid);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -145,25 +138,18 @@ namespace Azure.ResourceManager.DnsResolver.Models
             {
                 return null;
             }
-            IList<WritableSubResource> dnsResolverOutboundEndpoints = default;
-            DnsResolverProvisioningState? provisioningState = default;
-            Guid? resourceGuid = default;
+            IList<SubResource> dnsResolverOutboundEndpoints = default;
+            ProvisioningState? provisioningState = default;
+            string resourceGuid = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("dnsResolverOutboundEndpoints"u8))
                 {
-                    List<WritableSubResource> array = new List<WritableSubResource>();
+                    List<SubResource> array = new List<SubResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(ModelReaderWriter.Read<WritableSubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerDnsResolverContext.Default));
-                        }
+                        array.Add(SubResource.DeserializeSubResource(item, options));
                     }
                     dnsResolverOutboundEndpoints = array;
                     continue;
@@ -174,16 +160,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    provisioningState = new DnsResolverProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("resourceGuid"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    resourceGuid = new Guid(prop.Value.GetString());
+                    resourceGuid = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -191,7 +173,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DnsForwardingRulesetProperties(dnsResolverOutboundEndpoints ?? new ChangeTrackingList<WritableSubResource>(), provisioningState, resourceGuid, additionalBinaryDataProperties);
+            return new DnsForwardingRulesetProperties(dnsResolverOutboundEndpoints ?? new ChangeTrackingList<SubResource>(), provisioningState, resourceGuid, additionalBinaryDataProperties);
         }
     }
 }

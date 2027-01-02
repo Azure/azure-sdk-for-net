@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            DevTestLabScheduleData labVmsShutdown = default;
-            DevTestLabScheduleData labVmsStartup = default;
+            ScheduleData labVmsShutdown = default;
+            ScheduleData labVmsStartup = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    labVmsShutdown = DevTestLabScheduleData.DeserializeDevTestLabScheduleData(prop.Value, options);
+                    labVmsShutdown = ScheduleData.DeserializeScheduleData(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("labVmsStartup"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    labVmsStartup = DevTestLabScheduleData.DeserializeDevTestLabScheduleData(prop.Value, options);
+                    labVmsStartup = ScheduleData.DeserializeScheduleData(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

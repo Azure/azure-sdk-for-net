@@ -99,10 +99,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 writer.WritePropertyName("icon"u8);
                 writer.WriteStringValue(Icon);
             }
-            if (Optional.IsDefined(IsEnabled))
+            if (Optional.IsDefined(Enabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(IsEnabled.Value);
+                writer.WriteBooleanValue(Enabled.Value);
             }
             if (Optional.IsDefined(PlanId))
             {
@@ -159,9 +159,9 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             string author = default;
             DateTimeOffset? createdOn = default;
             string description = default;
-            DevTestLabGalleryImageReference imageReference = default;
+            GalleryImageReference imageReference = default;
             string icon = default;
-            bool? isEnabled = default;
+            bool? enabled = default;
             string planId = default;
             bool? isPlanAuthorized = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    imageReference = DevTestLabGalleryImageReference.DeserializeDevTestLabGalleryImageReference(prop.Value, options);
+                    imageReference = GalleryImageReference.DeserializeGalleryImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("icon"u8))
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    isEnabled = prop.Value.GetBoolean();
+                    enabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("planId"u8))
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 description,
                 imageReference,
                 icon,
-                isEnabled,
+                enabled,
                 planId,
                 isPlanAuthorized,
                 additionalBinaryDataProperties);

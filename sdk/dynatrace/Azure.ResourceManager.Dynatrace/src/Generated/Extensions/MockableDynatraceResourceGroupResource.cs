@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
         {
         }
 
-        /// <summary> Gets a collection of DynatraceMonitors in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of DynatraceMonitors and their operations over a DynatraceMonitorResource. </returns>
-        public virtual DynatraceMonitorCollection GetDynatraceMonitors()
+        /// <summary> Gets a collection of MonitorResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of MonitorResources and their operations over a MonitorResource. </returns>
+        public virtual MonitorResourceCollection GetMonitorResources()
         {
-            return GetCachedClient(client => new DynatraceMonitorCollection(client, Id));
+            return GetCachedClient(client => new MonitorResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="monitorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="monitorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DynatraceMonitorResource>> GetDynatraceMonitorAsync(string monitorName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MonitorResource>> GetMonitorResourceAsync(string monitorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(monitorName, nameof(monitorName));
 
-            return await GetDynatraceMonitors().GetAsync(monitorName, cancellationToken).ConfigureAwait(false);
+            return await GetMonitorResources().GetAsync(monitorName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="monitorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="monitorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DynatraceMonitorResource> GetDynatraceMonitor(string monitorName, CancellationToken cancellationToken = default)
+        public virtual Response<MonitorResource> GetMonitorResource(string monitorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(monitorName, nameof(monitorName));
 
-            return GetDynatraceMonitors().Get(monitorName, cancellationToken);
+            return GetMonitorResources().Get(monitorName, cancellationToken);
         }
     }
 }

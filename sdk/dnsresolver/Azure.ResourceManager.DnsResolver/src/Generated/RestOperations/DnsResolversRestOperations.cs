@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.DnsResolver
             return message;
         }
 
-        internal HttpMessage CreateGetDnsResolversByVirtualNetworkRequest(Guid subscriptionId, string resourceGroupName, string virtualNetworkName, int? top, RequestContext context)
+        internal HttpMessage CreateGetByVirtualNetworkRequest(Guid subscriptionId, string resourceGroupName, string virtualNetworkName, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.DnsResolver
             return message;
         }
 
-        internal HttpMessage CreateNextGetDnsResolversByVirtualNetworkRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, int? top, RequestContext context)
+        internal HttpMessage CreateNextGetByVirtualNetworkRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

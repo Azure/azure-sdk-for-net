@@ -5,7 +5,7 @@
 
 #nullable disable
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     internal enum SerializationFormat
     {

@@ -11,16 +11,16 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.DisconnectedOperations;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Mocking
+namespace Azure.ResourceManager._DisconnectedOperations.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableDisconnectedOperationsSubscriptionResource : ArmResource
     {
-        private ClientDiagnostics _disconnectedClientDiagnostics;
-        private Disconnected _disconnectedRestClient;
+        private ClientDiagnostics _disconnectedOperationsClientDiagnostics;
+        private DisconnectedOperations _disconnectedOperationsRestClient;
 
         /// <summary> Initializes a new instance of MockableDisconnectedOperationsSubscriptionResource for mocking. </summary>
         protected MockableDisconnectedOperationsSubscriptionResource()
@@ -34,9 +34,9 @@ namespace Azure.ResourceManager.DisconnectedOperations.Mocking
         {
         }
 
-        private ClientDiagnostics DisconnectedClientDiagnostics => _disconnectedClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DisconnectedOperations.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics DisconnectedOperationsClientDiagnostics => _disconnectedOperationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager._DisconnectedOperations.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Disconnected DisconnectedRestClient => _disconnectedRestClient ??= new Disconnected(DisconnectedClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/disconnectedOperations", out string apiVersion) ? apiVersion : "2026-03-15");
+        private DisconnectedOperations DisconnectedOperationsRestClient => _disconnectedOperationsRestClient ??= new DisconnectedOperations(DisconnectedOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/disconnectedOperations", out string apiVersion) ? apiVersion : "2026-03-15");
 
         /// <summary>
         /// List DisconnectedOperation resources by subscription ID
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new Disconnected.GetBySubscriptionAsyncCollectionResultOfT(DisconnectedRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDisconnectedOperationsSubscriptionResource.GetDisconnectedOperations"), data => new DisconnectedOperationResource(Client, data));
+            return new AsyncPageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new DisconnectedOperations.GetBySubscriptionAsyncCollectionResultOfT(DisconnectedOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDisconnectedOperationsSubscriptionResource.GetDisconnectedOperations"), data => new DisconnectedOperationResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new Disconnected.GetBySubscriptionCollectionResultOfT(DisconnectedRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDisconnectedOperationsSubscriptionResource.GetDisconnectedOperations"), data => new DisconnectedOperationResource(Client, data));
+            return new PageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new DisconnectedOperations.GetBySubscriptionCollectionResultOfT(DisconnectedOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDisconnectedOperationsSubscriptionResource.GetDisconnectedOperations"), data => new DisconnectedOperationResource(Client, data));
         }
     }
 }

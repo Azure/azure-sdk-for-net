@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevTestLabs
 {
     internal partial class Policies
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<DevTestLabPolicyData>
+        internal partial class GetAllCollectionResultOfT : Pageable<PolicyData>
         {
             private readonly Policies _client;
             private readonly string _subscriptionId;
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevTestLabPolicyData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<PolicyData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     PolicyList result = PolicyList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabPolicyData>.FromValues((IReadOnlyList<DevTestLabPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<PolicyData>.FromValues((IReadOnlyList<PolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<DevTestLabPolicyData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<PolicyData>
         {
             private readonly Policies _client;
             private readonly string _subscriptionId;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevTestLabPolicyData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<PolicyData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevTestLabPolicyData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<PolicyData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     PolicyList result = PolicyList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabPolicyData>.FromValues((IReadOnlyList<DevTestLabPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<PolicyData>.FromValues((IReadOnlyList<PolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

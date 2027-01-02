@@ -20,9 +20,9 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkProperties"/>. </summary>
         public VirtualNetworkProperties()
         {
-            AllowedSubnets = new ChangeTrackingList<DevTestLabSubnet>();
-            ExternalSubnets = new ChangeTrackingList<DevTestLabExternalSubnet>();
-            SubnetOverrides = new ChangeTrackingList<DevTestLabSubnetOverride>();
+            AllowedSubnets = new ChangeTrackingList<Subnet>();
+            ExternalSubnets = new ChangeTrackingList<ExternalSubnet>();
+            SubnetOverrides = new ChangeTrackingList<SubnetOverride>();
         }
 
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkProperties"/>. </summary>
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualNetworkProperties(IList<DevTestLabSubnet> allowedSubnets, string description, string externalProviderResourceId, IReadOnlyList<DevTestLabExternalSubnet> externalSubnets, IList<DevTestLabSubnetOverride> subnetOverrides, DateTimeOffset? createdOn, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualNetworkProperties(IList<Subnet> allowedSubnets, string description, string externalProviderResourceId, IReadOnlyList<ExternalSubnet> externalSubnets, IList<SubnetOverride> subnetOverrides, DateTimeOffset? createdOn, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AllowedSubnets = allowedSubnets;
             Description = description;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The allowed subnets of the virtual network. </summary>
-        public IList<DevTestLabSubnet> AllowedSubnets { get; } = new ChangeTrackingList<DevTestLabSubnet>();
+        public IList<Subnet> AllowedSubnets { get; } = new ChangeTrackingList<Subnet>();
 
         /// <summary> The description of the virtual network. </summary>
         public string Description { get; set; }
@@ -58,10 +58,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ExternalProviderResourceId { get; set; }
 
         /// <summary> The external subnet properties. </summary>
-        public IReadOnlyList<DevTestLabExternalSubnet> ExternalSubnets { get; } = new ChangeTrackingList<DevTestLabExternalSubnet>();
+        public IReadOnlyList<ExternalSubnet> ExternalSubnets { get; } = new ChangeTrackingList<ExternalSubnet>();
 
         /// <summary> The subnet overrides of the virtual network. </summary>
-        public IList<DevTestLabSubnetOverride> SubnetOverrides { get; } = new ChangeTrackingList<DevTestLabSubnetOverride>();
+        public IList<SubnetOverride> SubnetOverrides { get; } = new ChangeTrackingList<SubnetOverride>();
 
         /// <summary> The creation date of the virtual network. </summary>
         public DateTimeOffset? CreatedOn { get; }
@@ -70,6 +70,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }

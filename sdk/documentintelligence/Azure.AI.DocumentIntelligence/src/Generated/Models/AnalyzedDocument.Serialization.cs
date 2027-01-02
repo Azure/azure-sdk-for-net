@@ -79,7 +79,7 @@ namespace Azure.AI.DocumentIntelligence
                 throw new FormatException($"The model {nameof(AnalyzedDocument)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("docType"u8);
-            writer.WriteStringValue(DocumentType);
+            writer.WriteStringValue(DocType);
             if (Optional.IsCollectionDefined(BoundingRegions))
             {
                 writer.WritePropertyName("boundingRegions"u8);
@@ -152,7 +152,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 return null;
             }
-            string documentType = default;
+            string docType = default;
             IReadOnlyList<BoundingRegion> boundingRegions = default;
             IReadOnlyList<DocumentSpan> spans = default;
             IReadOnlyDictionary<string, DocumentField> fieldsPrivate = default;
@@ -162,7 +162,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 if (prop.NameEquals("docType"u8))
                 {
-                    documentType = prop.Value.GetString();
+                    docType = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("boundingRegions"u8))
@@ -214,7 +214,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
             }
             return new AnalyzedDocument(
-                documentType,
+                docType,
                 boundingRegions ?? new ChangeTrackingList<BoundingRegion>(),
                 spans ?? new ChangeTrackingList<DocumentSpan>(),
                 fieldsPrivate ?? new ChangeTrackingDictionary<string, DocumentField>(),

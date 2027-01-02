@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <summary> Initializes a new instance of <see cref="InboundEndpointProperties"/>. </summary>
         /// <param name="ipConfigurations"> IP configurations for the inbound endpoint. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ipConfigurations"/> is null. </exception>
-        public InboundEndpointProperties(IEnumerable<InboundEndpointIPConfiguration> ipConfigurations)
+        public InboundEndpointProperties(IEnumerable<IPConfiguration> ipConfigurations)
         {
             Argument.AssertNotNull(ipConfigurations, nameof(ipConfigurations));
 
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="provisioningState"> The current provisioning state of the inbound endpoint. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="resourceGuid"> The resourceGuid property of the inbound endpoint resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal InboundEndpointProperties(IList<InboundEndpointIPConfiguration> ipConfigurations, DnsResolverProvisioningState? provisioningState, Guid? resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal InboundEndpointProperties(IList<IPConfiguration> ipConfigurations, ProvisioningState? provisioningState, string resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IPConfigurations = ipConfigurations;
             ProvisioningState = provisioningState;
@@ -42,12 +42,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> IP configurations for the inbound endpoint. </summary>
-        public IList<InboundEndpointIPConfiguration> IPConfigurations { get; } = new ChangeTrackingList<InboundEndpointIPConfiguration>();
+        public IList<IPConfiguration> IPConfigurations { get; } = new ChangeTrackingList<IPConfiguration>();
 
         /// <summary> The current provisioning state of the inbound endpoint. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The resourceGuid property of the inbound endpoint resource. </summary>
-        public Guid? ResourceGuid { get; }
+        public string ResourceGuid { get; }
     }
 }

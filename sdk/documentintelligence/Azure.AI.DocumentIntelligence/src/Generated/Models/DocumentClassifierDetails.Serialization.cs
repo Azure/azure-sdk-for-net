@@ -114,7 +114,7 @@ namespace Azure.AI.DocumentIntelligence
             }
             writer.WritePropertyName("docTypes"u8);
             writer.WriteStartObject();
-            foreach (var item in DocumentTypes)
+            foreach (var item in DocTypes)
             {
                 writer.WritePropertyName(item.Key);
                 writer.WriteObjectValue(item.Value, options);
@@ -179,7 +179,7 @@ namespace Azure.AI.DocumentIntelligence
             DateTimeOffset? modifiedOn = default;
             string apiVersion = default;
             string baseClassifierId = default;
-            IReadOnlyDictionary<string, ClassifierDocumentTypeDetails> documentTypes = default;
+            IDictionary<string, ClassifierDocumentTypeDetails> docTypes = default;
             IReadOnlyList<DocumentIntelligenceWarning> warnings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -234,7 +234,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         dictionary.Add(prop0.Name, ClassifierDocumentTypeDetails.DeserializeClassifierDocumentTypeDetails(prop0.Value, options));
                     }
-                    documentTypes = dictionary;
+                    docTypes = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("warnings"u8))
@@ -264,7 +264,7 @@ namespace Azure.AI.DocumentIntelligence
                 modifiedOn,
                 apiVersion,
                 baseClassifierId,
-                documentTypes ?? new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>(),
+                docTypes ?? new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>(),
                 warnings ?? new ChangeTrackingList<DocumentIntelligenceWarning>(),
                 additionalBinaryDataProperties);
         }

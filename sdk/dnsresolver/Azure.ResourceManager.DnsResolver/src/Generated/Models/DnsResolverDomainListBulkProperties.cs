@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="storageUri"> The storage account blob file URL to be used in the bulk upload or download request of DNS resolver domain list. </param>
         /// <param name="action"> The action to take in the request, Upload or Download. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="storageUri"/> is null. </exception>
-        public DnsResolverDomainListBulkProperties(Uri storageUri, DnsResolverDomainListBulkAction action)
+        public DnsResolverDomainListBulkProperties(string storageUri, Action action)
         {
             Argument.AssertNotNull(storageUri, nameof(storageUri));
 
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="storageUri"> The storage account blob file URL to be used in the bulk upload or download request of DNS resolver domain list. </param>
         /// <param name="action"> The action to take in the request, Upload or Download. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DnsResolverDomainListBulkProperties(Uri storageUri, DnsResolverDomainListBulkAction action, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DnsResolverDomainListBulkProperties(string storageUri, Action action, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             StorageUri = storageUri;
             Action = action;
@@ -41,9 +41,9 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> The storage account blob file URL to be used in the bulk upload or download request of DNS resolver domain list. </summary>
-        public Uri StorageUri { get; }
+        public string StorageUri { get; }
 
         /// <summary> The action to take in the request, Upload or Download. </summary>
-        public DnsResolverDomainListBulkAction Action { get; }
+        public Action Action { get; }
     }
 }

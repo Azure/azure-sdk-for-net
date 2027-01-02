@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
 {
@@ -35,7 +34,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DiskProperties(DevTestLabStorageType? diskType, int? diskSizeGiB, ResourceIdentifier leasedByLabVmId, string diskBlobName, Uri diskUri, string storageAccountId, DateTimeOffset? createdOn, string hostCaching, ResourceIdentifier managedDiskId, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DiskProperties(StorageType? diskType, int? diskSizeGiB, string leasedByLabVmId, string diskBlobName, string diskUri, string storageAccountId, DateTimeOffset? createdOn, string hostCaching, string managedDiskId, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DiskType = diskType;
             DiskSizeGiB = diskSizeGiB;
@@ -52,19 +51,19 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The storage type for the disk (i.e. Standard, Premium). </summary>
-        public DevTestLabStorageType? DiskType { get; set; }
+        public StorageType? DiskType { get; set; }
 
         /// <summary> The size of the disk in Gibibytes. </summary>
         public int? DiskSizeGiB { get; set; }
 
         /// <summary> The resource ID of the VM to which this disk is leased. </summary>
-        public ResourceIdentifier LeasedByLabVmId { get; set; }
+        public string LeasedByLabVmId { get; set; }
 
         /// <summary> When backed by a blob, the name of the VHD blob without extension. </summary>
         public string DiskBlobName { get; set; }
 
         /// <summary> When backed by a blob, the URI of underlying blob. </summary>
-        public Uri DiskUri { get; set; }
+        public string DiskUri { get; set; }
 
         /// <summary> When backed by a blob, the storage account where the blob is. </summary>
         public string StorageAccountId { get; set; }
@@ -76,12 +75,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string HostCaching { get; set; }
 
         /// <summary> When backed by managed disk, this is the ID of the compute disk resource. </summary>
-        public ResourceIdentifier ManagedDiskId { get; set; }
+        public string ManagedDiskId { get; set; }
 
         /// <summary> The provisioning status of the resource. </summary>
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }

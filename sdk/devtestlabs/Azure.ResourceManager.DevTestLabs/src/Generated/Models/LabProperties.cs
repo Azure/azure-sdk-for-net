@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LabProperties(string defaultStorageAccount, string defaultPremiumStorageAccount, string artifactsStorageAccount, string premiumDataDiskStorageAccount, string vaultName, DevTestLabStorageType? labStorageType, IList<string> mandatoryArtifactsResourceIdsLinux, IList<string> mandatoryArtifactsResourceIdsWindows, DateTimeOffset? createdOn, DevTestLabPremiumDataDisk? premiumDataDisks, DevTestLabEnvironmentPermission? environmentPermission, DevTestLabAnnouncement announcement, DevTestLabSupport support, string vmCreationResourceGroup, string publicIPId, string loadBalancerId, string networkSecurityGroupId, IDictionary<string, string> extendedProperties, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LabProperties(string defaultStorageAccount, string defaultPremiumStorageAccount, string artifactsStorageAccount, string premiumDataDiskStorageAccount, string vaultName, StorageType? labStorageType, IList<string> mandatoryArtifactsResourceIdsLinux, IList<string> mandatoryArtifactsResourceIdsWindows, DateTimeOffset? createdOn, PremiumDataDisk? premiumDataDisks, EnvironmentPermission? environmentPermission, LabAnnouncementProperties announcement, LabSupportProperties support, string vmCreationResourceGroup, string publicIPId, string loadBalancerId, string networkSecurityGroupId, IDictionary<string, string> extendedProperties, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DefaultStorageAccount = defaultStorageAccount;
             DefaultPremiumStorageAccount = defaultPremiumStorageAccount;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string VaultName { get; }
 
         /// <summary> Type of storage used by the lab. It can be either Premium or Standard. Default is Premium. </summary>
-        public DevTestLabStorageType? LabStorageType { get; set; }
+        public StorageType? LabStorageType { get; set; }
 
         /// <summary> The ordered list of artifact resource IDs that should be applied on all Linux VM creations by default, prior to the artifacts specified by the user. </summary>
         public IList<string> MandatoryArtifactsResourceIdsLinux { get; } = new ChangeTrackingList<string>();
@@ -108,16 +108,16 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// When its value is 'Enabled', creation of standard or premium data disks is allowed.
         /// When its value is 'Disabled', only creation of standard data disks is allowed.
         /// </summary>
-        public DevTestLabPremiumDataDisk? PremiumDataDisks { get; set; }
+        public PremiumDataDisk? PremiumDataDisks { get; set; }
 
         /// <summary> The access rights to be granted to the user when provisioning an environment. </summary>
-        public DevTestLabEnvironmentPermission? EnvironmentPermission { get; set; }
+        public EnvironmentPermission? EnvironmentPermission { get; set; }
 
         /// <summary> The properties of any lab announcement associated with this lab. </summary>
-        public DevTestLabAnnouncement Announcement { get; set; }
+        public LabAnnouncementProperties Announcement { get; set; }
 
         /// <summary> The properties of any lab support message associated with this lab. </summary>
-        public DevTestLabSupport Support { get; set; }
+        public LabSupportProperties Support { get; set; }
 
         /// <summary> The resource group in which all new lab virtual machines will be created. To let DevTest Labs manage resource group creation, set this value to null. </summary>
         public string VmCreationResourceGroup { get; }
@@ -138,6 +138,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }

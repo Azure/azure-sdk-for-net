@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary> Initializes a new instance of <see cref="SecretList"/>. </summary>
         /// <param name="value"> The Secret items on this page. </param>
-        internal SecretList(IEnumerable<DevTestLabSecretData> value)
+        internal SecretList(IEnumerable<SecretData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="value"> The Secret items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SecretList(IList<DevTestLabSecretData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SecretList(IList<SecretData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The Secret items on this page. </summary>
-        public IList<DevTestLabSecretData> Value { get; }
+        public IList<SecretData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

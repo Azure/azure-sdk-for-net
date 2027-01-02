@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DnsResolver;
 
 namespace Azure.ResourceManager.DnsResolver.Models
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkLinkProperties"/>. </summary>
         /// <param name="virtualNetworkId"> Resource ID. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="virtualNetworkId"/> is null. </exception>
-        public VirtualNetworkLinkProperties(ResourceIdentifier virtualNetworkId)
+        public VirtualNetworkLinkProperties(string virtualNetworkId)
         {
             Argument.AssertNotNull(virtualNetworkId, nameof(virtualNetworkId));
 
@@ -34,7 +33,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="metadata"> Metadata attached to the virtual network link. </param>
         /// <param name="provisioningState"> The current provisioning state of the virtual network link. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualNetworkLinkProperties(SubResource virtualNetwork, IDictionary<string, string> metadata, DnsResolverProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualNetworkLinkProperties(SubResource virtualNetwork, IDictionary<string, string> metadata, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VirtualNetwork = virtualNetwork;
             Metadata = metadata;
@@ -49,10 +48,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
         public IDictionary<string, string> Metadata { get; } = new ChangeTrackingDictionary<string, string>();
 
         /// <summary> The current provisioning state of the virtual network link. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier VirtualNetworkId
+        public string VirtualNetworkId
         {
             get
             {

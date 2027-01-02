@@ -104,10 +104,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 }
                 writer.WriteEndObject();
             }
-            if (Optional.IsDefined(DnsForwardingRuleState))
+            if (Optional.IsDefined(ForwardingRuleState))
             {
                 writer.WritePropertyName("forwardingRuleState"u8);
-                writer.WriteStringValue(DnsForwardingRuleState.Value.ToString());
+                writer.WriteStringValue(ForwardingRuleState.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -159,8 +159,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
             string domainName = default;
             IList<TargetDnsServer> targetDnsServers = default;
             IDictionary<string, string> metadata = default;
-            DnsForwardingRuleState? dnsForwardingRuleState = default;
-            DnsResolverProvisioningState? provisioningState = default;
+            ForwardingRuleState? forwardingRuleState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    dnsForwardingRuleState = new DnsForwardingRuleState(prop.Value.GetString());
+                    forwardingRuleState = new ForwardingRuleState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    provisioningState = new DnsResolverProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -227,7 +227,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 domainName,
                 targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>(),
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
-                dnsForwardingRuleState,
+                forwardingRuleState,
                 provisioningState,
                 additionalBinaryDataProperties);
         }

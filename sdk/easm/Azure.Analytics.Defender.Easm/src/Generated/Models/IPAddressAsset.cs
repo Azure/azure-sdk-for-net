@@ -17,17 +17,17 @@ namespace Azure.Analytics.Defender.Easm
         internal IPAddressAsset()
         {
             Asns = new ChangeTrackingList<ObservedLong>();
-            Reputations = new ChangeTrackingList<ReputationDetails>();
+            Reputations = new ChangeTrackingList<Reputation>();
             WebComponents = new ChangeTrackingList<WebComponent>();
             NetRanges = new ChangeTrackingList<ObservedString>();
             Headers = new ChangeTrackingList<ObservedHeader>();
-            Attributes = new ChangeTrackingList<AttributeDetails>();
-            Cookies = new ChangeTrackingList<CookieDetails>();
+            Attributes = new ChangeTrackingList<Attribute>();
+            Cookies = new ChangeTrackingList<Cookie>();
             SslCerts = new ChangeTrackingList<SslCertAsset>();
-            Services = new ChangeTrackingList<AssetService>();
+            Services = new ChangeTrackingList<Service>();
             IPBlocks = new ChangeTrackingList<IPBlock>();
-            Sources = new ChangeTrackingList<SourceDetails>();
-            Banners = new ChangeTrackingList<BannerDetails>();
+            Sources = new ChangeTrackingList<Source>();
+            Banners = new ChangeTrackingList<Banner>();
             ScanMetadata = new ChangeTrackingList<ScanMetadata>();
             NsRecord = new ChangeTrackingList<ObservedBoolean>();
             MxRecord = new ChangeTrackingList<ObservedBoolean>();
@@ -64,7 +64,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="sslServerConfig"></param>
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
-        internal IPAddressAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, string ipAddress, IList<ObservedLong> asns, IList<ReputationDetails> reputations, IList<WebComponent> webComponents, IList<ObservedString> netRanges, IList<ObservedHeader> headers, IList<AttributeDetails> attributes, IList<CookieDetails> cookies, IList<SslCertAsset> sslCerts, IList<AssetService> services, IList<IPBlock> ipBlocks, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<BannerDetails> banners, IList<ScanMetadata> scanMetadata, IList<ObservedBoolean> nsRecord, IList<ObservedBoolean> mxRecord, IList<ObservedLocation> location, IList<ObservedString> hosts, IList<ObservedBoolean> nxdomain, IList<SslServerConfig> sslServerConfig, bool? ipv4, bool? ipv6) : base(additionalBinaryDataProperties)
+        internal IPAddressAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, string ipAddress, IList<ObservedLong> asns, IList<Reputation> reputations, IList<WebComponent> webComponents, IList<ObservedString> netRanges, IList<ObservedHeader> headers, IList<Attribute> attributes, IList<Cookie> cookies, IList<SslCertAsset> sslCerts, IList<Service> services, IList<IPBlock> ipBlocks, IList<Source> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<Banner> banners, IList<ScanMetadata> scanMetadata, IList<ObservedBoolean> nsRecord, IList<ObservedBoolean> mxRecord, IList<ObservedLocation> location, IList<ObservedString> hosts, IList<ObservedBoolean> nxdomain, IList<SslServerConfig> sslServerConfig, bool? ipv4, bool? ipv6) : base(additionalBinaryDataProperties)
         {
             IPAddress = ipAddress;
             Asns = asns;
@@ -100,7 +100,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedLong> Asns { get; }
 
         /// <summary> Gets the Reputations. </summary>
-        public IList<ReputationDetails> Reputations { get; }
+        public IList<Reputation> Reputations { get; }
 
         /// <summary> Gets the WebComponents. </summary>
         public IList<WebComponent> WebComponents { get; }
@@ -112,22 +112,22 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedHeader> Headers { get; }
 
         /// <summary> Gets the Attributes. </summary>
-        public IList<AttributeDetails> Attributes { get; }
+        public IList<Attribute> Attributes { get; }
 
         /// <summary> Gets the Cookies. </summary>
-        public IList<CookieDetails> Cookies { get; }
+        public IList<Cookie> Cookies { get; }
 
         /// <summary> Gets the SslCerts. </summary>
         public IList<SslCertAsset> SslCerts { get; }
 
         /// <summary> Gets the Services. </summary>
-        public IList<AssetService> Services { get; }
+        public IList<Service> Services { get; }
 
         /// <summary> Gets the IPBlocks. </summary>
         public IList<IPBlock> IPBlocks { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
 
         /// <summary> Gets the FirstSeen. </summary>
         public DateTimeOffset? FirstSeen { get; }
@@ -139,7 +139,7 @@ namespace Azure.Analytics.Defender.Easm
         public long? Count { get; }
 
         /// <summary> Gets the Banners. </summary>
-        public IList<BannerDetails> Banners { get; }
+        public IList<Banner> Banners { get; }
 
         /// <summary> Gets the ScanMetadata. </summary>
         public IList<ScanMetadata> ScanMetadata { get; }

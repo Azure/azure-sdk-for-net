@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> The updatable properties of the DisconnectedOperation. </summary>
     public partial class DisconnectedOperationUpdateProperties
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="billingConfiguration"> The billing configuration. </param>
         /// <param name="benefitPlans"> The benefit plans. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DisconnectedOperationUpdateProperties(DisconnectedOperationsConnectionIntent? connectionIntent, DisconnectedOperationsRegistrationStatus? registrationStatus, string deviceVersion, DisconnectedOperationsBillingConfiguration billingConfiguration, DisconnectedOperationsBenefitPlans benefitPlans, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DisconnectedOperationUpdateProperties(ConnectionIntent? connectionIntent, RegistrationStatus? registrationStatus, string deviceVersion, BillingConfiguration billingConfiguration, BenefitPlans benefitPlans, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConnectionIntent = connectionIntent;
             RegistrationStatus = registrationStatus;
@@ -39,18 +39,18 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         }
 
         /// <summary> The connection intent. </summary>
-        public DisconnectedOperationsConnectionIntent? ConnectionIntent { get; set; }
+        public ConnectionIntent? ConnectionIntent { get; set; }
 
         /// <summary> The registration intent. </summary>
-        public DisconnectedOperationsRegistrationStatus? RegistrationStatus { get; set; }
+        public RegistrationStatus? RegistrationStatus { get; set; }
 
         /// <summary> The device version. </summary>
         public string DeviceVersion { get; set; }
 
         /// <summary> The billing configuration. </summary>
-        public DisconnectedOperationsBillingConfiguration BillingConfiguration { get; set; }
+        public BillingConfiguration BillingConfiguration { get; set; }
 
         /// <summary> The benefit plans. </summary>
-        public DisconnectedOperationsBenefitPlans BenefitPlans { get; set; }
+        public BenefitPlans BenefitPlans { get; set; }
     }
 }

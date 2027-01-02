@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.DevTestLabs;
@@ -18,12 +17,40 @@ namespace Azure.ResourceManager.DevTestLabs.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmDevTestLabsModelFactory
     {
+
+        /// <summary> REST API Operation. </summary>
+        /// <param name="name"> The name of the operation, as per Resource-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action". </param>
+        /// <param name="isDataAction"> Whether the operation applies to data-plane. This is "true" for data-plane operations and "false" for Azure Resource Manager/control-plane operations. </param>
+        /// <param name="display"> Localized display information for this particular operation. </param>
+        /// <param name="origin"> The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system". </param>
+        /// <param name="actionType"> Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs. </param>
+        /// <returns> A new <see cref="Models.Operation"/> instance for mocking. </returns>
+        public static Operation Operation(string name = default, bool? isDataAction = default, OperationDisplay display = default, Origin? origin = default, ActionType? actionType = default)
+        {
+            return new Operation(
+                name,
+                isDataAction,
+                display,
+                origin,
+                actionType,
+                default);
+        }
+
+        /// <summary> Localized display information for an operation. </summary>
+        /// <param name="provider"> The localized friendly form of the resource provider name, e.g. "Microsoft Monitoring Insights" or "Microsoft Compute". </param>
+        /// <param name="resource"> The localized friendly name of the resource type related to this operation. E.g. "Virtual Machines" or "Job Schedule Collections". </param>
+        /// <param name="operation"> The concise, localized friendly name for the operation; suitable for dropdowns. E.g. "Create or Update Virtual Machine", "Restart Virtual Machine". </param>
+        /// <param name="description"> The short, localized friendly description of the operation; suitable for tool tips and detailed views. </param>
+        /// <returns> A new <see cref="Models.OperationDisplay"/> instance for mocking. </returns>
+        public static OperationDisplay OperationDisplay(string provider = default, string resource = default, string operation = default, string description = default)
+        {
+            return new OperationDisplay(provider, resource, operation, description, default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="defaultStorageAccount"> The lab's default storage account. </param>
         /// <param name="defaultPremiumStorageAccount"> The lab's default premium storage account. </param>
         /// <param name="artifactsStorageAccount"> The lab's artifact storage account. </param>
@@ -48,18 +75,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="extendedProperties"> Extended properties of the lab used for experimental features. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabData"/> instance for mocking. </returns>
-        public static DevTestLabData DevTestLabData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string defaultStorageAccount = default, string defaultPremiumStorageAccount = default, string artifactsStorageAccount = default, string premiumDataDiskStorageAccount = default, string vaultName = default, DevTestLabStorageType? labStorageType = default, IEnumerable<string> mandatoryArtifactsResourceIdsLinux = default, IEnumerable<string> mandatoryArtifactsResourceIdsWindows = default, DateTimeOffset? createdOn = default, DevTestLabPremiumDataDisk? premiumDataDisks = default, DevTestLabEnvironmentPermission? environmentPermission = default, DevTestLabAnnouncement announcement = default, DevTestLabSupport support = default, string vmCreationResourceGroup = default, string publicIPId = default, string loadBalancerId = default, string networkSecurityGroupId = default, IDictionary<string, string> extendedProperties = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.LabData"/> instance for mocking. </returns>
+        public static LabData LabData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string defaultStorageAccount = default, string defaultPremiumStorageAccount = default, string artifactsStorageAccount = default, string premiumDataDiskStorageAccount = default, string vaultName = default, StorageType? labStorageType = default, IEnumerable<string> mandatoryArtifactsResourceIdsLinux = default, IEnumerable<string> mandatoryArtifactsResourceIdsWindows = default, DateTimeOffset? createdOn = default, PremiumDataDisk? premiumDataDisks = default, EnvironmentPermission? environmentPermission = default, LabAnnouncementProperties announcement = default, LabSupportProperties support = default, string vmCreationResourceGroup = default, string publicIPId = default, string loadBalancerId = default, string networkSecurityGroupId = default, IDictionary<string, string> extendedProperties = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabData(
+            return new LabData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 defaultStorageAccount is null && defaultPremiumStorageAccount is null && artifactsStorageAccount is null && premiumDataDiskStorageAccount is null && vaultName is null && labStorageType is null && mandatoryArtifactsResourceIdsLinux is null && mandatoryArtifactsResourceIdsWindows is null && createdOn is null && premiumDataDisks is null && environmentPermission is null && announcement is null && support is null && vmCreationResourceGroup is null && publicIPId is null && loadBalancerId is null && networkSecurityGroupId is null && extendedProperties is null && provisioningState is null && uniqueIdentifier is null ? default : new LabProperties(
                     defaultStorageAccount,
                     defaultPremiumStorageAccount,
@@ -82,6 +109,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
@@ -89,19 +118,19 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="title"> The plain text title for the lab announcement. </param>
         /// <param name="markdown"> The markdown text (if any) that this lab displays in the UI. If left empty/null, nothing will be shown. </param>
         /// <param name="enabled"> Is the lab announcement active/enabled at this time?. </param>
-        /// <param name="expireOn"> The time at which the announcement expires (null for never). </param>
-        /// <param name="isExpired"> Has this announcement expired?. </param>
+        /// <param name="expiresOn"> The time at which the announcement expires (null for never). </param>
+        /// <param name="expired"> Has this announcement expired?. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="Models.DevTestLabAnnouncement"/> instance for mocking. </returns>
-        public static DevTestLabAnnouncement DevTestLabAnnouncement(string title = default, string markdown = default, DevTestLabEnableStatus? enabled = default, DateTimeOffset? expireOn = default, bool? isExpired = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <returns> A new <see cref="Models.LabAnnouncementProperties"/> instance for mocking. </returns>
+        public static LabAnnouncementProperties LabAnnouncementProperties(string title = default, string markdown = default, EnableStatus? enabled = default, DateTimeOffset? expiresOn = default, bool? expired = default, string provisioningState = default, string uniqueIdentifier = default)
         {
-            return new DevTestLabAnnouncement(
+            return new LabAnnouncementProperties(
                 title,
                 markdown,
                 enabled,
-                expireOn,
-                isExpired,
+                expiresOn,
+                expired,
                 provisioningState,
                 uniqueIdentifier,
                 default);
@@ -110,30 +139,30 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Properties of a lab's support banner. </summary>
         /// <param name="enabled"> Is the lab support banner active/enabled at this time?. </param>
         /// <param name="markdown"> The markdown text (if any) that this lab displays in the UI. If left empty/null, nothing will be shown. </param>
-        /// <returns> A new <see cref="Models.DevTestLabSupport"/> instance for mocking. </returns>
-        public static DevTestLabSupport DevTestLabSupport(DevTestLabEnableStatus? enabled = default, string markdown = default)
+        /// <returns> A new <see cref="Models.LabSupportProperties"/> instance for mocking. </returns>
+        public static LabSupportProperties LabSupportProperties(EnableStatus? enabled = default, string markdown = default)
         {
-            return new DevTestLabSupport(enabled, markdown, default);
+            return new LabSupportProperties(enabled, markdown, default);
         }
 
         /// <summary> A lab. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabPatch"/> instance for mocking. </returns>
-        public static DevTestLabPatch DevTestLabPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.LabPatch"/> instance for mocking. </returns>
+        public static LabPatch LabPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new LabPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Represents an update resource. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabResourcePatch"/> instance for mocking. </returns>
-        public static DevTestLabResourcePatch DevTestLabResourcePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.UpdateResource"/> instance for mocking. </returns>
+        public static UpdateResource UpdateResource(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new UpdateResource(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="notes"> The notes of the virtual machine. </param>
@@ -153,7 +182,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="galleryImageReference"> The Microsoft Azure Marketplace image reference of the virtual machine. </param>
         /// <param name="planId"> The id of the plan associated with the virtual machine image. </param>
         /// <param name="networkInterface"> The network interface properties. </param>
-        /// <param name="expireOn"> The expiration date for VM. </param>
+        /// <param name="expiresOn"> The expiration date for VM. </param>
         /// <param name="allowClaim"> Indicates whether another user can take ownership of the virtual machine. </param>
         /// <param name="storageType"> Storage type to use for virtual machine (i.e. Standard, Premium). </param>
         /// <param name="environmentId"> The resource ID of the environment that contains this virtual machine, if any. </param>
@@ -163,12 +192,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="name"> The name of the virtual machine or environment. </param>
         /// <param name="location"> The location of the new virtual machine or environment. </param>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabVmCreationContent"/> instance for mocking. </returns>
-        public static DevTestLabVmCreationContent DevTestLabVmCreationContent(string notes = default, string ownerObjectId = default, string ownerUserPrincipalName = default, DateTimeOffset? createdOn = default, string customImageId = default, string size = default, string userName = default, string password = default, string sshKey = default, bool? isAuthenticationWithSshKey = default, string labSubnetName = default, ResourceIdentifier labVirtualNetworkId = default, bool? disallowPublicIPAddress = default, IEnumerable<DevTestLabArtifactInstallInfo> artifacts = default, DevTestLabGalleryImageReference galleryImageReference = default, string planId = default, DevTestLabNetworkInterface networkInterface = default, DateTimeOffset? expireOn = default, bool? allowClaim = default, string storageType = default, string environmentId = default, IEnumerable<DevTestLabDataDiskProperties> dataDiskParameters = default, IEnumerable<DevTestLabScheduleCreationParameter> scheduleParameters = default, int? bulkCreationParametersInstanceCount = default, string name = default, AzureLocation? location = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.LabVirtualMachineCreationParameter"/> instance for mocking. </returns>
+        public static LabVirtualMachineCreationParameter LabVirtualMachineCreationParameter(string notes = default, string ownerObjectId = default, string ownerUserPrincipalName = default, DateTimeOffset? createdOn = default, string customImageId = default, string size = default, string userName = default, string password = default, string sshKey = default, bool? isAuthenticationWithSshKey = default, string labSubnetName = default, string labVirtualNetworkId = default, bool? disallowPublicIPAddress = default, IEnumerable<ArtifactInstallProperties> artifacts = default, GalleryImageReference galleryImageReference = default, string planId = default, NetworkInterfaceProperties networkInterface = default, DateTimeOffset? expiresOn = default, bool? allowClaim = default, string storageType = default, string environmentId = default, IEnumerable<DataDiskProperties> dataDiskParameters = default, IEnumerable<ScheduleCreationParameter> scheduleParameters = default, int? bulkCreationParametersInstanceCount = default, string name = default, string location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabVmCreationContent(bulkCreationParametersInstanceCount is null && notes is null && ownerObjectId is null && ownerUserPrincipalName is null && createdOn is null && customImageId is null && size is null && userName is null && password is null && sshKey is null && isAuthenticationWithSshKey is null && labSubnetName is null && labVirtualNetworkId is null && disallowPublicIPAddress is null && artifacts is null && galleryImageReference is null && planId is null && networkInterface is null && expireOn is null && allowClaim is null && storageType is null && environmentId is null && dataDiskParameters is null && scheduleParameters is null ? default : new LabVirtualMachineCreationParameterProperties(
+            return new LabVirtualMachineCreationParameter(bulkCreationParametersInstanceCount is null && notes is null && ownerObjectId is null && ownerUserPrincipalName is null && createdOn is null && customImageId is null && size is null && userName is null && password is null && sshKey is null && isAuthenticationWithSshKey is null && labSubnetName is null && labVirtualNetworkId is null && disallowPublicIPAddress is null && artifacts is null && galleryImageReference is null && planId is null && networkInterface is null && expiresOn is null && allowClaim is null && storageType is null && environmentId is null && dataDiskParameters is null && scheduleParameters is null ? default : new LabVirtualMachineCreationParameterProperties(
                 bulkCreationParametersInstanceCount is null ? default : new BulkCreationParameters(bulkCreationParametersInstanceCount, default),
                 notes,
                 ownerObjectId,
@@ -183,16 +212,16 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 labSubnetName,
                 labVirtualNetworkId,
                 disallowPublicIPAddress,
-                (artifacts ?? new ChangeTrackingList<DevTestLabArtifactInstallInfo>()).ToList(),
+                (artifacts ?? new ChangeTrackingList<ArtifactInstallProperties>()).ToList(),
                 galleryImageReference,
                 planId,
                 networkInterface,
-                expireOn,
+                expiresOn,
                 allowClaim,
                 storageType,
                 environmentId,
-                (dataDiskParameters ?? new ChangeTrackingList<DevTestLabDataDiskProperties>()).ToList(),
-                (scheduleParameters ?? new ChangeTrackingList<DevTestLabScheduleCreationParameter>()).ToList(),
+                (dataDiskParameters ?? new ChangeTrackingList<DataDiskProperties>()).ToList(),
+                (scheduleParameters ?? new ChangeTrackingList<ScheduleCreationParameter>()).ToList(),
                 default), name, location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
@@ -204,15 +233,15 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="deploymentStatusMessage"> The status message from the deployment. </param>
         /// <param name="vmExtensionStatusMessage"> The status message from the virtual machine extension. </param>
         /// <param name="installOn"> The time that the artifact starts to install on the virtual machine. </param>
-        /// <returns> A new <see cref="Models.DevTestLabArtifactInstallInfo"/> instance for mocking. </returns>
-        public static DevTestLabArtifactInstallInfo DevTestLabArtifactInstallInfo(string artifactId = default, string artifactTitle = default, IEnumerable<DevTestLabArtifactParameter> parameters = default, string status = default, string deploymentStatusMessage = default, string vmExtensionStatusMessage = default, DateTimeOffset? installOn = default)
+        /// <returns> A new <see cref="Models.ArtifactInstallProperties"/> instance for mocking. </returns>
+        public static ArtifactInstallProperties ArtifactInstallProperties(string artifactId = default, string artifactTitle = default, IEnumerable<ArtifactParameterProperties> parameters = default, string status = default, string deploymentStatusMessage = default, string vmExtensionStatusMessage = default, DateTimeOffset? installOn = default)
         {
-            parameters ??= new ChangeTrackingList<DevTestLabArtifactParameter>();
+            parameters ??= new ChangeTrackingList<ArtifactParameterProperties>();
 
-            return new DevTestLabArtifactInstallInfo(
+            return new ArtifactInstallProperties(
                 artifactId,
                 artifactTitle,
-                (parameters ?? new ChangeTrackingList<DevTestLabArtifactParameter>()).ToList(),
+                (parameters ?? new ChangeTrackingList<ArtifactParameterProperties>()).ToList(),
                 status,
                 deploymentStatusMessage,
                 vmExtensionStatusMessage,
@@ -223,10 +252,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Properties of an artifact parameter. </summary>
         /// <param name="name"> The name of the artifact parameter. </param>
         /// <param name="value"> The value of the artifact parameter. </param>
-        /// <returns> A new <see cref="Models.DevTestLabArtifactParameter"/> instance for mocking. </returns>
-        public static DevTestLabArtifactParameter DevTestLabArtifactParameter(string name = default, string value = default)
+        /// <returns> A new <see cref="Models.ArtifactParameterProperties"/> instance for mocking. </returns>
+        public static ArtifactParameterProperties ArtifactParameterProperties(string name = default, string value = default)
         {
-            return new DevTestLabArtifactParameter(name, value, default);
+            return new ArtifactParameterProperties(name, value, default);
         }
 
         /// <summary> The reference information for an Azure Marketplace image. </summary>
@@ -235,10 +264,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="sku"> The SKU of the gallery image. </param>
         /// <param name="osType"> The OS type of the gallery image. </param>
         /// <param name="version"> The version of the gallery image. </param>
-        /// <returns> A new <see cref="Models.DevTestLabGalleryImageReference"/> instance for mocking. </returns>
-        public static DevTestLabGalleryImageReference DevTestLabGalleryImageReference(string offer = default, string publisher = default, string sku = default, string osType = default, string version = default)
+        /// <returns> A new <see cref="Models.GalleryImageReference"/> instance for mocking. </returns>
+        public static GalleryImageReference GalleryImageReference(string offer = default, string publisher = default, string sku = default, string osType = default, string version = default)
         {
-            return new DevTestLabGalleryImageReference(
+            return new GalleryImageReference(
                 offer,
                 publisher,
                 sku,
@@ -256,10 +285,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="rdpAuthority"> The RdpAuthority property is a server DNS host name or IP address followed by the service port number for RDP (Remote Desktop Protocol). </param>
         /// <param name="sshAuthority"> The SshAuthority property is a server DNS host name or IP address followed by the service port number for SSH. </param>
         /// <param name="sharedPublicIPAddressInboundNatRules"> The incoming NAT rules. </param>
-        /// <returns> A new <see cref="Models.DevTestLabNetworkInterface"/> instance for mocking. </returns>
-        public static DevTestLabNetworkInterface DevTestLabNetworkInterface(ResourceIdentifier virtualNetworkId = default, ResourceIdentifier subnetId = default, ResourceIdentifier publicIPAddressId = default, string publicIPAddress = default, string privateIPAddress = default, string dnsName = default, string rdpAuthority = default, string sshAuthority = default, IEnumerable<DevTestLabInboundNatRule> sharedPublicIPAddressInboundNatRules = default)
+        /// <returns> A new <see cref="Models.NetworkInterfaceProperties"/> instance for mocking. </returns>
+        public static NetworkInterfaceProperties NetworkInterfaceProperties(string virtualNetworkId = default, string subnetId = default, string publicIPAddressId = default, string publicIPAddress = default, string privateIPAddress = default, string dnsName = default, string rdpAuthority = default, string sshAuthority = default, IEnumerable<InboundNatRule> sharedPublicIPAddressInboundNatRules = default)
         {
-            return new DevTestLabNetworkInterface(
+            return new NetworkInterfaceProperties(
                 virtualNetworkId,
                 subnetId,
                 publicIPAddressId,
@@ -268,7 +297,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 dnsName,
                 rdpAuthority,
                 sshAuthority,
-                sharedPublicIPAddressInboundNatRules is null ? default : new SharedPublicIPAddressConfiguration((sharedPublicIPAddressInboundNatRules ?? new ChangeTrackingList<DevTestLabInboundNatRule>()).ToList(), default),
+                sharedPublicIPAddressInboundNatRules is null ? default : new SharedPublicIPAddressConfiguration((sharedPublicIPAddressInboundNatRules ?? new ChangeTrackingList<InboundNatRule>()).ToList(), default),
                 default);
         }
 
@@ -276,30 +305,30 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="transportProtocol"> The transport protocol for the endpoint. </param>
         /// <param name="frontendPort"> The external endpoint port of the inbound connection. Possible values range between 1 and 65535, inclusive. If unspecified, a value will be allocated automatically. </param>
         /// <param name="backendPort"> The port to which the external traffic will be redirected. </param>
-        /// <returns> A new <see cref="Models.DevTestLabInboundNatRule"/> instance for mocking. </returns>
-        public static DevTestLabInboundNatRule DevTestLabInboundNatRule(DevTestLabTransportProtocol? transportProtocol = default, int? frontendPort = default, int? backendPort = default)
+        /// <returns> A new <see cref="Models.InboundNatRule"/> instance for mocking. </returns>
+        public static InboundNatRule InboundNatRule(TransportProtocol? transportProtocol = default, int? frontendPort = default, int? backendPort = default)
         {
-            return new DevTestLabInboundNatRule(transportProtocol, frontendPort, backendPort, default);
+            return new InboundNatRule(transportProtocol, frontendPort, backendPort, default);
         }
 
         /// <summary> Request body for adding a new or existing data disk to a virtual machine. </summary>
         /// <param name="attachNewDataDiskOptions"> Specifies options to attach a new disk to the virtual machine. </param>
         /// <param name="existingLabDiskId"> Specifies the existing lab disk id to attach to virtual machine. </param>
         /// <param name="hostCaching"> Caching option for a data disk (i.e. None, ReadOnly, ReadWrite). </param>
-        /// <returns> A new <see cref="Models.DevTestLabDataDiskProperties"/> instance for mocking. </returns>
-        public static DevTestLabDataDiskProperties DevTestLabDataDiskProperties(AttachNewDataDiskDetails attachNewDataDiskOptions = default, ResourceIdentifier existingLabDiskId = default, DevTestLabHostCachingOption? hostCaching = default)
+        /// <returns> A new <see cref="Models.DataDiskProperties"/> instance for mocking. </returns>
+        public static DataDiskProperties DataDiskProperties(AttachNewDataDiskOptions attachNewDataDiskOptions = default, string existingLabDiskId = default, HostCachingOptions? hostCaching = default)
         {
-            return new DevTestLabDataDiskProperties(attachNewDataDiskOptions, existingLabDiskId, hostCaching, default);
+            return new DataDiskProperties(attachNewDataDiskOptions, existingLabDiskId, hostCaching, default);
         }
 
         /// <summary> Properties to attach new disk to the Virtual Machine. </summary>
         /// <param name="diskSizeGiB"> Size of the disk to be attached in Gibibytes. </param>
         /// <param name="diskName"> The name of the disk to be attached. </param>
         /// <param name="diskType"> The storage type for the disk (i.e. Standard, Premium). </param>
-        /// <returns> A new <see cref="Models.AttachNewDataDiskDetails"/> instance for mocking. </returns>
-        public static AttachNewDataDiskDetails AttachNewDataDiskDetails(int? diskSizeGiB = default, string diskName = default, DevTestLabStorageType? diskType = default)
+        /// <returns> A new <see cref="Models.AttachNewDataDiskOptions"/> instance for mocking. </returns>
+        public static AttachNewDataDiskOptions AttachNewDataDiskOptions(int? diskSizeGiB = default, string diskName = default, StorageType? diskType = default)
         {
-            return new AttachNewDataDiskDetails(diskSizeGiB, diskName, diskType, default);
+            return new AttachNewDataDiskOptions(diskSizeGiB, diskName, diskType, default);
         }
 
         /// <param name="status"> The status of the schedule (i.e. Enabled, Disabled). </param>
@@ -313,12 +342,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="name"> The name of the virtual machine or environment. </param>
         /// <param name="location"> The location of the new virtual machine or environment. </param>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabScheduleCreationParameter"/> instance for mocking. </returns>
-        public static DevTestLabScheduleCreationParameter DevTestLabScheduleCreationParameter(DevTestLabEnableStatus? status = default, string taskType = default, DevTestLabWeekDetails weeklyRecurrence = default, string timeZoneId = default, DevTestLabNotificationSettings notificationSettings = default, ResourceIdentifier targetResourceId = default, string dailyRecurrenceTime = default, int? hourlyRecurrenceMinute = default, string name = default, AzureLocation? location = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.ScheduleCreationParameter"/> instance for mocking. </returns>
+        public static ScheduleCreationParameter ScheduleCreationParameter(EnableStatus? status = default, string taskType = default, WeekDetails weeklyRecurrence = default, string timeZoneId = default, NotificationSettings notificationSettings = default, string targetResourceId = default, string dailyRecurrenceTime = default, int? hourlyRecurrenceMinute = default, string name = default, string location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabScheduleCreationParameter(status is null && taskType is null && weeklyRecurrence is null && dailyRecurrenceTime is null && hourlyRecurrenceMinute is null && timeZoneId is null && notificationSettings is null && targetResourceId is null ? default : new ScheduleCreationParameterProperties(
+            return new ScheduleCreationParameter(status is null && taskType is null && weeklyRecurrence is null && dailyRecurrenceTime is null && hourlyRecurrenceMinute is null && timeZoneId is null && notificationSettings is null && targetResourceId is null ? default : new ScheduleCreationParameterProperties(
                 status,
                 taskType,
                 weeklyRecurrence,
@@ -333,12 +362,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Properties of a weekly schedule. </summary>
         /// <param name="weekdays"> The days of the week for which the schedule is set (e.g. Sunday, Monday, Tuesday, etc.). </param>
         /// <param name="time"> The time of the day the schedule will occur. </param>
-        /// <returns> A new <see cref="Models.DevTestLabWeekDetails"/> instance for mocking. </returns>
-        public static DevTestLabWeekDetails DevTestLabWeekDetails(IEnumerable<string> weekdays = default, string time = default)
+        /// <returns> A new <see cref="Models.WeekDetails"/> instance for mocking. </returns>
+        public static WeekDetails WeekDetails(IEnumerable<string> weekdays = default, string time = default)
         {
             weekdays ??= new ChangeTrackingList<string>();
 
-            return new DevTestLabWeekDetails((weekdays ?? new ChangeTrackingList<string>()).ToList(), time, default);
+            return new WeekDetails((weekdays ?? new ChangeTrackingList<string>()).ToList(), time, default);
         }
 
         /// <summary> Notification settings for a schedule. </summary>
@@ -347,10 +376,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="webhookUri"> The webhook URL to which the notification will be sent. </param>
         /// <param name="emailRecipient"> The email recipient to send notifications to (can be a list of semi-colon separated email addresses). </param>
         /// <param name="notificationLocale"> The locale to use when sending a notification (fallback for unsupported languages is EN). </param>
-        /// <returns> A new <see cref="Models.DevTestLabNotificationSettings"/> instance for mocking. </returns>
-        public static DevTestLabNotificationSettings DevTestLabNotificationSettings(DevTestLabEnableStatus? status = default, int? timeInMinutes = default, Uri webhookUri = default, string emailRecipient = default, string notificationLocale = default)
+        /// <returns> A new <see cref="Models.NotificationSettings"/> instance for mocking. </returns>
+        public static NotificationSettings NotificationSettings(EnableStatus? status = default, int? timeInMinutes = default, string webhookUri = default, string emailRecipient = default, string notificationLocale = default)
         {
-            return new DevTestLabNotificationSettings(
+            return new NotificationSettings(
                 status,
                 timeInMinutes,
                 webhookUri,
@@ -361,52 +390,50 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary> The parameters of the export operation. </summary>
         /// <param name="blobStorageAbsoluteSasUri"> The blob storage absolute sas uri with write permission to the container which the usage data needs to be uploaded to. </param>
-        /// <param name="usageStartOn"> The start time of the usage. If not provided, usage will be reported since the beginning of data collection. </param>
-        /// <returns> A new <see cref="Models.DevTestLabExportResourceUsageContent"/> instance for mocking. </returns>
-        public static DevTestLabExportResourceUsageContent DevTestLabExportResourceUsageContent(Uri blobStorageAbsoluteSasUri = default, DateTimeOffset? usageStartOn = default)
+        /// <param name="usageStartsOn"> The start time of the usage. If not provided, usage will be reported since the beginning of data collection. </param>
+        /// <returns> A new <see cref="Models.ExportResourceUsageParameters"/> instance for mocking. </returns>
+        public static ExportResourceUsageParameters ExportResourceUsageParameters(string blobStorageAbsoluteSasUri = default, DateTimeOffset? usageStartsOn = default)
         {
-            return new DevTestLabExportResourceUsageContent(blobStorageAbsoluteSasUri, usageStartOn, default);
+            return new ExportResourceUsageParameters(blobStorageAbsoluteSasUri, usageStartsOn, default);
         }
 
         /// <summary> Properties for generating an upload URI. </summary>
         /// <param name="blobName"> The blob name of the upload URI. </param>
-        /// <returns> A new <see cref="Models.DevTestLabGenerateUploadUriContent"/> instance for mocking. </returns>
-        public static DevTestLabGenerateUploadUriContent DevTestLabGenerateUploadUriContent(string blobName = default)
+        /// <returns> A new <see cref="Models.GenerateUploadUriParameter"/> instance for mocking. </returns>
+        public static GenerateUploadUriParameter GenerateUploadUriParameter(string blobName = default)
         {
-            return new DevTestLabGenerateUploadUriContent(blobName, default);
+            return new GenerateUploadUriParameter(blobName, default);
         }
 
         /// <summary> Response body for generating an upload URI. </summary>
         /// <param name="uploadUri"> The upload URI for the VHD. </param>
-        /// <returns> A new <see cref="Models.DevTestLabGenerateUploadUriResult"/> instance for mocking. </returns>
-        public static DevTestLabGenerateUploadUriResult DevTestLabGenerateUploadUriResult(Uri uploadUri = default)
+        /// <returns> A new <see cref="Models.GenerateUploadUriResult"/> instance for mocking. </returns>
+        public static GenerateUploadUriResult GenerateUploadUriResult(string uploadUri = default)
         {
-            return new DevTestLabGenerateUploadUriResult(uploadUri, default);
+            return new GenerateUploadUriResult(uploadUri, default);
         }
 
         /// <summary> This represents the payload required to import a virtual machine from a different lab into the current one. </summary>
-        /// <param name="sourceVmResourceId"> The full resource ID of the virtual machine to be imported. </param>
-        /// <param name="destinationVmName"> The name of the virtual machine in the destination lab. </param>
-        /// <returns> A new <see cref="Models.DevTestLabImportVmContent"/> instance for mocking. </returns>
-        public static DevTestLabImportVmContent DevTestLabImportVmContent(ResourceIdentifier sourceVmResourceId = default, string destinationVmName = default)
+        /// <param name="sourceVirtualMachineResourceId"> The full resource ID of the virtual machine to be imported. </param>
+        /// <param name="destinationVirtualMachineName"> The name of the virtual machine in the destination lab. </param>
+        /// <returns> A new <see cref="Models.ImportLabVirtualMachineContent"/> instance for mocking. </returns>
+        public static ImportLabVirtualMachineContent ImportLabVirtualMachineContent(string sourceVirtualMachineResourceId = default, string destinationVirtualMachineName = default)
         {
-            return new DevTestLabImportVmContent(sourceVmResourceId, destinationVmName, default);
+            return new ImportLabVirtualMachineContent(sourceVirtualMachineResourceId, destinationVirtualMachineName, default);
         }
 
         /// <summary> Properties of a VHD in the lab. </summary>
         /// <param name="id"> The URI to the VHD. </param>
-        /// <returns> A new <see cref="Models.DevTestLabVhd"/> instance for mocking. </returns>
-        public static DevTestLabVhd DevTestLabVhd(Uri id = default)
+        /// <returns> A new <see cref="Models.LabVhd"/> instance for mocking. </returns>
+        public static LabVhd LabVhd(string id = default)
         {
-            return new DevTestLabVhd(id, default);
+            return new LabVhd(id, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="status"> The status of the schedule (i.e. Enabled, Disabled). </param>
         /// <param name="taskType"> The task type of the schedule (e.g. LabVmsShutdownTask, LabVmAutoStart). </param>
         /// <param name="weeklyRecurrence"> If the schedule will occur only some days of the week, specify the weekly recurrence. </param>
@@ -418,18 +445,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="dailyRecurrenceTime"> The time of day the schedule will occur. </param>
         /// <param name="hourlyRecurrenceMinute"> Minutes of the hour the schedule will run. </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabScheduleData"/> instance for mocking. </returns>
-        public static DevTestLabScheduleData DevTestLabScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabEnableStatus? status = default, string taskType = default, DevTestLabWeekDetails weeklyRecurrence = default, string timeZoneId = default, DevTestLabNotificationSettings notificationSettings = default, DateTimeOffset? createdOn = default, string targetResourceId = default, string provisioningState = default, Guid? uniqueIdentifier = default, string dailyRecurrenceTime = default, int? hourlyRecurrenceMinute = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.ScheduleData"/> instance for mocking. </returns>
+        public static ScheduleData ScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EnableStatus? status = default, string taskType = default, WeekDetails weeklyRecurrence = default, string timeZoneId = default, NotificationSettings notificationSettings = default, DateTimeOffset? createdOn = default, string targetResourceId = default, string provisioningState = default, string uniqueIdentifier = default, string dailyRecurrenceTime = default, int? hourlyRecurrenceMinute = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabScheduleData(
+            return new ScheduleData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 status is null && taskType is null && weeklyRecurrence is null && dailyRecurrenceTime is null && hourlyRecurrenceMinute is null && timeZoneId is null && notificationSettings is null && createdOn is null && targetResourceId is null && provisioningState is null && uniqueIdentifier is null ? default : new ScheduleProperties(
                     status,
                     taskType,
@@ -443,34 +470,34 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> A schedule. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabSchedulePatch"/> instance for mocking. </returns>
-        public static DevTestLabSchedulePatch DevTestLabSchedulePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.ScheduleFragment"/> instance for mocking. </returns>
+        public static ScheduleFragment ScheduleFragment(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabSchedulePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new ScheduleFragment(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Properties for retargeting a virtual machine schedule. </summary>
         /// <param name="currentResourceId"> The resource Id of the virtual machine on which the schedule operates. </param>
         /// <param name="targetResourceId"> The resource Id of the virtual machine that the schedule should be retargeted to. </param>
-        /// <returns> A new <see cref="Models.DevTestLabGlobalScheduleRetargetContent"/> instance for mocking. </returns>
-        public static DevTestLabGlobalScheduleRetargetContent DevTestLabGlobalScheduleRetargetContent(ResourceIdentifier currentResourceId = default, ResourceIdentifier targetResourceId = default)
+        /// <returns> A new <see cref="Models.RetargetScheduleProperties"/> instance for mocking. </returns>
+        public static RetargetScheduleProperties RetargetScheduleProperties(string currentResourceId = default, string targetResourceId = default)
         {
-            return new DevTestLabGlobalScheduleRetargetContent(currentResourceId, targetResourceId, default);
+            return new RetargetScheduleProperties(currentResourceId, targetResourceId, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="displayName"> The artifact source's display name. </param>
         /// <param name="uri"> The artifact source's URI. </param>
         /// <param name="sourceType"> The artifact source's type. </param>
@@ -482,18 +509,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="createdOn"> The artifact source's creation date. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabArtifactSourceData"/> instance for mocking. </returns>
-        public static DevTestLabArtifactSourceData DevTestLabArtifactSourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string displayName = default, Uri uri = default, DevTestLabSourceControlType? sourceType = default, string folderPath = default, string armTemplateFolderPath = default, string branchRef = default, string securityToken = default, DevTestLabEnableStatus? status = default, DateTimeOffset? createdOn = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.ArtifactSourceData"/> instance for mocking. </returns>
+        public static ArtifactSourceData ArtifactSourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string uri = default, SourceControlType? sourceType = default, string folderPath = default, string armTemplateFolderPath = default, string branchRef = default, string securityToken = default, EnableStatus? status = default, DateTimeOffset? createdOn = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabArtifactSourceData(
+            return new ArtifactSourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 displayName is null && uri is null && sourceType is null && folderPath is null && armTemplateFolderPath is null && branchRef is null && securityToken is null && status is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new ArtifactSourceProperties(
                     displayName,
                     uri,
@@ -507,25 +534,25 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> Properties of an artifact source. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabArtifactSourcePatch"/> instance for mocking. </returns>
-        public static DevTestLabArtifactSourcePatch DevTestLabArtifactSourcePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.ArtifactSourcePatch"/> instance for mocking. </returns>
+        public static ArtifactSourcePatch ArtifactSourcePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabArtifactSourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new ArtifactSourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="displayName"> The display name of the ARM template. </param>
         /// <param name="description"> The description of the ARM template. </param>
         /// <param name="publisher"> The publisher of the ARM template. </param>
@@ -533,47 +560,49 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="contents"> The contents of the ARM template. </param>
         /// <param name="createdOn"> The creation date of the armTemplate. </param>
         /// <param name="parametersValueFilesInfo"> File name and parameter values information from all azuredeploy.*.parameters.json for the ARM template. </param>
-        /// <param name="isEnabled"> Whether or not ARM template is enabled for use by lab user. </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabArmTemplateData"/> instance for mocking. </returns>
-        public static DevTestLabArmTemplateData DevTestLabArmTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string displayName = default, string description = default, string publisher = default, string icon = default, BinaryData contents = default, DateTimeOffset? createdOn = default, IEnumerable<DevTestLabParametersValueFileInfo> parametersValueFilesInfo = default, bool? isEnabled = default)
+        /// <param name="enabled"> Whether or not ARM template is enabled for use by lab user. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.ArmTemplateData"/> instance for mocking. </returns>
+        public static ArmTemplateData ArmTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string description = default, string publisher = default, string icon = default, IReadOnlyDictionary<string, BinaryData> contents = default, DateTimeOffset? createdOn = default, IEnumerable<ParametersValueFileInfo> parametersValueFilesInfo = default, bool? enabled = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabArmTemplateData(
+            return new ArmTemplateData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                displayName is null && description is null && publisher is null && icon is null && contents is null && createdOn is null && parametersValueFilesInfo is null && isEnabled is null ? default : new ArmTemplateProperties(
+                displayName is null && description is null && publisher is null && icon is null && contents is null && createdOn is null && parametersValueFilesInfo is null && enabled is null ? default : new ArmTemplateProperties(
                     displayName,
                     description,
                     publisher,
                     icon,
-                    contents,
+                    contents ?? new ChangeTrackingDictionary<string, BinaryData>(),
                     createdOn,
-                    (parametersValueFilesInfo ?? new ChangeTrackingList<DevTestLabParametersValueFileInfo>()).ToList(),
-                    isEnabled,
+                    (parametersValueFilesInfo ?? new ChangeTrackingList<ParametersValueFileInfo>()).ToList(),
+                    enabled,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> A file containing a set of parameter values for an ARM template. </summary>
         /// <param name="fileName"> File name. </param>
         /// <param name="parametersValueInfo"> Contents of the file. </param>
-        /// <returns> A new <see cref="Models.DevTestLabParametersValueFileInfo"/> instance for mocking. </returns>
-        public static DevTestLabParametersValueFileInfo DevTestLabParametersValueFileInfo(string fileName = default, BinaryData parametersValueInfo = default)
+        /// <returns> A new <see cref="Models.ParametersValueFileInfo"/> instance for mocking. </returns>
+        public static ParametersValueFileInfo ParametersValueFileInfo(string fileName = default, IDictionary<string, BinaryData> parametersValueInfo = default)
         {
-            return new DevTestLabParametersValueFileInfo(fileName, parametersValueInfo, default);
+            parametersValueInfo ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new ParametersValueFileInfo(fileName, parametersValueInfo ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="title"> The artifact's title. </param>
         /// <param name="description"> The artifact's description. </param>
         /// <param name="publisher"> The artifact's publisher. </param>
@@ -582,18 +611,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="targetOSType"> The artifact's target OS. </param>
         /// <param name="parameters"> The artifact's parameters. </param>
         /// <param name="createdOn"> The artifact's creation date. </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabArtifactData"/> instance for mocking. </returns>
-        public static DevTestLabArtifactData DevTestLabArtifactData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string title = default, string description = default, string publisher = default, string filePath = default, string icon = default, string targetOSType = default, BinaryData parameters = default, DateTimeOffset? createdOn = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.ArtifactData"/> instance for mocking. </returns>
+        public static ArtifactData ArtifactData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string description = default, string publisher = default, string filePath = default, string icon = default, string targetOSType = default, IReadOnlyDictionary<string, BinaryData> parameters = default, DateTimeOffset? createdOn = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabArtifactData(
+            return new ArtifactData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 title is null && description is null && publisher is null && filePath is null && icon is null && targetOSType is null && parameters is null && createdOn is null ? default : new ArtifactProperties(
                     title,
                     description,
@@ -601,83 +630,88 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     filePath,
                     icon,
                     targetOSType,
-                    parameters,
+                    parameters ?? new ChangeTrackingDictionary<string, BinaryData>(),
                     createdOn,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> Parameters for generating an ARM template for deploying artifacts. </summary>
-        /// <param name="vmName"> The resource name of the virtual machine. </param>
+        /// <param name="virtualMachineName"> The resource name of the virtual machine. </param>
         /// <param name="parameters"> The parameters of the ARM template. </param>
         /// <param name="location"> The location of the virtual machine. </param>
         /// <param name="fileUploadOptions"> Options for uploading the files for the artifact. UploadFilesAndGenerateSasTokens is the default value. </param>
-        /// <returns> A new <see cref="Models.DevTestLabArtifactGenerateArmTemplateContent"/> instance for mocking. </returns>
-        public static DevTestLabArtifactGenerateArmTemplateContent DevTestLabArtifactGenerateArmTemplateContent(string vmName = default, IEnumerable<DevTestLabParameter> parameters = default, AzureLocation? location = default, DevTestLabFileUploadOption? fileUploadOptions = default)
+        /// <returns> A new <see cref="Models.GenerateArmTemplateContent"/> instance for mocking. </returns>
+        public static GenerateArmTemplateContent GenerateArmTemplateContent(string virtualMachineName = default, IEnumerable<ParameterInfo> parameters = default, string location = default, FileUploadOptions? fileUploadOptions = default)
         {
-            parameters ??= new ChangeTrackingList<DevTestLabParameter>();
+            parameters ??= new ChangeTrackingList<ParameterInfo>();
 
-            return new DevTestLabArtifactGenerateArmTemplateContent(vmName, (parameters ?? new ChangeTrackingList<DevTestLabParameter>()).ToList(), location, fileUploadOptions, default);
+            return new GenerateArmTemplateContent(virtualMachineName, (parameters ?? new ChangeTrackingList<ParameterInfo>()).ToList(), location, fileUploadOptions, default);
         }
 
         /// <summary> Information about an artifact's parameter. </summary>
         /// <param name="name"> The name of the artifact parameter. </param>
         /// <param name="value"> The value of the artifact parameter. </param>
-        /// <returns> A new <see cref="Models.DevTestLabParameter"/> instance for mocking. </returns>
-        public static DevTestLabParameter DevTestLabParameter(string name = default, string value = default)
+        /// <returns> A new <see cref="Models.ParameterInfo"/> instance for mocking. </returns>
+        public static ParameterInfo ParameterInfo(string name = default, string value = default)
         {
-            return new DevTestLabParameter(name, value, default);
+            return new ParameterInfo(name, value, default);
         }
 
         /// <summary> Information about a generated ARM template. </summary>
         /// <param name="template"> The template's contents. </param>
         /// <param name="parameters"> The parameters of the ARM template. </param>
-        /// <returns> A new <see cref="Models.DevTestLabArmTemplateInfo"/> instance for mocking. </returns>
-        public static DevTestLabArmTemplateInfo DevTestLabArmTemplateInfo(BinaryData template = default, BinaryData parameters = default)
+        /// <returns> A new <see cref="Models.ArmTemplateInfo"/> instance for mocking. </returns>
+        public static ArmTemplateInfo ArmTemplateInfo(IDictionary<string, BinaryData> template = default, IDictionary<string, BinaryData> parameters = default)
         {
-            return new DevTestLabArmTemplateInfo(template, parameters, default);
+            template ??= new ChangeTrackingDictionary<string, BinaryData>();
+            parameters ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new ArmTemplateInfo(template ?? new ChangeTrackingDictionary<string, BinaryData>(), parameters ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="targetCost"> The target cost properties. </param>
         /// <param name="labCostDetails"> The lab cost details component of the cost data. </param>
         /// <param name="resourceCosts"> The resource cost component of the cost data. </param>
         /// <param name="currencyCode"> The currency code of the cost. </param>
-        /// <param name="startOn"> The start time of the cost data. </param>
-        /// <param name="endOn"> The end time of the cost data. </param>
+        /// <param name="startsOn"> The start time of the cost data. </param>
+        /// <param name="endsOn"> The end time of the cost data. </param>
         /// <param name="createdOn"> The creation date of the cost. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="estimatedLabCost"> The cost component of the cost item. </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabCostData"/> instance for mocking. </returns>
-        public static DevTestLabCostData DevTestLabCostData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabTargetCost targetCost = default, IEnumerable<DevTestLabCostDetails> labCostDetails = default, IEnumerable<DevTestLabResourceCost> resourceCosts = default, string currencyCode = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, DateTimeOffset? createdOn = default, string provisioningState = default, Guid? uniqueIdentifier = default, double? estimatedLabCost = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.LabCostData"/> instance for mocking. </returns>
+        public static LabCostData LabCostData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TargetCostProperties targetCost = default, IEnumerable<LabCostDetailsProperties> labCostDetails = default, IEnumerable<LabResourceCostProperties> resourceCosts = default, string currencyCode = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, DateTimeOffset? createdOn = default, string provisioningState = default, string uniqueIdentifier = default, double? estimatedLabCost = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabCostData(
+            return new LabCostData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                targetCost is null && estimatedLabCost is null && labCostDetails is null && resourceCosts is null && currencyCode is null && startOn is null && endOn is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new LabCostProperties(
+                targetCost is null && estimatedLabCost is null && labCostDetails is null && resourceCosts is null && currencyCode is null && startsOn is null && endsOn is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new LabCostProperties(
                     targetCost,
                     estimatedLabCost is null ? default : new LabCostSummaryProperties(estimatedLabCost, default),
-                    (labCostDetails ?? new ChangeTrackingList<DevTestLabCostDetails>()).ToList(),
-                    (resourceCosts ?? new ChangeTrackingList<DevTestLabResourceCost>()).ToList(),
+                    (labCostDetails ?? new ChangeTrackingList<LabCostDetailsProperties>()).ToList(),
+                    (resourceCosts ?? new ChangeTrackingList<LabResourceCostProperties>()).ToList(),
                     currencyCode,
-                    startOn,
-                    endOn,
+                    startsOn,
+                    endsOn,
                     createdOn,
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
@@ -685,20 +719,20 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="status"> Target cost status. </param>
         /// <param name="target"> Lab target cost. </param>
         /// <param name="costThresholds"> Cost thresholds. </param>
-        /// <param name="cycleStartOn"> Reporting cycle start date. </param>
-        /// <param name="cycleEndOn"> Reporting cycle end date. </param>
+        /// <param name="cycleStartsOn"> Reporting cycle start date. </param>
+        /// <param name="cycleEndsOn"> Reporting cycle end date. </param>
         /// <param name="cycleType"> Reporting cycle type. </param>
-        /// <returns> A new <see cref="Models.DevTestLabTargetCost"/> instance for mocking. </returns>
-        public static DevTestLabTargetCost DevTestLabTargetCost(DevTestLabTargetCostStatus? status = default, int? target = default, IEnumerable<DevTestLabCostThreshold> costThresholds = default, DateTimeOffset? cycleStartOn = default, DateTimeOffset? cycleEndOn = default, DevTestLabReportingCycleType? cycleType = default)
+        /// <returns> A new <see cref="Models.TargetCostProperties"/> instance for mocking. </returns>
+        public static TargetCostProperties TargetCostProperties(TargetCostStatus? status = default, int? target = default, IEnumerable<CostThresholdProperties> costThresholds = default, DateTimeOffset? cycleStartsOn = default, DateTimeOffset? cycleEndsOn = default, ReportingCycleType? cycleType = default)
         {
-            costThresholds ??= new ChangeTrackingList<DevTestLabCostThreshold>();
+            costThresholds ??= new ChangeTrackingList<CostThresholdProperties>();
 
-            return new DevTestLabTargetCost(
+            return new TargetCostProperties(
                 status,
                 target,
-                (costThresholds ?? new ChangeTrackingList<DevTestLabCostThreshold>()).ToList(),
-                cycleStartOn,
-                cycleEndOn,
+                (costThresholds ?? new ChangeTrackingList<CostThresholdProperties>()).ToList(),
+                cycleStartsOn,
+                cycleEndsOn,
                 cycleType,
                 default);
         }
@@ -708,10 +742,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="displayOnChart"> Indicates whether this threshold will be displayed on cost charts. </param>
         /// <param name="sendNotificationWhenExceeded"> Indicates whether notifications will be sent when this threshold is exceeded. </param>
         /// <param name="notificationSent"> Indicates the datetime when notifications were last sent for this threshold. </param>
-        /// <returns> A new <see cref="Models.DevTestLabCostThreshold"/> instance for mocking. </returns>
-        public static DevTestLabCostThreshold DevTestLabCostThreshold(string thresholdId = default, double? thresholdValue = default, DevTestLabCostThresholdStatus? displayOnChart = default, DevTestLabCostThresholdStatus? sendNotificationWhenExceeded = default, string notificationSent = default)
+        /// <returns> A new <see cref="Models.CostThresholdProperties"/> instance for mocking. </returns>
+        public static CostThresholdProperties CostThresholdProperties(string thresholdId = default, double? thresholdValue = default, CostThresholdStatus? displayOnChart = default, CostThresholdStatus? sendNotificationWhenExceeded = default, string notificationSent = default)
         {
-            return new DevTestLabCostThreshold(
+            return new CostThresholdProperties(
                 thresholdId,
                 thresholdValue is null ? default : new PercentageCostThresholdProperties(thresholdValue, default),
                 displayOnChart,
@@ -721,18 +755,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The properties of a lab cost item. </summary>
-        /// <param name="on"> The date of the cost item. </param>
+        /// <param name="date"> The date of the cost item. </param>
         /// <param name="cost"> The cost component of the cost item. </param>
         /// <param name="costType"> The type of the cost. </param>
-        /// <returns> A new <see cref="Models.DevTestLabCostDetails"/> instance for mocking. </returns>
-        public static DevTestLabCostDetails DevTestLabCostDetails(DateTimeOffset? @on = default, double? cost = default, DevTestLabCostType? costType = default)
+        /// <returns> A new <see cref="Models.LabCostDetailsProperties"/> instance for mocking. </returns>
+        public static LabCostDetailsProperties LabCostDetailsProperties(DateTimeOffset? date = default, double? cost = default, CostType? costType = default)
         {
-            return new DevTestLabCostDetails(@on, cost, costType, default);
+            return new LabCostDetailsProperties(date, cost, costType, default);
         }
 
         /// <summary> The properties of a resource cost item. </summary>
-        /// <param name="resourceName"> The name of the resource. </param>
-        /// <param name="resourceUniqueId"> The unique identifier of the resource. </param>
+        /// <param name="resourcename"> The name of the resource. </param>
+        /// <param name="resourceUId"> The unique identifier of the resource. </param>
         /// <param name="resourceCost"> The cost component of the resource cost item. </param>
         /// <param name="resourceType"> The logical resource type (ex. virtualmachine, storageaccount). </param>
         /// <param name="resourceOwner"> The owner of the resource (ex. janedoe@microsoft.com). </param>
@@ -740,12 +774,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="resourceStatus"> The status of the resource (ex. Active). </param>
         /// <param name="resourceId"> The ID of the resource. </param>
         /// <param name="externalResourceId"> The ID of the external resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabResourceCost"/> instance for mocking. </returns>
-        public static DevTestLabResourceCost DevTestLabResourceCost(string resourceName = default, string resourceUniqueId = default, double? resourceCost = default, string resourceType = default, string resourceOwner = default, string resourcePricingTier = default, string resourceStatus = default, string resourceId = default, string externalResourceId = default)
+        /// <returns> A new <see cref="Models.LabResourceCostProperties"/> instance for mocking. </returns>
+        public static LabResourceCostProperties LabResourceCostProperties(string resourcename = default, string resourceUId = default, double? resourceCost = default, string resourceType = default, string resourceOwner = default, string resourcePricingTier = default, string resourceStatus = default, string resourceId = default, string externalResourceId = default)
         {
-            return new DevTestLabResourceCost(
-                resourceName,
-                resourceUniqueId,
+            return new LabResourceCostProperties(
+                resourcename,
+                resourceUId,
                 resourceCost,
                 resourceType,
                 resourceOwner,
@@ -760,8 +794,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="vm"> The virtual machine from which the image is to be created. </param>
         /// <param name="vhd"> The VHD from which the image is to be created. </param>
         /// <param name="description"> The description of the custom image. </param>
@@ -774,18 +806,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="isPlanAuthorized"> Whether or not the custom images underlying offer/plan has been enabled for programmatic deployment. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabCustomImageData"/> instance for mocking. </returns>
-        public static DevTestLabCustomImageData DevTestLabCustomImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabCustomImageVm vm = default, DevTestLabCustomImageVhd vhd = default, string description = default, string author = default, DateTimeOffset? createdOn = default, string managedImageId = default, string managedSnapshotId = default, IEnumerable<DevTestLabDataDiskStorageTypeInfo> dataDiskStorageInfo = default, DevTestLabCustomImagePlan customImagePlan = default, bool? isPlanAuthorized = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.CustomImageData"/> instance for mocking. </returns>
+        public static CustomImageData CustomImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CustomImagePropertiesFromVm vm = default, CustomImagePropertiesCustom vhd = default, string description = default, string author = default, DateTimeOffset? createdOn = default, string managedImageId = default, string managedSnapshotId = default, IEnumerable<DataDiskStorageTypeInfo> dataDiskStorageInfo = default, CustomImagePropertiesFromPlan customImagePlan = default, bool? isPlanAuthorized = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabCustomImageData(
+            return new CustomImageData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 vm is null && vhd is null && description is null && author is null && createdOn is null && managedImageId is null && managedSnapshotId is null && dataDiskStorageInfo is null && customImagePlan is null && isPlanAuthorized is null && provisioningState is null && uniqueIdentifier is null ? default : new CustomImageProperties(
                     vm,
                     vhd,
@@ -794,69 +826,69 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     createdOn,
                     managedImageId,
                     managedSnapshotId,
-                    (dataDiskStorageInfo ?? new ChangeTrackingList<DevTestLabDataDiskStorageTypeInfo>()).ToList(),
+                    (dataDiskStorageInfo ?? new ChangeTrackingList<DataDiskStorageTypeInfo>()).ToList(),
                     customImagePlan,
                     isPlanAuthorized,
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <param name="sourceVmId"> The source vm identifier. </param>
         /// <param name="windowsOSState"> The state of the Windows OS (i.e. NonSysprepped, SysprepRequested, SysprepApplied). </param>
         /// <param name="linuxOSState"> The state of the Linux OS (i.e. NonDeprovisioned, DeprovisionRequested, DeprovisionApplied). </param>
-        /// <returns> A new <see cref="Models.DevTestLabCustomImageVm"/> instance for mocking. </returns>
-        public static DevTestLabCustomImageVm DevTestLabCustomImageVm(string sourceVmId = default, WindowsOSState? windowsOSState = default, DevTestLabLinuxOSState? linuxOSState = default)
+        /// <returns> A new <see cref="Models.CustomImagePropertiesFromVm"/> instance for mocking. </returns>
+        public static CustomImagePropertiesFromVm CustomImagePropertiesFromVm(string sourceVmId = default, WindowsOSState? windowsOSState = default, LinuxOSState? linuxOSState = default)
         {
-            return new DevTestLabCustomImageVm(sourceVmId, windowsOSState is null ? default : new DevTestLabWindowsOSInfo(windowsOSState, default), linuxOSState is null ? default : new DevTestLabLinuxOSInfo(linuxOSState, default), default);
+            return new CustomImagePropertiesFromVm(sourceVmId, windowsOSState is null ? default : new WindowsOSInfo(windowsOSState, default), linuxOSState is null ? default : new LinuxOSInfo(linuxOSState, default), default);
         }
 
         /// <summary> Properties for creating a custom image from a VHD. </summary>
         /// <param name="imageName"> The image name. </param>
-        /// <param name="isSysPrepEnabled"> Indicates whether sysprep has been run on the VHD. </param>
+        /// <param name="sysPrep"> Indicates whether sysprep has been run on the VHD. </param>
         /// <param name="osType"> The OS type of the custom image (i.e. Windows, Linux). </param>
-        /// <returns> A new <see cref="Models.DevTestLabCustomImageVhd"/> instance for mocking. </returns>
-        public static DevTestLabCustomImageVhd DevTestLabCustomImageVhd(string imageName = default, bool? isSysPrepEnabled = default, DevTestLabCustomImageOSType osType = default)
+        /// <returns> A new <see cref="Models.CustomImagePropertiesCustom"/> instance for mocking. </returns>
+        public static CustomImagePropertiesCustom CustomImagePropertiesCustom(string imageName = default, bool? sysPrep = default, CustomImageOSType osType = default)
         {
-            return new DevTestLabCustomImageVhd(imageName, isSysPrepEnabled, osType, default);
+            return new CustomImagePropertiesCustom(imageName, sysPrep, osType, default);
         }
 
         /// <summary> Storage information about the data disks present in the custom image. </summary>
         /// <param name="lun"> Disk Lun. </param>
         /// <param name="storageType"> Disk Storage Type. </param>
-        /// <returns> A new <see cref="Models.DevTestLabDataDiskStorageTypeInfo"/> instance for mocking. </returns>
-        public static DevTestLabDataDiskStorageTypeInfo DevTestLabDataDiskStorageTypeInfo(string lun = default, DevTestLabStorageType? storageType = default)
+        /// <returns> A new <see cref="Models.DataDiskStorageTypeInfo"/> instance for mocking. </returns>
+        public static DataDiskStorageTypeInfo DataDiskStorageTypeInfo(string lun = default, StorageType? storageType = default)
         {
-            return new DevTestLabDataDiskStorageTypeInfo(lun, storageType, default);
+            return new DataDiskStorageTypeInfo(lun, storageType, default);
         }
 
         /// <summary> Properties for plan on a custom image. </summary>
         /// <param name="id"> The id of the plan, equivalent to name of the plan. </param>
         /// <param name="publisher"> The publisher for the plan from the marketplace image the custom image is derived from. </param>
         /// <param name="offer"> The offer for the plan from the marketplace image the custom image is derived from. </param>
-        /// <returns> A new <see cref="Models.DevTestLabCustomImagePlan"/> instance for mocking. </returns>
-        public static DevTestLabCustomImagePlan DevTestLabCustomImagePlan(string id = default, string publisher = default, string offer = default)
+        /// <returns> A new <see cref="Models.CustomImagePropertiesFromPlan"/> instance for mocking. </returns>
+        public static CustomImagePropertiesFromPlan CustomImagePropertiesFromPlan(string id = default, string publisher = default, string offer = default)
         {
-            return new DevTestLabCustomImagePlan(id, publisher, offer, default);
+            return new CustomImagePropertiesFromPlan(id, publisher, offer, default);
         }
 
         /// <summary> A custom image. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabCustomImagePatch"/> instance for mocking. </returns>
-        public static DevTestLabCustomImagePatch DevTestLabCustomImagePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.CustomImagePatch"/> instance for mocking. </returns>
+        public static CustomImagePatch CustomImagePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabCustomImagePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new CustomImagePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="description"> The description of the formula. </param>
         /// <param name="author"> The author of the formula. </param>
         /// <param name="osType"> The OS type of the formula. </param>
@@ -865,18 +897,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="labVmId"> The identifier of the VM from which a formula is to be created. </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabFormulaData"/> instance for mocking. </returns>
-        public static DevTestLabFormulaData DevTestLabFormulaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string description = default, string author = default, string osType = default, DateTimeOffset? createdOn = default, DevTestLabVmCreationContent formulaContent = default, string provisioningState = default, Guid? uniqueIdentifier = default, string labVmId = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.FormulaData"/> instance for mocking. </returns>
+        public static FormulaData FormulaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string author = default, string osType = default, DateTimeOffset? createdOn = default, LabVirtualMachineCreationParameter formulaContent = default, string provisioningState = default, string uniqueIdentifier = default, string labVmId = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabFormulaData(
+            return new FormulaData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 description is null && author is null && osType is null && createdOn is null && formulaContent is null && labVmId is null && provisioningState is null && uniqueIdentifier is null ? default : new FormulaProperties(
                     description,
                     author,
@@ -887,55 +919,57 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> A formula for creating a VM, specifying an image base and other parameters. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabFormulaPatch"/> instance for mocking. </returns>
-        public static DevTestLabFormulaPatch DevTestLabFormulaPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.FormulaPatch"/> instance for mocking. </returns>
+        public static FormulaPatch FormulaPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabFormulaPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new FormulaPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="author"> The author of the gallery image. </param>
         /// <param name="createdOn"> The creation date of the gallery image. </param>
         /// <param name="description"> The description of the gallery image. </param>
         /// <param name="imageReference"> The image reference of the gallery image. </param>
         /// <param name="icon"> The icon of the gallery image. </param>
-        /// <param name="isEnabled"> Indicates whether this gallery image is enabled. </param>
+        /// <param name="enabled"> Indicates whether this gallery image is enabled. </param>
         /// <param name="planId"> The third party plan that applies to this image. </param>
         /// <param name="isPlanAuthorized"> Indicates if the plan has been authorized for programmatic deployment. </param>
-        /// <returns> A new <see cref="Models.DevTestLabGalleryImage"/> instance for mocking. </returns>
-        public static DevTestLabGalleryImage DevTestLabGalleryImage(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string author = default, DateTimeOffset? createdOn = default, string description = default, DevTestLabGalleryImageReference imageReference = default, string icon = default, bool? isEnabled = default, string planId = default, bool? isPlanAuthorized = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="Models.GalleryImage"/> instance for mocking. </returns>
+        public static GalleryImage GalleryImage(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string author = default, DateTimeOffset? createdOn = default, string description = default, GalleryImageReference imageReference = default, string icon = default, bool? enabled = default, string planId = default, bool? isPlanAuthorized = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabGalleryImage(
+            return new GalleryImage(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                author is null && createdOn is null && description is null && imageReference is null && icon is null && isEnabled is null && planId is null && isPlanAuthorized is null ? default : new GalleryImageProperties(
+                author is null && createdOn is null && description is null && imageReference is null && icon is null && enabled is null && planId is null && isPlanAuthorized is null ? default : new GalleryImageProperties(
                     author,
                     createdOn,
                     description,
                     imageReference,
                     icon,
-                    isEnabled,
+                    enabled,
                     planId,
                     isPlanAuthorized,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
@@ -943,8 +977,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="webHookUri"> The webhook URL to send notifications to. </param>
         /// <param name="emailRecipient"> The email recipient to send notifications to (can be a list of semi-colon separated email addresses). </param>
         /// <param name="notificationLocale"> The locale to use when sending a notification (fallback for unsupported languages is EN). </param>
@@ -953,64 +985,64 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="createdOn"> The creation date of the notification channel. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabNotificationChannelData"/> instance for mocking. </returns>
-        public static DevTestLabNotificationChannelData DevTestLabNotificationChannelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, Uri webHookUri = default, string emailRecipient = default, string notificationLocale = default, string description = default, IEnumerable<DevTestLabNotificationChannelEvent> events = default, DateTimeOffset? createdOn = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.NotificationChannelData"/> instance for mocking. </returns>
+        public static NotificationChannelData NotificationChannelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string webHookUri = default, string emailRecipient = default, string notificationLocale = default, string description = default, IEnumerable<Event> events = default, DateTimeOffset? createdOn = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabNotificationChannelData(
+            return new NotificationChannelData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 webHookUri is null && emailRecipient is null && notificationLocale is null && description is null && events is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new NotificationChannelProperties(
                     webHookUri,
                     emailRecipient,
                     notificationLocale,
                     description,
-                    (events ?? new ChangeTrackingList<DevTestLabNotificationChannelEvent>()).ToList(),
+                    (events ?? new ChangeTrackingList<Event>()).ToList(),
                     createdOn,
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> An event to be notified for. </summary>
         /// <param name="eventName"> The event type for which this notification is enabled (i.e. AutoShutdown, Cost). </param>
-        /// <returns> A new <see cref="Models.DevTestLabNotificationChannelEvent"/> instance for mocking. </returns>
-        public static DevTestLabNotificationChannelEvent DevTestLabNotificationChannelEvent(DevTestLabNotificationChannelEventType? eventName = default)
+        /// <returns> A new <see cref="Models.Event"/> instance for mocking. </returns>
+        public static Event Event(NotificationChannelEventType? eventName = default)
         {
-            return new DevTestLabNotificationChannelEvent(eventName, default);
+            return new Event(eventName, default);
         }
 
         /// <summary> A notification. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabNotificationChannelPatch"/> instance for mocking. </returns>
-        public static DevTestLabNotificationChannelPatch DevTestLabNotificationChannelPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.NotificationChannelPatch"/> instance for mocking. </returns>
+        public static NotificationChannelPatch NotificationChannelPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabNotificationChannelPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new NotificationChannelPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Properties for generating a Notification. </summary>
         /// <param name="eventName"> The type of event (i.e. AutoShutdown, Cost). </param>
         /// <param name="jsonPayload"> Properties for the notification in json format. </param>
-        /// <returns> A new <see cref="Models.DevTestLabNotificationChannelNotifyContent"/> instance for mocking. </returns>
-        public static DevTestLabNotificationChannelNotifyContent DevTestLabNotificationChannelNotifyContent(DevTestLabNotificationChannelEventType? eventName = default, string jsonPayload = default)
+        /// <returns> A new <see cref="Models.NotifyParameters"/> instance for mocking. </returns>
+        public static NotifyParameters NotifyParameters(NotificationChannelEventType? eventName = default, string jsonPayload = default)
         {
-            return new DevTestLabNotificationChannelNotifyContent(eventName, jsonPayload, default);
+            return new NotifyParameters(eventName, jsonPayload, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="description"> The description of the policy. </param>
         /// <param name="status"> The status of the policy. </param>
         /// <param name="factName"> The fact name of the policy (e.g. LabVmCount, LabVmSize, MaxVmsAllowedPerLab, etc. </param>
@@ -1020,18 +1052,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="createdOn"> The creation date of the policy. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabPolicyData"/> instance for mocking. </returns>
-        public static DevTestLabPolicyData DevTestLabPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string description = default, DevTestLabPolicyStatus? status = default, DevTestLabPolicyFactName? factName = default, string factData = default, string threshold = default, DevTestLabPolicyEvaluatorType? evaluatorType = default, DateTimeOffset? createdOn = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> The tags of the resource. </param>
+        /// <param name="location"> The location of the resource. </param>
+        /// <returns> A new <see cref="DevTestLabs.PolicyData"/> instance for mocking. </returns>
+        public static PolicyData PolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, PolicyStatus? status = default, PolicyFactName? factName = default, string factData = default, string threshold = default, PolicyEvaluatorType? evaluatorType = default, DateTimeOffset? createdOn = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabPolicyData(
+            return new PolicyData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 description is null && status is null && factName is null && factData is null && threshold is null && evaluatorType is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new PolicyProperties(
                     description,
                     status,
@@ -1043,27 +1075,29 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> A Policy. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabPolicyPatch"/> instance for mocking. </returns>
-        public static DevTestLabPolicyPatch DevTestLabPolicyPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.PolicyPatch"/> instance for mocking. </returns>
+        public static PolicyPatch PolicyPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabPolicyPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new PolicyPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Request body for evaluating a policy set. </summary>
         /// <param name="policies"> Policies to evaluate. </param>
-        /// <returns> A new <see cref="Models.DevTestLabEvaluatePoliciesContent"/> instance for mocking. </returns>
-        public static DevTestLabEvaluatePoliciesContent DevTestLabEvaluatePoliciesContent(IEnumerable<DevTestLabEvaluatePolicy> policies = default)
+        /// <returns> A new <see cref="Models.EvaluatePoliciesContent"/> instance for mocking. </returns>
+        public static EvaluatePoliciesContent EvaluatePoliciesContent(IEnumerable<EvaluatePoliciesProperties> policies = default)
         {
-            policies ??= new ChangeTrackingList<DevTestLabEvaluatePolicy>();
+            policies ??= new ChangeTrackingList<EvaluatePoliciesProperties>();
 
-            return new DevTestLabEvaluatePoliciesContent((policies ?? new ChangeTrackingList<DevTestLabEvaluatePolicy>()).ToList(), default);
+            return new EvaluatePoliciesContent((policies ?? new ChangeTrackingList<EvaluatePoliciesProperties>()).ToList(), default);
         }
 
         /// <summary> Properties for evaluating a policy set. </summary>
@@ -1071,40 +1105,40 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="factData"> The fact data. </param>
         /// <param name="valueOffset"> The value offset. </param>
         /// <param name="userObjectId"> The user for which policies will be evaluated. </param>
-        /// <returns> A new <see cref="Models.DevTestLabEvaluatePolicy"/> instance for mocking. </returns>
-        public static DevTestLabEvaluatePolicy DevTestLabEvaluatePolicy(string factName = default, string factData = default, string valueOffset = default, string userObjectId = default)
+        /// <returns> A new <see cref="Models.EvaluatePoliciesProperties"/> instance for mocking. </returns>
+        public static EvaluatePoliciesProperties EvaluatePoliciesProperties(string factName = default, string factData = default, string valueOffset = default, string userObjectId = default)
         {
-            return new DevTestLabEvaluatePolicy(factName, factData, valueOffset, userObjectId, default);
+            return new EvaluatePoliciesProperties(factName, factData, valueOffset, userObjectId, default);
         }
 
         /// <summary> Response body for evaluating a policy set. </summary>
         /// <param name="results"> Results of evaluating a policy set. </param>
-        /// <returns> A new <see cref="Models.DevTestLabEvaluatePoliciesResult"/> instance for mocking. </returns>
-        public static DevTestLabEvaluatePoliciesResult DevTestLabEvaluatePoliciesResult(IEnumerable<DevTestLabPolicySetResult> results = default)
+        /// <returns> A new <see cref="Models.EvaluatePoliciesResult"/> instance for mocking. </returns>
+        public static EvaluatePoliciesResult EvaluatePoliciesResult(IEnumerable<PolicySetResult> results = default)
         {
-            results ??= new ChangeTrackingList<DevTestLabPolicySetResult>();
+            results ??= new ChangeTrackingList<PolicySetResult>();
 
-            return new DevTestLabEvaluatePoliciesResult((results ?? new ChangeTrackingList<DevTestLabPolicySetResult>()).ToList(), default);
+            return new EvaluatePoliciesResult((results ?? new ChangeTrackingList<PolicySetResult>()).ToList(), default);
         }
 
         /// <summary> Result of a policy set evaluation. </summary>
         /// <param name="hasError"> A value indicating whether this policy set evaluation has discovered violations. </param>
         /// <param name="policyViolations"> The list of policy violations. </param>
-        /// <returns> A new <see cref="Models.DevTestLabPolicySetResult"/> instance for mocking. </returns>
-        public static DevTestLabPolicySetResult DevTestLabPolicySetResult(bool? hasError = default, IEnumerable<DevTestLabPolicyViolation> policyViolations = default)
+        /// <returns> A new <see cref="Models.PolicySetResult"/> instance for mocking. </returns>
+        public static PolicySetResult PolicySetResult(bool? hasError = default, IEnumerable<PolicyViolation> policyViolations = default)
         {
-            policyViolations ??= new ChangeTrackingList<DevTestLabPolicyViolation>();
+            policyViolations ??= new ChangeTrackingList<PolicyViolation>();
 
-            return new DevTestLabPolicySetResult(hasError, (policyViolations ?? new ChangeTrackingList<DevTestLabPolicyViolation>()).ToList(), default);
+            return new PolicySetResult(hasError, (policyViolations ?? new ChangeTrackingList<PolicyViolation>()).ToList(), default);
         }
 
         /// <summary> Policy violation. </summary>
         /// <param name="code"> The code of the policy violation. </param>
         /// <param name="message"> The message of the policy violation. </param>
-        /// <returns> A new <see cref="Models.DevTestLabPolicyViolation"/> instance for mocking. </returns>
-        public static DevTestLabPolicyViolation DevTestLabPolicyViolation(string code = default, string message = default)
+        /// <returns> A new <see cref="Models.PolicyViolation"/> instance for mocking. </returns>
+        public static PolicyViolation PolicyViolation(string code = default, string message = default)
         {
-            return new DevTestLabPolicyViolation(code, message, default);
+            return new PolicyViolation(code, message, default);
         }
 
         /// <summary> A container for a managed identity to execute DevTest lab services. </summary>
@@ -1115,12 +1149,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The identity of the resource. </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabServiceRunnerData"/> instance for mocking. </returns>
-        public static DevTestLabServiceRunnerData DevTestLabServiceRunnerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabManagedIdentity identity = default)
+        /// <returns> A new <see cref="DevTestLabs.ServiceRunnerData"/> instance for mocking. </returns>
+        public static ServiceRunnerData ServiceRunnerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, string location = default, IdentityProperties identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabServiceRunnerData(
+            return new ServiceRunnerData(
                 id,
                 name,
                 resourceType,
@@ -1132,39 +1166,37 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> Properties of a managed identity. </summary>
-        /// <param name="managedIdentityType"> Managed identity. </param>
+        /// <param name="type"> Managed identity. </param>
         /// <param name="principalId"> The principal id of resource identity. </param>
         /// <param name="tenantId"> The tenant identifier of resource. </param>
         /// <param name="clientSecretUri"> The client secret URL of the identity. </param>
-        /// <returns> A new <see cref="Models.DevTestLabManagedIdentity"/> instance for mocking. </returns>
-        public static DevTestLabManagedIdentity DevTestLabManagedIdentity(ManagedServiceIdentityType managedIdentityType = default, Guid? principalId = default, Guid? tenantId = default, Uri clientSecretUri = default)
+        /// <returns> A new <see cref="Models.IdentityProperties"/> instance for mocking. </returns>
+        public static IdentityProperties IdentityProperties(ManagedIdentityType? @type = default, string principalId = default, string tenantId = default, string clientSecretUri = default)
         {
-            return new DevTestLabManagedIdentity(managedIdentityType, principalId, tenantId, clientSecretUri, default);
+            return new IdentityProperties(@type, principalId, tenantId, clientSecretUri, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The identity of the user. </param>
         /// <param name="secretStore"> The secret store of the user. </param>
         /// <param name="createdOn"> The creation date of the user profile. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabUserData"/> instance for mocking. </returns>
-        public static DevTestLabUserData DevTestLabUserData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabUserIdentity identity = default, DevTestLabUserSecretStore secretStore = default, DateTimeOffset? createdOn = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.UserData"/> instance for mocking. </returns>
+        public static UserData UserData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, UserIdentity identity = default, UserSecretStore secretStore = default, DateTimeOffset? createdOn = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabUserData(
+            return new UserData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 identity is null && secretStore is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new UserProperties(
                     identity,
                     secretStore,
@@ -1172,6 +1204,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
@@ -1181,10 +1215,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="tenantId"> Set to the tenant ID of the client JWT making the request. </param>
         /// <param name="objectId"> Set to the object Id of the client JWT making the request. Not all users have object Id. For CSP (reseller) scenarios for example, object Id is not available. </param>
         /// <param name="appId"> Set to the app Id of the client JWT making the request. </param>
-        /// <returns> A new <see cref="Models.DevTestLabUserIdentity"/> instance for mocking. </returns>
-        public static DevTestLabUserIdentity DevTestLabUserIdentity(string principalName = default, string principalId = default, Guid? tenantId = default, string objectId = default, string appId = default)
+        /// <returns> A new <see cref="Models.UserIdentity"/> instance for mocking. </returns>
+        public static UserIdentity UserIdentity(string principalName = default, string principalId = default, string tenantId = default, string objectId = default, string appId = default)
         {
-            return new DevTestLabUserIdentity(
+            return new UserIdentity(
                 principalName,
                 principalId,
                 tenantId,
@@ -1196,28 +1230,26 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Properties of a user's secret store. </summary>
         /// <param name="keyVaultUri"> The URI of the user's Key vault. </param>
         /// <param name="keyVaultId"> The ID of the user's Key vault. </param>
-        /// <returns> A new <see cref="Models.DevTestLabUserSecretStore"/> instance for mocking. </returns>
-        public static DevTestLabUserSecretStore DevTestLabUserSecretStore(Uri keyVaultUri = default, ResourceIdentifier keyVaultId = default)
+        /// <returns> A new <see cref="Models.UserSecretStore"/> instance for mocking. </returns>
+        public static UserSecretStore UserSecretStore(string keyVaultUri = default, string keyVaultId = default)
         {
-            return new DevTestLabUserSecretStore(keyVaultUri, keyVaultId, default);
+            return new UserSecretStore(keyVaultUri, keyVaultId, default);
         }
 
         /// <summary> Profile of a lab user. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabUserPatch"/> instance for mocking. </returns>
-        public static DevTestLabUserPatch DevTestLabUserPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.UserPatch"/> instance for mocking. </returns>
+        public static UserPatch UserPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabUserPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new UserPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="diskType"> The storage type for the disk (i.e. Standard, Premium). </param>
         /// <param name="diskSizeGiB"> The size of the disk in Gibibytes. </param>
         /// <param name="leasedByLabVmId"> The resource ID of the VM to which this disk is leased. </param>
@@ -1229,18 +1261,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="managedDiskId"> When backed by managed disk, this is the ID of the compute disk resource. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabDiskData"/> instance for mocking. </returns>
-        public static DevTestLabDiskData DevTestLabDiskData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabStorageType? diskType = default, int? diskSizeGiB = default, ResourceIdentifier leasedByLabVmId = default, string diskBlobName = default, Uri diskUri = default, string storageAccountId = default, DateTimeOffset? createdOn = default, string hostCaching = default, ResourceIdentifier managedDiskId = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.DiskData"/> instance for mocking. </returns>
+        public static DiskData DiskData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StorageType? diskType = default, int? diskSizeGiB = default, string leasedByLabVmId = default, string diskBlobName = default, string diskUri = default, string storageAccountId = default, DateTimeOffset? createdOn = default, string hostCaching = default, string managedDiskId = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabDiskData(
+            return new DiskData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 diskType is null && diskSizeGiB is null && leasedByLabVmId is null && diskBlobName is null && diskUri is null && storageAccountId is null && createdOn is null && hostCaching is null && managedDiskId is null && provisioningState is null && uniqueIdentifier is null ? default : new DiskProperties(
                     diskType,
                     diskSizeGiB,
@@ -1254,59 +1286,59 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> A Disk. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabDiskPatch"/> instance for mocking. </returns>
-        public static DevTestLabDiskPatch DevTestLabDiskPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.DiskPatch"/> instance for mocking. </returns>
+        public static DiskPatch DiskPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabDiskPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new DiskPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Properties of the disk to attach. </summary>
         /// <param name="leasedByLabVmId"> The resource ID of the Lab virtual machine to which the disk is attached. </param>
-        /// <returns> A new <see cref="Models.DevTestLabDiskAttachContent"/> instance for mocking. </returns>
-        public static DevTestLabDiskAttachContent DevTestLabDiskAttachContent(ResourceIdentifier leasedByLabVmId = default)
+        /// <returns> A new <see cref="Models.AttachDiskProperties"/> instance for mocking. </returns>
+        public static AttachDiskProperties AttachDiskProperties(string leasedByLabVmId = default)
         {
-            return new DevTestLabDiskAttachContent(leasedByLabVmId, default);
+            return new AttachDiskProperties(leasedByLabVmId, default);
         }
 
         /// <summary> Properties of the disk to detach. </summary>
         /// <param name="leasedByLabVmId"> The resource ID of the Lab VM to which the disk is attached. </param>
-        /// <returns> A new <see cref="Models.DevTestLabDiskDetachContent"/> instance for mocking. </returns>
-        public static DevTestLabDiskDetachContent DevTestLabDiskDetachContent(ResourceIdentifier leasedByLabVmId = default)
+        /// <returns> A new <see cref="Models.DetachDiskProperties"/> instance for mocking. </returns>
+        public static DetachDiskProperties DetachDiskProperties(string leasedByLabVmId = default)
         {
-            return new DevTestLabDiskDetachContent(leasedByLabVmId, default);
+            return new DetachDiskProperties(leasedByLabVmId, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="deploymentProperties"> The deployment properties of the environment. </param>
         /// <param name="armTemplateDisplayName"> The display name of the Azure Resource Manager template that produced the environment. </param>
         /// <param name="resourceGroupId"> The identifier of the resource group containing the environment's resources. </param>
         /// <param name="createdByUser"> The creator of the environment. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabEnvironmentData"/> instance for mocking. </returns>
-        public static DevTestLabEnvironmentData DevTestLabEnvironmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabEnvironmentDeployment deploymentProperties = default, string armTemplateDisplayName = default, string resourceGroupId = default, string createdByUser = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.DtlEnvironmentData"/> instance for mocking. </returns>
+        public static DtlEnvironmentData DtlEnvironmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EnvironmentDeploymentProperties deploymentProperties = default, string armTemplateDisplayName = default, string resourceGroupId = default, string createdByUser = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabEnvironmentData(
+            return new DtlEnvironmentData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 deploymentProperties is null && armTemplateDisplayName is null && resourceGroupId is null && createdByUser is null && provisioningState is null && uniqueIdentifier is null ? default : new EnvironmentProperties(
                     deploymentProperties,
                     armTemplateDisplayName,
@@ -1315,97 +1347,97 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
         /// <summary> Properties of an environment deployment. </summary>
         /// <param name="armTemplateId"> The Azure Resource Manager template's identifier. </param>
         /// <param name="parameters"> The parameters of the Azure Resource Manager template. </param>
-        /// <returns> A new <see cref="Models.DevTestLabEnvironmentDeployment"/> instance for mocking. </returns>
-        public static DevTestLabEnvironmentDeployment DevTestLabEnvironmentDeployment(ResourceIdentifier armTemplateId = default, IEnumerable<DevTestLabArmTemplateParameter> parameters = default)
+        /// <returns> A new <see cref="Models.EnvironmentDeploymentProperties"/> instance for mocking. </returns>
+        public static EnvironmentDeploymentProperties EnvironmentDeploymentProperties(string armTemplateId = default, IEnumerable<ArmTemplateParameterProperties> parameters = default)
         {
-            parameters ??= new ChangeTrackingList<DevTestLabArmTemplateParameter>();
+            parameters ??= new ChangeTrackingList<ArmTemplateParameterProperties>();
 
-            return new DevTestLabEnvironmentDeployment(armTemplateId, (parameters ?? new ChangeTrackingList<DevTestLabArmTemplateParameter>()).ToList(), default);
+            return new EnvironmentDeploymentProperties(armTemplateId, (parameters ?? new ChangeTrackingList<ArmTemplateParameterProperties>()).ToList(), default);
         }
 
         /// <summary> Properties of an Azure Resource Manager template parameter. </summary>
         /// <param name="name"> The name of the template parameter. </param>
         /// <param name="value"> The value of the template parameter. </param>
-        /// <returns> A new <see cref="Models.DevTestLabArmTemplateParameter"/> instance for mocking. </returns>
-        public static DevTestLabArmTemplateParameter DevTestLabArmTemplateParameter(string name = default, string value = default)
+        /// <returns> A new <see cref="Models.ArmTemplateParameterProperties"/> instance for mocking. </returns>
+        public static ArmTemplateParameterProperties ArmTemplateParameterProperties(string name = default, string value = default)
         {
-            return new DevTestLabArmTemplateParameter(name, value, default);
+            return new ArmTemplateParameterProperties(name, value, default);
         }
 
         /// <summary> An environment, which is essentially an ARM template deployment. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabEnvironmentPatch"/> instance for mocking. </returns>
-        public static DevTestLabEnvironmentPatch DevTestLabEnvironmentPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.DtlEnvironmentPatch"/> instance for mocking. </returns>
+        public static DtlEnvironmentPatch DtlEnvironmentPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabEnvironmentPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new DtlEnvironmentPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="value"> The value of the secret for secret creation. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabSecretData"/> instance for mocking. </returns>
-        public static DevTestLabSecretData DevTestLabSecretData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string value = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.SecretData"/> instance for mocking. </returns>
+        public static SecretData SecretData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string value = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabSecretData(
+            return new SecretData(
                 id,
                 name,
                 resourceType,
                 systemData,
+                value is null && provisioningState is null && uniqueIdentifier is null ? default : new SecretProperties(value, provisioningState, uniqueIdentifier, default),
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                value is null && provisioningState is null && uniqueIdentifier is null ? default : new SecretProperties(value, provisioningState, uniqueIdentifier, default),
                 default);
         }
 
         /// <summary> A secret. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabSecretPatch"/> instance for mocking. </returns>
-        public static DevTestLabSecretPatch DevTestLabSecretPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.SecretPatch"/> instance for mocking. </returns>
+        public static SecretPatch SecretPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabSecretPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new SecretPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="externalServiceFabricId"> The backing service fabric resource's id. </param>
         /// <param name="environmentId"> The resource id of the environment under which the service fabric resource is present. </param>
         /// <param name="applicableSchedule"> The applicable schedule for the virtual machine. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabServiceFabricData"/> instance for mocking. </returns>
-        public static DevTestLabServiceFabricData DevTestLabServiceFabricData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string externalServiceFabricId = default, string environmentId = default, DevTestLabApplicableSchedule applicableSchedule = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.ServiceFabricData"/> instance for mocking. </returns>
+        public static ServiceFabricData ServiceFabricData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string externalServiceFabricId = default, string environmentId = default, ApplicableSchedule applicableSchedule = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabServiceFabricData(
+            return new ServiceFabricData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 externalServiceFabricId is null && environmentId is null && applicableSchedule is null && provisioningState is null && uniqueIdentifier is null ? default : new ServiceFabricProperties(
                     externalServiceFabricId,
                     environmentId,
@@ -1413,6 +1445,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
@@ -1420,42 +1454,40 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="location"> The location of the resource. </param>
+        /// <param name="tags"> The tags of the resource. </param>
         /// <param name="labVmsShutdown"> The auto-shutdown schedule, if one has been set at the lab or lab resource level. </param>
         /// <param name="labVmsStartup"> The auto-startup schedule, if one has been set at the lab or lab resource level. </param>
-        /// <returns> A new <see cref="Models.DevTestLabApplicableSchedule"/> instance for mocking. </returns>
-        public static DevTestLabApplicableSchedule DevTestLabApplicableSchedule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabScheduleData labVmsShutdown = default, DevTestLabScheduleData labVmsStartup = default)
+        /// <returns> A new <see cref="Models.ApplicableSchedule"/> instance for mocking. </returns>
+        public static ApplicableSchedule ApplicableSchedule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string location = default, IDictionary<string, string> tags = default, ScheduleData labVmsShutdown = default, ScheduleData labVmsStartup = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabApplicableSchedule(
+            return new ApplicableSchedule(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
                 labVmsShutdown is null && labVmsStartup is null ? default : new ApplicableScheduleProperties(labVmsShutdown, labVmsStartup, default),
                 default);
         }
 
         /// <summary> A Service Fabric. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabServiceFabricPatch"/> instance for mocking. </returns>
-        public static DevTestLabServiceFabricPatch DevTestLabServiceFabricPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.ServiceFabricPatch"/> instance for mocking. </returns>
+        public static ServiceFabricPatch ServiceFabricPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabServiceFabricPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new ServiceFabricPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="notes"> The notes of the virtual machine. </param>
         /// <param name="ownerObjectId"> The object identifier of the owner of the virtual machine. </param>
         /// <param name="ownerUserPrincipalName"> The user principal name of the virtual machine owner. </param>
@@ -1481,29 +1513,29 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="computeVm"> The compute virtual machine properties. </param>
         /// <param name="networkInterface"> The network interface properties. </param>
         /// <param name="applicableSchedule"> The applicable schedule for the virtual machine. </param>
-        /// <param name="expireOn"> The expiration date for VM. </param>
+        /// <param name="expiresOn"> The expiration date for VM. </param>
         /// <param name="allowClaim"> Indicates whether another user can take ownership of the virtual machine. </param>
         /// <param name="storageType"> Storage type to use for virtual machine (i.e. Standard, Premium). </param>
-        /// <param name="vmCreationSource"> Tells source of creation of lab virtual machine. Output property only. </param>
+        /// <param name="virtualMachineCreationSource"> Tells source of creation of lab virtual machine. Output property only. </param>
         /// <param name="environmentId"> The resource ID of the environment that contains this virtual machine, if any. </param>
         /// <param name="dataDiskParameters"> New or existing data disks to attach to the virtual machine after creation. </param>
         /// <param name="scheduleParameters"> Virtual Machine schedules to be created. </param>
         /// <param name="lastKnownPowerState"> Last known compute power state captured in DTL. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabVmData"/> instance for mocking. </returns>
-        public static DevTestLabVmData DevTestLabVmData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string notes = default, string ownerObjectId = default, string ownerUserPrincipalName = default, string createdByUserId = default, string createdByUser = default, DateTimeOffset? createdOn = default, ResourceIdentifier computeId = default, string customImageId = default, string osType = default, string size = default, string userName = default, string password = default, string sshKey = default, bool? isAuthenticationWithSshKey = default, string fqdn = default, string labSubnetName = default, ResourceIdentifier labVirtualNetworkId = default, bool? disallowPublicIPAddress = default, IEnumerable<DevTestLabArtifactInstallInfo> artifacts = default, DevTestLabArtifactDeploymentStatus artifactDeploymentStatus = default, DevTestLabGalleryImageReference galleryImageReference = default, string planId = default, ComputeVmProperties computeVm = default, DevTestLabNetworkInterface networkInterface = default, DevTestLabApplicableSchedule applicableSchedule = default, DateTimeOffset? expireOn = default, bool? allowClaim = default, string storageType = default, DevTestLabVmCreationSource? vmCreationSource = default, ResourceIdentifier environmentId = default, IEnumerable<DevTestLabDataDiskProperties> dataDiskParameters = default, IEnumerable<DevTestLabScheduleCreationParameter> scheduleParameters = default, string lastKnownPowerState = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.LabVirtualMachineData"/> instance for mocking. </returns>
+        public static LabVirtualMachineData LabVirtualMachineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string notes = default, string ownerObjectId = default, string ownerUserPrincipalName = default, string createdByUserId = default, string createdByUser = default, DateTimeOffset? createdOn = default, string computeId = default, string customImageId = default, string osType = default, string size = default, string userName = default, string password = default, string sshKey = default, bool? isAuthenticationWithSshKey = default, string fqdn = default, string labSubnetName = default, string labVirtualNetworkId = default, bool? disallowPublicIPAddress = default, IEnumerable<ArtifactInstallProperties> artifacts = default, ArtifactDeploymentStatusProperties artifactDeploymentStatus = default, GalleryImageReference galleryImageReference = default, string planId = default, ComputeVmProperties computeVm = default, NetworkInterfaceProperties networkInterface = default, ApplicableSchedule applicableSchedule = default, DateTimeOffset? expiresOn = default, bool? allowClaim = default, string storageType = default, VirtualMachineCreationSource? virtualMachineCreationSource = default, string environmentId = default, IEnumerable<DataDiskProperties> dataDiskParameters = default, IEnumerable<ScheduleCreationParameter> scheduleParameters = default, string lastKnownPowerState = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabVmData(
+            return new LabVirtualMachineData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                notes is null && ownerObjectId is null && ownerUserPrincipalName is null && createdByUserId is null && createdByUser is null && createdOn is null && computeId is null && customImageId is null && osType is null && size is null && userName is null && password is null && sshKey is null && isAuthenticationWithSshKey is null && fqdn is null && labSubnetName is null && labVirtualNetworkId is null && disallowPublicIPAddress is null && artifacts is null && artifactDeploymentStatus is null && galleryImageReference is null && planId is null && computeVm is null && networkInterface is null && applicableSchedule is null && expireOn is null && allowClaim is null && storageType is null && vmCreationSource is null && environmentId is null && dataDiskParameters is null && scheduleParameters is null && lastKnownPowerState is null && provisioningState is null && uniqueIdentifier is null ? default : new LabVirtualMachineProperties(
+                notes is null && ownerObjectId is null && ownerUserPrincipalName is null && createdByUserId is null && createdByUser is null && createdOn is null && computeId is null && customImageId is null && osType is null && size is null && userName is null && password is null && sshKey is null && isAuthenticationWithSshKey is null && fqdn is null && labSubnetName is null && labVirtualNetworkId is null && disallowPublicIPAddress is null && artifacts is null && artifactDeploymentStatus is null && galleryImageReference is null && planId is null && computeVm is null && networkInterface is null && applicableSchedule is null && expiresOn is null && allowClaim is null && storageType is null && virtualMachineCreationSource is null && environmentId is null && dataDiskParameters is null && scheduleParameters is null && lastKnownPowerState is null && provisioningState is null && uniqueIdentifier is null ? default : new LabVirtualMachineProperties(
                     notes,
                     ownerObjectId,
                     ownerUserPrincipalName,
@@ -1522,24 +1554,26 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     labSubnetName,
                     labVirtualNetworkId,
                     disallowPublicIPAddress,
-                    (artifacts ?? new ChangeTrackingList<DevTestLabArtifactInstallInfo>()).ToList(),
+                    (artifacts ?? new ChangeTrackingList<ArtifactInstallProperties>()).ToList(),
                     artifactDeploymentStatus,
                     galleryImageReference,
                     planId,
                     computeVm,
                     networkInterface,
                     applicableSchedule,
-                    expireOn,
+                    expiresOn,
                     allowClaim,
                     storageType,
-                    vmCreationSource,
+                    virtualMachineCreationSource,
                     environmentId,
-                    (dataDiskParameters ?? new ChangeTrackingList<DevTestLabDataDiskProperties>()).ToList(),
-                    (scheduleParameters ?? new ChangeTrackingList<DevTestLabScheduleCreationParameter>()).ToList(),
+                    (dataDiskParameters ?? new ChangeTrackingList<DataDiskProperties>()).ToList(),
+                    (scheduleParameters ?? new ChangeTrackingList<ScheduleCreationParameter>()).ToList(),
                     lastKnownPowerState,
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
@@ -1547,10 +1581,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="deploymentStatus"> The deployment status of the artifact. </param>
         /// <param name="artifactsApplied"> The total count of the artifacts that were successfully applied. </param>
         /// <param name="totalArtifacts"> The total count of the artifacts that were tentatively applied. </param>
-        /// <returns> A new <see cref="Models.DevTestLabArtifactDeploymentStatus"/> instance for mocking. </returns>
-        public static DevTestLabArtifactDeploymentStatus DevTestLabArtifactDeploymentStatus(string deploymentStatus = default, int? artifactsApplied = default, int? totalArtifacts = default)
+        /// <returns> A new <see cref="Models.ArtifactDeploymentStatusProperties"/> instance for mocking. </returns>
+        public static ArtifactDeploymentStatusProperties ArtifactDeploymentStatusProperties(string deploymentStatus = default, int? artifactsApplied = default, int? totalArtifacts = default)
         {
-            return new DevTestLabArtifactDeploymentStatus(deploymentStatus, artifactsApplied, totalArtifacts, default);
+            return new ArtifactDeploymentStatusProperties(deploymentStatus, artifactsApplied, totalArtifacts, default);
         }
 
         /// <summary> Properties of a virtual machine returned by the Microsoft.Compute API. </summary>
@@ -1602,54 +1636,52 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary> A virtual machine. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabVmPatch"/> instance for mocking. </returns>
-        public static DevTestLabVmPatch DevTestLabVmPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.LabVirtualMachinePatch"/> instance for mocking. </returns>
+        public static LabVirtualMachinePatch LabVirtualMachinePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabVmPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new LabVirtualMachinePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Request body for applying artifacts to a virtual machine. </summary>
         /// <param name="artifacts"> The list of artifacts to apply. </param>
-        /// <returns> A new <see cref="Models.DevTestLabVmApplyArtifactsContent"/> instance for mocking. </returns>
-        public static DevTestLabVmApplyArtifactsContent DevTestLabVmApplyArtifactsContent(IEnumerable<DevTestLabArtifactInstallInfo> artifacts = default)
+        /// <returns> A new <see cref="Models.ApplyArtifactsContent"/> instance for mocking. </returns>
+        public static ApplyArtifactsContent ApplyArtifactsContent(IEnumerable<ArtifactInstallProperties> artifacts = default)
         {
-            artifacts ??= new ChangeTrackingList<DevTestLabArtifactInstallInfo>();
+            artifacts ??= new ChangeTrackingList<ArtifactInstallProperties>();
 
-            return new DevTestLabVmApplyArtifactsContent((artifacts ?? new ChangeTrackingList<DevTestLabArtifactInstallInfo>()).ToList(), default);
+            return new ApplyArtifactsContent((artifacts ?? new ChangeTrackingList<ArtifactInstallProperties>()).ToList(), default);
         }
 
         /// <summary> Request body for detaching data disk from a virtual machine. </summary>
         /// <param name="existingLabDiskId"> Specifies the disk resource ID to detach from virtual machine. </param>
-        /// <returns> A new <see cref="Models.DevTestLabVmDetachDataDiskContent"/> instance for mocking. </returns>
-        public static DevTestLabVmDetachDataDiskContent DevTestLabVmDetachDataDiskContent(ResourceIdentifier existingLabDiskId = default)
+        /// <returns> A new <see cref="Models.DetachDataDiskProperties"/> instance for mocking. </returns>
+        public static DetachDataDiskProperties DetachDataDiskProperties(string existingLabDiskId = default)
         {
-            return new DevTestLabVmDetachDataDiskContent(existingLabDiskId, default);
+            return new DetachDataDiskProperties(existingLabDiskId, default);
         }
 
         /// <summary> Represents a .rdp file. </summary>
         /// <param name="contents"> The contents of the .rdp file. </param>
-        /// <returns> A new <see cref="Models.DevTestLabRdpConnection"/> instance for mocking. </returns>
-        public static DevTestLabRdpConnection DevTestLabRdpConnection(string contents = default)
+        /// <returns> A new <see cref="Models.RdpConnection"/> instance for mocking. </returns>
+        public static RdpConnection RdpConnection(string contents = default)
         {
-            return new DevTestLabRdpConnection(contents, default);
+            return new RdpConnection(contents, default);
         }
 
         /// <summary> Request body for resizing a virtual machine. </summary>
         /// <param name="size"> Specifies the size of the virtual machine. </param>
-        /// <returns> A new <see cref="Models.DevTestLabVmResizeContent"/> instance for mocking. </returns>
-        public static DevTestLabVmResizeContent DevTestLabVmResizeContent(string size = default)
+        /// <returns> A new <see cref="Models.ResizeLabVirtualMachineProperties"/> instance for mocking. </returns>
+        public static ResizeLabVirtualMachineProperties ResizeLabVirtualMachineProperties(string size = default)
         {
-            return new DevTestLabVmResizeContent(size, default);
+            return new ResizeLabVirtualMachineProperties(size, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="allowedSubnets"> The allowed subnets of the virtual network. </param>
         /// <param name="description"> The description of the virtual network. </param>
         /// <param name="externalProviderResourceId"> The Microsoft.Network resource identifier of the virtual network. </param>
@@ -1658,28 +1690,30 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="createdOn"> The creation date of the virtual network. </param>
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabVirtualNetworkData"/> instance for mocking. </returns>
-        public static DevTestLabVirtualNetworkData DevTestLabVirtualNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<DevTestLabSubnet> allowedSubnets = default, string description = default, string externalProviderResourceId = default, IEnumerable<DevTestLabExternalSubnet> externalSubnets = default, IEnumerable<DevTestLabSubnetOverride> subnetOverrides = default, DateTimeOffset? createdOn = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="DevTestLabs.VirtualNetworkData"/> instance for mocking. </returns>
+        public static VirtualNetworkData VirtualNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<Subnet> allowedSubnets = default, string description = default, string externalProviderResourceId = default, IEnumerable<ExternalSubnet> externalSubnets = default, IEnumerable<SubnetOverride> subnetOverrides = default, DateTimeOffset? createdOn = default, string provisioningState = default, string uniqueIdentifier = default, IDictionary<string, string> tags = default, string location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabVirtualNetworkData(
+            return new VirtualNetworkData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 allowedSubnets is null && description is null && externalProviderResourceId is null && externalSubnets is null && subnetOverrides is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new VirtualNetworkProperties(
-                    (allowedSubnets ?? new ChangeTrackingList<DevTestLabSubnet>()).ToList(),
+                    (allowedSubnets ?? new ChangeTrackingList<Subnet>()).ToList(),
                     description,
                     externalProviderResourceId,
-                    (externalSubnets ?? new ChangeTrackingList<DevTestLabExternalSubnet>()).ToList(),
-                    (subnetOverrides ?? new ChangeTrackingList<DevTestLabSubnetOverride>()).ToList(),
+                    (externalSubnets ?? new ChangeTrackingList<ExternalSubnet>()).ToList(),
+                    (subnetOverrides ?? new ChangeTrackingList<SubnetOverride>()).ToList(),
                     createdOn,
                     provisioningState,
                     uniqueIdentifier,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 default);
         }
 
@@ -1687,19 +1721,19 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="resourceId"> The resource ID of the subnet. </param>
         /// <param name="labSubnetName"> The name of the subnet as seen in the lab. </param>
         /// <param name="allowPublicIP"> The permission policy of the subnet for allowing public IP addresses (i.e. Allow, Deny)). </param>
-        /// <returns> A new <see cref="Models.DevTestLabSubnet"/> instance for mocking. </returns>
-        public static DevTestLabSubnet DevTestLabSubnet(ResourceIdentifier resourceId = default, string labSubnetName = default, DevTestLabUsagePermissionType? allowPublicIP = default)
+        /// <returns> A new <see cref="Models.Subnet"/> instance for mocking. </returns>
+        public static Subnet Subnet(string resourceId = default, string labSubnetName = default, UsagePermissionType? allowPublicIP = default)
         {
-            return new DevTestLabSubnet(resourceId, labSubnetName, allowPublicIP, default);
+            return new Subnet(resourceId, labSubnetName, allowPublicIP, default);
         }
 
         /// <summary> Subnet information as returned by the Microsoft.Network API. </summary>
         /// <param name="id"> Gets or sets the identifier. </param>
         /// <param name="name"> Gets or sets the name. </param>
-        /// <returns> A new <see cref="Models.DevTestLabExternalSubnet"/> instance for mocking. </returns>
-        public static DevTestLabExternalSubnet DevTestLabExternalSubnet(ResourceIdentifier id = default, string name = default)
+        /// <returns> A new <see cref="Models.ExternalSubnet"/> instance for mocking. </returns>
+        public static ExternalSubnet ExternalSubnet(string id = default, string name = default)
         {
-            return new DevTestLabExternalSubnet(id, name, default);
+            return new ExternalSubnet(id, name, default);
         }
 
         /// <param name="resourceId"> The resource ID of the subnet. </param>
@@ -1708,15 +1742,15 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="usePublicIPAddressPermission"> Indicates whether public IP addresses can be assigned to virtual machines on this subnet (i.e. Allow, Deny). </param>
         /// <param name="sharedPublicIPAddressAllowedPorts"> Backend ports that virtual machines on this subnet are allowed to expose. </param>
         /// <param name="virtualNetworkPoolName"> The virtual network pool associated with this subnet. </param>
-        /// <returns> A new <see cref="Models.DevTestLabSubnetOverride"/> instance for mocking. </returns>
-        public static DevTestLabSubnetOverride DevTestLabSubnetOverride(ResourceIdentifier resourceId = default, string labSubnetName = default, DevTestLabUsagePermissionType? useInVmCreationPermission = default, DevTestLabUsagePermissionType? usePublicIPAddressPermission = default, IEnumerable<DevTestLabPort> sharedPublicIPAddressAllowedPorts = default, string virtualNetworkPoolName = default)
+        /// <returns> A new <see cref="Models.SubnetOverride"/> instance for mocking. </returns>
+        public static SubnetOverride SubnetOverride(string resourceId = default, string labSubnetName = default, UsagePermissionType? useInVmCreationPermission = default, UsagePermissionType? usePublicIPAddressPermission = default, IEnumerable<Port> sharedPublicIPAddressAllowedPorts = default, string virtualNetworkPoolName = default)
         {
-            return new DevTestLabSubnetOverride(
+            return new SubnetOverride(
                 resourceId,
                 labSubnetName,
                 useInVmCreationPermission,
                 usePublicIPAddressPermission,
-                sharedPublicIPAddressAllowedPorts is null ? default : new SubnetSharedPublicIPAddressConfiguration((sharedPublicIPAddressAllowedPorts ?? new ChangeTrackingList<DevTestLabPort>()).ToList(), default),
+                sharedPublicIPAddressAllowedPorts is null ? default : new SubnetSharedPublicIPAddressConfiguration((sharedPublicIPAddressAllowedPorts ?? new ChangeTrackingList<Port>()).ToList(), default),
                 virtualNetworkPoolName,
                 default);
         }
@@ -1724,175 +1758,39 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Properties of a network port. </summary>
         /// <param name="transportProtocol"> Protocol type of the port. </param>
         /// <param name="backendPort"> Backend port of the target virtual machine. </param>
-        /// <returns> A new <see cref="Models.DevTestLabPort"/> instance for mocking. </returns>
-        public static DevTestLabPort DevTestLabPort(DevTestLabTransportProtocol? transportProtocol = default, int? backendPort = default)
+        /// <returns> A new <see cref="Models.Port"/> instance for mocking. </returns>
+        public static Port Port(TransportProtocol? transportProtocol = default, int? backendPort = default)
         {
-            return new DevTestLabPort(transportProtocol, backendPort, default);
+            return new Port(transportProtocol, backendPort, default);
         }
 
         /// <summary> A virtual network. </summary>
         /// <param name="tags"> The tags of the resource. </param>
-        /// <returns> A new <see cref="Models.DevTestLabVirtualNetworkPatch"/> instance for mocking. </returns>
-        public static DevTestLabVirtualNetworkPatch DevTestLabVirtualNetworkPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.VirtualNetworkPatch"/> instance for mocking. </returns>
+        public static VirtualNetworkPatch VirtualNetworkPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevTestLabVirtualNetworkPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new VirtualNetworkPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <summary> A schedule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="status"> The status of the schedule (i.e. Enabled, Disabled). </param>
-        /// <param name="taskType"> The task type of the schedule (e.g. LabVmsShutdownTask, LabVmAutoStart). </param>
-        /// <param name="weeklyRecurrence"> If the schedule will occur only some days of the week, specify the weekly recurrence. </param>
-        /// <param name="dailyRecurrenceTime"> The time of day the schedule will occur. </param>
-        /// <param name="hourlyRecurrenceMinute"> Minutes of the hour the schedule will run. </param>
-        /// <param name="timeZoneId"> The time zone ID (e.g. China Standard Time, Greenland Standard Time, Pacific Standard time, etc.). The possible values for this property can be found in `IReadOnlyCollection&lt;string&gt; TimeZoneConverter.TZConvert.KnownWindowsTimeZoneIds` (https://github.com/mattjohnsonpint/TimeZoneConverter/blob/main/README.md). </param>
-        /// <param name="notificationSettings"> Notification settings. </param>
-        /// <param name="createdOn"> The creation date of the schedule. </param>
-        /// <param name="targetResourceId"> The resource ID to which the schedule belongs. </param>
-        /// <param name="provisioningState"> The provisioning status of the resource. </param>
-        /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabScheduleData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevTestLabScheduleData DevTestLabScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DevTestLabEnableStatus? status, string taskType, DevTestLabWeekDetails weeklyRecurrence, string dailyRecurrenceTime, int? hourlyRecurrenceMinute, string timeZoneId, DevTestLabNotificationSettings notificationSettings, DateTimeOffset? createdOn, string targetResourceId, string provisioningState, Guid? uniqueIdentifier)
+        /// <summary> An Operation Result. </summary>
+        /// <param name="status"> The operation status. </param>
+        /// <param name="statusCode"> The status code for the operation. </param>
+        /// <param name="error"> Error details for the operation in case of a failure. </param>
+        /// <returns> A new <see cref="Models.OperationResult"/> instance for mocking. </returns>
+        public static OperationResult OperationResult(string status = default, HttpStatusCode? statusCode = default, OperationError error = default)
         {
-            return new DevTestLabScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                status is null && taskType is null && weeklyRecurrence is null && dailyRecurrenceTime is null && hourlyRecurrenceMinute is null && timeZoneId is null && notificationSettings is null && createdOn is null && targetResourceId is null && provisioningState is null && uniqueIdentifier is null ? default : new ScheduleProperties(
-                    status,
-                    taskType,
-                    weeklyRecurrence,
-                    dailyRecurrenceTime is null ? default : new DayDetails(dailyRecurrenceTime, default),
-                    hourlyRecurrenceMinute is null ? default : new HourDetails(hourlyRecurrenceMinute, default),
-                    timeZoneId,
-                    notificationSettings,
-                    createdOn,
-                    targetResourceId,
-                    provisioningState,
-                    uniqueIdentifier,
-                    default),
-                default);
+            return new OperationResult(status, statusCode, error, default);
         }
 
-        /// <summary> A cost item. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="targetCost"> The target cost properties. </param>
-        /// <param name="estimatedLabCost"> The cost component of the cost item. </param>
-        /// <param name="labCostDetails"> The lab cost details component of the cost data. </param>
-        /// <param name="resourceCosts"> The resource cost component of the cost data. </param>
-        /// <param name="currencyCode"> The currency code of the cost. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
-        /// <param name="createdOn"> The creation date of the cost. </param>
-        /// <param name="provisioningState"> The provisioning status of the resource. </param>
-        /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabCostData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevTestLabCostData DevTestLabCostData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DevTestLabTargetCost targetCost, double? estimatedLabCost, IEnumerable<DevTestLabCostDetails> labCostDetails, IEnumerable<DevTestLabResourceCost> resourceCosts, string currencyCode, DateTimeOffset? startOn, DateTimeOffset? endOn, DateTimeOffset? createdOn, string provisioningState, Guid? uniqueIdentifier)
+        /// <summary> Error details for the operation in case of a failure. </summary>
+        /// <param name="code"> The error code of the operation error. </param>
+        /// <param name="message"> The error message of the operation error. </param>
+        /// <returns> A new <see cref="Models.OperationError"/> instance for mocking. </returns>
+        public static OperationError OperationError(string code = default, string message = default)
         {
-            return new DevTestLabCostData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                targetCost is null && estimatedLabCost is null && labCostDetails is null && resourceCosts is null && currencyCode is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new LabCostProperties(
-                    targetCost,
-                    estimatedLabCost is null ? default : new LabCostSummaryProperties(estimatedLabCost, default),
-                    (labCostDetails ?? new ChangeTrackingList<DevTestLabCostDetails>()).ToList(),
-                    (resourceCosts ?? new ChangeTrackingList<DevTestLabResourceCost>()).ToList(),
-                    currencyCode,
-                    default,
-                    default,
-                    createdOn,
-                    provisioningState,
-                    uniqueIdentifier,
-                    default),
-                default);
-        }
-
-        /// <summary> A formula for creating a VM, specifying an image base and other parameters. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="description"> The description of the formula. </param>
-        /// <param name="author"> The author of the formula. </param>
-        /// <param name="osType"> The OS type of the formula. </param>
-        /// <param name="createdOn"> The creation date of the formula. </param>
-        /// <param name="formulaContent"> The content of the formula. </param>
-        /// <param name="labVmId"> The identifier of the VM from which a formula is to be created. </param>
-        /// <param name="provisioningState"> The provisioning status of the resource. </param>
-        /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
-        /// <returns> A new <see cref="DevTestLabs.DevTestLabFormulaData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevTestLabFormulaData DevTestLabFormulaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string description, string author, string osType, DateTimeOffset? createdOn, DevTestLabVmCreationContent formulaContent, string labVmId, string provisioningState, Guid? uniqueIdentifier)
-        {
-            return new DevTestLabFormulaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                description is null && author is null && osType is null && createdOn is null && formulaContent is null && labVmId is null && provisioningState is null && uniqueIdentifier is null ? default : new FormulaProperties(
-                    description,
-                    author,
-                    osType,
-                    createdOn,
-                    formulaContent,
-                    labVmId is null ? default : new FormulaPropertiesFromVm(labVmId, default),
-                    provisioningState,
-                    uniqueIdentifier,
-                    default),
-                default);
-        }
-
-        /// <summary> Properties for creating a schedule. </summary>
-        /// <param name="name"> The name of the virtual machine or environment. </param>
-        /// <param name="location"> The location of the new virtual machine or environment. </param>
-        /// <param name="tags"> The tags of the resource. </param>
-        /// <param name="status"> The status of the schedule (i.e. Enabled, Disabled). </param>
-        /// <param name="taskType"> The task type of the schedule (e.g. LabVmsShutdownTask, LabVmAutoStart). </param>
-        /// <param name="weeklyRecurrence"> If the schedule will occur only some days of the week, specify the weekly recurrence. </param>
-        /// <param name="dailyRecurrenceTime"> The time of day the schedule will occur. </param>
-        /// <param name="hourlyRecurrenceMinute"> Minutes of the hour the schedule will run. </param>
-        /// <param name="timeZoneId"> The time zone ID (e.g. China Standard Time, Greenland Standard Time, Pacific Standard time, etc.). The possible values for this property can be found in `IReadOnlyCollection&lt;string&gt; TimeZoneConverter.TZConvert.KnownWindowsTimeZoneIds` (https://github.com/mattjohnsonpint/TimeZoneConverter/blob/main/README.md). </param>
-        /// <param name="notificationSettings"> Notification settings. </param>
-        /// <param name="targetResourceId"> The resource ID to which the schedule belongs. </param>
-        /// <returns> A new <see cref="Models.DevTestLabScheduleCreationParameter"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevTestLabScheduleCreationParameter DevTestLabScheduleCreationParameter(string name, AzureLocation? location, IDictionary<string, string> tags, DevTestLabEnableStatus? status, string taskType, DevTestLabWeekDetails weeklyRecurrence, string dailyRecurrenceTime, int? hourlyRecurrenceMinute, string timeZoneId, DevTestLabNotificationSettings notificationSettings, ResourceIdentifier targetResourceId)
-        {
-            return new DevTestLabScheduleCreationParameter(status is null && taskType is null && weeklyRecurrence is null && dailyRecurrenceTime is null && hourlyRecurrenceMinute is null && timeZoneId is null && notificationSettings is null && targetResourceId is null ? default : new ScheduleCreationParameterProperties(
-                status,
-                taskType,
-                weeklyRecurrence,
-                dailyRecurrenceTime is null ? default : new DayDetails(dailyRecurrenceTime, default),
-                hourlyRecurrenceMinute is null ? default : new HourDetails(hourlyRecurrenceMinute, default),
-                timeZoneId,
-                notificationSettings,
-                targetResourceId,
-                default), name, location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new OperationError(code, message, default);
         }
     }
 }

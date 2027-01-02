@@ -19,15 +19,15 @@ namespace Azure.Analytics.Defender.Easm
             IPAddresses = new ChangeTrackingList<ObservedString>();
             WebComponents = new ChangeTrackingList<WebComponent>();
             Headers = new ChangeTrackingList<ObservedHeader>();
-            Attributes = new ChangeTrackingList<AttributeDetails>();
-            Cookies = new ChangeTrackingList<CookieDetails>();
+            Attributes = new ChangeTrackingList<Attribute>();
+            Cookies = new ChangeTrackingList<Cookie>();
             SslCerts = new ChangeTrackingList<SslCertAsset>();
             ParentHosts = new ChangeTrackingList<ObservedString>();
             ChildHosts = new ChangeTrackingList<ObservedString>();
-            Services = new ChangeTrackingList<AssetService>();
+            Services = new ChangeTrackingList<Service>();
             Cnames = new ChangeTrackingList<ObservedString>();
-            Sources = new ChangeTrackingList<SourceDetails>();
-            ResourceUrls = new ChangeTrackingList<ResourceUri>();
+            Sources = new ChangeTrackingList<Source>();
+            ResourceUrls = new ChangeTrackingList<ResourceUrl>();
             ScanMetadata = new ChangeTrackingList<ScanMetadata>();
             Asns = new ChangeTrackingList<ObservedLong>();
             IPBlocks = new ChangeTrackingList<IPBlock>();
@@ -39,7 +39,7 @@ namespace Azure.Analytics.Defender.Easm
             Nxdomain = new ChangeTrackingList<ObservedBoolean>();
             SslServerConfig = new ChangeTrackingList<SslServerConfig>();
             IsWildcard = new ChangeTrackingList<ObservedBoolean>();
-            Banners = new ChangeTrackingList<BannerDetails>();
+            Banners = new ChangeTrackingList<Banner>();
             IPv4 = new ChangeTrackingList<ObservedBoolean>();
             IPv6 = new ChangeTrackingList<ObservedBoolean>();
         }
@@ -79,7 +79,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="banners"></param>
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
-        internal HostAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, string host, string domain, IList<ObservedString> ipAddresses, IList<WebComponent> webComponents, IList<ObservedHeader> headers, IList<AttributeDetails> attributes, IList<CookieDetails> cookies, IList<SslCertAsset> sslCerts, IList<ObservedString> parentHosts, IList<ObservedString> childHosts, HostCore hostCore, IList<AssetService> services, IList<ObservedString> cnames, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<ResourceUri> resourceUrls, IList<ScanMetadata> scanMetadata, IList<ObservedLong> asns, IList<IPBlock> ipBlocks, IList<ObservedString> responseBodies, DomainAsset domainAsset, IList<ObservedBoolean> nsRecord, IList<ObservedBoolean> mxRecord, IList<ObservedBoolean> webserver, IList<ObservedLocation> location, IList<ObservedBoolean> nxdomain, IList<SslServerConfig> sslServerConfig, IList<ObservedBoolean> isWildcard, IList<BannerDetails> banners, IList<ObservedBoolean> ipv4, IList<ObservedBoolean> ipv6) : base(additionalBinaryDataProperties)
+        internal HostAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, string host, string domain, IList<ObservedString> ipAddresses, IList<WebComponent> webComponents, IList<ObservedHeader> headers, IList<Attribute> attributes, IList<Cookie> cookies, IList<SslCertAsset> sslCerts, IList<ObservedString> parentHosts, IList<ObservedString> childHosts, HostCore hostCore, IList<Service> services, IList<ObservedString> cnames, IList<Source> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, IList<ResourceUrl> resourceUrls, IList<ScanMetadata> scanMetadata, IList<ObservedLong> asns, IList<IPBlock> ipBlocks, IList<ObservedString> responseBodies, DomainAsset domainAsset, IList<ObservedBoolean> nsRecord, IList<ObservedBoolean> mxRecord, IList<ObservedBoolean> webserver, IList<ObservedLocation> location, IList<ObservedBoolean> nxdomain, IList<SslServerConfig> sslServerConfig, IList<ObservedBoolean> isWildcard, IList<Banner> banners, IList<ObservedBoolean> ipv4, IList<ObservedBoolean> ipv6) : base(additionalBinaryDataProperties)
         {
             Host = host;
             Domain = domain;
@@ -132,10 +132,10 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedHeader> Headers { get; }
 
         /// <summary> Gets the Attributes. </summary>
-        public IList<AttributeDetails> Attributes { get; }
+        public IList<Attribute> Attributes { get; }
 
         /// <summary> Gets the Cookies. </summary>
-        public IList<CookieDetails> Cookies { get; }
+        public IList<Cookie> Cookies { get; }
 
         /// <summary> Gets the SslCerts. </summary>
         public IList<SslCertAsset> SslCerts { get; }
@@ -150,13 +150,13 @@ namespace Azure.Analytics.Defender.Easm
         public HostCore HostCore { get; }
 
         /// <summary> Gets the Services. </summary>
-        public IList<AssetService> Services { get; }
+        public IList<Service> Services { get; }
 
         /// <summary> Gets the Cnames. </summary>
         public IList<ObservedString> Cnames { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
 
         /// <summary> Gets the FirstSeen. </summary>
         public DateTimeOffset? FirstSeen { get; }
@@ -168,7 +168,7 @@ namespace Azure.Analytics.Defender.Easm
         public long? Count { get; }
 
         /// <summary> Gets the ResourceUrls. </summary>
-        public IList<ResourceUri> ResourceUrls { get; }
+        public IList<ResourceUrl> ResourceUrls { get; }
 
         /// <summary> Gets the ScanMetadata. </summary>
         public IList<ScanMetadata> ScanMetadata { get; }
@@ -207,7 +207,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedBoolean> IsWildcard { get; }
 
         /// <summary> Gets the Banners. </summary>
-        public IList<BannerDetails> Banners { get; }
+        public IList<Banner> Banners { get; }
 
         /// <summary> Gets the IPv4. </summary>
         public IList<ObservedBoolean> IPv4 { get; }

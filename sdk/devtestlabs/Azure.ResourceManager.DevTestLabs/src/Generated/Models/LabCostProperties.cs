@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Initializes a new instance of <see cref="LabCostProperties"/>. </summary>
         public LabCostProperties()
         {
-            LabCostDetails = new ChangeTrackingList<DevTestLabCostDetails>();
-            ResourceCosts = new ChangeTrackingList<DevTestLabResourceCost>();
+            LabCostDetails = new ChangeTrackingList<LabCostDetailsProperties>();
+            ResourceCosts = new ChangeTrackingList<LabResourceCostProperties>();
         }
 
         /// <summary> Initializes a new instance of <see cref="LabCostProperties"/>. </summary>
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LabCostProperties(DevTestLabTargetCost targetCost, LabCostSummaryProperties labCostSummary, IReadOnlyList<DevTestLabCostDetails> labCostDetails, IReadOnlyList<DevTestLabResourceCost> resourceCosts, string currencyCode, DateTimeOffset? startsOn, DateTimeOffset? endsOn, DateTimeOffset? createdOn, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LabCostProperties(TargetCostProperties targetCost, LabCostSummaryProperties labCostSummary, IReadOnlyList<LabCostDetailsProperties> labCostDetails, IReadOnlyList<LabResourceCostProperties> resourceCosts, string currencyCode, DateTimeOffset? startsOn, DateTimeOffset? endsOn, DateTimeOffset? createdOn, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetCost = targetCost;
             LabCostSummary = labCostSummary;
@@ -52,16 +52,16 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The target cost properties. </summary>
-        public DevTestLabTargetCost TargetCost { get; set; }
+        public TargetCostProperties TargetCost { get; set; }
 
         /// <summary> The lab cost summary component of the cost data. </summary>
         internal LabCostSummaryProperties LabCostSummary { get; }
 
         /// <summary> The lab cost details component of the cost data. </summary>
-        public IReadOnlyList<DevTestLabCostDetails> LabCostDetails { get; } = new ChangeTrackingList<DevTestLabCostDetails>();
+        public IReadOnlyList<LabCostDetailsProperties> LabCostDetails { get; } = new ChangeTrackingList<LabCostDetailsProperties>();
 
         /// <summary> The resource cost component of the cost data. </summary>
-        public IReadOnlyList<DevTestLabResourceCost> ResourceCosts { get; } = new ChangeTrackingList<DevTestLabResourceCost>();
+        public IReadOnlyList<LabResourceCostProperties> ResourceCosts { get; } = new ChangeTrackingList<LabResourceCostProperties>();
 
         /// <summary> The currency code of the cost. </summary>
         public string CurrencyCode { get; set; }
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
 
         /// <summary> The cost component of the cost item. </summary>
         public double? EstimatedLabCost

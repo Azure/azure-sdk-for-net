@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <summary> Initializes a new instance of <see cref="DeviceStatusEndpoint"/>. </summary>
         /// <param name="error"> Defines the error related to this endpoint. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeviceStatusEndpoint(DeviceRegistryStatusError error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeviceStatusEndpoint(StatusError error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Error = error;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Defines the error related to this endpoint. </summary>
-        public DeviceRegistryStatusError Error { get; }
+        public StatusError Error { get; }
     }
 }

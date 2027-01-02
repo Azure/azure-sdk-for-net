@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Initializes a new instance of <see cref="AssetProperties"/>. </summary>
         /// <param name="uuid"> Globally unique, immutable, non-reusable id. </param>
-        /// <param name="isEnabled"> Enabled/Disabled status of the asset. </param>
+        /// <param name="enabled"> Enabled/Disabled status of the asset. </param>
         /// <param name="externalAssetId"> Asset id provided by the customer. </param>
         /// <param name="displayName"> Human-readable display name. </param>
         /// <param name="description"> Human-readable description of the asset. </param>
@@ -58,10 +58,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="status"> Read only object to reflect changes that have occurred on the Edge. Similar to Kubernetes status property for custom resources. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AssetProperties(string uuid, bool? isEnabled, string externalAssetId, string displayName, string description, string assetEndpointProfileRef, long? version, string manufacturer, Uri manufacturerUri, string model, string productCode, string hardwareRevision, string softwareRevision, Uri documentationUri, string serialNumber, IDictionary<string, BinaryData> attributes, IList<string> discoveredAssetRefs, string defaultDatasetsConfiguration, string defaultEventsConfiguration, DeviceRegistryTopic defaultTopic, IList<DeviceRegistryDataset> datasets, IList<DeviceRegistryEvent> events, DeviceRegistryAssetStatus status, DeviceRegistryProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AssetProperties(string uuid, bool? enabled, string externalAssetId, string displayName, string description, string assetEndpointProfileRef, long? version, string manufacturer, Uri manufacturerUri, string model, string productCode, string hardwareRevision, string softwareRevision, Uri documentationUri, string serialNumber, IDictionary<string, BinaryData> attributes, IList<string> discoveredAssetRefs, string defaultDatasetsConfiguration, string defaultEventsConfiguration, DeviceRegistryTopic defaultTopic, IList<DeviceRegistryDataset> datasets, IList<DeviceRegistryEvent> events, DeviceRegistryAssetStatus status, DeviceRegistryProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Uuid = uuid;
-            IsEnabled = isEnabled;
+            Enabled = enabled;
             ExternalAssetId = externalAssetId;
             DisplayName = displayName;
             Description = description;
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public string Uuid { get; }
 
         /// <summary> Enabled/Disabled status of the asset. </summary>
-        public bool? IsEnabled { get; set; }
+        public bool? Enabled { get; set; }
 
         /// <summary> Asset id provided by the customer. </summary>
         public string ExternalAssetId { get; set; }

@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Initializes a new instance of <see cref="CustomImageProperties"/>. </summary>
         public CustomImageProperties()
         {
-            DataDiskStorageInfo = new ChangeTrackingList<DevTestLabDataDiskStorageTypeInfo>();
+            DataDiskStorageInfo = new ChangeTrackingList<DataDiskStorageTypeInfo>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CustomImageProperties"/>. </summary>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CustomImageProperties(DevTestLabCustomImageVm vm, DevTestLabCustomImageVhd vhd, string description, string author, DateTimeOffset? createdOn, string managedImageId, string managedSnapshotId, IList<DevTestLabDataDiskStorageTypeInfo> dataDiskStorageInfo, DevTestLabCustomImagePlan customImagePlan, bool? isPlanAuthorized, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CustomImageProperties(CustomImagePropertiesFromVm vm, CustomImagePropertiesCustom vhd, string description, string author, DateTimeOffset? createdOn, string managedImageId, string managedSnapshotId, IList<DataDiskStorageTypeInfo> dataDiskStorageInfo, CustomImagePropertiesFromPlan customImagePlan, bool? isPlanAuthorized, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Vm = vm;
             Vhd = vhd;
@@ -55,10 +55,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The virtual machine from which the image is to be created. </summary>
-        public DevTestLabCustomImageVm Vm { get; set; }
+        public CustomImagePropertiesFromVm Vm { get; set; }
 
         /// <summary> The VHD from which the image is to be created. </summary>
-        public DevTestLabCustomImageVhd Vhd { get; set; }
+        public CustomImagePropertiesCustom Vhd { get; set; }
 
         /// <summary> The description of the custom image. </summary>
         public string Description { get; set; }
@@ -76,10 +76,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ManagedSnapshotId { get; set; }
 
         /// <summary> Storage information about the data disks present in the custom image. </summary>
-        public IList<DevTestLabDataDiskStorageTypeInfo> DataDiskStorageInfo { get; } = new ChangeTrackingList<DevTestLabDataDiskStorageTypeInfo>();
+        public IList<DataDiskStorageTypeInfo> DataDiskStorageInfo { get; } = new ChangeTrackingList<DataDiskStorageTypeInfo>();
 
         /// <summary> Storage information about the plan related to this custom image. </summary>
-        public DevTestLabCustomImagePlan CustomImagePlan { get; set; }
+        public CustomImagePropertiesFromPlan CustomImagePlan { get; set; }
 
         /// <summary> Whether or not the custom images underlying offer/plan has been enabled for programmatic deployment. </summary>
         public bool? IsPlanAuthorized { get; set; }
@@ -88,6 +88,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }

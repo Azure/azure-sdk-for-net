@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.DnsResolver;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -24,7 +23,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         {
 
             Priority = priority;
-            DnsResolverDomainLists = new ChangeTrackingList<WritableSubResource>();
+            DnsResolverDomainLists = new ChangeTrackingList<SubResource>();
             ManagedDomainLists = new ChangeTrackingList<ManagedDomainList>();
         }
 
@@ -36,7 +35,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="dnsSecurityRuleState"> The state of DNS security rule. </param>
         /// <param name="provisioningState"> The current provisioning state of the DNS security rule. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DnsSecurityRuleProperties(int priority, DnsSecurityRuleAction action, IList<WritableSubResource> dnsResolverDomainLists, IList<ManagedDomainList> managedDomainLists, DnsSecurityRuleState? dnsSecurityRuleState, DnsResolverProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DnsSecurityRuleProperties(int priority, DnsSecurityRuleAction action, IList<SubResource> dnsResolverDomainLists, IList<ManagedDomainList> managedDomainLists, DnsSecurityRuleState? dnsSecurityRuleState, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Priority = priority;
             Action = action;
@@ -54,7 +53,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         internal DnsSecurityRuleAction Action { get; set; }
 
         /// <summary> DNS resolver policy domains lists that the DNS security rule applies to. </summary>
-        public IList<WritableSubResource> DnsResolverDomainLists { get; } = new ChangeTrackingList<WritableSubResource>();
+        public IList<SubResource> DnsResolverDomainLists { get; } = new ChangeTrackingList<SubResource>();
 
         /// <summary> Managed domain lists that the DNS security rule applies to. </summary>
         public IList<ManagedDomainList> ManagedDomainLists { get; } = new ChangeTrackingList<ManagedDomainList>();
@@ -63,7 +62,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         public DnsSecurityRuleState? DnsSecurityRuleState { get; set; }
 
         /// <summary> The current provisioning state of the DNS security rule. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The type of action to take. </summary>
         public DnsSecurityRuleActionType? ActionType

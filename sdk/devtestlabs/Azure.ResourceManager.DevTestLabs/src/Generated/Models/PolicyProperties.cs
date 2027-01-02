@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PolicyProperties(string description, DevTestLabPolicyStatus? status, DevTestLabPolicyFactName? factName, string factData, string threshold, DevTestLabPolicyEvaluatorType? evaluatorType, DateTimeOffset? createdOn, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PolicyProperties(string description, PolicyStatus? status, PolicyFactName? factName, string factData, string threshold, PolicyEvaluatorType? evaluatorType, DateTimeOffset? createdOn, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
             Status = status;
@@ -50,10 +50,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string Description { get; set; }
 
         /// <summary> The status of the policy. </summary>
-        public DevTestLabPolicyStatus? Status { get; set; }
+        public PolicyStatus? Status { get; set; }
 
         /// <summary> The fact name of the policy (e.g. LabVmCount, LabVmSize, MaxVmsAllowedPerLab, etc. </summary>
-        public DevTestLabPolicyFactName? FactName { get; set; }
+        public PolicyFactName? FactName { get; set; }
 
         /// <summary> The fact data of the policy. </summary>
         public string FactData { get; set; }
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string Threshold { get; set; }
 
         /// <summary> The evaluator type of the policy (i.e. AllowedValuesPolicy, MaxValuePolicy). </summary>
-        public DevTestLabPolicyEvaluatorType? EvaluatorType { get; set; }
+        public PolicyEvaluatorType? EvaluatorType { get; set; }
 
         /// <summary> The creation date of the policy. </summary>
         public DateTimeOffset? CreatedOn { get; }
@@ -71,6 +71,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }
