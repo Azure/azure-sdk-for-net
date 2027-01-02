@@ -59,6 +59,29 @@ namespace Azure.Generator.Management.Utilities
         }
 
         /// <summary>
+        /// Singularizes a PascalCase or camelCase string by splitting it into words, singularizing only the last word,
+        /// and joining them back together in PascalCase.
+        /// </summary>
+        /// <param name="value">The string to singularize.</param>
+        /// <returns>The singularized PascalCase string.</returns>
+        public static string SingularizeLastWord(this string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+
+            var words = value.SplitByCamelCase().ToArray();
+            if (words.Length == 0)
+            {
+                return value;
+            }
+
+            words[words.Length - 1] = words[words.Length - 1].Singularize(inputIsKnownToBePlural: false);
+            return string.Concat(words);
+        }
+
+        /// <summary>
         /// Gets the collection method name for a resource based on its name.
         /// If the pluralized name is the same as the original (e.g., "Quota" stays "Quota"),
         /// returns "GetAll{resourceName}" to clearly indicate a collection.
