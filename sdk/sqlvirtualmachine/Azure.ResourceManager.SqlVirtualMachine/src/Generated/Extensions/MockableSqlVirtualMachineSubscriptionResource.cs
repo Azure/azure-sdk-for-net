@@ -61,14 +61,14 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SqlVmResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SqlVmResource> GetSqlVmsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SqlVirtualMachineResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<SqlVirtualMachineResource> GetSqlVirtualMachinesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlVmData, SqlVmResource>(new SqlVirtualMachines.GetAllAsyncCollectionResultOfT(SqlVirtualMachinesRestClient, Id.SubscriptionId, context, "MockableSqlVirtualMachineSubscriptionResource.GetSqlVms"), data => new SqlVmResource(Client, data));
+            return new AsyncPageableWrapper<SqlVirtualMachineData, SqlVirtualMachineResource>(new SqlVirtualMachines.GetAllAsyncCollectionResultOfT(SqlVirtualMachinesRestClient, Id.SubscriptionId, context, "MockableSqlVirtualMachineSubscriptionResource.GetSqlVirtualMachines"), data => new SqlVirtualMachineResource(Client, data));
         }
 
         /// <summary>
@@ -89,14 +89,14 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SqlVmResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SqlVmResource> GetSqlVms(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SqlVirtualMachineResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<SqlVirtualMachineResource> GetSqlVirtualMachines(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlVmData, SqlVmResource>(new SqlVirtualMachines.GetAllCollectionResultOfT(SqlVirtualMachinesRestClient, Id.SubscriptionId, context, "MockableSqlVirtualMachineSubscriptionResource.GetSqlVms"), data => new SqlVmResource(Client, data));
+            return new PageableWrapper<SqlVirtualMachineData, SqlVirtualMachineResource>(new SqlVirtualMachines.GetAllCollectionResultOfT(SqlVirtualMachinesRestClient, Id.SubscriptionId, context, "MockableSqlVirtualMachineSubscriptionResource.GetSqlVirtualMachines"), data => new SqlVirtualMachineResource(Client, data));
         }
 
         /// <summary>
@@ -117,14 +117,14 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SqlVmGroupResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SqlVmGroupResource> GetSqlVmGroupsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SqlVirtualMachineGroupResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<SqlVirtualMachineGroupResource> GetSqlVirtualMachineGroupsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlVmGroupData, SqlVmGroupResource>(new SqlVirtualMachineGroups.GetAllAsyncCollectionResultOfT(SqlVirtualMachineGroupsRestClient, Id.SubscriptionId, context, "MockableSqlVirtualMachineSubscriptionResource.GetSqlVmGroups"), data => new SqlVmGroupResource(Client, data));
+            return new AsyncPageableWrapper<SqlVirtualMachineGroupData, SqlVirtualMachineGroupResource>(new SqlVirtualMachineGroups.GetAllAsyncCollectionResultOfT(SqlVirtualMachineGroupsRestClient, Id.SubscriptionId, context, "MockableSqlVirtualMachineSubscriptionResource.GetSqlVirtualMachineGroups"), data => new SqlVirtualMachineGroupResource(Client, data));
         }
 
         /// <summary>
@@ -145,14 +145,14 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SqlVmGroupResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SqlVmGroupResource> GetSqlVmGroups(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SqlVirtualMachineGroupResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<SqlVirtualMachineGroupResource> GetSqlVirtualMachineGroups(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlVmGroupData, SqlVmGroupResource>(new SqlVirtualMachineGroups.GetAllCollectionResultOfT(SqlVirtualMachineGroupsRestClient, Id.SubscriptionId, context, "MockableSqlVirtualMachineSubscriptionResource.GetSqlVmGroups"), data => new SqlVmGroupResource(Client, data));
+            return new PageableWrapper<SqlVirtualMachineGroupData, SqlVirtualMachineGroupResource>(new SqlVirtualMachineGroups.GetAllCollectionResultOfT(SqlVirtualMachineGroupsRestClient, Id.SubscriptionId, context, "MockableSqlVirtualMachineSubscriptionResource.GetSqlVirtualMachineGroups"), data => new SqlVirtualMachineGroupResource(Client, data));
         }
     }
 }

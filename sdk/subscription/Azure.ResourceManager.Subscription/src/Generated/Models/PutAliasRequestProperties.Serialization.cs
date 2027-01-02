@@ -14,7 +14,7 @@ using Azure.ResourceManager.Subscription;
 namespace Azure.ResourceManager.Subscription.Models
 {
     /// <summary> Put subscription properties. </summary>
-    internal partial class PutAliasRequestProperties : IJsonModel<PutAliasRequestProperties>
+    public partial class PutAliasRequestProperties : IJsonModel<PutAliasRequestProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -147,11 +147,11 @@ namespace Azure.ResourceManager.Subscription.Models
                 return null;
             }
             string displayName = default;
-            SubscriptionWorkload? workload = default;
+            Workload? workload = default;
             string billingScope = default;
             string subscriptionId = default;
             string resellerId = default;
-            SubscriptionAliasAdditionalProperties additionalProperties = default;
+            PutAliasRequestAdditionalProperties additionalProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Subscription.Models
                     {
                         continue;
                     }
-                    workload = new SubscriptionWorkload(prop.Value.GetString());
+                    workload = new Workload(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("billingScope"u8))
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.Subscription.Models
                     {
                         continue;
                     }
-                    additionalProperties = SubscriptionAliasAdditionalProperties.DeserializeSubscriptionAliasAdditionalProperties(prop.Value, options);
+                    additionalProperties = PutAliasRequestAdditionalProperties.DeserializePutAliasRequestAdditionalProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

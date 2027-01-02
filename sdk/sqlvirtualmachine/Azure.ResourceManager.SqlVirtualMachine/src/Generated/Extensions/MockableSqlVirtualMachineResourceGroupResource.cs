@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
         {
         }
 
-        /// <summary> Gets a collection of SqlVms in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of SqlVms and their operations over a SqlVmResource. </returns>
-        public virtual SqlVmCollection GetSqlVms()
+        /// <summary> Gets a collection of SqlVirtualMachines in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of SqlVirtualMachines and their operations over a SqlVirtualMachineResource. </returns>
+        public virtual SqlVirtualMachineCollection GetSqlVirtualMachines()
         {
-            return GetCachedClient(client => new SqlVmCollection(client, Id));
+            return GetCachedClient(client => new SqlVirtualMachineCollection(client, Id));
         }
 
         /// <summary>
@@ -55,17 +55,17 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="sqlVmName"> Name of the SQL virtual machine. </param>
+        /// <param name="sqlVirtualMachineName"> Name of the SQL virtual machine. </param>
         /// <param name="expand"> The child resources to include in the response. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sqlVmName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sqlVmName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="sqlVirtualMachineName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sqlVirtualMachineName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SqlVmResource>> GetSqlVmAsync(string sqlVmName, string expand = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SqlVirtualMachineResource>> GetSqlVirtualMachineAsync(string sqlVirtualMachineName, string expand = default, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(sqlVmName, nameof(sqlVmName));
+            Argument.AssertNotNullOrEmpty(sqlVirtualMachineName, nameof(sqlVirtualMachineName));
 
-            return await GetSqlVms().GetAsync(sqlVmName, expand, cancellationToken).ConfigureAwait(false);
+            return await GetSqlVirtualMachines().GetAsync(sqlVirtualMachineName, expand, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -85,53 +85,24 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="sqlVmName"> Name of the SQL virtual machine. </param>
+        /// <param name="sqlVirtualMachineName"> Name of the SQL virtual machine. </param>
         /// <param name="expand"> The child resources to include in the response. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sqlVmName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sqlVmName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="sqlVirtualMachineName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sqlVirtualMachineName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SqlVmResource> GetSqlVm(string sqlVmName, string expand = default, CancellationToken cancellationToken = default)
+        public virtual Response<SqlVirtualMachineResource> GetSqlVirtualMachine(string sqlVirtualMachineName, string expand = default, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(sqlVmName, nameof(sqlVmName));
+            Argument.AssertNotNullOrEmpty(sqlVirtualMachineName, nameof(sqlVirtualMachineName));
 
-            return GetSqlVms().Get(sqlVmName, expand, cancellationToken);
+            return GetSqlVirtualMachines().Get(sqlVirtualMachineName, expand, cancellationToken);
         }
 
-        /// <summary> Gets a collection of SqlVmGroups in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of SqlVmGroups and their operations over a SqlVmGroupResource. </returns>
-        public virtual SqlVmGroupCollection GetSqlVmGroups()
+        /// <summary> Gets a collection of SqlVirtualMachineGroups in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of SqlVirtualMachineGroups and their operations over a SqlVirtualMachineGroupResource. </returns>
+        public virtual SqlVirtualMachineGroupCollection GetSqlVirtualMachineGroups()
         {
-            return GetCachedClient(client => new SqlVmGroupCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Gets a SQL virtual machine group.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> SqlVirtualMachineGroups_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2023-10-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sqlVmGroupName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sqlVmGroupName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<SqlVmGroupResource>> GetSqlVmGroupAsync(string sqlVmGroupName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(sqlVmGroupName, nameof(sqlVmGroupName));
-
-            return await GetSqlVmGroups().GetAsync(sqlVmGroupName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new SqlVirtualMachineGroupCollection(client, Id));
         }
 
         /// <summary>
@@ -151,16 +122,45 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
+        /// <param name="sqlVirtualMachineGroupName"> Name of the SQL virtual machine group. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sqlVmGroupName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sqlVmGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="sqlVirtualMachineGroupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sqlVirtualMachineGroupName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SqlVmGroupResource> GetSqlVmGroup(string sqlVmGroupName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SqlVirtualMachineGroupResource>> GetSqlVirtualMachineGroupAsync(string sqlVirtualMachineGroupName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(sqlVmGroupName, nameof(sqlVmGroupName));
+            Argument.AssertNotNullOrEmpty(sqlVirtualMachineGroupName, nameof(sqlVirtualMachineGroupName));
 
-            return GetSqlVmGroups().Get(sqlVmGroupName, cancellationToken);
+            return await GetSqlVirtualMachineGroups().GetAsync(sqlVirtualMachineGroupName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets a SQL virtual machine group.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> SqlVirtualMachineGroups_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2023-10-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="sqlVirtualMachineGroupName"> Name of the SQL virtual machine group. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sqlVirtualMachineGroupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sqlVirtualMachineGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<SqlVirtualMachineGroupResource> GetSqlVirtualMachineGroup(string sqlVirtualMachineGroupName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sqlVirtualMachineGroupName, nameof(sqlVirtualMachineGroupName));
+
+            return GetSqlVirtualMachineGroups().Get(sqlVirtualMachineGroupName, cancellationToken);
         }
     }
 }

@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.Subscription.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (SubscriptionAliasData item in Value)
+                foreach (SubscriptionAliasResultData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Subscription.Models
             {
                 return null;
             }
-            IReadOnlyList<SubscriptionAliasData> value = default;
+            IReadOnlyList<SubscriptionAliasResultData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.Subscription.Models
                     {
                         continue;
                     }
-                    List<SubscriptionAliasData> array = new List<SubscriptionAliasData>();
+                    List<SubscriptionAliasResultData> array = new List<SubscriptionAliasResultData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SubscriptionAliasData.DeserializeSubscriptionAliasData(item, options));
+                        array.Add(SubscriptionAliasResultData.DeserializeSubscriptionAliasResultData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.Subscription.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SubscriptionAliasListResult(value ?? new ChangeTrackingList<SubscriptionAliasData>(), nextLink, additionalBinaryDataProperties);
+            return new SubscriptionAliasListResult(value ?? new ChangeTrackingList<SubscriptionAliasResultData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

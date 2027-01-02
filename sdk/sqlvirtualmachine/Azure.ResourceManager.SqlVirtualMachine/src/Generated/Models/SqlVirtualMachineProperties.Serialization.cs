@@ -8,9 +8,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Net;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.SqlVirtualMachine;
 
 namespace Azure.ResourceManager.SqlVirtualMachine.Models
@@ -110,20 +108,20 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 writer.WritePropertyName("sqlImageSku"u8);
                 writer.WriteStringValue(SqlImageSku.Value.ToString());
             }
-            if (Optional.IsDefined(SqlVmGroupResourceId))
+            if (Optional.IsDefined(SqlVirtualMachineGroupResourceId))
             {
                 writer.WritePropertyName("sqlVirtualMachineGroupResourceId"u8);
-                writer.WriteStringValue(SqlVmGroupResourceId);
+                writer.WriteStringValue(SqlVirtualMachineGroupResourceId);
             }
-            if (Optional.IsDefined(WindowsServerFailoverClusterDomainCredentials))
+            if (Optional.IsDefined(WsfcDomainCredentials))
             {
                 writer.WritePropertyName("wsfcDomainCredentials"u8);
-                writer.WriteObjectValue(WindowsServerFailoverClusterDomainCredentials, options);
+                writer.WriteObjectValue(WsfcDomainCredentials, options);
             }
-            if (Optional.IsDefined(WindowsServerFailoverClusterStaticIP))
+            if (Optional.IsDefined(WsfcStaticIP))
             {
                 writer.WritePropertyName("wsfcStaticIp"u8);
-                writer.WriteStringValue(WindowsServerFailoverClusterStaticIP.ToString());
+                writer.WriteStringValue(WsfcStaticIP);
             }
             if (Optional.IsDefined(AutoPatchingSettings))
             {
@@ -222,37 +220,33 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             {
                 return null;
             }
-            ResourceIdentifier virtualMachineResourceId = default;
+            string virtualMachineResourceId = default;
             string provisioningState = default;
             string sqlImageOffer = default;
             SqlServerLicenseType? sqlServerLicenseType = default;
             SqlManagementMode? sqlManagement = default;
-            SqlVmLeastPrivilegeMode? leastPrivilegeMode = default;
+            LeastPrivilegeMode? leastPrivilegeMode = default;
             SqlImageSku? sqlImageSku = default;
-            ResourceIdentifier sqlVmGroupResourceId = default;
-            WindowsServerFailoverClusterDomainCredentials windowsServerFailoverClusterDomainCredentials = default;
-            IPAddress windowsServerFailoverClusterStaticIP = default;
-            SqlVmAutoPatchingSettings autoPatchingSettings = default;
-            SqlVmAutoBackupSettings autoBackupSettings = default;
-            SqlVmKeyVaultCredentialSettings keyVaultCredentialSettings = default;
-            SqlServerConfigurationsManagementSettings serverConfigurationsManagementSettings = default;
-            SqlVmStorageConfigurationSettings storageConfigurationSettings = default;
-            SqlVmTroubleshootingStatus troubleshootingStatus = default;
-            SqlVmAssessmentSettings assessmentSettings = default;
+            string sqlVirtualMachineGroupResourceId = default;
+            WsfcDomainCredentials wsfcDomainCredentials = default;
+            string wsfcStaticIP = default;
+            AutoPatchingSettings autoPatchingSettings = default;
+            AutoBackupSettings autoBackupSettings = default;
+            KeyVaultCredentialSettings keyVaultCredentialSettings = default;
+            ServerConfigurationsManagementSettings serverConfigurationsManagementSettings = default;
+            StorageConfigurationSettings storageConfigurationSettings = default;
+            TroubleshootingStatus troubleshootingStatus = default;
+            AssessmentSettings assessmentSettings = default;
             bool? enableAutomaticUpgrade = default;
-            SqlVmAdditionalOsPatch? additionalVmPatch = default;
-            SqlVmIdentity virtualMachineIdentitySettings = default;
-            SqlVmOsType? osType = default;
+            AdditionalOSPatch? additionalVmPatch = default;
+            VirtualMachineIdentity virtualMachineIdentitySettings = default;
+            OSType? osType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("virtualMachineResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    virtualMachineResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    virtualMachineResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -289,7 +283,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    leastPrivilegeMode = new SqlVmLeastPrivilegeMode(prop.Value.GetString());
+                    leastPrivilegeMode = new LeastPrivilegeMode(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sqlImageSku"u8))
@@ -303,11 +297,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 }
                 if (prop.NameEquals("sqlVirtualMachineGroupResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sqlVmGroupResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    sqlVirtualMachineGroupResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("wsfcDomainCredentials"u8))
@@ -316,16 +306,12 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    windowsServerFailoverClusterDomainCredentials = WindowsServerFailoverClusterDomainCredentials.DeserializeWindowsServerFailoverClusterDomainCredentials(prop.Value, options);
+                    wsfcDomainCredentials = WsfcDomainCredentials.DeserializeWsfcDomainCredentials(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("wsfcStaticIp"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    windowsServerFailoverClusterStaticIP = IPAddress.Parse(prop.Value.GetString());
+                    wsfcStaticIP = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("autoPatchingSettings"u8))
@@ -334,7 +320,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    autoPatchingSettings = SqlVmAutoPatchingSettings.DeserializeSqlVmAutoPatchingSettings(prop.Value, options);
+                    autoPatchingSettings = AutoPatchingSettings.DeserializeAutoPatchingSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("autoBackupSettings"u8))
@@ -343,7 +329,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    autoBackupSettings = SqlVmAutoBackupSettings.DeserializeSqlVmAutoBackupSettings(prop.Value, options);
+                    autoBackupSettings = AutoBackupSettings.DeserializeAutoBackupSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("keyVaultCredentialSettings"u8))
@@ -352,7 +338,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    keyVaultCredentialSettings = SqlVmKeyVaultCredentialSettings.DeserializeSqlVmKeyVaultCredentialSettings(prop.Value, options);
+                    keyVaultCredentialSettings = KeyVaultCredentialSettings.DeserializeKeyVaultCredentialSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("serverConfigurationsManagementSettings"u8))
@@ -361,7 +347,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    serverConfigurationsManagementSettings = SqlServerConfigurationsManagementSettings.DeserializeSqlServerConfigurationsManagementSettings(prop.Value, options);
+                    serverConfigurationsManagementSettings = ServerConfigurationsManagementSettings.DeserializeServerConfigurationsManagementSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageConfigurationSettings"u8))
@@ -370,7 +356,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    storageConfigurationSettings = SqlVmStorageConfigurationSettings.DeserializeSqlVmStorageConfigurationSettings(prop.Value, options);
+                    storageConfigurationSettings = StorageConfigurationSettings.DeserializeStorageConfigurationSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("troubleshootingStatus"u8))
@@ -379,7 +365,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    troubleshootingStatus = SqlVmTroubleshootingStatus.DeserializeSqlVmTroubleshootingStatus(prop.Value, options);
+                    troubleshootingStatus = TroubleshootingStatus.DeserializeTroubleshootingStatus(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("assessmentSettings"u8))
@@ -388,7 +374,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    assessmentSettings = SqlVmAssessmentSettings.DeserializeSqlVmAssessmentSettings(prop.Value, options);
+                    assessmentSettings = AssessmentSettings.DeserializeAssessmentSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("enableAutomaticUpgrade"u8))
@@ -406,7 +392,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    additionalVmPatch = new SqlVmAdditionalOsPatch(prop.Value.GetString());
+                    additionalVmPatch = new AdditionalOSPatch(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("virtualMachineIdentitySettings"u8))
@@ -415,7 +401,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    virtualMachineIdentitySettings = SqlVmIdentity.DeserializeSqlVmIdentity(prop.Value, options);
+                    virtualMachineIdentitySettings = VirtualMachineIdentity.DeserializeVirtualMachineIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("osType"u8))
@@ -424,7 +410,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    osType = prop.Value.GetString().ToSqlVmOsType();
+                    osType = prop.Value.GetString().ToOSType();
                     continue;
                 }
                 if (options.Format != "W")
@@ -440,9 +426,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 sqlManagement,
                 leastPrivilegeMode,
                 sqlImageSku,
-                sqlVmGroupResourceId,
-                windowsServerFailoverClusterDomainCredentials,
-                windowsServerFailoverClusterStaticIP,
+                sqlVirtualMachineGroupResourceId,
+                wsfcDomainCredentials,
+                wsfcStaticIP,
                 autoPatchingSettings,
                 autoBackupSettings,
                 keyVaultCredentialSettings,

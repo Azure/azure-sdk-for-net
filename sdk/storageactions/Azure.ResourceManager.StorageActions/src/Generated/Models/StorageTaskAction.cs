@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.StorageActions.Models
         /// <param name="if"> The if block of storage task operation. </param>
         /// <param name="else"> The else block of storage task operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageTaskAction(StorageTaskIfCondition @if, StorageTaskElseCondition @else, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal StorageTaskAction(StorageTaskIfCondition @if, ElseCondition @else, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             If = @if;
             Else = @else;
@@ -42,6 +42,6 @@ namespace Azure.ResourceManager.StorageActions.Models
         public StorageTaskIfCondition If { get; set; }
 
         /// <summary> The else block of storage task operation. </summary>
-        internal StorageTaskElseCondition Else { get; set; }
+        internal ElseCondition Else { get; set; }
     }
 }

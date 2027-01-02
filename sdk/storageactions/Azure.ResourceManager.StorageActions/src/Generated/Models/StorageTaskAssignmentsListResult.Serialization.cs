@@ -8,10 +8,8 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.Resources.Models;
 using Azure.ResourceManager.StorageActions;
 
 namespace Azure.ResourceManager.StorageActions.Models
@@ -88,14 +86,9 @@ namespace Azure.ResourceManager.StorageActions.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (SubResource item in Value)
+                foreach (StorageTaskAssignment item in Value)
                 {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    ((IJsonModel<SubResource>)item).Write(writer, options);
+                    writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -146,24 +139,17 @@ namespace Azure.ResourceManager.StorageActions.Models
             {
                 return null;
             }
-            IReadOnlyList<SubResource> value = default;
+            IReadOnlyList<StorageTaskAssignment> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<SubResource> array = new List<SubResource>();
+                    List<StorageTaskAssignment> array = new List<StorageTaskAssignment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(ModelReaderWriter.Read<SubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerStorageActionsContext.Default));
-                        }
+                        array.Add(StorageTaskAssignment.DeserializeStorageTaskAssignment(item, options));
                     }
                     value = array;
                     continue;
@@ -182,7 +168,7 @@ namespace Azure.ResourceManager.StorageActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new StorageTaskAssignmentsListResult(value ?? new ChangeTrackingList<SubResource>(), nextLink, additionalBinaryDataProperties);
+            return new StorageTaskAssignmentsListResult(value ?? new ChangeTrackingList<StorageTaskAssignment>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

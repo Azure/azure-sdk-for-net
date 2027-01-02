@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.StandbyPool
 {
     /// <summary></summary>
-    public partial class StandbyVirtualMachinePoolRuntimeViewResource : IJsonModel<StandbyVirtualMachinePoolRuntimeViewData>
+    public partial class StandbyVirtualMachinePoolRuntimeViewResource : IJsonModel<StandbyVirtualMachinePoolRuntimeViewResourceData>
     {
-        private static IJsonModel<StandbyVirtualMachinePoolRuntimeViewData> s_dataDeserializationInstance;
+        private static IJsonModel<StandbyVirtualMachinePoolRuntimeViewResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<StandbyVirtualMachinePoolRuntimeViewData> DataDeserializationInstance => s_dataDeserializationInstance ??= new StandbyVirtualMachinePoolRuntimeViewData();
+        private static IJsonModel<StandbyVirtualMachinePoolRuntimeViewResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new StandbyVirtualMachinePoolRuntimeViewResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<StandbyVirtualMachinePoolRuntimeViewData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<StandbyVirtualMachinePoolRuntimeViewData>)Data).Write(writer, options);
+        void IJsonModel<StandbyVirtualMachinePoolRuntimeViewResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<StandbyVirtualMachinePoolRuntimeViewResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StandbyVirtualMachinePoolRuntimeViewData IJsonModel<StandbyVirtualMachinePoolRuntimeViewData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        StandbyVirtualMachinePoolRuntimeViewResourceData IJsonModel<StandbyVirtualMachinePoolRuntimeViewResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<StandbyVirtualMachinePoolRuntimeViewData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<StandbyVirtualMachinePoolRuntimeViewData>(Data, options, AzureResourceManagerStandbyPoolContext.Default);
+        BinaryData IPersistableModel<StandbyVirtualMachinePoolRuntimeViewResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<StandbyVirtualMachinePoolRuntimeViewResourceData>(Data, options, AzureResourceManagerStandbyPoolContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StandbyVirtualMachinePoolRuntimeViewData IPersistableModel<StandbyVirtualMachinePoolRuntimeViewData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<StandbyVirtualMachinePoolRuntimeViewData>(data, options, AzureResourceManagerStandbyPoolContext.Default);
+        StandbyVirtualMachinePoolRuntimeViewResourceData IPersistableModel<StandbyVirtualMachinePoolRuntimeViewResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<StandbyVirtualMachinePoolRuntimeViewResourceData>(data, options, AzureResourceManagerStandbyPoolContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<StandbyVirtualMachinePoolRuntimeViewData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<StandbyVirtualMachinePoolRuntimeViewResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

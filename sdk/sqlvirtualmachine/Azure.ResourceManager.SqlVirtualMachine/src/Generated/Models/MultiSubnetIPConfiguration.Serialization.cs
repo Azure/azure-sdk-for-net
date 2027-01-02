@@ -80,9 +80,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 throw new FormatException($"The model {nameof(MultiSubnetIPConfiguration)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("privateIpAddress"u8);
-            writer.WriteObjectValue(PrivateIPAddress, options);
+            writer.WriteObjectValue<AvailabilityGroupListenerPrivateIPAddress>(PrivateIPAddress, options);
             writer.WritePropertyName("sqlVirtualMachineInstance"u8);
-            writer.WriteStringValue(SqlVmInstance);
+            writer.WriteStringValue(SqlVirtualMachineInstance);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 return null;
             }
             AvailabilityGroupListenerPrivateIPAddress privateIPAddress = default;
-            string sqlVmInstance = default;
+            string sqlVirtualMachineInstance = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 }
                 if (prop.NameEquals("sqlVirtualMachineInstance"u8))
                 {
-                    sqlVmInstance = prop.Value.GetString();
+                    sqlVirtualMachineInstance = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MultiSubnetIPConfiguration(privateIPAddress, sqlVmInstance, additionalBinaryDataProperties);
+            return new MultiSubnetIPConfiguration(privateIPAddress, sqlVirtualMachineInstance, additionalBinaryDataProperties);
         }
     }
 }

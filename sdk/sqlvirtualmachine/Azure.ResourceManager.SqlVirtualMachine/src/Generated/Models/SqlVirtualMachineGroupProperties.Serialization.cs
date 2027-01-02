@@ -104,10 +104,10 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 writer.WritePropertyName("clusterConfiguration"u8);
                 writer.WriteStringValue(ClusterConfiguration.Value.ToString());
             }
-            if (Optional.IsDefined(WindowsServerFailoverClusterDomainProfile))
+            if (Optional.IsDefined(WsfcDomainProfile))
             {
                 writer.WritePropertyName("wsfcDomainProfile"u8);
-                writer.WriteObjectValue(WindowsServerFailoverClusterDomainProfile, options);
+                writer.WriteObjectValue(WsfcDomainProfile, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -154,10 +154,10 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             string provisioningState = default;
             string sqlImageOffer = default;
             SqlVmGroupImageSku? sqlImageSku = default;
-            SqlVmGroupScaleType? scaleType = default;
-            SqlVmClusterManagerType? clusterManagerType = default;
-            SqlVmClusterConfiguration? clusterConfiguration = default;
-            WindowsServerFailoverClusterDomainProfile windowsServerFailoverClusterDomainProfile = default;
+            ScaleType? scaleType = default;
+            ClusterManagerType? clusterManagerType = default;
+            ClusterConfiguration? clusterConfiguration = default;
+            WsfcDomainProfile wsfcDomainProfile = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    scaleType = new SqlVmGroupScaleType(prop.Value.GetString());
+                    scaleType = new ScaleType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("clusterManagerType"u8))
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    clusterManagerType = new SqlVmClusterManagerType(prop.Value.GetString());
+                    clusterManagerType = new ClusterManagerType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("clusterConfiguration"u8))
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    clusterConfiguration = new SqlVmClusterConfiguration(prop.Value.GetString());
+                    clusterConfiguration = new ClusterConfiguration(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("wsfcDomainProfile"u8))
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    windowsServerFailoverClusterDomainProfile = WindowsServerFailoverClusterDomainProfile.DeserializeWindowsServerFailoverClusterDomainProfile(prop.Value, options);
+                    wsfcDomainProfile = WsfcDomainProfile.DeserializeWsfcDomainProfile(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 scaleType,
                 clusterManagerType,
                 clusterConfiguration,
-                windowsServerFailoverClusterDomainProfile,
+                wsfcDomainProfile,
                 additionalBinaryDataProperties);
         }
     }

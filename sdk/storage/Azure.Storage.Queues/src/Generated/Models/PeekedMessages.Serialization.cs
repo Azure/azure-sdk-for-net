@@ -18,7 +18,7 @@ using Azure.Storage.Queues;
 namespace Azure.Storage.Queues.Models
 {
     /// <summary> The response of peek messages. </summary>
-    internal partial class PeekedMessages : IPersistableModel<PeekedMessages>, IXmlSerializable
+    public partial class PeekedMessages : IPersistableModel<PeekedMessages>, IXmlSerializable
     {
         /// <summary> Initializes a new instance of <see cref="PeekedMessages"/> for deserialization. </summary>
         internal PeekedMessages()

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Subscription.Models
 {
     /// <summary> Put subscription properties. </summary>
-    internal partial class PutAliasRequestProperties
+    public partial class PutAliasRequestProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="resellerId"> Reseller Id. </param>
         /// <param name="additionalProperties"> Put alias request additional properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PutAliasRequestProperties(string displayName, SubscriptionWorkload? workload, string billingScope, string subscriptionId, string resellerId, SubscriptionAliasAdditionalProperties additionalProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PutAliasRequestProperties(string displayName, Workload? workload, string billingScope, string subscriptionId, string resellerId, PutAliasRequestAdditionalProperties additionalProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             Workload = workload;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Subscription.Models
         public string DisplayName { get; set; }
 
         /// <summary> The workload type of the subscription. It can be either Production or DevTest. </summary>
-        public SubscriptionWorkload? Workload { get; set; }
+        public Workload? Workload { get; set; }
 
         /// <summary>
         /// Billing scope of the subscription.
@@ -66,6 +66,6 @@ namespace Azure.ResourceManager.Subscription.Models
         public string ResellerId { get; set; }
 
         /// <summary> Put alias request additional properties. </summary>
-        public SubscriptionAliasAdditionalProperties AdditionalProperties { get; set; }
+        public PutAliasRequestAdditionalProperties AdditionalProperties { get; set; }
     }
 }

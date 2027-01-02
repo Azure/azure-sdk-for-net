@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
         }
 
         /// <summary> List of load balancer configurations for an availability group listener. </summary>
-        public IList<AvailabilityGroupListenerLoadBalancerConfiguration> LoadBalancerConfigurations
+        public IList<LoadBalancerConfiguration> LoadBalancerConfigurations
         {
             get
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
         }
 
         /// <summary> Replica configurations. </summary>
-        public IList<AvailabilityGroupReplica> AvailabilityGroupReplicas
+        public IList<AgReplica> AvailabilityGroupReplicas
         {
             get
             {

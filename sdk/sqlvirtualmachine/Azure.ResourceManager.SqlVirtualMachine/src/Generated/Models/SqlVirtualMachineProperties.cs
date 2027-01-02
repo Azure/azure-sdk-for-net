@@ -7,8 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Net;
-using Azure.Core;
 
 namespace Azure.ResourceManager.SqlVirtualMachine.Models
 {
@@ -30,9 +28,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         /// <param name="sqlManagement"> SQL Server Management type. NOTE: This parameter is not used anymore. API will automatically detect the Sql Management, refrain from using it. </param>
         /// <param name="leastPrivilegeMode"> SQL IaaS Agent least privilege mode. </param>
         /// <param name="sqlImageSku"> SQL Server edition type. </param>
-        /// <param name="sqlVmGroupResourceId"> ARM resource id of the SQL virtual machine group this SQL virtual machine is or will be part of. </param>
-        /// <param name="windowsServerFailoverClusterDomainCredentials"> Domain credentials for setting up Windows Server Failover Cluster for SQL availability group. </param>
-        /// <param name="windowsServerFailoverClusterStaticIP"> Domain credentials for setting up Windows Server Failover Cluster for SQL availability group. </param>
+        /// <param name="sqlVirtualMachineGroupResourceId"> ARM resource id of the SQL virtual machine group this SQL virtual machine is or will be part of. </param>
+        /// <param name="wsfcDomainCredentials"> Domain credentials for setting up Windows Server Failover Cluster for SQL availability group. </param>
+        /// <param name="wsfcStaticIP"> Domain credentials for setting up Windows Server Failover Cluster for SQL availability group. </param>
         /// <param name="autoPatchingSettings"> Auto patching settings for applying critical security updates to SQL virtual machine. </param>
         /// <param name="autoBackupSettings"> Auto backup settings for SQL Server. </param>
         /// <param name="keyVaultCredentialSettings"> Key vault credential settings. </param>
@@ -45,7 +43,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         /// <param name="virtualMachineIdentitySettings"> Virtual Machine Identity details used for Sql IaaS extension configurations. </param>
         /// <param name="osType"> Operating System of the current SQL Virtual Machine. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlVirtualMachineProperties(ResourceIdentifier virtualMachineResourceId, string provisioningState, string sqlImageOffer, SqlServerLicenseType? sqlServerLicenseType, SqlManagementMode? sqlManagement, SqlVmLeastPrivilegeMode? leastPrivilegeMode, SqlImageSku? sqlImageSku, ResourceIdentifier sqlVmGroupResourceId, WindowsServerFailoverClusterDomainCredentials windowsServerFailoverClusterDomainCredentials, IPAddress windowsServerFailoverClusterStaticIP, SqlVmAutoPatchingSettings autoPatchingSettings, SqlVmAutoBackupSettings autoBackupSettings, SqlVmKeyVaultCredentialSettings keyVaultCredentialSettings, SqlServerConfigurationsManagementSettings serverConfigurationsManagementSettings, SqlVmStorageConfigurationSettings storageConfigurationSettings, SqlVmTroubleshootingStatus troubleshootingStatus, SqlVmAssessmentSettings assessmentSettings, bool? enableAutomaticUpgrade, SqlVmAdditionalOsPatch? additionalVmPatch, SqlVmIdentity virtualMachineIdentitySettings, SqlVmOsType? osType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlVirtualMachineProperties(string virtualMachineResourceId, string provisioningState, string sqlImageOffer, SqlServerLicenseType? sqlServerLicenseType, SqlManagementMode? sqlManagement, LeastPrivilegeMode? leastPrivilegeMode, SqlImageSku? sqlImageSku, string sqlVirtualMachineGroupResourceId, WsfcDomainCredentials wsfcDomainCredentials, string wsfcStaticIP, AutoPatchingSettings autoPatchingSettings, AutoBackupSettings autoBackupSettings, KeyVaultCredentialSettings keyVaultCredentialSettings, ServerConfigurationsManagementSettings serverConfigurationsManagementSettings, StorageConfigurationSettings storageConfigurationSettings, TroubleshootingStatus troubleshootingStatus, AssessmentSettings assessmentSettings, bool? enableAutomaticUpgrade, AdditionalOSPatch? additionalVmPatch, VirtualMachineIdentity virtualMachineIdentitySettings, OSType? osType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VirtualMachineResourceId = virtualMachineResourceId;
             ProvisioningState = provisioningState;
@@ -54,9 +52,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             SqlManagement = sqlManagement;
             LeastPrivilegeMode = leastPrivilegeMode;
             SqlImageSku = sqlImageSku;
-            SqlVmGroupResourceId = sqlVmGroupResourceId;
-            WindowsServerFailoverClusterDomainCredentials = windowsServerFailoverClusterDomainCredentials;
-            WindowsServerFailoverClusterStaticIP = windowsServerFailoverClusterStaticIP;
+            SqlVirtualMachineGroupResourceId = sqlVirtualMachineGroupResourceId;
+            WsfcDomainCredentials = wsfcDomainCredentials;
+            WsfcStaticIP = wsfcStaticIP;
             AutoPatchingSettings = autoPatchingSettings;
             AutoBackupSettings = autoBackupSettings;
             KeyVaultCredentialSettings = keyVaultCredentialSettings;
@@ -72,7 +70,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         }
 
         /// <summary> ARM Resource id of underlying virtual machine created from SQL marketplace image. </summary>
-        public ResourceIdentifier VirtualMachineResourceId { get; set; }
+        public string VirtualMachineResourceId { get; set; }
 
         /// <summary> Provisioning state to track the async operation status. </summary>
         public string ProvisioningState { get; }
@@ -87,48 +85,48 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         public SqlManagementMode? SqlManagement { get; set; }
 
         /// <summary> SQL IaaS Agent least privilege mode. </summary>
-        public SqlVmLeastPrivilegeMode? LeastPrivilegeMode { get; set; }
+        public LeastPrivilegeMode? LeastPrivilegeMode { get; set; }
 
         /// <summary> SQL Server edition type. </summary>
         public SqlImageSku? SqlImageSku { get; set; }
 
         /// <summary> ARM resource id of the SQL virtual machine group this SQL virtual machine is or will be part of. </summary>
-        public ResourceIdentifier SqlVmGroupResourceId { get; set; }
+        public string SqlVirtualMachineGroupResourceId { get; set; }
 
         /// <summary> Domain credentials for setting up Windows Server Failover Cluster for SQL availability group. </summary>
-        public WindowsServerFailoverClusterDomainCredentials WindowsServerFailoverClusterDomainCredentials { get; set; }
+        public WsfcDomainCredentials WsfcDomainCredentials { get; set; }
 
         /// <summary> Domain credentials for setting up Windows Server Failover Cluster for SQL availability group. </summary>
-        public IPAddress WindowsServerFailoverClusterStaticIP { get; set; }
+        public string WsfcStaticIP { get; set; }
 
         /// <summary> Auto patching settings for applying critical security updates to SQL virtual machine. </summary>
-        public SqlVmAutoPatchingSettings AutoPatchingSettings { get; set; }
+        public AutoPatchingSettings AutoPatchingSettings { get; set; }
 
         /// <summary> Auto backup settings for SQL Server. </summary>
-        public SqlVmAutoBackupSettings AutoBackupSettings { get; set; }
+        public AutoBackupSettings AutoBackupSettings { get; set; }
 
         /// <summary> Key vault credential settings. </summary>
-        public SqlVmKeyVaultCredentialSettings KeyVaultCredentialSettings { get; set; }
+        public KeyVaultCredentialSettings KeyVaultCredentialSettings { get; set; }
 
         /// <summary> SQL Server configuration management settings. </summary>
-        public SqlServerConfigurationsManagementSettings ServerConfigurationsManagementSettings { get; set; }
+        public ServerConfigurationsManagementSettings ServerConfigurationsManagementSettings { get; set; }
 
         /// <summary> Storage Configuration Settings. </summary>
-        public SqlVmStorageConfigurationSettings StorageConfigurationSettings { get; set; }
+        public StorageConfigurationSettings StorageConfigurationSettings { get; set; }
 
         /// <summary> Troubleshooting status. </summary>
-        public SqlVmTroubleshootingStatus TroubleshootingStatus { get; }
+        public TroubleshootingStatus TroubleshootingStatus { get; }
 
         /// <summary> SQL best practices Assessment Settings. </summary>
-        public SqlVmAssessmentSettings AssessmentSettings { get; set; }
+        public AssessmentSettings AssessmentSettings { get; set; }
 
         /// <summary> Enable automatic upgrade of Sql IaaS extension Agent. </summary>
         public bool? EnableAutomaticUpgrade { get; set; }
 
         /// <summary> Additional VM Patching solution enabled on the Virtual Machine. </summary>
-        public SqlVmAdditionalOsPatch? AdditionalVmPatch { get; }
+        public AdditionalOSPatch? AdditionalVmPatch { get; }
 
         /// <summary> Virtual Machine Identity details used for Sql IaaS extension configurations. </summary>
-        public SqlVmIdentity VirtualMachineIdentitySettings { get; set; }
+        public VirtualMachineIdentity VirtualMachineIdentitySettings { get; set; }
     }
 }

@@ -28,58 +28,123 @@ namespace Azure.Storage.Queues.Models
             return new QueueServiceProperties(logging, hourMetrics, minuteMetrics, cors.ToList());
         }
 
-        /// <summary> Azure Analytics Logging settings. </summary>
-        /// <param name="version"></param>
-        /// <param name="delete"></param>
-        /// <param name="read"></param>
-        /// <param name="write"></param>
-        /// <param name="retentionPolicy"></param>
-        /// <returns> A new <see cref="Models.QueueAnalyticsLogging"/> instance for mocking. </returns>
-        public static QueueAnalyticsLogging QueueAnalyticsLogging(string version = default, bool delete = default, bool read = default, bool write = default, QueueRetentionPolicy retentionPolicy = default)
+        /// <summary> Statistics for the storage queue service. </summary>
+        /// <param name="geoReplication"> The geo replication stats. </param>
+        /// <returns> A new <see cref="Models.QueueServiceStats"/> instance for mocking. </returns>
+        public static QueueServiceStats QueueServiceStats(GeoReplication geoReplication = default)
         {
-            return new QueueAnalyticsLogging(version, delete, read, write, retentionPolicy);
+            return new QueueServiceStats(geoReplication);
         }
 
-        /// <summary> The retention policy. </summary>
-        /// <param name="enabled"> Whether to enable the retention policy. </param>
-        /// <param name="days"> The number of days to retain the logs. </param>
-        /// <returns> A new <see cref="Models.QueueRetentionPolicy"/> instance for mocking. </returns>
-        public static QueueRetentionPolicy QueueRetentionPolicy(bool enabled = default, int? days = default)
+        /// <summary> Geo replication information for the secondary storage location. </summary>
+        /// <param name="status"> The status of the secondary location. </param>
+        /// <param name="lastSyncOn">
+        /// A GMT date/time value, to the second. All primary writes preceding this value are guaranteed to be available
+        /// for read operations at the secondary. Primary writes after this point in time may or may not be available
+        /// for reads.
+        /// </param>
+        /// <returns> A new <see cref="Models.GeoReplication"/> instance for mocking. </returns>
+        public static GeoReplication GeoReplication(GeoReplicationStatus status = default, DateTimeOffset lastSyncOn = default)
         {
-            return new QueueRetentionPolicy(enabled, days);
+            return new GeoReplication(status, lastSyncOn);
         }
 
-        /// <summary> The metrics properties. </summary>
-        /// <param name="version"> The version of the metrics properties. </param>
-        /// <param name="enabled"> Whether it is enabled. </param>
-        /// <param name="includeApis"> Whether to include API in the metrics. </param>
-        /// <param name="retentionPolicy"> The retention policy of the metrics. </param>
-        /// <returns> A new <see cref="Models.QueueMetrics"/> instance for mocking. </returns>
-        public static QueueMetrics QueueMetrics(string version = default, bool enabled = default, bool? includeApis = default, QueueRetentionPolicy retentionPolicy = default)
+        /// <summary> An array of signed identifiers. </summary>
+        /// <param name="items"> The list of signed identifiers. </param>
+        /// <returns> A new <see cref="Models.SignedIdentifiers"/> instance for mocking. </returns>
+        public static SignedIdentifiers SignedIdentifiers(IEnumerable<SignedIdentifier> items = default)
         {
-            return new QueueMetrics(version, enabled, includeApis, retentionPolicy);
+            items ??= new ChangeTrackingList<SignedIdentifier>();
+
+            return new SignedIdentifiers(items.ToList());
         }
 
-        /// <summary> The CORS rules. </summary>
-        /// <param name="allowedOrigins"></param>
-        /// <param name="allowedMethods"></param>
-        /// <param name="allowedHeaders"></param>
-        /// <param name="exposedHeaders"></param>
-        /// <param name="maxAgeInSeconds"></param>
-        /// <returns> A new <see cref="Models.QueueCorsRule"/> instance for mocking. </returns>
-        public static QueueCorsRule QueueCorsRule(string allowedOrigins = default, string allowedMethods = default, string allowedHeaders = default, string exposedHeaders = default, int maxAgeInSeconds = default)
+        /// <summary> The signed identifier. </summary>
+        /// <param name="id"> The unique ID for the signed identifier. </param>
+        /// <param name="accessPolicy"> The access policy for the signed identifier. </param>
+        /// <returns> A new <see cref="Models.SignedIdentifier"/> instance for mocking. </returns>
+        public static SignedIdentifier SignedIdentifier(string id = default, AccessPolicy accessPolicy = default)
         {
-            return new QueueCorsRule(allowedOrigins, allowedMethods, allowedHeaders, exposedHeaders, maxAgeInSeconds);
+            return new SignedIdentifier(id, accessPolicy);
         }
 
         /// <summary> The access policy. </summary>
-        /// <param name="startsOn"> The date-time the policy is active. </param>
-        /// <param name="expiresOn"> The date-time the policy expires. </param>
-        /// <param name="permissions"> The permissions for the policy. </param>
-        /// <returns> A new <see cref="Models.QueueAccessPolicy"/> instance for mocking. </returns>
-        public static QueueAccessPolicy QueueAccessPolicy(DateTimeOffset? startsOn = default, DateTimeOffset? expiresOn = default, string permissions = default)
+        /// <param name="start"> The date-time the policy is active. </param>
+        /// <param name="expiry"> The date-time the policy expires. </param>
+        /// <param name="permission"> The permissions for the policy. </param>
+        /// <returns> A new <see cref="Models.AccessPolicy"/> instance for mocking. </returns>
+        public static AccessPolicy AccessPolicy(DateTimeOffset? start = default, DateTimeOffset? expiry = default, string permission = default)
         {
-            return new QueueAccessPolicy(startsOn, expiresOn, permissions);
+            return new AccessPolicy(start, expiry, permission);
+        }
+
+        /// <summary> The response of receive messages. </summary>
+        /// <param name="items"> The list of received messages. </param>
+        /// <returns> A new <see cref="Models.ReceivedMessages"/> instance for mocking. </returns>
+        public static ReceivedMessages ReceivedMessages(IEnumerable<ReceivedMessage> items = default)
+        {
+            items ??= new ChangeTrackingList<ReceivedMessage>();
+
+            return new ReceivedMessages(items.ToList());
+        }
+
+        /// <summary> The received queue message. </summary>
+        /// <param name="messageId"> The ID of the message. </param>
+        /// <param name="insertionOn"> The time the message was inserted into the queue. </param>
+        /// <param name="expiresOn"> The time that the message will expire and be automatically deleted. </param>
+        /// <param name="popReceipt">
+        /// An opaque value required to delete the message. If deletion fails using this
+        /// PopReceipt then the message has been dequeued by another client.
+        /// </param>
+        /// <param name="timeNextVisible"> The time that the message will again become visible in the queue. </param>
+        /// <param name="dequeueCount"> The number of times the message has been dequeued. </param>
+        /// <param name="messageText"> The content of the message. </param>
+        /// <returns> A new <see cref="Models.ReceivedMessage"/> instance for mocking. </returns>
+        public static ReceivedMessage ReceivedMessage(string messageId = default, DateTimeOffset insertionOn = default, DateTimeOffset expiresOn = default, string popReceipt = default, DateTimeOffset timeNextVisible = default, long dequeueCount = default, string messageText = default)
+        {
+            return new ReceivedMessage(
+                messageId,
+                insertionOn,
+                expiresOn,
+                popReceipt,
+                timeNextVisible,
+                dequeueCount,
+                messageText);
+        }
+
+        /// <summary> The response of send message. </summary>
+        /// <param name="items"> The list of sent messages. </param>
+        /// <returns> A new <see cref="Models.ListOfSentMessage"/> instance for mocking. </returns>
+        public static ListOfSentMessage ListOfSentMessage(IEnumerable<SentMessage> items = default)
+        {
+            items ??= new ChangeTrackingList<SentMessage>();
+
+            return new ListOfSentMessage(items.ToList());
+        }
+
+        /// <summary> The sent queue message. </summary>
+        /// <param name="messageId"> The ID of the message. </param>
+        /// <param name="insertionOn"> The time the message was inserted into the queue. </param>
+        /// <param name="expiresOn"> The time that the message will expire and be automatically deleted. </param>
+        /// <param name="popReceipt">
+        /// An opaque value required to delete the message. If deletion fails using this
+        /// PopReceipt then the message has been dequeued by another client.
+        /// </param>
+        /// <param name="timeNextVisible"> The time that the message will again become visible in the queue. </param>
+        /// <returns> A new <see cref="Models.SentMessage"/> instance for mocking. </returns>
+        public static SentMessage SentMessage(string messageId = default, DateTimeOffset insertionOn = default, DateTimeOffset expiresOn = default, string popReceipt = default, DateTimeOffset timeNextVisible = default)
+        {
+            return new SentMessage(messageId, insertionOn, expiresOn, popReceipt, timeNextVisible);
+        }
+
+        /// <summary> The response of peek messages. </summary>
+        /// <param name="items"> The list of peeked messages. </param>
+        /// <returns> A new <see cref="Models.PeekedMessages"/> instance for mocking. </returns>
+        public static PeekedMessages PeekedMessages(IEnumerable<PeekedMessage> items = default)
+        {
+            items ??= new ChangeTrackingList<PeekedMessage>();
+
+            return new PeekedMessages(items.ToList());
         }
     }
 }

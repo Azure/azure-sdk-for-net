@@ -23,6 +23,8 @@ namespace Azure.ResourceManager.Subscription.Mocking
     {
         private ClientDiagnostics _subscriptionOperationGroupClientDiagnostics;
         private SubscriptionOperationGroup _subscriptionOperationGroupRestClient;
+        private ClientDiagnostics _subscriptionOperationOperationGroupClientDiagnostics;
+        private SubscriptionOperationOperationGroup _subscriptionOperationOperationGroupRestClient;
         private ClientDiagnostics _subscriptionsOperationGroupClientDiagnostics;
         private SubscriptionsOperationGroup _subscriptionsOperationGroupRestClient;
 
@@ -42,15 +44,19 @@ namespace Azure.ResourceManager.Subscription.Mocking
 
         private SubscriptionOperationGroup SubscriptionOperationGroupRestClient => _subscriptionOperationGroupRestClient ??= new SubscriptionOperationGroup(SubscriptionOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-11-01-preview");
 
+        private ClientDiagnostics SubscriptionOperationOperationGroupClientDiagnostics => _subscriptionOperationOperationGroupClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Subscription.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private SubscriptionOperationOperationGroup SubscriptionOperationOperationGroupRestClient => _subscriptionOperationOperationGroupRestClient ??= new SubscriptionOperationOperationGroup(SubscriptionOperationOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-11-01-preview");
+
         private ClientDiagnostics SubscriptionsOperationGroupClientDiagnostics => _subscriptionsOperationGroupClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Subscription.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
         private SubscriptionsOperationGroup SubscriptionsOperationGroupRestClient => _subscriptionsOperationGroupRestClient ??= new SubscriptionsOperationGroup(SubscriptionsOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-11-01-preview");
 
-        /// <summary> Gets a collection of SubscriptionAliases in the <see cref="TenantResource"/>. </summary>
-        /// <returns> An object representing collection of SubscriptionAliases and their operations over a SubscriptionAliasResource. </returns>
-        public virtual SubscriptionAliasCollection GetSubscriptionAliases()
+        /// <summary> Gets a collection of SubscriptionAliasResponses in the <see cref="TenantResource"/>. </summary>
+        /// <returns> An object representing collection of SubscriptionAliasResponses and their operations over a SubscriptionAliasResponseResource. </returns>
+        public virtual SubscriptionAliasResponseCollection GetSubscriptionAliasResponses()
         {
-            return GetCachedClient(client => new SubscriptionAliasCollection(client, Id));
+            return GetCachedClient(client => new SubscriptionAliasResponseCollection(client, Id));
         }
 
         /// <summary>
@@ -75,11 +81,11 @@ namespace Azure.ResourceManager.Subscription.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="aliasName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="aliasName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SubscriptionAliasResource>> GetSubscriptionAliasAsync(string aliasName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SubscriptionAliasResponseResource>> GetSubscriptionAliasResponseAsync(string aliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-            return await GetSubscriptionAliases().GetAsync(aliasName, cancellationToken).ConfigureAwait(false);
+            return await GetSubscriptionAliasResponses().GetAsync(aliasName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -104,11 +110,11 @@ namespace Azure.ResourceManager.Subscription.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="aliasName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="aliasName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SubscriptionAliasResource> GetSubscriptionAlias(string aliasName, CancellationToken cancellationToken = default)
+        public virtual Response<SubscriptionAliasResponseResource> GetSubscriptionAliasResponse(string aliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-            return GetSubscriptionAliases().Get(aliasName, cancellationToken);
+            return GetSubscriptionAliasResponses().Get(aliasName, cancellationToken);
         }
 
         /// <summary>
@@ -128,14 +134,14 @@ namespace Azure.ResourceManager.Subscription.Mocking
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="TenantPolicyResource"/>. </description>
+        /// <description> <see cref="GetTenantPolicyResponseResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
-        /// <returns> Returns a <see cref="TenantPolicyResource"/> object. </returns>
-        public virtual TenantPolicyResource GetTenantPolicy()
+        /// <returns> Returns a <see cref="GetTenantPolicyResponseResource"/> object. </returns>
+        public virtual GetTenantPolicyResponseResource GetGetTenantPolicyResponse()
         {
-            return new TenantPolicyResource(Client, Id.AppendProviderResource("Microsoft.Subscription", "policies", "default"));
+            return new GetTenantPolicyResponseResource(Client, Id.AppendProviderResource("Microsoft.Subscription", "policies", "default"));
         }
 
         /// <summary>
@@ -161,12 +167,12 @@ namespace Azure.ResourceManager.Subscription.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionId"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="subscriptionId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation> AcceptSubscriptionOwnershipAsync(WaitUntil waitUntil, string subscriptionId, AcceptOwnershipContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation> AcceptOwnershipAsync(WaitUntil waitUntil, string subscriptionId, AcceptOwnershipContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(subscriptionId, nameof(subscriptionId));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SubscriptionOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.AcceptSubscriptionOwnership");
+            using DiagnosticScope scope = SubscriptionOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.AcceptOwnership");
             scope.Start();
             try
             {
@@ -174,7 +180,7 @@ namespace Azure.ResourceManager.Subscription.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SubscriptionOperationGroupRestClient.CreateAcceptSubscriptionOwnershipRequest(subscriptionId, AcceptOwnershipContent.ToRequestContent(content), context);
+                HttpMessage message = SubscriptionOperationGroupRestClient.CreateAcceptOwnershipRequest(subscriptionId, AcceptOwnershipContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 SubscriptionArmOperation operation = new SubscriptionArmOperation(SubscriptionOperationGroupClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -213,12 +219,12 @@ namespace Azure.ResourceManager.Subscription.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionId"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="subscriptionId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation AcceptSubscriptionOwnership(WaitUntil waitUntil, string subscriptionId, AcceptOwnershipContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation AcceptOwnership(WaitUntil waitUntil, string subscriptionId, AcceptOwnershipContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(subscriptionId, nameof(subscriptionId));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SubscriptionOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.AcceptSubscriptionOwnership");
+            using DiagnosticScope scope = SubscriptionOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.AcceptOwnership");
             scope.Start();
             try
             {
@@ -226,7 +232,7 @@ namespace Azure.ResourceManager.Subscription.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SubscriptionOperationGroupRestClient.CreateAcceptSubscriptionOwnershipRequest(subscriptionId, AcceptOwnershipContent.ToRequestContent(content), context);
+                HttpMessage message = SubscriptionOperationGroupRestClient.CreateAcceptOwnershipRequest(subscriptionId, AcceptOwnershipContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 SubscriptionArmOperation operation = new SubscriptionArmOperation(SubscriptionOperationGroupClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -263,11 +269,11 @@ namespace Azure.ResourceManager.Subscription.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="subscriptionId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<AcceptOwnershipStatus>> GetAcceptOwnershipStatusAsync(string subscriptionId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AcceptOwnershipStatusResult>> AcceptOwnershipStatusAsync(string subscriptionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(subscriptionId, nameof(subscriptionId));
 
-            using DiagnosticScope scope = SubscriptionOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.GetAcceptOwnershipStatus");
+            using DiagnosticScope scope = SubscriptionOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.AcceptOwnershipStatus");
             scope.Start();
             try
             {
@@ -275,9 +281,9 @@ namespace Azure.ResourceManager.Subscription.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SubscriptionOperationGroupRestClient.CreateGetAcceptOwnershipStatusRequest(subscriptionId, context);
+                HttpMessage message = SubscriptionOperationGroupRestClient.CreateAcceptOwnershipStatusRequest(subscriptionId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AcceptOwnershipStatus> response = Response.FromValue(AcceptOwnershipStatus.FromResponse(result), result);
+                Response<AcceptOwnershipStatusResult> response = Response.FromValue(AcceptOwnershipStatusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -312,11 +318,11 @@ namespace Azure.ResourceManager.Subscription.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="subscriptionId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<AcceptOwnershipStatus> GetAcceptOwnershipStatus(string subscriptionId, CancellationToken cancellationToken = default)
+        public virtual Response<AcceptOwnershipStatusResult> AcceptOwnershipStatus(string subscriptionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(subscriptionId, nameof(subscriptionId));
 
-            using DiagnosticScope scope = SubscriptionOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.GetAcceptOwnershipStatus");
+            using DiagnosticScope scope = SubscriptionOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.AcceptOwnershipStatus");
             scope.Start();
             try
             {
@@ -324,9 +330,107 @@ namespace Azure.ResourceManager.Subscription.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SubscriptionOperationGroupRestClient.CreateGetAcceptOwnershipStatusRequest(subscriptionId, context);
+                HttpMessage message = SubscriptionOperationGroupRestClient.CreateAcceptOwnershipStatusRequest(subscriptionId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AcceptOwnershipStatus> response = Response.FromValue(AcceptOwnershipStatus.FromResponse(result), result);
+                Response<AcceptOwnershipStatusResult> response = Response.FromValue(AcceptOwnershipStatusResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Get the status of the pending Microsoft.Subscription API operations.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Subscription/subscriptionOperations/{operationId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> SubscriptionOperationOperationGroup_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="operationId"> The operation ID, which can be found from the Location field in the generate recommendation response header. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<SubscriptionCreationResult>> GetAsync(string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            using DiagnosticScope scope = SubscriptionOperationOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.Get");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = SubscriptionOperationOperationGroupRestClient.CreateGetRequest(operationId, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<SubscriptionCreationResult> response = Response.FromValue(SubscriptionCreationResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Get the status of the pending Microsoft.Subscription API operations.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Subscription/subscriptionOperations/{operationId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> SubscriptionOperationOperationGroup_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="operationId"> The operation ID, which can be found from the Location field in the generate recommendation response header. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<SubscriptionCreationResult> Get(string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            using DiagnosticScope scope = SubscriptionOperationOperationGroupClientDiagnostics.CreateScope("MockableSubscriptionTenantResource.Get");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = SubscriptionOperationOperationGroupRestClient.CreateGetRequest(operationId, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<SubscriptionCreationResult> response = Response.FromValue(SubscriptionCreationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

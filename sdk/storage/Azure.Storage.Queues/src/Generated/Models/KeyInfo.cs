@@ -5,13 +5,15 @@
 
 #nullable disable
 
+using System;
+
 namespace Azure.Storage.Queues.Models
 {
     internal partial class KeyInfo
     {
         /// <summary> Initializes a new instance of <see cref="KeyInfo"/>. </summary>
         /// <param name="expiry"> The date-time the key expires in ISO 8601 UTC time. </param>
-        public KeyInfo(string expiry)
+        public KeyInfo(DateTimeOffset expiry)
         {
             Expiry = expiry;
         }
@@ -20,7 +22,7 @@ namespace Azure.Storage.Queues.Models
         /// <param name="start"> The date-time the key is active in ISO 8601 UTC time. </param>
         /// <param name="expiry"> The date-time the key expires in ISO 8601 UTC time. </param>
         /// <param name="delegatedUserTid"> The delegated user tenant ID in Entra ID. </param>
-        internal KeyInfo(string start, string expiry, string delegatedUserTid)
+        internal KeyInfo(DateTimeOffset? start, DateTimeOffset expiry, string delegatedUserTid)
         {
             Start = start;
             Expiry = expiry;
@@ -28,10 +30,10 @@ namespace Azure.Storage.Queues.Models
         }
 
         /// <summary> The date-time the key is active in ISO 8601 UTC time. </summary>
-        public string Start { get; set; }
+        public DateTimeOffset? Start { get; set; }
 
         /// <summary> The date-time the key expires in ISO 8601 UTC time. </summary>
-        public string Expiry { get; }
+        public DateTimeOffset Expiry { get; }
 
         /// <summary> The delegated user tenant ID in Entra ID. </summary>
         public string DelegatedUserTid { get; set; }

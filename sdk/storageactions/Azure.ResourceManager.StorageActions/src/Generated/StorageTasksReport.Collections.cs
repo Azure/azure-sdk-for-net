@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.StorageActions
 {
     internal partial class StorageTasksReport
     {
-        internal partial class GetStorageTasksReportsCollectionResultOfT : Pageable<StorageTaskReportInstance>
+        internal partial class GetAllCollectionResultOfT : Pageable<StorageTaskReportInstance>
         {
             private readonly StorageTasksReport _client;
             private readonly Guid _subscriptionId;
@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.StorageActions
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetStorageTasksReportsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The StorageTasksReport client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.StorageActions
             /// <param name="filter"> Optional. When specified, it can be used to query using reporting properties. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetStorageTasksReportsCollectionResultOfT(StorageTasksReport client, Guid subscriptionId, string resourceGroupName, string storageTaskName, int? maxpagesize, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(StorageTasksReport client, Guid subscriptionId, string resourceGroupName, string storageTaskName, int? maxpagesize, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -51,10 +51,10 @@ namespace Azure.ResourceManager.StorageActions
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetStorageTasksReportsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetStorageTasksReportsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<StorageTaskReportInstance>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.StorageActions
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetStorageTasksReportsRequest(nextLink, _subscriptionId, _resourceGroupName, _storageTaskName, _maxpagesize, _filter, _context) : _client.CreateGetStorageTasksReportsRequest(_subscriptionId, _resourceGroupName, _storageTaskName, _maxpagesize, _filter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _storageTaskName, _maxpagesize, _filter, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _storageTaskName, _maxpagesize, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.StorageActions
             }
         }
 
-        internal partial class GetStorageTasksReportsAsyncCollectionResultOfT : AsyncPageable<StorageTaskReportInstance>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<StorageTaskReportInstance>
         {
             private readonly StorageTasksReport _client;
             private readonly Guid _subscriptionId;
@@ -106,7 +106,7 @@ namespace Azure.ResourceManager.StorageActions
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetStorageTasksReportsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The StorageTasksReport client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.StorageActions
             /// <param name="filter"> Optional. When specified, it can be used to query using reporting properties. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetStorageTasksReportsAsyncCollectionResultOfT(StorageTasksReport client, Guid subscriptionId, string resourceGroupName, string storageTaskName, int? maxpagesize, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(StorageTasksReport client, Guid subscriptionId, string resourceGroupName, string storageTaskName, int? maxpagesize, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -127,10 +127,10 @@ namespace Azure.ResourceManager.StorageActions
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetStorageTasksReportsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetStorageTasksReportsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<StorageTaskReportInstance>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.StorageActions
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetStorageTasksReportsRequest(nextLink, _subscriptionId, _resourceGroupName, _storageTaskName, _maxpagesize, _filter, _context) : _client.CreateGetStorageTasksReportsRequest(_subscriptionId, _resourceGroupName, _storageTaskName, _maxpagesize, _filter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _storageTaskName, _maxpagesize, _filter, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _storageTaskName, _maxpagesize, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

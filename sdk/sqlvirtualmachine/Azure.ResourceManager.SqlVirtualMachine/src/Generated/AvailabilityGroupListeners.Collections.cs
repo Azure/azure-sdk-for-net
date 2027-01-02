@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             private readonly AvailabilityGroupListeners _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
-            private readonly string _sqlVmGroupName;
+            private readonly string _sqlVirtualMachineGroupName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -32,15 +32,15 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="client"> The AvailabilityGroupListeners client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
+            /// <param name="sqlVirtualMachineGroupName"> Name of the SQL virtual machine group. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByGroupCollectionResultOfT(AvailabilityGroupListeners client, string subscriptionId, string resourceGroupName, string sqlVmGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByGroupCollectionResultOfT(AvailabilityGroupListeners client, string subscriptionId, string resourceGroupName, string sqlVirtualMachineGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
                 _resourceGroupName = resourceGroupName;
-                _sqlVmGroupName = sqlVmGroupName;
+                _sqlVirtualMachineGroupName = sqlVirtualMachineGroupName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _sqlVmGroupName, _context) : _client.CreateGetByGroupRequest(_subscriptionId, _resourceGroupName, _sqlVmGroupName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _sqlVirtualMachineGroupName, _context) : _client.CreateGetByGroupRequest(_subscriptionId, _resourceGroupName, _sqlVirtualMachineGroupName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             private readonly AvailabilityGroupListeners _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
-            private readonly string _sqlVmGroupName;
+            private readonly string _sqlVirtualMachineGroupName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -102,15 +102,15 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="client"> The AvailabilityGroupListeners client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
+            /// <param name="sqlVirtualMachineGroupName"> Name of the SQL virtual machine group. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByGroupAsyncCollectionResultOfT(AvailabilityGroupListeners client, string subscriptionId, string resourceGroupName, string sqlVmGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByGroupAsyncCollectionResultOfT(AvailabilityGroupListeners client, string subscriptionId, string resourceGroupName, string sqlVirtualMachineGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
                 _resourceGroupName = resourceGroupName;
-                _sqlVmGroupName = sqlVmGroupName;
+                _sqlVirtualMachineGroupName = sqlVirtualMachineGroupName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _sqlVmGroupName, _context) : _client.CreateGetByGroupRequest(_subscriptionId, _resourceGroupName, _sqlVmGroupName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _sqlVirtualMachineGroupName, _context) : _client.CreateGetByGroupRequest(_subscriptionId, _resourceGroupName, _sqlVirtualMachineGroupName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

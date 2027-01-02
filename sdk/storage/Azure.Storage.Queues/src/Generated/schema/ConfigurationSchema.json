@@ -4,26 +4,20 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "QueueClient": {
+        "QueuesClient": {
           "type": "object",
-          "description": "Configuration for QueueClient.",
+          "description": "Configuration for QueuesClient.",
           "properties": {
-            "QueueUri": {
+            "Url": {
               "type": "string",
               "format": "uri",
               "description": "Gets or sets the Url."
-            },
-            "ConnectionString": {
-              "type": "string"
-            },
-            "QueueName": {
-              "type": "string"
             },
             "Credential": {
               "$ref": "#/definitions/credential"
             },
             "Options": {
-              "$ref": "#/definitions/queueClientOptions"
+              "$ref": "#/definitions/queuesClientOptions"
             }
           }
         }
@@ -35,7 +29,7 @@
     }
   },
   "definitions": {
-    "queueClientOptions": {
+    "queuesClientOptions": {
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"
@@ -44,20 +38,10 @@
           "type": "object",
           "properties": {
             "Version": {
-              "type": "string"
-            },
-            "GeoRedundantSecondaryUri": {
               "type": "string",
-              "format": "uri"
-            },
-            "MessageEncoding": {
-              "type": "string"
-            },
-            "EnableTenantDiscovery": {
-              "type": "boolean"
-            },
-            "Audience": {
-              "type": "string"
+              "enum": [
+                "2026-04-06"
+              ]
             }
           }
         }

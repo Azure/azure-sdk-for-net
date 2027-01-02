@@ -85,12 +85,12 @@ namespace Azure.ResourceManager.Subscription.Models
             if (options.Format != "W" && Optional.IsDefined(DestinationTenantId))
             {
                 writer.WritePropertyName("destinationTenantId"u8);
-                writer.WriteStringValue(DestinationTenantId.Value);
+                writer.WriteStringValue(DestinationTenantId);
             }
             if (options.Format != "W" && Optional.IsDefined(DestinationOwnerId))
             {
                 writer.WritePropertyName("destinationOwnerId"u8);
-                writer.WriteStringValue(DestinationOwnerId.Value);
+                writer.WriteStringValue(DestinationOwnerId);
             }
             if (options.Format != "W" && Optional.IsDefined(SubscriptionId))
             {
@@ -122,12 +122,12 @@ namespace Azure.ResourceManager.Subscription.Models
             if (options.Format != "W" && Optional.IsDefined(SourceOwnerId))
             {
                 writer.WritePropertyName("sourceOwnerId"u8);
-                writer.WriteStringValue(SourceOwnerId.Value);
+                writer.WriteStringValue(SourceOwnerId);
             }
             if (options.Format != "W" && Optional.IsDefined(SourceTenantId))
             {
                 writer.WritePropertyName("sourceTenantId"u8);
-                writer.WriteStringValue(SourceTenantId.Value);
+                writer.WriteStringValue(SourceTenantId);
             }
             if (options.Format != "W" && Optional.IsDefined(Status))
             {
@@ -181,15 +181,15 @@ namespace Azure.ResourceManager.Subscription.Models
             {
                 return null;
             }
-            Guid? destinationTenantId = default;
-            Guid? destinationOwnerId = default;
+            string destinationTenantId = default;
+            string destinationOwnerId = default;
             string subscriptionId = default;
             DateTimeOffset? createdOn = default;
             bool acceptedOnIsDefined = false;
             DateTimeOffset? acceptedOn = default;
             string sourceOwnerEmail = default;
-            Guid? sourceOwnerId = default;
-            Guid? sourceTenantId = default;
+            string sourceOwnerId = default;
+            string sourceTenantId = default;
             ChangeDirectoryOperationStatus? status = default;
             DateTimeOffset? expiresOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -197,20 +197,12 @@ namespace Azure.ResourceManager.Subscription.Models
             {
                 if (prop.NameEquals("destinationTenantId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    destinationTenantId = new Guid(prop.Value.GetString());
+                    destinationTenantId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("destinationOwnerId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    destinationOwnerId = new Guid(prop.Value.GetString());
+                    destinationOwnerId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("subscriptionId"u8))
@@ -245,20 +237,12 @@ namespace Azure.ResourceManager.Subscription.Models
                 }
                 if (prop.NameEquals("sourceOwnerId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sourceOwnerId = new Guid(prop.Value.GetString());
+                    sourceOwnerId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("sourceTenantId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sourceTenantId = new Guid(prop.Value.GetString());
+                    sourceTenantId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("status"u8))

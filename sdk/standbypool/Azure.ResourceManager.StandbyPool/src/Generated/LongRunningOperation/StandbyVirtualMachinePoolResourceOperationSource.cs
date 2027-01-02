@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.StandbyPool
         StandbyVirtualMachinePoolResource IOperationSource<StandbyVirtualMachinePoolResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            StandbyVirtualMachinePoolData data = StandbyVirtualMachinePoolData.DeserializeStandbyVirtualMachinePoolData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            StandbyVirtualMachinePoolResourceData data = StandbyVirtualMachinePoolResourceData.DeserializeStandbyVirtualMachinePoolResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new StandbyVirtualMachinePoolResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.StandbyPool
         async ValueTask<StandbyVirtualMachinePoolResource> IOperationSource<StandbyVirtualMachinePoolResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            StandbyVirtualMachinePoolData data = StandbyVirtualMachinePoolData.DeserializeStandbyVirtualMachinePoolData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            StandbyVirtualMachinePoolResourceData data = StandbyVirtualMachinePoolResourceData.DeserializeStandbyVirtualMachinePoolResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new StandbyVirtualMachinePoolResource(_client, data);
         }
     }

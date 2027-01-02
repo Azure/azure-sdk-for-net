@@ -63,13 +63,13 @@ namespace Azure.ResourceManager.StandbyPool.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="StandbyVirtualMachinePoolResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<StandbyVirtualMachinePoolResource> GetStandbyVirtualMachinePoolsAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<StandbyVirtualMachinePoolResource> GetStandbyVirtualMachinePoolResourcesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StandbyVirtualMachinePoolData, StandbyVirtualMachinePoolResource>(new StandbyVirtualMachinePools.GetBySubscriptionAsyncCollectionResultOfT(StandbyVirtualMachinePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStandbyPoolSubscriptionResource.GetStandbyVirtualMachinePools"), data => new StandbyVirtualMachinePoolResource(Client, data));
+            return new AsyncPageableWrapper<StandbyVirtualMachinePoolResourceData, StandbyVirtualMachinePoolResource>(new StandbyVirtualMachinePools.GetBySubscriptionAsyncCollectionResultOfT(StandbyVirtualMachinePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStandbyPoolSubscriptionResource.GetStandbyVirtualMachinePoolResources"), data => new StandbyVirtualMachinePoolResource(Client, data));
         }
 
         /// <summary>
@@ -91,13 +91,13 @@ namespace Azure.ResourceManager.StandbyPool.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="StandbyVirtualMachinePoolResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<StandbyVirtualMachinePoolResource> GetStandbyVirtualMachinePools(CancellationToken cancellationToken = default)
+        public virtual Pageable<StandbyVirtualMachinePoolResource> GetStandbyVirtualMachinePoolResources(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StandbyVirtualMachinePoolData, StandbyVirtualMachinePoolResource>(new StandbyVirtualMachinePools.GetBySubscriptionCollectionResultOfT(StandbyVirtualMachinePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStandbyPoolSubscriptionResource.GetStandbyVirtualMachinePools"), data => new StandbyVirtualMachinePoolResource(Client, data));
+            return new PageableWrapper<StandbyVirtualMachinePoolResourceData, StandbyVirtualMachinePoolResource>(new StandbyVirtualMachinePools.GetBySubscriptionCollectionResultOfT(StandbyVirtualMachinePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStandbyPoolSubscriptionResource.GetStandbyVirtualMachinePoolResources"), data => new StandbyVirtualMachinePoolResource(Client, data));
         }
 
         /// <summary>
@@ -119,13 +119,13 @@ namespace Azure.ResourceManager.StandbyPool.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="StandbyContainerGroupPoolResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<StandbyContainerGroupPoolResource> GetStandbyContainerGroupPoolsAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<StandbyContainerGroupPoolResource> GetStandbyContainerGroupPoolResourcesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StandbyContainerGroupPoolData, StandbyContainerGroupPoolResource>(new StandbyContainerGroupPools.GetBySubscriptionAsyncCollectionResultOfT(StandbyContainerGroupPoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStandbyPoolSubscriptionResource.GetStandbyContainerGroupPools"), data => new StandbyContainerGroupPoolResource(Client, data));
+            return new AsyncPageableWrapper<StandbyContainerGroupPoolResourceData, StandbyContainerGroupPoolResource>(new StandbyContainerGroupPools.GetBySubscriptionAsyncCollectionResultOfT(StandbyContainerGroupPoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStandbyPoolSubscriptionResource.GetStandbyContainerGroupPoolResources"), data => new StandbyContainerGroupPoolResource(Client, data));
         }
 
         /// <summary>
@@ -147,13 +147,13 @@ namespace Azure.ResourceManager.StandbyPool.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="StandbyContainerGroupPoolResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<StandbyContainerGroupPoolResource> GetStandbyContainerGroupPools(CancellationToken cancellationToken = default)
+        public virtual Pageable<StandbyContainerGroupPoolResource> GetStandbyContainerGroupPoolResources(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StandbyContainerGroupPoolData, StandbyContainerGroupPoolResource>(new StandbyContainerGroupPools.GetBySubscriptionCollectionResultOfT(StandbyContainerGroupPoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStandbyPoolSubscriptionResource.GetStandbyContainerGroupPools"), data => new StandbyContainerGroupPoolResource(Client, data));
+            return new PageableWrapper<StandbyContainerGroupPoolResourceData, StandbyContainerGroupPoolResource>(new StandbyContainerGroupPools.GetBySubscriptionCollectionResultOfT(StandbyContainerGroupPoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStandbyPoolSubscriptionResource.GetStandbyContainerGroupPoolResources"), data => new StandbyContainerGroupPoolResource(Client, data));
         }
     }
 }

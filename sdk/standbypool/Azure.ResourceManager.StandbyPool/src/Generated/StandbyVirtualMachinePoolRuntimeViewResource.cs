@@ -17,15 +17,15 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.StandbyPool
 {
     /// <summary>
-    /// A class representing a StandbyVirtualMachinePoolRuntimeView along with the instance operations that can be performed on it.
+    /// A class representing a StandbyVirtualMachinePoolRuntimeViewResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="StandbyVirtualMachinePoolRuntimeViewResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="StandbyVirtualMachinePoolResource"/> using the GetStandbyVirtualMachinePoolRuntimeViews method.
+    /// Otherwise you can get one from its parent resource <see cref="StandbyVirtualMachinePoolResource"/> using the GetStandbyVirtualMachinePoolRuntimeViewResources method.
     /// </summary>
     public partial class StandbyVirtualMachinePoolRuntimeViewResource : ArmResource
     {
         private readonly ClientDiagnostics _standbyVirtualMachinePoolRuntimeViewsClientDiagnostics;
         private readonly StandbyVirtualMachinePoolRuntimeViews _standbyVirtualMachinePoolRuntimeViewsRestClient;
-        private readonly StandbyVirtualMachinePoolRuntimeViewData _data;
+        private readonly StandbyVirtualMachinePoolRuntimeViewResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.StandbyPool/standbyVirtualMachinePools/runtimeViews";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.StandbyPool
         /// <summary> Initializes a new instance of <see cref="StandbyVirtualMachinePoolRuntimeViewResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal StandbyVirtualMachinePoolRuntimeViewResource(ArmClient client, StandbyVirtualMachinePoolRuntimeViewData data) : this(client, data.Id)
+        internal StandbyVirtualMachinePoolRuntimeViewResource(ArmClient client, StandbyVirtualMachinePoolRuntimeViewResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.StandbyPool
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal StandbyVirtualMachinePoolRuntimeViewResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string standbyVirtualMachinePoolRuntimeViewApiVersion);
+            TryGetApiVersion(ResourceType, out string standbyVirtualMachinePoolRuntimeViewResourceApiVersion);
             _standbyVirtualMachinePoolRuntimeViewsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.StandbyPool", ResourceType.Namespace, Diagnostics);
-            _standbyVirtualMachinePoolRuntimeViewsRestClient = new StandbyVirtualMachinePoolRuntimeViews(_standbyVirtualMachinePoolRuntimeViewsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, standbyVirtualMachinePoolRuntimeViewApiVersion ?? "2025-10-01");
+            _standbyVirtualMachinePoolRuntimeViewsRestClient = new StandbyVirtualMachinePoolRuntimeViews(_standbyVirtualMachinePoolRuntimeViewsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, standbyVirtualMachinePoolRuntimeViewResourceApiVersion ?? "2025-10-01");
             ValidateResourceId(id);
         }
 
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.StandbyPool
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual StandbyVirtualMachinePoolRuntimeViewData Data
+        public virtual StandbyVirtualMachinePoolRuntimeViewResourceData Data
         {
             get
             {
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.StandbyPool
                 };
                 HttpMessage message = _standbyVirtualMachinePoolRuntimeViewsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<StandbyVirtualMachinePoolRuntimeViewData> response = Response.FromValue(StandbyVirtualMachinePoolRuntimeViewData.FromResponse(result), result);
+                Response<StandbyVirtualMachinePoolRuntimeViewResourceData> response = Response.FromValue(StandbyVirtualMachinePoolRuntimeViewResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.StandbyPool
                 };
                 HttpMessage message = _standbyVirtualMachinePoolRuntimeViewsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<StandbyVirtualMachinePoolRuntimeViewData> response = Response.FromValue(StandbyVirtualMachinePoolRuntimeViewData.FromResponse(result), result);
+                Response<StandbyVirtualMachinePoolRuntimeViewResourceData> response = Response.FromValue(StandbyVirtualMachinePoolRuntimeViewResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

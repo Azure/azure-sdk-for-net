@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.StandbyPool
 {
     internal partial class StandbyVirtualMachinePoolRuntimeViews
     {
-        internal partial class GetByStandbyPoolCollectionResultOfT : Pageable<StandbyVirtualMachinePoolRuntimeViewData>
+        internal partial class GetByStandbyPoolCollectionResultOfT : Pageable<StandbyVirtualMachinePoolRuntimeViewResourceData>
         {
             private readonly StandbyVirtualMachinePoolRuntimeViews _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.StandbyPool
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByStandbyPoolCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<StandbyVirtualMachinePoolRuntimeViewData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<StandbyVirtualMachinePoolRuntimeViewResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.StandbyPool
                     {
                         yield break;
                     }
-                    StandbyVirtualMachinePoolRuntimeViewListResult result = StandbyVirtualMachinePoolRuntimeViewListResult.FromResponse(response);
+                    StandbyVirtualMachinePoolRuntimeViewResourceListResult result = StandbyVirtualMachinePoolRuntimeViewResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<StandbyVirtualMachinePoolRuntimeViewData>.FromValues((IReadOnlyList<StandbyVirtualMachinePoolRuntimeViewData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<StandbyVirtualMachinePoolRuntimeViewResourceData>.FromValues((IReadOnlyList<StandbyVirtualMachinePoolRuntimeViewResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.StandbyPool
             }
         }
 
-        internal partial class GetByStandbyPoolAsyncCollectionResultOfT : AsyncPageable<StandbyVirtualMachinePoolRuntimeViewData>
+        internal partial class GetByStandbyPoolAsyncCollectionResultOfT : AsyncPageable<StandbyVirtualMachinePoolRuntimeViewResourceData>
         {
             private readonly StandbyVirtualMachinePoolRuntimeViews _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.StandbyPool
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByStandbyPoolAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<StandbyVirtualMachinePoolRuntimeViewData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<StandbyVirtualMachinePoolRuntimeViewResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.StandbyPool
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<StandbyVirtualMachinePoolRuntimeViewData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<StandbyVirtualMachinePoolRuntimeViewResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.StandbyPool
                     {
                         yield break;
                     }
-                    StandbyVirtualMachinePoolRuntimeViewListResult result = StandbyVirtualMachinePoolRuntimeViewListResult.FromResponse(response);
+                    StandbyVirtualMachinePoolRuntimeViewResourceListResult result = StandbyVirtualMachinePoolRuntimeViewResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<StandbyVirtualMachinePoolRuntimeViewData>.FromValues((IReadOnlyList<StandbyVirtualMachinePoolRuntimeViewData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<StandbyVirtualMachinePoolRuntimeViewResourceData>.FromValues((IReadOnlyList<StandbyVirtualMachinePoolRuntimeViewResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

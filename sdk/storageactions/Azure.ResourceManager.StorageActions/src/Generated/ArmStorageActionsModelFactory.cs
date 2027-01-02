@@ -44,7 +44,6 @@ namespace Azure.ResourceManager.StorageActions.Models
                 default);
         }
 
-        /// <summary> Properties of the storage task. </summary>
         /// <param name="taskVersion"> Storage task version. </param>
         /// <param name="isEnabled"> Storage Task is enabled when set to true and disabled when set to false. </param>
         /// <param name="description"> Text that describes the purpose of the storage task. </param>
@@ -56,7 +55,7 @@ namespace Azure.ResourceManager.StorageActions.Models
         {
             return new StorageTaskProperties(
                 taskVersion,
-                isEnabled,
+                default,
                 description,
                 action,
                 provisioningState,
@@ -67,33 +66,9 @@ namespace Azure.ResourceManager.StorageActions.Models
         /// <param name="if"> The if block of storage task operation. </param>
         /// <param name="elseOperations"> List of operations to execute in the else block. </param>
         /// <returns> A new <see cref="Models.StorageTaskAction"/> instance for mocking. </returns>
-        public static StorageTaskAction StorageTaskAction(StorageTaskIfCondition @if = default, IEnumerable<StorageTaskOperationInfo> elseOperations = default)
+        public static StorageTaskAction StorageTaskAction(StorageTaskIfCondition @if = default, IEnumerable<StorageTaskOperation> elseOperations = default)
         {
-            return new StorageTaskAction(@if, elseOperations is null ? default : new StorageTaskElseCondition((elseOperations ?? new ChangeTrackingList<StorageTaskOperationInfo>()).ToList(), default), default);
-        }
-
-        /// <summary> The if block of storage task operation. </summary>
-        /// <param name="condition"> Condition predicate to evaluate each object. See https://aka.ms/storagetaskconditions for valid properties and operators. </param>
-        /// <param name="operations"> List of operations to execute when the condition predicate satisfies. </param>
-        /// <returns> A new <see cref="Models.StorageTaskIfCondition"/> instance for mocking. </returns>
-        public static StorageTaskIfCondition StorageTaskIfCondition(string condition = default, IEnumerable<StorageTaskOperationInfo> operations = default)
-        {
-            operations ??= new ChangeTrackingList<StorageTaskOperationInfo>();
-
-            return new StorageTaskIfCondition(condition, (operations ?? new ChangeTrackingList<StorageTaskOperationInfo>()).ToList(), default);
-        }
-
-        /// <summary> Represents an operation to be performed on the object. </summary>
-        /// <param name="name"> The operation to be performed on the object. </param>
-        /// <param name="parameters"> Key-value parameters for the operation. </param>
-        /// <param name="onSuccess"> Action to be taken when the operation is successful for a object. </param>
-        /// <param name="onFailure"> Action to be taken when the operation fails for a object. </param>
-        /// <returns> A new <see cref="Models.StorageTaskOperationInfo"/> instance for mocking. </returns>
-        public static StorageTaskOperationInfo StorageTaskOperationInfo(StorageTaskOperationName name = default, IDictionary<string, string> parameters = default, OnSuccessAction? onSuccess = default, OnFailureAction? onFailure = default)
-        {
-            parameters ??= new ChangeTrackingDictionary<string, string>();
-
-            return new StorageTaskOperationInfo(name, parameters ?? new ChangeTrackingDictionary<string, string>(), onSuccess, onFailure, default);
+            return new StorageTaskAction(@if, elseOperations is null ? default : new ElseCondition((elseOperations ?? new ChangeTrackingList<StorageTaskOperation>()).ToList(), default), default);
         }
 
         /// <summary> Parameters of the storage task update request. </summary>
@@ -258,6 +233,14 @@ namespace Azure.ResourceManager.StorageActions.Models
                 taskVersion,
                 runResult,
                 default);
+        }
+
+        /// <summary> Storage Task Assignment associated with this Storage Task. </summary>
+        /// <param name="id"> Resource ID of the Storage Task Assignment. </param>
+        /// <returns> A new <see cref="Models.StorageTaskAssignment"/> instance for mocking. </returns>
+        public static StorageTaskAssignment StorageTaskAssignment(ResourceIdentifier id = default)
+        {
+            return new StorageTaskAssignment(id, default);
         }
     }
 }

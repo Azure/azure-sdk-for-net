@@ -39,75 +39,75 @@ namespace Azure.ResourceManager.Subscription
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="SubscriptionAliasResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SubscriptionAliasResponseResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionArmClient.GetSubscriptionAliasResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionArmClient.GetSubscriptionAliasResponseResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="SubscriptionAliasResource"/> object. </returns>
-        public static SubscriptionAliasResource GetSubscriptionAliasResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SubscriptionAliasResponseResource"/> object. </returns>
+        public static SubscriptionAliasResponseResource GetSubscriptionAliasResponseResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableSubscriptionArmClient(client).GetSubscriptionAliasResource(id);
+            return GetMockableSubscriptionArmClient(client).GetSubscriptionAliasResponseResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="TenantPolicyResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="GetTenantPolicyResponseResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionArmClient.GetTenantPolicyResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionArmClient.GetGetTenantPolicyResponseResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="TenantPolicyResource"/> object. </returns>
-        public static TenantPolicyResource GetTenantPolicyResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="GetTenantPolicyResponseResource"/> object. </returns>
+        public static GetTenantPolicyResponseResource GetGetTenantPolicyResponseResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableSubscriptionArmClient(client).GetTenantPolicyResource(id);
+            return GetMockableSubscriptionArmClient(client).GetGetTenantPolicyResponseResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="BillingAccountPolicyResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="BillingAccountPoliciesResponseResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionArmClient.GetBillingAccountPolicyResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionArmClient.GetBillingAccountPoliciesResponseResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="BillingAccountPolicyResource"/> object. </returns>
-        public static BillingAccountPolicyResource GetBillingAccountPolicyResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="BillingAccountPoliciesResponseResource"/> object. </returns>
+        public static BillingAccountPoliciesResponseResource GetBillingAccountPoliciesResponseResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableSubscriptionArmClient(client).GetBillingAccountPolicyResource(id);
+            return GetMockableSubscriptionArmClient(client).GetBillingAccountPoliciesResponseResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="BillingAccountPolicyResource"/> along with the instance operations that can be performed on it in the ArmClient
+        /// Gets an object representing a <see cref="BillingAccountPoliciesResponseResource"/> along with the instance operations that can be performed on it in the ArmClient
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionArmClient.GetBillingAccountPolicy(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionArmClient.GetBillingAccountPoliciesResponse(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="BillingAccountPolicyResource"/> object. </returns>
-        public static BillingAccountPolicyResource GetBillingAccountPolicy(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a <see cref="BillingAccountPoliciesResponseResource"/> object. </returns>
+        public static BillingAccountPoliciesResponseResource GetBillingAccountPoliciesResponse(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableSubscriptionArmClient(client).GetBillingAccountPolicy(scope);
+            return GetMockableSubscriptionArmClient(client).GetBillingAccountPoliciesResponse(scope);
         }
 
         /// <summary>
@@ -149,128 +149,128 @@ namespace Azure.ResourceManager.Subscription
         /// The operation to cancel a subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.CancelSubscriptionAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.CancelAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<CanceledSubscriptionId>> CancelSubscriptionAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        public static async Task<Response<CanceledSubscriptionId>> CancelAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableSubscriptionSubscriptionResource(subscriptionResource).CancelSubscriptionAsync(cancellationToken).ConfigureAwait(false);
+            return await GetMockableSubscriptionSubscriptionResource(subscriptionResource).CancelAsync(cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// The operation to cancel a subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.CancelSubscription(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.Cancel(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<CanceledSubscriptionId> CancelSubscription(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        public static Response<CanceledSubscriptionId> Cancel(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableSubscriptionSubscriptionResource(subscriptionResource).CancelSubscription(cancellationToken);
+            return GetMockableSubscriptionSubscriptionResource(subscriptionResource).Cancel(cancellationToken);
         }
 
         /// <summary>
         /// The operation to rename a subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.RenameSubscriptionAsync(SubscriptionName, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.RenameAsync(SubscriptionName, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="body"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<RenamedSubscriptionId>> RenameSubscriptionAsync(this SubscriptionResource subscriptionResource, SubscriptionName body, CancellationToken cancellationToken = default)
+        public static async Task<Response<RenamedSubscriptionId>> RenameAsync(this SubscriptionResource subscriptionResource, SubscriptionName body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableSubscriptionSubscriptionResource(subscriptionResource).RenameSubscriptionAsync(body, cancellationToken).ConfigureAwait(false);
+            return await GetMockableSubscriptionSubscriptionResource(subscriptionResource).RenameAsync(body, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// The operation to rename a subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.RenameSubscription(SubscriptionName, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.Rename(SubscriptionName, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="body"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<RenamedSubscriptionId> RenameSubscription(this SubscriptionResource subscriptionResource, SubscriptionName body, CancellationToken cancellationToken = default)
+        public static Response<RenamedSubscriptionId> Rename(this SubscriptionResource subscriptionResource, SubscriptionName body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableSubscriptionSubscriptionResource(subscriptionResource).RenameSubscription(body, cancellationToken);
+            return GetMockableSubscriptionSubscriptionResource(subscriptionResource).Rename(body, cancellationToken);
         }
 
         /// <summary>
         /// The operation to enable a subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.EnableSubscriptionAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.EnableAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<EnabledSubscriptionId>> EnableSubscriptionAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        public static async Task<Response<EnabledSubscriptionId>> EnableAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableSubscriptionSubscriptionResource(subscriptionResource).EnableSubscriptionAsync(cancellationToken).ConfigureAwait(false);
+            return await GetMockableSubscriptionSubscriptionResource(subscriptionResource).EnableAsync(cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// The operation to enable a subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.EnableSubscription(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionSubscriptionResource.Enable(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<EnabledSubscriptionId> EnableSubscription(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        public static Response<EnabledSubscriptionId> Enable(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableSubscriptionSubscriptionResource(subscriptionResource).EnableSubscription(cancellationToken);
+            return GetMockableSubscriptionSubscriptionResource(subscriptionResource).Enable(cancellationToken);
         }
 
         /// <summary>
-        /// Gets a collection of SubscriptionAliases in the <see cref="TenantResource"/>
+        /// Gets a collection of SubscriptionAliasResponses in the <see cref="TenantResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetSubscriptionAliases()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetSubscriptionAliasResponses()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> An object representing collection of SubscriptionAliases and their operations over a SubscriptionAliasResource. </returns>
-        public static SubscriptionAliasCollection GetSubscriptionAliases(this TenantResource tenantResource)
+        /// <returns> An object representing collection of SubscriptionAliasResponses and their operations over a SubscriptionAliasResponseResource. </returns>
+        public static SubscriptionAliasResponseCollection GetSubscriptionAliasResponses(this TenantResource tenantResource)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableSubscriptionTenantResource(tenantResource).GetSubscriptionAliases();
+            return GetMockableSubscriptionTenantResource(tenantResource).GetSubscriptionAliasResponses();
         }
 
         /// <summary>
         /// Get Alias Subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetSubscriptionAliasAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetSubscriptionAliasResponseAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -278,18 +278,18 @@ namespace Azure.ResourceManager.Subscription
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<SubscriptionAliasResource>> GetSubscriptionAliasAsync(this TenantResource tenantResource, string aliasName, CancellationToken cancellationToken = default)
+        public static async Task<Response<SubscriptionAliasResponseResource>> GetSubscriptionAliasResponseAsync(this TenantResource tenantResource, string aliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableSubscriptionTenantResource(tenantResource).GetSubscriptionAliasAsync(aliasName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableSubscriptionTenantResource(tenantResource).GetSubscriptionAliasResponseAsync(aliasName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get Alias Subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetSubscriptionAlias(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetSubscriptionAliasResponse(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -297,35 +297,35 @@ namespace Azure.ResourceManager.Subscription
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<SubscriptionAliasResource> GetSubscriptionAlias(this TenantResource tenantResource, string aliasName, CancellationToken cancellationToken = default)
+        public static Response<SubscriptionAliasResponseResource> GetSubscriptionAliasResponse(this TenantResource tenantResource, string aliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableSubscriptionTenantResource(tenantResource).GetSubscriptionAlias(aliasName, cancellationToken);
+            return GetMockableSubscriptionTenantResource(tenantResource).GetSubscriptionAliasResponse(aliasName, cancellationToken);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="TenantPolicyResource"/> along with the instance operations that can be performed on it in the <see cref="TenantResource"/>.
+        /// Gets an object representing a <see cref="GetTenantPolicyResponseResource"/> along with the instance operations that can be performed on it in the <see cref="TenantResource"/>.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetTenantPolicy()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetGetTenantPolicyResponse()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> Returns a <see cref="TenantPolicyResource"/> object. </returns>
-        public static TenantPolicyResource GetTenantPolicy(this TenantResource tenantResource)
+        /// <returns> Returns a <see cref="GetTenantPolicyResponseResource"/> object. </returns>
+        public static GetTenantPolicyResponseResource GetGetTenantPolicyResponse(this TenantResource tenantResource)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableSubscriptionTenantResource(tenantResource).GetTenantPolicy();
+            return GetMockableSubscriptionTenantResource(tenantResource).GetGetTenantPolicyResponse();
         }
 
         /// <summary>
         /// Accept subscription ownership.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.AcceptSubscriptionOwnershipAsync(WaitUntil, string, AcceptOwnershipContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.AcceptOwnershipAsync(WaitUntil, string, AcceptOwnershipContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -334,18 +334,18 @@ namespace Azure.ResourceManager.Subscription
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<ArmOperation> AcceptSubscriptionOwnershipAsync(this TenantResource tenantResource, WaitUntil waitUntil, string subscriptionId, AcceptOwnershipContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation> AcceptOwnershipAsync(this TenantResource tenantResource, WaitUntil waitUntil, string subscriptionId, AcceptOwnershipContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableSubscriptionTenantResource(tenantResource).AcceptSubscriptionOwnershipAsync(waitUntil, subscriptionId, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableSubscriptionTenantResource(tenantResource).AcceptOwnershipAsync(waitUntil, subscriptionId, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Accept subscription ownership.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.AcceptSubscriptionOwnership(WaitUntil, string, AcceptOwnershipContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.AcceptOwnership(WaitUntil, string, AcceptOwnershipContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -354,47 +354,83 @@ namespace Azure.ResourceManager.Subscription
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static ArmOperation AcceptSubscriptionOwnership(this TenantResource tenantResource, WaitUntil waitUntil, string subscriptionId, AcceptOwnershipContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation AcceptOwnership(this TenantResource tenantResource, WaitUntil waitUntil, string subscriptionId, AcceptOwnershipContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableSubscriptionTenantResource(tenantResource).AcceptSubscriptionOwnership(waitUntil, subscriptionId, content, cancellationToken);
+            return GetMockableSubscriptionTenantResource(tenantResource).AcceptOwnership(waitUntil, subscriptionId, content, cancellationToken);
         }
 
         /// <summary>
         /// Accept subscription ownership status.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetAcceptOwnershipStatusAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.AcceptOwnershipStatusAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="subscriptionId"> Subscription Id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<AcceptOwnershipStatus>> GetAcceptOwnershipStatusAsync(this TenantResource tenantResource, string subscriptionId, CancellationToken cancellationToken = default)
+        public static async Task<Response<AcceptOwnershipStatusResult>> AcceptOwnershipStatusAsync(this TenantResource tenantResource, string subscriptionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableSubscriptionTenantResource(tenantResource).GetAcceptOwnershipStatusAsync(subscriptionId, cancellationToken).ConfigureAwait(false);
+            return await GetMockableSubscriptionTenantResource(tenantResource).AcceptOwnershipStatusAsync(subscriptionId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Accept subscription ownership status.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetAcceptOwnershipStatus(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.AcceptOwnershipStatus(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="subscriptionId"> Subscription Id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<AcceptOwnershipStatus> GetAcceptOwnershipStatus(this TenantResource tenantResource, string subscriptionId, CancellationToken cancellationToken = default)
+        public static Response<AcceptOwnershipStatusResult> AcceptOwnershipStatus(this TenantResource tenantResource, string subscriptionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableSubscriptionTenantResource(tenantResource).GetAcceptOwnershipStatus(subscriptionId, cancellationToken);
+            return GetMockableSubscriptionTenantResource(tenantResource).AcceptOwnershipStatus(subscriptionId, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get the status of the pending Microsoft.Subscription API operations.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.GetAsync(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
+        /// <param name="operationId"> The operation ID, which can be found from the Location field in the generate recommendation response header. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
+        public static async Task<Response<SubscriptionCreationResult>> GetAsync(this TenantResource tenantResource, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
+
+            return await GetMockableSubscriptionTenantResource(tenantResource).GetAsync(operationId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get the status of the pending Microsoft.Subscription API operations.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSubscriptionTenantResource.Get(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
+        /// <param name="operationId"> The operation ID, which can be found from the Location field in the generate recommendation response header. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
+        public static Response<SubscriptionCreationResult> Get(this TenantResource tenantResource, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
+
+            return GetMockableSubscriptionTenantResource(tenantResource).Get(operationId, cancellationToken);
         }
 
         /// <summary>

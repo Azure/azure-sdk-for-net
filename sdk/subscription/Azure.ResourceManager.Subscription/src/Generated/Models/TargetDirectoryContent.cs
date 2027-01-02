@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <summary> Initializes a new instance of <see cref="TargetDirectoryContent"/>. </summary>
         /// <param name="properties"> Target Directory request properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TargetDirectoryContent(TargetDirectoryProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TargetDirectoryContent(TargetDirectoryRequestProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Target Directory request properties. </summary>
-        public TargetDirectoryProperties Properties { get; set; }
+        public TargetDirectoryRequestProperties Properties { get; set; }
     }
 }

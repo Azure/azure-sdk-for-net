@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.StandbyPool
         StandbyContainerGroupPoolResource IOperationSource<StandbyContainerGroupPoolResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            StandbyContainerGroupPoolData data = StandbyContainerGroupPoolData.DeserializeStandbyContainerGroupPoolData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            StandbyContainerGroupPoolResourceData data = StandbyContainerGroupPoolResourceData.DeserializeStandbyContainerGroupPoolResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new StandbyContainerGroupPoolResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.StandbyPool
         async ValueTask<StandbyContainerGroupPoolResource> IOperationSource<StandbyContainerGroupPoolResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            StandbyContainerGroupPoolData data = StandbyContainerGroupPoolData.DeserializeStandbyContainerGroupPoolData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            StandbyContainerGroupPoolResourceData data = StandbyContainerGroupPoolResourceData.DeserializeStandbyContainerGroupPoolResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new StandbyContainerGroupPoolResource(_client, data);
         }
     }

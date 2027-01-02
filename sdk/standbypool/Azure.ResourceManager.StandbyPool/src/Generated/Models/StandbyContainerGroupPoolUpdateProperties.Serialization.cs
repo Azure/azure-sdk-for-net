@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.StandbyPool.Models
             if (Optional.IsDefined(ContainerGroupProperties))
             {
                 writer.WritePropertyName("containerGroupProperties"u8);
-                writer.WriteObjectValue(ContainerGroupProperties, options);
+                writer.WriteObjectValue<StandbyContainerGroupProperties>(ContainerGroupProperties, options);
             }
             if (Optional.IsCollectionDefined(Zones))
             {

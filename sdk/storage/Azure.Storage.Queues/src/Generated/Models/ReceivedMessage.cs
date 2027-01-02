@@ -10,7 +10,7 @@ using System;
 namespace Azure.Storage.Queues.Models
 {
     /// <summary> The received queue message. </summary>
-    internal partial class ReceivedMessage
+    public partial class ReceivedMessage
     {
         /// <summary> Initializes a new instance of <see cref="ReceivedMessage"/>. </summary>
         /// <param name="messageId"> The ID of the message. </param>

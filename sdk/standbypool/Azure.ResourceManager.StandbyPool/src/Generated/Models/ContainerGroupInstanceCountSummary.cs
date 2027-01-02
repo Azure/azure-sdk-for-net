@@ -18,27 +18,24 @@ namespace Azure.ResourceManager.StandbyPool.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerGroupInstanceCountSummary"/>. </summary>
-        /// <param name="standbyContainerGroupInstanceCountsByState"> The count of pooled container groups in each state for the given zone. </param>
-        internal ContainerGroupInstanceCountSummary(IEnumerable<PoolContainerGroupStateCount> standbyContainerGroupInstanceCountsByState)
+        /// <param name="instanceCountsByState"> The count of pooled container groups in each state for the given zone. </param>
+        internal ContainerGroupInstanceCountSummary(IEnumerable<PoolResourceStateCount> instanceCountsByState)
         {
-            StandbyContainerGroupInstanceCountsByState = standbyContainerGroupInstanceCountsByState.ToList();
+            InstanceCountsByState = instanceCountsByState.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerGroupInstanceCountSummary"/>. </summary>
         /// <param name="zone"> The zone that the provided counts are in. It will not have a value if zones are not enabled. </param>
-        /// <param name="standbyContainerGroupInstanceCountsByState"> The count of pooled container groups in each state for the given zone. </param>
+        /// <param name="instanceCountsByState"> The count of pooled container groups in each state for the given zone. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerGroupInstanceCountSummary(long? zone, IReadOnlyList<PoolContainerGroupStateCount> standbyContainerGroupInstanceCountsByState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerGroupInstanceCountSummary(long? zone, IReadOnlyList<PoolResourceStateCount> instanceCountsByState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Zone = zone;
-            StandbyContainerGroupInstanceCountsByState = standbyContainerGroupInstanceCountsByState;
+            InstanceCountsByState = instanceCountsByState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The zone that the provided counts are in. It will not have a value if zones are not enabled. </summary>
         public long? Zone { get; }
-
-        /// <summary> The count of pooled container groups in each state for the given zone. </summary>
-        public IReadOnlyList<PoolContainerGroupStateCount> StandbyContainerGroupInstanceCountsByState { get; }
     }
 }

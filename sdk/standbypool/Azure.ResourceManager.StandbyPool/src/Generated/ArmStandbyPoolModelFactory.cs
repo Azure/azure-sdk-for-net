@@ -11,7 +11,6 @@ using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Resources.Models;
 using Azure.ResourceManager.StandbyPool;
 
 namespace Azure.ResourceManager.StandbyPool.Models
@@ -28,12 +27,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachinePoolData"/> instance for mocking. </returns>
-        public static StandbyVirtualMachinePoolData StandbyVirtualMachinePoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, StandbyVirtualMachinePoolProperties properties = default)
+        /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachinePoolResourceData"/> instance for mocking. </returns>
+        public static StandbyVirtualMachinePoolResourceData StandbyVirtualMachinePoolResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, StandbyVirtualMachinePoolResourceProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new StandbyVirtualMachinePoolData(
+            return new StandbyVirtualMachinePoolResourceData(
                 id,
                 name,
                 resourceType,
@@ -49,10 +48,10 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="virtualMachineState"> Specifies the desired state of virtual machines in the pool. </param>
         /// <param name="attachedVirtualMachineScaleSetId"> Specifies the fully qualified resource ID of a virtual machine scale set the pool is attached to. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
-        /// <returns> A new <see cref="Models.StandbyVirtualMachinePoolProperties"/> instance for mocking. </returns>
-        public static StandbyVirtualMachinePoolProperties StandbyVirtualMachinePoolProperties(StandbyVirtualMachinePoolElasticityProfile elasticityProfile = default, StandbyVirtualMachineState virtualMachineState = default, ResourceIdentifier attachedVirtualMachineScaleSetId = default, StandbyProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.StandbyVirtualMachinePoolResourceProperties"/> instance for mocking. </returns>
+        public static StandbyVirtualMachinePoolResourceProperties StandbyVirtualMachinePoolResourceProperties(StandbyVirtualMachinePoolElasticityProfile elasticityProfile = default, VirtualMachineState virtualMachineState = default, ResourceIdentifier attachedVirtualMachineScaleSetId = default, ProvisioningState? provisioningState = default)
         {
-            return new StandbyVirtualMachinePoolProperties(elasticityProfile, virtualMachineState, attachedVirtualMachineScaleSetId, provisioningState, default);
+            return new StandbyVirtualMachinePoolResourceProperties(elasticityProfile, virtualMachineState, attachedVirtualMachineScaleSetId, provisioningState, default);
         }
 
         /// <param name="maxReadyCapacity"> Specifies the maximum number of virtual machines in the standby virtual machine pool. </param>
@@ -68,12 +67,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <summary> The type used for update operations of the StandbyVirtualMachinePoolResource. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.StandbyVirtualMachinePoolPatch"/> instance for mocking. </returns>
-        public static StandbyVirtualMachinePoolPatch StandbyVirtualMachinePoolPatch(IDictionary<string, string> tags = default, StandbyVirtualMachinePoolUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.StandbyVirtualMachinePoolResourcePatch"/> instance for mocking. </returns>
+        public static StandbyVirtualMachinePoolResourcePatch StandbyVirtualMachinePoolResourcePatch(IDictionary<string, string> tags = default, StandbyVirtualMachinePoolUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new StandbyVirtualMachinePoolPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new StandbyVirtualMachinePoolResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <summary> The updatable properties of the StandbyVirtualMachinePoolResource. </summary>
@@ -92,10 +91,10 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachineData"/> instance for mocking. </returns>
-        public static StandbyVirtualMachineData StandbyVirtualMachineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyVirtualMachineProperties properties = default)
+        /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachineResourceData"/> instance for mocking. </returns>
+        public static StandbyVirtualMachineResourceData StandbyVirtualMachineResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyVirtualMachineResourceProperties properties = default)
         {
-            return new StandbyVirtualMachineData(
+            return new StandbyVirtualMachineResourceData(
                 id,
                 name,
                 resourceType,
@@ -107,10 +106,10 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <summary> Details of the StandbyVirtualMachine. </summary>
         /// <param name="virtualMachineResourceId"> Resource id of the virtual machine. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
-        /// <returns> A new <see cref="Models.StandbyVirtualMachineProperties"/> instance for mocking. </returns>
-        public static StandbyVirtualMachineProperties StandbyVirtualMachineProperties(ResourceIdentifier virtualMachineResourceId = default, StandbyProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.StandbyVirtualMachineResourceProperties"/> instance for mocking. </returns>
+        public static StandbyVirtualMachineResourceProperties StandbyVirtualMachineResourceProperties(ResourceIdentifier virtualMachineResourceId = default, ProvisioningState? provisioningState = default)
         {
-            return new StandbyVirtualMachineProperties(virtualMachineResourceId, provisioningState, default);
+            return new StandbyVirtualMachineResourceProperties(virtualMachineResourceId, provisioningState, default);
         }
 
         /// <summary> Contains information about a standby virtual machine pool as last known by the StandbyPool resource provider. </summary>
@@ -119,10 +118,10 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachinePoolRuntimeViewData"/> instance for mocking. </returns>
-        public static StandbyVirtualMachinePoolRuntimeViewData StandbyVirtualMachinePoolRuntimeViewData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyVirtualMachinePoolRuntimeViewProperties properties = default)
+        /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachinePoolRuntimeViewResourceData"/> instance for mocking. </returns>
+        public static StandbyVirtualMachinePoolRuntimeViewResourceData StandbyVirtualMachinePoolRuntimeViewResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyVirtualMachinePoolRuntimeViewResourceProperties properties = default)
         {
-            return new StandbyVirtualMachinePoolRuntimeViewData(
+            return new StandbyVirtualMachinePoolRuntimeViewResourceData(
                 id,
                 name,
                 resourceType,
@@ -136,12 +135,23 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="status"> Display status of the standby pool. </param>
         /// <param name="provisioningState"> Displays the provisioning state of the standby pool. </param>
         /// <param name="prediction"> Displays prediction information of the standby pool. </param>
-        /// <returns> A new <see cref="Models.StandbyVirtualMachinePoolRuntimeViewProperties"/> instance for mocking. </returns>
-        public static StandbyVirtualMachinePoolRuntimeViewProperties StandbyVirtualMachinePoolRuntimeViewProperties(IEnumerable<StandbyVirtualMachineInstanceCountSummary> instanceCountSummary = default, StandbyPoolStatus status = default, StandbyProvisioningState? provisioningState = default, StandbyVirtualMachinePoolPrediction prediction = default)
+        /// <returns> A new <see cref="Models.StandbyVirtualMachinePoolRuntimeViewResourceProperties"/> instance for mocking. </returns>
+        public static StandbyVirtualMachinePoolRuntimeViewResourceProperties StandbyVirtualMachinePoolRuntimeViewResourceProperties(IEnumerable<VirtualMachineInstanceCountSummary> instanceCountSummary = default, PoolStatus status = default, ProvisioningState? provisioningState = default, StandbyVirtualMachinePoolPrediction prediction = default)
         {
-            instanceCountSummary ??= new ChangeTrackingList<StandbyVirtualMachineInstanceCountSummary>();
+            instanceCountSummary ??= new ChangeTrackingList<VirtualMachineInstanceCountSummary>();
 
-            return new StandbyVirtualMachinePoolRuntimeViewProperties((instanceCountSummary ?? new ChangeTrackingList<StandbyVirtualMachineInstanceCountSummary>()).ToList(), status, provisioningState, prediction, default);
+            return new StandbyVirtualMachinePoolRuntimeViewResourceProperties((instanceCountSummary ?? new ChangeTrackingList<VirtualMachineInstanceCountSummary>()).ToList(), status, provisioningState, prediction, default);
+        }
+
+        /// <summary> Contains the counts of VMs in each power state in a given zone, fault domain, as known by the StandbyPool resource provider. Note: any resources in the Running state may still be installing extensions / not fully provisioned. </summary>
+        /// <param name="zone"> The zone that the provided counts are in. It will not have a value if zones are not enabled on the attached VMSS. </param>
+        /// <param name="instanceCountsByState"> The count of pooled virtual machines in each state for the given zone. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineInstanceCountSummary"/> instance for mocking. </returns>
+        public static VirtualMachineInstanceCountSummary VirtualMachineInstanceCountSummary(long? zone = default, IEnumerable<PoolVirtualMachineStateCount> instanceCountsByState = default)
+        {
+            instanceCountsByState ??= new ChangeTrackingList<PoolVirtualMachineStateCount>();
+
+            return new VirtualMachineInstanceCountSummary(zone, (instanceCountsByState ?? new ChangeTrackingList<PoolVirtualMachineStateCount>()).ToList(), default);
         }
 
         /// <summary> Displays the counts of pooled virtual machines in each state, as known by the StandbyPool resource provider. </summary>
@@ -156,10 +166,10 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <summary> Displays StandbyPool status. </summary>
         /// <param name="code"> Displays the healthy state of the StandbyPool. </param>
         /// <param name="message"> Displays the StandbyPool health state details. </param>
-        /// <returns> A new <see cref="Models.StandbyPoolStatus"/> instance for mocking. </returns>
-        public static StandbyPoolStatus StandbyPoolStatus(StandbyPoolHealthStateCode code = default, string message = default)
+        /// <returns> A new <see cref="Models.PoolStatus"/> instance for mocking. </returns>
+        public static PoolStatus PoolStatus(HealthStateCode code = default, string message = default)
         {
-            return new StandbyPoolStatus(code, message, default);
+            return new PoolStatus(code, message, default);
         }
 
         /// <param name="forecastValuesInstancesRequestedCount"> Displays the predicted count of instances to be requested from the standby pool. </param>
@@ -179,12 +189,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="StandbyPool.StandbyContainerGroupPoolData"/> instance for mocking. </returns>
-        public static StandbyContainerGroupPoolData StandbyContainerGroupPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, StandbyContainerGroupPoolProperties properties = default)
+        /// <returns> A new <see cref="StandbyPool.StandbyContainerGroupPoolResourceData"/> instance for mocking. </returns>
+        public static StandbyContainerGroupPoolResourceData StandbyContainerGroupPoolResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, StandbyContainerGroupPoolResourceProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new StandbyContainerGroupPoolData(
+            return new StandbyContainerGroupPoolResourceData(
                 id,
                 name,
                 resourceType,
@@ -200,12 +210,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="containerGroupProperties"> Specifies container group properties of standby container group pools. </param>
         /// <param name="zones"> Specifies zones of standby container group pools. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
-        /// <returns> A new <see cref="Models.StandbyContainerGroupPoolProperties"/> instance for mocking. </returns>
-        public static StandbyContainerGroupPoolProperties StandbyContainerGroupPoolProperties(StandbyContainerGroupPoolElasticityProfile elasticityProfile = default, StandbyContainerGroupProperties containerGroupProperties = default, IEnumerable<string> zones = default, StandbyProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.StandbyContainerGroupPoolResourceProperties"/> instance for mocking. </returns>
+        public static StandbyContainerGroupPoolResourceProperties StandbyContainerGroupPoolResourceProperties(StandbyContainerGroupPoolElasticityProfile elasticityProfile = default, ContainerGroupProperties containerGroupProperties = default, IEnumerable<string> zones = default, ProvisioningState? provisioningState = default)
         {
             zones ??= new ChangeTrackingList<string>();
 
-            return new StandbyContainerGroupPoolProperties(elasticityProfile, containerGroupProperties, (zones ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default);
+            return new StandbyContainerGroupPoolResourceProperties(elasticityProfile, containerGroupProperties, (zones ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default);
         }
 
         /// <param name="maxReadyCapacity"> Specifies maximum number of standby container groups in the standby pool. </param>
@@ -220,32 +230,40 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <summary> Details of the ContainerGroupProperties. </summary>
         /// <param name="containerGroupProfile"> Specifies container group profile of standby container groups. </param>
         /// <param name="subnetIds"> Specifies subnet Ids for container group. </param>
-        /// <returns> A new <see cref="Models.StandbyContainerGroupProperties"/> instance for mocking. </returns>
-        public static StandbyContainerGroupProperties StandbyContainerGroupProperties(StandbyContainerGroupProfile containerGroupProfile = default, IEnumerable<WritableSubResource> subnetIds = default)
+        /// <returns> A new <see cref="Models.ContainerGroupProperties"/> instance for mocking. </returns>
+        public static ContainerGroupProperties ContainerGroupProperties(ContainerGroupProfile containerGroupProfile = default, IEnumerable<Subnet> subnetIds = default)
         {
-            subnetIds ??= new ChangeTrackingList<WritableSubResource>();
+            subnetIds ??= new ChangeTrackingList<Subnet>();
 
-            return new StandbyContainerGroupProperties(containerGroupProfile, (subnetIds ?? new ChangeTrackingList<WritableSubResource>()).ToList(), default);
+            return new ContainerGroupProperties(containerGroupProfile, (subnetIds ?? new ChangeTrackingList<Subnet>()).ToList(), default);
         }
 
         /// <summary> Details of the ContainerGroupProfile. </summary>
         /// <param name="id"> Specifies container group profile id of standby container groups. </param>
         /// <param name="revision"> Specifies revision of container group profile. </param>
-        /// <returns> A new <see cref="Models.StandbyContainerGroupProfile"/> instance for mocking. </returns>
-        public static StandbyContainerGroupProfile StandbyContainerGroupProfile(ResourceIdentifier id = default, long? revision = default)
+        /// <returns> A new <see cref="Models.ContainerGroupProfile"/> instance for mocking. </returns>
+        public static ContainerGroupProfile ContainerGroupProfile(ResourceIdentifier id = default, long? revision = default)
         {
-            return new StandbyContainerGroupProfile(id, revision, default);
+            return new ContainerGroupProfile(id, revision, default);
+        }
+
+        /// <summary> Subnet of container group. </summary>
+        /// <param name="id"> Specifies ARM resource id of the subnet. </param>
+        /// <returns> A new <see cref="Models.Subnet"/> instance for mocking. </returns>
+        public static Subnet Subnet(ResourceIdentifier id = default)
+        {
+            return new Subnet(id, default);
         }
 
         /// <summary> The type used for update operations of the StandbyContainerGroupPoolResource. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.StandbyContainerGroupPoolPatch"/> instance for mocking. </returns>
-        public static StandbyContainerGroupPoolPatch StandbyContainerGroupPoolPatch(IDictionary<string, string> tags = default, StandbyContainerGroupPoolUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.StandbyContainerGroupPoolResourcePatch"/> instance for mocking. </returns>
+        public static StandbyContainerGroupPoolResourcePatch StandbyContainerGroupPoolResourcePatch(IDictionary<string, string> tags = default, StandbyContainerGroupPoolUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new StandbyContainerGroupPoolPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new StandbyContainerGroupPoolResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <summary> The updatable properties of the StandbyContainerGroupPoolResource. </summary>
@@ -266,10 +284,10 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="StandbyPool.StandbyContainerGroupPoolRuntimeViewData"/> instance for mocking. </returns>
-        public static StandbyContainerGroupPoolRuntimeViewData StandbyContainerGroupPoolRuntimeViewData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyContainerGroupPoolRuntimeViewProperties properties = default)
+        /// <returns> A new <see cref="StandbyPool.StandbyContainerGroupPoolRuntimeViewResourceData"/> instance for mocking. </returns>
+        public static StandbyContainerGroupPoolRuntimeViewResourceData StandbyContainerGroupPoolRuntimeViewResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyContainerGroupPoolRuntimeViewResourceProperties properties = default)
         {
-            return new StandbyContainerGroupPoolRuntimeViewData(
+            return new StandbyContainerGroupPoolRuntimeViewResourceData(
                 id,
                 name,
                 resourceType,
@@ -283,23 +301,23 @@ namespace Azure.ResourceManager.StandbyPool.Models
         /// <param name="status"> Display status of the standby pool. </param>
         /// <param name="provisioningState"> Displays the provisioning state of the standby pool. </param>
         /// <param name="prediction"> Displays prediction information of the standby pool. </param>
-        /// <returns> A new <see cref="Models.StandbyContainerGroupPoolRuntimeViewProperties"/> instance for mocking. </returns>
-        public static StandbyContainerGroupPoolRuntimeViewProperties StandbyContainerGroupPoolRuntimeViewProperties(IEnumerable<ContainerGroupInstanceCountSummary> instanceCountSummary = default, StandbyPoolStatus status = default, StandbyProvisioningState? provisioningState = default, StandbyContainerGroupPoolPrediction prediction = default)
+        /// <returns> A new <see cref="Models.StandbyContainerGroupPoolRuntimeViewResourceProperties"/> instance for mocking. </returns>
+        public static StandbyContainerGroupPoolRuntimeViewResourceProperties StandbyContainerGroupPoolRuntimeViewResourceProperties(IEnumerable<ContainerGroupInstanceCountSummary> instanceCountSummary = default, PoolStatus status = default, ProvisioningState? provisioningState = default, StandbyContainerGroupPoolPrediction prediction = default)
         {
             instanceCountSummary ??= new ChangeTrackingList<ContainerGroupInstanceCountSummary>();
 
-            return new StandbyContainerGroupPoolRuntimeViewProperties((instanceCountSummary ?? new ChangeTrackingList<ContainerGroupInstanceCountSummary>()).ToList(), status, provisioningState, prediction, default);
+            return new StandbyContainerGroupPoolRuntimeViewResourceProperties((instanceCountSummary ?? new ChangeTrackingList<ContainerGroupInstanceCountSummary>()).ToList(), status, provisioningState, prediction, default);
         }
 
         /// <summary> Displays the counts of container groups in each state, as known by the StandbyPool resource provider. </summary>
         /// <param name="zone"> The zone that the provided counts are in. It will not have a value if zones are not enabled. </param>
-        /// <param name="standbyContainerGroupInstanceCountsByState"> The count of pooled container groups in each state for the given zone. </param>
+        /// <param name="instanceCountsByState"> The count of pooled container groups in each state for the given zone. </param>
         /// <returns> A new <see cref="Models.ContainerGroupInstanceCountSummary"/> instance for mocking. </returns>
-        public static ContainerGroupInstanceCountSummary ContainerGroupInstanceCountSummary(long? zone = default, IEnumerable<PoolContainerGroupStateCount> standbyContainerGroupInstanceCountsByState = default)
+        public static ContainerGroupInstanceCountSummary ContainerGroupInstanceCountSummary(long? zone, IEnumerable<PoolResourceStateCount> instanceCountsByState)
         {
-            standbyContainerGroupInstanceCountsByState ??= new ChangeTrackingList<PoolContainerGroupStateCount>();
+            instanceCountsByState ??= new ChangeTrackingList<PoolResourceStateCount>();
 
-            return new ContainerGroupInstanceCountSummary(zone, (standbyContainerGroupInstanceCountsByState ?? new ChangeTrackingList<PoolContainerGroupStateCount>()).ToList(), default);
+            return new ContainerGroupInstanceCountSummary(zone, (instanceCountsByState ?? new ChangeTrackingList<PoolResourceStateCount>()).ToList(), default);
         }
 
         /// <summary> Displays the counts of pooled container groups in each state, as known by the StandbyPool resource provider. </summary>
@@ -320,45 +338,14 @@ namespace Azure.ResourceManager.StandbyPool.Models
             return new StandbyContainerGroupPoolPrediction(forecastValuesInstancesRequestedCount is null ? default : new StandbyContainerGroupPoolForecastValues((forecastValuesInstancesRequestedCount ?? new ChangeTrackingList<long>()).ToList(), default), forecastStartOn, forecastInfo, default);
         }
 
-        /// <summary> Contains the counts of VMs in each power state in a given zone, fault domain, as known by the StandbyPool resource provider. Note: any resources in the Running state may still be installing extensions / not fully provisioned. </summary>
-        /// <param name="zone"> The zone that the provided counts are in. It will not have a value if zones are not enabled on the attached VMSS. </param>
-        /// <param name="standbyVirtualMachineInstanceCountsByState"> The count of pooled virtual machines in each state for the given zone. </param>
-        /// <returns> A new <see cref="Models.StandbyVirtualMachineInstanceCountSummary"/> instance for mocking. </returns>
+        /// <summary> Displays the counts of container groups in each state, as known by the StandbyPool resource provider. </summary>
+        /// <param name="zone"> The zone that the provided counts are in. It will not have a value if zones are not enabled. </param>
+        /// <param name="standbyContainerGroupInstanceCountsByState"></param>
+        /// <returns> A new <see cref="Models.ContainerGroupInstanceCountSummary"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static StandbyVirtualMachineInstanceCountSummary StandbyVirtualMachineInstanceCountSummary(long? zone, IEnumerable<PoolVirtualMachineStateCount> standbyVirtualMachineInstanceCountsByState)
+        public static ContainerGroupInstanceCountSummary ContainerGroupInstanceCountSummary(long? zone, IEnumerable<PoolContainerGroupStateCount> standbyContainerGroupInstanceCountsByState)
         {
-            return new StandbyVirtualMachineInstanceCountSummary(zone, (standbyVirtualMachineInstanceCountsByState ?? new ChangeTrackingList<PoolVirtualMachineStateCount>()).ToList(), default);
-        }
-
-        /// <summary> Contains information about a standby pool as last known by the StandbyPool resource provider. </summary>
-        /// <param name="instanceCountSummary"> A list containing the counts of container groups in each possible state, as known by the StandbyPool resource provider. </param>
-        /// <param name="provisioningState"> Displays the provisioning state of the standby pool. </param>
-        /// <returns> A new <see cref="Models.StandbyContainerGroupPoolRuntimeViewProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static StandbyContainerGroupPoolRuntimeViewProperties StandbyContainerGroupPoolRuntimeViewProperties(IEnumerable<ContainerGroupInstanceCountSummary> instanceCountSummary, StandbyProvisioningState? provisioningState)
-        {
-            return new StandbyContainerGroupPoolRuntimeViewProperties((instanceCountSummary ?? new ChangeTrackingList<ContainerGroupInstanceCountSummary>()).ToList(), default, provisioningState, default, default);
-        }
-
-        /// <summary> Details of the StandbyContainerGroupPool. </summary>
-        /// <param name="elasticityProfile"> Specifies elasticity profile of standby container group pools. </param>
-        /// <param name="containerGroupProperties"> Specifies container group properties of standby container group pools. </param>
-        /// <param name="provisioningState"> The status of the last operation. </param>
-        /// <returns> A new <see cref="Models.StandbyContainerGroupPoolProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static StandbyContainerGroupPoolProperties StandbyContainerGroupPoolProperties(StandbyContainerGroupPoolElasticityProfile elasticityProfile, StandbyContainerGroupProperties containerGroupProperties, StandbyProvisioningState? provisioningState)
-        {
-            return new StandbyContainerGroupPoolProperties(elasticityProfile, containerGroupProperties, default, provisioningState, default);
-        }
-
-        /// <summary> Contains information about a standby pool as last known by the StandbyPool resource provider. </summary>
-        /// <param name="instanceCountSummary"> A list containing the counts of virtual machines in each possible power state for each zone if enabled, as known by the StandbyPool resource provider. If zones are not enabled on the attached VMSS, the list will contain a single entry without zone values. Note: any resources in the Running state may still be installing extensions / not fully provisioned. </param>
-        /// <param name="provisioningState"> Displays the provisioning state of the standby pool. </param>
-        /// <returns> A new <see cref="Models.StandbyVirtualMachinePoolRuntimeViewProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static StandbyVirtualMachinePoolRuntimeViewProperties StandbyVirtualMachinePoolRuntimeViewProperties(IEnumerable<StandbyVirtualMachineInstanceCountSummary> instanceCountSummary, StandbyProvisioningState? provisioningState)
-        {
-            return new StandbyVirtualMachinePoolRuntimeViewProperties((instanceCountSummary ?? new ChangeTrackingList<StandbyVirtualMachineInstanceCountSummary>()).ToList(), default, provisioningState, default, default);
+            return new ContainerGroupInstanceCountSummary(zone, default, default);
         }
     }
 }

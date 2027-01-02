@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.Subscription.Models
             {
                 throw new FormatException($"The model {nameof(SubscriptionName)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(SubscriptionNameValue))
+            if (Optional.IsDefined(SubscriptionNameProperty))
             {
                 writer.WritePropertyName("subscriptionName"u8);
-                writer.WriteStringValue(SubscriptionNameValue);
+                writer.WriteStringValue(SubscriptionNameProperty);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -132,13 +132,13 @@ namespace Azure.ResourceManager.Subscription.Models
             {
                 return null;
             }
-            string subscriptionNameValue = default;
+            string subscriptionNameProperty = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("subscriptionName"u8))
                 {
-                    subscriptionNameValue = prop.Value.GetString();
+                    subscriptionNameProperty = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.Subscription.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SubscriptionName(subscriptionNameValue, additionalBinaryDataProperties);
+            return new SubscriptionName(subscriptionNameProperty, additionalBinaryDataProperties);
         }
     }
 }
