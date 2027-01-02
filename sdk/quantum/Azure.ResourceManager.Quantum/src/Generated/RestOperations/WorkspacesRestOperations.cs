@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Quantum
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateCheckWorkspaceNameAvailabilityRequest(Guid subscriptionId, AzureLocation location, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCheckNameAvailabilityRequest(Guid subscriptionId, AzureLocation location, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.Quantum
             return message;
         }
 
-        internal HttpMessage CreateGetKeysWorkspaceRequest(Guid subscriptionId, string resourceGroupName, string workspaceName, RequestContext context)
+        internal HttpMessage CreateGetKeysRequest(Guid subscriptionId, string resourceGroupName, string workspaceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.Quantum
             return message;
         }
 
-        internal HttpMessage CreateRegenerateKeysWorkspaceRequest(Guid subscriptionId, string resourceGroupName, string workspaceName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateRegenerateKeysRequest(Guid subscriptionId, string resourceGroupName, string workspaceName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

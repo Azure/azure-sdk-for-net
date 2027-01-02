@@ -135,11 +135,11 @@ namespace Azure.ResourceManager.Quantum.Mocking
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<WorkspaceNameAvailabilityResult>> CheckWorkspaceNameAvailabilityAsync(AzureLocation location, WorkspaceNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(AzureLocation location, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = WorkspacesClientDiagnostics.CreateScope("MockableQuantumSubscriptionResource.CheckWorkspaceNameAvailability");
+            using DiagnosticScope scope = WorkspacesClientDiagnostics.CreateScope("MockableQuantumSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.Quantum.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = WorkspacesRestClient.CreateCheckWorkspaceNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, WorkspaceNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = WorkspacesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<WorkspaceNameAvailabilityResult> response = Response.FromValue(WorkspaceNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -184,11 +184,11 @@ namespace Azure.ResourceManager.Quantum.Mocking
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<WorkspaceNameAvailabilityResult> CheckWorkspaceNameAvailability(AzureLocation location, WorkspaceNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(AzureLocation location, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = WorkspacesClientDiagnostics.CreateScope("MockableQuantumSubscriptionResource.CheckWorkspaceNameAvailability");
+            using DiagnosticScope scope = WorkspacesClientDiagnostics.CreateScope("MockableQuantumSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -196,9 +196,9 @@ namespace Azure.ResourceManager.Quantum.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = WorkspacesRestClient.CreateCheckWorkspaceNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, WorkspaceNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = WorkspacesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), location, CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<WorkspaceNameAvailabilityResult> response = Response.FromValue(WorkspaceNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -232,20 +232,20 @@ namespace Azure.ResourceManager.Quantum.Mocking
         /// <param name="locationName"> Location. </param>
         /// <param name="filter"> The filter to apply to the operation. Example: '$filter=kind eq 'v1'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="QuantumProviderOffer"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<QuantumProviderOffer> GetProviderOfferingsAsync(AzureLocation locationName, string filter = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ProviderDescription"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ProviderDescription> GetAllAsync(AzureLocation locationName, string filter = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new Offerings.GetProviderOfferingsAsyncCollectionResultOfT(
+            return new Offerings.GetAllAsyncCollectionResultOfT(
                 OfferingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
                 filter,
                 context,
-                "MockableQuantumSubscriptionResource.GetProviderOfferings");
+                "MockableQuantumSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -268,20 +268,20 @@ namespace Azure.ResourceManager.Quantum.Mocking
         /// <param name="locationName"> Location. </param>
         /// <param name="filter"> The filter to apply to the operation. Example: '$filter=kind eq 'v1'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="QuantumProviderOffer"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<QuantumProviderOffer> GetProviderOfferings(AzureLocation locationName, string filter = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ProviderDescription"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ProviderDescription> GetAll(AzureLocation locationName, string filter = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new Offerings.GetProviderOfferingsCollectionResultOfT(
+            return new Offerings.GetAllCollectionResultOfT(
                 OfferingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
                 filter,
                 context,
-                "MockableQuantumSubscriptionResource.GetProviderOfferings");
+                "MockableQuantumSubscriptionResource.GetAll");
         }
 
         /// <summary>
@@ -303,13 +303,13 @@ namespace Azure.ResourceManager.Quantum.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="QuantumSuiteOffer"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<QuantumSuiteOffer> GetSuiteOfferAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<QuantumSuiteOffer> GetBySubscriptionAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new SuiteOffers.GetSuiteOfferAsyncCollectionResultOfT(SuiteOffersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetSuiteOffer");
+            return new SuiteOffers.GetBySubscriptionAsyncCollectionResultOfT(SuiteOffersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetBySubscription");
         }
 
         /// <summary>
@@ -331,13 +331,13 @@ namespace Azure.ResourceManager.Quantum.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="QuantumSuiteOffer"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<QuantumSuiteOffer> GetSuiteOffer(CancellationToken cancellationToken = default)
+        public virtual Pageable<QuantumSuiteOffer> GetBySubscription(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new SuiteOffers.GetSuiteOfferCollectionResultOfT(SuiteOffersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetSuiteOffer");
+            return new SuiteOffers.GetBySubscriptionCollectionResultOfT(SuiteOffersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetBySubscription");
         }
     }
 }

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Purview
 {
     internal partial class IngestionPrivateEndpointConnections
     {
-        internal partial class GetIngestionPrivateEndpointConnectionsCollectionResultOfT : Pageable<PurviewPrivateEndpointConnectionData>
+        internal partial class GetAllCollectionResultOfT : Pageable<PurviewPrivateEndpointConnectionData>
         {
             private readonly IngestionPrivateEndpointConnections _client;
             private readonly string _subscriptionId;
@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.Purview
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetIngestionPrivateEndpointConnectionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionPrivateEndpointConnections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="accountName"> The name of the account. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIngestionPrivateEndpointConnectionsCollectionResultOfT(IngestionPrivateEndpointConnections client, string subscriptionId, string resourceGroupName, string accountName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(IngestionPrivateEndpointConnections client, string subscriptionId, string resourceGroupName, string accountName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -45,10 +45,10 @@ namespace Azure.ResourceManager.Purview
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetIngestionPrivateEndpointConnectionsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetIngestionPrivateEndpointConnectionsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<PurviewPrivateEndpointConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Purview
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIngestionPrivateEndpointConnectionsRequest(nextLink, _subscriptionId, _resourceGroupName, _accountName, _context) : _client.CreateGetIngestionPrivateEndpointConnectionsRequest(_subscriptionId, _resourceGroupName, _accountName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _accountName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _accountName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Purview
             }
         }
 
-        internal partial class GetIngestionPrivateEndpointConnectionsAsyncCollectionResultOfT : AsyncPageable<PurviewPrivateEndpointConnectionData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<PurviewPrivateEndpointConnectionData>
         {
             private readonly IngestionPrivateEndpointConnections _client;
             private readonly string _subscriptionId;
@@ -98,14 +98,14 @@ namespace Azure.ResourceManager.Purview
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetIngestionPrivateEndpointConnectionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionPrivateEndpointConnections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="accountName"> The name of the account. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIngestionPrivateEndpointConnectionsAsyncCollectionResultOfT(IngestionPrivateEndpointConnections client, string subscriptionId, string resourceGroupName, string accountName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(IngestionPrivateEndpointConnections client, string subscriptionId, string resourceGroupName, string accountName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -115,10 +115,10 @@ namespace Azure.ResourceManager.Purview
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetIngestionPrivateEndpointConnectionsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetIngestionPrivateEndpointConnectionsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<PurviewPrivateEndpointConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.Purview
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIngestionPrivateEndpointConnectionsRequest(nextLink, _subscriptionId, _resourceGroupName, _accountName, _context) : _client.CreateGetIngestionPrivateEndpointConnectionsRequest(_subscriptionId, _resourceGroupName, _accountName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _accountName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _accountName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

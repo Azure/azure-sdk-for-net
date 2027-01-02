@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             {
                 writer.WritePropertyName("platformWorkloadIdentityRoles"u8);
                 writer.WriteStartArray();
-                foreach (OpenShiftPlatformWorkloadIdentityRole item in PlatformWorkloadIdentityRoles)
+                foreach (PlatformWorkloadIdentityRole item in PlatformWorkloadIdentityRoles)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                 return null;
             }
             string openShiftVersion = default;
-            IList<OpenShiftPlatformWorkloadIdentityRole> platformWorkloadIdentityRoles = default;
+            IList<PlatformWorkloadIdentityRole> platformWorkloadIdentityRoles = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -147,10 +147,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    List<OpenShiftPlatformWorkloadIdentityRole> array = new List<OpenShiftPlatformWorkloadIdentityRole>();
+                    List<PlatformWorkloadIdentityRole> array = new List<PlatformWorkloadIdentityRole>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OpenShiftPlatformWorkloadIdentityRole.DeserializeOpenShiftPlatformWorkloadIdentityRole(item, options));
+                        array.Add(PlatformWorkloadIdentityRole.DeserializePlatformWorkloadIdentityRole(item, options));
                     }
                     platformWorkloadIdentityRoles = array;
                     continue;
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PlatformWorkloadIdentityRoleSetProperties(openShiftVersion, platformWorkloadIdentityRoles ?? new ChangeTrackingList<OpenShiftPlatformWorkloadIdentityRole>(), additionalBinaryDataProperties);
+            return new PlatformWorkloadIdentityRoleSetProperties(openShiftVersion, platformWorkloadIdentityRoles ?? new ChangeTrackingList<PlatformWorkloadIdentityRole>(), additionalBinaryDataProperties);
         }
     }
 }

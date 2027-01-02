@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.Quantum.Models
             {
                 writer.WritePropertyName("moboBrokerResources"u8);
                 writer.WriteStartArray();
-                foreach (MoboBrokerInfo item in MoboBrokerResources)
+                foreach (MoboBrokerResource item in MoboBrokerResources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Quantum.Models
             {
                 return null;
             }
-            IReadOnlyList<MoboBrokerInfo> moboBrokerResources = default;
+            IReadOnlyList<MoboBrokerResource> moboBrokerResources = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.Quantum.Models
                     {
                         continue;
                     }
-                    List<MoboBrokerInfo> array = new List<MoboBrokerInfo>();
+                    List<MoboBrokerResource> array = new List<MoboBrokerResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MoboBrokerInfo.DeserializeMoboBrokerInfo(item, options));
+                        array.Add(MoboBrokerResource.DeserializeMoboBrokerResource(item, options));
                     }
                     moboBrokerResources = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Quantum.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ManagedOnBehalfOfConfiguration(moboBrokerResources ?? new ChangeTrackingList<MoboBrokerInfo>(), additionalBinaryDataProperties);
+            return new ManagedOnBehalfOfConfiguration(moboBrokerResources ?? new ChangeTrackingList<MoboBrokerResource>(), additionalBinaryDataProperties);
         }
     }
 }

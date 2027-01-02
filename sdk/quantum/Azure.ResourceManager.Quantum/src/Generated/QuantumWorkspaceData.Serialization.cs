@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Quantum
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            QuantumWorkspaceProperties properties = default;
+            WorkspaceResourceProperties properties = default;
             ManagedServiceIdentity identity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.Quantum
                     {
                         continue;
                     }
-                    properties = QuantumWorkspaceProperties.DeserializeQuantumWorkspaceProperties(prop.Value, options);
+                    properties = WorkspaceResourceProperties.DeserializeWorkspaceResourceProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))

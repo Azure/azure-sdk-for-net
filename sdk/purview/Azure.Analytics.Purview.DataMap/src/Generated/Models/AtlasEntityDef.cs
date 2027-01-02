@@ -46,7 +46,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="superTypes"> An array of super types. </param>
         /// <param name="relationshipAttributeDefs"> An array of relationship attributes. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AtlasEntityDef(TypeCategory? category, long? createTime, string createdBy, AtlasDateFormat dateFormatter, string description, string guid, string name, IDictionary<string, string> options, string serviceType, string typeVersion, long? updateTime, string updatedBy, long? version, string lastModifiedTS, IList<AtlasAttributeDef> attributeDefs, IList<string> subTypes, IList<string> superTypes, IList<AtlasRelationshipAttributeDef> relationshipAttributeDefs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AtlasEntityDef(TypeCategory? category, long? createTime, string createdBy, DateFormat dateFormatter, string description, string guid, string name, IDictionary<string, string> options, string serviceType, string typeVersion, long? updateTime, string updatedBy, long? version, string lastModifiedTS, IList<AtlasAttributeDef> attributeDefs, IList<string> subTypes, IList<string> superTypes, IList<AtlasRelationshipAttributeDef> relationshipAttributeDefs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Category = category;
             CreateTime = createTime;
@@ -79,7 +79,7 @@ namespace Azure.Analytics.Purview.DataMap
         public string CreatedBy { get; set; }
 
         /// <summary> The date format. </summary>
-        public AtlasDateFormat DateFormatter { get; set; }
+        public DateFormat DateFormatter { get; set; }
 
         /// <summary> The description of the type definition. </summary>
         public string Description { get; set; }

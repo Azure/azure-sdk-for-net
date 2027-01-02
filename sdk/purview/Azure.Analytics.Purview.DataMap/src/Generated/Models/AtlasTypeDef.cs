@@ -90,7 +90,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="relationshipLabel"> The label of the relationship. </param>
         /// <param name="attributeDefs"> An array of attribute definitions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AtlasTypeDef(TypeCategory? category, long? createTime, string createdBy, AtlasDateFormat dateFormatter, string description, string guid, string name, IDictionary<string, string> options, string serviceType, string typeVersion, long? updateTime, string updatedBy, long? version, string lastModifiedTS, IList<string> entityTypes, IList<string> subTypes, IList<string> superTypes, IList<AtlasRelationshipAttributeDef> relationshipAttributeDefs, string defaultValue, IList<AtlasEnumElementDef> elementDefs, AtlasRelationshipEndDef endDef1, AtlasRelationshipEndDef endDef2, RelationshipCategory? relationshipCategory, string relationshipLabel, IList<AtlasAttributeDef> attributeDefs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AtlasTypeDef(TypeCategory? category, long? createTime, string createdBy, DateFormat dateFormatter, string description, string guid, string name, IDictionary<string, string> options, string serviceType, string typeVersion, long? updateTime, string updatedBy, long? version, string lastModifiedTS, IList<string> entityTypes, IList<string> subTypes, IList<string> superTypes, IList<AtlasRelationshipAttributeDef> relationshipAttributeDefs, string defaultValue, IList<AtlasEnumElementDef> elementDefs, AtlasRelationshipEndDef endDef1, AtlasRelationshipEndDef endDef2, RelationshipCategory? relationshipCategory, string relationshipLabel, IList<AtlasAttributeDef> attributeDefs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Category = category;
             CreateTime = createTime;
@@ -130,7 +130,7 @@ namespace Azure.Analytics.Purview.DataMap
         public string CreatedBy { get; }
 
         /// <summary> The date format. </summary>
-        public AtlasDateFormat DateFormatter { get; }
+        public DateFormat DateFormatter { get; }
 
         /// <summary> The description of the type definition. </summary>
         public string Description { get; }

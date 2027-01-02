@@ -420,9 +420,9 @@ namespace Azure.ResourceManager.Quantum
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<WorkspaceKeyListResult>> GetKeysWorkspaceAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ListKeysResult>> GetKeysAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _workspacesClientDiagnostics.CreateScope("QuantumWorkspaceResource.GetKeysWorkspace");
+            using DiagnosticScope scope = _workspacesClientDiagnostics.CreateScope("QuantumWorkspaceResource.GetKeys");
             scope.Start();
             try
             {
@@ -430,9 +430,9 @@ namespace Azure.ResourceManager.Quantum
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspacesRestClient.CreateGetKeysWorkspaceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _workspacesRestClient.CreateGetKeysRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<WorkspaceKeyListResult> response = Response.FromValue(WorkspaceKeyListResult.FromResponse(result), result);
+                Response<ListKeysResult> response = Response.FromValue(ListKeysResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -468,9 +468,9 @@ namespace Azure.ResourceManager.Quantum
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<WorkspaceKeyListResult> GetKeysWorkspace(CancellationToken cancellationToken = default)
+        public virtual Response<ListKeysResult> GetKeys(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _workspacesClientDiagnostics.CreateScope("QuantumWorkspaceResource.GetKeysWorkspace");
+            using DiagnosticScope scope = _workspacesClientDiagnostics.CreateScope("QuantumWorkspaceResource.GetKeys");
             scope.Start();
             try
             {
@@ -478,9 +478,9 @@ namespace Azure.ResourceManager.Quantum
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspacesRestClient.CreateGetKeysWorkspaceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _workspacesRestClient.CreateGetKeysRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<WorkspaceKeyListResult> response = Response.FromValue(WorkspaceKeyListResult.FromResponse(result), result);
+                Response<ListKeysResult> response = Response.FromValue(ListKeysResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -515,14 +515,14 @@ namespace Azure.ResourceManager.Quantum
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="keySpecification"> Which key to regenerate:  primary or secondary. </param>
+        /// <param name="body"> Which key to regenerate:  primary or secondary. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="keySpecification"/> is null. </exception>
-        public virtual async Task<Response> RegenerateKeysWorkspaceAsync(WorkspaceApiKeys keySpecification, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
+        public virtual async Task<Response> RegenerateKeysAsync(ApiKeys body, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(keySpecification, nameof(keySpecification));
+            Argument.AssertNotNull(body, nameof(body));
 
-            using DiagnosticScope scope = _workspacesClientDiagnostics.CreateScope("QuantumWorkspaceResource.RegenerateKeysWorkspace");
+            using DiagnosticScope scope = _workspacesClientDiagnostics.CreateScope("QuantumWorkspaceResource.RegenerateKeys");
             scope.Start();
             try
             {
@@ -530,7 +530,7 @@ namespace Azure.ResourceManager.Quantum
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspacesRestClient.CreateRegenerateKeysWorkspaceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, WorkspaceApiKeys.ToRequestContent(keySpecification), context);
+                HttpMessage message = _workspacesRestClient.CreateRegenerateKeysRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ApiKeys.ToRequestContent(body), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 return response;
             }
@@ -562,14 +562,14 @@ namespace Azure.ResourceManager.Quantum
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="keySpecification"> Which key to regenerate:  primary or secondary. </param>
+        /// <param name="body"> Which key to regenerate:  primary or secondary. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="keySpecification"/> is null. </exception>
-        public virtual Response RegenerateKeysWorkspace(WorkspaceApiKeys keySpecification, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
+        public virtual Response RegenerateKeys(ApiKeys body, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(keySpecification, nameof(keySpecification));
+            Argument.AssertNotNull(body, nameof(body));
 
-            using DiagnosticScope scope = _workspacesClientDiagnostics.CreateScope("QuantumWorkspaceResource.RegenerateKeysWorkspace");
+            using DiagnosticScope scope = _workspacesClientDiagnostics.CreateScope("QuantumWorkspaceResource.RegenerateKeys");
             scope.Start();
             try
             {
@@ -577,7 +577,7 @@ namespace Azure.ResourceManager.Quantum
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspacesRestClient.CreateRegenerateKeysWorkspaceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, WorkspaceApiKeys.ToRequestContent(keySpecification), context);
+                HttpMessage message = _workspacesRestClient.CreateRegenerateKeysRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ApiKeys.ToRequestContent(body), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 return response;
             }

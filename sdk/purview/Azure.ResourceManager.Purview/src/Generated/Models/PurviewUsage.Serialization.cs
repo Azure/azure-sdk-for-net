@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.Purview.Models
             int? currentValue = default;
             string id = default;
             int? limit = default;
-            PurviewUsageName name = default;
+            UsageName name = default;
             string unit = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.Purview.Models
                     {
                         continue;
                     }
-                    name = PurviewUsageName.DeserializePurviewUsageName(prop.Value, options);
+                    name = UsageName.DeserializeUsageName(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("unit"u8))

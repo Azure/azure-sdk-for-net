@@ -247,12 +247,12 @@ namespace Azure.Analytics.Purview.DataMap
         /// exists only when associated with an entity.
         /// </param>
         /// <param name="entityGuids"> The GUID of the entity. </param>
-        /// <returns> A new <see cref="DataMap.ClassificationAssociateConfig"/> instance for mocking. </returns>
-        public static ClassificationAssociateConfig ClassificationAssociateConfig(AtlasClassification classification = default, IEnumerable<string> entityGuids = default)
+        /// <returns> A new <see cref="DataMap.ClassificationAssociateOptions"/> instance for mocking. </returns>
+        public static ClassificationAssociateOptions ClassificationAssociateOptions(AtlasClassification classification = default, IEnumerable<string> entityGuids = default)
         {
             entityGuids ??= new ChangeTrackingList<string>();
 
-            return new ClassificationAssociateConfig(classification, entityGuids.ToList(), additionalBinaryDataProperties: null);
+            return new ClassificationAssociateOptions(classification, entityGuids.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> REST serialization friendly list. </summary>
@@ -263,7 +263,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="startIndex"> The start index of the page. </param>
         /// <param name="totalCount"> The total count of items. </param>
         /// <returns> A new <see cref="DataMap.AtlasClassifications"/> instance for mocking. </returns>
-        public static AtlasClassifications AtlasClassifications(IEnumerable<BinaryData> list = default, int? pageSize = default, string sortBy = default, AtlasSortType? sortType = default, int? startIndex = default, int? totalCount = default)
+        public static AtlasClassifications AtlasClassifications(IEnumerable<BinaryData> list = default, int? pageSize = default, string sortBy = default, SortType? sortType = default, int? startIndex = default, int? totalCount = default)
         {
             list ??= new ChangeTrackingList<BinaryData>();
 
@@ -321,12 +321,12 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <summary> MoveEntitiesOptions. </summary>
         /// <param name="entityGuids"> An array of entity guids to be moved to target collection. </param>
-        /// <returns> A new <see cref="DataMap.MoveEntitiesConfig"/> instance for mocking. </returns>
-        public static MoveEntitiesConfig MoveEntitiesConfig(IEnumerable<string> entityGuids = default)
+        /// <returns> A new <see cref="DataMap.MoveEntitiesOptions"/> instance for mocking. </returns>
+        public static MoveEntitiesOptions MoveEntitiesOptions(IEnumerable<string> entityGuids = default)
         {
             entityGuids ??= new ChangeTrackingList<string>();
 
-            return new MoveEntitiesConfig(entityGuids.ToList(), additionalBinaryDataProperties: null);
+            return new MoveEntitiesOptions(entityGuids.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The glossary object. </summary>
@@ -740,13 +740,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="filter"> The filter for the search. See examples for the usage of supported filters. </param>
         /// <param name="facets"> The facets for search. See examples for the usage of supported facets. </param>
         /// <param name="taxonomySetting"> The taxonomy setting for search. </param>
-        /// <returns> A new <see cref="DataMap.QueryConfig"/> instance for mocking. </returns>
-        public static QueryConfig QueryConfig(string keywords = default, int? limit = default, string continuationToken = default, IEnumerable<BinaryData> @orderby = default, BinaryData filter = default, IEnumerable<SearchFacetItem> facets = default, SearchTaxonomySetting taxonomySetting = default)
+        /// <returns> A new <see cref="DataMap.QueryOptions"/> instance for mocking. </returns>
+        public static QueryOptions QueryOptions(string keywords = default, int? limit = default, string continuationToken = default, IEnumerable<BinaryData> @orderby = default, BinaryData filter = default, IEnumerable<SearchFacetItem> facets = default, SearchTaxonomySetting taxonomySetting = default)
         {
             @orderby ??= new ChangeTrackingList<BinaryData>();
             facets ??= new ChangeTrackingList<SearchFacetItem>();
 
-            return new QueryConfig(
+            return new QueryOptions(
                 keywords,
                 limit,
                 continuationToken,
@@ -1004,10 +1004,10 @@ namespace Azure.Analytics.Purview.DataMap
         /// must be a number between 1 and 100.
         /// </param>
         /// <param name="filter"> The filter for the search. </param>
-        /// <returns> A new <see cref="DataMap.SuggestConfig"/> instance for mocking. </returns>
-        public static SuggestConfig SuggestConfig(string keywords = default, int? limit = default, BinaryData filter = default)
+        /// <returns> A new <see cref="DataMap.SuggestOptions"/> instance for mocking. </returns>
+        public static SuggestOptions SuggestOptions(string keywords = default, int? limit = default, BinaryData filter = default)
         {
-            return new SuggestConfig(keywords, limit, filter, additionalBinaryDataProperties: null);
+            return new SuggestOptions(keywords, limit, filter, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The result item of the search suggest. </summary>
@@ -1102,10 +1102,10 @@ namespace Azure.Analytics.Purview.DataMap
         /// The value must be a number between 1 and 100.
         /// </param>
         /// <param name="filter"> The filter for the autocomplete request. </param>
-        /// <returns> A new <see cref="DataMap.AutoCompleteConfig"/> instance for mocking. </returns>
-        public static AutoCompleteConfig AutoCompleteConfig(string keywords = default, int? limit = default, BinaryData filter = default)
+        /// <returns> A new <see cref="DataMap.AutoCompleteOptions"/> instance for mocking. </returns>
+        public static AutoCompleteOptions AutoCompleteOptions(string keywords = default, int? limit = default, BinaryData filter = default)
         {
-            return new AutoCompleteConfig(keywords, limit, filter, additionalBinaryDataProperties: null);
+            return new AutoCompleteOptions(keywords, limit, filter, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The result of the autocomplete request. </summary>
@@ -1258,7 +1258,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="lastModifiedTS"> ETag for concurrency control. </param>
         /// <param name="attributeDefs"> An array of attribute definitions. </param>
         /// <returns> A new <see cref="DataMap.AtlasBusinessMetadataDef"/> instance for mocking. </returns>
-        public static AtlasBusinessMetadataDef AtlasBusinessMetadataDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, AtlasDateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default)
+        public static AtlasBusinessMetadataDef AtlasBusinessMetadataDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, DateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default)
         {
             options ??= new ChangeTrackingDictionary<string, string>();
             attributeDefs ??= new ChangeTrackingList<AtlasAttributeDef>();
@@ -1292,12 +1292,12 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="numberFormat"> The number format. </param>
         /// <param name="timeInstance"> The date format. </param>
         /// <param name="timeZone"> The timezone information. </param>
-        /// <returns> A new <see cref="DataMap.AtlasDateFormat"/> instance for mocking. </returns>
-        public static AtlasDateFormat AtlasDateFormat(IEnumerable<string> availableLocales = default, float? calendar = default, AtlasDateFormat dateInstance = default, AtlasDateFormat dateTimeInstance = default, AtlasDateFormat instance = default, bool? lenient = default, AtlasNumberFormat numberFormat = default, AtlasDateFormat timeInstance = default, AtlasTimeZone timeZone = default)
+        /// <returns> A new <see cref="DataMap.DateFormat"/> instance for mocking. </returns>
+        public static DateFormat DateFormat(IEnumerable<string> availableLocales = default, float? calendar = default, DateFormat dateInstance = default, DateFormat dateTimeInstance = default, DateFormat instance = default, bool? lenient = default, NumberFormat numberFormat = default, DateFormat timeInstance = default, TimeZone timeZone = default)
         {
             availableLocales ??= new ChangeTrackingList<string>();
 
-            return new AtlasDateFormat(
+            return new DateFormat(
                 availableLocales.ToList(),
                 calendar,
                 dateInstance,
@@ -1325,12 +1325,12 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="parseIntegerOnly"> Determines if only integer is parsed. </param>
         /// <param name="percentInstance"> The number format. </param>
         /// <param name="roundingMode"> The enum of rounding mode. </param>
-        /// <returns> A new <see cref="DataMap.AtlasNumberFormat"/> instance for mocking. </returns>
-        public static AtlasNumberFormat AtlasNumberFormat(IEnumerable<string> availableLocales = default, string currency = default, AtlasNumberFormat currencyInstance = default, bool? groupingUsed = default, AtlasNumberFormat instance = default, AtlasNumberFormat integerInstance = default, int? maximumFractionDigits = default, int? maximumIntegerDigits = default, int? minimumFractionDigits = default, int? minimumIntegerDigits = default, AtlasNumberFormat numberInstance = default, bool? parseIntegerOnly = default, AtlasNumberFormat percentInstance = default, RoundingMode? roundingMode = default)
+        /// <returns> A new <see cref="DataMap.NumberFormat"/> instance for mocking. </returns>
+        public static NumberFormat NumberFormat(IEnumerable<string> availableLocales = default, string currency = default, NumberFormat currencyInstance = default, bool? groupingUsed = default, NumberFormat instance = default, NumberFormat integerInstance = default, int? maximumFractionDigits = default, int? maximumIntegerDigits = default, int? minimumFractionDigits = default, int? minimumIntegerDigits = default, NumberFormat numberInstance = default, bool? parseIntegerOnly = default, NumberFormat percentInstance = default, RoundingMode? roundingMode = default)
         {
             availableLocales ??= new ChangeTrackingList<string>();
 
-            return new AtlasNumberFormat(
+            return new NumberFormat(
                 availableLocales.ToList(),
                 currency,
                 currencyInstance,
@@ -1355,12 +1355,12 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="default"> The timezone information. </param>
         /// <param name="displayName"> The display name of the timezone. </param>
         /// <param name="rawOffset"> The raw offset of the timezone. </param>
-        /// <returns> A new <see cref="DataMap.AtlasTimeZone"/> instance for mocking. </returns>
-        public static AtlasTimeZone AtlasTimeZone(int? dstSavings = default, string id = default, IEnumerable<string> availableIds = default, AtlasTimeZone @default = default, string displayName = default, int? rawOffset = default)
+        /// <returns> A new <see cref="DataMap.TimeZone"/> instance for mocking. </returns>
+        public static TimeZone TimeZone(int? dstSavings = default, string id = default, IEnumerable<string> availableIds = default, TimeZone @default = default, string displayName = default, int? rawOffset = default)
         {
             availableIds ??= new ChangeTrackingList<string>();
 
-            return new AtlasTimeZone(
+            return new TimeZone(
                 dstSavings,
                 id,
                 availableIds.ToList(),
@@ -1454,7 +1454,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="subTypes"> An array of sub types. </param>
         /// <param name="superTypes"> An array of super types. </param>
         /// <returns> A new <see cref="DataMap.AtlasClassificationDef"/> instance for mocking. </returns>
-        public static AtlasClassificationDef AtlasClassificationDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, AtlasDateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default, IEnumerable<string> entityTypes = default, IEnumerable<string> subTypes = default, IEnumerable<string> superTypes = default)
+        public static AtlasClassificationDef AtlasClassificationDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, DateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default, IEnumerable<string> entityTypes = default, IEnumerable<string> subTypes = default, IEnumerable<string> superTypes = default)
         {
             options ??= new ChangeTrackingDictionary<string, string>();
             attributeDefs ??= new ChangeTrackingList<AtlasAttributeDef>();
@@ -1504,7 +1504,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="superTypes"> An array of super types. </param>
         /// <param name="relationshipAttributeDefs"> An array of relationship attributes. </param>
         /// <returns> A new <see cref="DataMap.AtlasEntityDef"/> instance for mocking. </returns>
-        public static AtlasEntityDef AtlasEntityDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, AtlasDateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default, IEnumerable<string> subTypes = default, IEnumerable<string> superTypes = default, IEnumerable<AtlasRelationshipAttributeDef> relationshipAttributeDefs = default)
+        public static AtlasEntityDef AtlasEntityDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, DateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default, IEnumerable<string> subTypes = default, IEnumerable<string> superTypes = default, IEnumerable<AtlasRelationshipAttributeDef> relationshipAttributeDefs = default)
         {
             options ??= new ChangeTrackingDictionary<string, string>();
             attributeDefs ??= new ChangeTrackingList<AtlasAttributeDef>();
@@ -1598,7 +1598,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="defaultValue"> The default value. </param>
         /// <param name="elementDefs"> An array of enum element definitions. </param>
         /// <returns> A new <see cref="DataMap.AtlasEnumDef"/> instance for mocking. </returns>
-        public static AtlasEnumDef AtlasEnumDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, AtlasDateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, string defaultValue = default, IEnumerable<AtlasEnumElementDef> elementDefs = default)
+        public static AtlasEnumDef AtlasEnumDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, DateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, string defaultValue = default, IEnumerable<AtlasEnumElementDef> elementDefs = default)
         {
             options ??= new ChangeTrackingDictionary<string, string>();
             elementDefs ??= new ChangeTrackingList<AtlasEnumElementDef>();
@@ -1708,7 +1708,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// </param>
         /// <param name="relationshipLabel"> The label of the relationship. </param>
         /// <returns> A new <see cref="DataMap.AtlasRelationshipDef"/> instance for mocking. </returns>
-        public static AtlasRelationshipDef AtlasRelationshipDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, AtlasDateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default, AtlasRelationshipEndDef endDef1 = default, AtlasRelationshipEndDef endDef2 = default, RelationshipCategory? relationshipCategory = default, string relationshipLabel = default)
+        public static AtlasRelationshipDef AtlasRelationshipDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, DateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default, AtlasRelationshipEndDef endDef1 = default, AtlasRelationshipEndDef endDef2 = default, RelationshipCategory? relationshipCategory = default, string relationshipLabel = default)
         {
             options ??= new ChangeTrackingDictionary<string, string>();
             attributeDefs ??= new ChangeTrackingList<AtlasAttributeDef>();
@@ -1778,7 +1778,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="lastModifiedTS"> ETag for concurrency control. </param>
         /// <param name="attributeDefs"> An array of attribute definitions. </param>
         /// <returns> A new <see cref="DataMap.AtlasStructDef"/> instance for mocking. </returns>
-        public static AtlasStructDef AtlasStructDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, AtlasDateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default)
+        public static AtlasStructDef AtlasStructDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, DateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default)
         {
             options ??= new ChangeTrackingDictionary<string, string>();
             attributeDefs ??= new ChangeTrackingList<AtlasAttributeDef>();
@@ -1864,7 +1864,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="relationshipLabel"> The label of the relationship. </param>
         /// <param name="attributeDefs"> An array of attribute definitions. </param>
         /// <returns> A new <see cref="DataMap.AtlasTypeDef"/> instance for mocking. </returns>
-        public static AtlasTypeDef AtlasTypeDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, AtlasDateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<string> entityTypes = default, IEnumerable<string> subTypes = default, IEnumerable<string> superTypes = default, IEnumerable<AtlasRelationshipAttributeDef> relationshipAttributeDefs = default, string defaultValue = default, IEnumerable<AtlasEnumElementDef> elementDefs = default, AtlasRelationshipEndDef endDef1 = default, AtlasRelationshipEndDef endDef2 = default, RelationshipCategory? relationshipCategory = default, string relationshipLabel = default, IEnumerable<AtlasAttributeDef> attributeDefs = default)
+        public static AtlasTypeDef AtlasTypeDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, DateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<string> entityTypes = default, IEnumerable<string> subTypes = default, IEnumerable<string> superTypes = default, IEnumerable<AtlasRelationshipAttributeDef> relationshipAttributeDefs = default, string defaultValue = default, IEnumerable<AtlasEnumElementDef> elementDefs = default, AtlasRelationshipEndDef endDef1 = default, AtlasRelationshipEndDef endDef2 = default, RelationshipCategory? relationshipCategory = default, string relationshipLabel = default, IEnumerable<AtlasAttributeDef> attributeDefs = default)
         {
             options ??= new ChangeTrackingDictionary<string, string>();
             entityTypes ??= new ChangeTrackingList<string>();
@@ -1950,7 +1950,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="lastModifiedTS"> ETag for concurrency control. </param>
         /// <param name="attributeDefs"> An array of attribute definitions. </param>
         /// <returns> A new <see cref="DataMap.TermTemplateDef"/> instance for mocking. </returns>
-        public static TermTemplateDef TermTemplateDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, AtlasDateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default)
+        public static TermTemplateDef TermTemplateDef(TypeCategory? category = default, long? createTime = default, string createdBy = default, DateFormat dateFormatter = default, string description = default, string guid = default, string name = default, IDictionary<string, string> options = default, string serviceType = default, string typeVersion = default, long? updateTime = default, string updatedBy = default, long? version = default, string lastModifiedTS = default, IEnumerable<AtlasAttributeDef> attributeDefs = default)
         {
             options ??= new ChangeTrackingDictionary<string, string>();
             attributeDefs ??= new ChangeTrackingList<AtlasAttributeDef>();

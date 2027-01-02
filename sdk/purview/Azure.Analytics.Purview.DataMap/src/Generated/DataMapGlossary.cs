@@ -64,13 +64,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response BatchGet(int? limit, int? offset, string sort, bool? ignoreTermsAndCategories, RequestContext context)
+        public virtual Response GetAll(int? limit, int? offset, string sort, bool? ignoreTermsAndCategories, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapGlossary.BatchGet");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapGlossary.GetAll");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBatchGetRequest(limit, offset, sort, ignoreTermsAndCategories, context);
+                using HttpMessage message = CreateGetAllRequest(limit, offset, sort, ignoreTermsAndCategories, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -98,13 +98,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> BatchGetAsync(int? limit, int? offset, string sort, bool? ignoreTermsAndCategories, RequestContext context)
+        public virtual async Task<Response> GetAllAsync(int? limit, int? offset, string sort, bool? ignoreTermsAndCategories, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapGlossary.BatchGet");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapGlossary.GetAll");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBatchGetRequest(limit, offset, sort, ignoreTermsAndCategories, context);
+                using HttpMessage message = CreateGetAllRequest(limit, offset, sort, ignoreTermsAndCategories, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -126,9 +126,9 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="ignoreTermsAndCategories"> Whether ignore terms and categories. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<IReadOnlyList<AtlasGlossary>> BatchGet(int? limit = default, int? offset = default, string sort = default, bool? ignoreTermsAndCategories = default, CancellationToken cancellationToken = default)
+        public virtual Response<IReadOnlyList<AtlasGlossary>> GetAll(int? limit = default, int? offset = default, string sort = default, bool? ignoreTermsAndCategories = default, CancellationToken cancellationToken = default)
         {
-            Response result = BatchGet(limit, offset, sort, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
+            Response result = GetAll(limit, offset, sort, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
             List<AtlasGlossary> value = new List<AtlasGlossary>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -151,9 +151,9 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="ignoreTermsAndCategories"> Whether ignore terms and categories. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<IReadOnlyList<AtlasGlossary>>> BatchGetAsync(int? limit = default, int? offset = default, string sort = default, bool? ignoreTermsAndCategories = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<IReadOnlyList<AtlasGlossary>>> GetAllAsync(int? limit = default, int? offset = default, string sort = default, bool? ignoreTermsAndCategories = default, CancellationToken cancellationToken = default)
         {
-            Response result = await BatchGetAsync(limit, offset, sort, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await GetAllAsync(limit, offset, sort, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasGlossary> value = new List<AtlasGlossary>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -2158,15 +2158,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="glossaryId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response GetGlossary(string glossaryId, RequestContext context)
+        public virtual Response Get(string glossaryId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapGlossary.GetGlossary");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapGlossary.Get");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetGlossaryRequest(glossaryId, context);
+                using HttpMessage message = CreateGetRequest(glossaryId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2190,15 +2190,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="glossaryId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> GetGlossaryAsync(string glossaryId, RequestContext context)
+        public virtual async Task<Response> GetAsync(string glossaryId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapGlossary.GetGlossary");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapGlossary.Get");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetGlossaryRequest(glossaryId, context);
+                using HttpMessage message = CreateGetRequest(glossaryId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2214,11 +2214,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="glossaryId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="glossaryId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<AtlasGlossary> GetGlossary(string glossaryId, CancellationToken cancellationToken = default)
+        public virtual Response<AtlasGlossary> Get(string glossaryId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = GetGlossary(glossaryId, cancellationToken.ToRequestContext());
+            Response result = Get(glossaryId, cancellationToken.ToRequestContext());
             return Response.FromValue((AtlasGlossary)result, result);
         }
 
@@ -2228,11 +2228,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="glossaryId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="glossaryId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<AtlasGlossary>> GetGlossaryAsync(string glossaryId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AtlasGlossary>> GetAsync(string glossaryId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = await GetGlossaryAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await GetAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((AtlasGlossary)result, result);
         }
 

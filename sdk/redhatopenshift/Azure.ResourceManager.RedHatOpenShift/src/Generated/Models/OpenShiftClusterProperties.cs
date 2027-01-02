@@ -20,9 +20,9 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <summary> Initializes a new instance of <see cref="OpenShiftClusterProperties"/>. </summary>
         public OpenShiftClusterProperties()
         {
-            WorkerProfiles = new ChangeTrackingList<OpenShiftWorkerProfile>();
-            WorkerProfilesStatus = new ChangeTrackingList<OpenShiftWorkerProfile>();
-            IngressProfiles = new ChangeTrackingList<OpenShiftIngressProfile>();
+            WorkerProfiles = new ChangeTrackingList<WorkerProfile>();
+            WorkerProfilesStatus = new ChangeTrackingList<WorkerProfile>();
+            IngressProfiles = new ChangeTrackingList<IngressProfile>();
         }
 
         /// <summary> Initializes a new instance of <see cref="OpenShiftClusterProperties"/>. </summary>
@@ -35,10 +35,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="masterProfile"> The cluster master profile. </param>
         /// <param name="workerProfiles"> The cluster worker profiles. </param>
         /// <param name="workerProfilesStatus"> The cluster worker profiles status. </param>
-        /// <param name="apiServerProfile"> The cluster API server profile. </param>
+        /// <param name="apiserverProfile"> The cluster API server profile. </param>
         /// <param name="ingressProfiles"> The cluster ingress profiles. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OpenShiftClusterProperties(OpenShiftClusterProvisioningState? provisioningState, OpenShiftClusterProfile clusterProfile, OpenShiftConsoleProfile consoleProfile, OpenShiftServicePrincipalProfile servicePrincipalProfile, OpenShiftPlatformWorkloadIdentityProfile platformWorkloadIdentityProfile, OpenShiftNetworkProfile networkProfile, OpenShiftMasterProfile masterProfile, IList<OpenShiftWorkerProfile> workerProfiles, IReadOnlyList<OpenShiftWorkerProfile> workerProfilesStatus, OpenShiftApiServerProfile apiServerProfile, IList<OpenShiftIngressProfile> ingressProfiles, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OpenShiftClusterProperties(ProvisioningState? provisioningState, ClusterProfile clusterProfile, ConsoleProfile consoleProfile, ServicePrincipalProfile servicePrincipalProfile, PlatformWorkloadIdentityProfile platformWorkloadIdentityProfile, NetworkProfile networkProfile, MasterProfile masterProfile, IList<WorkerProfile> workerProfiles, IReadOnlyList<WorkerProfile> workerProfilesStatus, APIServerProfile apiserverProfile, IList<IngressProfile> ingressProfiles, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ClusterProfile = clusterProfile;
@@ -49,46 +49,46 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             MasterProfile = masterProfile;
             WorkerProfiles = workerProfiles;
             WorkerProfilesStatus = workerProfilesStatus;
-            ApiServerProfile = apiServerProfile;
+            ApiserverProfile = apiserverProfile;
             IngressProfiles = ingressProfiles;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The cluster provisioning state. </summary>
-        public OpenShiftClusterProvisioningState? ProvisioningState { get; set; }
+        public ProvisioningState? ProvisioningState { get; set; }
 
         /// <summary> The cluster profile. </summary>
-        public OpenShiftClusterProfile ClusterProfile { get; set; }
+        public ClusterProfile ClusterProfile { get; set; }
 
         /// <summary> The console profile. </summary>
-        internal OpenShiftConsoleProfile ConsoleProfile { get; set; }
+        internal ConsoleProfile ConsoleProfile { get; set; }
 
         /// <summary> The cluster service principal profile. </summary>
-        public OpenShiftServicePrincipalProfile ServicePrincipalProfile { get; set; }
+        public ServicePrincipalProfile ServicePrincipalProfile { get; set; }
 
         /// <summary> The workload identity profile. </summary>
-        public OpenShiftPlatformWorkloadIdentityProfile PlatformWorkloadIdentityProfile { get; set; }
+        public PlatformWorkloadIdentityProfile PlatformWorkloadIdentityProfile { get; set; }
 
         /// <summary> The cluster network profile. </summary>
-        public OpenShiftNetworkProfile NetworkProfile { get; set; }
+        public NetworkProfile NetworkProfile { get; set; }
 
         /// <summary> The cluster master profile. </summary>
-        public OpenShiftMasterProfile MasterProfile { get; set; }
+        public MasterProfile MasterProfile { get; set; }
 
         /// <summary> The cluster worker profiles. </summary>
-        public IList<OpenShiftWorkerProfile> WorkerProfiles { get; } = new ChangeTrackingList<OpenShiftWorkerProfile>();
+        public IList<WorkerProfile> WorkerProfiles { get; } = new ChangeTrackingList<WorkerProfile>();
 
         /// <summary> The cluster worker profiles status. </summary>
-        public IReadOnlyList<OpenShiftWorkerProfile> WorkerProfilesStatus { get; } = new ChangeTrackingList<OpenShiftWorkerProfile>();
+        public IReadOnlyList<WorkerProfile> WorkerProfilesStatus { get; } = new ChangeTrackingList<WorkerProfile>();
 
         /// <summary> The cluster API server profile. </summary>
-        public OpenShiftApiServerProfile ApiServerProfile { get; set; }
+        public APIServerProfile ApiserverProfile { get; set; }
 
         /// <summary> The cluster ingress profiles. </summary>
-        public IList<OpenShiftIngressProfile> IngressProfiles { get; } = new ChangeTrackingList<OpenShiftIngressProfile>();
+        public IList<IngressProfile> IngressProfiles { get; } = new ChangeTrackingList<IngressProfile>();
 
         /// <summary> The URL to access the cluster console. </summary>
-        public Uri ConsoleUri
+        public string ConsoleUri
         {
             get
             {

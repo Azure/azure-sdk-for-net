@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Purview.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (PurviewAccountData item in Value)
+            foreach (AccountData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Purview.Models
             {
                 return null;
             }
-            IList<PurviewAccountData> value = default;
+            IList<AccountData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<PurviewAccountData> array = new List<PurviewAccountData>();
+                    List<AccountData> array = new List<AccountData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PurviewAccountData.DeserializePurviewAccountData(item, options));
+                        array.Add(AccountData.DeserializeAccountData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Purview.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AccountList(value ?? new ChangeTrackingList<PurviewAccountData>(), nextLink, additionalBinaryDataProperties);
+            return new AccountList(value ?? new ChangeTrackingList<AccountData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

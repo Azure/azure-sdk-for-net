@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <summary> Initializes a new instance of <see cref="PlatformWorkloadIdentityRoleSetProperties"/>. </summary>
         internal PlatformWorkloadIdentityRoleSetProperties()
         {
-            PlatformWorkloadIdentityRoles = new ChangeTrackingList<OpenShiftPlatformWorkloadIdentityRole>();
+            PlatformWorkloadIdentityRoles = new ChangeTrackingList<PlatformWorkloadIdentityRole>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PlatformWorkloadIdentityRoleSetProperties"/>. </summary>
         /// <param name="openShiftVersion"> OpenShiftVersion represents the version associated with this set of roles. </param>
         /// <param name="platformWorkloadIdentityRoles"> PlatformWorkloadIdentityRoles represents the set of roles associated with this version. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlatformWorkloadIdentityRoleSetProperties(string openShiftVersion, IList<OpenShiftPlatformWorkloadIdentityRole> platformWorkloadIdentityRoles, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlatformWorkloadIdentityRoleSetProperties(string openShiftVersion, IList<PlatformWorkloadIdentityRole> platformWorkloadIdentityRoles, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OpenShiftVersion = openShiftVersion;
             PlatformWorkloadIdentityRoles = platformWorkloadIdentityRoles;
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         public string OpenShiftVersion { get; }
 
         /// <summary> PlatformWorkloadIdentityRoles represents the set of roles associated with this version. </summary>
-        public IList<OpenShiftPlatformWorkloadIdentityRole> PlatformWorkloadIdentityRoles { get; } = new ChangeTrackingList<OpenShiftPlatformWorkloadIdentityRole>();
+        public IList<PlatformWorkloadIdentityRole> PlatformWorkloadIdentityRoles { get; } = new ChangeTrackingList<PlatformWorkloadIdentityRole>();
     }
 }

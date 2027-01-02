@@ -173,7 +173,7 @@ namespace Azure.Analytics.Purview.DataMap
             IList<BinaryData> list = default;
             int? pageSize = default;
             string sortBy = default;
-            AtlasSortType? sortType = default;
+            SortType? sortType = default;
             int? startIndex = default;
             int? totalCount = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -220,7 +220,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    sortType = new AtlasSortType(prop.Value.GetString());
+                    sortType = new SortType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("startIndex"u8))

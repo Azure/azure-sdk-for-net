@@ -26,36 +26,36 @@ namespace Azure.ResourceManager.Purview.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="PurviewAccountResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AccountResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PurviewAccountResource"/> object. </returns>
-        public virtual PurviewAccountResource GetPurviewAccountResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AccountResource"/> object. </returns>
+        public virtual AccountResource GetAccountResource(ResourceIdentifier id)
         {
-            return new PurviewAccountResource(Client, id);
+            return new AccountResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="PurviewKafkaConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="KafkaConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PurviewKafkaConfigurationResource"/> object. </returns>
-        public virtual PurviewKafkaConfigurationResource GetPurviewKafkaConfigurationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="KafkaConfigurationResource"/> object. </returns>
+        public virtual KafkaConfigurationResource GetKafkaConfigurationResource(ResourceIdentifier id)
         {
-            return new PurviewKafkaConfigurationResource(Client, id);
+            return new KafkaConfigurationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="PurviewPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PurviewPrivateEndpointConnectionResource"/> object. </returns>
-        public virtual PurviewPrivateEndpointConnectionResource GetPurviewPrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            return new PurviewPrivateEndpointConnectionResource(Client, id);
+            return new PrivateEndpointConnectionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="PurviewPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PurviewPrivateLinkResource"/> object. </returns>
-        public virtual PurviewPrivateLinkResource GetPurviewPrivateLinkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateLinkResource"/> object. </returns>
+        public virtual PrivateLinkResource GetPrivateLinkResource(ResourceIdentifier id)
         {
-            return new PurviewPrivateLinkResource(Client, id);
+            return new PrivateLinkResource(Client, id);
         }
     }
 }

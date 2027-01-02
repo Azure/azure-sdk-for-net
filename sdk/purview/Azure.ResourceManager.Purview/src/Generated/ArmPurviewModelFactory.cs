@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Purview;
@@ -20,12 +19,23 @@ namespace Azure.ResourceManager.Purview.Models
     public static partial class ArmPurviewModelFactory
     {
 
+        /// <summary> Default error model. </summary>
+        /// <param name="code"> Gets or sets the code. </param>
+        /// <param name="details"> Gets or sets the details. </param>
+        /// <param name="message"> Gets or sets the messages. </param>
+        /// <param name="target"> Gets or sets the target. </param>
+        /// <returns> A new <see cref="Models.ErrorModel"/> instance for mocking. </returns>
+        public static ErrorModel ErrorModel(string code = default, IEnumerable<ErrorModel> details = default, string message = default, string target = default)
+        {
+            details ??= new ChangeTrackingList<ErrorModel>();
+
+            return new ErrorModel(code, (details ?? new ChangeTrackingList<ErrorModel>()).ToList(), message, target, default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="accountStatus"> Gets or sets the status of the account. </param>
         /// <param name="createdOn"> Gets the time at which the entity was created. </param>
         /// <param name="createdBy"> Gets the creator of the entity. </param>
@@ -47,21 +57,21 @@ namespace Azure.ResourceManager.Purview.Models
         /// AWS external identifier.
         /// Configured in AWS to allow use of the role arn used for scanning
         /// </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The Managed Identity of the resource. </param>
         /// <param name="sku"> Gets or sets the Sku. </param>
-        /// <returns> A new <see cref="Purview.PurviewAccountData"/> instance for mocking. </returns>
-        public static PurviewAccountData PurviewAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PurviewAccountStatus accountStatus = default, DateTimeOffset? createdOn = default, string createdBy = default, string createdByObjectId = default, string defaultDomain = default, PurviewAccountEndpoint endpoints = default, string friendlyName = default, PurviewIngestionStorage ingestionStorage = default, PurviewManagedEventHubState? managedEventHubState = default, string managedResourceGroupName = default, PurviewManagedResource managedResources = default, ManagedResourcesPublicNetworkAccess? managedResourcesPublicNetworkAccess = default, PurviewAccountMergeInfo mergeInfo = default, IEnumerable<PurviewPrivateEndpointConnectionData> privateEndpointConnections = default, PurviewProvisioningState? provisioningState = default, PurviewPublicNetworkAccess? publicNetworkAccess = default, PurviewTenantEndpointState? tenantEndpointState = default, string cloudConnectorsAwsExternalId = default, ManagedServiceIdentity identity = default, PurviewAccountSku sku = default)
+        /// <returns> A new <see cref="Purview.AccountData"/> instance for mocking. </returns>
+        public static AccountData AccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AccountPropertiesAccountStatus accountStatus = default, DateTimeOffset? createdOn = default, string createdBy = default, string createdByObjectId = default, string defaultDomain = default, AccountPropertiesEndpoints endpoints = default, string friendlyName = default, IngestionStorage ingestionStorage = default, ManagedEventHubState? managedEventHubState = default, string managedResourceGroupName = default, AccountPropertiesManagedResources managedResources = default, PublicNetworkAccess? managedResourcesPublicNetworkAccess = default, AccountMergeInfo mergeInfo = default, IEnumerable<PurviewPrivateEndpointConnectionData> privateEndpointConnections = default, ProvisioningState? provisioningState = default, PublicNetworkAccess? publicNetworkAccess = default, TenantEndpointState? tenantEndpointState = default, string cloudConnectorsAwsExternalId = default, IDictionary<string, string> tags = default, AzureLocation? location = default, Identity identity = default, AccountSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PurviewAccountData(
+            return new AccountData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                accountStatus is null && cloudConnectorsAwsExternalId is null && createdOn is null && createdBy is null && createdByObjectId is null && defaultDomain is null && endpoints is null && friendlyName is null && ingestionStorage is null && managedEventHubState is null && managedResourceGroupName is null && managedResources is null && managedResourcesPublicNetworkAccess is null && mergeInfo is null && privateEndpointConnections is null && provisioningState is null && publicNetworkAccess is null && tenantEndpointState is null ? default : new PurviewAccountProperties(
+                accountStatus is null && cloudConnectorsAwsExternalId is null && createdOn is null && createdBy is null && createdByObjectId is null && defaultDomain is null && endpoints is null && friendlyName is null && ingestionStorage is null && managedEventHubState is null && managedResourceGroupName is null && managedResources is null && managedResourcesPublicNetworkAccess is null && mergeInfo is null && privateEndpointConnections is null && provisioningState is null && publicNetworkAccess is null && tenantEndpointState is null ? default : new AccountProperties(
                     accountStatus,
                     cloudConnectorsAwsExternalId is null ? default : new CloudConnectors(cloudConnectorsAwsExternalId, default),
                     createdOn,
@@ -81,6 +91,8 @@ namespace Azure.ResourceManager.Purview.Models
                     publicNetworkAccess,
                     tenantEndpointState,
                     default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
                 identity,
                 sku,
                 default);
@@ -107,12 +119,12 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="provisioningState"> Gets or sets the state of the provisioning. </param>
         /// <param name="publicNetworkAccess"> Gets or sets the public network access. </param>
         /// <param name="tenantEndpointState"> Gets or sets the state of tenant endpoint. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountProperties"/> instance for mocking. </returns>
-        public static PurviewAccountProperties PurviewAccountProperties(PurviewAccountStatus accountStatus = default, string cloudConnectorsAwsExternalId = default, DateTimeOffset? createdOn = default, string createdBy = default, string createdByObjectId = default, string defaultDomain = default, PurviewAccountEndpoint endpoints = default, string friendlyName = default, PurviewIngestionStorage ingestionStorage = default, PurviewManagedEventHubState? managedEventHubState = default, string managedResourceGroupName = default, PurviewManagedResource managedResources = default, ManagedResourcesPublicNetworkAccess? managedResourcesPublicNetworkAccess = default, PurviewAccountMergeInfo mergeInfo = default, IEnumerable<PurviewPrivateEndpointConnectionData> privateEndpointConnections = default, PurviewProvisioningState? provisioningState = default, PurviewPublicNetworkAccess? publicNetworkAccess = default, PurviewTenantEndpointState? tenantEndpointState = default)
+        /// <returns> A new <see cref="Models.AccountProperties"/> instance for mocking. </returns>
+        public static AccountProperties AccountProperties(AccountPropertiesAccountStatus accountStatus = default, string cloudConnectorsAwsExternalId = default, DateTimeOffset? createdOn = default, string createdBy = default, string createdByObjectId = default, string defaultDomain = default, AccountPropertiesEndpoints endpoints = default, string friendlyName = default, IngestionStorage ingestionStorage = default, ManagedEventHubState? managedEventHubState = default, string managedResourceGroupName = default, AccountPropertiesManagedResources managedResources = default, PublicNetworkAccess? managedResourcesPublicNetworkAccess = default, AccountMergeInfo mergeInfo = default, IEnumerable<PurviewPrivateEndpointConnectionData> privateEndpointConnections = default, ProvisioningState? provisioningState = default, PublicNetworkAccess? publicNetworkAccess = default, TenantEndpointState? tenantEndpointState = default)
         {
             privateEndpointConnections ??= new ChangeTrackingList<PurviewPrivateEndpointConnectionData>();
 
-            return new PurviewAccountProperties(
+            return new AccountProperties(
                 accountStatus,
                 cloudConnectorsAwsExternalId is null ? default : new CloudConnectors(cloudConnectorsAwsExternalId, default),
                 createdOn,
@@ -134,41 +146,83 @@ namespace Azure.ResourceManager.Purview.Models
                 default);
         }
 
+        /// <summary> Gets or sets the status of the account. </summary>
         /// <param name="accountProvisioningState"> Gets the account status code. </param>
-        /// <param name="errorDetails"> The error object. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountStatus"/> instance for mocking. </returns>
-        public static PurviewAccountStatus PurviewAccountStatus(PurviewAccountProvisioningState? accountProvisioningState = default, ResponseError errorDetails = default)
+        /// <param name="errorDetails"> Gets the account error details. </param>
+        /// <returns> A new <see cref="Models.AccountPropertiesAccountStatus"/> instance for mocking. </returns>
+        public static AccountPropertiesAccountStatus AccountPropertiesAccountStatus(AccountProvisioningState? accountProvisioningState = default, AccountStatusErrorDetails errorDetails = default)
         {
-            return new PurviewAccountStatus(accountProvisioningState, errorDetails is null ? default : new ErrorResult(errorDetails, default), default);
+            return new AccountPropertiesAccountStatus(accountProvisioningState, errorDetails, default);
+        }
+
+        /// <summary> The account status. </summary>
+        /// <param name="accountProvisioningState"> Gets the account status code. </param>
+        /// <param name="errorDetails"> Gets the account error details. </param>
+        /// <returns> A new <see cref="Models.AccountStatus"/> instance for mocking. </returns>
+        public static AccountStatus AccountStatus(AccountProvisioningState? accountProvisioningState = default, AccountStatusErrorDetails errorDetails = default)
+        {
+            return new AccountStatus(accountProvisioningState, errorDetails, default);
+        }
+
+        /// <summary> Gets the account error details. </summary>
+        /// <param name="code"> Gets or sets the code. </param>
+        /// <param name="details"> Gets or sets the details. </param>
+        /// <param name="message"> Gets or sets the messages. </param>
+        /// <param name="target"> Gets or sets the target. </param>
+        /// <returns> A new <see cref="Models.AccountStatusErrorDetails"/> instance for mocking. </returns>
+        public static AccountStatusErrorDetails AccountStatusErrorDetails(string code = default, IEnumerable<ErrorModel> details = default, string message = default, string target = default)
+        {
+            details ??= new ChangeTrackingList<ErrorModel>();
+
+            return new AccountStatusErrorDetails(code, (details ?? new ChangeTrackingList<ErrorModel>()).ToList(), message, target, default);
+        }
+
+        /// <summary> The URIs that are the public endpoints of the account. </summary>
+        /// <param name="catalog"> Gets the catalog endpoint. </param>
+        /// <param name="scan"> Gets the scan endpoint. </param>
+        /// <returns> A new <see cref="Models.AccountPropertiesEndpoints"/> instance for mocking. </returns>
+        public static AccountPropertiesEndpoints AccountPropertiesEndpoints(string catalog = default, string scan = default)
+        {
+            return new AccountPropertiesEndpoints(catalog, scan, default);
         }
 
         /// <summary> The account endpoints. </summary>
         /// <param name="catalog"> Gets the catalog endpoint. </param>
         /// <param name="scan"> Gets the scan endpoint. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountEndpoint"/> instance for mocking. </returns>
-        public static PurviewAccountEndpoint PurviewAccountEndpoint(string catalog = default, string scan = default)
+        /// <returns> A new <see cref="Models.AccountEndpoints"/> instance for mocking. </returns>
+        public static AccountEndpoints AccountEndpoints(string catalog = default, string scan = default)
         {
-            return new PurviewAccountEndpoint(catalog, scan, default);
+            return new AccountEndpoints(catalog, scan, default);
         }
 
         /// <summary> Ingestion Storage Account Info. </summary>
         /// <param name="id"> Gets or sets the Id. </param>
         /// <param name="primaryEndpoint"> Gets or sets the primary endpoint. </param>
         /// <param name="publicNetworkAccess"> Gets or sets the public network access setting. </param>
-        /// <returns> A new <see cref="Models.PurviewIngestionStorage"/> instance for mocking. </returns>
-        public static PurviewIngestionStorage PurviewIngestionStorage(string id = default, string primaryEndpoint = default, PurviewPublicNetworkAccess? publicNetworkAccess = default)
+        /// <returns> A new <see cref="Models.IngestionStorage"/> instance for mocking. </returns>
+        public static IngestionStorage IngestionStorage(string id = default, string primaryEndpoint = default, PublicNetworkAccess? publicNetworkAccess = default)
         {
-            return new PurviewIngestionStorage(id, primaryEndpoint, publicNetworkAccess, default);
+            return new IngestionStorage(id, primaryEndpoint, publicNetworkAccess, default);
+        }
+
+        /// <summary> Gets the resource identifiers of the managed resources. </summary>
+        /// <param name="eventHubNamespace"> Gets the managed event hub namespace resource identifier. </param>
+        /// <param name="resourceGroup"> Gets the managed resource group resource identifier. This resource group will host resource dependencies for the account. </param>
+        /// <param name="storageAccount"> Gets the managed storage account resource identifier. </param>
+        /// <returns> A new <see cref="Models.AccountPropertiesManagedResources"/> instance for mocking. </returns>
+        public static AccountPropertiesManagedResources AccountPropertiesManagedResources(string eventHubNamespace = default, string resourceGroup = default, string storageAccount = default)
+        {
+            return new AccountPropertiesManagedResources(eventHubNamespace, resourceGroup, storageAccount, default);
         }
 
         /// <summary> The managed resources in customer subscription. </summary>
         /// <param name="eventHubNamespace"> Gets the managed event hub namespace resource identifier. </param>
         /// <param name="resourceGroup"> Gets the managed resource group resource identifier. This resource group will host resource dependencies for the account. </param>
         /// <param name="storageAccount"> Gets the managed storage account resource identifier. </param>
-        /// <returns> A new <see cref="Models.PurviewManagedResource"/> instance for mocking. </returns>
-        public static PurviewManagedResource PurviewManagedResource(ResourceIdentifier eventHubNamespace = default, ResourceIdentifier resourceGroup = default, ResourceIdentifier storageAccount = default)
+        /// <returns> A new <see cref="Models.ManagedResources"/> instance for mocking. </returns>
+        public static ManagedResources ManagedResources(string eventHubNamespace = default, string resourceGroup = default, string storageAccount = default)
         {
-            return new PurviewManagedResource(eventHubNamespace, resourceGroup, storageAccount, default);
+            return new ManagedResources(eventHubNamespace, resourceGroup, storageAccount, default);
         }
 
         /// <summary> The public Account Merge Info model. </summary>
@@ -176,21 +230,21 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="accountName"> The account name of the <i>other</i> account in the merge operation. </param>
         /// <param name="accountResourceGroupName"> The resource group name of the <i>other</i> account in the merge operation. </param>
         /// <param name="accountSubscriptionId"> The subscription id of the <i>other</i> account in the merge operation. </param>
-        /// <param name="isDeprovisioned">
+        /// <param name="deprovisioned">
         /// The deprovisioned status of the account.
         /// Only applicable for the secondary account.
         /// </param>
         /// <param name="mergeStatus"> The status of the merge operation. </param>
         /// <param name="typeOfAccount"> The account's type for the merge operation. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountMergeInfo"/> instance for mocking. </returns>
-        public static PurviewAccountMergeInfo PurviewAccountMergeInfo(string accountLocation = default, string accountName = default, string accountResourceGroupName = default, string accountSubscriptionId = default, bool? isDeprovisioned = default, PurviewMergeStatus? mergeStatus = default, PurviewMergeAccountType? typeOfAccount = default)
+        /// <returns> A new <see cref="Models.AccountMergeInfo"/> instance for mocking. </returns>
+        public static AccountMergeInfo AccountMergeInfo(string accountLocation = default, string accountName = default, string accountResourceGroupName = default, string accountSubscriptionId = default, bool? deprovisioned = default, MergeStatus? mergeStatus = default, MergeAccountType? typeOfAccount = default)
         {
-            return new PurviewAccountMergeInfo(
+            return new AccountMergeInfo(
                 accountLocation,
                 accountName,
                 accountResourceGroupName,
                 accountSubscriptionId,
-                isDeprovisioned,
+                deprovisioned,
                 mergeStatus,
                 typeOfAccount,
                 default);
@@ -200,18 +254,18 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="connectionState"> The private link service connection state. </param>
+        /// <param name="privateLinkServiceConnectionState"> The private link service connection state. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="privateEndpointId"> The private endpoint identifier. </param>
         /// <returns> A new <see cref="Purview.PurviewPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static PurviewPrivateEndpointConnectionData PurviewPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PurviewPrivateLinkServiceConnectionState connectionState, string provisioningState, ResourceIdentifier privateEndpointId)
+        public static PurviewPrivateEndpointConnectionData PurviewPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PurviewPrivateLinkServiceConnectionState privateLinkServiceConnectionState, string provisioningState, string privateEndpointId)
         {
             return new PurviewPrivateEndpointConnectionData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
+                privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default),
                 default);
         }
 
@@ -225,61 +279,83 @@ namespace Azure.ResourceManager.Purview.Models
             return new PurviewPrivateLinkServiceConnectionState(actionsRequired, description, status, default);
         }
 
+        /// <summary> The Managed Identity of the resource. </summary>
+        /// <param name="principalId"> Service principal object Id. </param>
+        /// <param name="tenantId"> Tenant Id. </param>
+        /// <param name="type"> Identity Type. </param>
+        /// <param name="userAssignedIdentities"> User Assigned Identities. </param>
+        /// <returns> A new <see cref="Models.Identity"/> instance for mocking. </returns>
+        public static Identity Identity(string principalId = default, string tenantId = default, ManagedIdentityType? @type = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
+        {
+            userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentity>();
+
+            return new Identity(principalId, tenantId, @type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
+        }
+
+        /// <summary> Uses client ID and Principal ID. </summary>
+        /// <param name="clientId"> Gets or Sets Client ID. </param>
+        /// <param name="principalId"> Gets or Sets Principal ID. </param>
+        /// <returns> A new <see cref="Models.UserAssignedIdentity"/> instance for mocking. </returns>
+        public static UserAssignedIdentity UserAssignedIdentity(string clientId = default, string principalId = default)
+        {
+            return new UserAssignedIdentity(clientId, principalId, default);
+        }
+
         /// <summary> The Sku. </summary>
         /// <param name="capacity"> Gets or sets the sku capacity. </param>
         /// <param name="name"> Gets or sets the sku name. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountSku"/> instance for mocking. </returns>
-        public static PurviewAccountSku PurviewAccountSku(int? capacity = default, PurviewAccountSkuName? name = default)
+        /// <returns> A new <see cref="Models.AccountSku"/> instance for mocking. </returns>
+        public static AccountSku AccountSku(int? capacity = default, AccountSkuName? name = default)
         {
-            return new PurviewAccountSku(capacity, name, default);
+            return new AccountSku(capacity, name, default);
         }
 
         /// <summary> The account update properties. </summary>
         /// <param name="identity"> The Managed Identity of the resource. </param>
         /// <param name="properties"> The account properties. </param>
         /// <param name="tags"> Tags on the azure resource. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountPatch"/> instance for mocking. </returns>
-        public static PurviewAccountPatch PurviewAccountPatch(ManagedServiceIdentity identity = default, PurviewAccountProperties properties = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.AccountPatch"/> instance for mocking. </returns>
+        public static AccountPatch AccountPatch(Identity identity = default, AccountProperties properties = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PurviewAccountPatch(identity, properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new AccountPatch(identity, properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Collection administrator update. </summary>
-        /// <param name="adminObjectId"> Gets or sets the object identifier of the admin. </param>
-        /// <returns> A new <see cref="Models.CollectionAdminUpdateContent"/> instance for mocking. </returns>
-        public static CollectionAdminUpdateContent CollectionAdminUpdateContent(string adminObjectId = default)
+        /// <param name="objectId"> Gets or sets the object identifier of the admin. </param>
+        /// <returns> A new <see cref="Models.CollectionAdminUpdate"/> instance for mocking. </returns>
+        public static CollectionAdminUpdate CollectionAdminUpdate(string objectId = default)
         {
-            return new CollectionAdminUpdateContent(adminObjectId, default);
+            return new CollectionAdminUpdate(objectId, default);
         }
 
         /// <summary> The Purview Account access keys. </summary>
         /// <param name="atlasKafkaPrimaryEndpoint"> Gets or sets the primary connection string. </param>
         /// <param name="atlasKafkaSecondaryEndpoint"> Gets or sets the secondary connection string. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountAccessKey"/> instance for mocking. </returns>
-        public static PurviewAccountAccessKey PurviewAccountAccessKey(string atlasKafkaPrimaryEndpoint = default, string atlasKafkaSecondaryEndpoint = default)
+        /// <returns> A new <see cref="Models.AccessKeys"/> instance for mocking. </returns>
+        public static AccessKeys AccessKeys(string atlasKafkaPrimaryEndpoint = default, string atlasKafkaSecondaryEndpoint = default)
         {
-            return new PurviewAccountAccessKey(atlasKafkaPrimaryEndpoint, atlasKafkaSecondaryEndpoint, default);
+            return new AccessKeys(atlasKafkaPrimaryEndpoint, atlasKafkaSecondaryEndpoint, default);
         }
 
         /// <summary> The request payload for CheckNameAvailability API. </summary>
         /// <param name="name"> Resource name to verify for availability. </param>
-        /// <param name="resourceType"> Fully qualified resource type which includes provider namespace. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountNameAvailabilityContent"/> instance for mocking. </returns>
-        public static PurviewAccountNameAvailabilityContent PurviewAccountNameAvailabilityContent(string name = default, string resourceType = default)
+        /// <param name="type"> Fully qualified resource type which includes provider namespace. </param>
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new PurviewAccountNameAvailabilityContent(name, resourceType, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The response payload for CheckNameAvailability API. </summary>
         /// <param name="message"> Error message. </param>
-        /// <param name="isNameAvailable"> Indicates if name is valid and available. </param>
+        /// <param name="nameAvailable"> Indicates if name is valid and available. </param>
         /// <param name="reason"> The reason the name is not available. </param>
-        /// <returns> A new <see cref="Models.PurviewAccountNameAvailabilityResult"/> instance for mocking. </returns>
-        public static PurviewAccountNameAvailabilityResult PurviewAccountNameAvailabilityResult(string message = default, bool? isNameAvailable = default, PurviewAccountNameUnavailableReason? reason = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(string message = default, bool? nameAvailable = default, Reason? reason = default)
         {
-            return new PurviewAccountNameAvailabilityResult(message, isNameAvailable, reason, default);
+            return new CheckNameAvailabilityResult(message, nameAvailable, reason, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -293,10 +369,10 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="eventHubType"> The event hub type. </param>
         /// <param name="eventStreamingState"> The state of the event streaming service. </param>
         /// <param name="eventStreamingType"> The event streaming service type. </param>
-        /// <returns> A new <see cref="Purview.PurviewKafkaConfigurationData"/> instance for mocking. </returns>
-        public static PurviewKafkaConfigurationData PurviewKafkaConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string consumerGroup = default, PurviewCredentials credentials = default, string eventHubPartitionId = default, ResourceIdentifier eventHubResourceId = default, PurviewKafkaEventHubType? eventHubType = default, PurviewEventStreamingState? eventStreamingState = default, PurviewEventStreamingType? eventStreamingType = default)
+        /// <returns> A new <see cref="Purview.KafkaConfigurationData"/> instance for mocking. </returns>
+        public static KafkaConfigurationData KafkaConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string consumerGroup = default, Credentials credentials = default, string eventHubPartitionId = default, ResourceIdentifier eventHubResourceId = default, EventHubType? eventHubType = default, EventStreamingState? eventStreamingState = default, EventStreamingType? eventStreamingType = default)
         {
-            return new PurviewKafkaConfigurationData(
+            return new KafkaConfigurationData(
                 id,
                 name,
                 resourceType,
@@ -315,11 +391,11 @@ namespace Azure.ResourceManager.Purview.Models
 
         /// <summary> Credentials to access the event streaming service attached to the purview account. </summary>
         /// <param name="identityId"> Identity identifier for UserAssign type. </param>
-        /// <param name="credentialsType"> Identity Type. </param>
-        /// <returns> A new <see cref="Models.PurviewCredentials"/> instance for mocking. </returns>
-        public static PurviewCredentials PurviewCredentials(string identityId = default, PurviewCredentialsType? credentialsType = default)
+        /// <param name="type"> Identity Type. </param>
+        /// <returns> A new <see cref="Models.Credentials"/> instance for mocking. </returns>
+        public static Credentials Credentials(string identityId = default, KafkaConfigurationIdentityType? @type = default)
         {
-            return new PurviewCredentials(identityId, credentialsType, default);
+            return new Credentials(identityId, @type, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -343,22 +419,22 @@ namespace Azure.ResourceManager.Purview.Models
 
         /// <summary> Feature request model. </summary>
         /// <param name="features"> Set of features. </param>
-        /// <returns> A new <see cref="Models.PurviewBatchFeatureContent"/> instance for mocking. </returns>
-        public static PurviewBatchFeatureContent PurviewBatchFeatureContent(IEnumerable<string> features = default)
+        /// <returns> A new <see cref="Models.BatchFeatureContent"/> instance for mocking. </returns>
+        public static BatchFeatureContent BatchFeatureContent(IEnumerable<string> features = default)
         {
             features ??= new ChangeTrackingList<string>();
 
-            return new PurviewBatchFeatureContent((features ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new BatchFeatureContent((features ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> List of features with enabled status. </summary>
         /// <param name="features"> Features with enabled status. </param>
-        /// <returns> A new <see cref="Models.PurviewBatchFeatureStatus"/> instance for mocking. </returns>
-        public static PurviewBatchFeatureStatus PurviewBatchFeatureStatus(IReadOnlyDictionary<string, bool> features = default)
+        /// <returns> A new <see cref="Models.BatchFeatureStatus"/> instance for mocking. </returns>
+        public static BatchFeatureStatus BatchFeatureStatus(IReadOnlyDictionary<string, bool> features = default)
         {
             features ??= new ChangeTrackingDictionary<string, bool>();
 
-            return new PurviewBatchFeatureStatus(features ?? new ChangeTrackingDictionary<string, bool>(), default);
+            return new BatchFeatureStatus(features ?? new ChangeTrackingDictionary<string, bool>(), default);
         }
 
         /// <summary> A private endpoint connection status update request class. </summary>
@@ -386,10 +462,10 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="scopeTenantId"> The scope tenant in which the default account is set. </param>
         /// <param name="scopeType"> The scope where the default account is set. </param>
         /// <param name="subscriptionId"> The subscription ID of the account that is set as the default. </param>
-        /// <returns> A new <see cref="Models.DefaultPurviewAccountPayload"/> instance for mocking. </returns>
-        public static DefaultPurviewAccountPayload DefaultPurviewAccountPayload(string accountName = default, string resourceGroupName = default, string scope = default, Guid? scopeTenantId = default, PurviewAccountScopeType? scopeType = default, string subscriptionId = default)
+        /// <returns> A new <see cref="Models.DefaultAccountPayload"/> instance for mocking. </returns>
+        public static DefaultAccountPayload DefaultAccountPayload(string accountName = default, string resourceGroupName = default, string scope = default, string scopeTenantId = default, ScopeType? scopeType = default, string subscriptionId = default)
         {
-            return new DefaultPurviewAccountPayload(
+            return new DefaultAccountPayload(
                 accountName,
                 resourceGroupName,
                 scope,
@@ -399,6 +475,17 @@ namespace Azure.ResourceManager.Purview.Models
                 default);
         }
 
+        /// <summary> List of usage information. </summary>
+        /// <param name="value"> The Usage items on this page. </param>
+        /// <param name="nextLink"> The link to the next page of items. </param>
+        /// <returns> A new <see cref="Models.UsageList"/> instance for mocking. </returns>
+        public static UsageList UsageList(IEnumerable<PurviewUsage> value = default, Uri nextLink = default)
+        {
+            value ??= new ChangeTrackingList<PurviewUsage>();
+
+            return new UsageList((value ?? new ChangeTrackingList<PurviewUsage>()).ToList(), nextLink, default);
+        }
+
         /// <summary> Response for usage information. </summary>
         /// <param name="currentValue"> Current usage quota value. </param>
         /// <param name="id"> Fully qualified resource Id. </param>
@@ -406,7 +493,7 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="name"> Quota name. </param>
         /// <param name="unit"> Quota usage unit. </param>
         /// <returns> A new <see cref="Models.PurviewUsage"/> instance for mocking. </returns>
-        public static PurviewUsage PurviewUsage(int? currentValue = default, string id = default, int? limit = default, PurviewUsageName name = default, string unit = default)
+        public static PurviewUsage PurviewUsage(int? currentValue = default, string id = default, int? limit = default, UsageName name = default, string unit = default)
         {
             return new PurviewUsage(
                 currentValue,
@@ -420,78 +507,19 @@ namespace Azure.ResourceManager.Purview.Models
         /// <summary> Quota name. </summary>
         /// <param name="localizedValue"> Gets or sets the localized name value. </param>
         /// <param name="value"> Gets or sets the name value. </param>
-        /// <returns> A new <see cref="Models.PurviewUsageName"/> instance for mocking. </returns>
-        public static PurviewUsageName PurviewUsageName(string localizedValue = default, string value = default)
+        /// <returns> A new <see cref="Models.UsageName"/> instance for mocking. </returns>
+        public static UsageName UsageName(string localizedValue = default, string value = default)
         {
-            return new PurviewUsageName(localizedValue, value, default);
+            return new UsageName(localizedValue, value, default);
         }
 
         /// <summary> Quota name. </summary>
         /// <param name="localizedValue"> Gets or sets the localized name value. </param>
         /// <param name="value"> Gets or sets the name value. </param>
-        /// <returns> A new <see cref="Models.PurviewQuotaName"/> instance for mocking. </returns>
-        public static PurviewQuotaName PurviewQuotaName(string localizedValue = default, string value = default)
+        /// <returns> A new <see cref="Models.QuotaName"/> instance for mocking. </returns>
+        public static QuotaName QuotaName(string localizedValue = default, string value = default)
         {
-            return new PurviewQuotaName(localizedValue, value, default);
-        }
-
-        /// <summary> Account resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="sku"> Gets or sets the Sku. </param>
-        /// <param name="cloudConnectorsAwsExternalId">
-        /// AWS external identifier.
-        /// Configured in AWS to allow use of the role arn used for scanning
-        /// </param>
-        /// <param name="createdOn"> Gets the time at which the entity was created. </param>
-        /// <param name="createdBy"> Gets the creator of the entity. </param>
-        /// <param name="createdByObjectId"> Gets the creators of the entity's object id. </param>
-        /// <param name="endpoints"> The URIs that are the public endpoints of the account. </param>
-        /// <param name="friendlyName"> Gets or sets the friendly name. </param>
-        /// <param name="managedResourceGroupName"> Gets or sets the managed resource group name. </param>
-        /// <param name="managedResources"> Gets the resource identifiers of the managed resources. </param>
-        /// <param name="privateEndpointConnections"> Gets the private endpoint connections information. </param>
-        /// <param name="provisioningState"> Gets or sets the state of the provisioning. </param>
-        /// <param name="publicNetworkAccess"> Gets or sets the public network access setting. </param>
-        /// <param name="identity"> The Managed Identity of the resource. </param>
-        /// <returns> A new <see cref="Purview.PurviewAccountData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static PurviewAccountData PurviewAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PurviewAccountSku sku, string cloudConnectorsAwsExternalId, DateTimeOffset? createdOn, string createdBy, string createdByObjectId, PurviewAccountEndpoint endpoints, string friendlyName, string managedResourceGroupName, PurviewManagedResource managedResources, IEnumerable<PurviewPrivateEndpointConnectionData> privateEndpointConnections, PurviewProvisioningState? provisioningState, PurviewPublicNetworkAccess? publicNetworkAccess, ManagedServiceIdentity identity)
-        {
-            return new PurviewAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                cloudConnectorsAwsExternalId is null && createdOn is null && createdBy is null && createdByObjectId is null && endpoints is null && friendlyName is null && publicNetworkAccess is null && managedResourceGroupName is null && managedResources is null && privateEndpointConnections is null && provisioningState is null && publicNetworkAccess is null ? default : new PurviewAccountProperties(
-                    default,
-                    cloudConnectorsAwsExternalId is null ? default : new CloudConnectors(cloudConnectorsAwsExternalId, default),
-                    createdOn,
-                    createdBy,
-                    createdByObjectId,
-                    default,
-                    endpoints,
-                    friendlyName,
-                    publicNetworkAccess is null ? default : new PurviewIngestionStorage(default, default, publicNetworkAccess, default),
-                    default,
-                    managedResourceGroupName,
-                    managedResources,
-                    default,
-                    default,
-                    (privateEndpointConnections ?? new ChangeTrackingList<PurviewPrivateEndpointConnectionData>()).ToList(),
-                    provisioningState,
-                    publicNetworkAccess,
-                    default,
-                    default),
-                identity,
-                sku,
-                default);
+            return new QuotaName(localizedValue, value, default);
         }
 
         /// <summary> A privately linkable resource. </summary>
