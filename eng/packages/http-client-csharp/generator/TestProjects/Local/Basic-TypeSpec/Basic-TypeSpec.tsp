@@ -31,6 +31,7 @@ using TypeSpec.Events;
 using TypeSpec.SSE;
 using Azure.ClientGenerator.Core;
 using Azure.Core;
+using Azure.Core.Foundations;
 
 @doc("The Azure Active Directory OAuth2 Flow")
 model AadToken
@@ -567,6 +568,56 @@ op stillConvenient(): void;
 @head
 @convenientAPI(true)
 op headAsBoolean(@path id: string): void;
+
+@doc("The status of a job, whose operation ID is in the polling URI.")
+model JobStatus {
+  @doc("The status of the job.")
+  status: OperationState;
+
+  @doc("The result of the job.")
+  result?: JobResult;
+}
+
+@doc("The result of a job or export.")
+model JobResult {
+  @doc("A summary of the result.")
+  summary: string;
+}
+
+@doc("The status of an export, whose operation ID is in the status monitor.")
+model ExportStatus {
+  @lroOperationId
+  @doc("The server-issued ID of the export.")
+  id: string;
+
+  @doc("The status of the export.")
+  status: OperationState;
+
+  @doc("The result of the export.")
+  result?: JobResult;
+}
+
+@route("/jobs/{jobId}/status")
+@doc("Get the status of a job.")
+@get
+op getJobStatus(@lroOperationId @path jobId: string): JobStatus;
+
+@route("/jobs:start")
+@doc("Start a long-running job whose operation ID is read from the polling URI.")
+@post
+@pollingOperation(getJobStatus)
+op startJob(): Foundations.AcceptedResponse & LongRunningStatusLocation<JobStatus>;
+
+@route("/exports/status")
+@doc("Get the status of an export.")
+@get
+op getExportStatus(): ExportStatus;
+
+@route("/exports:start")
+@doc("Start a long-running export whose operation ID is read from the status monitor.")
+@post
+@pollingOperation(getExportStatus)
+op startExport(): Foundations.AcceptedResponse & LongRunningStatusLocation<ExportStatus>;
 
 @route("/link")
 @doc("List things with nextlink")

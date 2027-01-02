@@ -93,7 +93,8 @@ namespace Azure.Generator.Tests.TestHelpers
             string? configurationJson = null,
             string? inputNamespace = null,
             IEnumerable<string>? lastContractSources = null,
-            string? outputDirectory = null)
+            string? outputDirectory = null,
+            Func<InputServiceMethod, ClientProvider, TypeProvider?>? createOperationTypeCore = null)
         {
             IReadOnlyList<string> inputNsApiVersions = apiVersions?.Invoke() ?? [];
             IReadOnlyList<InputLiteralType> inputNsLiterals = inputLiterals?.Invoke() ?? [];
@@ -123,6 +124,13 @@ namespace Azure.Generator.Tests.TestHelpers
             {
                 mockTypeFactory ??= new Mock<AzureTypeFactory>() { CallBase = true };
                 mockTypeFactory.Protected().Setup<ClientProvider?>("CreateClientCore", ItExpr.IsAny<InputClient>()).Returns(createClientCore);
+            }
+
+            if (createOperationTypeCore is not null)
+            {
+                mockTypeFactory ??= new Mock<AzureTypeFactory>() { CallBase = true };
+                mockTypeFactory.Protected().Setup<TypeProvider?>("CreateOperationTypeCore",
+                    ItExpr.IsAny<InputServiceMethod>(), ItExpr.IsAny<ClientProvider>()).Returns(createOperationTypeCore);
             }
 
             // initialize the mock singleton instance of the plugin
