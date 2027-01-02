@@ -26,12 +26,12 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="ArizeAIObservabilityEvalOrganizationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="OrganizationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ArizeAIObservabilityEvalOrganizationResource"/> object. </returns>
-        public virtual ArizeAIObservabilityEvalOrganizationResource GetArizeAIObservabilityEvalOrganizationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OrganizationResource"/> object. </returns>
+        public virtual OrganizationResource GetOrganizationResource(ResourceIdentifier id)
         {
-            return new ArizeAIObservabilityEvalOrganizationResource(Client, id);
+            return new OrganizationResource(Client, id);
         }
     }
 }

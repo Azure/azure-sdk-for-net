@@ -6,8 +6,6 @@
 #nullable disable
 
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -25,7 +23,7 @@ namespace Azure.ResourceManager.Attestation
     /// Each <see cref="AttestationProviderResource"/> in the collection will belong to the same instance of <see cref="ResourceGroupResource"/>.
     /// To get a <see cref="AttestationProviderCollection"/> instance call the GetAttestationProviders method from an instance of <see cref="ResourceGroupResource"/>.
     /// </summary>
-    public partial class AttestationProviderCollection : ArmCollection, IEnumerable<AttestationProviderResource>, IAsyncEnumerable<AttestationProviderResource>
+    public partial class AttestationProviderCollection : ArmCollection
     {
         private readonly ClientDiagnostics _attestationProvidersClientDiagnostics;
         private readonly AttestationProviders _attestationProvidersRestClient;
@@ -42,13 +40,7 @@ namespace Azure.ResourceManager.Attestation
         {
             TryGetApiVersion(AttestationProviderResource.ResourceType, out string attestationProviderApiVersion);
             _attestationProvidersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Attestation", AttestationProviderResource.ResourceType.Namespace, Diagnostics);
-            _attestationProvidersRestClient = new AttestationProviders(
-                _attestationProvidersClientDiagnostics,
-                Pipeline,
-                Diagnostics.ApplicationId,
-                Endpoint,
-                attestationProviderApiVersion ?? "2021-06-01",
-                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
+            _attestationProvidersRestClient = new AttestationProviders(_attestationProvidersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, attestationProviderApiVersion ?? "2021-06-01");
             ValidateResourceId(id);
         }
 
@@ -81,14 +73,14 @@ namespace Azure.ResourceManager.Attestation
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="providerName"> Name of the attestation provider. </param>
-        /// <param name="content"> Client supplied parameters. </param>
+        /// <param name="creationParams"> Client supplied parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="providerName"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="providerName"/> or <paramref name="creationParams"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="providerName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<AttestationProviderResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string providerName, AttestationProviderCreateOrUpdateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<AttestationProviderResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string providerName, AttestationServiceCreationParams creationParams, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(providerName, nameof(providerName));
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(creationParams, nameof(creationParams));
 
             using DiagnosticScope scope = _attestationProvidersClientDiagnostics.CreateScope("AttestationProviderCollection.CreateOrUpdate");
             scope.Start();
@@ -98,7 +90,7 @@ namespace Azure.ResourceManager.Attestation
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _attestationProvidersRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, providerName, AttestationProviderCreateOrUpdateContent.ToRequestContent(content), context);
+                HttpMessage message = _attestationProvidersRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, providerName, AttestationServiceCreationParams.ToRequestContent(creationParams), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AttestationProviderData> response = Response.FromValue(AttestationProviderData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -136,14 +128,14 @@ namespace Azure.ResourceManager.Attestation
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="providerName"> Name of the attestation provider. </param>
-        /// <param name="content"> Client supplied parameters. </param>
+        /// <param name="creationParams"> Client supplied parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="providerName"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="providerName"/> or <paramref name="creationParams"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="providerName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<AttestationProviderResource> CreateOrUpdate(WaitUntil waitUntil, string providerName, AttestationProviderCreateOrUpdateContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<AttestationProviderResource> CreateOrUpdate(WaitUntil waitUntil, string providerName, AttestationServiceCreationParams creationParams, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(providerName, nameof(providerName));
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(creationParams, nameof(creationParams));
 
             using DiagnosticScope scope = _attestationProvidersClientDiagnostics.CreateScope("AttestationProviderCollection.CreateOrUpdate");
             scope.Start();
@@ -153,7 +145,7 @@ namespace Azure.ResourceManager.Attestation
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _attestationProvidersRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, providerName, AttestationProviderCreateOrUpdateContent.ToRequestContent(content), context);
+                HttpMessage message = _attestationProvidersRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, providerName, AttestationServiceCreationParams.ToRequestContent(creationParams), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AttestationProviderData> response = Response.FromValue(AttestationProviderData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -268,62 +260,6 @@ namespace Azure.ResourceManager.Attestation
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        /// <summary>
-        /// Returns attestation providers list in a resource group.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Attestation/attestationProviders. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AttestationProviders_ListByResourceGroup. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2021-06-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AttestationProviderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AttestationProviderResource> GetAllAsync(CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetByResourceGroupAsyncCollectionResultOfT(_attestationProvidersRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AttestationProviderCollection.GetAll"), data => new AttestationProviderResource(Client, data));
-        }
-
-        /// <summary>
-        /// Returns attestation providers list in a resource group.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Attestation/attestationProviders. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AttestationProviders_ListByResourceGroup. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2021-06-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AttestationProviderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AttestationProviderResource> GetAll(CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetByResourceGroupCollectionResultOfT(_attestationProvidersRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AttestationProviderCollection.GetAll"), data => new AttestationProviderResource(Client, data));
         }
 
         /// <summary>
@@ -560,22 +496,6 @@ namespace Azure.ResourceManager.Attestation
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        IEnumerator<AttestationProviderResource> IEnumerable<AttestationProviderResource>.GetEnumerator()
-        {
-            return GetAll().GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetAll().GetEnumerator();
-        }
-
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<AttestationProviderResource> IAsyncEnumerable<AttestationProviderResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
-        {
-            return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }
     }
 }

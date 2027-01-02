@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.Attestation.Models
         /// <param name="privateEndpointConnections"> List of private endpoint connections associated with the attestation provider. </param>
         /// <param name="tpmAttestationAuthentication"> The setting that controls whether authentication is enabled or disabled for TPM Attestation REST APIs. </param>
         /// <returns> A new <see cref="Attestation.AttestationProviderData"/> instance for mocking. </returns>
-        public static AttestationProviderData AttestationProviderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string trustModel = default, AttestationServiceStatus? status = default, Uri attestUri = default, AttestationPublicNetworkAccessType? publicNetworkAccess = default, IEnumerable<AttestationPrivateEndpointConnectionData> privateEndpointConnections = default, TpmAttestationAuthenticationType? tpmAttestationAuthentication = default)
+        public static AttestationProviderData AttestationProviderData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string trustModel = default, AttestationServiceStatus? status = default, string attestUri = default, PublicNetworkAccessType? publicNetworkAccess = default, IEnumerable<AttestationPrivateEndpointConnectionData> privateEndpointConnections = default, TpmAttestationAuthenticationType? tpmAttestationAuthentication = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.Attestation.Models
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
         /// <returns> A new <see cref="Attestation.AttestationPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static AttestationPrivateEndpointConnectionData AttestationPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AttestationPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, AttestationPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static AttestationPrivateEndpointConnectionData AttestationPrivateEndpointConnectionData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AttestationPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, AttestationPrivateEndpointConnectionProvisioningState? provisioningState = default, string privateEndpointId = default)
         {
             return new AttestationPrivateEndpointConnectionData(
                 id,
@@ -86,12 +86,12 @@ namespace Azure.ResourceManager.Attestation.Models
         /// <param name="location"> The supported Azure location where the attestation provider should be created. </param>
         /// <param name="tags"> The tags that will be assigned to the attestation provider. </param>
         /// <param name="properties"> Properties of the attestation provider. </param>
-        /// <returns> A new <see cref="Models.AttestationProviderCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static AttestationProviderCreateOrUpdateContent AttestationProviderCreateOrUpdateContent(AzureLocation location = default, IDictionary<string, string> tags = default, AttestationServiceCreationSpecificParams properties = default)
+        /// <returns> A new <see cref="Models.AttestationServiceCreationParams"/> instance for mocking. </returns>
+        public static AttestationServiceCreationParams AttestationServiceCreationParams(string location = default, IDictionary<string, string> tags = default, AttestationServiceCreationSpecificParams properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AttestationProviderCreateOrUpdateContent(location, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new AttestationServiceCreationParams(location, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <param name="publicNetworkAccess"> Controls whether traffic from the public network is allowed to access the Attestation Provider APIs. </param>
@@ -104,12 +104,12 @@ namespace Azure.ResourceManager.Attestation.Models
         /// </param>
         /// <param name="tpmAttestationAuthentication"> The setting that controls whether authentication is enabled or disabled for TPM Attestation REST APIs. </param>
         /// <returns> A new <see cref="Models.AttestationServiceCreationSpecificParams"/> instance for mocking. </returns>
-        public static AttestationServiceCreationSpecificParams AttestationServiceCreationSpecificParams(AttestationPublicNetworkAccessType? publicNetworkAccess = default, IEnumerable<AttestationJsonWebKey> policySigningCertificatesKeys = default, TpmAttestationAuthenticationType? tpmAttestationAuthentication = default)
+        public static AttestationServiceCreationSpecificParams AttestationServiceCreationSpecificParams(PublicNetworkAccessType? publicNetworkAccess = default, IEnumerable<JsonWebKey> policySigningCertificatesKeys = default, TpmAttestationAuthenticationType? tpmAttestationAuthentication = default)
         {
-            return new AttestationServiceCreationSpecificParams(publicNetworkAccess, policySigningCertificatesKeys is null ? default : new JsonWebKeySet((policySigningCertificatesKeys ?? new ChangeTrackingList<AttestationJsonWebKey>()).ToList(), default), tpmAttestationAuthentication, default);
+            return new AttestationServiceCreationSpecificParams(publicNetworkAccess, policySigningCertificatesKeys is null ? default : new JsonWebKeySet((policySigningCertificatesKeys ?? new ChangeTrackingList<JsonWebKey>()).ToList(), default), tpmAttestationAuthentication, default);
         }
 
-        /// <summary> The AttestationJsonWebKey. </summary>
+        /// <summary> The JsonWebKey. </summary>
         /// <param name="alg">
         /// The "alg" (algorithm) parameter identifies the algorithm intended for
         /// use with the key.  The values used should either be registered in the
@@ -162,12 +162,12 @@ namespace Azure.ResourceManager.Attestation.Models
         /// certificate.
         /// </param>
         /// <param name="y"> Y coordinate for the Elliptic Curve point. </param>
-        /// <returns> A new <see cref="Models.AttestationJsonWebKey"/> instance for mocking. </returns>
-        public static AttestationJsonWebKey AttestationJsonWebKey(string alg = default, string crv = default, string d = default, string dp = default, string dq = default, string e = default, string k = default, string kid = default, string kty = default, string n = default, string p = default, string q = default, string qi = default, string use = default, string x = default, IEnumerable<string> x5C = default, string y = default)
+        /// <returns> A new <see cref="Models.JsonWebKey"/> instance for mocking. </returns>
+        public static JsonWebKey JsonWebKey(string alg = default, string crv = default, string d = default, string dp = default, string dq = default, string e = default, string k = default, string kid = default, string kty = default, string n = default, string p = default, string q = default, string qi = default, string use = default, string x = default, IEnumerable<string> x5C = default, string y = default)
         {
             x5C ??= new ChangeTrackingList<string>();
 
-            return new AttestationJsonWebKey(
+            return new JsonWebKey(
                 alg,
                 crv,
                 d,
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.Attestation.Models
         /// <param name="tags"> The tags that will be assigned to the attestation provider. </param>
         /// <param name="properties"> Properties of the attestation provider. </param>
         /// <returns> A new <see cref="Models.AttestationProviderPatch"/> instance for mocking. </returns>
-        public static AttestationProviderPatch AttestationProviderPatch(IDictionary<string, string> tags = default, AttestationProviderPatchProperties properties = default)
+        public static AttestationProviderPatch AttestationProviderPatch(IDictionary<string, string> tags = default, AttestationServicePatchSpecificParams properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -202,10 +202,32 @@ namespace Azure.ResourceManager.Attestation.Models
         /// <summary> Client supplied parameters used to patch an existing attestation provider. </summary>
         /// <param name="publicNetworkAccess"> Controls whether traffic from the public network is allowed to access the Attestation Provider APIs. </param>
         /// <param name="tpmAttestationAuthentication"> The setting that controls whether authentication is enabled or disabled for TPM Attestation REST APIs. </param>
-        /// <returns> A new <see cref="Models.AttestationProviderPatchProperties"/> instance for mocking. </returns>
-        public static AttestationProviderPatchProperties AttestationProviderPatchProperties(AttestationPublicNetworkAccessType? publicNetworkAccess = default, TpmAttestationAuthenticationType? tpmAttestationAuthentication = default)
+        /// <returns> A new <see cref="Models.AttestationServicePatchSpecificParams"/> instance for mocking. </returns>
+        public static AttestationServicePatchSpecificParams AttestationServicePatchSpecificParams(PublicNetworkAccessType? publicNetworkAccess = default, TpmAttestationAuthenticationType? tpmAttestationAuthentication = default)
         {
-            return new AttestationProviderPatchProperties(publicNetworkAccess, tpmAttestationAuthentication, default);
+            return new AttestationServicePatchSpecificParams(publicNetworkAccess, tpmAttestationAuthentication, default);
+        }
+
+        /// <summary> Attestation Providers List. </summary>
+        /// <param name="systemData"> The system metadata relating to this resource. </param>
+        /// <param name="value"> Attestation Provider array. </param>
+        /// <returns> A new <see cref="Models.AttestationProviderListResult"/> instance for mocking. </returns>
+        public static AttestationProviderListResult AttestationProviderListResult(SystemData systemData = default, IEnumerable<AttestationProviderData> value = default)
+        {
+            value ??= new ChangeTrackingList<AttestationProviderData>();
+
+            return new AttestationProviderListResult(systemData, (value ?? new ChangeTrackingList<AttestationProviderData>()).ToList(), default);
+        }
+
+        /// <summary> The response of a PrivateLinkResource list operation. </summary>
+        /// <param name="value"> The PrivateLinkResource items on this page. </param>
+        /// <param name="nextLink"> The link to the next page of items. </param>
+        /// <returns> A new <see cref="Models.AttestationPrivateLinkResourceListResult"/> instance for mocking. </returns>
+        public static AttestationPrivateLinkResourceListResult AttestationPrivateLinkResourceListResult(IEnumerable<AttestationPrivateLinkResource> value = default, Uri nextLink = default)
+        {
+            value ??= new ChangeTrackingList<AttestationPrivateLinkResource>();
+
+            return new AttestationPrivateLinkResourceListResult((value ?? new ChangeTrackingList<AttestationPrivateLinkResource>()).ToList(), nextLink, default);
         }
 
         /// <summary> A private link resource. </summary>
@@ -215,7 +237,7 @@ namespace Azure.ResourceManager.Attestation.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
         /// <returns> A new <see cref="Models.AttestationPrivateLinkResource"/> instance for mocking. </returns>
-        public static AttestationPrivateLinkResource AttestationPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AttestationPrivateLinkResourceProperties properties = default)
+        public static AttestationPrivateLinkResource AttestationPrivateLinkResource(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AttestationPrivateLinkResourceProperties properties = default)
         {
             return new AttestationPrivateLinkResource(
                 id,

@@ -40,11 +40,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
 
         private ProviderActions ProviderActionsRestClient => _providerActionsRestClient ??= new ProviderActions(ProviderActionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-06-27");
 
-        /// <summary> Gets a collection of AppComplianceReports in the <see cref="TenantResource"/>. </summary>
-        /// <returns> An object representing collection of AppComplianceReports and their operations over a AppComplianceReportResource. </returns>
-        public virtual AppComplianceReportCollection GetAppComplianceReports()
+        /// <summary> Gets a collection of ReportResources in the <see cref="TenantResource"/>. </summary>
+        /// <returns> An object representing collection of ReportResources and their operations over a ReportResource. </returns>
+        public virtual ReportResourceCollection GetReportResources()
         {
-            return GetCachedClient(client => new AppComplianceReportCollection(client, Id));
+            return GetCachedClient(client => new ReportResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -69,11 +69,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="reportName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="reportName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AppComplianceReportResource>> GetAppComplianceReportAsync(string reportName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ReportResource>> GetReportResourceAsync(string reportName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(reportName, nameof(reportName));
 
-            return await GetAppComplianceReports().GetAsync(reportName, cancellationToken).ConfigureAwait(false);
+            return await GetReportResources().GetAsync(reportName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -98,11 +98,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="reportName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="reportName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AppComplianceReportResource> GetAppComplianceReport(string reportName, CancellationToken cancellationToken = default)
+        public virtual Response<ReportResource> GetReportResource(string reportName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(reportName, nameof(reportName));
 
-            return GetAppComplianceReports().Get(reportName, cancellationToken);
+            return GetReportResources().Get(reportName, cancellationToken);
         }
 
         /// <summary>
@@ -125,11 +125,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<AppComplianceReportNameAvailabilityResult>> CheckAppComplianceReportNameAvailabilityAsync(AppComplianceReportNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.CheckAppComplianceReportNameAvailability");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateCheckAppComplianceReportNameAvailabilityRequest(AppComplianceReportNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateCheckNameAvailabilityRequest(CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AppComplianceReportNameAvailabilityResult> response = Response.FromValue(AppComplianceReportNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -173,11 +173,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<AppComplianceReportNameAvailabilityResult> CheckAppComplianceReportNameAvailability(AppComplianceReportNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.CheckAppComplianceReportNameAvailability");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -185,9 +185,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateCheckAppComplianceReportNameAvailabilityRequest(AppComplianceReportNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateCheckNameAvailabilityRequest(CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AppComplianceReportNameAvailabilityResult> response = Response.FromValue(AppComplianceReportNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -221,11 +221,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ReportCollectionGetCountResult>> GetCollectionCountProviderActionAsync(ReportCollectionGetCountContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<GetCollectionCountResult>> GetCollectionCountAsync(GetCollectionCountContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetCollectionCountProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetCollectionCount");
             scope.Start();
             try
             {
@@ -233,9 +233,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateGetCollectionCountProviderActionRequest(ReportCollectionGetCountContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateGetCollectionCountRequest(GetCollectionCountContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ReportCollectionGetCountResult> response = Response.FromValue(ReportCollectionGetCountResult.FromResponse(result), result);
+                Response<GetCollectionCountResult> response = Response.FromValue(GetCollectionCountResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -269,11 +269,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ReportCollectionGetCountResult> GetCollectionCountProviderAction(ReportCollectionGetCountContent content, CancellationToken cancellationToken = default)
+        public virtual Response<GetCollectionCountResult> GetCollectionCount(GetCollectionCountContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetCollectionCountProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetCollectionCount");
             scope.Start();
             try
             {
@@ -281,9 +281,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateGetCollectionCountProviderActionRequest(ReportCollectionGetCountContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateGetCollectionCountRequest(GetCollectionCountContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ReportCollectionGetCountResult> response = Response.FromValue(ReportCollectionGetCountResult.FromResponse(result), result);
+                Response<GetCollectionCountResult> response = Response.FromValue(GetCollectionCountResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -317,11 +317,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<AppComplianceGetOverviewStatusResult>> GetOverviewStatusProviderActionAsync(AppComplianceGetOverviewStatusContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<GetOverviewStatusResult>> GetOverviewStatusAsync(GetOverviewStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetOverviewStatusProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetOverviewStatus");
             scope.Start();
             try
             {
@@ -329,9 +329,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateGetOverviewStatusProviderActionRequest(AppComplianceGetOverviewStatusContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateGetOverviewStatusRequest(GetOverviewStatusContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AppComplianceGetOverviewStatusResult> response = Response.FromValue(AppComplianceGetOverviewStatusResult.FromResponse(result), result);
+                Response<GetOverviewStatusResult> response = Response.FromValue(GetOverviewStatusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -365,11 +365,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<AppComplianceGetOverviewStatusResult> GetOverviewStatusProviderAction(AppComplianceGetOverviewStatusContent content, CancellationToken cancellationToken = default)
+        public virtual Response<GetOverviewStatusResult> GetOverviewStatus(GetOverviewStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetOverviewStatusProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetOverviewStatus");
             scope.Start();
             try
             {
@@ -377,9 +377,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateGetOverviewStatusProviderActionRequest(AppComplianceGetOverviewStatusContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateGetOverviewStatusRequest(GetOverviewStatusContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AppComplianceGetOverviewStatusResult> response = Response.FromValue(AppComplianceGetOverviewStatusResult.FromResponse(result), result);
+                Response<GetOverviewStatusResult> response = Response.FromValue(GetOverviewStatusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -414,11 +414,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<AppComplianceOnboardResult>> OnboardProviderActionAsync(WaitUntil waitUntil, AppComplianceOnboardContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<OnboardResult>> OnboardAsync(WaitUntil waitUntil, OnboardContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.OnboardProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.Onboard");
             scope.Start();
             try
             {
@@ -426,10 +426,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateOnboardProviderActionRequest(AppComplianceOnboardContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateOnboardRequest(OnboardContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                AppComplianceAutomationArmOperation<AppComplianceOnboardResult> operation = new AppComplianceAutomationArmOperation<AppComplianceOnboardResult>(
-                    new AppComplianceOnboardResultOperationSource(),
+                AppComplianceAutomationArmOperation<OnboardResult> operation = new AppComplianceAutomationArmOperation<OnboardResult>(
+                    new OnboardResultOperationSource(),
                     ProviderActionsClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -469,11 +469,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<AppComplianceOnboardResult> OnboardProviderAction(WaitUntil waitUntil, AppComplianceOnboardContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<OnboardResult> Onboard(WaitUntil waitUntil, OnboardContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.OnboardProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.Onboard");
             scope.Start();
             try
             {
@@ -481,10 +481,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateOnboardProviderActionRequest(AppComplianceOnboardContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateOnboardRequest(OnboardContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                AppComplianceAutomationArmOperation<AppComplianceOnboardResult> operation = new AppComplianceAutomationArmOperation<AppComplianceOnboardResult>(
-                    new AppComplianceOnboardResultOperationSource(),
+                AppComplianceAutomationArmOperation<OnboardResult> operation = new AppComplianceAutomationArmOperation<OnboardResult>(
+                    new OnboardResultOperationSource(),
                     ProviderActionsClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -524,11 +524,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<TriggerEvaluationResult>> TriggerEvaluationProviderActionAsync(WaitUntil waitUntil, TriggerEvaluationContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<TriggerEvaluationResult>> TriggerEvaluationAsync(WaitUntil waitUntil, TriggerEvaluationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.TriggerEvaluationProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.TriggerEvaluation");
             scope.Start();
             try
             {
@@ -536,7 +536,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateTriggerEvaluationProviderActionRequest(TriggerEvaluationContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateTriggerEvaluationRequest(TriggerEvaluationContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 AppComplianceAutomationArmOperation<TriggerEvaluationResult> operation = new AppComplianceAutomationArmOperation<TriggerEvaluationResult>(
                     new TriggerEvaluationResultOperationSource(),
@@ -579,11 +579,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<TriggerEvaluationResult> TriggerEvaluationProviderAction(WaitUntil waitUntil, TriggerEvaluationContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<TriggerEvaluationResult> TriggerEvaluation(WaitUntil waitUntil, TriggerEvaluationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.TriggerEvaluationProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.TriggerEvaluation");
             scope.Start();
             try
             {
@@ -591,7 +591,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateTriggerEvaluationProviderActionRequest(TriggerEvaluationContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateTriggerEvaluationRequest(TriggerEvaluationContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 AppComplianceAutomationArmOperation<TriggerEvaluationResult> operation = new AppComplianceAutomationArmOperation<TriggerEvaluationResult>(
                     new TriggerEvaluationResultOperationSource(),
@@ -633,11 +633,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ReportListInUseStorageAccountsResult>> GetInUseStorageAccountsProviderActionAsync(ReportListInUseStorageAccountsContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ListInUseStorageAccountsResult>> GetInUseStorageAccountsAsync(ListInUseStorageAccountsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetInUseStorageAccountsProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetInUseStorageAccounts");
             scope.Start();
             try
             {
@@ -645,9 +645,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateGetInUseStorageAccountsProviderActionRequest(ReportListInUseStorageAccountsContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateGetInUseStorageAccountsRequest(ListInUseStorageAccountsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ReportListInUseStorageAccountsResult> response = Response.FromValue(ReportListInUseStorageAccountsResult.FromResponse(result), result);
+                Response<ListInUseStorageAccountsResult> response = Response.FromValue(ListInUseStorageAccountsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -681,11 +681,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ReportListInUseStorageAccountsResult> GetInUseStorageAccountsProviderAction(ReportListInUseStorageAccountsContent content, CancellationToken cancellationToken = default)
+        public virtual Response<ListInUseStorageAccountsResult> GetInUseStorageAccounts(ListInUseStorageAccountsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetInUseStorageAccountsProviderAction");
+            using DiagnosticScope scope = ProviderActionsClientDiagnostics.CreateScope("MockableAppComplianceAutomationTenantResource.GetInUseStorageAccounts");
             scope.Start();
             try
             {
@@ -693,9 +693,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ProviderActionsRestClient.CreateGetInUseStorageAccountsProviderActionRequest(ReportListInUseStorageAccountsContent.ToRequestContent(content), context);
+                HttpMessage message = ProviderActionsRestClient.CreateGetInUseStorageAccountsRequest(ListInUseStorageAccountsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ReportListInUseStorageAccountsResult> response = Response.FromValue(ReportListInUseStorageAccountsResult.FromResponse(result), result);
+                Response<ListInUseStorageAccountsResult> response = Response.FromValue(ListInUseStorageAccountsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

@@ -64,14 +64,14 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ArtifactSigningAccountResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ArtifactSigningAccountResource> GetArtifactSigningAccountsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CodeSigningAccountResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<CodeSigningAccountResource> GetCodeSigningAccountsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ArtifactSigningAccountData, ArtifactSigningAccountResource>(new CodeSigningAccounts.GetBySubscriptionAsyncCollectionResultOfT(CodeSigningAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableArtifactSigningSubscriptionResource.GetArtifactSigningAccounts"), data => new ArtifactSigningAccountResource(Client, data));
+            return new AsyncPageableWrapper<CodeSigningAccountData, CodeSigningAccountResource>(new CodeSigningAccounts.GetBySubscriptionAsyncCollectionResultOfT(CodeSigningAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableArtifactSigningSubscriptionResource.GetCodeSigningAccounts"), data => new CodeSigningAccountResource(Client, data));
         }
 
         /// <summary>
@@ -92,14 +92,14 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ArtifactSigningAccountResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ArtifactSigningAccountResource> GetArtifactSigningAccounts(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CodeSigningAccountResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<CodeSigningAccountResource> GetCodeSigningAccounts(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ArtifactSigningAccountData, ArtifactSigningAccountResource>(new CodeSigningAccounts.GetBySubscriptionCollectionResultOfT(CodeSigningAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableArtifactSigningSubscriptionResource.GetArtifactSigningAccounts"), data => new ArtifactSigningAccountResource(Client, data));
+            return new PageableWrapper<CodeSigningAccountData, CodeSigningAccountResource>(new CodeSigningAccounts.GetBySubscriptionCollectionResultOfT(CodeSigningAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableArtifactSigningSubscriptionResource.GetCodeSigningAccounts"), data => new CodeSigningAccountResource(Client, data));
         }
 
         /// <summary>
@@ -119,14 +119,14 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="content"> The CheckAvailability request. </param>
+        /// <param name="body"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ArtifactSigningAccountNameAvailabilityResult>> CheckArtifactSigningAccountNameAvailabilityAsync(ArtifactSigningAccountNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(CheckNameAvailability body, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(body, nameof(body));
 
-            using DiagnosticScope scope = CodeSigningAccountsClientDiagnostics.CreateScope("MockableArtifactSigningSubscriptionResource.CheckArtifactSigningAccountNameAvailability");
+            using DiagnosticScope scope = CodeSigningAccountsClientDiagnostics.CreateScope("MockableArtifactSigningSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -134,9 +134,9 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CodeSigningAccountsRestClient.CreateCheckArtifactSigningAccountNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), ArtifactSigningAccountNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CodeSigningAccountsRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), Models.CheckNameAvailability.ToRequestContent(body), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ArtifactSigningAccountNameAvailabilityResult> response = Response.FromValue(ArtifactSigningAccountNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -167,14 +167,14 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="content"> The CheckAvailability request. </param>
+        /// <param name="body"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ArtifactSigningAccountNameAvailabilityResult> CheckArtifactSigningAccountNameAvailability(ArtifactSigningAccountNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(CheckNameAvailability body, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(body, nameof(body));
 
-            using DiagnosticScope scope = CodeSigningAccountsClientDiagnostics.CreateScope("MockableArtifactSigningSubscriptionResource.CheckArtifactSigningAccountNameAvailability");
+            using DiagnosticScope scope = CodeSigningAccountsClientDiagnostics.CreateScope("MockableArtifactSigningSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -182,9 +182,9 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CodeSigningAccountsRestClient.CreateCheckArtifactSigningAccountNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), ArtifactSigningAccountNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CodeSigningAccountsRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), Models.CheckNameAvailability.ToRequestContent(body), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ArtifactSigningAccountNameAvailabilityResult> response = Response.FromValue(ArtifactSigningAccountNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

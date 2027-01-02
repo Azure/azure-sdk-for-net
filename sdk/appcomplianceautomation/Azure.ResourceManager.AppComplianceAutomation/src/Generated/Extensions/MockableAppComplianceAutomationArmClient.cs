@@ -26,44 +26,44 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="AppComplianceReportResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ReportResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AppComplianceReportResource"/> object. </returns>
-        public virtual AppComplianceReportResource GetAppComplianceReportResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ReportResource"/> object. </returns>
+        public virtual ReportResource GetReportResource(ResourceIdentifier id)
         {
-            return new AppComplianceReportResource(Client, id);
+            return new ReportResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AppComplianceReportWebhookResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="WebhookResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AppComplianceReportWebhookResource"/> object. </returns>
-        public virtual AppComplianceReportWebhookResource GetAppComplianceReportWebhookResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="WebhookResource"/> object. </returns>
+        public virtual WebhookResource GetWebhookResource(ResourceIdentifier id)
         {
-            return new AppComplianceReportWebhookResource(Client, id);
+            return new WebhookResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AppComplianceReportSnapshotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SnapshotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AppComplianceReportSnapshotResource"/> object. </returns>
-        public virtual AppComplianceReportSnapshotResource GetAppComplianceReportSnapshotResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SnapshotResource"/> object. </returns>
+        public virtual SnapshotResource GetSnapshotResource(ResourceIdentifier id)
         {
-            return new AppComplianceReportSnapshotResource(Client, id);
+            return new SnapshotResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AppComplianceReportScopingConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ScopingConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AppComplianceReportScopingConfigurationResource"/> object. </returns>
-        public virtual AppComplianceReportScopingConfigurationResource GetAppComplianceReportScopingConfigurationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ScopingConfigurationResource"/> object. </returns>
+        public virtual ScopingConfigurationResource GetScopingConfigurationResource(ResourceIdentifier id)
         {
-            return new AppComplianceReportScopingConfigurationResource(Client, id);
+            return new ScopingConfigurationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AppComplianceReportEvidenceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="EvidenceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AppComplianceReportEvidenceResource"/> object. </returns>
-        public virtual AppComplianceReportEvidenceResource GetAppComplianceReportEvidenceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="EvidenceResource"/> object. </returns>
+        public virtual EvidenceResource GetEvidenceResource(ResourceIdentifier id)
         {
-            return new AppComplianceReportEvidenceResource(Client, id);
+            return new EvidenceResource(Client, id);
         }
     }
 }

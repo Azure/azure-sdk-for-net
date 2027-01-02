@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             return message;
         }
 
-        internal HttpMessage CreateCheckAppComplianceReportNestedResourceNameAvailabilityRequest(string reportName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCheckNameAvailabilityRequest(string reportName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
             {
                 return null;
             }
-            ReportOverviewStatus m365 = default;
+            OverviewStatus m365 = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
                     {
                         continue;
                     }
-                    m365 = ReportOverviewStatus.DeserializeReportOverviewStatus(prop.Value, options);
+                    m365 = OverviewStatus.DeserializeOverviewStatus(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

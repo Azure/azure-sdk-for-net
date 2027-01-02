@@ -25,17 +25,17 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <summary> Initializes a new instance of <see cref="QuickAssessment"/>. </summary>
         /// <param name="resourceId"> Resource id. </param>
         /// <param name="responsibilityId"> Responsibility id. </param>
-        /// <param name="createdOn"> The timestamp of resource creation (UTC). </param>
+        /// <param name="timestamp"> The timestamp of resource creation (UTC). </param>
         /// <param name="resourceStatus"> Quick assessment status. </param>
         /// <param name="displayName"> Quick assessment display name. </param>
         /// <param name="description"> Quick assessment display name. </param>
         /// <param name="remediationLink"> Link to remediation steps for this quick assessment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QuickAssessment(ResourceIdentifier resourceId, string responsibilityId, DateTimeOffset? createdOn, ReportResourceStatus? resourceStatus, string displayName, string description, string remediationLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QuickAssessment(ResourceIdentifier resourceId, string responsibilityId, DateTimeOffset? timestamp, ReportResourceStatus? resourceStatus, string displayName, string description, string remediationLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResourceId = resourceId;
             ResponsibilityId = responsibilityId;
-            CreatedOn = createdOn;
+            Timestamp = timestamp;
             ResourceStatus = resourceStatus;
             DisplayName = displayName;
             Description = description;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         public string ResponsibilityId { get; }
 
         /// <summary> The timestamp of resource creation (UTC). </summary>
-        public DateTimeOffset? CreatedOn { get; }
+        public DateTimeOffset? Timestamp { get; }
 
         /// <summary> Quick assessment status. </summary>
         public ReportResourceStatus? ResourceStatus { get; }

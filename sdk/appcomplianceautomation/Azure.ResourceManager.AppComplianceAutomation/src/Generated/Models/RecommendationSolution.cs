@@ -17,11 +17,6 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="RecommendationSolution"/>. </summary>
-        public RecommendationSolution()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="RecommendationSolution"/>. </summary>
         /// <param name="recommendationSolutionIndex"> The index of the recommendation solution. </param>
         /// <param name="recommendationSolutionContent"> The detail steps of the recommendation solution. </param>
         /// <param name="isRecommendSolution"> Indicates whether this solution is the recommended. </param>
@@ -32,6 +27,11 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
             RecommendationSolutionContent = recommendationSolutionContent;
             IsRecommendSolution = isRecommendSolution;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="RecommendationSolution"/>. </summary>
+        public RecommendationSolution()
+        {
         }
 
         /// <summary> The index of the recommendation solution. </summary>

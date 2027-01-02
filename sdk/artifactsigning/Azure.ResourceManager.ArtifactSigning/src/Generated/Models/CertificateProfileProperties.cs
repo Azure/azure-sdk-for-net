@@ -18,20 +18,20 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="CertificateProfileProperties"/>. </summary>
-        /// <param name="certificateProfileType"> Profile type of the certificate. </param>
+        /// <param name="profileType"> Profile type of the certificate. </param>
         /// <param name="identityValidationId"> Identity validation id used for the certificate subject name. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="identityValidationId"/> is null. </exception>
-        public CertificateProfileProperties(CertificateProfileType certificateProfileType, string identityValidationId)
+        public CertificateProfileProperties(ProfileType profileType, string identityValidationId)
         {
             Argument.AssertNotNull(identityValidationId, nameof(identityValidationId));
 
-            CertificateProfileType = certificateProfileType;
+            ProfileType = profileType;
             IdentityValidationId = identityValidationId;
-            Certificates = new ChangeTrackingList<ArtifactSigningCertificate>();
+            Certificates = new ChangeTrackingList<Certificate>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CertificateProfileProperties"/>. </summary>
-        /// <param name="certificateProfileType"> Profile type of the certificate. </param>
+        /// <param name="profileType"> Profile type of the certificate. </param>
         /// <param name="includeStreetAddress"> Whether to include STREET in the certificate subject name. </param>
         /// <param name="includeCity"> Whether to include L in the certificate subject name. Applicable only for private trust, private trust ci profile types. </param>
         /// <param name="includeState"> Whether to include S in the certificate subject name. Applicable only for private trust, private trust ci profile types. </param>
@@ -43,9 +43,9 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         /// <param name="status"> Status of the certificate profile. </param>
         /// <param name="certificates"> List of renewed certificates. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CertificateProfileProperties(CertificateProfileType certificateProfileType, bool? includeStreetAddress, bool? includeCity, bool? includeState, bool? includeCountry, bool? includePostalCode, string identityValidationId, string programType, ArtifactSigningProvisioningState? provisioningState, CertificateProfileStatus? status, IReadOnlyList<ArtifactSigningCertificate> certificates, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CertificateProfileProperties(ProfileType profileType, bool? includeStreetAddress, bool? includeCity, bool? includeState, bool? includeCountry, bool? includePostalCode, string identityValidationId, string programType, ProvisioningState? provisioningState, CertificateProfileStatus? status, IReadOnlyList<Certificate> certificates, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            CertificateProfileType = certificateProfileType;
+            ProfileType = profileType;
             IncludeStreetAddress = includeStreetAddress;
             IncludeCity = includeCity;
             IncludeState = includeState;
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         }
 
         /// <summary> Profile type of the certificate. </summary>
-        public CertificateProfileType CertificateProfileType { get; set; }
+        public ProfileType ProfileType { get; set; }
 
         /// <summary> Whether to include STREET in the certificate subject name. </summary>
         public bool? IncludeStreetAddress { get; set; }
@@ -84,12 +84,12 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         public string ProgramType { get; set; }
 
         /// <summary> Status of the current operation on certificate profile. </summary>
-        public ArtifactSigningProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Status of the certificate profile. </summary>
         public CertificateProfileStatus? Status { get; }
 
         /// <summary> List of renewed certificates. </summary>
-        public IReadOnlyList<ArtifactSigningCertificate> Certificates { get; } = new ChangeTrackingList<ArtifactSigningCertificate>();
+        public IReadOnlyList<Certificate> Certificates { get; } = new ChangeTrackingList<Certificate>();
     }
 }

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
 {
     internal partial class Snapshot
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<AppComplianceReportSnapshotData>
+        internal partial class GetAllCollectionResultOfT : Pageable<SnapshotResourceData>
         {
             private readonly Snapshot _client;
             private readonly string _reportName;
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<AppComplianceReportSnapshotData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SnapshotResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -74,9 +74,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation
                     {
                         yield break;
                     }
-                    AppComplianceReportSnapshotListResult result = AppComplianceReportSnapshotListResult.FromResponse(response);
+                    SnapshotResourceListResult result = SnapshotResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AppComplianceReportSnapshotData>.FromValues((IReadOnlyList<AppComplianceReportSnapshotData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SnapshotResourceData>.FromValues((IReadOnlyList<SnapshotResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<AppComplianceReportSnapshotData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SnapshotResourceData>
         {
             private readonly Snapshot _client;
             private readonly string _reportName;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<AppComplianceReportSnapshotData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SnapshotResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AppComplianceReportSnapshotData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SnapshotResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -167,9 +167,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation
                     {
                         yield break;
                     }
-                    AppComplianceReportSnapshotListResult result = AppComplianceReportSnapshotListResult.FromResponse(response);
+                    SnapshotResourceListResult result = SnapshotResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AppComplianceReportSnapshotData>.FromValues((IReadOnlyList<AppComplianceReportSnapshotData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SnapshotResourceData>.FromValues((IReadOnlyList<SnapshotResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

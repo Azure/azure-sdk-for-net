@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                 throw new FormatException($"The model {nameof(CertificateProfileProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("profileType"u8);
-            writer.WriteStringValue(CertificateProfileType.ToString());
+            writer.WriteStringValue(ProfileType.ToString());
             if (Optional.IsDefined(IncludeStreetAddress))
             {
                 writer.WritePropertyName("includeStreetAddress"u8);
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             {
                 writer.WritePropertyName("certificates"u8);
                 writer.WriteStartArray();
-                foreach (ArtifactSigningCertificate item in Certificates)
+                foreach (Certificate item in Certificates)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             {
                 return null;
             }
-            CertificateProfileType certificateProfileType = default;
+            ProfileType profileType = default;
             bool? includeStreetAddress = default;
             bool? includeCity = default;
             bool? includeState = default;
@@ -183,15 +183,15 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             bool? includePostalCode = default;
             string identityValidationId = default;
             string programType = default;
-            ArtifactSigningProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             CertificateProfileStatus? status = default;
-            IReadOnlyList<ArtifactSigningCertificate> certificates = default;
+            IReadOnlyList<Certificate> certificates = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("profileType"u8))
                 {
-                    certificateProfileType = new CertificateProfileType(prop.Value.GetString());
+                    profileType = new ProfileType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("includeStreetAddress"u8))
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                     {
                         continue;
                     }
-                    provisioningState = new ArtifactSigningProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -273,10 +273,10 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                     {
                         continue;
                     }
-                    List<ArtifactSigningCertificate> array = new List<ArtifactSigningCertificate>();
+                    List<Certificate> array = new List<Certificate>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ArtifactSigningCertificate.DeserializeArtifactSigningCertificate(item, options));
+                        array.Add(Certificate.DeserializeCertificate(item, options));
                     }
                     certificates = array;
                     continue;
@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                 }
             }
             return new CertificateProfileProperties(
-                certificateProfileType,
+                profileType,
                 includeStreetAddress,
                 includeCity,
                 includeState,
@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                 programType,
                 provisioningState,
                 status,
-                certificates ?? new ChangeTrackingList<ArtifactSigningCertificate>(),
+                certificates ?? new ChangeTrackingList<Certificate>(),
                 additionalBinaryDataProperties);
         }
     }

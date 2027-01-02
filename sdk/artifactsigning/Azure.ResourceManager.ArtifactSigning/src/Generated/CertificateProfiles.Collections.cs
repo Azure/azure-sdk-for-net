@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ArtifactSigning
 {
     internal partial class CertificateProfiles
     {
-        internal partial class GetByCodeSigningAccountCollectionResultOfT : Pageable<ArtifactSigningCertificateProfileData>
+        internal partial class GetByCodeSigningAccountCollectionResultOfT : Pageable<CertificateProfileData>
         {
             private readonly CertificateProfiles _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ArtifactSigning
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByCodeSigningAccountCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ArtifactSigningCertificateProfileData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<CertificateProfileData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.ArtifactSigning
                     {
                         yield break;
                     }
-                    ArtifactSigningCertificateProfileListResult result = ArtifactSigningCertificateProfileListResult.FromResponse(response);
+                    CertificateProfileListResult result = CertificateProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ArtifactSigningCertificateProfileData>.FromValues((IReadOnlyList<ArtifactSigningCertificateProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CertificateProfileData>.FromValues((IReadOnlyList<CertificateProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
         }
 
-        internal partial class GetByCodeSigningAccountAsyncCollectionResultOfT : AsyncPageable<ArtifactSigningCertificateProfileData>
+        internal partial class GetByCodeSigningAccountAsyncCollectionResultOfT : AsyncPageable<CertificateProfileData>
         {
             private readonly CertificateProfiles _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.ArtifactSigning
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByCodeSigningAccountAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ArtifactSigningCertificateProfileData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<CertificateProfileData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ArtifactSigning
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ArtifactSigningCertificateProfileData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CertificateProfileData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.ArtifactSigning
                     {
                         yield break;
                     }
-                    ArtifactSigningCertificateProfileListResult result = ArtifactSigningCertificateProfileListResult.FromResponse(response);
+                    CertificateProfileListResult result = CertificateProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ArtifactSigningCertificateProfileData>.FromValues((IReadOnlyList<ArtifactSigningCertificateProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CertificateProfileData>.FromValues((IReadOnlyList<CertificateProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -38,56 +38,56 @@ namespace Azure.ResourceManager.LargeInstance
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="LargeInstanceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AzureLargeInstanceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceArmClient.GetLargeInstanceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceArmClient.GetAzureLargeInstanceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="LargeInstanceResource"/> object. </returns>
-        public static LargeInstanceResource GetLargeInstanceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AzureLargeInstanceResource"/> object. </returns>
+        public static AzureLargeInstanceResource GetAzureLargeInstanceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableLargeInstanceArmClient(client).GetLargeInstanceResource(id);
+            return GetMockableLargeInstanceArmClient(client).GetAzureLargeInstanceResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="LargeStorageInstanceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AzureLargeStorageInstanceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceArmClient.GetLargeStorageInstanceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceArmClient.GetAzureLargeStorageInstanceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="LargeStorageInstanceResource"/> object. </returns>
-        public static LargeStorageInstanceResource GetLargeStorageInstanceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AzureLargeStorageInstanceResource"/> object. </returns>
+        public static AzureLargeStorageInstanceResource GetAzureLargeStorageInstanceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableLargeInstanceArmClient(client).GetLargeStorageInstanceResource(id);
+            return GetMockableLargeInstanceArmClient(client).GetAzureLargeStorageInstanceResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of LargeInstances in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of AzureLargeInstances in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetLargeInstances()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetAzureLargeInstances()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of LargeInstances and their operations over a LargeInstanceResource. </returns>
-        public static LargeInstanceCollection GetLargeInstances(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of AzureLargeInstances and their operations over a AzureLargeInstanceResource. </returns>
+        public static AzureLargeInstanceCollection GetAzureLargeInstances(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetLargeInstances();
+            return GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetAzureLargeInstances();
         }
 
         /// <summary>
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.LargeInstance
         /// and instance name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetLargeInstanceAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetAzureLargeInstanceAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -103,11 +103,11 @@ namespace Azure.ResourceManager.LargeInstance
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<LargeInstanceResource>> GetLargeInstanceAsync(this ResourceGroupResource resourceGroupResource, string azureLargeInstanceName, CancellationToken cancellationToken = default)
+        public static async Task<Response<AzureLargeInstanceResource>> GetAzureLargeInstanceAsync(this ResourceGroupResource resourceGroupResource, string azureLargeInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetLargeInstanceAsync(azureLargeInstanceName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetAzureLargeInstanceAsync(azureLargeInstanceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.LargeInstance
         /// and instance name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetLargeInstance(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetAzureLargeInstance(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -123,28 +123,28 @@ namespace Azure.ResourceManager.LargeInstance
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<LargeInstanceResource> GetLargeInstance(this ResourceGroupResource resourceGroupResource, string azureLargeInstanceName, CancellationToken cancellationToken = default)
+        public static Response<AzureLargeInstanceResource> GetAzureLargeInstance(this ResourceGroupResource resourceGroupResource, string azureLargeInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetLargeInstance(azureLargeInstanceName, cancellationToken);
+            return GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetAzureLargeInstance(azureLargeInstanceName, cancellationToken);
         }
 
         /// <summary>
-        /// Gets a collection of LargeStorageInstances in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of AzureLargeStorageInstances in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetLargeStorageInstances()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetAzureLargeStorageInstances()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of LargeStorageInstances and their operations over a LargeStorageInstanceResource. </returns>
-        public static LargeStorageInstanceCollection GetLargeStorageInstances(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of AzureLargeStorageInstances and their operations over a AzureLargeStorageInstanceResource. </returns>
+        public static AzureLargeStorageInstanceCollection GetAzureLargeStorageInstances(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetLargeStorageInstances();
+            return GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetAzureLargeStorageInstances();
         }
 
         /// <summary>
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.LargeInstance
         /// group, and instance name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetLargeStorageInstanceAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetAzureLargeStorageInstanceAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -160,11 +160,11 @@ namespace Azure.ResourceManager.LargeInstance
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<LargeStorageInstanceResource>> GetLargeStorageInstanceAsync(this ResourceGroupResource resourceGroupResource, string azureLargeStorageInstanceName, CancellationToken cancellationToken = default)
+        public static async Task<Response<AzureLargeStorageInstanceResource>> GetAzureLargeStorageInstanceAsync(this ResourceGroupResource resourceGroupResource, string azureLargeStorageInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetLargeStorageInstanceAsync(azureLargeStorageInstanceName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetAzureLargeStorageInstanceAsync(azureLargeStorageInstanceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.LargeInstance
         /// group, and instance name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetLargeStorageInstance(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceResourceGroupResource.GetAzureLargeStorageInstance(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -180,11 +180,11 @@ namespace Azure.ResourceManager.LargeInstance
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<LargeStorageInstanceResource> GetLargeStorageInstance(this ResourceGroupResource resourceGroupResource, string azureLargeStorageInstanceName, CancellationToken cancellationToken = default)
+        public static Response<AzureLargeStorageInstanceResource> GetAzureLargeStorageInstance(this ResourceGroupResource resourceGroupResource, string azureLargeStorageInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetLargeStorageInstance(azureLargeStorageInstanceName, cancellationToken);
+            return GetMockableLargeInstanceResourceGroupResource(resourceGroupResource).GetAzureLargeStorageInstance(azureLargeStorageInstanceName, cancellationToken);
         }
 
         /// <summary>
@@ -192,18 +192,18 @@ namespace Azure.ResourceManager.LargeInstance
         /// operations returns various properties of each Azure Large Instance.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceSubscriptionResource.GetLargeInstancesAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceSubscriptionResource.GetAzureLargeInstancesAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="LargeInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<LargeInstanceResource> GetLargeInstancesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AzureLargeInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<AzureLargeInstanceResource> GetAzureLargeInstancesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableLargeInstanceSubscriptionResource(subscriptionResource).GetLargeInstancesAsync(cancellationToken);
+            return GetMockableLargeInstanceSubscriptionResource(subscriptionResource).GetAzureLargeInstancesAsync(cancellationToken);
         }
 
         /// <summary>
@@ -211,18 +211,18 @@ namespace Azure.ResourceManager.LargeInstance
         /// operations returns various properties of each Azure Large Instance.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceSubscriptionResource.GetLargeInstances(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceSubscriptionResource.GetAzureLargeInstances(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="LargeInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<LargeInstanceResource> GetLargeInstances(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AzureLargeInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<AzureLargeInstanceResource> GetAzureLargeInstances(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableLargeInstanceSubscriptionResource(subscriptionResource).GetLargeInstances(cancellationToken);
+            return GetMockableLargeInstanceSubscriptionResource(subscriptionResource).GetAzureLargeInstances(cancellationToken);
         }
 
         /// <summary>
@@ -230,18 +230,18 @@ namespace Azure.ResourceManager.LargeInstance
         /// operations returns various properties of each Azure LargeStorage instance.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceSubscriptionResource.GetLargeStorageInstancesAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceSubscriptionResource.GetAzureLargeStorageInstancesAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="LargeStorageInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<LargeStorageInstanceResource> GetLargeStorageInstancesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AzureLargeStorageInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<AzureLargeStorageInstanceResource> GetAzureLargeStorageInstancesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableLargeInstanceSubscriptionResource(subscriptionResource).GetLargeStorageInstancesAsync(cancellationToken);
+            return GetMockableLargeInstanceSubscriptionResource(subscriptionResource).GetAzureLargeStorageInstancesAsync(cancellationToken);
         }
 
         /// <summary>
@@ -249,18 +249,18 @@ namespace Azure.ResourceManager.LargeInstance
         /// operations returns various properties of each Azure LargeStorage instance.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceSubscriptionResource.GetLargeStorageInstances(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLargeInstanceSubscriptionResource.GetAzureLargeStorageInstances(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="LargeStorageInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<LargeStorageInstanceResource> GetLargeStorageInstances(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AzureLargeStorageInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<AzureLargeStorageInstanceResource> GetAzureLargeStorageInstances(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableLargeInstanceSubscriptionResource(subscriptionResource).GetLargeStorageInstances(cancellationToken);
+            return GetMockableLargeInstanceSubscriptionResource(subscriptionResource).GetAzureLargeStorageInstances(cancellationToken);
         }
     }
 }

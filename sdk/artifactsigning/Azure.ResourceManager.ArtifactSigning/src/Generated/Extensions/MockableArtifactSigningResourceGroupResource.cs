@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
         {
         }
 
-        /// <summary> Gets a collection of ArtifactSigningAccounts in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of ArtifactSigningAccounts and their operations over a ArtifactSigningAccountResource. </returns>
-        public virtual ArtifactSigningAccountCollection GetArtifactSigningAccounts()
+        /// <summary> Gets a collection of CodeSigningAccounts in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of CodeSigningAccounts and their operations over a CodeSigningAccountResource. </returns>
+        public virtual CodeSigningAccountCollection GetCodeSigningAccounts()
         {
-            return GetCachedClient(client => new ArtifactSigningAccountCollection(client, Id));
+            return GetCachedClient(client => new CodeSigningAccountCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="accountName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="accountName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ArtifactSigningAccountResource>> GetArtifactSigningAccountAsync(string accountName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CodeSigningAccountResource>> GetCodeSigningAccountAsync(string accountName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(accountName, nameof(accountName));
 
-            return await GetArtifactSigningAccounts().GetAsync(accountName, cancellationToken).ConfigureAwait(false);
+            return await GetCodeSigningAccounts().GetAsync(accountName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="accountName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="accountName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ArtifactSigningAccountResource> GetArtifactSigningAccount(string accountName, CancellationToken cancellationToken = default)
+        public virtual Response<CodeSigningAccountResource> GetCodeSigningAccount(string accountName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(accountName, nameof(accountName));
 
-            return GetArtifactSigningAccounts().Get(accountName, cancellationToken);
+            return GetCodeSigningAccounts().Get(accountName, cancellationToken);
         }
     }
 }

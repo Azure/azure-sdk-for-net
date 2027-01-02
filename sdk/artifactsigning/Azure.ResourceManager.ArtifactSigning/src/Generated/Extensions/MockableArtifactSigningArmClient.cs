@@ -26,20 +26,20 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="ArtifactSigningAccountResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="CodeSigningAccountResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ArtifactSigningAccountResource"/> object. </returns>
-        public virtual ArtifactSigningAccountResource GetArtifactSigningAccountResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CodeSigningAccountResource"/> object. </returns>
+        public virtual CodeSigningAccountResource GetCodeSigningAccountResource(ResourceIdentifier id)
         {
-            return new ArtifactSigningAccountResource(Client, id);
+            return new CodeSigningAccountResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ArtifactSigningCertificateProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="CertificateProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ArtifactSigningCertificateProfileResource"/> object. </returns>
-        public virtual ArtifactSigningCertificateProfileResource GetArtifactSigningCertificateProfileResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CertificateProfileResource"/> object. </returns>
+        public virtual CertificateProfileResource GetCertificateProfileResource(ResourceIdentifier id)
         {
-            return new ArtifactSigningCertificateProfileResource(Client, id);
+            return new CertificateProfileResource(Client, id);
         }
     }
 }

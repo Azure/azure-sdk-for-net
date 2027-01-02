@@ -38,45 +38,45 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ArizeAIObservabilityEvalOrganizationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="OrganizationResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalArmClient.GetArizeAIObservabilityEvalOrganizationResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalArmClient.GetOrganizationResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ArizeAIObservabilityEvalOrganizationResource"/> object. </returns>
-        public static ArizeAIObservabilityEvalOrganizationResource GetArizeAIObservabilityEvalOrganizationResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OrganizationResource"/> object. </returns>
+        public static OrganizationResource GetOrganizationResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableArizeAIObservabilityEvalArmClient(client).GetArizeAIObservabilityEvalOrganizationResource(id);
+            return GetMockableArizeAIObservabilityEvalArmClient(client).GetOrganizationResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of ArizeAIObservabilityEvalOrganizations in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of OrganizationResources in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalResourceGroupResource.GetArizeAIObservabilityEvalOrganizations()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalResourceGroupResource.GetOrganizationResources()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of ArizeAIObservabilityEvalOrganizations and their operations over a ArizeAIObservabilityEvalOrganizationResource. </returns>
-        public static ArizeAIObservabilityEvalOrganizationCollection GetArizeAIObservabilityEvalOrganizations(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of OrganizationResources and their operations over a OrganizationResource. </returns>
+        public static OrganizationResourceCollection GetOrganizationResources(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableArizeAIObservabilityEvalResourceGroupResource(resourceGroupResource).GetArizeAIObservabilityEvalOrganizations();
+            return GetMockableArizeAIObservabilityEvalResourceGroupResource(resourceGroupResource).GetOrganizationResources();
         }
 
         /// <summary>
         /// Get a OrganizationResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalResourceGroupResource.GetArizeAIObservabilityEvalOrganizationAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalResourceGroupResource.GetOrganizationResourceAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -84,18 +84,18 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ArizeAIObservabilityEvalOrganizationResource>> GetArizeAIObservabilityEvalOrganizationAsync(this ResourceGroupResource resourceGroupResource, string organizationname, CancellationToken cancellationToken = default)
+        public static async Task<Response<OrganizationResource>> GetOrganizationResourceAsync(this ResourceGroupResource resourceGroupResource, string organizationname, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableArizeAIObservabilityEvalResourceGroupResource(resourceGroupResource).GetArizeAIObservabilityEvalOrganizationAsync(organizationname, cancellationToken).ConfigureAwait(false);
+            return await GetMockableArizeAIObservabilityEvalResourceGroupResource(resourceGroupResource).GetOrganizationResourceAsync(organizationname, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a OrganizationResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalResourceGroupResource.GetArizeAIObservabilityEvalOrganization(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalResourceGroupResource.GetOrganizationResource(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -103,47 +103,47 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ArizeAIObservabilityEvalOrganizationResource> GetArizeAIObservabilityEvalOrganization(this ResourceGroupResource resourceGroupResource, string organizationname, CancellationToken cancellationToken = default)
+        public static Response<OrganizationResource> GetOrganizationResource(this ResourceGroupResource resourceGroupResource, string organizationname, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableArizeAIObservabilityEvalResourceGroupResource(resourceGroupResource).GetArizeAIObservabilityEvalOrganization(organizationname, cancellationToken);
+            return GetMockableArizeAIObservabilityEvalResourceGroupResource(resourceGroupResource).GetOrganizationResource(organizationname, cancellationToken);
         }
 
         /// <summary>
         /// List OrganizationResource resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalSubscriptionResource.GetArizeAIObservabilityEvalOrganizationsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalSubscriptionResource.GetOrganizationResourcesAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ArizeAIObservabilityEvalOrganizationResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<ArizeAIObservabilityEvalOrganizationResource> GetArizeAIObservabilityEvalOrganizationsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OrganizationResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<OrganizationResource> GetOrganizationResourcesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableArizeAIObservabilityEvalSubscriptionResource(subscriptionResource).GetArizeAIObservabilityEvalOrganizationsAsync(cancellationToken);
+            return GetMockableArizeAIObservabilityEvalSubscriptionResource(subscriptionResource).GetOrganizationResourcesAsync(cancellationToken);
         }
 
         /// <summary>
         /// List OrganizationResource resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalSubscriptionResource.GetArizeAIObservabilityEvalOrganizations(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArizeAIObservabilityEvalSubscriptionResource.GetOrganizationResources(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ArizeAIObservabilityEvalOrganizationResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<ArizeAIObservabilityEvalOrganizationResource> GetArizeAIObservabilityEvalOrganizations(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OrganizationResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<OrganizationResource> GetOrganizationResources(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableArizeAIObservabilityEvalSubscriptionResource(subscriptionResource).GetArizeAIObservabilityEvalOrganizations(cancellationToken);
+            return GetMockableArizeAIObservabilityEvalSubscriptionResource(subscriptionResource).GetOrganizationResources(cancellationToken);
         }
     }
 }

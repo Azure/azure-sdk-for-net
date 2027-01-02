@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Attestation.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            AttestationProviderPatchProperties properties = default;
+            AttestationServicePatchSpecificParams properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.Attestation.Models
                     {
                         continue;
                     }
-                    properties = AttestationProviderPatchProperties.DeserializeAttestationProviderPatchProperties(prop.Value, options);
+                    properties = AttestationServicePatchSpecificParams.DeserializeAttestationServicePatchSpecificParams(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -33,117 +33,117 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="AppComplianceReportResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ReportResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetAppComplianceReportResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetReportResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AppComplianceReportResource"/> object. </returns>
-        public static AppComplianceReportResource GetAppComplianceReportResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ReportResource"/> object. </returns>
+        public static ReportResource GetReportResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAppComplianceAutomationArmClient(client).GetAppComplianceReportResource(id);
+            return GetMockableAppComplianceAutomationArmClient(client).GetReportResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="AppComplianceReportWebhookResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="WebhookResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetAppComplianceReportWebhookResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetWebhookResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AppComplianceReportWebhookResource"/> object. </returns>
-        public static AppComplianceReportWebhookResource GetAppComplianceReportWebhookResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="WebhookResource"/> object. </returns>
+        public static WebhookResource GetWebhookResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAppComplianceAutomationArmClient(client).GetAppComplianceReportWebhookResource(id);
+            return GetMockableAppComplianceAutomationArmClient(client).GetWebhookResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="AppComplianceReportSnapshotResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SnapshotResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetAppComplianceReportSnapshotResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetSnapshotResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AppComplianceReportSnapshotResource"/> object. </returns>
-        public static AppComplianceReportSnapshotResource GetAppComplianceReportSnapshotResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SnapshotResource"/> object. </returns>
+        public static SnapshotResource GetSnapshotResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAppComplianceAutomationArmClient(client).GetAppComplianceReportSnapshotResource(id);
+            return GetMockableAppComplianceAutomationArmClient(client).GetSnapshotResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="AppComplianceReportScopingConfigurationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ScopingConfigurationResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetAppComplianceReportScopingConfigurationResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetScopingConfigurationResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AppComplianceReportScopingConfigurationResource"/> object. </returns>
-        public static AppComplianceReportScopingConfigurationResource GetAppComplianceReportScopingConfigurationResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ScopingConfigurationResource"/> object. </returns>
+        public static ScopingConfigurationResource GetScopingConfigurationResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAppComplianceAutomationArmClient(client).GetAppComplianceReportScopingConfigurationResource(id);
+            return GetMockableAppComplianceAutomationArmClient(client).GetScopingConfigurationResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="AppComplianceReportEvidenceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="EvidenceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetAppComplianceReportEvidenceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationArmClient.GetEvidenceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AppComplianceReportEvidenceResource"/> object. </returns>
-        public static AppComplianceReportEvidenceResource GetAppComplianceReportEvidenceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="EvidenceResource"/> object. </returns>
+        public static EvidenceResource GetEvidenceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAppComplianceAutomationArmClient(client).GetAppComplianceReportEvidenceResource(id);
+            return GetMockableAppComplianceAutomationArmClient(client).GetEvidenceResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of AppComplianceReports in the <see cref="TenantResource"/>
+        /// Gets a collection of ReportResources in the <see cref="TenantResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetAppComplianceReports()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetReportResources()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> An object representing collection of AppComplianceReports and their operations over a AppComplianceReportResource. </returns>
-        public static AppComplianceReportCollection GetAppComplianceReports(this TenantResource tenantResource)
+        /// <returns> An object representing collection of ReportResources and their operations over a ReportResource. </returns>
+        public static ReportResourceCollection GetReportResources(this TenantResource tenantResource)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetAppComplianceReports();
+            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetReportResources();
         }
 
         /// <summary>
         /// Get the AppComplianceAutomation report and its properties.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetAppComplianceReportAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetReportResourceAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -151,18 +151,18 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<AppComplianceReportResource>> GetAppComplianceReportAsync(this TenantResource tenantResource, string reportName, CancellationToken cancellationToken = default)
+        public static async Task<Response<ReportResource>> GetReportResourceAsync(this TenantResource tenantResource, string reportName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).GetAppComplianceReportAsync(reportName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).GetReportResourceAsync(reportName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get the AppComplianceAutomation report and its properties.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetAppComplianceReport(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetReportResource(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -170,126 +170,126 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<AppComplianceReportResource> GetAppComplianceReport(this TenantResource tenantResource, string reportName, CancellationToken cancellationToken = default)
+        public static Response<ReportResource> GetReportResource(this TenantResource tenantResource, string reportName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetAppComplianceReport(reportName, cancellationToken);
+            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetReportResource(reportName, cancellationToken);
         }
 
         /// <summary>
         /// Check if the given name is available for a report.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.CheckAppComplianceReportNameAvailabilityAsync(AppComplianceReportNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.CheckNameAvailabilityAsync(CheckNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<AppComplianceReportNameAvailabilityResult>> CheckAppComplianceReportNameAvailabilityAsync(this TenantResource tenantResource, AppComplianceReportNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(this TenantResource tenantResource, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).CheckAppComplianceReportNameAvailabilityAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).CheckNameAvailabilityAsync(content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Check if the given name is available for a report.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.CheckAppComplianceReportNameAvailability(AppComplianceReportNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.CheckNameAvailability(CheckNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<AppComplianceReportNameAvailabilityResult> CheckAppComplianceReportNameAvailability(this TenantResource tenantResource, AppComplianceReportNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static Response<CheckNameAvailabilityResult> CheckNameAvailability(this TenantResource tenantResource, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableAppComplianceAutomationTenantResource(tenantResource).CheckAppComplianceReportNameAvailability(content, cancellationToken);
+            return GetMockableAppComplianceAutomationTenantResource(tenantResource).CheckNameAvailability(content, cancellationToken);
         }
 
         /// <summary>
         /// Get the count of reports.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetCollectionCountProviderActionAsync(ReportCollectionGetCountContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetCollectionCountAsync(GetCollectionCountContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<ReportCollectionGetCountResult>> GetCollectionCountProviderActionAsync(this TenantResource tenantResource, ReportCollectionGetCountContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<GetCollectionCountResult>> GetCollectionCountAsync(this TenantResource tenantResource, GetCollectionCountContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).GetCollectionCountProviderActionAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).GetCollectionCountAsync(content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get the count of reports.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetCollectionCountProviderAction(ReportCollectionGetCountContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetCollectionCount(GetCollectionCountContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<ReportCollectionGetCountResult> GetCollectionCountProviderAction(this TenantResource tenantResource, ReportCollectionGetCountContent content, CancellationToken cancellationToken = default)
+        public static Response<GetCollectionCountResult> GetCollectionCount(this TenantResource tenantResource, GetCollectionCountContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetCollectionCountProviderAction(content, cancellationToken);
+            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetCollectionCount(content, cancellationToken);
         }
 
         /// <summary>
         /// Get the resource overview status.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetOverviewStatusProviderActionAsync(AppComplianceGetOverviewStatusContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetOverviewStatusAsync(GetOverviewStatusContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<AppComplianceGetOverviewStatusResult>> GetOverviewStatusProviderActionAsync(this TenantResource tenantResource, AppComplianceGetOverviewStatusContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<GetOverviewStatusResult>> GetOverviewStatusAsync(this TenantResource tenantResource, GetOverviewStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).GetOverviewStatusProviderActionAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).GetOverviewStatusAsync(content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get the resource overview status.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetOverviewStatusProviderAction(AppComplianceGetOverviewStatusContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetOverviewStatus(GetOverviewStatusContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<AppComplianceGetOverviewStatusResult> GetOverviewStatusProviderAction(this TenantResource tenantResource, AppComplianceGetOverviewStatusContent content, CancellationToken cancellationToken = default)
+        public static Response<GetOverviewStatusResult> GetOverviewStatus(this TenantResource tenantResource, GetOverviewStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetOverviewStatusProviderAction(content, cancellationToken);
+            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetOverviewStatus(content, cancellationToken);
         }
 
         /// <summary>
         /// Onboard given subscriptions to Microsoft.AppComplianceAutomation provider.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.OnboardProviderActionAsync(WaitUntil, AppComplianceOnboardContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.OnboardAsync(WaitUntil, OnboardContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -297,18 +297,18 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<ArmOperation<AppComplianceOnboardResult>> OnboardProviderActionAsync(this TenantResource tenantResource, WaitUntil waitUntil, AppComplianceOnboardContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<OnboardResult>> OnboardAsync(this TenantResource tenantResource, WaitUntil waitUntil, OnboardContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).OnboardProviderActionAsync(waitUntil, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).OnboardAsync(waitUntil, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Onboard given subscriptions to Microsoft.AppComplianceAutomation provider.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.OnboardProviderAction(WaitUntil, AppComplianceOnboardContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.Onboard(WaitUntil, OnboardContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -316,18 +316,18 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static ArmOperation<AppComplianceOnboardResult> OnboardProviderAction(this TenantResource tenantResource, WaitUntil waitUntil, AppComplianceOnboardContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<OnboardResult> Onboard(this TenantResource tenantResource, WaitUntil waitUntil, OnboardContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableAppComplianceAutomationTenantResource(tenantResource).OnboardProviderAction(waitUntil, content, cancellationToken);
+            return GetMockableAppComplianceAutomationTenantResource(tenantResource).Onboard(waitUntil, content, cancellationToken);
         }
 
         /// <summary>
         /// Trigger quick evaluation for the given subscriptions.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.TriggerEvaluationProviderActionAsync(WaitUntil, TriggerEvaluationContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.TriggerEvaluationAsync(WaitUntil, TriggerEvaluationContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -335,18 +335,18 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<ArmOperation<TriggerEvaluationResult>> TriggerEvaluationProviderActionAsync(this TenantResource tenantResource, WaitUntil waitUntil, TriggerEvaluationContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<TriggerEvaluationResult>> TriggerEvaluationAsync(this TenantResource tenantResource, WaitUntil waitUntil, TriggerEvaluationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).TriggerEvaluationProviderActionAsync(waitUntil, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).TriggerEvaluationAsync(waitUntil, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Trigger quick evaluation for the given subscriptions.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.TriggerEvaluationProviderAction(WaitUntil, TriggerEvaluationContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.TriggerEvaluation(WaitUntil, TriggerEvaluationContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -354,47 +354,47 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static ArmOperation<TriggerEvaluationResult> TriggerEvaluationProviderAction(this TenantResource tenantResource, WaitUntil waitUntil, TriggerEvaluationContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<TriggerEvaluationResult> TriggerEvaluation(this TenantResource tenantResource, WaitUntil waitUntil, TriggerEvaluationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableAppComplianceAutomationTenantResource(tenantResource).TriggerEvaluationProviderAction(waitUntil, content, cancellationToken);
+            return GetMockableAppComplianceAutomationTenantResource(tenantResource).TriggerEvaluation(waitUntil, content, cancellationToken);
         }
 
         /// <summary>
         /// List the storage accounts which are in use by related reports
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetInUseStorageAccountsProviderActionAsync(ReportListInUseStorageAccountsContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetInUseStorageAccountsAsync(ListInUseStorageAccountsContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<ReportListInUseStorageAccountsResult>> GetInUseStorageAccountsProviderActionAsync(this TenantResource tenantResource, ReportListInUseStorageAccountsContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<ListInUseStorageAccountsResult>> GetInUseStorageAccountsAsync(this TenantResource tenantResource, ListInUseStorageAccountsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).GetInUseStorageAccountsProviderActionAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAppComplianceAutomationTenantResource(tenantResource).GetInUseStorageAccountsAsync(content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// List the storage accounts which are in use by related reports
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetInUseStorageAccountsProviderAction(ReportListInUseStorageAccountsContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppComplianceAutomationTenantResource.GetInUseStorageAccounts(ListInUseStorageAccountsContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<ReportListInUseStorageAccountsResult> GetInUseStorageAccountsProviderAction(this TenantResource tenantResource, ReportListInUseStorageAccountsContent content, CancellationToken cancellationToken = default)
+        public static Response<ListInUseStorageAccountsResult> GetInUseStorageAccounts(this TenantResource tenantResource, ListInUseStorageAccountsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetInUseStorageAccountsProviderAction(content, cancellationToken);
+            return GetMockableAppComplianceAutomationTenantResource(tenantResource).GetInUseStorageAccounts(content, cancellationToken);
         }
     }
 }

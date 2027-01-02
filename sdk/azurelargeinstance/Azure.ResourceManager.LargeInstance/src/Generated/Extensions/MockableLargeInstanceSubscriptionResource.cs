@@ -63,14 +63,14 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="LargeInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<LargeInstanceResource> GetLargeInstancesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AzureLargeInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AzureLargeInstanceResource> GetAzureLargeInstancesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LargeInstanceData, LargeInstanceResource>(new AzureLargeInstance.GetBySubscriptionAsyncCollectionResultOfT(AzureLargeInstanceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLargeInstanceSubscriptionResource.GetLargeInstances"), data => new LargeInstanceResource(Client, data));
+            return new AsyncPageableWrapper<AzureLargeInstanceData, AzureLargeInstanceResource>(new AzureLargeInstance.GetBySubscriptionAsyncCollectionResultOfT(AzureLargeInstanceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLargeInstanceSubscriptionResource.GetAzureLargeInstances"), data => new AzureLargeInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -92,14 +92,14 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="LargeInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<LargeInstanceResource> GetLargeInstances(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AzureLargeInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AzureLargeInstanceResource> GetAzureLargeInstances(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LargeInstanceData, LargeInstanceResource>(new AzureLargeInstance.GetBySubscriptionCollectionResultOfT(AzureLargeInstanceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLargeInstanceSubscriptionResource.GetLargeInstances"), data => new LargeInstanceResource(Client, data));
+            return new PageableWrapper<AzureLargeInstanceData, AzureLargeInstanceResource>(new AzureLargeInstance.GetBySubscriptionCollectionResultOfT(AzureLargeInstanceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLargeInstanceSubscriptionResource.GetAzureLargeInstances"), data => new AzureLargeInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -121,14 +121,14 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="LargeStorageInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<LargeStorageInstanceResource> GetLargeStorageInstancesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AzureLargeStorageInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AzureLargeStorageInstanceResource> GetAzureLargeStorageInstancesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LargeStorageInstanceData, LargeStorageInstanceResource>(new AzureLargeStorageInstance.GetBySubscriptionAsyncCollectionResultOfT(AzureLargeStorageInstanceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLargeInstanceSubscriptionResource.GetLargeStorageInstances"), data => new LargeStorageInstanceResource(Client, data));
+            return new AsyncPageableWrapper<AzureLargeStorageInstanceData, AzureLargeStorageInstanceResource>(new AzureLargeStorageInstance.GetBySubscriptionAsyncCollectionResultOfT(AzureLargeStorageInstanceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLargeInstanceSubscriptionResource.GetAzureLargeStorageInstances"), data => new AzureLargeStorageInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -150,14 +150,14 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="LargeStorageInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<LargeStorageInstanceResource> GetLargeStorageInstances(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AzureLargeStorageInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AzureLargeStorageInstanceResource> GetAzureLargeStorageInstances(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LargeStorageInstanceData, LargeStorageInstanceResource>(new AzureLargeStorageInstance.GetBySubscriptionCollectionResultOfT(AzureLargeStorageInstanceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLargeInstanceSubscriptionResource.GetLargeStorageInstances"), data => new LargeStorageInstanceResource(Client, data));
+            return new PageableWrapper<AzureLargeStorageInstanceData, AzureLargeStorageInstanceResource>(new AzureLargeStorageInstance.GetBySubscriptionCollectionResultOfT(AzureLargeStorageInstanceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLargeInstanceSubscriptionResource.GetAzureLargeStorageInstances"), data => new AzureLargeStorageInstanceResource(Client, data));
         }
     }
 }
